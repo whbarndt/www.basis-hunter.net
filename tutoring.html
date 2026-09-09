@@ -1,0 +1,318 @@
+---
+layout: default
+title: Tutoring in Eugene, OR
+description: One-on-one physics, math, and programming tutoring for high-school and university students, in person on or near the University of Oregon campus.
+permalink: /tutoring/
+
+subjects:
+  - name: Physics
+    intro: From your first free-body diagram to upper-division problem sets.
+    high_school:
+      - Conceptual physics
+      - AP Physics 1 and 2
+      - AP Physics C
+    university:
+      - Intro mechanics and E&M (PHYS 201–203, 251–253)
+      - Modern physics
+      - Classical mechanics and electromagnetism
+      - Thermal and statistical physics
+      - Introductory quantum mechanics
+      - Computational physics
+  - name: Math
+    intro: The math that physics and engineering courses assume you already know.
+    high_school:
+      - Algebra II, precalculus, and trigonometry
+      - AP Calculus AB and BC
+      - AP Statistics
+    university:
+      - Calculus I–III (MATH 251–253)
+      - Linear algebra
+      - Differential equations
+      - Introductory statistics
+      - Mathematical methods for physics
+  - name: Programming
+    intro: Practical coding for coursework and research, not just syntax.
+    high_school:
+      - AP Computer Science A and Principles
+      - First steps in Python
+    university:
+      - "Python for science: NumPy, SciPy, Matplotlib, Jupyter"
+      - C and C++
+      - Intro CS sequence (CS 210–212)
+      - Data structures
+      - Git and the Linux command line
+      - Structuring a class or research project
+
+steps:
+  - title: Send a request
+    text: The form below takes about two minutes. Tell me the course, what you're stuck on, and when you're free.
+  - title: I reply by email
+    text: Usually within two days. We confirm fit, a time, a meeting spot on or near campus, and the rate.
+  - title: We meet on campus
+    text: Bring your notes and current assignment. In the first session we set concrete goals for the term.
+
+faq:
+  - q: What do you charge?
+    a: Rates are discussed when you send a request. I keep them reasonable for students, with a lower rate for recurring weekly sessions.
+  - q: How long is a session?
+    a: Usually 60 minutes. Ninety minutes works well for long problem sets or exam prep.
+  - q: What should I bring?
+    a: Your syllabus, the current assignment, and your notes. For programming, bring a laptop with your environment set up, or we'll set it up together.
+  - q: What if I need to cancel?
+    a: Give me 24 hours' notice when you can. Life happens; just let me know.
+  - q: Will you do my homework or take-home exam?
+    a: No. I help you learn the material so you can do the work yourself, and I don't touch graded assignments or take-home exams.
+  - q: Who do you tutor?
+    a: High-school and undergraduate students. Graduate-level topics by arrangement.
+---
+{%- assign headshot = site.static_files | where: "path", "/assets/img/headshot.jpg" | first %}
+
+<section class="container hero">
+  <div class="hero__copy">
+    <p class="eyebrow">Tutoring &middot; In person &middot; Eugene, OR</p>
+    <h1>Physics, math, and programming tutoring in Eugene</h1>
+    <p class="hero__lead">One-on-one sessions on or near the University of Oregon campus for high-school and university students. Send a request below and I'll reply by email within a day or two.</p>
+    <div class="hero__actions cluster">
+      <a class="btn btn--primary" href="#request">Request a session</a>
+      <a class="btn btn--secondary" href="mailto:{{ site.email }}">Email me</a>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="about">
+  <div class="tutor">
+    <div class="tutor__media">
+      {%- if headshot %}
+      <img src="{{ headshot.path | relative_url }}" alt="Hunter Barndt" width="144" height="144">
+      {%- else %}
+      <div class="monogram" aria-hidden="true">HB</div>
+      {%- endif %}
+    </div>
+    <div>
+      <div class="section__header">
+        <p class="eyebrow">Your tutor</p>
+        <h2>Hi, I'm Hunter</h2>
+      </div>
+      <div class="measure stack">
+        <p>I'm a physics PhD student at the University of Oregon with bachelor's degrees in physics (computational) and computer science from the University of Alaska Fairbanks. I tutored physics at the University of Alaska Anchorage and have spent the years since doing computational research, so I'm comfortable going from intro mechanics to the numerical methods and code you meet in upper-division courses.</p>
+        <p>My approach is simple: find where the confusion actually starts, work problems together until the idea clicks, and leave you with a way to check your own reasoning next time.</p>
+      </div>
+      <ul class="credentials">
+        <li><strong>PhD student, Physics</strong><span class="meta">University of Oregon</span></li>
+        <li><strong>B.S. Physics (Computational) and B.S. Computer Science</strong><span class="meta">University of Alaska Fairbanks &middot; 2023 &middot; cum laude</span></li>
+        <li><strong>Physics tutor</strong><span class="meta">University of Alaska Anchorage &middot; 2019–2020</span></li>
+        <li><strong>Research programmer and geophysical research scientist</strong><span class="meta">Geophysical Institute, University of Alaska Fairbanks</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="container section" id="subjects">
+  <div class="section__header">
+    <p class="eyebrow">Subjects</p>
+    <h2>What I can help with</h2>
+    <p>These are the areas I know best. If your course isn't listed, ask anyway.</p>
+  </div>
+  <div class="card-grid">
+    {%- for subject in page.subjects %}
+    <article class="card">
+      <div class="card__body">
+        <h3>{{ subject.name }}</h3>
+        <p>{{ subject.intro }}</p>
+        <h4 class="card__label">High school</h4>
+        <ul class="card__list">
+          {%- for item in subject.high_school %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+        <h4 class="card__label">University</h4>
+        <ul class="card__list">
+          {%- for item in subject.university %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="container section" id="how-it-works">
+  <div class="section__header">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps, no commitment up front</h2>
+  </div>
+  <ol class="steps">
+    {%- for step in page.steps %}
+    <li>
+      <h3>{{ step.title }}</h3>
+      <p>{{ step.text }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="container section" id="where">
+  <div class="section__header">
+    <p class="eyebrow">Location and format</p>
+    <h2>Where we meet</h2>
+  </div>
+  <dl class="facts">
+    <div>
+      <dt>In person <span class="status status--on">Available</span></dt>
+      <dd>Eugene, OR. On or near the University of Oregon campus: Knight Library, the EMU, or a nearby cafe.</dd>
+    </div>
+    <div>
+      <dt>Online <span class="status status--off">Not yet</span></dt>
+      <dd>Video sessions aren't offered right now. If you're outside Eugene, send a request anyway and say so, and I'll let you know when that changes.</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="container section" id="faq">
+  <div class="section__header">
+    <p class="eyebrow">FAQ</p>
+    <h2>Common questions</h2>
+  </div>
+  <div class="faq measure">
+    {%- for item in page.faq %}
+    <details>
+      <summary>{{ item.q }}</summary>
+      <p>{{ item.a }}</p>
+    </details>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="container section" id="request">
+  <div class="section__header">
+    <p class="eyebrow">Request a session</p>
+    <h2>Tell me what you're working on</h2>
+    <p>I read every request myself and reply by email, usually within two days. Nothing is booked until we've confirmed a time together.</p>
+  </div>
+
+  <form class="form measure" action="https://formspree.io/f/{{ site.formspree_id }}" method="post" data-request-form>
+    <div class="form__row">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+    </div>
+
+    <div class="form__row">
+      <div class="field">
+        <label for="subject_area">Subject area</label>
+        <select id="subject_area" name="subject_area" required>
+          <option value="" selected disabled>Choose one</option>
+          <option>Physics</option>
+          <option>Math</option>
+          <option>Programming</option>
+          <option>More than one</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="level">Level</label>
+        <select id="level" name="level" required>
+          <option value="" selected disabled>Choose one</option>
+          <option>High school</option>
+          <option>University, lower division</option>
+          <option>University, upper division</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="course">Course or topic</label>
+      <input id="course" name="course" type="text" placeholder="e.g. PHYS 252, AP Calculus BC, Python for a research project" required>
+    </div>
+
+    <div class="field">
+      <label for="availability">Preferred days and times</label>
+      <textarea id="availability" name="availability" rows="2" placeholder="e.g. Tuesday and Thursday afternoons, or weekends" required></textarea>
+    </div>
+
+    <div class="form__row">
+      <div class="field">
+        <label for="location">Preferred meeting spot <span class="field__optional">(optional)</span></label>
+        <select id="location" name="location">
+          <option value="" selected>No preference</option>
+          <option>On campus (UO)</option>
+          <option>Near campus (cafe)</option>
+          <option>Flexible</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="referral">How did you hear about me? <span class="field__optional">(optional)</span></label>
+        <select id="referral" name="referral">
+          <option value="" selected>Choose one</option>
+          <option>Flyer or card on campus</option>
+          <option>Word of mouth</option>
+          <option>Web search</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="message">What are you hoping to get out of tutoring?</label>
+      <textarea id="message" name="message" rows="5" placeholder="Where you're stuck, upcoming exams or deadlines, anything else I should know" required></textarea>
+    </div>
+
+    <div class="honeypot" aria-hidden="true">
+      <label for="_gotcha">Leave this field empty</label>
+      <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <input type="hidden" name="_subject" value="New tutoring request via basis-hunter.net">
+
+    <div class="form__footer">
+      <button class="btn btn--primary" type="submit">Send request</button>
+      <span>Prefer email? <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+    </div>
+    <p class="form-error" data-form-error hidden></p>
+  </form>
+
+  <div class="form-success measure" data-form-success hidden>
+    <h3>Request received</h3>
+    <p data-success-text>Thanks. I'll reply by email within a day or two.</p>
+  </div>
+</section>
+
+<script>
+  // Submit the request form in place and show a confirmation. Without JS
+  // the form still posts to Formspree and lands on its thank-you page.
+  (function () {
+    var form = document.querySelector("[data-request-form]");
+    if (!form || !window.fetch || !window.FormData) return;
+    var success = document.querySelector("[data-form-success]");
+    var successText = success.querySelector("[data-success-text]");
+    var error = form.querySelector("[data-form-error]");
+    var button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      error.hidden = true;
+      button.disabled = true;
+      var data = new FormData(form);
+
+      fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (response) {
+          if (!response.ok) throw new Error("Formspree returned " + response.status);
+          var first = String(data.get("name") || "").trim().split(/\s+/)[0];
+          successText.textContent = "Thanks" + (first ? ", " + first : "") + ". I'll reply to " + data.get("email") + " within a day or two.";
+          form.hidden = true;
+          success.hidden = false;
+          success.scrollIntoView({ block: "nearest" });
+        })
+        .catch(function () {
+          error.textContent = "Something went wrong sending the form. Please email me directly at {{ site.email }} and I'll get back to you.";
+          error.hidden = false;
+          button.disabled = false;
+        });
+    });
+  })();
+</script>
