@@ -597,3 +597,14 @@
     grid-template-columns: 9rem 1fr;
   }
 }
+
+// Two-up variant for grids with an even number of wide cards (home page).
+.card-grid--pairs {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+  .card-grid--pairs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
