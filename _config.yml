@@ -1,74 +1,63 @@
-layout: stacked
-style: light
-markdown: redcarpet
+# Site settings ---------------------------------------------------------
+title: Hunter Barndt
+tagline: Physics PhD student at the University of Oregon
+description: >-
+  Hunter Barndt is a physics PhD student at the University of Oregon studying
+  nonlinear dynamics in biological systems, and a physics, math, and
+  programming tutor in Eugene, OR.
+url: https://www.basis-hunter.net
+baseurl: ""
+lang: en
+timezone: America/Los_Angeles
+email: whbarndt@protonmail.com
 
+author:
+  name: William Hunter Barndt
+  email: whbarndt@protonmail.com
+
+# Used by jekyll-seo-tag for Twitter cards and JSON-LD "sameAs" links.
+twitter:
+  username: whbarndt
+  card: summary
+social:
+  name: Hunter Barndt
+  links:
+    - https://github.com/whbarndt
+    - https://www.linkedin.com/in/whbarndt
+    - https://medium.com/@whbarndt
+    - https://twitter.com/whbarndt
+
+# Tutoring request form. Create a form at https://formspree.io, confirm the
+# email, disable reCAPTCHA in its settings, and paste the ID here.
+formspree_id: REPLACE_WITH_FORMSPREE_ID
+
+# Primary navigation (the brand wordmark links home).
+nav:
+  - title: Projects
+    url: /projects/
+  - title: Tutoring
+    url: /tutoring/
+  - title: CV
+    url: /assets/William_Hunter_Barndt_CV.pdf
+    external: true
+
+# Build settings --------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+permalink: pretty
 plugins:
-  - jekyll-octicons
-  - jekyll-github-metadata
-  - jemoji
-
-permalink: /:year/:month/:day/:title/
-
-defaults:
-  -
-    scope:
-      path: "" # an empty string here means all files in the project
-      type: "posts"
-    values:
-      layout: "post"
-
-projects:
-  sort_by: pushed
-  # sort_by options:
-  #   - pushed
-  #   - stars
-  limit: 9
-  exclude:
-    archived: false
-    forks: true
-    projects:
-     - intro-to-website-dev
-     - web-based-blackjack
-
-social_media:
-  # behance: your_username
-  # dribbble: your_username
-  # facebook: your_username
-  # hackerrank: your_username
-  # instagram: your_username
-  # keybase: your_username
-  linkedin: whbarndt
-  # mastodon: your_username
-  medium: whbarndt
-  # stackoverflow: your_user_id
-  # telegram: your_username
-  twitter: whbarndt
-  # unsplash: your_username
-  # vk: your_username
-  # website: http://your_website_url
-  # youtube: your_username
-
-topics:
-  - name: Mojo
-    web_url: https://www.modular.com/mojo
-    image_url: https://contentstatic.techgig.com/thumb/msid-100226226,width-460,resizemode-4/Mojo-the-latest-programming-language-for-AI-developers.jpg?39085
-
-  - name: Qiskit
-    web_url: https://qiskit.org
-    image_url: https://qiskit.org/_ipx/_/images/landing-page/logo_wordmark.svg
-
-  - name: Dask
-    web_url: https://www.dask.org
-    image_url: https://mma.prnewswire.com/media/1832641/Dask_Logo_lockup_primary_Logo.jpg?p=publish
-
-  - name: Scikit-Learn
-    web_url: https://scikit-learn.org/stable/index.html
-    image_url: https://pypi-camo.global.ssl.fastly.net/b86b2758380b6bc7cbdf4ff97fda9826a3b74aa2/68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f7363696b69742d6c6561726e2f7363696b69742d6c6561726e2f6d61696e2f646f632f6c6f676f732f7363696b69742d6c6561726e2d6c6f676f2e706e67
-
-  - name: Elementary Particle Physics by David Griffiths
-    web_url: https://www.wiley.com/en-us/Introduction+to+Elementary+Particles%2C+2nd%2C+Revised+Edition-p-9783527406012
-    image_url: https://media.wiley.com/product_data/coverImage300/18/35274060/3527406018.jpg
-
-  - name: Quantum Computation and Quantum Information 
-    web_url: https://www.cambridge.org/highereducation/books/quantum-computation-and-quantum-information/01E10196D0A682A6AEFFEA52D53BE9AE#overview
-    image_url: https://assets.cambridge.org/97811070/02173/cover/9781107002173.jpg
+  - jekyll-seo-tag
+  - jekyll-sitemap
+sass:
+  sass_dir: _sass
+  style: compressed
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - DNS.txt
+  - vendor
+  - .claude
+  - .jekyll-cache

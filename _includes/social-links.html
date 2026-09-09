@@ -1,0 +1,5 @@
+<ul class="social-links">
+  {%- for profile in site.data.social %}
+  <li><a href="{{ profile.url }}" rel="me noopener" target="_blank">{{ profile.icon }}<span class="visually-hidden">{{ profile.name }}</span></a></li>
+  {%- endfor %}
+</ul>

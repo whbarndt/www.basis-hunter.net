@@ -1,0 +1,84 @@
+// Design tokens.
+// Everything downstream reads these custom properties, so the palette,
+// type, and spacing can be tuned here without touching components.
+
+@mixin theme-dark {
+  color-scheme: dark;
+  --bg: #15191c;
+  --bg-elev: #1d2226;
+  --bg-subtle: #22282d;
+  --text: #e8e4dc;
+  --text-muted: #a5acb3;
+  --border: #2f373d;
+  --accent: #5fcfc0;
+  --accent-hover: #86ddd1;
+  --accent-soft: #163e3b;
+  --on-accent: #15191c;
+  --danger: #f2a097;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --toggle-sun: block;
+  --toggle-moon: none;
+}
+
+:root {
+  color-scheme: light;
+
+  // Color
+  --bg: #faf7f2;
+  --bg-elev: #ffffff;
+  --bg-subtle: #f2ede4;
+  --text: #1f2328;
+  --text-muted: #5b6168;
+  --border: #e3dcd0;
+  --accent: #0b6b63;
+  --accent-hover: #085750;
+  --accent-soft: #ddefeb;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --shadow: 0 1px 2px rgba(31, 35, 40, 0.06);
+  --toggle-sun: none;
+  --toggle-moon: block;
+
+  // Type
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.1875rem;
+  --text-lg: 1.5rem;
+  --text-xl: 1.875rem;
+  --text-2xl: clamp(2.25rem, calc(1.75rem + 2vw), 3rem);
+  --leading: 1.6;
+  --leading-tight: 1.2;
+
+  // Space and shape
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  --container: 72rem;
+  --prose: 44rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --radius: 6px;
+  --radius-lg: 12px;
+  --header-h: 4rem;
+}
+
+:root[data-theme="dark"] {
+  @include theme-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include theme-dark;
+  }
+}

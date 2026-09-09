@@ -1,0 +1,33 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="stack">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }} &middot; Eugene, OR</p>
+    </div>
+    {% include social-links.html %}
+  </div>
+</footer>
+<script>
+  (function () {
+    var button = document.querySelector("[data-theme-toggle]");
+    if (!button) return;
+    var root = document.documentElement;
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function current() {
+      return root.getAttribute("data-theme") || (media.matches ? "dark" : "light");
+    }
+    function sync() {
+      button.setAttribute("aria-pressed", String(current() === "dark"));
+    }
+
+    button.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      sync();
+    });
+    media.addEventListener("change", sync);
+    sync();
+  })();
+</script>
