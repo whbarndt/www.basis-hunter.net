@@ -1,7 +1,19 @@
-*.gem
-.bundle
-.sass-cache
+# Jekyll build output and caches
 _site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Ruby / Bundler
+*.gem
+.bundle/
+vendor/
 Gemfile.lock
 **/.ruby-version
+
+# Local-only notes and tooling
 DNS.txt
+.claude/settings.local.json
+
+# Windows "Mark of the Web" metadata (never publish these)
+*Zone.Identifier
