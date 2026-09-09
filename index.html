@@ -1,3 +1,90 @@
 ---
-layout: home
+layout: default
+permalink: /
 ---
+{%- assign headshot = site.static_files | where: "path", "/assets/img/headshot.jpg" | first %}
+
+<section class="container hero hero--split">
+  <div class="hero__copy">
+    <p class="eyebrow">Physics PhD student &middot; University of Oregon &middot; Eugene, OR</p>
+    <h1>Hunter Barndt</h1>
+    <p class="hero__lead">I study nonlinear dynamics in biological systems, and I teach physics, math, and programming on the side.</p>
+    <div class="hero__actions cluster">
+      <a class="btn btn--primary" href="{{ '/projects/' | relative_url }}">See my work</a>
+      <a class="btn btn--secondary" href="{{ '/tutoring/' | relative_url }}">Tutoring in Eugene</a>
+      <a class="btn btn--ghost" href="{{ '/assets/William_Hunter_Barndt_CV.pdf' | relative_url }}">CV (PDF)</a>
+    </div>
+  </div>
+  <div class="hero__media">
+    {%- if headshot %}
+    <img src="{{ headshot.path | relative_url }}" alt="Hunter Barndt" width="224" height="224">
+    {%- else %}
+    <div class="monogram" aria-hidden="true">HB</div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="container section" id="about">
+  <div class="section__header">
+    <p class="eyebrow">About</p>
+    <h2>A bit about me</h2>
+  </div>
+  <div class="measure stack">
+    <p>I'm a physics PhD student at the University of Oregon, where I work on nonlinear dynamics in living systems: how simple rules give rise to the complicated, sometimes chaotic behavior you see in biology.</p>
+    <p>Before Oregon I earned a B.S. in Physics (Computational) and a B.S. in Computer Science at the University of Alaska Fairbanks, graduating cum laude in 2023. Along the way I worked as a geophysical research scientist with the Geographic Information Network of Alaska at UAF's Geophysical Institute, wrote research code for snow and space-weather groups, built plasma simulations at the University of Alaska Anchorage, and tutored physics there.</p>
+    <p>This site's name comes from an old bio of mine, "hunting for the basis vectors of the universe." It is still a fair description of how I like to work: find the few simple pieces that everything else is built from.</p>
+  </div>
+</section>
+
+<section class="container section" id="work">
+  <div class="section__header">
+    <p class="eyebrow">Selected work</p>
+    <h2>Projects and research</h2>
+    <p>A few pieces from my degrees and research jobs. The <a href="{{ '/projects/' | relative_url }}">full project list</a> has the rest, with papers, posters, and slides.</p>
+  </div>
+  <div class="card-grid">
+    {%- for project in site.data.featured %}
+    <article class="card">
+      <p class="meta">{{ project.year }}</p>
+      <div class="card__body">
+        <h3>{{ project.title }}</h3>
+        <p><em>{{ project.context }}</em></p>
+        <p>{{ project.blurb }}</p>
+        <ul class="tag-list">
+          {%- for tag in project.tags %}
+          <li class="tag">{{ tag }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="cluster">
+        {%- for link in project.links %}
+        <a class="btn btn--ghost" href="{{ link.url }}">{{ link.label }}</a>
+        {%- endfor %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="container section" id="tutoring">
+  <div class="callout callout--split">
+    <div>
+      <p class="eyebrow">Tutoring</p>
+      <h2>Physics, math, and programming help in Eugene</h2>
+      <p>One-on-one sessions for high-school and university students, in person on or near the University of Oregon campus. I tutored physics at the University of Alaska Anchorage and hold degrees in both physics and computer science.</p>
+    </div>
+    <a class="btn btn--primary" href="{{ '/tutoring/#request' | relative_url }}">Request a session</a>
+  </div>
+</section>
+
+<section class="container section" id="contact">
+  <div class="section__header">
+    <p class="eyebrow">Contact</p>
+    <h2>Get in touch</h2>
+    <p>Email is the fastest way to reach me, whether it's about research, a project, or tutoring.</p>
+  </div>
+  <div class="cluster">
+    <a class="btn btn--secondary" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    {% include social-links.html %}
+  </div>
+</section>
