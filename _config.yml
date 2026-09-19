@@ -3,8 +3,8 @@ title: Hunter Barndt
 tagline: Physics PhD student at the University of Oregon
 description: >-
   Hunter Barndt is a physics PhD student at the University of Oregon studying
-  nonlinear dynamics in biological systems, and a physics, math, and
-  programming tutor in Eugene, OR.
+  fractals and nonlinear dynamics in biological systems, and a physics, math,
+  and computer science tutor in Eugene, OR.
 url: https://www.basis-hunter.net
 baseurl: ""
 lang: en
@@ -55,6 +55,8 @@ sass:
   style: compressed
 exclude:
   - README.md
+  - TODO.md
+  - assets/pictures
   - Gemfile
   - Gemfile.lock
   - DNS.txt

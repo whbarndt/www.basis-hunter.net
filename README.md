@@ -10,9 +10,12 @@ Built with Jekyll and served by GitHub Pages from the `master` branch.
 - **Tutoring**: `tutoring.html`. Subjects, steps, and FAQ entries live in its front matter.
 - **Site-wide settings** (title, email, nav links, Formspree form ID): `_config.yml`.
 - **Social links and icons**: `_data/social.yml`.
-- **Headshot**: drop a square image at `assets/img/headshot.jpg`. The home and tutoring
-  pages pick it up automatically and show an initials placeholder until it exists.
+- **Photos**: `assets/img/headshot.jpg` is the headshot used on the home and tutoring pages
+  (an initials placeholder appears if it is missing). The home-page photo strip is listed in
+  `_data/photos.yml`. Full-resolution originals stay in `assets/pictures/`, which is gitignored
+  and not built; put web-sized copies in `assets/img/`.
 - **Documents** (CV, papers, slides, posters): `assets/`.
+- **Open tasks**: `TODO.md`.
 
 ## Local preview
 

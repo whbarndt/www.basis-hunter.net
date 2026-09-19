@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Tutoring in Eugene, OR
-description: One-on-one physics, math, and programming tutoring for high-school and university students, in person on or near the University of Oregon campus.
+description: One-on-one physics, math, and computer science tutoring for high-school and university students, in person on or near the University of Oregon campus, plus help using AI to learn more effectively.
 permalink: /tutoring/
 
 subjects:
@@ -12,7 +12,8 @@ subjects:
       - AP Physics 1 and 2
       - AP Physics C
     university:
-      - Intro mechanics and E&M (PHYS 201–203, 251–253)
+      - Intro physics (PHYS 201–203, 251–253), which I TA at UO
+      - PHYS 290 and PHYS 391
       - Modern physics
       - Classical mechanics and electromagnetism
       - Thermal and statistical physics
@@ -30,7 +31,7 @@ subjects:
       - Differential equations
       - Introductory statistics
       - Mathematical methods for physics
-  - name: Programming
+  - name: Computer science
     intro: Practical coding for coursework and research, not just syntax.
     high_school:
       - AP Computer Science A and Principles
@@ -57,11 +58,13 @@ faq:
   - q: How long is a session?
     a: Usually 60 minutes. Ninety minutes works well for long problem sets or exam prep.
   - q: What should I bring?
-    a: Your syllabus, the current assignment, and your notes. For programming, bring a laptop with your environment set up, or we'll set it up together.
+    a: Your syllabus, the current assignment, and your notes. For computer science or AI sessions, bring a laptop; we can set up your environment together.
   - q: What if I need to cancel?
     a: Give me 24 hours' notice when you can. Life happens; just let me know.
   - q: Will you do my homework or take-home exam?
     a: No. I help you learn the material so you can do the work yourself, and I don't touch graded assignments or take-home exams.
+  - q: Can I use AI on my coursework?
+    a: That depends on your instructor's policy, and we follow it. Where it's allowed, I'll show you how to use AI to understand the material rather than to skip it, and how to catch it when it's wrong.
   - q: Who do you tutor?
     a: High-school and undergraduate students. Graduate-level topics by arrangement.
 ---
@@ -70,8 +73,8 @@ faq:
 <section class="container hero">
   <div class="hero__copy">
     <p class="eyebrow">Tutoring &middot; In person &middot; Eugene, OR</p>
-    <h1>Physics, math, and programming tutoring in Eugene</h1>
-    <p class="hero__lead">One-on-one sessions on or near the University of Oregon campus for high-school and university students. Send a request below and I'll reply by email within a day or two.</p>
+    <h1>Physics, math, and computer science tutoring in Eugene</h1>
+    <p class="hero__lead">One-on-one sessions on or near the University of Oregon campus for high-school and university students. I can also teach you to use AI as a study partner instead of a shortcut. Send a request below and I'll reply by email within a day or two.</p>
     <div class="hero__actions cluster">
       <a class="btn btn--primary" href="#request">Request a session</a>
       <a class="btn btn--secondary" href="mailto:{{ site.email }}">Email me</a>
@@ -94,11 +97,12 @@ faq:
         <h2>Hi, I'm Hunter</h2>
       </div>
       <div class="measure stack">
-        <p>I'm a physics PhD student at the University of Oregon with bachelor's degrees in physics (computational) and computer science from the University of Alaska Fairbanks. I tutored physics at the University of Alaska Anchorage and have spent the years since doing computational research, so I'm comfortable going from intro mechanics to the numerical methods and code you meet in upper-division courses.</p>
+        <p>I'm a physics PhD student at the University of Oregon with bachelor's degrees in physics (computational) and computer science from the University of Alaska Fairbanks. For the past two years I've been a graduate teaching assistant here, running intro physics tutorials and labs for PHYS 201–203, 251, and 290, and I'm currently teaching PHYS 391. Before that I tutored physics at the University of Alaska Anchorage and worked in computational research, so I'm comfortable going from intro mechanics to the numerical methods and code you meet in upper-division courses.</p>
         <p>My approach is simple: find where the confusion actually starts, work problems together until the idea clicks, and leave you with a way to check your own reasoning next time.</p>
       </div>
       <ul class="credentials">
         <li><strong>PhD student, Physics</strong><span class="meta">University of Oregon</span></li>
+        <li><strong>Graduate teaching assistant, Physics</strong><span class="meta">University of Oregon &middot; Aug 2024 – present &middot; PHYS 201–203, 251, 290, 391</span></li>
         <li><strong>B.S. Physics (Computational) and B.S. Computer Science</strong><span class="meta">University of Alaska Fairbanks &middot; 2023 &middot; cum laude</span></li>
         <li><strong>Physics tutor</strong><span class="meta">University of Alaska Anchorage &middot; 2019–2020</span></li>
         <li><strong>Research programmer and geophysical research scientist</strong><span class="meta">Geophysical Institute, University of Alaska Fairbanks</span></li>
@@ -134,6 +138,24 @@ faq:
       </div>
     </article>
     {%- endfor %}
+  </div>
+</section>
+
+<section class="container section" id="ai">
+  <div class="callout">
+    <div>
+      <p class="eyebrow">Learning with AI</p>
+      <h2>Learn to use AI without letting it think for you</h2>
+      <p>I use Claude every day in my research, my coursework, and my own projects, and I've built workflows around it that make studying faster without hollowing it out. If you want, part of our time can go toward setting that up for you.</p>
+      <ul class="feature-list" style="margin-top: var(--space-5)">
+        <li>Get explanations pitched at your level, and push back when they're too shallow</li>
+        <li>Generate practice problems and have your solutions checked step by step</li>
+        <li>Debug code while still learning the language, not outsourcing it</li>
+        <li>Turn lectures and readings into notes and flashcards you'll actually reuse</li>
+        <li>Spot confident-sounding mistakes and verify against your textbook</li>
+        <li>Stay on the right side of your course's academic-honesty policy</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -210,7 +232,8 @@ faq:
           <option value="" selected disabled>Choose one</option>
           <option>Physics</option>
           <option>Math</option>
-          <option>Programming</option>
+          <option>Computer science</option>
+          <option>Learning with AI</option>
           <option>More than one</option>
         </select>
       </div>

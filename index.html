@@ -8,7 +8,7 @@ permalink: /
   <div class="hero__copy">
     <p class="eyebrow">Physics PhD student &middot; University of Oregon &middot; Eugene, OR</p>
     <h1>Hunter Barndt</h1>
-    <p class="hero__lead">I study nonlinear dynamics in biological systems, and I teach physics, math, and programming on the side.</p>
+    <p class="hero__lead">I study fractals and nonlinear dynamics in biological systems, and I teach physics, math, and computer science on the side.</p>
     <div class="hero__actions cluster">
       <a class="btn btn--primary" href="{{ '/projects/' | relative_url }}">See my work</a>
       <a class="btn btn--secondary" href="{{ '/tutoring/' | relative_url }}">Tutoring in Eugene</a>
@@ -30,10 +30,24 @@ permalink: /
     <h2>A bit about me</h2>
   </div>
   <div class="measure stack">
-    <p>I'm a physics PhD student at the University of Oregon, where I work on nonlinear dynamics in living systems: how simple rules give rise to the complicated, sometimes chaotic behavior you see in biology.</p>
+    <p>I'm a physics PhD student at the University of Oregon working in biological physics: fractals and nonlinear dynamics in living systems, and how simple rules give rise to the complex, sometimes chaotic patterns you see in biology. Since 2024 I've also been a graduate teaching assistant in the physics department, running intro physics tutorials and labs.</p>
     <p>Before Oregon I earned a B.S. in Physics (Computational) and a B.S. in Computer Science at the University of Alaska Fairbanks, graduating cum laude in 2023. Along the way I worked as a geophysical research scientist with the Geographic Information Network of Alaska at UAF's Geophysical Institute, wrote research code for snow and space-weather groups, built plasma simulations at the University of Alaska Anchorage, and tutored physics there.</p>
     <p>This site's name comes from an old bio of mine, "hunting for the basis vectors of the universe." It is still a fair description of how I like to work: find the few simple pieces that everything else is built from.</p>
   </div>
+  {%- if site.data.photos.size > 0 %}
+  <ul class="photo-strip">
+    {%- for photo in site.data.photos %}
+    <li>
+      <figure>
+        <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt }}" loading="lazy">
+        {%- if photo.caption %}
+        <figcaption>{{ photo.caption }}</figcaption>
+        {%- endif %}
+      </figure>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
 </section>
 
 <section class="container section" id="work">
@@ -70,8 +84,8 @@ permalink: /
   <div class="callout callout--split">
     <div>
       <p class="eyebrow">Tutoring</p>
-      <h2>Physics, math, and programming help in Eugene</h2>
-      <p>One-on-one sessions for high-school and university students, in person on or near the University of Oregon campus. I tutored physics at the University of Alaska Anchorage and hold degrees in both physics and computer science.</p>
+      <h2>Physics, math, and computer science help in Eugene</h2>
+      <p>One-on-one sessions for high-school and university students, in person on or near the University of Oregon campus. I TA intro physics at UO, hold degrees in both physics and computer science, and can also show you how to use AI tools like Claude to study more effectively.</p>
     </div>
     <a class="btn btn--primary" href="{{ '/tutoring/#request' | relative_url }}">Request a session</a>
   </div>

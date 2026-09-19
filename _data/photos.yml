@@ -1,0 +1,15 @@
+# Photos shown under "A bit about me" on the home page.
+# Files live in assets/img/. Captions are optional; edit or blank them freely.
+
+- src: /assets/img/aurora.jpg
+  alt: Green aurora curling over a house at night
+  caption: Aurora, Alaska
+- src: /assets/img/snowmachine.jpg
+  alt: View over snowmachine handlebars toward snowy hills and spruce
+  caption: Snowmachine trail, Alaska
+- src: /assets/img/lava-rock.jpg
+  alt: Hunter sitting on a lava rock outcrop above the ocean
+  caption: Lava rock, ocean
+- src: /assets/img/dog.jpg
+  alt: A curly brown dog with a snow-covered snout in the back seat of a car
+  caption: Snow-day copilot

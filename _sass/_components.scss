@@ -608,3 +608,73 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+// Photo strip ---------------------------------------------------------
+
+.photo-strip {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(2, 1fr);
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+  }
+
+  figcaption {
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+}
+
+@media (min-width: 48rem) {
+  .photo-strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+// Feature list (two-column checklist) ---------------------------------
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3) var(--space-6);
+
+  li {
+    position: relative;
+    padding-left: 1.6rem;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+  }
+}
+
+@media (min-width: 40rem) {
+  .feature-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}

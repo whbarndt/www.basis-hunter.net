@@ -13,6 +13,9 @@ Gemfile.lock
 
 # Local-only notes and tooling
 DNS.txt
+
+# Full-resolution photo originals (web-sized copies live in assets/img/)
+assets/pictures/
 .claude/settings.local.json
 
 # Windows "Mark of the Web" metadata (never publish these)
