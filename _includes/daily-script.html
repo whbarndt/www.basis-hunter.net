@@ -1,0 +1,26 @@
+{%- comment -%}
+The daily problems are published a week at a time. This holds back the days that have not
+come yet and marks today's. Without JavaScript the whole week simply shows.
+{%- endcomment -%}
+<script>
+  (function () {
+    var now = new Date();
+    var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" +
+      String(now.getDate()).padStart(2, "0");
+    var showing = 0;
+    document.querySelectorAll(".drill[data-date]").forEach(function (el) {
+      var date = el.getAttribute("data-date");
+      if (date > today) {
+        el.hidden = true;
+      } else {
+        showing += 1;
+        if (date === today) {
+          el.classList.add("drill--today");
+        }
+      }
+    });
+    if (!showing) {                       // a new week whose first day has not come
+      document.querySelectorAll(".drills-waiting").forEach(function (el) { el.hidden = false; });
+    }
+  })();
+</script>

@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{%- comment -%}
+One week of daily problems. The posts in _posts/*-daily-<week>.md are written by
+~/Desktop/Prob_of_the_week/code/potw.py render; edit the problems there, not here.
+{%- endcomment -%}
+<article class="container container--prose prose potw">
+  <header>
+    <p class="eyebrow"><a href="{{ '/problems/daily/' | relative_url }}">Daily problems</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">One short problem a day. Each answer is folded away: open it when you have yours.</p>
+  </header>
+
+  {{ content }}
+
+  <p class="potw__back"><a href="{{ '/problems/daily/' | relative_url }}">&larr; This week's daily problems</a></p>
+</article>
+{% include mathjax.html %}
+{% include daily-script.html %}

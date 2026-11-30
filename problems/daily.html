@@ -1,0 +1,37 @@
+---
+layout: default
+title: Daily problems
+description: One short physics or maths problem a day, a few minutes each, with the answer a click away.
+permalink: /problems/daily/
+---
+{%- assign weeks = site.categories.daily -%}
+{%- assign current = weeks | first -%}
+<div class="container container--prose prose potw potw-index">
+  <header>
+    <p class="eyebrow"><a href="{{ '/problems/' | relative_url }}">Problems</a> &middot; every day</p>
+    <h1>Daily problems</h1>
+    <p class="lead">One short problem a day, a few minutes each: a derivative, an integral, an expansion, an estimate. The answer is folded under each one; open it when you have yours.</p>
+  </header>
+
+  {%- if current %}
+  <h2>This week</h2>
+  <p class="drills-waiting" hidden>This week's first problem appears on Monday.</p>
+  {{ current.content }}
+  {%- else %}
+  <p>The first ones go up soon.</p>
+  {%- endif %}
+
+  {%- if weeks.size > 1 %}
+  <h2>Earlier weeks</h2>
+  <ul class="potw-archive">
+    {%- for week in weeks offset: 1 %}
+    <li>
+      <a href="{{ week.url | relative_url }}">{{ week.title }}</a>
+      <span class="meta">{{ week.daily.count }} problems</span>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</div>
+{% include mathjax.html %}
+{% include daily-script.html %}

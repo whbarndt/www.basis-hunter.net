@@ -84,8 +84,9 @@
   }
 }
 
-// Hints: closed until asked for, one at a time.
-.potw-sheet details {
+// Hints, and the answers to the daily problems: closed until asked for.
+.potw-sheet details,
+.drill details {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-elev);
@@ -160,9 +161,52 @@
   }
 }
 
-// A kind of problem that is planned but not there yet.
-.potw-planned {
-  background: transparent;
-  box-shadow: none;
-  border-style: dashed;
+// Daily problems: one block a day, the newest on top. The page's script hides the days
+// that have not come yet (they are published a week at a time).
+.drills {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-5);
+}
+
+.drill {
+  padding: var(--space-5);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+
+  &[hidden] {
+    display: none;
+  }
+
+  > * + * {
+    margin-top: var(--space-3);
+  }
+
+  h3 {
+    margin-top: var(--space-1);
+    font-size: var(--text-md);
+  }
+
+  details {
+    background: var(--bg);
+  }
+
+  details > .potw-answer {
+    margin: 0 var(--space-4) var(--space-3);
+  }
+}
+
+.drill--today {
+  border-color: var(--accent);
+
+  > .meta::before {
+    content: "Today";
+    margin-right: var(--space-2);
+    padding: 0.1em 0.5em;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
 }

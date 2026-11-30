@@ -63,6 +63,11 @@ It is the website https://www.basis-hunter.net, and it is public on GitHub.
 
 - **Pushing `master` publishes the site.** GitHub Pages builds it with the `github-pages` gem a
   minute or two after the push. Push only when the user says to.
+- **One job pushes by itself** (the user's decision, 2026-11-29): every Monday at 05:00
+  `~/Desktop/Prob_of_the_week/scripts/weekly.sh` commits the week's problems under `_posts/`
+  and `assets/potw/` here and pushes `master`. It refuses while this checkout holds commits
+  that are not on GitHub, so do not leave any here over a Sunday night: push them or the
+  week's problems are not published.
 - **Build it locally before pushing.** No Bundler or Ruby headers are installed here; a pure-Ruby
   set of the github-pages gems lives in `~/.local/share/gem/ruby/3.2.0`. Build with every gem's
   `lib` on the load path and look at the result, not only at the exit code:
@@ -79,9 +84,12 @@ It is the website https://www.basis-hunter.net, and it is public on GitHub.
   `exclude:` in `_config.yml`. This file, `README.md` and `claude_log` are listed there.
 - **`claude_log/` is gitignored** because the repository is public: the logs stay on this machine.
   Still write them (`tasks journal`); commit `.tasks/tasks.json` with the work, without the log.
-- **The Problems section is generated.** `_posts/*-potw-NN.md` and `assets/potw/` are written by
+- **The Problems section is generated.** `_posts/*-potw-NN.md` (the Problem of the Week),
+  `_posts/*-daily-<week>.md` (a week of daily problems) and `assets/potw/` are written by
   `python3 ~/Desktop/Prob_of_the_week/code/potw.py render --site .`; change a problem there, never
-  here. The layout is `_layouts/potw.html`, the styles `_sass/_potw.scss`, the pages
-  `problems/index.html` and `problems/weekly.html`.
+  here. The layouts are `_layouts/potw.html` and `_layouts/daily.html`, the styles
+  `_sass/_potw.scss`, the pages `problems/index.html`, `problems/weekly.html` and
+  `problems/daily.html`. `_includes/daily-script.html` holds back the daily problems whose day
+  has not come.
 - **`archive/` is the January 2024 version of the site**, a static snapshot of what was live on
   2026-11-29. It is not built from templates; leave it as it is.
