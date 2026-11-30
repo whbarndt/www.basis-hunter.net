@@ -2,13 +2,13 @@
 layout: default
 title: Problem of the Week
 description: One physics problem a week, with hints, a worksheet to write on, and a full solution once the week is over.
-permalink: /problem-of-the-week/
+permalink: /problems/weekly/
 ---
 {%- assign problems = site.categories.potw -%}
 {%- assign current = problems | first -%}
 <div class="container container--prose prose potw-index">
   <header>
-    <p class="eyebrow">Every Monday</p>
+    <p class="eyebrow"><a href="{{ '/problems/' | relative_url }}">Problems</a> &middot; every Monday</p>
     <h1>Problem of the Week</h1>
     <p class="lead">One physics problem a week, on a topic drawn from the textbooks on my shelf. Each comes with hints you can open one at a time, a worksheet to print or write on, and a full solution once the week is over.</p>
   </header>

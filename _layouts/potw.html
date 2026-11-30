@@ -7,7 +7,7 @@ One Problem of the Week. The posts in _posts/*-potw-NN.md are written by
 {%- endcomment -%}
 <article class="container container--prose prose potw">
   <header>
-    <p class="eyebrow"><a href="{{ '/problem-of-the-week/' | relative_url }}">Problem of the Week</a> &middot; #{{ page.potw.number }}</p>
+    <p class="eyebrow"><a href="{{ '/problems/weekly/' | relative_url }}">Problem of the Week</a> &middot; #{{ page.potw.number }}</p>
     <h1>{{ page.title }}</h1>
     {%- if page.description %}
     <p class="lead">{{ page.description }}</p>
@@ -24,6 +24,6 @@ One Problem of the Week. The posts in _posts/*-potw-NN.md are written by
 
   {{ content }}
 
-  <p class="potw__back"><a href="{{ '/problem-of-the-week/' | relative_url }}">&larr; All problems</a></p>
+  <p class="potw__back"><a href="{{ '/problems/weekly/' | relative_url }}">&larr; All problems of the week</a></p>
 </article>
 {% include mathjax.html %}

@@ -33,8 +33,8 @@ formspree_id: REPLACE_WITH_FORMSPREE_ID
 
 # Primary navigation (the brand wordmark links home).
 nav:
-  - title: Problem of the Week
-    url: /problem-of-the-week/
+  - title: Problems
+    url: /problems/
   - title: Projects
     url: /projects/
   - title: Tutoring
@@ -58,10 +58,18 @@ plugins:
 sass:
   sass_dir: _sass
   style: compressed
+# The January 2024 version of the site is kept under /archive/ as plain HTML
+# (a snapshot of what was live). It stays out of the sitemap.
+defaults:
+  - scope:
+      path: "archive"
+    values:
+      sitemap: false
 exclude:
   - README.md
-  - TODO.md
+  - CLAUDE.md
   - claude_log
+  - .tasks
   - assets/pictures
   - Gemfile
   - Gemfile.lock

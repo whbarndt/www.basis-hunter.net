@@ -159,3 +159,10 @@
     text-decoration: underline;
   }
 }
+
+// A kind of problem that is planned but not there yet.
+.potw-planned {
+  background: transparent;
+  box-shadow: none;
+  border-style: dashed;
+}

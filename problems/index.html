@@ -1,0 +1,38 @@
+---
+layout: default
+title: Problems
+description: Physics and maths problems to work through, starting with one longer problem every week, with hints and a full solution.
+permalink: /problems/
+---
+{%- assign current = site.categories.potw | first -%}
+<div class="container container--prose prose potw-index">
+  <header>
+    <p class="eyebrow">Practice</p>
+    <h1>Problems</h1>
+    <p class="lead">Problems I set myself to stay sharp, posted here so that anyone can try them.</p>
+  </header>
+
+  <div class="card-grid card-grid--pairs">
+    <article class="card">
+      <p class="meta">Every Monday</p>
+      <div class="card__body">
+        <h3><a href="{{ '/problems/weekly/' | relative_url }}">Problem of the Week</a></h3>
+        <p>One longer problem a week, in guided parts, with hints, a worksheet to write on, and a full solution once the week is over.</p>
+        {%- if current %}
+        <p>This week: <a href="{{ current.url | relative_url }}">{{ current.title }}</a></p>
+        {%- endif %}
+      </div>
+      <div class="cluster">
+        <a class="btn btn--primary" href="{{ '/problems/weekly/' | relative_url }}">See the problems</a>
+      </div>
+    </article>
+
+    <article class="card potw-planned">
+      <p class="meta">Planned</p>
+      <div class="card__body">
+        <h3>Daily problems</h3>
+        <p>Short exercises that take a few minutes: a derivative, an integral, an expansion, an estimate. Not here yet.</p>
+      </div>
+    </article>
+  </div>
+</div>

@@ -2,7 +2,7 @@
   <div class="container site-footer__inner">
     <div class="stack">
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }} &middot; Eugene, OR</p>
+      <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }} &middot; Eugene, OR &middot; <a href="{{ '/archive/' | relative_url }}">2024 version of this site</a></p>
     </div>
     {% include social-links.html %}
   </div>
