@@ -1,0 +1,87 @@
+## Terminology
+
+- Message: one input or one output.
+- Step: one model response within the tool-use loop (usually ends in a tool call).
+- Exchange: a user prompt through Claude's final reply, including all steps.
+- Session: one context window; each worker run is a new session.
+- Task / attempt: board units; each attempt is one session.
+
+The board is `.tasks/tasks.json`, managed with the `tasks` CLI. Always pass
+`--as claude` so assigner and assignee are recorded correctly. An attempt
+leaves its trace as log entries on the task (`started`, `done`, `pushed`,
+`blocked`, `note`).
+
+## At the end of every exchange
+
+1. Suggest up to three potential future tasks based on the previous results
+   in reference to the overall goals, each as
+   `tasks propose "<title>" --as claude --assignee <me|claude> --type TYPE --scope N --desc DESC [--due DATE]`.
+   TYPE is one of bug, feature, refactor, docs, test, chore, research,
+   decision. N is how much code changes, 0 (none: admin, a decision, a run)
+   to 10 (a large feature that reworks much of the codebase).
+   DESC, for every task you create (`add` or `propose`), has three
+   labelled sections separated by blank lines, each a short paragraph:
+   `Purpose:` why the task exists, one sentence. `At a glance:` what will
+   be done, written for someone who has never seen the project.
+   `Description:` what to do, enough to act on cold. Pass it as one
+   double-quoted argument with real newlines.
+   Check `tasks list --all --json` first so none of them is already on the
+   board. If the task at the start of the exchange was completed, run
+   `tasks done <id> --as claude --note "<what changed>"`, make the primary
+   option "archive the session, task complete", and still propose up to
+   three more tasks that are not on the list. Propose only what is worth
+   the user's review; if nothing is, say "no proposals". Do not accept your
+   own proposals; the user reviews them with `tasks review`.
+2. Log the exchange in the day's log, `claude_log/YYYY-MM-DD.md`, with
+   `tasks journal "<short title>" --wanted "<what was asked>" --done "<what
+   was done>" --tasks "<ids finished, pushed, blocked or proposed>"`. One
+   entry per exchange; the command writes the `## HH:MM` heading and the
+   `Wanted:`, `Done:` and `Tasks:` lines and creates the file if missing.
+
+## Task list
+
+- **At the start of a session**, run `tasks list --json` to see current work
+  and any open proposals.
+- **Before touching any board**, read
+  `~/Desktop/ORGANIZATION.md`, the map of every board,
+  checkout and runner on this machine; update it when a board, a cron line
+  or a checkout changes.
+- **When working autonomously**, loop: `tasks next --assignee claude --json`,
+  do the work, commit it on the current branch, then `tasks done <id> --note
+  "<what changed>"` or `tasks push <id> --by 1d --note "<why>"` or
+  `tasks block <id> --reason "<what you need>"`. Commit `.tasks/tasks.json`
+  and `claude_log/` together with the work. Stop when `next` exits non-zero
+  or your time budget is spent. Never push to a remote unless told to.
+- Never run `tasks done` on a proposal. If you carry one out before review,
+  record what was done and the commit with `tasks log <id> "<note>" --as
+  claude`; the user closes it with `[d]one` in `tasks review`.
+- Never run `tasks rm`. Never edit `.tasks/tasks.json` directly.
+
+## This repository
+
+It is the website https://www.basis-hunter.net, and it is public on GitHub.
+
+- **Pushing `master` publishes the site.** GitHub Pages builds it with the `github-pages` gem a
+  minute or two after the push. Push only when the user says to.
+- **Build it locally before pushing.** No Bundler or Ruby headers are installed here; a pure-Ruby
+  set of the github-pages gems lives in `~/.local/share/gem/ruby/3.2.0`. Build with every gem's
+  `lib` on the load path and look at the result, not only at the exit code:
+
+  ```bash
+  GEMS=~/.local/share/gem/ruby/3.2.0/gems
+  JEKYLL_NO_BUNDLER_REQUIRE=1 ruby $(for d in $GEMS/*/lib; do printf -- "-I %s " "$d"; done) \
+    $GEMS/jekyll-3.10.0/exe/jekyll build -s . -d /tmp/site --strict_front_matter
+  (cd /tmp/site && python3 -m http.server 4011 --bind 127.0.0.1)   # then screenshot with headless Firefox
+  ```
+
+- **Sass is Ruby Sass 3.7**: `@import` only, no `@use`, no `min()`/`max()`, no `:is()` or `@layer`.
+- **Every `.md` file in the repo becomes a page** on GitHub Pages unless it is listed under
+  `exclude:` in `_config.yml`. This file, `README.md` and `claude_log` are listed there.
+- **`claude_log/` is gitignored** because the repository is public: the logs stay on this machine.
+  Still write them (`tasks journal`); commit `.tasks/tasks.json` with the work, without the log.
+- **The Problems section is generated.** `_posts/*-potw-NN.md` and `assets/potw/` are written by
+  `python3 ~/Desktop/Prob_of_the_week/code/potw.py render --site .`; change a problem there, never
+  here. The layout is `_layouts/potw.html`, the styles `_sass/_potw.scss`, the pages
+  `problems/index.html` and `problems/weekly.html`.
+- **`archive/` is the January 2024 version of the site**, a static snapshot of what was live on
+  2026-11-29. It is not built from templates; leave it as it is.

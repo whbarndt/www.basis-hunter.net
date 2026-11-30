@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "next_id": 12,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Create the Formspree form and put its ID in _config.yml",
+      "description": "Purpose: The request form on the tutoring page cannot deliver a message until it has a real form to post to.\n\nAt a glance: Make a free form on formspree.io, switch off its reCAPTCHA, and paste the form's ID into the site's settings.\n\nDescription: At formspree.io create a form for the email address in _config.yml and confirm the email. In the form's settings turn off reCAPTCHA, which the page's own success message needs. Replace REPLACE_WITH_FORMSPREE_ID (formspree_id in _config.yml) with the form's ID, commit, and push master. Until then the form shows its email fallback. Afterwards send one real request through the live form and check that it arrives. README.md has the same steps.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 1,
+      "type": "chore",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:39-07:00",
+      "updated": "2026-11-29T22:28:39-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:39-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Read and edit the text on the Problems pages",
+      "description": "Purpose: The words on the new Problems pages are a first draft written by Claude in your voice, and they went live unread.\n\nAt a glance: Read three short passages on the site and change whatever does not sound like you.\n\nDescription: The passages: in problems/index.html the opening line and the Daily problems card, which is marked as planned; in problems/weekly.html the introduction and the How it works section, which says the problems are written by Claude, an AI model, and checked by a second solve (problems 1 to 3 were chosen by hand from textbooks, before that). Edit the HTML directly, or tell a Claude session what to change. Build locally before pushing; CLAUDE.md says how.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 1,
+      "type": "docs",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:39-07:00",
+      "updated": "2026-11-29T22:28:39-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:39-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Fill the two end dates in projects.md",
+      "description": "Purpose: Two entries on the projects page have no end date.\n\nAt a glance: Look up when two pieces of work ended and type the dates into the projects page.\n\nDescription: In projects.md find the two places marked with a TODO comment: the ARM snow hydrology role, and the ATUS project (give its end date or say it is still active). The comments are invisible on the site, so nothing looks broken meanwhile.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "docs",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-11-29T22:28:40-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:40-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Check the UO course numbers on the tutoring page",
+      "description": "Purpose: The course numbers on the tutoring subject cards were guessed.\n\nAt a glance: Compare the course numbers shown on the tutoring page with the University of Oregon catalogue and correct them.\n\nDescription: tutoring.html lists MATH 251 to 253 and CS 210 to 212 on its subject cards; both ranges were guesses made in September 2026. Correct any that are wrong.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "docs",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-11-29T22:28:40-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:40-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Check the photo captions on the home page",
+      "description": "Purpose: The captions under the home page's photos name places that were guessed from the photos' dates.\n\nAt a glance: Read the four captions under the photos on the home page and fix any that name the wrong place.\n\nDescription: The captions and alt texts are in _data/photos.yml. They went live as guessed.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "docs",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-11-29T22:28:40-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:40-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Add the projects worked on since January 2024",
+      "description": "Purpose: The projects page stops in January 2024.\n\nAt a glance: List what you have worked on since then, so that it can be written up on the projects page and the best of it featured on the home page.\n\nDescription: Bring a list of projects with dates, a sentence or two each, and links to any papers, posters, slides or repositories. A Claude session can then add them to projects.md in the existing format and choose candidates for _data/featured.yml (the home page shows four).",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "docs",
+      "scope": 2,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-11-29T22:28:40-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:40-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Add the classes taken and taught at UO",
+      "description": "Purpose: The site says nothing yet about your coursework and teaching at the University of Oregon.\n\nAt a glance: List the classes you have taken and taught since starting the PhD, so they can go on the site.\n\nDescription: Bring the course names and terms for classes taken, and for classes taught as a teaching assistant. A Claude session can add them where they fit: projects.md, or the credentials on the tutoring page.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "docs",
+      "scope": 2,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-11-29T22:28:40-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:40-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Update the CV PDF",
+      "description": "Purpose: The CV linked from the navigation is out of date: it still says Anchorage and GINA.\n\nAt a glance: Export your current CV as a PDF and put it in place of the old file.\n\nDescription: Replace assets/William_Hunter_Barndt_CV.pdf with the new file under the same name, so that every link keeps working, then commit and push master. The archived 2024 pages link to the same file.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "chore",
+      "scope": 0,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-11-29T22:28:40-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:40-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Add the Substack link once it exists",
+      "description": "Purpose: The footer's social links have no Substack entry yet.\n\nAt a glance: When the Substack exists, add its address to the site's list of social links.\n\nDescription: Add the URL to _data/social.yml, following the entries already there.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 3,
+      "type": "chore",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-11-29T22:28:40-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:40-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Offer online tutoring on the tutoring page when ready",
+      "description": "Purpose: The tutoring page says tutoring is in person only.\n\nAt a glance: When you are ready to tutor online, switch the page's Online line and add the choice to the request form.\n\nDescription: In tutoring.html flip the Online line and add a select option to the form.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 3,
+      "type": "feature",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-11-29T22:28:40-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:40-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Decide whether to show tutoring rates",
+      "description": "Purpose: The tutoring page has no prices.\n\nAt a glance: Decide whether your rates should be public; if so they go in a section above the questions and answers.\n\nDescription: If yes, say what to show and a Claude session can add a Rates section above the FAQ in tutoring.html.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 3,
+      "type": "decision",
+      "scope": 0,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-11-29T22:28:40-07:00",
+      "log": [
+        {
+          "at": "2026-11-29T22:28:40-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ Built with Jekyll and served by GitHub Pages from the `master` branch.
   `_data/photos.yml`. Full-resolution originals stay in `assets/pictures/`, which is gitignored
   and not built; put web-sized copies in `assets/img/`.
 - **Documents** (CV, papers, slides, posters): `assets/`.
-- **Open tasks**: `TODO.md`.
+- **Open tasks**: the task board in `.tasks/tasks.json` (run `tasks list` here).
 
 ## Local preview
 

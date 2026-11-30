@@ -11,8 +11,9 @@ vendor/
 Gemfile.lock
 **/.ruby-version
 
-# Local-only notes and tooling
+# Local-only notes and tooling (the repository is public; session logs stay on this machine)
 DNS.txt
+claude_log/
 
 # Full-resolution photo originals (web-sized copies live in assets/img/)
 assets/pictures/
