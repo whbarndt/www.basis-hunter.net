@@ -1,0 +1,161 @@
+// Problem of the Week: the problem pages and their index.
+// The markup inside .potw-sheet is written by Prob_of_the_week/code/potw.py (sheet_html).
+
+.potw__source {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.potw__back {
+  margin-top: var(--space-8);
+  font-size: var(--text-sm);
+}
+
+.eyebrow a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.potw-sheet {
+  > * + * {
+    margin-top: var(--space-4);
+  }
+
+  // The first part should not sit under a second rule right after the header.
+  ul ul,
+  ol ul,
+  ul ol,
+  ol ol {
+    margin-top: var(--space-1);
+  }
+
+  li > p + ul,
+  li > p + ol {
+    margin-top: var(--space-1);
+  }
+}
+
+.potw-downloads {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-subtle);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+// What the reader should find in a part, and a part's final result.
+.potw-check,
+.potw-answer {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: var(--text-sm);
+
+  &::before {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  > * + * {
+    margin-top: var(--space-2);
+  }
+}
+
+.potw-check::before {
+  content: "Check";
+}
+
+.potw-answer {
+  background: var(--bg-subtle);
+
+  &::before {
+    content: "Answer";
+  }
+}
+
+// Hints: closed until asked for, one at a time.
+.potw-sheet details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+
+  > summary {
+    padding: var(--space-2) var(--space-4);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-muted);
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+
+  &[open] > summary {
+    color: var(--text);
+  }
+
+  > * + * {
+    margin-top: var(--space-2);
+  }
+
+  > p {
+    padding: 0 var(--space-4) var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  // A part's three hints sit inside its "Hints" box.
+  details {
+    margin: 0 var(--space-3) var(--space-3);
+    background: var(--bg);
+  }
+}
+
+// Long equations scroll sideways on a phone instead of widening the page.
+.potw mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: var(--space-1);
+}
+
+.potw-archive {
+  padding-left: 0 !important;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  li + li {
+    margin-top: 0;
+  }
+}
+
+.potw-index .card h3 {
+  margin-top: 0;
+}
+
+.potw-index .card h3 a {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

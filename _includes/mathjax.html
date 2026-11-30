@@ -1,0 +1,23 @@
+{%- comment -%}
+MathJax 3, for the Problem of the Week pages only.
+
+Generated problems arrive as finished HTML with \( \) and \[ \] around the maths. The older
+hand-written ones are Markdown: kramdown turns $$...$$ into <script type="math/tex"> elements,
+which the pageReady hook below turns back into \( \) and \[ \] before MathJax typesets.
+{%- endcomment -%}
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+    startup: {
+      pageReady: function () {
+        document.querySelectorAll('script[type^="math/tex"]').forEach(function (s) {
+          var display = s.type.indexOf('mode=display') !== -1;
+          var text = document.createTextNode(display ? '\\[' + s.text + '\\]' : '\\(' + s.text + '\\)');
+          s.parentNode.replaceChild(text, s);
+        });
+        return MathJax.startup.defaultPageReady();
+      }
+    }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>

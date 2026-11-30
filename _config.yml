@@ -33,6 +33,8 @@ formspree_id: REPLACE_WITH_FORMSPREE_ID
 
 # Primary navigation (the brand wordmark links home).
 nav:
+  - title: Problem of the Week
+    url: /problem-of-the-week/
   - title: Projects
     url: /projects/
   - title: Tutoring
@@ -47,6 +49,9 @@ kramdown:
   input: GFM
   auto_ids: true
 permalink: pretty
+# The Problem of the Week is dated the Monday it is for and may be published the
+# night before; without this Jekyll would leave a post dated tomorrow out.
+future: true
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
@@ -56,6 +61,7 @@ sass:
 exclude:
   - README.md
   - TODO.md
+  - claude_log
   - assets/pictures
   - Gemfile
   - Gemfile.lock
