@@ -43,12 +43,18 @@
       "last_done": null,
       "tags": [],
       "created": "2026-11-29T22:28:39-07:00",
-      "updated": "2026-11-29T22:28:39-07:00",
+      "updated": "2026-11-29T23:44:06-07:00",
       "log": [
         {
           "at": "2026-11-29T22:28:39-07:00",
           "by": "claude",
           "event": "created"
+        },
+        {
+          "at": "2026-11-29T23:44:06-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "2026-11-29: one more passage to read, added late that evening: the home page's 'Problems to try' section (index.html), its one-line introduction and the Daily problems card. The Daily problems page (problems/daily.html) and the hub's second card are drafts too."
         }
       ]
     },
