@@ -80,6 +80,44 @@ permalink: /
   </div>
 </section>
 
+<section class="container section" id="problems">
+  <div class="section__header">
+    <p class="eyebrow">Practice</p>
+    <h2>Problems to try</h2>
+    <p>A longer physics problem every week and a short one every day, each with its answer. They are all on the <a href="{{ '/problems/' | relative_url }}">problems page</a>.</p>
+  </div>
+  <div class="card-grid card-grid--pairs">
+    {%- assign problem = site.categories.potw | first %}
+    {%- if problem %}
+    <article class="card">
+      <p class="meta">Problem of the Week &middot; #{{ problem.potw.number }}</p>
+      <div class="card__body">
+        <h3>{{ problem.title }}</h3>
+        {%- if problem.description %}
+        <p>{{ problem.description }}</p>
+        {%- endif %}
+      </div>
+      <div class="cluster">
+        <a class="btn btn--ghost" href="{{ problem.url | relative_url }}">Open the problem</a>
+        {%- if problem.potw.worksheet %}
+        <a class="btn btn--ghost" href="{{ problem.potw.worksheet | relative_url }}">Worksheet (PDF)</a>
+        {%- endif %}
+      </div>
+    </article>
+    {%- endif %}
+    <article class="card">
+      <p class="meta">Every day</p>
+      <div class="card__body">
+        <h3>Daily problems</h3>
+        <p>A few minutes each: a derivative, an integral, an expansion, an estimate. The answer is a click away.</p>
+      </div>
+      <div class="cluster">
+        <a class="btn btn--ghost" href="{{ '/problems/daily/' | relative_url }}">Today's problem</a>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section class="container section" id="tutoring">
   <div class="callout callout--split">
     <div>
