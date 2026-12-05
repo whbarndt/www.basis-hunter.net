@@ -35,6 +35,8 @@ formspree_id: REPLACE_WITH_FORMSPREE_ID
 nav:
   - title: Problems
     url: /problems/
+  - title: Writers
+    url: /writers/
   - title: Projects
     url: /projects/
   - title: Tutoring
