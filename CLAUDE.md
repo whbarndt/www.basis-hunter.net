@@ -47,12 +47,15 @@ Writers page, and the rest of the dossier stays private.
    TYPE is one of bug, feature, refactor, docs, test, chore, research,
    decision. N is how much code changes, 0 (none: admin, a decision, a run)
    to 10 (a large feature that reworks much of the codebase).
-   DESC, for every task you create (`add` or `propose`), has three
+   DESC, for every task you create (`add` or `propose`), has four
    labelled sections separated by blank lines, each a short paragraph:
    `Purpose:` why the task exists, one sentence. `At a glance:` what will
    be done, written for someone who has never seen the project.
-   `Description:` what to do, enough to act on cold. Pass it as one
-   double-quoted argument with real newlines.
+   `Description:` what to do, enough to act on cold. `Done when:` one to
+   three results that can be checked (a command and what it shows, a
+   number, a file), not effort or opinion; for research, the question
+   answered, where "no" and "cannot tell from this" are answers too. Pass
+   it as one double-quoted argument with real newlines.
    Check `tasks list --all --json` first so none of them is already on the
    board. If the task at the start of the exchange was completed, run
    `tasks done <id> --as claude --note "<what changed>"`, make the primary
@@ -74,6 +77,13 @@ Writers page, and the rest of the dossier stays private.
   `~/Desktop/ORGANIZATION.md`, the map of every board,
   checkout and runner on this machine; update it when a board, a cron line
   or a checkout changes.
+- **Know what done means before you start a task:** its `Done when:`. If it
+  has none, write it first, from the description, with `tasks log <id>
+  "Done when: ..." --as claude`. Run `tasks done` only when every part
+  holds, with the evidence for each in the note (the command and its
+  result, the file, the number). If a part cannot be met, `push` or `block`
+  the task saying which; never loosen it to fit the work. If it turns out
+  to be the wrong test, log the new one and why before finishing.
 - **When working autonomously**, loop: `tasks next --assignee claude --json`,
   do the work, commit it on the current branch, then `tasks done <id> --note
   "<what changed>"` or `tasks push <id> --by 1d --note "<why>"` or
