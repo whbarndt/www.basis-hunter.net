@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_id": 14,
+  "next_id": 15,
   "tasks": [
     {
       "id": 1,
@@ -339,6 +339,31 @@
       "log": [
         {
           "at": "2026-12-05T15:05:58-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Add a tab for the projects made with Claude, next to Projects",
+      "description": "Purpose: the user wants their side projects made with Claude (the Jordan Peterson idea map, Scale, What Note Comes Next) together under their own tab, beside Projects (the user, 2026-12-20).\n\nAt a glance: a new item in the site's top menu opens a page listing those projects, each with a short description and a link to its pages, which are copied into the site as they are.\n\nDescription: add a nav entry in _config.yml next to Projects and a page that lists the projects; the tab's name and every line of text are drafted by Claude and approved by the user before anything is pushed. Bring the pages in the way the draft branch draft/scale-music-pages does (scripts/sync_side_projects.sh copies each project's finished static pages byte for byte); that branch, waiting since 2026-12-05, holds Scale and What Note Comes Next and would be merged into this. The Jordan Peterson pages come from that project (its task #5). Build locally with the commands in CLAUDE.md and look at it in headless Firefox at phone and desktop width. Push only when the user says.\n\nDone when: (1) the local build shows the tab in the menu and its page lists each project with a working link, at phone and desktop width (screenshots); (2) the user has approved the tab's name and text; (3) after the user says to push, https://www.basis-hunter.net shows the tab.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "proposed",
+      "priority": 2,
+      "type": "feature",
+      "scope": 3,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-12-20T16:01:39-07:00",
+      "updated": "2026-12-20T16:01:39-07:00",
+      "log": [
+        {
+          "at": "2026-12-20T16:01:39-07:00",
           "by": "claude",
           "event": "created"
         }
