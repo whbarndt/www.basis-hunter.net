@@ -163,8 +163,18 @@
     }
   }
 
-  .news-topic h3 {
-    break-after: avoid;
+  // A topic stays whole in one column. One that is alone in its group fills
+  // both, under its heading.
+  .news-topic {
+    break-inside: avoid;
+
+    &:only-child {
+      break-inside: auto;
+    }
+
+    &:only-child h3 {
+      column-span: all;
+    }
   }
 
   .news-earlier {
