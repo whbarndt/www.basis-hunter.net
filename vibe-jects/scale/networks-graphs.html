@@ -1,0 +1,1613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scale-free networks and growth · Scale</title>
+<meta name="description" content="The scale-free network debate under three definitions, and the growth mechanisms (preferential attachment, fitness, copying, duplication–divergence, optimization, latent geometry) that all fit the degree tail: each claim with its exponent convention, range in decades, fit method, grade on the benchmark ladder and the report's verification marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: Networks, information and language, Scale-free networks and growth subpage. Built only from tokens in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+
+  /* hero */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 { max-width: 22ch; font-size: clamp(2.1rem, 4.6vw, 3.3rem); }
+  .figs.tight .v { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+  .hero-figs { grid-template-columns: minmax(0, 1fr); }
+  .hero-figs > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+
+  /* growth simulation */
+  .sim { display: grid; gap: var(--s-4); border-top: 3px solid var(--stat); }
+  .sim-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: baseline; justify-content: space-between; }
+  .sim-head .row { gap: var(--s-2); }
+  .sim h2 { font-size: var(--t-lg); font-weight: 600; }
+  .sim .intro { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .sim .ctl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .sim .ctl[hidden] { display: none; }
+  .sim .ctl label, .sim .ctl .lab { font-weight: 600; }
+  .sim output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; font-size: var(--t-sm); }
+  .sim .ctl .seg, .sim .ctl .presets { grid-column: 2 / -1; justify-self: start; }
+  @media (max-width: 520px) { .sim .ctl { grid-template-columns: minmax(0, 1fr) auto; } .sim .ctl label, .sim .ctl .lab, .sim .ctl .seg, .sim .ctl .presets { grid-column: 1 / -1; } }
+  .presets { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); }
+  .presets button { font: 600 var(--t-xs)/1.2 var(--f-ui); color: var(--ink-2); background: var(--paper-3); border: 1px solid var(--rule); border-radius: 999px; padding: 0.35rem 0.6rem; cursor: pointer; }
+  .presets button:hover { border-color: var(--ink-3); color: var(--ink); }
+  .presets button .num { color: var(--ink); }
+  .sim svg { display: block; width: 100%; height: auto; background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); align-items: center; }
+  .key .sw { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+  .key .sw--dot { width: 9px; height: 9px; border-radius: 50%; background: var(--stat); margin-right: 6px; }
+  .key .sw--ref { background: repeating-linear-gradient(90deg, var(--math) 0 6px, transparent 6px 9px); }
+  .key .sw--hub { background: var(--bad); width: 3px; height: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stats > div { display: grid; gap: 2px; border-top: 2px solid var(--rule); padding-top: var(--s-2); min-width: 0; }
+  .stats .s-hub { border-color: var(--bad); }
+  .stats .s-fit { border-color: var(--stat); }
+  .stats b { font-family: var(--f-mono); color: var(--ink); font-weight: 500; font-size: var(--t-sm); overflow-wrap: anywhere; }
+  .sim .read { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink); line-height: 1.5; min-height: 7.5em; }
+  .sim .read b { font-weight: 600; }
+  .fine { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; }
+  .caveat { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: var(--s-3) var(--s-4); border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--t-sm); line-height: 1.5; display: grid; gap: var(--s-2); }
+  .caveat .eyebrow { color: var(--warn); }
+  .caveat ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-1); }
+
+  /* markers carried over from the report */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px;
+        border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; margin-inline: 0.1em; }
+  .mk--none { border-color: color-mix(in srgb, var(--ink) 30%, transparent); color: var(--ink); background: var(--paper-3); white-space: normal; line-height: 1.25; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; white-space: normal; line-height: 1.25; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; white-space: normal; line-height: 1.25; }
+  .mk--rev { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: transparent; border-style: dashed; white-space: normal; line-height: 1.25; }
+  .mk--ver { border-color: color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); background: transparent; border-style: dashed; white-space: normal; line-height: 1.25; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); white-space: normal; line-height: 1.25; }
+  .mk--inf { border-color: var(--ink-3); color: var(--ink-2); background: transparent; border-style: dotted; white-space: normal; line-height: 1.25; }
+  .legend li .mk, .legend li .cat { margin: 0; }
+  .legend.wide li { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  .legend.rungs li { grid-template-columns: 6.4rem minmax(0, 1fr); }
+
+  /* presentation categories, from the report's website notes */
+  .cat { display: inline-block; font: 600 0.68rem/1.3 var(--f-ui); letter-spacing: 0.02em; padding: 0.2rem 0.42rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-3); }
+  .cat[data-c="safe"] { color: var(--stat); background: var(--stat-soft); border-color: color-mix(in srgb, var(--stat) 40%, transparent); }
+  .cat[data-c="caveat"] { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+  .cat[data-c="caution"] { color: var(--bad); background: transparent; border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+  .cat[data-c="excl"] { border-style: dashed; border-color: var(--ink-3); }
+  .gq { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .gq b { color: var(--ink); }
+
+  /* headline strip, "does not show" line, "not power laws" box */
+  .hl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--stat); border-bottom: 1px solid var(--rule); margin-block: var(--s-4); font-size: var(--t-sm); line-height: 1.45; }
+  .hl > div { padding: var(--s-3) var(--s-3) var(--s-3) 0; min-width: 0; display: grid; gap: var(--s-1); align-content: start; }
+  .hl > div + div { padding-left: var(--s-3); border-left: 1px solid var(--rule); }
+  .hl .k { font: 600 var(--t-xs)/1.2 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  @media (max-width: 760px) { .hl { grid-template-columns: minmax(0, 1fr); } .hl > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
+  .dns { border-left: 3px solid var(--warn); padding: var(--s-2) 0 var(--s-2) var(--s-4); max-width: var(--measure); font-size: var(--t-sm); line-height: 1.5; margin-top: var(--s-4); }
+  .dns b:first-child { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--warn); margin-right: 0.35rem; }
+  .notpl { border: 1px dashed var(--ink-3); border-radius: var(--radius); padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-3); max-width: 52rem; margin-top: var(--s-5); font-size: var(--t-sm); line-height: 1.5; }
+  .notpl ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); }
+
+  /* tables */
+  .table-wrap table { min-width: 640px; }
+  .t-mid table { min-width: 780px; }
+  .t-wide table { min-width: 980px; }
+  .t-xwide table { min-width: 1480px; }
+  .t-narrow table { min-width: 0; }
+  td.n, th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+  table .lead { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .count { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .sc td:first-child { font-family: var(--f-mono); color: var(--ink-3); white-space: nowrap; }
+  .sc td:nth-child(2) { min-width: 11rem; }
+  .sc td:nth-child(3) { min-width: 7.5rem; }
+  .sc td:nth-child(4), .sc td:nth-child(5), .sc td:nth-child(6) { min-width: 9.5rem; }
+  .sc td:nth-child(7), .sc td:nth-child(8), .sc td:nth-child(9) { min-width: 8.5rem; }
+  .sc td:nth-child(10) { min-width: 7rem; }
+  .sc tr.grp td { background: var(--paper-2); font-family: var(--f-ui); font-weight: 600; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  .gr td:first-child { min-width: 12rem; }
+  .gr td:nth-child(2) { min-width: 7rem; }
+  .cor td:first-child { font-family: var(--f-mono); color: var(--ink-3); min-width: 0; }
+  .cor td { min-width: 12rem; }
+  .gaps td:first-child { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); min-width: 12rem; }
+  .gaps td { min-width: 10rem; }
+  .yes { color: var(--stat); font-weight: 600; }
+  .no { color: var(--bad); font-weight: 600; }
+
+  /* Broido–Clauset category diagram */
+  .venn { display: grid; gap: var(--s-3); max-width: 46rem; margin-top: var(--s-5); }
+  .venn svg { display: block; width: 100%; height: auto; background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); }
+
+  /* prose blocks */
+  .eq { font-family: var(--f-display); font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-style: italic; padding: var(--s-1) 0; overflow-wrap: anywhere; }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+  h3.sub .cat { vertical-align: 0.2em; margin-left: 0.3rem; }
+  h2 .cat { vertical-align: 0.55em; margin-left: 0.3rem; letter-spacing: 0.02em; }
+  .prose h3 + p, .prose h3 + ul { margin-top: var(--s-3); }
+  .card.side { display: grid; gap: var(--s-3); align-content: start; }
+  .side h4 { font: 700 var(--t-sm)/1.3 var(--f-ui); }
+  .side .who { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); font-weight: 600; }
+  .side ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); font-size: var(--t-sm); line-height: 1.5; }
+  .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .side blockquote { margin: 0; padding-left: var(--s-3); border-left: 2px solid var(--rule); font-style: italic; font-size: var(--t-sm); line-height: 1.5; }
+  .block { margin-top: var(--s-5); }
+  .grid-sides { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); margin-top: var(--s-4); }
+
+  /* facts and sources */
+  .sources a { word-break: break-word; }
+  .src-group { column-span: all; font: 700 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); list-style: none; margin: var(--s-4) 0 var(--s-2) -1.2em; }
+  .src-group:first-child { margin-top: 0; }
+  .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-4); margin-top: var(--s-5); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="networks" data-page="Scale-free networks and growth"></header>
+
+<main id="main">
+<!-- HERO -->
+<section class="wrap hero hero--stat" aria-labelledby="page-title">
+<div class="hero-grid">
+<div class="stack">
+<span class="eyebrow">Networks, information and language · Scale-free networks and growth</span>
+<h1 id="page-title">Whether networks are scale-free depends on the definition, and no degree distribution identifies the process that <em>grew</em> it</h1>
+<p class="lede">Two domains from the Networks, information and language report: the scale-free debate, and the growth mechanisms proposed to explain heavy-tailed degrees. Under a pure-power-law test, scale-free networks are rare; under a regular-variation test, they are common; as heavy tails, they are nearly universal. Every growth model makes the degree exponent tunable, so the report credits a mechanism only where something other than the degree distribution was measured, and singles out four such tests.</p>
+<p class="small muted ui">Part of the <a href="networks.html">Networks, information and language</a> section, which holds the full master claim table and the cross-cutting synthesis. Zipf's law, citations and information-theoretic origins are on <a href="networks-language.html">Language, citations and information</a>; the Internet, the web and human dynamics, including traceroute sampling, are on <a href="networks-behaviour.html">the Internet and behaviour page</a>. Content from the research report <i>Networks information and language scaling laws</i>.</p>
+<div class="figs tight hero-figs" role="list">
+<div role="listitem"><span class="v">4% of 928</span><span class="k">Network datasets in Broido and Clauset's “Strongest” category, a pure-power-law test (definition (i) below). In the same published analysis, 49% are “Not Scale Free” and the log-normal is favoured over the power law in 48% of datasets against 12%. The categories are nested, so the percentages do not add up to 100.</span></div>
+<div role="listitem"><span class="v">49%</span><span class="k">Of undirected networks, among 115 KONECT networks with at least 1,000 nodes, have a regularly varying degree tail with all three of Voitalov et al.'s estimators giving ξ̂ &gt; 1/4 (PDF γ &lt; 5): definition (ii). No source in the research session quantified how often these estimators return the same verdict on log-normal samples of network size.</span></div>
+<div role="listitem"><span class="v">0 of 47</span><span class="k">Temporal KONECT networks whose measured attachment kernel is exactly linear: 70% are sublinear and 30% superlinear (Kunegis et al., log-regression on one aggregated window, without fitness or aging). “The kernel is linear” is rung X in most systems and D in some.</span></div>
+</div>
+</div>
+
+<div class="panel sim" aria-labelledby="sim-h">
+<div class="sim-head">
+<h2 id="sim-h">Only a linear kernel gives a power law in the limit, but a finite network blurs the edge</h2>
+<span class="row"><span class="chip chip--stat">In-site simulation</span><span class="chip chip--warn">Illustration, not data</span></span>
+</div>
+<p class="intro">Grow a network one node at a time. Each new node makes m = 2 links to distinct existing nodes, chosen with probability proportional to k<sup>δ</sup>, where k is degree and δ the attachment-kernel exponent. Below δ = 1 the tail bends down, at δ = 1 it follows a power law, and above 1 the limit is the report's “condensed state”, in which one node collects the links, though for δ = 1.15 and m = 2 the report puts it at N ~ 10¹⁷. Then switch to the hidden-variable model, which neither grows nor reinforces anything, and get a similar tail from a different cause.</p>
+<div class="ctl">
+<span class="lab" id="mode-l">Model</span>
+<div class="seg" id="sim-mode" role="group" aria-labelledby="mode-l">
+<button type="button" data-m="pa" aria-pressed="true">Degree reinforcement, k<sup>δ</sup></button>
+<button type="button" data-m="hv" aria-pressed="false">Hidden variable, no growth</button>
+</div>
+</div>
+<div class="ctl" id="ctl-d">
+<label for="sim-d">Kernel exponent δ</label>
+<input type="range" id="sim-d" min="0.5" max="1.6" step="0.05" value="1">
+<output id="sim-d-out" for="sim-d">1.00</output>
+</div>
+<div class="ctl" id="ctl-pre">
+<span class="lab" id="pre-l">Measured kernels</span>
+<div class="presets" id="sim-pre" role="group" aria-labelledby="pre-l">
+<button type="button" data-d="0.6">LinkedIn <span class="num">0.6</span></button>
+<button type="button" data-d="0.85">social, 0.8–0.9 <span class="num">0.85</span></button>
+<button type="button" data-d="1">Flickr, Delicious <span class="num">1.0</span></button>
+<button type="button" data-d="1.15">Krapivsky–Krioukov example <span class="num">1.15</span></button>
+<button type="button" data-d="1.25">citations, patents <span class="num">≈1.25</span></button>
+</div>
+</div>
+<div class="ctl" id="ctl-h" hidden>
+<label for="sim-gh">Exponent of ρ(h)</label>
+<input type="range" id="sim-gh" min="2.1" max="3.5" step="0.05" value="2.5">
+<output id="sim-h-out" for="sim-gh">2.50</output>
+</div>
+<div class="ctl">
+<span class="lab" id="n-l">Nodes N</span>
+<div class="seg" id="sim-n" role="group" aria-labelledby="n-l">
+<button type="button" data-n="1000" aria-pressed="false">1,000</button>
+<button type="button" data-n="3000" aria-pressed="false">3,000</button>
+<button type="button" data-n="10000" aria-pressed="true">10,000</button>
+</div>
+</div>
+<div class="ctl">
+<span class="lab">Random seed</span>
+<span class="row"><button type="button" class="btn btn--ghost" id="sim-seed">Grow again with a new seed</button><output id="sim-seed-out">seed 1</output></span>
+</div>
+<svg id="sim-svg" viewBox="0 0 560 330" role="img" aria-labelledby="sim-svg-t">
+<title id="sim-svg-t">Degree distribution of the simulated network on logarithmic axes, with a reference curve</title>
+</svg>
+<div class="key" aria-hidden="true">
+<span><span class="sw sw--dot"></span>simulated degree distribution, logarithmic bins</span>
+<span id="key-ref"><span class="sw sw--ref"></span>exact linear-kernel form for m = 2 (Bollobás et al.)</span>
+<span><span class="sw sw--hub"></span>largest degree</span>
+</div>
+<div class="stats" id="sim-stats" aria-hidden="true"></div>
+<p class="read" id="sim-read" aria-live="polite">The simulation needs JavaScript. The results it illustrates are set out in the sections below.</p>
+<div class="caveat">
+<span class="eyebrow">What this picture cannot show</span>
+<ul>
+<li>That any real network grew this way. The report's researchers infer that a finite degree distribution “cannot pin the kernel exponent to better than about ±0.2. Only temporal kernel measurement can” <span class="mk mk--inf">researchers' inference</span>; the measured kernels behind the preset buttons are <a href="#attachment">set out below</a>, with their confounds.</li>
+<li>Real growth adds fitness, aging, triadic closure, edge deletion and time-varying rules. Ignoring fitness inflates an estimated kernel and ignoring aging deflates it, so the presets are rough positions, not settings that reproduce those networks.</li>
+<li>The exactness of 3 at δ = 1 is a theorem about a re-specified model over a sliver of degrees, graded <span class="gq"><b>A (model)</b></span>; in nature the exponent is rung <span class="grade" data-g="E">E</span>. The hidden-variable tail is inherited from ρ(h), so it says nothing about where ρ(h) comes from.</li>
+<li>The fitted γ̂ values use the continuous maximum-likelihood (Hill) form on integer degrees, which the report notes is biased at small x<sub>min</sub>. They are read-outs of this picture, not a CSN test with goodness of fit and likelihood ratios.</li>
+</ul>
+</div>
+<p class="fine"><span class="mk mk--ih">in-site</span> From the report: the kernel Π ∝ k<sup>δ</sup> and its three regimes (asymptotically linear for a pure power law; sublinear giving a stretched exponential; superlinear giving a condensed state), Krapivsky and Krioukov's δ = 1.15 with m = 2, the measured kernel values on the buttons, and Bollobás et al.'s in-degree fraction α<sub>m</sub>(d) = 2m(m+1)/[(d+m)(d+m+1)(d+m+2)], drawn here at total degree k = d + m because each node of their model sends m links <span class="mk mk--ih">in-site conversion</span>. The “social, 0.8–0.9” button is set to the midpoint 0.85. Illustrative and not from the report: the three-node seed graph, distinct targets for each new node (a simple graph), the binning, and the hidden-variable set-up. That set-up draws h from a Pareto density ρ(h) ∝ h<sup>−γ<sub>h</sub></sup>, makes 2N link attempts whose endpoints are chosen in proportion to h (a connection kernel ∝ hh′), and discards self-loops and repeated pairs; the report states that with such a kernel the degree exponent equals that of ρ(h) (Boguñá–Pastor-Satorras <span class="mk mk--dag">†</span>). Runs are seeded and repeatable. Fitting a real degree sequence by maximum likelihood is taught on <a href="foundations-fitting.html#distributions">Fitting and testing</a>; the kernel classification is derived on <a href="foundations-mechanisms.html#growth">Mechanisms</a>.</p>
+<noscript><p class="fine">The simulation needs JavaScript. The page's text and tables do not.</p></noscript>
+</div>
+</div>
+
+<nav class="toc" aria-label="On this page">
+<a href="#markers">Markers and grades</a><a href="#conventions">Conventions</a><a href="#scale-free">The scale-free debate</a><a href="#definitions">Three definitions</a><a href="#broido-clauset">Broido and Clauset</a><a href="#replies">Replies</a><a href="#biological">Biological networks</a><a href="#attention">Social and attention networks</a><a href="#finite-size">Finite size</a><a href="#buys">What γ &lt; 3 buys</a><a href="#growth">Growth mechanisms</a><a href="#attachment">Attachment kernels</a><a href="#fitness">Fitness</a><a href="#duplication">Copying and duplication</a><a href="#optimization">Optimization</a><a href="#geometry">Latent geometry</a><a href="#densification">Densification</a><a href="#identifiability">Identifiability</a><a href="#process-tests">Process-level tests</a><a href="#scorecard">Scorecard</a><a href="#popular">Popular claims</a><a href="#corrections">Corrections</a><a href="#open">Open questions</a><a href="#facts">Facts</a><a href="#sources">Sources</a>
+</nav>
+</section>
+
+<!-- MARKERS -->
+<section class="wrap sec" id="markers" aria-labelledby="markers-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">How to read this page</span><p class="note">Grades, exponent conventions and verification marks are copied from the report. None is raised.</p><p class="note">The ladder comes from the reports behind <a href="physics.html#grades">Physics of scaling</a>; the fitting standard is on <a href="foundations-fitting.html#checklists">Fitting and testing</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="markers-h">Each claim carries a ladder rung, an exponent convention, a definition of “scale-free” and the report's verification marks</h2>
+<p>For each area the report sets out the laws, the evidence (data, decades, fit method), whether the proposed mechanisms are descriptive, constraint-level or causal, the claims that survive, and what would change each grade. About 150 claims were graded across the whole report; this page carries rows 1–38 of its master table.</p>
+</div>
+<div class="two">
+<div class="card">
+<span class="eyebrow">Verification marks, carried over unchanged</span>
+<ul class="legend wide" style="margin-top: var(--s-4)">
+<li><span><span class="mk mk--dag">†</span></span><span><b>Dagger.</b> “A standard source whose full text was not opened in the research session, so its numbers come from abstracts, secondary sources or memory.”</span></li>
+<li><span><span class="mk mk--unv">unverified</span></span><span><b>[unverified].</b> “From background knowledge or an unopened source.”</span></li>
+<li><span><span class="mk mk--unv">extraction</span></span><span>The report's warning that a number came from an automated table extraction or a fetch tool, “verify before quoting”. Used for the Broido–Clauset Super-Weak share and per-domain rows, and for a few kernel values.</span></li>
+<li><span><span class="mk mk--ih">derived</span></span><span><b>[derived].</b> “Arithmetic by the researchers, the coordinator or the writer from cited numbers. Where the coordinator checked it, this is stated.”</span></li>
+<li><span><span class="mk mk--inf">writer's inference</span></span><span><b>Writer's inference.</b> “A conclusion drawn in this synthesis and not stated by any source.” The report also labels some conclusions “the researchers' inference”; that label is kept as printed.</span></li>
+<li><span><span class="mk mk--pre">preprint</span></span><span><b>Peer-review status</b> “is given for every 2024–2026 item.” Peer-reviewed recent items carry <span class="mk mk--rev">peer-reviewed</span>; preprints carry this label.</span></li>
+<li><span><span class="mk mk--ver">verify</span></span><span>“Any arXiv identifier dated after mid-2026 (2606.xxxxx and later) is flagged, because the notes confirmed its content only through a fetch, sometimes of a secondary summary.” None of this page's own sources has such an identifier.</span></li>
+<li><span><span class="mk mk--none">Unflagged in report</span></span><span>The report attaches no mark. It does not say that unmarked values were checked against their sources, so this page does not call them checked. The label is used on fact cards only.</span></li>
+<li><span><span class="mk mk--ih">in-site</span></span><span>The simulation or arithmetic made for this page. It illustrates a sourced point and is not evidence for it.</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)"><b>Currency.</b> “The growth-mechanism notes did not search the literature after about September 2025; the latest item they found is Lee 2025 (arXiv:2509.12135), and January–September 2026 was not searched.” Statements below that no study was found are statements about that search.</p>
+</div>
+<div class="card">
+<span class="eyebrow">The series benchmark ladder</span>
+<ul class="legend rungs" style="margin-top: var(--s-4)">
+<li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more asymptotic decades; two or more exponents tied by a relation; corrections fitted; convergence across microscopically different systems.</span></li>
+<li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation.</b> Multiple signatures <i>or</i> a parameter-free universal number; class assignment explained microscopically.</span></li>
+<li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established, class or mechanism contested.</b> A power law or collapse over about 1–3 decades; mechanism disputed.</span></li>
+<li><span><span class="grade" data-g="D">D</span></span><span><b>Effective or pre-asymptotic.</b> Reproducible, but known to differ from any asymptotic value.</span></li>
+<li><span><span class="grade" data-g="E">E</span></span><span><b>Non-universal or tunable.</b> The exponent varies continuously with system, drive, method or preparation.</span></li>
+<li><span><span class="grade" data-g="R">R</span></span><span><b>Empirical regression or descriptive law.</b> No claim to asymptotic universality; usually least squares on log–log axes with limited model comparison.</span></li>
+<li><span><span class="grade" data-g="X">X</span></span><span><b>Violated or refuted.</b> The claim as stated fails a test.</span></li>
+<li><span><span class="gq"><b>A (model)</b></span></span><span>Marks “an exact result inside a model, such as BA's γ = 3”. Of it and “A (theorem)”, the report says: “Neither label says anything about whether nature satisfies the assumptions.”</span></li>
+<li><span><span class="gq"><b>X (model)</b></span></span><span>Marks “a model whose claimed power law was disproved mathematically (the Fabrikant–Koutsoupias–Papadimitriou (FKP) model)”.</span></li>
+<li><span><span class="gq"><b>Null</b></span></span><span>Marks “a model whose role is to be beaten”. None on this page; used for random typing on <a href="networks-language.html">the language page</a>.</span></li>
+<li><span><span class="gq"><b>Not on ladder</b></span></span><span>Marks “claims that are not exponents: bounds, rank correlations and indices”. None of this page's rows; definition (iii) below, heavy tails, is “off the ladder” in the report's table of definitions.</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)">The ladder “ranks claims by how many independent kinds of evidence they combine. Range matters, but it is neither necessary nor sufficient.” Intermediate grades in the research notes (“B–C”, “R/C−”, “C-candidate”) were re-mapped to canonical rungs: the Garlaschelli–Loffredo GDP test, “B–C” in the notes, is <span class="grade" data-g="C">C</span> <span class="gq">(upper)</span>, because “its evidence has the structure of rung B, an independently measured driver predicting several observables, but it comes from one system.” Some rows carry a verdict instead of a rung, such as “Holds under definition (i)” or “Unresolved; C at most”; they are printed as the report gives them. Grades exact only inside a model are written as plain labels, never as a solid rung-A chip.</p>
+</div>
+</div>
+
+<div class="two block" id="conventions">
+<div class="card">
+<span class="eyebrow">Exponent conventions: density, cumulative, tail index and kernel</span>
+<ul class="legend wide" style="margin-top: var(--s-4)">
+<li><span><b>pdf γ</b></span><span>The density exponent in p(k) ∝ k<sup>−γ</sup>. All values on this page are PDF unless labelled “CCDF”.</span></li>
+<li><span><b>ccdf</b></span><span>The complementary cumulative P(K ≥ k) ∝ k<sup>−(γ−1)</sup>, one less than the density exponent.</span></li>
+<li><span><b>ξ</b></span><span>The extreme-value (tail) index, ξ = 1/(γ − 1). Voitalov et al.'s ξ &gt; 1/4 is γ &lt; 5; ξ &gt; 1/2 is γ &lt; 3.</span></li>
+<li><span><b>Letters</b></span><span>Broido and Clauset write α for the PDF exponent. Serafino et al. write γ for the CCDF exponent and λ = γ + 1 for the PDF exponent, so their γ<sub>c</sub> is converted here by adding one <span class="mk mk--ih">derived</span>.</span></li>
+<li><span><b>Kernel</b></span><span>The attachment kernel Π(k) ∝ k<sup>δ</sup> is a different exponent: the rate at which a node of degree k gains links. The master table writes it α, Kunegis et al. β, Leskovec et al. τ and Krapivsky and Krioukov δ; this page uses δ in the simulation and keeps each author's letter beside their numbers. A linear kernel is exponent 1.</span></li>
+<li><span><b>reg</b></span><span>A regression exponent, such as densification's E ∝ N<sup>a</sup>, not a distribution exponent.</span></li>
+<li><span><b>Discrete</b></span><span>Degrees are integers. The CSN discrete maximum-likelihood fit uses Hurwitz-zeta normalization; “the continuous approximation is biased at small x<sub>min</sub>.” Broido and Clauset used discrete forms.</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)">In the report's words, “much of the apparent disagreement in this domain is convention, not data.”</p>
+</div>
+<div class="stack">
+<div class="card">
+<span class="eyebrow">CSN-grade rigour with dependent data</span>
+<p class="small" style="margin-top: var(--s-3)">The Clauset–Shalizi–Newman (CSN) protocol is a maximum-likelihood exponent, x<sub>min</sub> chosen by Kolmogorov–Smirnov (KS) distance, a bootstrap goodness-of-fit p-value, and likelihood-ratio (Vuong) tests against log-normal, stretched-exponential and truncated alternatives. It assumes independent draws, and “almost no dataset in this domain meets the independence assumption”: degrees sum to twice the edge count and are coupled through the graph. Correlated samples make tests reject too often; at 10⁹ observations any goodness-of-fit test rejects any simple model (Common Crawl's in-degree gives p = 0). <strong>“So a p-value in this domain is interpretable only with its effective sample size.”</strong> The informative quantities are the likelihood-ratio comparison, the stability of the exponent across x<sub>min</sub> and data subsets, and predictions outside the distribution. The protocol is taught on <a href="foundations-fitting.html#distributions">Fitting and testing</a>.</p>
+</div>
+<div class="card" id="categories">
+<span class="eyebrow">How each claim is presented, from the report's website notes</span>
+<ul class="legend wide" style="margin-top: var(--s-4)">
+<li><span><span class="cat" data-c="safe">Headline</span></span><span>Stated with its convention, decades, observable and method, and called a “power law over the observed range” or a “regularity”. Here: heavy-tailed degree distributions as a near-universal fact; densification; GDP predicting World Trade Web structure.</span></li>
+<li><span><span class="cat" data-c="caveat">Caveat required</span></span><span>Carries a “what this does not show” line. Here: cumulative advantage (kernel rarely linear); hyperbolic geometry; protein-interaction and metabolic “scale-free” (bait bias, projection).</span></li>
+<li><span><span class="cat" data-c="caution">Cautionary example</span></span><span>Used “to teach definitions, sampling, mixtures and thresholds”. Here: “scale-free networks are everywhere”; FKP; duplication–divergence in yeast; Barabási–Albert's γ = 3 as a universal value.</span></li>
+<li><span><span class="cat" data-c="excl">Not a power law</span></span><span>Appears only in a “heavy-tailed but not power-law” box. Here: the Facebook degree distribution (curved).</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)">The website notes name claims, not table rows; matching them to rows of the scorecard is this page's reading. The Internet's Achilles' heel and router-level power laws, also cautionary examples, are on <a href="networks-behaviour.html">the Internet and behaviour page</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCALE-FREE DEBATE: DEFINITIONS -->
+<section class="wrap sec" id="scale-free" aria-labelledby="sf-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">The scale-free debate</span><p class="note">Scorecard rows 1–17. Every percentage below is attached to one study and one definition.</p><p class="note">The recommended wording is “heavy-tailed networks, sometimes scale-free”.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="sf-h">Scale-free networks are rare, common or nearly universal, depending on which of three definitions is adopted</h2>
+<p>The report calls the debate “mostly definitional, with one real statistical core”. Broido and Clauset's pure-power-law protocol finds scale-free networks rare; Voitalov et al.'s regular-variation estimators find them common; Serafino et al.'s finite-size scaling finds 27% strongly scale-free over less than one decade of network size. All three agree on the ordering by domain. The statistical core is that “degree sequences are dependent, finite and discrete, so i.i.d. goodness-of-fit tests over-reject at moderate size and reject everything at 10⁹ nodes.”</p>
+</div>
+
+<h3 class="sub" id="definitions" style="margin-top: 0">Three definitions produce three verdicts</h3>
+<div class="table-wrap t-wide">
+<table>
+<thead><tr><th>Definition</th><th>Null to beat</th><th>What the data must show</th><th>Typical verdict</th><th>Ladder reading</th></tr></thead>
+<tbody>
+<tr><td class="lead">(i) Pure power law above x<sub>min</sub> (CSN; Broido–Clauset)</td><td>Log-normal, stretched exponential, cutoff</td><td>Goodness-of-fit p ≥ 0.1 <strong>and</strong> likelihood-ratio preference <strong>and</strong> 2 &lt; α &lt; 3</td><td>Rare (4% Strongest)</td><td>A claim of <span class="grade" data-g="C">C</span>; most networks fail even that, so their exponents are <span class="grade" data-g="R">R</span> or <span class="grade" data-g="E">E</span></td></tr>
+<tr><td class="lead">(ii) Regularly varying tail (Voitalov)</td><td>ξ ≤ 0 (light tails)</td><td>Consistent ξ̂ &gt; 1/4 from three estimators</td><td>Common (49% of undirected networks)</td><td>“Heavy tail with an index” established; the index is <span class="grade" data-g="E">E</span></td></tr>
+<tr><td class="lead">(iii) Heavy-tailed, including the log-normal</td><td>Exponential, Poisson</td><td>Subexponential tail</td><td>Nearly universal</td><td>Not an exponent claim; off the ladder</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Copied from the report's table. Each of the three is a coherent question with a different answer: in the report's later summary, Broido and Clauset ask whether a pure power law is preferred, Voitalov whether the tail is regularly varying, and Holme whether the tail is heavy.</p>
+
+<div class="prose block">
+<p><strong>Definition (ii) is weaker than (i) but still excludes the log-normal asymptotically</strong>, because a log-normal is in the Gumbel domain with ξ = 0, so the conflict is partly real. At finite n, though, Hill-type estimators applied to log-normal samples return ξ̂ &gt; 0, because the log-normal's local log–log slope drifts only logarithmically. Voitalov's three-estimator consensus and the ξ &gt; 1/4 cut partly guard against this <span class="mk mk--ih">derived: standard extreme-value caveat</span>. <strong>No source in the research session quantified the false-positive rate of these estimators on log-normal samples of network size.</strong> The report calls that missing power analysis “the single most important open question in the debate”.</p>
+<p><strong>The statistical issues pull in opposite directions.</strong> Dependence among degrees inflates KS rejection, which biases Broido and Clauset's “Weakest” criterion toward “not scale-free”. The low power of power-law-against-log-normal likelihood-ratio tests at n<sub>tail</sub> ≈ 50–500 biases “Super-Weak” toward “inconclusive”. At very large N every goodness-of-fit test rejects any tiny departure. Cirkovic, Wang and Cline have since shown that Hill and Pickands estimators applied to degrees are asymptotically normal “with the same variance as the iid case” under Norros–Reittu and Chung–Lu models with regularly varying weights, which partly answers the dependence objection for that model class (<a href="https://arxiv.org/abs/2410.22703">Cirkovic et al. 2024</a> <span class="mk mk--pre">arXiv preprint; no journal recorded; no real-network application</span>).</p>
+</div>
+<div class="callout callout--stat block"><p class="small"><strong>Definition (iii) is the robust fact.</strong> “The robust fact is heavy-tailed heterogeneity, and that is not an exponent claim.” The report's website notes list heavy-tailed degree distributions “as a near-universal fact” among its safe headlines <span class="cat" data-c="safe">Headline</span>, and its fact-check gives the defensible wording: “heavy-tailed degree distributions are nearly everywhere; demonstrably pure power laws are rare”.</p></div>
+</div>
+</div>
+</section>
+
+<!-- BROIDO AND CLAUSET -->
+<section class="wrap sec" id="broido-clauset" aria-labelledby="bc-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Definition (i)</span><p class="note">α is Broido and Clauset's PDF exponent, fitted by discrete maximum likelihood with k<sub>min</sub> chosen by KS minimization.</p><p class="note">Published numbers only; the arXiv numbers differ and are listed separately.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="bc-h">Under a pure-power-law test, 4% of 928 datasets are “Strongest” and 49% “Not Scale Free”, but the sharper result is that the log-normal does at least as well in 88%</h2>
+<p>The categories are nested, so the headline percentages cannot be added, and “4% strongly scale-free” is a conjunction of five requirements, two of them definitional.</p>
+</div>
+<div class="prose">
+<p><strong>The published paper analyses 928 network datasets from the Index of Complex Networks (ICON).</strong> Simplifying them produced 18,448 simple graphs. Of these, 14,415 were excluded as too sparse and 371 as too dense (“about 80.4% of derived simple graphs”), leaving <strong>3,662 simple graphs, about 3.9 per dataset</strong>. Each simple graph was fitted with a discrete power law by maximum likelihood, with k<sub>min</sub> chosen by KS minimization. The fit was “not rejected” at a bootstrap p ≥ 0.1, and Vuong tests compared it with exponential, log-normal, stretched-exponential and power-law-with-cutoff alternatives (<a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019</a>).</p>
+<p>The evidence categories apply to <em>the fraction of a dataset's simple graphs</em> that pass each test. The definitions were extracted by automated reading, and the report says to verify them against the methods section <span class="mk mk--unv">extraction; verify</span>:</p>
+</div>
+<div class="table-wrap t-narrow block" style="max-width: 46rem">
+<table>
+<thead><tr><th>Category</th><th>Definition (fraction of the dataset's simple graphs)</th><th class="n">Share of datasets</th></tr></thead>
+<tbody>
+<tr><td class="lead">Super-Weak</td><td>For at least 50%, no alternative is favoured over the power law</td><td class="n">46% <span class="mk mk--unv">extraction</span></td></tr>
+<tr><td class="lead">Weakest</td><td>For at least 50%, the power law is not rejected (p ≥ 0.1)</td><td class="n">29%</td></tr>
+<tr><td class="lead">Weak</td><td>Weakest, plus n<sub>tail</sub> ≥ 50</td><td class="n">19%</td></tr>
+<tr><td class="lead">Strong</td><td>Weak and Super-Weak, plus 2 &lt; α̂ &lt; 3 (PDF) for at least 50%</td><td class="n">10%</td></tr>
+<tr><td class="lead">Strongest</td><td>Strong for at least 90%, and Super-Weak for at least 95%</td><td class="n">4%</td></tr>
+<tr><td class="lead">Not Scale Free</td><td>Neither Super-Weak nor Weakest</td><td class="n">49%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The headline shares are verbatim: “fully 49% of networks fall into the Not Scale Free category”; “The Weakest and Weak categories account for only 29 and 19% of networks, respectively”; “Only 10 and 4% of network data sets can be classified as belonging to the Strong or Strongest categories” (<a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019</a>). The Super-Weak 46% comes from the automated extraction, not a verbatim quotation.</p>
+
+<figure class="venn">
+<svg viewBox="0 0 640 330" role="img" aria-labelledby="venn-t venn-d">
+<title id="venn-t">Broido and Clauset's evidence categories as two overlapping sets with a nested chain</title>
+<desc id="venn-d">A box of 928 datasets holds two overlapping sets, Super-Weak (46 percent, from an automated extraction) and Weakest (29 percent), whose overlap is 24 percent. Inside Weakest sits Weak (19 percent); inside the part of Weak that also lies in Super-Weak sits Strong (10 percent), and inside Strong sits Strongest (4 percent). The 49 percent outside both sets is Not Scale Free.</desc>
+<rect x="10" y="30" width="620" height="290" rx="6" style="fill: var(--paper-2); stroke: var(--rule)"/>
+<text x="18" y="22" font-size="12" font-weight="600" style="fill: var(--ink)">928 published datasets</text>
+<circle cx="250" cy="175" r="125" style="fill: var(--math-soft); stroke: var(--math)" fill-opacity="0.75" stroke-width="1.5"/>
+<circle cx="400" cy="175" r="115" style="fill: var(--stat-soft); stroke: var(--stat)" fill-opacity="0.6" stroke-width="1.5"/>
+<ellipse cx="385" cy="185" rx="75" ry="70" fill="none" style="stroke: var(--stat)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<ellipse cx="342" cy="190" rx="26" ry="40" fill="none" style="stroke: var(--ink)" stroke-width="1.6"/>
+<circle cx="342" cy="203" r="12" style="fill: var(--warn)" fill-opacity="0.85"/>
+<text x="165" y="170" font-size="13" font-weight="600" text-anchor="middle" style="fill: var(--math)">Super-Weak</text>
+<text x="165" y="187" font-size="12" text-anchor="middle" style="fill: var(--math)">46% (extraction)</text>
+<text x="472" y="98" font-size="13" font-weight="600" text-anchor="middle" style="fill: var(--stat)">Weakest</text>
+<text x="472" y="114" font-size="12" text-anchor="middle" style="fill: var(--stat)">29%</text>
+<text x="420" y="232" font-size="12" font-weight="600" text-anchor="middle" style="fill: var(--stat)">Weak 19%</text>
+<line x1="330" y1="58" x2="330" y2="100" style="stroke: var(--ink-2)" stroke-width="1"/>
+<text x="330" y="52" font-size="12" text-anchor="middle" style="fill: var(--ink)">overlap 24% (derived)</text>
+<line x1="324" y1="226" x2="262" y2="290" style="stroke: var(--ink-2)" stroke-width="1"/>
+<text x="258" y="303" font-size="12" font-weight="600" text-anchor="end" style="fill: var(--ink)">Strong 10%</text>
+<line x1="350" y1="212" x2="432" y2="290" style="stroke: var(--ink-2)" stroke-width="1"/>
+<text x="436" y="303" font-size="12" font-weight="600" style="fill: var(--warn)">Strongest 4%</text>
+<text x="22" y="300" font-size="12" font-weight="600" style="fill: var(--bad)">Not Scale Free 49%</text>
+<text x="22" y="314" font-size="11" style="fill: var(--ink-2)">outside both sets</text>
+</svg>
+<figcaption class="fine"><span><b class="ui">Figure.</b> The structure the report says a website figure should show: “two overlapping sets with a nested chain inside one of them”. Strongest ⊂ Strong ⊂ Weak ⊂ Weakest is a chain; Super-Weak is a parallel criterion that contains Strong and overlaps Weakest without containing it. Areas are not to scale. The overlap of 24% is the report's arithmetic and depends on the extracted 46%.</span></figcaption>
+</figure>
+
+<div class="prose block">
+<p><strong>The numbers are consistent with each other if the extracted Super-Weak share is right.</strong> Not Scale Free is the complement of (Super-Weak ∪ Weakest), so that union is 51%. Then Super-Weak ∩ Weakest = 46 + 29 − 51 = <strong>24%</strong> <span class="mk mk--ih">derived</span>, which comfortably contains Strong (10%), as the definitions require. The nested reading is forced by the published numbers: if 29%, 19% and 10% were exclusive bands, the cumulative Weakest share would be at least 58%, more than the 51% the union can hold <span class="mk mk--ih">derived</span>.</p>
+<h3>Three other published results carry more information than the tiers</h3>
+<ul>
+<li><strong>Log-normal against power law.</strong> “The log-normal was favoured over the power law in 48% of datasets and the power law over the log-normal in 12%”, leaving about 40% inconclusive.</li>
+<li><strong>Cutoffs.</strong> A majority, 56%, favoured the power law with cutoff, “indicating that finite-size effects may be common”.</li>
+<li><strong>Exponents.</strong> Median estimated exponents are “concentrated around α = 2, but with a long right-tail such that 32% of data sets exhibit α ≥ 3”, and only 39% have median α in [2, 3].</li>
+</ul>
+<p><strong>The least definition-laden number is the Vuong comparison.</strong> The log-normal is at least as good as the power law in 88% of datasets (48 + 40). “That is weaker than ‘the tail is not a power law’. It says the data cannot tell a pure power-law tail from a log-normal in most networks.” “4% strongly scale-free”, by contrast, is a conjunction of five requirements, two of which are definitional: the 2 &lt; α &lt; 3 window and the 90%-of-simplifications rule.</p>
+<p><strong>By domain</strong> <span class="mk mk--unv">automated extraction; verify before quoting</span>: biological networks were 63% Not Scale Free with 6% Strongest, “primarily metabolic networks”; social networks 50% Not Scale Free with 0% Strong or Strongest, “at best weakly scale free”; technological networks only 8% Not Scale Free and 90% Super-Weak, with CAIDA Autonomous System (AS) graphs among the strongest. The report's verify list adds the biological rows' 33% Super-Weak and 19% Weakest.</p>
+</div>
+
+<h3 class="sub">Published and preprint numbers must be kept apart</h3>
+<div class="table-wrap t-mid">
+<table>
+<thead><tr><th>Source</th><th>Datasets</th><th>Simple graphs</th><th>Shares quoted</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td class="lead"><a href="https://www.nature.com/articles/s41467-019-08746-5">Published, <i>Nat. Commun.</i> 2019</a></td><td class="n">928</td><td class="n">3,662</td><td>49% Not Scale Free (so 51% show some evidence); 4% Strongest; Super-Weak 46% <span class="mk mk--unv">extraction</span></td><td>Cite these</td></tr>
+<tr><td class="lead"><a href="https://ar5iv.labs.arxiv.org/html/1801.03400">arXiv:1801.03400</a></td><td class="n">927</td><td class="n">4,477</td><td>After removing “7376 extremely sparse and 12,146 extremely dense graphs”; v1 abstract: “only 4% exhibiting the strongest-possible evidence … and 52% exhibiting the weakest-possible evidence”</td><td>Preprint figures, not the published ones</td></tr>
+<tr><td class="lead"><a href="https://www.nature.com/articles/s41467-019-09038-8">Holme 2019 commentary</a></td><td class="n">927</td><td>—</td><td>“57%” meeting “some” criterion, following the preprint</td><td>Do not cite</td></tr>
+<tr><td class="lead"><a href="https://www.quantamagazine.org/scant-evidence-of-power-laws-found-in-real-world-networks-20180215/">Quanta 2018</a></td><td>—</td><td>—</td><td>“4%” strongest but “67%” failing to show evidence</td><td>Do not cite the 67%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">“Neither 57% nor 67% matches the published 49% Not Scale Free, and neither should be cited.” The circulating “52% super-weak” is “neither the published Super-Weak share (46%, extraction) nor a published number at all”; the 52% is the preprint's figure for weakest-possible evidence, whose published analogue is 51%.</p>
+<p class="dns"><b>What this does not show</b>That scale-free networks are rare under every definition, or that the log-normal is the true tail. The result is “a statement about pure power laws only”, and in most networks the data cannot separate the two forms. Its grade in the master table is the verdict “Holds under definition (i)”.</p>
+</div>
+</div>
+</section>
+
+<!-- REPLIES -->
+<section class="wrap sec" id="replies" aria-labelledby="rep-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Each side in its own words</span><p class="note">Three peer-reviewed re-analyses, one blog post and one commentary. The report records no reply from Broido and Clauset to them.</p><p class="note">Serafino's γ<sub>c</sub> is a CCDF exponent; add one for PDF.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="rep-h">Re-analyses under other definitions find scale-free networks common, hidden by finite size or “ubiquitous”, and each answer depends on its estimator</h2>
+<p>Voitalov et al. change the definition, Serafino et al. add a second observable, and Artico et al. change the test. Barabási's reply is a blog post. Holme's commentary gives the reading the report calls fairest.</p>
+</div>
+
+<div class="grid-sides">
+<div class="card side">
+<span class="who">Broido &amp; Clauset 2019 · <i>Nat. Commun.</i></span>
+<h4>Scale-free networks are rare under a pure-power-law test</h4>
+<blockquote>“fully 49% of networks fall into the Not Scale Free category”</blockquote>
+<ul>
+<li>Social networks are “at best weakly scale free”.</li>
+<li>Cutoffs favoured in 56%, “indicating that finite-size effects may be common”.</li>
+</ul>
+<p class="small muted"><a href="https://www.nature.com/articles/s41467-019-08746-5">Nature</a>. No reply from the authors to the critiques below is recorded in the report.</p>
+</div>
+<div class="card side">
+<span class="who">Voitalov, van der Hoorn, van der Hofstad &amp; Krioukov 2019 · PRR</span>
+<h4>Common, under regular variation</h4>
+<blockquote>Scale-free networks are “definitely not as rare as one would conclude based on the popular but unrealistic assumption that real-world data comes from power laws of pristine purity.”</blockquote>
+<ul>
+<li>The CCDF is ℓ(k) k<sup>−(γ−1)</sup> with ℓ slowly varying, which “allows the distribution to deviate from a pure power law arbitrarily but without affecting the power-law tail exponent”.</li>
+<li>Hill, moments and kernel estimators, the number of order statistics chosen by double bootstrap; all three “proven to be statistically consistent”, though consistency gives no guarantee “for any finite n”.</li>
+</ul>
+<p class="small muted"><a href="https://arxiv.org/abs/1811.02071">arXiv:1811.02071</a>; PRR 1:033034.</p>
+</div>
+<div class="card side">
+<span class="who">Serafino et al. 2021 · PNAS</span>
+<h4>True scale-free structure hidden by finite size</h4>
+<ul>
+<li>Adds the debate's only second observable: how the cutoff moves with network size.</li>
+<li>Their own caveat: “An intrinsic limitation of any rescaling method applied to network data is the impossibility to consider system sizes spanning orders of magnitude.”</li>
+</ul>
+<p class="small muted"><a href="https://arxiv.org/pdf/1905.09512">arXiv:1905.09512</a>; PNAS 118:e2013825118 (full text returned HTTP 403 in the session).</p>
+</div>
+<div class="card side">
+<span class="who">Artico, Smolyarenko, Vinciotti &amp; Wit 2020 · <i>Proc. R. Soc. A</i></span>
+<h4>The test, not the data, is at fault</h4>
+<blockquote>“the empirical degree distribution is a dependent sample of degrees”; “power-law networks seem empirically ubiquitous”</blockquote>
+<p class="small muted"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/">PMC</a>.</p>
+</div>
+<div class="card side">
+<span class="who">Barabási 2018 · blog post, not peer-reviewed</span>
+<h4>The tiers are “made-up criteria”</h4>
+<ul>
+<li>Theory predicts non-pure forms: small-degree saturation, sublinear cutoffs, fitness-induced logarithmic corrections.</li>
+<li>Blind test: only 62% of synthetic preferential-attachment networks reached “Weak”, 0% reached “Strongest”, and 51% of Erdős–Rényi graphs were classed “Weak”. These are the blog's numbers and were not independently verified.</li>
+</ul>
+<p class="small muted"><a href="https://uploads-ssl.webflow.com/58bcae2c9d6c401e73a26fed/5aa01d3e24eebb000199a0a2_loveisallyouneed.pdf">Blog PDF</a>.</p>
+</div>
+<div class="card side">
+<span class="who">Holme 2019 · commentary, <i>Nat. Commun.</i></span>
+<h4>Heaviness matters more than form</h4>
+<ul>
+<li>Scale-freeness is “only well-defined in the infinite-size limit”, and the zero-threshold epidemic result holds only for infinite networks.</li>
+<li>“knowledge of whether or not a distribution is heavy-tailed is far more important than whether it can be fit using a power law”</li>
+</ul>
+<p class="small muted"><a href="https://www.nature.com/articles/s41467-019-09038-8">Nature</a>. Its “927 networks” and “57%” follow the preprint.</p>
+</div>
+</div>
+
+<h3 class="sub">Voitalov et al.: 49% of undirected networks are power-law under regular variation</h3>
+<div class="prose">
+<p>Their classes: <em>not power-law</em> if any estimator gives ξ ≤ 0; <em>hardly power-law</em> if all ξ &gt; 0 but some ξ ≤ 1/4 (γ ≥ 5); <em>power-law</em> if all ξ &gt; 1/4 (γ &lt; 5); and <em>divergent second moment</em> if all ξ &gt; 1/2 (γ &lt; 3). On 115 KONECT networks with at least 1,000 nodes, <strong>49% of undirected networks are power-law and 29% have a divergent second moment</strong>. For directed networks, 24% are power-law in both in- and out-degree, and 82% in at least one; for bipartite networks the corresponding figures are 35% and 74% (<a href="https://arxiv.org/abs/1811.02071">Voitalov et al. 2019</a>).</p>
+</div>
+<p class="dns"><b>What this does not show</b>That the tails are pure power laws, or that a log-normal tail would be classed “not power-law” at network size. The master table grades the result “Heavy tail established; index <span class="grade" data-g="E">E</span>”: the estimators are consistent, but their log-normal false-positive rate is unquantified.</p>
+
+<h3 class="sub" id="serafino">Serafino et al.: 27% strongly scale-free, from a collapse over 0.6 decade of network size</h3>
+<div class="prose">
+<p>They take about 200 networks from ICON and KONECT (185 after deduplication), draw random induced subgraphs at N/4, N/2, 3N/4 and N, and score the collapse of P(k, N) = k<sup>−γ<sub>c</sub></sup> f(k N<sup>d</sup>) by a reduced-χ²-like statistic S. Networks with S ≤ 1 (and a second score Z ≤ 1) are strongly scale-free (SSF), those with S ≤ 3 weakly scale-free (WSF), and the rest not scale-free (NSF).</p>
+</div>
+<div class="table-wrap t-narrow block" style="max-width: 36rem">
+<table>
+<thead><tr><th>Domain</th><th class="n">n</th><th class="n">SSF</th><th class="n">WSF</th><th class="n">NSF</th></tr></thead>
+<tbody>
+<tr><td class="lead">Biological</td><td class="n">30</td><td class="n">40%</td><td class="n">30%</td><td class="n">30%</td></tr>
+<tr><td class="lead">Computer</td><td class="n">13</td><td class="n">39%</td><td class="n">38%</td><td class="n">23%</td></tr>
+<tr><td class="lead">Hyperlink</td><td class="n">14</td><td class="n">22%</td><td class="n">21%</td><td class="n">57%</td></tr>
+<tr><td class="lead">Infrastructure</td><td class="n">12</td><td class="n">0%</td><td class="n">17%</td><td class="n">83%</td></tr>
+<tr><td class="lead">Social</td><td class="n">39</td><td class="n">13%</td><td class="n">18%</td><td class="n">69%</td></tr>
+<tr><td class="lead">Affiliation</td><td class="n">8</td><td class="n">63%</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="lead">Annotation</td><td class="n">38</td><td class="n">21%</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="lead">Authorship</td><td class="n">15</td><td class="n">27%</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="lead">Citation</td><td class="n">5</td><td class="n">40%</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="lead">Text</td><td class="n">11</td><td class="n">55%</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="lead">Total</td><td class="n">185</td><td class="n">27%</td><td class="n">23%</td><td class="n">50%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The report first listed five domains totalling 108 networks and flagged that the table did not add up. Its correction of 5 Dec 2026, read from the paper's Table I (arXiv:1905.09512), restores the five categories the extraction omitted (77 networks <span class="mk mk--ih">derived</span>): the ten rows sum to 185, and the totals of 27%, 23% and 50% are right. For the five restored categories the report gives the strongly scale-free share only, so their WSF and NSF cells are left blank.</p>
+<div class="prose block">
+<p><strong>Converted exponents</strong>, from Serafino's CCDF γ<sub>c</sub> to PDF γ <span class="mk mk--ih">derived</span>: human protein–protein interaction (PPI) network 1.331 → 2.33; AS Internet 1.047 → 2.05; word adjacency 1.193 → 2.19; computer-science coauthorship 2.595 → 3.60.</p>
+<p><strong>The range is the weakness.</strong> N/4 to N is <strong>0.6 decade</strong> of network size <span class="mk mk--ih">derived: log₁₀ 4</span>; physics collapses at rung B typically span two or more decades. The reported cutoff scaling, d ≈ −1/(γ<sub>c</sub> + 1), i.e. k<sub>c</sub> ~ N<sup>1/λ</sup> in PDF terms, also differs from the natural cutoff N<sup>1/(λ−1)</sup> expected for uncorrelated sampling, a discrepancy “unexplained in what could be read” <span class="mk mk--ih">derived; verify against the paper</span>. A log-normal whose apparent cutoff also moves under random node thinning is not excluded. The report grades the method “C at best”, and the master-table row <span class="grade" data-g="C">C</span> <span class="gq">(weak)</span>: “Second observable, but N spans 0.6 dec”.</p>
+</div>
+
+<h3 class="sub">Artico et al.: about 64% of testable networks are consistent with a power law</h3>
+<div class="prose">
+<p>They weight the KS statistic for uniform sensitivity across degrees, treat the degree sequence as a dependent sample, and use the de Solla Price model as a flexible null. On 4,482 degree sequences from the Broido–Clauset corpus, about <strong>64% of testable networks</strong> are consistent with a power law at 80% or better power (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/">Artico et al. 2020</a>). The report's caveat: “Non-rejection is not confirmation, and the null was the Price model alone.” Grade <span class="grade" data-g="C">C</span> <span class="gq">(a candidate; the notes' “C-candidate” re-mapped)</span>.</p>
+</div>
+
+<h3 class="sub">Where the report lands</h3>
+<div class="prose">
+<p><strong>On Barabási's blind test:</strong> if the blog's numbers are correct, “they show that the tiers are conservative and have low power against finite scale-free models. That undermines ‘rare’ as a statement about generative mechanisms. It does not undermine it as a statement about pure power-law tails.” <strong>On Holme:</strong> his framing “is the fairest summary”. <strong>On the whole debate:</strong> the report's fact-check marks “scale-free networks are rare” as “Definition-dependent. Say which definition.”</p>
+<p>A result both sides share, which the report calls the most robust of the debate, is the ordering by domain, set out <a href="#attention">below</a>. Since 2021 no decisive corpus-wide adjudication has appeared, and none using the CSN plus Voitalov protocols on Netzschleuder or ICON was found.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BIOLOGICAL NETWORKS -->
+<section class="wrap sec" id="biological" aria-labelledby="bio-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Biological networks</span><p class="note">Scorecard rows 7–10. γ is the PDF degree exponent.</p><p class="note">Connectome degree and strength distributions are on <a href="brain-morphology.html#connectomes">Neuron and brain shape</a>; molecular networks on <a href="life-physiology.html#molecular">Physiological rhythms and molecules</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="bio-h">Biological degree distributions are heavy-tailed but not identifiably scale-free, and the tail can be an artefact of how interactomes are assembled <span class="cat" data-c="caveat">Caveat required</span></h2>
+<p>The founding claims were least-squares fits to log–log histograms over one to two decades with no alternatives. The modern evidence adds bait bias, subsampling and projection.</p>
+</div>
+<div class="prose">
+<p><strong>The founding fits.</strong> Jeong et al. reported in- and out-degree γ ≈ 2.2 for metabolic networks of 43 organisms (<a href="https://doi.org/10.1038/35036627">Jeong et al. 2000</a> <span class="mk mk--dag">†</span>), and γ ≈ 2.4 with an exponential cutoff near k ≈ 20 for yeast PPI (<a href="https://doi.org/10.1038/35075138">Jeong et al. 2001</a> <span class="mk mk--dag">†</span>). Both exponent values are <span class="mk mk--unv">unverified</span>. A cutoff at 20 leaves about 1.3 decades of scaling in degree <span class="mk mk--ih">derived</span>, which fails Stumpf and Porter's rule of thumb: “A candidate power law should exhibit an approximately linear relationship on a log-log plot over at least two orders of magnitude in both the x and y axes”, a rule that “rules out many data sets, including just about all biological networks” (<a href="https://www.math.ucla.edu/~mason/papers/critical.pdf">Stumpf &amp; Porter 2012</a>). Khanin and Wit found that most published biological networks failed power-law fits; the exact count is <span class="mk mk--unv">unverified</span> because PubMed rate-limited the session (<a href="https://www.liebertpub.com/doi/10.1089/cmb.2006.13.810">Khanin &amp; Wit 2006</a> <span class="mk mk--dag">†</span>).</p>
+<p><strong>Bait bias.</strong> In IntAct, the aggregated network passes a power-law test (p = 0.35), but only about 29% of individual studies do. Bait usage (α = 3.13) and publications per gene (α = 2.53) are themselves power-law distributed; bait usage correlates with degree (r = 0.57); and correcting the bait–prey asymmetry turns 9 of 27 power-law studies non-power-law (<a href="https://elifesciences.org/articles/99951">Blumenthal et al. 2024</a>). Observed degree is roughly true degree times study effort, and study effort is itself power-law distributed.</p>
+<p><strong>Subsampling and projection.</strong> Subsampling networks with Poisson or exponential degree distributions at 2005 interactome coverage produces apparent power laws (<a href="https://doi.org/10.1038/nbt1116">Han et al. 2005</a>). Random subnets of scale-free networks are not scale-free (<a href="https://www.pnas.org/doi/10.1073/pnas.0501179102">Stumpf, Wiuf &amp; May 2005</a>). Across 14,936 biochemical network projections, “no more than a few … are any more than super-weakly scale-free” (<a href="https://www.nature.com/articles/s41598-021-85903-1">Smith, Kim &amp; Walker 2021</a>). Metabolic “scale-freeness” depends on projection and on how currency metabolites are handled.</p>
+<p><strong>On the other side</strong>, Serafino et al. find 40% of 30 biological networks strongly scale-free, with a human PPI PDF γ of 2.33 <span class="mk mk--ih">derived</span>, and Voitalov's estimators place PPI γ in (2, 3].</p>
+</div>
+<div class="table-wrap t-narrow gr block" style="max-width: 56rem">
+<table>
+<thead><tr><th>Claim</th><th>Grade</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td class="lead">Metabolic networks scale-free, γ ≈ 2.2 (Jeong 2000)</td><td><span class="grade" data-g="R">R</span> <span class="gq">(exponent</span> <span class="grade" data-g="E">E</span><span class="gq">)</span></td><td>Construction-dependent exponent; projection-dependent; essentially none of 14,936 projections in Smith 2021</td></tr>
+<tr><td class="lead">Yeast PPI scale-free with cutoff, γ ≈ 2.4 (Jeong 2001)</td><td><span class="grade" data-g="R">R</span></td><td>Fails the two-decade rule; bait bias manufactures tails</td></tr>
+<tr><td class="lead">Modern PPI scale-free</td><td><span class="gq">Unresolved;</span> <span class="grade" data-g="C">C</span> <span class="gq">at most</span></td><td>Aggregate passes (p = 0.35); 29% of studies do; bait α = 3.13</td></tr>
+<tr><td class="lead">Biochemical networks scale-free (Smith 2021)</td><td><span class="grade" data-g="X">X</span></td><td>“No more than a few … more than super-weakly scale-free”</td></tr>
+</tbody>
+</table>
+</div>
+<p class="dns"><b>What this does not show</b>That cells lack hubs or heavy-tailed connectivity. “The defensible claim is ‘heavy-tailed’.” A biological degree distribution “is a property of an assay and an aggregation protocol before it is a property of a cell.”</p>
+</div>
+</div>
+</section>
+
+<!-- SOCIAL, TECHNOLOGICAL, ATTENTION -->
+<section class="wrap sec" id="attention" aria-labelledby="att-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Social, technological and informational</span><p class="note">Scorecard rows 11–17.</p><p class="note">The AS Internet, the web graph and citations each have their own treatment on <a href="networks-behaviour.html">the Internet and behaviour page</a> and <a href="networks-language.html">the language and citations page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="att-h">Directed, attention-driven in-degrees are the best candidates and reciprocal social networks the worst, the pattern both sides agree on</h2>
+<p>The report calls the domain pattern “the most robust result of the whole debate, because Broido–Clauset and Serafino agree on it despite opposite headline framings.”</p>
+</div>
+<div class="prose">
+<p><strong>Directed, attention-like in-degree networks</strong> (web in-links, citations, followers, AS customer cones) are the best candidates: cumulative advantage acts on attention, and in-degree is not bounded by cost. <strong>Undirected, reciprocal social networks</strong> are the worst: maintaining ties costs time, and platforms impose caps.</p>
+<ul>
+<li><strong>Facebook.</strong> With 721 million active users, 68.7 billion edges, a median degree of 99 and a 5,000-friend cap, the degree distribution shows “substantial curvature”, and “strict power-law models are inappropriate for Facebook's degree distribution” (<a href="https://arxiv.org/abs/1111.4503">Ugander et al. 2011</a>). Grade <span class="grade" data-g="X">X</span>.</li>
+<li><strong>Twitter followers.</strong> 41.7 million users and 1.47 billion edges, fitted graphically with “exponent of 2.276” “up to x = 10^5”; the convention is ambiguous between CCDF and PDF <span class="mk mk--unv">convention to verify</span>. Above that, users have “many more followers than the power-law distribution predicts” (<a href="https://www.ambuehler.ethz.ch/CDstore/www2010/www/p591.pdf">Kwak et al. 2010</a>). No maximum likelihood, goodness of fit or alternatives were used; the master table gives about 5 decades and grade <span class="grade" data-g="R">R</span>. A tail that rises <em>above</em> the power law is the signature of a second population (celebrity import or platform recommendation), not of a finite-size cutoff.</li>
+<li><strong>Coauthorship.</strong> In Serafino's data, PDF γ ≈ 3.6 <span class="mk mk--ih">derived</span>, outside the “anomalous” 2 &lt; γ &lt; 3 window. Grade <span class="grade" data-g="E">E</span>.</li>
+<li><strong>Social networks as a class.</strong> Broido and Clauset: 0% Strong; Serafino: 69% not scale-free. “Social networks scale-free” is <span class="grade" data-g="X">X</span>.</li>
+</ul>
+</div>
+<div class="notpl">
+<span class="eyebrow">Heavy-tailed but not a power law</span>
+<ul>
+<li><strong>Facebook friendship degree</strong> (721 million users, 68.7 billion edges): curved, with a 5,000-friend cap; the authors reject strict power-law models. The report's website notes list it under “exclude as power laws”.</li>
+</ul>
+</div>
+
+<h3 class="sub" id="recent">Recent work reframes the question rather than settling it</h3>
+<div class="prose">
+<ul>
+<li><strong>Beyond degree.</strong> The degree–degree distance η, the ratio of the larger to the smaller endpoint degree of a link, favours a power law in 37.5% of 32 networks, against 16.7% for degree (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7334507">Zhou, Meng &amp; Stanley 2020</a>). These percentages do not map onto whole numbers of 32 networks, so they may be computed over a larger set of distributions <span class="mk mk--unv">verify</span>. A follow-up proves that “every network with a power-law distribution of k also has a power-law distribution of η, but not vice versa” (<a href="https://arxiv.org/abs/2310.08110">Zhou et al. 2023</a> <span class="mk mk--rev">peer-reviewed, <i>Chaos, Solitons &amp; Fractals</i></span>; author list not captured). Grade <span class="grade" data-g="R">R</span>.</li>
+<li><strong>A mechanism without growth.</strong> Lynn, Holmes and Palmer obtain scale-free structure “without growth through network self-organization”, with γ = 1 + 1/p for preferential-attachment fraction p (<a href="https://academic.oup.com/pnasnexus/article/3/7/pgae236/7693351">Lynn et al. 2024</a> <span class="mk mk--rev">peer-reviewed, <i>PNAS Nexus</i></span>). Grade <span class="gq"><b>A (model)</b>;</span> <span class="grade" data-g="E">E</span>.</li>
+<li><strong>Weight-aware simplification.</strong> A “Top N” simplification of trade networks gives about 38% scale-free for product networks and 69% for total trade: “Scale-free is neither as widespread as Barabási contends nor as rare as B&amp;C claimed” (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8233329/">Liu, Shen &amp; Tan 2021</a>). Grade <span class="grade" data-g="E">E</span>: the verdict depends on the simplification.</li>
+<li><strong>Estimation theory on graphs</strong> was strengthened by Cirkovic et al. 2024 (<a href="#definitions">above</a>). Domain re-analyses since 2021, of biochemistry, trade, PPI and diffusion-MRI connectomes, “keep confirming heavy tails that are rarely pure power laws”.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FINITE SIZE AND DERIVATION -->
+<section class="wrap sec" id="finite-size" aria-labelledby="fs-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Finite size and sampling</span><p class="note">The arithmetic is the scale-free researcher's <span class="mk mk--ih">derived</span>, with continuous approximations.</p><p class="note">Traceroute, crawl strategy and BGP visibility are on <a href="networks-behaviour.html">the Internet and behaviour page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="fs-h">Finite size leaves typical networks one to one and a half decades of degree, so “rarity” is partly a statement about N and mean degree</h2>
+<p>“The degree distribution is not a property of ‘the network’. It belongs to a particular graph derived from data.” Every step of that derivation can create or erase a power-law tail.</p>
+</div>
+<div class="prose">
+<p><strong>The arithmetic</strong> <span class="mk mk--ih">derived; scale-free researcher</span>. With k<sub>min</sub> = 1, the natural cutoff k<sub>max</sub> ~ N<sup>1/(γ−1)</sup> gives log₁₀ k<sub>max</sub> = log₁₀N/(γ − 1). For N = 10⁴ that is 3.3 decades of degree at γ = 2.2, 2.7 at γ = 2.5 and 2.0 at γ = 3. The structural cutoff for uncorrelated simple graphs, (⟨k⟩N)<sup>1/2</sup>, is √(3 × 10⁴) ≈ 173 at Broido's typical ⟨k⟩ = 3, i.e. 2.2 decades, and simple graphs with γ &lt; 3 are truncated there (Boguñá, Pastor-Satorras &amp; Vespignani 2004 <span class="mk mk--dag">†</span>). Subtracting a CSN x<sub>min</sub> of 5–10 leaves <strong>about 1–1.5 decades</strong> for typical corpus networks. <strong>“Most networks therefore cannot meet a two-decade rule whatever their generating process, so ‘rarity’ is partly a statement about N and ⟨k⟩, not about mechanism.”</strong></p>
+<p><strong>Sampling can create a power law or hide one.</strong> Random subnets of scale-free networks are not scale-free (Stumpf, Wiuf &amp; May 2005). Random edge sampling at rate p thins each degree to Binomial(k, p) and shortens the window by about log₁₀(1/p) decades (0.7 decade at p ≈ 0.2) while asymptotically preserving a regularly varying index <span class="mk mk--ih">derived; standard thinning argument, not sourced</span>. Stumpf's “not scale-free” is therefore a statement under definition (i), not (ii).</p>
+<p><strong>How a graph is derived from data changes its tail.</strong> Collapsing multi-edges caps degree at the number of distinct neighbours; keeping them turns degree into activity, a sum of heavy-tailed event counts. Symmetrizing mixes a heavy in-degree with a light out-degree into a curved total: in Voitalov's corpus, 82% of directed networks have one power-law side but only 24% have both. A bipartite projection gives degree Σ(group size − 1), so the power law may belong to the groups. Broido and Clauset's 90%-of-simplifications rule makes this choice explicit.</p>
+</div>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>Mechanism</th><th>Domain</th><th>Direction</th><th>Key evidence</th></tr></thead>
+<tbody>
+<tr><td class="lead">Random subnet sampling</td><td>Biology, any</td><td><strong>Hides</strong> the pure form; shortens the window</td><td>Stumpf, Wiuf &amp; May 2005</td></tr>
+<tr><td class="lead">Bait bias and study aggregation</td><td>PPI</td><td><strong>Manufactures</strong></td><td>Aggregate p = 0.35, 29% of studies pass (Blumenthal 2024)</td></tr>
+<tr><td class="lead">Low-coverage subsampling of Poisson/exponential networks</td><td>PPI</td><td><strong>Manufactures</strong></td><td>Han 2005</td></tr>
+<tr><td class="lead">Simplification, multi-edge collapse, symmetrization</td><td>Any network</td><td><strong>Hides</strong> (truncates, curves)</td><td>Broido–Clauset's 3.9 graphs per dataset</td></tr>
+<tr><td class="lead">Bipartite projection</td><td>Collaboration, affiliation</td><td><strong>Either</strong>; the tail can belong to group sizes</td><td>Projected degree = Σ(group size − 1)</td></tr>
+<tr><td class="lead">Correlated data under i.i.d. tests</td><td>All</td><td><strong>Hides</strong>, by spurious rejection</td><td>Gerlach &amp; Altmann 2019; Artico 2020</td></tr>
+<tr><td class="lead">Huge N</td><td>Web, corpora</td><td><strong>Hides</strong> the pure form (rejects everything)</td><td>Common Crawl p = 0</td></tr>
+<tr><td class="lead">Finite size and structural cutoff</td><td>Networks</td><td><strong>Hides</strong>; leaves ~1–1.5 decades</td><td>Boguñá et al. 2004 <span class="mk mk--dag">†</span>; derived above</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows of the report's table of measurement mechanisms that bear on network degree distributions in general. Its rows on traceroute, crawl strategy and BGP visibility belong to the Internet and the web; those on citations, burstiness, mobility and text to the other pages of this section.</p>
+<h3 class="sub">A minimum reporting standard for any exponent in this domain</h3>
+<div class="prose">
+<ol>
+<li>the definition of node, edge, event or type, and the direction, weights and time window;</li>
+<li>N, the mean, the maximum, x<sub>min</sub> and the decades between x<sub>min</sub> and the cutoff;</li>
+<li>the convention (pdf, ccdf or rank);</li>
+<li>the discrete CSN maximum-likelihood estimate with bootstrap p and the effective sample size;</li>
+<li>Vuong tests against log-normal, stretched-exponential and truncated forms, plus Hill, moments and kernel ξ̂;</li>
+<li>the sampling or aggregation protocol, and the exponent's stability across it.</li>
+</ol>
+<p class="small muted">The report's list, quoted in substance. Its sixth item continues with examples from other pages: per individual and pooled, per page, host and domain, and across time-binning thresholds.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHAT SCALE-FREE-NESS BUYS -->
+<section class="wrap sec" id="buys" aria-labelledby="buys-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Consequences</span><p class="note">κ = ⟨k²⟩/⟨k⟩. The derived numbers are the scale-free researcher's, using continuous approximations <span class="mk mk--ih">derived</span>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="buys-h">Only infinite-N statements need γ &lt; 3; every finite-network consequence needs only heavy tails</h2>
+<p>Every finite-network consequence depends on κ and on the maximum degree, and log-normal or truncated tails with large variance reproduce these almost exactly.</p>
+</div>
+<div class="table-wrap t-wide">
+<table>
+<thead><tr><th>Consequence</th><th>Needs γ &lt; 3 (divergent ⟨k²⟩)?</th><th>Survives with log-normal or truncated tails?</th><th>Needs only heavy tails / large κ?</th></tr></thead>
+<tbody>
+<tr><td class="lead">Attack fragility (hub removal fragments the network)</td><td>No</td><td>Yes</td><td>Yes: any strong degree heterogeneity</td></tr>
+<tr><td class="lead">Random-failure tolerance, q<sub>c</sub> → 1 exactly</td><td>Yes, as N → ∞ (Cohen et al. 2000 <span class="mk mk--dag">†</span>)</td><td>No: q<sub>c</sub> &lt; 1, but <strong>≈ 0.86–0.96 for realistic σ</strong> <span class="mk mk--ih">derived</span></td><td>Practically yes</td></tr>
+<tr><td class="lead">Heterogeneous mean-field epidemic threshold → 0</td><td>Yes for SIR; <strong>no for SIS</strong> (any growing k<sub>max</sub> suffices)</td><td>SIR: finite but small. SIS: vanishes slowly whenever k<sub>max</sub> grows</td><td>SIS: yes</td></tr>
+<tr><td class="lead">Ultra-small world, ℓ ~ ln ln N</td><td>Yes, specifically 2 &lt; γ &lt; 3 (Cohen &amp; Havlin 2003 <span class="mk mk--dag">†</span>)</td><td>No (ℓ ~ ln N / ln κ)</td><td>Small world only</td></tr>
+<tr><td class="lead">Disassortativity forced by simplicity</td><td>Yes (natural cutoff exceeds structural only for γ &lt; 3)</td><td>Only if k<sub>max</sub> &gt; √(⟨k⟩N)</td><td>No</td></tr>
+<tr><td class="lead">Immunizing hubs is efficient</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p><strong>The numbers</strong> <span class="mk mk--ih">derived</span>. For a log-normal, κ = ⟨k⟩e<sup>σ²</sup> is finite. At ⟨k⟩ = 3 and σ = 1.5, κ ≈ 28.5, so the heterogeneous mean-field SIS threshold is ≈ 0.035 and the random-failure threshold q<sub>c</sub> = 1 − 1/(κ − 1) ≈ 0.96. At σ = 1, κ ≈ 8.2 and q<sub>c</sub> ≈ 0.86. A truncated power law with γ = 2.5 and natural cutoff has ⟨k²⟩ ~ N<sup>1/3</sup>, so its threshold falls only by a factor of 10 over three decades of N. At N = 10⁶, ln ln N ≈ 2.6 against ln N / ln(κ − 1) ≈ 4.2 for the σ = 1.5 log-normal: at human-relevant N the ultra-small/small distinction is a factor of about 1.6. For SIS, “the activity threshold lambda_c vanishes in the large size limit” on any network whose maximum degree grows with N, including γ &gt; 3 (<a href="https://arxiv.org/abs/1010.1646">Castellano &amp; Pastor-Satorras 2010</a>). So “no epidemic threshold” is not even specific to scale-freeness.</p>
+<p><strong>The practical upshot supports Holme.</strong> The policy-relevant results (target hubs; epidemics spread at low transmissibility) need only heavy-tailed, high-κ degree distributions, and those are empirically near-universal. The mathematically distinctive results need γ &lt; 3 and N → ∞, which are both rare (39% of datasets have median α in [2, 3]) and untestable at finite N. Consequences inherit the grade of the tail claim: where a network is only D or E, the ultra-small-world and zero-SIR-threshold claims are extrapolations, not observations. No empirical study was found comparing predicted and observed epidemic thresholds or attack curves under power-law and log-normal fits of the <em>same</em> real network.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCALE-FREE GRADES -->
+<section class="wrap sec" id="sf-grades" aria-labelledby="sfg-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Grades: scale-free debate</span><p class="note">The full rows are in the <a href="#scorecard">scorecard</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="sfg-h">“Real networks are generically scale-free with 2 &lt; γ &lt; 3” is refuted, and the degree exponent is not a constant of nature</h2>
+</div>
+<div class="table-wrap t-narrow gr" style="max-width: 60rem">
+<table>
+<thead><tr><th>Claim</th><th>Grade</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td class="lead">Real networks generically scale-free, 2 &lt; γ &lt; 3 (the Barabási–Albert universality claim)</td><td><span class="grade" data-g="X">X</span></td><td>Only 39% of 928 datasets have median α in [2, 3], and 32% have α ≥ 3; 49% Not Scale Free</td></tr>
+<tr><td class="lead">The degree exponent as a constant of nature</td><td><span class="grade" data-g="E">E</span></td><td>Varies from below 2 to above 3 with domain and simplification</td></tr>
+<tr><td class="lead">“Scale-free networks are rare” (Broido–Clauset)</td><td><span class="gq"><b>Holds under definition (i)</b></span></td><td>Log-normal ≥ power law in 88%; a statement about pure power laws only</td></tr>
+<tr><td class="lead">Regularly varying tails common (Voitalov)</td><td><span class="gq">Heavy tail established; index</span> <span class="grade" data-g="E">E</span></td><td>Consistent estimators; log-normal false-positive rate unquantified</td></tr>
+<tr><td class="lead">True scale-free hidden by finite size (Serafino)</td><td><span class="grade" data-g="C">C</span> <span class="gq">(weak)</span></td><td>Second observable, but N spans 0.6 decade</td></tr>
+<tr><td class="lead">Power law “ubiquitous” (Artico)</td><td><span class="grade" data-g="C">C</span></td><td>64% not rejected; non-rejection is not confirmation</td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p><strong>Three results would change the picture.</strong></p>
+<ul>
+<li>A power analysis of the Voitalov estimators on log-normal and stretched-exponential samples of network size (n = 10³–10⁶) would say whether “common” survives.</li>
+<li>A finite-size-scaling study over two or more decades of N, using networks observed at many sizes, such as growing citation or AS snapshots rather than random subgraphs, would give Serafino's second observable the range it lacks.</li>
+<li>A sensitivity analysis of how Broido and Clauset's tiers change with the simplification rule would separate statistics from definition.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GROWTH MECHANISMS -->
+<section class="wrap sec" id="growth" aria-labelledby="growth-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Growth mechanisms</span><p class="note">Scorecard rows 18–38. γ is the PDF degree exponent; kernel exponents are labelled separately.</p><p class="note">The Yule, Simon, Price and Barabási–Albert derivations and the kernel classification are on <a href="foundations-mechanisms.html#growth">Mechanisms</a>. This page adds what they are worth empirically.</p><p class="note"><b>Currency:</b> the growth notes did not search after about September 2025.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="growth-h">Every growth model can fit the degree tail, so only process-level tests discriminate between them</h2>
+<p>“Every model family makes γ tunable.” Offset attachment, fitness, edge addition and deletion, and aging move the exponent continuously, and several routes give the same γ from different causes. What separates mechanisms is an observable outside the degree distribution: a temporal kernel, an independently measured hidden variable, a measured rate, or an out-of-sample prediction.</p>
+</div>
+
+<h3 class="sub" id="ba" style="margin-top: 0">Barabási–Albert's γ = 3 is a theorem about a re-specified model over a sliver of degrees <span class="cat" data-c="caution">Cautionary as a universal value</span></h3>
+<div class="hl">
+<div><span class="k">Convention</span><span>PDF degree exponent; in-degree fraction α<sub>m</sub>(d) = 2m(m+1)/[(d+m)(d+m+1)(d+m+2)].</span></div>
+<div><span class="k">Span</span><span>Proven for degrees d ≤ n<sup>1/15</sup>: about 4 at n = 10⁹ <span class="mk mk--ih">derived</span>.</span></div>
+<div><span class="k">Method</span><span>Proof, in the linearized chord diagram (LCD) formulation.</span></div>
+<div><span class="k">Reads as</span><span><span class="gq"><b>A (model)</b></span> as mathematics; <span class="grade" data-g="E">E</span> as a law of nature.</span></div>
+</div>
+<div class="prose">
+<p>Bollobás, Riordan, Spencer and Tusnády “obtain P<sub>d</sub> asymptotically for all d ≤ n<sup>1/15</sup>, … proving as a consequence that γ = 3” (<a href="https://www.mathematik.uni-muenchen.de/~kpanagio/ModelsLitSS12/DegreeSequenceBA.pdf">Bollobás et al. 2001</a>). To prove it they first had to fix the model. Barabási and Albert's “description of the random graph process … is rather imprecise”: the initial condition is unspecified, the expected edge counts are inconsistent, and the joint law of the m simultaneous choices is undefined. <strong>The exact 3 therefore belongs to the LCD formulation, not to the verbal preferential-attachment principle.</strong> The proven range is also tiny: “the theorem by itself does not cover the tail anyone fits.” Later work extends the range (Jordan 2006, <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/rsa.20101">RSA</a>); the extended range is <span class="mk mk--unv">unverified</span>.</p>
+<p><strong>In nature the exponent is tunable.</strong> Offset attachment (γ = 2 + A/m), fitness, edge addition and deletion, and aging move γ continuously through (2, ∞), and Yule-type bookkeeping gives γ &lt; 2 (<a href="https://arxiv.org/abs/cond-mat/0004434">Dorogovtsev et al. 2000</a>). A citation of “γ = 3 exactly” should cite the rigorous paper, state the LCD specification and state the proven range. The simulation at the top draws the Bollobás form for m = 2; at N = 10,000 the proven range n<sup>1/15</sup> is about 1.85 <span class="mk mk--ih">in-site arithmetic</span>, so the theorem covers only in-degrees 0 and 1 there.</p>
+</div>
+<p class="dns"><b>What this does not show</b>That real networks have γ = 3, or that γ = 3 identifies preferential attachment. The report's website notes list “Barabási–Albert's γ = 3 as a universal value” among the cautionary examples.</p>
+</div>
+</div>
+</section>
+
+<!-- ATTACHMENT KERNELS -->
+<section class="wrap sec" id="attachment" aria-labelledby="att-k-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Attachment kernels</span><p class="note">Π(k) ∝ k<sup>δ</sup>. Each author's letter is kept beside their numbers: Kunegis β, Leskovec τ, Krapivsky–Krioukov δ.</p><p class="note">Scorecard rows 20–24.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="att-k-h">Measured attachment kernels are sublinear in most networks and exactly linear in none, and a degree snapshot cannot tell them apart <span class="cat" data-c="caveat">Caveat required</span></h2>
+<p>A pure power law requires an asymptotically linear kernel. That knife-edge is less fine-tuned than it looks, because local rules enforce linearity, but finite networks blur it so far that only temporal data can locate a kernel.</p>
+</div>
+
+<h3 class="sub" id="knife-edge" style="margin-top: 0">The linear kernel is a knife-edge that finite networks blur</h3>
+<div class="prose">
+<ol>
+<li><strong>Edge-sampling rules enforce linearity without global knowledge.</strong> Copying a random node's links, redirection to a target's parent and triadic closure through a random neighbour all reach a node with probability proportional to its in-degree.</li>
+<li><strong>Local rules cannot overshoot.</strong> Gabel and Redner show that degree-dependent redirection produces sublinear kernels, and that “no local redirection algorithm can produce superlinear preferential attachment” (<a href="https://ar5iv.arxiv.org/html/1212.0518">Gabel &amp; Redner</a>; journal <span class="mk mk--unv">to verify</span>). Grade <span class="gq"><b>A (model)</b></span>.</li>
+<li><strong>Mildly superlinear kernels look like power laws for an astronomically long time.</strong> Krapivsky and Krioukov show that superlinear attachment produces power-law degree distributions “only in vast preasymptotic regimes”. With a kernel exponent δ = 1.15 and m = 2, Internet-sized networks (N ~ 10⁴) are deeply pre-asymptotic, and the condensed state needs N ~ 10¹⁷ (<a href="https://arxiv.org/pdf/0804.1366">Krapivsky &amp; Krioukov 2008</a>). Grade <span class="gq"><b>A (model)</b></span>. Set δ = 1.15 and N = 10,000 in the simulation to see a straight-looking tail.</li>
+</ol>
+<p><span class="mk mk--inf">writer's inference</span> The mirror case is not a sourced result: a slightly sublinear kernel gives a stretched exponential with small curvature that will also look power-law over one to two decades. <strong>“So a finite degree distribution cannot pin the kernel exponent to better than about ±0.2. Only temporal kernel measurement can”</strong> <span class="mk mk--inf">researchers' inference</span>. No paper quantifies the N at which a sublinear-kernel stretched exponential becomes distinguishable by a CSN likelihood-ratio test.</p>
+</div>
+
+<h3 class="sub">Measured kernels from temporal data, and their confounds</h3>
+<div class="table-wrap t-wide">
+<table>
+<thead><tr><th>Network</th><th class="n">Kernel exponent</th><th>Method and limits</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="lead">Medline coauthorship</td><td class="n">1.04 ± 0.04</td><td>“Compatible with the conjecture of linear preferential attachment”; PAFit later identified “a consequential error in Newman's original method”</td><td><a href="https://link.aps.org/doi/10.1103/PhysRevE.64.025102">Newman 2001</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0137796">Pham et al. 2015</a></td></tr>
+<tr><td class="lead">Los Alamos coauthorship</td><td class="n">0.89</td><td>The error bar was returned by the fetch tool as “± 0.98”, which is implausible; ± 0.08 is likely <span class="mk mk--unv">unverified; verify before citing</span></td><td><a href="https://link.aps.org/doi/10.1103/PhysRevE.64.025102">Newman 2001</a></td></tr>
+<tr><td class="lead">Flickr, Delicious</td><td class="n">τ ≈ 1.0</td><td rowspan="3">Edge-by-edge arrival data. Triangle-closing edges were 23–66% of new edges, so much of the apparent preferential attachment is produced locally by triadic closure</td><td rowspan="3"><a href="https://www.cs.cmu.edu/~jure/pubs/microEvol-kdd08.pdf">Leskovec et al. 2008</a></td></tr>
+<tr><td class="lead">Answers</td><td class="n">τ ≈ 0.9</td></tr>
+<tr><td class="lead">LinkedIn</td><td class="n">τ ≈ 0.6</td></tr>
+<tr><td class="lead">47 temporal KONECT networks</td><td class="n">70% sublinear; 30% superlinear; none exactly 1</td><td>“Not one of the studied networks featured linearity where β = 1 exactly.” Log-regression, no fitness, no aging, one aggregated window</td><td><a href="https://arxiv.org/pdf/1303.6271">Kunegis et al. 2013</a></td></tr>
+<tr><td class="lead">Citations and patents; social networks</td><td class="n">≈ 1.25; 0.8–0.9</td><td>A synthesis across studies</td><td><a href="https://arxiv.org/html/1802.09786v1">Golosovsky 2018</a></td></tr>
+<tr><td class="lead">CRAN software dependencies, 2019–2024</td><td class="n">piecewise</td><td>Superlinear additions, sublinear deletions; the piecewise kernel gives only a “partially scale-free” distribution</td><td><a href="https://arxiv.org/html/2509.12135v1">Lee 2025</a> <span class="mk mk--pre">arXiv preprint</span></td></tr>
+<tr><td class="lead">Joint kernel and fitness (PAFit)</td><td class="n">≈ 0.43</td><td>With fitness included the kernel “becomes flat in the high-degree region”; the 0.43 is from an automated summary <span class="mk mk--unv">unverified; spot-check</span></td><td><a href="https://www.nature.com/articles/srep32558">Pham et al. 2016</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The master table summarizes measured kernels as 0.6–1.3, “confounded by fitness, aging, windows”. Each estimate uses its own method and window, so the values are not directly comparable.</p>
+<div class="prose block">
+<p><strong>The confounds bias the kernel in known directions.</strong></p>
+<ul>
+<li>Ignoring <strong>fitness</strong> inflates the apparent kernel, because fit nodes are both high-degree and fast-growing.</li>
+<li>Ignoring <strong>aging</strong> deflates it: a discrete-choice maximum-likelihood analysis finds “evidence for an increased role of degree when accounting for age” in citations (<a href="https://arxiv.org/abs/1811.05008">Overgoor, Benson &amp; Ugander 2019</a>).</li>
+<li><strong>Time aggregation</strong> can reverse conclusions. The APS citation network appears to grow by linear preferential attachment at coarse resolution, yet its in-degree distribution is log-normal; at fine resolution the kernel is nonlinear, and exponential network growth plus that kernel yields the log-normal (<a href="https://www.nature.com/articles/s41598-018-21133-2">Sheridan &amp; Onodera 2018</a>).</li>
+<li><strong>Kernels drift</strong>: “constant network growth rules do not describe their evolution” (<a href="https://arxiv.org/abs/2001.09118">Falkenberg et al. 2020</a>).</li>
+<li><strong>Proteins.</strong> Older proteins are better connected, and gains of interactions are nearly proportional to degree (<a href="https://arxiv.org/abs/cond-mat/0303490">Eisenberg &amp; Levanon 2003</a>; <a href="https://arxiv.org/pdf/cond-mat/0207043">Wagner 2003</a>), but protein “ages” come from phylogenetic profiles, not observed arrivals.</li>
+</ul>
+</div>
+<div class="table-wrap t-narrow gr block" style="max-width: 56rem">
+<table>
+<thead><tr><th>Claim</th><th>Grade</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td class="lead">Degree predicts future link acquisition</td><td><span class="grade" data-g="R">R</span></td><td>Robust qualitatively, across many systems</td></tr>
+<tr><td class="lead">The kernel is linear</td><td><span class="grade" data-g="X">X</span> <span class="gq">in most systems;</span> <span class="grade" data-g="D">D</span> <span class="gq">in some</span></td><td>Kernels 0.6–1.3; confounded by fitness, aging, windows</td></tr>
+<tr><td class="lead">Preferential attachment explains the observed degree distribution</td><td><span class="grade" data-g="C">C</span> <span class="gq">at best</span></td><td>APS: preferential attachment plus growth gives a log-normal</td></tr>
+</tbody>
+</table>
+</div>
+<p class="dns"><b>What this does not show</b>That cumulative advantage is absent: degree does predict future links. It does not show that the reinforcement is linear, or that it, rather than fitness, aging or triadic closure, produced a given tail. No randomized experiment on <em>network</em> link formation was found; the Kickstarter and MusicLab experiments discussed on <a href="foundations-mechanisms.html#growth">Mechanisms</a> concern popularity, not degree, and showed concave reinforcement.</p>
+</div>
+</div>
+</section>
+
+<!-- FITNESS -->
+<section class="wrap sec" id="fitness" aria-labelledby="fit-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Fitness and hidden variables</span><p class="note">Scorecard rows 25–29.</p><p class="note">The simulation's “Hidden variable” mode inherits its tail from ρ(h).</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="fit-h">Fitness can replace degree reinforcement, and the one test that measured the hidden variable independently passed, in one system</h2>
+<p>Static hidden-variable models give power laws with no growth, and where fitness is estimated jointly with the kernel it absorbs much of what had been attributed to preferential attachment.</p>
+</div>
+<div class="prose">
+<p><strong>Tails can be inherited.</strong> In the Boguñá–Pastor-Satorras formalism with connection kernel r ∝ hh′, γ equals the exponent of the hidden-variable density ρ(h) (PRE 68:036112 <span class="mk mk--dag">†</span>). Caldarelli et al. obtain power laws “without increasing the number of vertices in time” from several fitness distributions and linking rules (<a href="https://arxiv.org/abs/cond-mat/0207366v2">Caldarelli et al. 2002</a>). Growth plus fitness (Bianconi–Barabási) gives multiscaling and a predicted Bose–Einstein condensation phase (PRL 86:5632 <span class="mk mk--dag">†</span>). <strong>No dataset in which such a condensate has been verified was found.</strong> Claims for Microsoft or Google dominance are <span class="mk mk--unv">unverified</span>.</p>
+</div>
+
+<h3 class="sub" id="gdp">GDP predicts the World Trade Web's degree distribution, degree correlations and clustering <span class="cat" data-c="safe">Headline, with caveat</span></h3>
+<div class="hl">
+<div><span class="k">Observable</span><span>Degree distribution, degree–degree correlations, and the dependence of clustering on degree.</span></div>
+<div><span class="k">Driver</span><span>GDP, measured independently of the network and itself power-law distributed. The degree exponent is inherited.</span></div>
+<div><span class="k">Method</span><span>Hidden-variable model with GDP fixed as fitness; three observables predicted.</span></div>
+<div><span class="k">Reads as</span><span><span class="grade" data-g="C">C</span> <span class="gq">(upper)</span>: “one system”.</span></div>
+</div>
+<div class="prose">
+<p>Garlaschelli and Loffredo showed that “the power-law distributed gross domestic product can be successfully identified with the hidden variable (or fitness)” of the World Trade Web (<a href="https://arxiv.org/abs/cond-mat/0403051">Garlaschelli &amp; Loffredo 2004</a>; PRL 93:188701). The report calls it “the strongest mechanism test in the growth literature” and a constraint-plus-causal test: an exogenous variable predicts three network observables. Its two weaknesses are that it is one system, and that GDP's own Pareto tail is left unexplained, pushed back to Gibrat or Kesten (the multiplicative-growth routes on <a href="foundations-mechanisms.html#growth">Mechanisms</a>).</p>
+</div>
+<p class="dns"><b>What this does not show</b>That fitness explains degree tails in other networks, or why GDP is heavy-tailed. The report found this test run once: GDP and the World Trade Web are its only case of a hidden variable measured independently of the network.</p>
+
+<h3 class="sub">Estimated jointly, fitness absorbs the reinforcement</h3>
+<div class="prose">
+<ul>
+<li><strong>PAFit with fitness.</strong> The kernel “becomes flat in the high-degree region”, estimated fitness is heavy-tailed, and “node fitness plays the bigger role in determining the degree of a node” (<a href="https://www.nature.com/articles/srep32558">Pham et al. 2016</a>).</li>
+<li><strong>Nature and nurture across 32 networks.</strong> A combined model Π ~ ω(k + b) was preferred by AICc in 31; degree (“nurture”) won in 81.8% of social networks and fitness (“nature”) in 85.7% of non-social ones (<a href="https://www.nature.com/articles/s41467-023-42856-5">Zhou et al. 2023</a> <span class="mk mk--rev">peer-reviewed, <i>Nat. Commun.</i></span>; a different Zhou 2023 from the η paper above). Grade <span class="grade" data-g="R">R</span>.</li>
+<li><strong>Classifiers.</strong> A classifier trained on nine growth models puts real citation networks at exponential fitness plus aging plus preferential attachment, though “results varied by feature design” (<a href="https://www.nature.com/articles/s41598-024-61940-4">Touwen et al. 2024</a> <span class="mk mk--rev">peer-reviewed, <i>Sci. Rep.</i></span>).</li>
+<li><strong>The web.</strong> Sequential crawls give an exponential fitness distribution that preferential attachment amplifies into a power-law in-degree (<a href="https://www.pnas.org/doi/full/10.1073/pnas.0805921105">Kong et al. 2008</a>).</li>
+<li><strong>Aging.</strong> In APS data, relevance falls about 100-fold within three years (<a href="https://www.unifr.ch/datanetwork/en/assets/public/documents/publications/Temporal%20effects%20in%20the%20growth%20of%20networks_Yi%20Chen%20Zhang.pdf">Medo et al. 2011</a>). Aging is “a necessary covariate, not a tail generator”, grade <span class="grade" data-g="R">R</span>.</li>
+</ul>
+<p><strong>The key identifiability result is Golosovsky's.</strong> Under a broad (log-normal) fitness distribution, a fitness-only model yields the same mean-field growth dynamics as preferential attachment: “the rich-gets-richer mechanism reduces to the fit-gets-richer mechanism.” A fitness width σ ≈ 1 reproduces the empirical initial attractivity K₀ ≈ 1 (<a href="https://arxiv.org/html/1802.09786v1">Golosovsky 2018</a>). Rich-get-richer and fit-get-richer “can be separated only with node-level trajectories, never with aggregate growth.” Grade <span class="gq"><b>A (model)</b></span>, an identifiability limit.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COPYING AND DUPLICATION–DIVERGENCE -->
+<section class="wrap sec" id="duplication" aria-labelledby="dup-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Copying and duplication</span><p class="note">Scorecard rows 30–32.</p><p class="note">Gene-family size power laws, a different observable, are on <a href="foundations-mechanisms.html#growth">Mechanisms</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="dup-h">Duplication–divergence fits the yeast degree tail but failed a test of its own rates <span class="cat" data-c="caution">Cautionary example</span></h2>
+<p>“A mechanism falsified at the process level while its output distribution still fits.” The report calls it a clean worked example.</p>
+</div>
+<div class="prose">
+<p><strong>Copying is the microscopic justification for preferential attachment, not a rival to it.</strong> Copying models of the web (Kumar et al. 2000 <span class="mk mk--dag">†</span>) and duplication–divergence models of protein networks (Solé 2002; Vázquez 2003; Pastor-Satorras 2003; all <span class="mk mk--dag">†</span>) generate effective linear preferential attachment through edge inheritance, with tunable exponents. The copying-model exponent (2 − α)/(1 − α) in copy probability α “is recalled, not verified” <span class="mk mk--unv">unverified</span>; no crawl-history test was found, grade <span class="grade" data-g="C">C</span>. Ispolatov, Krapivsky and Yuryev showed that duplication–divergence either has a power-law tail with a retention-dependent exponent or, for large retention, “is not self-averaging” at all (<a href="https://arxiv.org/abs/q-bio/0411052">Ispolatov et al. 2005</a>).</p>
+<p><strong>Wagner ran the right kind of test, and duplication–divergence failed it.</strong> Effective gene duplication in yeast is about 8.3 × 10⁻⁴ per gene per million years, after about 90% of duplicates are lost. New interactions arise at 4.8–8.6 × 10⁻⁴ per protein <em>pair</em> per million years, “more than 100” genome-wide. Simulated duplications followed by the observed divergence “leav[e] global network structure unchanged” (<a href="https://arxiv.org/pdf/cond-mat/0207043">Wagner 2003</a>). Interaction turnover outpaces duplication, so duplication does not drive the degree distribution.</p>
+</div>
+<div class="table-wrap t-narrow gr block" style="max-width: 56rem">
+<table>
+<thead><tr><th>Claim</th><th>Grade</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td class="lead">Duplication–divergence drives yeast PPI degree heterogeneity</td><td><span class="grade" data-g="X">X</span> <span class="gq">as driver; exponent</span> <span class="grade" data-g="E">E</span></td><td>Interaction turnover outpaces duplication</td></tr>
+<tr><td class="lead">Web copying model</td><td><span class="grade" data-g="C">C</span></td><td>Microscopic route to linear preferential attachment; exponent formula <span class="mk mk--unv">unverified</span></td></tr>
+<tr><td class="lead">Hyperedge copying</td><td><span class="grade" data-g="R">R</span></td><td>Noisy copying of whole hyperedges (11 parameters) gives tunable degree tails in “rough qualitative agreement” with 27 empirical hypergraphs, and AUC &gt; 0.85 in 14 of 25 link-prediction datasets (<a href="https://arxiv.org/html/2502.02386">He, Chodrow &amp; Mucha 2025</a> <span class="mk mk--rev">peer-reviewed, PRE 112:024305</span>)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Gene-family size power laws, from birth–death–innovation, are a different observable. The Physiological report grades fold and family size power laws “Contested (heavy tail)” (no likelihood test; asymptotic only); an earlier “better supported (C)” came from research notes, not a report (Networks report, correction 37).</p>
+</div>
+</div>
+</section>
+
+<!-- OPTIMIZATION -->
+<section class="wrap sec" id="optimization" aria-labelledby="opt-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Optimization</span><p class="note">Scorecard rows 33–34. Highly optimized tolerance (HOT) for the Internet is on <a href="networks-behaviour.html">the Internet and behaviour page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="opt-h">One optimization model was refuted by proof, and the other has a cutoff that no one has tested against a measured capacity</h2>
+</div>
+<div class="prose">
+<p><strong>FKP failed at the model level</strong> <span class="cat" data-c="caution">Cautionary example</span>. In Fabrikant, Koutsoupias and Papadimitriou's “heuristically optimized trade-offs”, each new node attaches to minimize a weighted sum of distance and centrality (ICALP 2002 <span class="mk mk--dag">†</span>). Berger, Bollobás, Borgs, Chayes and Riordan proved that “the overall degree distribution is very far from satisfying a power law”: for “almost all scalings of the parameter, either all but a vanishingly small fraction of the nodes have degree 1, or there is exponential decay of node degrees” (<a href="https://www.sciencedirect.com/science/article/pii/S0304397507001326">Berger et al. 2003/2007</a>). Grade <span class="grade" data-g="X">X</span> <span class="gq">(model)</span>.</p>
+<p><strong>Tempered preferential attachment.</strong> D'Souza et al. derived it from an optimization framework with saturation and viability. It gives a power law with exponent 2 up to a threshold A, then exponential decay, and a two-parameter form “gives power laws between 1 and 3” (<a href="https://www.pnas.org/doi/10.1073/pnas.0606779104">D'Souza et al. 2007</a>). The fits to <i>Drosophila</i> PPI, coauthorship and AS topology (R² = 0.97, effective β = 1.83) are log–log R² values, not CSN tests. The testable prediction, that A tracks an independently measurable capacity such as router port counts or collaboration time budgets, has not been tested. Grade <span class="gq"><b>A (model)</b> for the pre-cutoff 2;</span> <span class="grade" data-g="E">E</span> <span class="gq">and</span> <span class="grade" data-g="C">C</span> <span class="gq">empirically</span>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LATENT GEOMETRY -->
+<section class="wrap sec" id="geometry" aria-labelledby="geo-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Latent geometry</span><p class="note">Scorecard row 35. γ = 1 + 1/β, with β ∈ [0, 1] the popularity-fading parameter (not a kernel exponent).</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="geo-h">Latent geometry derives linear attachment and predicts new links out of sample, one of the few mechanisms to do so <span class="cat" data-c="caveat">Caveat required</span></h2>
+</div>
+<div class="prose">
+<p>In Popularity × Similarity Optimization (PSO), a new node connects to the m existing nodes minimizing the product of birth time and angular distance, equivalent to connecting to the hyperbolically closest nodes. The attachment probability Π(k) “is the same linear function of k in the described model and in PA”, so linear preferential attachment is <em>emergent</em>, and γ = 1 + 1/β (<a href="https://www.nature.com/articles/nature11459">Papadopoulos et al. 2012</a>).</p>
+<p><strong>The model predicts more than the degree distribution:</strong> “close nodes are almost always connected in the optimization model, while in PA the probability of their connections is lower by an order of magnitude”, and clustering is 0.83 against 0.12 for preferential attachment. Tests on 11 BGP snapshots of the AS Internet, the PGP web of trust and <i>E. coli</i> metabolism compared the connection probability against hyperbolic distance and predicted new links “with high precision”. Hyperbolic link prediction “is rarely the best but often competitive”, but it “is the best, often by far, when the task is to predict less obvious missing links that are really hard to predict” (<a href="https://arxiv.org/abs/1903.08810">Kitsak, Voitalov &amp; Krioukov 2020</a> <span class="mk mk--rev">peer-reviewed, PRR 2:043113</span>).</p>
+<p>Grade: exponent <span class="grade" data-g="E">E</span>; geometry as a mechanism <span class="grade" data-g="C">C</span> <span class="gq">(upper)</span>.</p>
+</div>
+<p class="dns"><b>What this does not show</b>A fully out-of-sample test. Coordinates are inferred from the same network, so the connection-probability fits are partly in-sample; only the new-link predictions across snapshots are out of sample. The metabolic “growth” orders nodes by degree as a proxy for age.</p>
+</div>
+</div>
+</section>
+
+<!-- DENSIFICATION -->
+<section class="wrap sec" id="densification" aria-labelledby="den-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Densification</span><p class="note">Scorecard rows 36–38. a is a regression exponent of edges on nodes.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="den-h">Networks densify as they grow, E ∝ N<sup>a</sup> with a &gt; 1, but the exponent is specific to each domain and spans at most two decades of N <span class="cat" data-c="safe">Headline, with caveat</span></h2>
+</div>
+<div class="hl">
+<div><span class="k">Convention</span><span>Regression exponent a in E ∝ N<sup>a</sup> (edges against nodes).</span></div>
+<div><span class="k">Span</span><span>Within each dataset N grows by only one to two decades of node count.</span></div>
+<div><span class="k">Method</span><span>Least squares across nine temporal datasets, with checks for missing-past and sampling artefacts.</span></div>
+<div><span class="k">Reads as</span><span>Densification <span class="grade" data-g="R">R</span>; its exponent <span class="grade" data-g="E">E</span>.</span></div>
+</div>
+<div class="prose">
+<p>Leskovec, Kleinberg and Faloutsos found a = 1.08–1.68 across nine temporal datasets, together with shrinking effective diameters (<a href="https://arxiv.org/pdf/physics/0603229">Leskovec et al. 2007</a>). The exponent depends on the domain: arXiv citations 1.68 and 1.56, US patents 1.66, the AS Internet 1.18, affiliation networks 1.08–1.15, email 1.12 and IMDB 1.11. <span class="mk mk--inf">researchers' inference, not sourced</span> A value above 1 in citation networks may simply reflect the growth of reference-list length, a sociological trend.</p>
+</div>
+<div class="table-wrap t-narrow gr block" style="max-width: 56rem">
+<table>
+<thead><tr><th>Claim</th><th>Grade</th><th>Rationale</th></tr></thead>
+<tbody>
+<tr><td class="lead">Densification, E ∝ N<sup>a</sup></td><td><span class="grade" data-g="R">R</span><span class="gq">; exponent</span> <span class="grade" data-g="E">E</span></td><td>Domain-specific; at most two decades of N</td></tr>
+<tr><td class="lead">Shrinking diameter</td><td><span class="grade" data-g="R">R</span></td><td>Definition-sensitive</td></tr>
+<tr><td class="lead">Forest-fire model as the mechanism</td><td><span class="grade" data-g="C">C</span></td><td>Sufficient; necessity untested</td></tr>
+</tbody>
+</table>
+</div>
+<p class="dns"><b>What this does not show</b>A universal densification exponent, or that the forest-fire model is how these networks grew.</p>
+
+<h3 class="sub" id="model-selection">Model selection now uses temporal data, and combined models always win</h3>
+<div class="prose">
+<p>Holme put the problem plainly: “We would first have to infer the growth process, then extrapolate it to infinity”, and inferring growth processes “is a challenging and relatively unexplored topic” (<a href="https://www.nature.com/articles/s41467-019-09038-8">Holme 2019</a>). Since 2020 the field has moved to likelihood-based and machine-learning identification on temporal data. Cantwell, St-Onge and Young derived “exact and efficient inference methods for growing trees” for history reconstruction and model selection (<a href="https://arxiv.org/abs/1910.04788v2">Cantwell et al. 2021</a>; PRL 126:038301); their real-data verdicts were not extracted. Arrival-order recovery undergoes a phase transition with the kernel exponent, so history is recoverable only in some regimes (Young et al. 2019; the PRX citation is <span class="mk mk--unv">unverified</span>). Peel, Peixoto and De Domenico's 2022 perspective argues for generative-model-based Bayesian inference in network science generally (<a href="https://www.nature.com/articles/s41467-022-34267-9">Peel et al. 2022</a>); <strong>it does not contain an analysis of growth-model selection and should not be cited for one.</strong> No Peixoto paper on Bayesian comparison of growth models was verified.</p>
+<p><strong>The convergent verdict:</strong> pure linear preferential attachment is never selected when richer alternatives are allowed. Fitness plus aging plus preferential attachment wins, with the balance varying by domain.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- IDENTIFIABILITY -->
+<section class="wrap sec" id="identifiability" aria-labelledby="id-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Identifiability</span><p class="note">The report's section on many roads to the same exponent, restricted to network growth. Its rows on text, traffic and behaviour are on the other pages of this section.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="id-h">Many routes give the same degree exponent, so the exponent never identifies the mechanism</h2>
+<p>“Every one of these gives a tunable γ in (2, ∞), and several give the same γ from different causes.” Because identifiability failure is proven in specific cases, it is itself an <span class="gq"><b>A (model)</b></span> result. “In practice, the degree exponent never identifies the mechanism.”</p>
+</div>
+<div class="prose">
+<p><strong>Three proven equivalences from the growth literature.</strong> Rich-get-richer and fit-get-richer are observationally equivalent at mean field when fitness is broad (Golosovsky 2018). Latent geometry produces <em>effective</em> linear preferential attachment, “the same linear function of k … in the described model and in PA” (Papadopoulos et al. 2012). And a superlinear kernel of 1.15 looks like a power law up to about 10¹⁷ nodes (Krapivsky &amp; Krioukov 2008). To these add the non-growth routes: hidden variables with an inherited exponent, non-growing self-organization (Lynn 2024), and sampling that creates an exponent-1 tail from a regular graph, the traceroute artefact treated on <a href="networks-behaviour.html">the Internet and behaviour page</a>.</p>
+<p>The simulation at the top shows the second half of this: the reinforcement and hidden-variable modes can be set to give tails of similar slope over the decades a network of 10,000 nodes allows.</p>
+</div>
+<div class="table-wrap t-wide block">
+<table>
+<thead><tr><th>Mechanism</th><th>Extra observable that discriminates</th><th>Has it been done?</th></tr></thead>
+<tbody>
+<tr><td class="lead">Linear preferential attachment</td><td>Temporal attachment kernel by joint kernel + fitness + aging maximum likelihood; age–degree relation; first-mover curve</td><td>Partly: kernels measured (70% sublinear); first-mover confirmed prospectively (<a href="https://arxiv.org/abs/1310.8220">Newman 2014</a>)</td></tr>
+<tr><td class="lead">Fitness / hidden variable</td><td>Independent measurement of the hidden variable predicting degree, correlations and clustering</td><td><span class="yes">Once</span>: GDP → World Trade Web (<a href="https://arxiv.org/abs/cond-mat/0403051">Garlaschelli &amp; Loffredo 2004</a>)</td></tr>
+<tr><td class="lead">Rich-get-richer vs fit-get-richer</td><td>Node-level trajectories (overtaking by fit newcomers; growth-rate dispersion against degree)</td><td>Partly: web overtaking (Kong 2008); not a clean separation</td></tr>
+<tr><td class="lead">Duplication–divergence</td><td>Independent rates of duplication and interaction turnover, then forward simulation</td><td><span class="no">Yes, and it failed</span> (<a href="https://arxiv.org/pdf/cond-mat/0207043">Wagner 2003</a>)</td></tr>
+<tr><td class="lead">Latent geometry</td><td>Connection probability against inferred distance; out-of-sample new links; clustering at fixed γ; renormalization self-similarity</td><td><span class="yes">Yes, partly out of sample</span> (<a href="https://arxiv.org/abs/1903.08810">Kitsak et al. 2020</a>)</td></tr>
+<tr><td class="lead">Optimization (tempered preferential attachment, HOT)</td><td>Cutoff tracks an independently measured capacity; function differs at equal degree sequence</td><td><span class="no">No capacity test found</span></td></tr>
+<tr><td class="lead">Traceroute/sampling artefact</td><td>Exponent change with number of sources; near-source against far-source degree statistics</td><td>Yes: Lakhina's tests reject unbiased sampling (on <a href="networks-behaviour.html">the Internet page</a>)</td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p><strong>Mapped onto explanation levels, four claims come closest to “causal”, and none involves an intervention.</strong> <em>Descriptive</em> claims (“Y scales as X<sup>α</sup> over [a, b], preferred over log-normal”) are the majority, and most do not even meet the “preferred over log-normal” clause. <em>Constraint</em> claims, such as HOT, need invariance of α under variation of everything except the constraint's inputs, and none has been tested that way in this domain. <em>Causal</em> claims need an independently measured mechanism and ideally an intervention. Four claims in the report come closest: Garlaschelli–Loffredo (measured driver), Wagner (measured rates, negative result), sample-space-reducing processes (measured nestedness; on <a href="networks-language.html">the language page</a>) and the Internet's ON/OFF traffic link (measured input tail; on <a href="networks-behaviour.html">the Internet page</a>). None involves an intervention. <strong>“A power law with no extra-distributional prediction tested cannot rise above ‘descriptive’, however good its fit.”</strong></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROCESS-LEVEL TESTS -->
+<section class="wrap sec" id="process-tests" aria-labelledby="pt-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Process-level tests</span><p class="note">The strong results link two measurements. The report's one rung-B result, the Internet's H = (3 − α)/2, is on <a href="networks-behaviour.html">the Internet and behaviour page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="pt-h">Four process-level tests stand out: a measured driver, out-of-sample links, a prospective citation test and a failed rate comparison</h2>
+<p>“The genuinely convincing results are those in which one measurement predicts another.” For each, the report asks whether the data confirm the derived value and whether the derivation is independent of the data used to test it.</p>
+</div>
+<div class="table-wrap t-xwide">
+<table>
+<thead><tr><th>Test</th><th>What was measured or derived</th><th>Predicted</th><th>Data</th><th>Confirmed?</th><th>Independent of data?</th><th>Grade</th></tr></thead>
+<tbody>
+<tr><td class="lead">GDP → World Trade Web (Garlaschelli &amp; Loffredo 2004)</td><td>Hidden-variable model with measured fitness</td><td>Degree distribution, correlations, clustering–degree</td><td>World Trade Web</td><td><span class="yes">Yes</span>, three observables</td><td><span class="yes">Yes</span>: GDP measured independently</td><td><span class="grade" data-g="C">C</span> <span class="gq">(upper) (empirically confirmed, one system)</span></td></tr>
+<tr><td class="lead">Hyperbolic geometry (Papadopoulos 2012; Kitsak 2020)</td><td>Coordinates inferred from the network</td><td>Connection probability against distance; new links across snapshots</td><td>AS Internet (11 BGP snapshots), PGP, <i>E. coli</i></td><td><span class="yes">Yes</span>, “with high precision”; best on hard links</td><td>Partly: coordinates in-sample, new links out of sample</td><td><span class="grade" data-g="C">C</span> <span class="gq">(upper)</span></td></tr>
+<tr><td class="lead">Newman's first-mover test (2009, 2014)</td><td>Price model with offset</td><td>Early-paper advantage; residuals predict future citations</td><td>2,407 papers + 5-year follow-up</td><td><span class="yes">Yes</span>: 15× matched controls</td><td><span class="yes">Yes</span> for the prospective part</td><td><span class="grade" data-g="C">C</span> <span class="gq">(empirically confirmed, one literature)</span></td></tr>
+<tr><td class="lead">Duplication–divergence in yeast (Wagner 2003)</td><td>Duplication rate and interaction-turnover rate, measured independently</td><td>Whether duplication drives global structure</td><td>Yeast PPI</td><td><span class="no">No</span>: turnover outpaces duplication</td><td><span class="yes">Yes</span>: rates measured, then forward simulation</td><td><span class="grade" data-g="X">X</span> <span class="gq">for duplication–divergence as driver</span></td></tr>
+<tr><td class="lead">Barabási–Albert γ = 3</td><td>Rigorous LCD analysis</td><td>3 for d ≤ n<sup>1/15</sup></td><td>—</td><td>Not testable as stated</td><td>Model-internal</td><td><span class="gq"><b>A (model)</b></span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows from the report's tables of derived results and discriminating observables, restricted to network growth. The first-mover test belongs to the citation literature and is treated on <a href="networks-language.html">the language and citations page</a>; its r = 6.38 and γ = 2.28 are the master table's values for it.</p>
+<div class="prose block">
+<p><strong>The confirmed results all link different observables through a measured intermediate</strong>: GDP, a Price-model residual and, outside this page, a flow-size tail and a nestedness. <strong>“Model-exact is not the same as confirmed”</strong>: the model-exact results, such as Barabási–Albert's 3, are mostly results about statistics or measurement, not about nature.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GROWTH GRADES -->
+<section class="wrap sec" id="growth-grades" aria-labelledby="gg-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Grades: growth mechanisms</span><p class="note">The full rows are in the <a href="#scorecard">scorecard</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="gg-h">Every mechanism's exponent is tunable; the exact exponents belong to models, and the best mechanism tests reach rung C</h2>
+<p>“Every mechanism's exponent is <span class="grade" data-g="E">E</span>, except the model-internal exact results (BA's 3 and tempered preferential attachment's pre-cutoff 2), which are <span class="gq"><b>A (model)</b></span>.” The four strongest mechanism-level tests are GDP as hidden variable (<span class="grade" data-g="C">C</span> <span class="gq">upper</span>), out-of-sample hyperbolic link prediction (<span class="grade" data-g="C">C</span> <span class="gq">upper</span>), the first-mover prediction in citations (<span class="grade" data-g="C">C</span>) and Wagner's duplication-rate test (<span class="grade" data-g="X">X</span> <span class="gq">for duplication–divergence as driver</span>).</p>
+</div>
+<div class="prose">
+<p><strong>Two results would change the picture most.</strong></p>
+<ul>
+<li>A <strong>randomized intervention on attachment in a real network</strong>, for example randomly promoted accounts or randomly placed references, with the kernel measured by PAFit-style maximum likelihood, would make preferential attachment causal.</li>
+<li>An <strong>observed Bianconi–Barabási condensate</strong> with fitness measured independently would promote the fitness model from <span class="grade" data-g="R">R</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCORECARD -->
+<section class="wrap sec" id="scorecard" aria-labelledby="sc-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">The scorecard</span><p class="note">Rows 1–38 of the report's 154-row master claim table: the scale-free debate and growth mechanisms. The full table is on the <a href="networks.html">section page</a>.</p><p class="note">“pdf” and “ccdf” mark density and complementary-cumulative exponents; “reg” a regression exponent.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="sc-h">Thirty-eight graded claims: no measured network claim is above rung C, and every A grade belongs to a model</h2>
+<p>The eight rows that carry an A are all “A (model)”: theorems or exact solutions inside models. The table can be filtered by domain, or by the way the report's website notes say each claim should be presented.</p>
+</div>
+<div class="controls">
+<div class="seg" id="sc-seg" role="group" aria-label="Filter the scorecard" data-filter-target="#sc-body" data-attr="k">
+<button type="button" data-value="all" aria-pressed="true">All</button>
+<button type="button" data-value="sf" aria-pressed="false">Scale-free debate</button>
+<button type="button" data-value="gm" aria-pressed="false">Growth mechanisms</button>
+<button type="button" data-value="safe" aria-pressed="false">Headline</button>
+<button type="button" data-value="caveat" aria-pressed="false">Caveat required</button>
+<button type="button" data-value="caution" aria-pressed="false">Cautionary</button>
+<button type="button" data-value="excl" aria-pressed="false">Not a power law</button>
+</div>
+<input class="search" id="sc-search" type="search" placeholder="Search claims, forms, methods" aria-label="Search the scorecard" data-search-target="#sc-table">
+<span class="count" id="sc-count" aria-live="polite"></span>
+</div>
+<div class="table-wrap t-xwide">
+<table class="sc" id="sc-table">
+<thead><tr><th>#</th><th>Law</th><th>Grade</th><th>Form</th><th>Exponent (convention)</th><th>Data; decades</th><th>Method</th><th>Alternatives tested</th><th>Rationale</th><th>Presented as</th></tr></thead>
+<tbody id="sc-body">
+<tr data-k="sf caution"><td>1</td><td class="lead">Real networks generically scale-free, 2 &lt; γ &lt; 3 (BA 1999)</td><td><span class="grade" data-g="X">X</span></td><td>p(k) ∝ k<sup>−γ</sup></td><td>2–3 (pdf)</td><td>A few networks; ~2–3 dec <span class="mk mk--unv">unverified</span></td><td>Log–log LS</td><td>None originally</td><td>Only 39% of 928 datasets have median α in [2, 3]; 49% Not Scale Free</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+<tr data-k="sf none"><td>2</td><td class="lead">Degree exponent as a universal constant</td><td><span class="grade" data-g="E">E</span></td><td>—</td><td>&lt;2 to &gt;3 (pdf)</td><td>928 datasets</td><td>Discrete ML</td><td>LR</td><td>Varies with domain and simplification</td><td>—</td></tr>
+<tr data-k="sf none"><td>3</td><td class="lead">“Scale-free networks are rare” (Broido–Clauset)</td><td><span class="gq"><b>Holds under definition (i)</b></span></td><td>Tiered tests</td><td>—</td><td>3,662 simple graphs; tails ~1–1.5 dec <span class="mk mk--ih">derived</span></td><td>CSN + Vuong</td><td>LN, SE, exp, cutoff</td><td>LN ≥ power law in 88%; statement about pure power laws only</td><td>—</td></tr>
+<tr data-k="sf none"><td>4</td><td class="lead">Regularly varying tails common (Voitalov)</td><td><span class="gq">Heavy tail established; index</span> <span class="grade" data-g="E">E</span></td><td>ℓ(k)k<sup>−(γ−1)</sup></td><td>ξ &gt; 1/4 (γ &lt; 5)</td><td>115 KONECT networks</td><td>Hill, moments, kernel + double bootstrap</td><td>ξ ≤ 0</td><td>Consistent estimators; LN false-positive rate unquantified</td><td>—</td></tr>
+<tr data-k="sf none"><td>5</td><td class="lead">True scale-free hidden by finite size (Serafino)</td><td><span class="grade" data-g="C">C</span> <span class="gq">(weak)</span></td><td>k<sup>−γ<sub>c</sub></sup> f(kN<sup>d</sup>)</td><td>γ<sub>c</sub> ccdf (e.g. 1.331 → pdf 2.33 <span class="mk mk--ih">derived</span>)</td><td>185 networks</td><td>χ²-like collapse</td><td>None explicit</td><td>Second observable, but N spans 0.6 dec</td><td>—</td></tr>
+<tr data-k="sf none"><td>6</td><td class="lead">Power law “ubiquitous” (Artico)</td><td><span class="grade" data-g="C">C</span></td><td>Price-model null</td><td>—</td><td>4,482 sequences</td><td>Dependent-sample weighted KS</td><td>Price null only</td><td>64% not rejected; non-rejection is not confirmation</td><td>—</td></tr>
+<tr data-k="sf caveat"><td>7</td><td class="lead">Metabolic networks scale-free (Jeong 2000)</td><td><span class="grade" data-g="R">R</span> <span class="gq">(exponent</span> <span class="grade" data-g="E">E</span><span class="gq">)</span></td><td>p(k) ∝ k<sup>−γ</sup></td><td>≈2.2 (pdf) <span class="mk mk--unv">unverified</span></td><td>43 organisms; ~1–2 dec</td><td>LS</td><td>None</td><td>Projection-dependent; ~none of 14,936 projections in Smith 2021</td><td><span class="cat" data-c="caveat">Caveat: projection</span></td></tr>
+<tr data-k="sf caveat"><td>8</td><td class="lead">Yeast PPI scale-free with cutoff (Jeong 2001)</td><td><span class="grade" data-g="R">R</span></td><td>k<sup>−γ</sup> e<sup>−k/20</sup></td><td>≈2.4 (pdf) <span class="mk mk--unv">unverified</span></td><td>~1.3 dec before cutoff <span class="mk mk--ih">derived</span></td><td>LS</td><td>None</td><td>Fails two-decade rule; bait bias manufactures tails</td><td><span class="cat" data-c="caveat">Caveat: bait bias</span></td></tr>
+<tr data-k="sf caveat"><td>9</td><td class="lead">Modern PPI scale-free</td><td><span class="gq">Unresolved;</span> <span class="grade" data-g="C">C</span> <span class="gq">at most</span></td><td>RV / FSS</td><td>γ ≈ 2.33 (Serafino, pdf <span class="mk mk--ih">derived</span>); (2, 3] (Voitalov)</td><td>IntAct; ~30 networks</td><td>Hill/FSS</td><td>LN implicitly</td><td>Aggregate passes (p = 0.35); 29% of studies do; bait α = 3.13</td><td><span class="cat" data-c="caveat">Caveat: bait bias</span></td></tr>
+<tr data-k="sf caveat"><td>10</td><td class="lead">Biochemical networks scale-free (Smith 2021)</td><td><span class="grade" data-g="X">X</span></td><td>Tiered tests</td><td>—</td><td>14,936 projections</td><td>CSN tiers</td><td>LN etc.</td><td>“No more than a few … more than super-weakly scale-free”</td><td><span class="cat" data-c="caveat">Caveat: projection</span></td></tr>
+<tr data-k="sf excl"><td>11</td><td class="lead">Facebook friendship degree</td><td><span class="grade" data-g="X">X</span></td><td>—</td><td>n.r.</td><td>721M users, 68.7B edges</td><td>Visual</td><td>—</td><td>Authors reject power laws; 5,000-friend cap</td><td><span class="cat" data-c="excl">Not a power law</span></td></tr>
+<tr data-k="sf none"><td>12</td><td class="lead">Twitter followers</td><td><span class="grade" data-g="R">R</span></td><td>CCDF regression</td><td>2.276 (convention unclear)</td><td>41.7M users; ~5 dec</td><td>Graphical</td><td>None</td><td>Tail rises above power law beyond 10⁵</td><td>—</td></tr>
+<tr data-k="sf none"><td>13</td><td class="lead">Coauthorship (Serafino)</td><td><span class="grade" data-g="E">E</span></td><td>FSS</td><td>pdf ≈ 3.6 <span class="mk mk--ih">derived</span></td><td>CS coauthorship</td><td>FSS</td><td>—</td><td>γ &gt; 3; cutoff historically</td><td>—</td></tr>
+<tr data-k="sf none"><td>14</td><td class="lead">Social networks scale-free</td><td><span class="grade" data-g="X">X</span></td><td>Tiers / FSS</td><td>—</td><td>Broido: 0% Strong; Serafino: 69% NSF</td><td>CSN; FSS</td><td>LN etc.</td><td>Reciprocal ties cost time; platform caps</td><td>—</td></tr>
+<tr data-k="sf none"><td>15</td><td class="lead">Trade networks scale-free (Liu 2021)</td><td><span class="grade" data-g="E">E</span></td><td>Tiers, Top-N</td><td>—</td><td>Export/import 38%; total 69%</td><td>CSN tiers</td><td>LN etc.</td><td>Verdict depends on weight-aware simplification</td><td>—</td></tr>
+<tr data-k="sf none"><td>16</td><td class="lead">Degree–degree distance η power law</td><td><span class="grade" data-g="R">R</span></td><td>p(η)</td><td>n.r.</td><td>32 networks</td><td>AICc</td><td>Exp cutoff</td><td>Reframing; percentages do not map onto 32</td><td>—</td></tr>
+<tr data-k="sf none"><td>17</td><td class="lead">Non-growing scale-free networks (Lynn 2024)</td><td><span class="gq"><b>A (model)</b>;</span> <span class="grade" data-g="E">E</span></td><td>γ = 1 + 1/p</td><td>Tunable (pdf)</td><td>Model + comparisons</td><td>Theory</td><td>—</td><td>Mechanism without growth</td><td>—</td></tr>
+<tr data-k="gm caution"><td>18</td><td class="lead">BA γ = 3</td><td><span class="gq"><b>A (model)</b>;</span> <span class="grade" data-g="E">E</span> <span class="gq">in nature</span></td><td>Theorem</td><td>3 (pdf), d ≤ n<sup>1/15</sup></td><td>—</td><td>Proof (LCD model)</td><td>—</td><td>Exact in a re-specified model over a sliver of degrees</td><td><span class="cat" data-c="caution">Cautionary as a universal value</span></td></tr>
+<tr data-k="gm none"><td>19</td><td class="lead">Offset PA (DMS)</td><td><span class="gq"><b>A (model)</b>;</span> <span class="grade" data-g="E">E</span></td><td>γ = 2 + A/m</td><td>Tunable (pdf)</td><td>Newman 2009 citations: r = 6.38</td><td>Exact solution</td><td>—</td><td>One free parameter per exponent</td><td>—</td></tr>
+<tr data-k="gm caveat"><td>20</td><td class="lead">Linear attachment kernel in nature</td><td><span class="grade" data-g="X">X</span> <span class="gq">(most);</span> <span class="grade" data-g="D">D</span> <span class="gq">(some)</span></td><td>Π ∝ k<sup>α</sup> (kernel)</td><td>α = 1</td><td>47 KONECT networks: 70% sublinear, 0 exactly linear</td><td>Log-regression; ML (PAFit)</td><td>Sub/superlinear</td><td>Kernels 0.6–1.3; confounded by fitness, aging, windows</td><td><span class="cat" data-c="caveat">Caveat: kernel rarely linear</span></td></tr>
+<tr data-k="gm caveat"><td>21</td><td class="lead">Degree predicts future links</td><td><span class="grade" data-g="R">R</span></td><td>Π increasing in k</td><td>—</td><td>Many temporal datasets</td><td>Kernel estimation</td><td>Flat kernel</td><td>Robust qualitatively</td><td><span class="cat" data-c="caveat">Caveat: kernel rarely linear</span></td></tr>
+<tr data-k="gm caveat"><td>22</td><td class="lead">PA explains observed p<sub>k</sub></td><td><span class="grade" data-g="C">C</span> <span class="gq">at best</span></td><td>—</td><td>—</td><td>APS, Flickr etc.</td><td>Kernel + p<sub>k</sub></td><td>Fitness, aging</td><td>APS: PA + growth gives log-normal</td><td><span class="cat" data-c="caveat">Caveat: kernel rarely linear</span></td></tr>
+<tr data-k="gm none"><td>23</td><td class="lead">Superlinear kernel looks power-law pre-asymptotically</td><td><span class="gq"><b>A (model)</b></span></td><td>KRL + finite N</td><td>δ = 1.15 → PL up to N ~ 10¹⁷</td><td>Model</td><td>Analysis</td><td>—</td><td>Blurs the knife-edge; kernels unidentifiable from p<sub>k</sub></td><td>—</td></tr>
+<tr data-k="gm none"><td>24</td><td class="lead">No local rule gives superlinear PA</td><td><span class="gq"><b>A (model)</b></span></td><td>Redirection</td><td>—</td><td>Model</td><td>Proof</td><td>—</td><td>Redirection factor bounded by 1</td><td>—</td></tr>
+<tr data-k="gm none"><td>25</td><td class="lead">Bianconi–Barabási fitness, condensation</td><td><span class="gq"><b>A (model)</b>; condensation untested</span></td><td>Π ∝ ηk</td><td>Multiscaling</td><td>No observed condensate</td><td>Theory</td><td>—</td><td>No dataset with verified condensate</td><td>—</td></tr>
+<tr data-k="gm safe"><td>26</td><td class="lead">Hidden variable = GDP (World Trade Web)</td><td><span class="grade" data-g="C">C</span> <span class="gq">(upper)</span></td><td>r(h, h′)</td><td>Inherited</td><td>World Trade Web</td><td>Model with measured GDP</td><td>Degree, correlations, clustering</td><td>Independent driver predicts three observables; one system</td><td><span class="cat" data-c="safe">Headline, with caveat</span></td></tr>
+<tr data-k="gm none"><td>27</td><td class="lead">Joint PA + fitness (PAFit 2016; Zhou 2023)</td><td><span class="grade" data-g="R">R</span></td><td>Π ~ ω(k + b)</td><td>Kernel flat at high k</td><td>32 networks (AICc 31/32)</td><td>ML/AICc</td><td>Single-factor models</td><td>Fitness absorbs “PA”; combined models win</td><td>—</td></tr>
+<tr data-k="gm none"><td>28</td><td class="lead">Rich-get-richer ≡ fit-get-richer</td><td><span class="gq"><b>A (model)</b></span></td><td>Mean field</td><td>—</td><td>Theory + K₀ ≈ 1</td><td>Analysis</td><td>—</td><td>Identifiability limit; needs node trajectories</td><td>—</td></tr>
+<tr data-k="gm none"><td>29</td><td class="lead">Aging required in citation growth</td><td><span class="grade" data-g="R">R</span></td><td>Π ∝ k(t − t<sub>i</sub>)<sup>−ν</sup> etc.</td><td>—</td><td>APS: relevance ↓100× in 3 yr</td><td>Discrete choice; classifiers</td><td>With/without aging</td><td>Necessary covariate, not a tail generator</td><td>—</td></tr>
+<tr data-k="gm none"><td>30</td><td class="lead">Web copying model</td><td><span class="grade" data-g="C">C</span></td><td>Copy prob. α</td><td>(2 − α)/(1 − α) <span class="mk mk--unv">unverified</span></td><td>No crawl-history test</td><td>Theory</td><td>—</td><td>Microscopic route to linear PA</td><td>—</td></tr>
+<tr data-k="gm caution"><td>31</td><td class="lead">Duplication–divergence drives yeast PPI</td><td><span class="grade" data-g="X">X</span> <span class="gq">as driver; exponent</span> <span class="grade" data-g="E">E</span></td><td>Retention-dependent</td><td>Tunable or none</td><td>Yeast rates</td><td>Rate comparison + simulation</td><td>—</td><td>Interaction turnover outpaces duplication</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+<tr data-k="gm none"><td>32</td><td class="lead">Hyperedge copying</td><td><span class="grade" data-g="R">R</span></td><td>11-parameter model</td><td>Tunable ζ</td><td>27 hypergraphs</td><td>Fit + link prediction</td><td>ER, PA hypergraphs</td><td>Qualitative agreement; AUC &gt; 0.85 in 14/25</td><td>—</td></tr>
+<tr data-k="gm caution"><td>33</td><td class="lead">FKP optimization gives a power law</td><td><span class="grade" data-g="X">X</span> <span class="gq">(model)</span></td><td>Trade-off</td><td>Claimed PL</td><td>Model</td><td>Proof</td><td>—</td><td>PL only on a vanishing fraction of nodes</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+<tr data-k="gm none"><td>34</td><td class="lead">Tempered PA</td><td><span class="gq"><b>A (model)</b>;</span> <span class="grade" data-g="C">C</span> <span class="gq">empirically</span></td><td>PL then exp</td><td>2 below A; 1–3 two-parameter</td><td>AS, PPI, coauthorship</td><td>Log–log R²</td><td>—</td><td>Cutoff capacity untested</td><td>—</td></tr>
+<tr data-k="gm caveat"><td>35</td><td class="lead">Hyperbolic geometry / PSO</td><td><span class="grade" data-g="C">C</span> <span class="gq">(upper); exponent</span> <span class="grade" data-g="E">E</span></td><td>γ = 1 + 1/β</td><td>Tunable (pdf)</td><td>AS (11 snapshots), PGP, <i>E. coli</i></td><td>p(x) curves; link prediction</td><td>PA; other predictors</td><td>Out-of-sample AS links; best on hard links</td><td><span class="cat" data-c="caveat">Caveat required</span></td></tr>
+<tr data-k="gm safe"><td>36</td><td class="lead">Densification</td><td><span class="grade" data-g="R">R</span><span class="gq">; exponent</span> <span class="grade" data-g="E">E</span></td><td>E ∝ N<sup>a</sup></td><td>a = 1.08–1.68 (reg)</td><td>9 datasets; ≤2 dec of N</td><td>LS</td><td>Artefact checks</td><td>Domain-specific; ≤2 decades</td><td><span class="cat" data-c="safe">Headline, with caveat</span></td></tr>
+<tr data-k="gm none"><td>37</td><td class="lead">Shrinking diameter</td><td><span class="grade" data-g="R">R</span></td><td>—</td><td>—</td><td>Same</td><td>Measurement</td><td>Sampling checks</td><td>Definition-sensitive</td><td>—</td></tr>
+<tr data-k="gm none"><td>38</td><td class="lead">Forest-fire mechanism</td><td><span class="grade" data-g="C">C</span></td><td>Burning model</td><td>—</td><td>Same</td><td>Simulation</td><td>—</td><td>Sufficient; necessity untested</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Copied from the report's master table. Abbreviations: “dec” decades; “n.r.” not reported; “—” not applicable; LS least squares; ML maximum likelihood; LN log-normal; SE stretched exponential; LR likelihood ratio; FSS finite-size scaling; RV regular variation; PA preferential attachment; PL power law. Row 20 writes the kernel exponent α; this page's simulation writes it δ. The “Presented as” column is this page's matching of the report's website notes to rows; rows the notes do not name show “—”.</p>
+</div>
+</div>
+</section>
+
+<!-- POPULAR CLAIMS -->
+<section class="wrap sec" id="popular" aria-labelledby="pop-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Popular claims</span><p class="note">The two rows of the report's fact-check about scale-free networks. “Rich get richer explains citations” is on <a href="networks-language.html">the language and citations page</a>; the Internet's “Achilles' heel” on <a href="networks-behaviour.html">the Internet and behaviour page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="pop-h">“Scale-free networks are everywhere” is false as stated, and “scale-free networks are rare” is true only under one definition</h2>
+</div>
+<div class="table-wrap t-mid">
+<table>
+<thead><tr><th>Claim</th><th>Evidence</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td class="lead">“Scale-free networks are everywhere”</td><td>4% of 928 datasets Strongest; 49% Not Scale Free; log-normal favoured over power law 48% to 12%; 39% have median α in [2, 3] (<a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019</a>)</td><td><strong>False as stated.</strong> Defensible: “heavy-tailed degree distributions are nearly everywhere; demonstrably pure power laws are rare”</td></tr>
+<tr><td class="lead">“Scale-free networks are rare”</td><td>True only under a pure-power-law definition; 49% of undirected KONECT networks are regularly varying with ξ &gt; 1/4 (<a href="https://arxiv.org/abs/1811.02071">Voitalov et al. 2019</a>); 64% not rejected under a dependent-sample test (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/">Artico et al. 2020</a>)</td><td><strong>Definition-dependent.</strong> Say which definition. Do not cite Quanta's “67% failed” or Holme's “57%”: neither matches the published 49% Not Scale Free</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CORRECTIONS AND VERIFY -->
+<section class="wrap sec" id="corrections" aria-labelledby="cor-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Corrections and checks</span><p class="note">Numbered as in the report's table of corrections. Rows on other topics are on the other pages of this section.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="cor-h">Eight common citations in this area are wrong or ambiguous, and the Broido–Clauset extraction heads the list of numbers to verify</h2>
+</div>
+<div class="table-wrap t-mid cor">
+<table>
+<thead><tr><th>#</th><th>Common citation or brief claim</th><th>Correction</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Broido &amp; Clauset analysed “927 networks”; “52% super-weak”</td><td><strong>Published: 928 datasets, 3,662 simple graphs; 49% Not Scale Free, so 51% show some evidence.</strong> 927, 4,477 and 52% (“weakest-possible evidence”) are the arXiv v1 numbers. Super-Weak alone is 46% (extraction)</td></tr>
+<tr><td>2</td><td>Broido–Clauset percentages sum to 100</td><td><strong>They are cumulative.</strong> Strongest ⊂ Strong ⊂ Weak ⊂ Weakest; Super-Weak is a parallel set containing Strong. Implied Super-Weak ∩ Weakest = 24% <span class="mk mk--ih">derived</span></td></tr>
+<tr><td>3</td><td>Quanta: “67% failed”; Holme: “57%” met some criterion</td><td><strong>Neither matches the published paper; do not cite</strong></td></tr>
+<tr><td>4</td><td>Serafino: 185 networks in the domain table</td><td><strong>Resolved 5 Dec 2026: 185 is right.</strong> The extraction omitted five of the paper's ten categories (Affiliation, Annotation, Authorship, Citation, Text); with them the rows sum to 185 (arXiv Table I)</td></tr>
+<tr><td>11</td><td>Peel, Peixoto &amp; De Domenico 2022 as a growth-model-selection paper</td><td><strong>It argues for generative-model inference in general; it contains no growth-mechanism selection</strong></td></tr>
+<tr><td>16</td><td>Stumpf &amp; Porter 2012 DOI</td><td><strong>10.1126/science.1216142</strong> per search result; an extraction gave 1218171; confirm</td></tr>
+<tr><td>21</td><td>Newman 2001 LANL kernel “0.89 ± 0.98”</td><td><strong>Implausible error bar; likely ± 0.08</strong>; verify</td></tr>
+<tr><td>34</td><td>Two “Zhou et al. 2023” papers</td><td><i>Chaos, Solitons &amp; Fractals</i> (η scale-freeness) and <i>Nat. Commun.</i> (nature against nurture) are different papers</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="sub" id="verify">Verify before citing</h3>
+<p class="small muted" style="max-width: var(--measure)">“Everything below is marked [unverified] or † in the notes or above, depends on a post-mid-2026 identifier, or came from a fetch-tool or automated extraction.” Bold rows “change a headline number if wrong.”</p>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>Item</th><th>What to verify</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td class="lead"><strong>Broido–Clauset extraction</strong></td><td><strong>Super-Weak 46% overall; per-domain rows (biological 63% NSF, 33% Super-Weak, 19% Weakest, 6% Strongest; social 50% NSF, 0% Strong; technological 8% NSF, 90% Super-Weak); category definitions; synthetic-validation outcome</strong></td><td><i>Nat. Commun.</i> 10:1017, Table 2 and Methods</td></tr>
+<tr><td class="lead"><strong>Serafino et al.</strong></td><td>Cutoff exponent d ≈ −1/(γ<sub>c</sub> + 1) against the natural cutoff (the domain total, 185, was resolved on 5 Dec 2026 from arXiv Table I)</td><td>PNAS 118:e2013825118 (full text blocked, 403)</td></tr>
+<tr><td class="lead">Barabási blog numbers</td><td>62% of preferential-attachment graphs “Weak”, 0% “Strongest”, 51% of Erdős–Rényi graphs “Weak”</td><td>Blog PDF; not peer-reviewed</td></tr>
+<tr><td class="lead">Zhou, Meng &amp; Stanley 2020</td><td>16.7% against 37.5% (28.1% against 56.2%) do not map onto 32 networks</td><td>PNAS 117:14812</td></tr>
+<tr><td class="lead">Zhou et al. 2023 (η)</td><td>Author list, volume</td><td><i>Chaos, Solitons &amp; Fractals</i>; arXiv:2310.08110</td></tr>
+<tr><td class="lead">Stumpf &amp; Porter 2012</td><td>DOI 10.1126/science.1216142 (search result) against 10.1126/science.1218171 (automated extraction)</td><td><i>Science</i> 335:665</td></tr>
+<tr><td class="lead">Jeong 2000/2001</td><td>γ ≈ 2.2, γ ≈ 2.4, cutoff ≈ 20, ~1,870 proteins</td><td><i>Nature</i> 407:651; 411:41</td></tr>
+<tr><td class="lead">Khanin &amp; Wit 2006</td><td>Number of networks tested; alternatives</td><td>J. Comput. Biol. 13:810 (rate-limited)</td></tr>
+<tr><td class="lead">Twitter exponent</td><td>2.276: CCDF or PDF?</td><td>Kwak et al. WWW 2010</td></tr>
+<tr><td class="lead">Standard results cited <span class="mk mk--dag">†</span></td><td>Cohen et al. 2000; Pastor-Satorras &amp; Vespignani 2001; Cohen &amp; Havlin 2003; Boguñá et al. 2004; Chatterjee &amp; Durrett 2009; Callaway et al. 2000</td><td>PRL 85:4626; 86:3200; 90:058701; EPJB 38:205; Ann. Probab. 37:2332; PRL 85:5468</td></tr>
+<tr><td class="lead">Bollobás–Riordan–Spencer–Tusnády extension</td><td>Proven degree range beyond n<sup>1/15</sup> (Jordan 2006; van der Hofstad)</td><td>RSA 10.1002/rsa.20101</td></tr>
+<tr><td class="lead"><strong>Newman 2001 LANL kernel</strong></td><td><strong>0.89 ± “0.98” as fetched; likely ± 0.08</strong></td><td>PRE 64:025102</td></tr>
+<tr><td class="lead"><strong>Pham et al. 2016</strong></td><td><strong>Kernel exponent ≈ 0.43 with fitness (automated summary)</strong></td><td><i>Sci. Rep.</i> 6:32558</td></tr>
+<tr><td class="lead">Barabási et al. 2002</td><td>Coauthorship kernel exponent</td><td>Physica A 311:590</td></tr>
+<tr><td class="lead">Kunegis 2013</td><td>Per-network β table</td><td>arXiv:1303.6271</td></tr>
+<tr><td class="lead">Krapivsky &amp; Redner 2001</td><td>Redirection γ = 1 + 1/r</td><td>PRE 63:066123</td></tr>
+<tr><td class="lead">Kumar et al. 2000</td><td>Copying exponent (2 − α)/(1 − α); bipartite-core prediction</td><td>FOCS 2000</td></tr>
+<tr><td class="lead">Caldarelli et al. 2002</td><td>Exponential fitness + threshold gives γ = 2</td><td>PRL 89:258702</td></tr>
+<tr><td class="lead">Gabel &amp; Redner</td><td>Journal (J. Stat. Mech. 2013?)</td><td>arXiv:1212.0518</td></tr>
+<tr><td class="lead">Young et al. 2019</td><td>PRX 9:041056 venue and article number</td><td>—</td></tr>
+<tr><td class="lead">Presser et al. 2008</td><td>Retention and asymmetry numbers (blocked)</td><td>PNAS 105:950</td></tr>
+<tr><td class="lead">Krioukov 2010</td><td>γ = 2α/ζ + 1 and T formulas</td><td>PRE 82:036106</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows of the report's list that concern this page's two domains. The report's peer-review list names, among this page's sources, Kitsak, Voitalov &amp; Krioukov 2020 (PRR 2:043113), Lynn, Holmes &amp; Palmer 2024 (<i>PNAS Nexus</i>), both Zhou et al. 2023 papers, Touwen et al. 2024 (<i>Sci. Rep.</i>) and He, Chodrow &amp; Mucha 2025 (PRE) as peer-reviewed, and Lee 2025 (arXiv:2509.12135) and Cirkovic, Wang &amp; Cline 2024 (arXiv:2410.22703) as preprints. None has a post-mid-2026 identifier.</p>
+</div>
+</div>
+</section>
+
+<!-- OPEN QUESTIONS -->
+<section class="wrap sec" id="open" aria-labelledby="open-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Open questions</span><p class="note">Rows of the report's table of gaps for which “the researchers found no published study”. Most need only public data.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="open-h">The missing power analysis of the regular-variation estimators would decide whether “common” survives</h2>
+</div>
+<div class="table-wrap t-wide gaps">
+<table>
+<thead><tr><th>Gap</th><th>What a study would do</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>False-positive rate of the Voitalov estimators on log-normal data</td><td>Simulate log-normal and stretched-exponential degree sequences at n = 10³–10⁶ (and as graphs, with dependence); apply Hill, moments and kernel estimators with double bootstrap; report how often all give ξ̂ &gt; 1/4</td><td>Decides whether “scale-free networks are common” survives; “the single most important missing power analysis”</td></tr>
+<tr><td>No corpus-wide scale-free reanalysis since 2019</td><td>Rerun Broido–Clauset tiers, Voitalov estimators and Artico's dependent-sample test on the current Netzschleuder/ICON corpus; report sensitivity to the simplification rule</td><td>Separates statistics from definition in one analysis</td></tr>
+<tr><td>No randomized measurement of the attachment kernel</td><td>Randomly promote nodes (or randomly place links) on a platform or in an experiment; estimate the kernel by PAFit-style maximum likelihood with fitness</td><td>Would make preferential attachment causal</td></tr>
+<tr><td>No observed Bianconi–Barabási condensation</td><td>Search for a node with a finite, persistent share of links with independently measured fitness</td><td>The one distinctive fitness-model prediction</td></tr>
+<tr><td>No capacity test of tempered preferential attachment</td><td>Compare fitted cutoffs with measured router port counts or collaboration time budgets</td><td>Turns an optimization story into a constraint test</td></tr>
+<tr><td>No log-normal against power-law epidemic-threshold comparison on one network</td><td>Fit both to the same degree sequence; compare predicted and simulated thresholds and attack curves</td><td>Quantifies what “scale-free” buys</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FACTS -->
+<section class="wrap sec" id="facts" aria-labelledby="facts-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Facts</span><p class="note">Each card keeps the report's grade and marks. “Unflagged in report” means the report attaches no mark to the value; it does not mean the value was checked.</p></aside>
+<div>
+<div class="sec-head"><h2 id="facts-h">Twenty-four findings, each with its definition, convention and mark</h2></div>
+<div class="facts" id="fact-list">
+<article class="fact"><p><span class="num muted">1.</span> <strong>Under a pure-power-law test, 4% of 928 network datasets are “Strongest” and 49% “Not Scale Free”.</strong> The 928 datasets gave 3,662 usable simple graphs, about 3.9 per dataset, fitted by discrete maximum likelihood with bootstrap and Vuong tests.</p><div class="meta"><span class="gq"><b>Holds under definition (i)</b></span><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019</a></span></div></article>
+<article class="fact"><p><span class="num muted">2.</span> <strong>Broido and Clauset's categories are nested, not exclusive.</strong> Strongest ⊂ Strong ⊂ Weak ⊂ Weakest; Super-Weak (46%) is a parallel set, and its overlap with Weakest is 24%.</p><div class="meta"><span class="mk mk--unv">46%: extraction</span><span class="mk mk--ih">24%: derived</span><span>Report arithmetic</span></div></article>
+<article class="fact"><p><span class="num muted">3.</span> <strong>The log-normal was favoured over the power law in 48% of the 928 datasets and the power law over the log-normal in 12%.</strong> So the log-normal is at least as good in 88%.</p><div class="meta"><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019</a></span></div></article>
+<article class="fact"><p><span class="num muted">4.</span> <strong>Only 39% of the 928 datasets have a median PDF exponent in [2, 3], and 32% have α ≥ 3.</strong> “Real networks are generically scale-free with 2 &lt; γ &lt; 3” is refuted.</p><div class="meta"><span class="grade" data-g="X">X</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019</a></span></div></article>
+<article class="fact"><p><span class="num muted">5.</span> <strong>Quanta's “67% failed” and Holme's “57%” do not match the published paper.</strong> The published figure is 49% Not Scale Free; 927 networks and 52% are arXiv v1 numbers.</p><div class="meta"><span>Correction</span><span><a href="https://ar5iv.labs.arxiv.org/html/1801.03400">arXiv:1801.03400</a></span></div></article>
+<article class="fact"><p><span class="num muted">6.</span> <strong>Under regular variation, 49% of undirected networks are power-law and 29% have a divergent second moment.</strong> Among 115 KONECT networks with at least 1,000 nodes; 82% of directed networks are power-law on at least one side, 24% on both.</p><div class="meta"><span class="gq">Heavy tail established; index</span> <span class="grade" data-g="E">E</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/abs/1811.02071">Voitalov et al. 2019</a></span></div></article>
+<article class="fact"><p><span class="num muted">7.</span> <strong>Serafino et al. classify 27% of networks strongly scale-free from a collapse over 0.6 decade of network size (N/4 to N).</strong> Their ten domain categories total 185 networks (arXiv Table I, checked 5 Dec 2026).</p><div class="meta"><span class="grade" data-g="C">C</span><span>(weak)</span><span><a href="https://arxiv.org/pdf/1905.09512">Serafino et al. 2021</a></span></div></article>
+<article class="fact"><p><span class="num muted">8.</span> <strong>A dependent-sample KS test finds about 64% of testable networks consistent with a power law at 80% or better power.</strong> 4,482 degree sequences; the null was the Price model alone, and non-rejection is not confirmation.</p><div class="meta"><span class="grade" data-g="C">C</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/">Artico et al. 2020</a></span></div></article>
+<article class="fact"><p><span class="num muted">9.</span> <strong>In Barabási's blind test, 62% of synthetic preferential-attachment networks reached “Weak” and 0% “Strongest”.</strong> 51% of Erdős–Rényi graphs were classed “Weak”. The numbers were not independently verified.</p><div class="meta"><span class="mk mk--pre">blog post, not peer-reviewed</span><span><a href="https://uploads-ssl.webflow.com/58bcae2c9d6c401e73a26fed/5aa01d3e24eebb000199a0a2_loveisallyouneed.pdf">Barabási 2018</a></span></div></article>
+<article class="fact"><p><span class="num muted">10.</span> <strong>Finite size leaves typical corpus networks about 1–1.5 decades of degree tail.</strong> At N = 10⁴ and ⟨k⟩ = 3 the structural cutoff is about 173 (2.2 decades), less an x<sub>min</sub> of 5–10.</p><div class="meta"><span class="mk mk--ih">derived; scale-free researcher</span><span>Boguñá et al. 2004 <span class="mk mk--dag">†</span></span></div></article>
+<article class="fact"><p><span class="num muted">11.</span> <strong>The aggregated IntAct interactome passes a power-law test (p = 0.35), but only about 29% of individual studies do.</strong> Bait usage is itself power-law distributed (α = 3.13) and correlates with degree (r = 0.57).</p><div class="meta"><span class="gq">Unresolved;</span> <span class="grade" data-g="C">C</span><span>at most</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://elifesciences.org/articles/99951">Blumenthal et al. 2024</a></span></div></article>
+<article class="fact"><p><span class="num muted">12.</span> <strong>Across 14,936 biochemical network projections, “no more than a few … are any more than super-weakly scale-free”.</strong></p><div class="meta"><span class="grade" data-g="X">X</span><span>for “biochemical networks are scale-free”</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.nature.com/articles/s41598-021-85903-1">Smith, Kim &amp; Walker 2021</a></span></div></article>
+<article class="fact"><p><span class="num muted">13.</span> <strong>Facebook's degree distribution (721 million users, 68.7 billion edges) is curved, with a 5,000-friend cap.</strong> “Strict power-law models are inappropriate for Facebook's degree distribution.”</p><div class="meta"><span class="grade" data-g="X">X</span><span class="cat" data-c="excl">Not a power law</span><span><a href="https://arxiv.org/abs/1111.4503">Ugander et al. 2011</a></span></div></article>
+<article class="fact"><p><span class="num muted">14.</span> <strong>The SIS epidemic threshold vanishes on any network whose maximum degree grows with N, including γ &gt; 3.</strong> “No epidemic threshold” is not specific to scale-free networks.</p><div class="meta"><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/abs/1010.1646">Castellano &amp; Pastor-Satorras 2010</a></span></div></article>
+<article class="fact"><p><span class="num muted">15.</span> <strong>Barabási–Albert's γ = 3 is proven only for degrees up to n<sup>1/15</sup>, about 4 at n = 10⁹.</strong> The exact 3 belongs to the linearized chord diagram re-specification of the model.</p><div class="meta"><span class="gq"><b>A (model)</b>; E in nature</span><span class="mk mk--ih">range derived</span><span><a href="https://www.mathematik.uni-muenchen.de/~kpanagio/ModelsLitSS12/DegreeSequenceBA.pdf">Bollobás et al. 2001</a></span></div></article>
+<article class="fact"><p><span class="num muted">16.</span> <strong>Of 47 temporal KONECT networks, 70% have sublinear attachment kernels and none is exactly linear.</strong> Log-regression on one aggregated window, without fitness or aging; 30% are superlinear.</p><div class="meta"><span class="grade" data-g="X">X</span><span>(most);</span><span class="grade" data-g="D">D</span><span>(some), for a linear kernel</span><span><a href="https://arxiv.org/pdf/1303.6271">Kunegis et al. 2013</a></span></div></article>
+<article class="fact"><p><span class="num muted">17.</span> <strong>With a kernel exponent of 1.15 and m = 2, networks of about 10⁴ nodes are deeply pre-asymptotic; the condensed state needs about 10¹⁷.</strong> In the report's words, mildly superlinear kernels “look like power laws for an astronomically long time”.</p><div class="meta"><span class="gq"><b>A (model)</b></span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/0804.1366">Krapivsky &amp; Krioukov 2008</a></span></div></article>
+<article class="fact"><p><span class="num muted">18.</span> <strong>Triangle-closing edges were 23–66% of new edges in four online networks.</strong> Kernel τ was about 1.0 for Flickr and Delicious, 0.9 for Answers and 0.6 for LinkedIn.</p><div class="meta"><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.cs.cmu.edu/~jure/pubs/microEvol-kdd08.pdf">Leskovec et al. 2008</a></span></div></article>
+<article class="fact"><p><span class="num muted">19.</span> <strong>Independently measured GDP, used as the hidden variable, reproduces the World Trade Web's degree distribution, degree correlations and clustering–degree relation.</strong> One system; GDP's own tail is unexplained.</p><div class="meta"><span class="grade" data-g="C">C</span><span>(upper)</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/abs/cond-mat/0403051">Garlaschelli &amp; Loffredo 2004</a></span></div></article>
+<article class="fact"><p><span class="num muted">20.</span> <strong>A combined fitness-and-degree model was preferred by AICc in 31 of 32 networks.</strong> Degree won in 81.8% of social networks and fitness in 85.7% of non-social ones.</p><div class="meta"><span class="grade" data-g="R">R</span><span class="mk mk--rev">peer-reviewed, <i>Nat. Commun.</i> 2023</span><span><a href="https://www.nature.com/articles/s41467-023-42856-5">Zhou et al. 2023</a></span></div></article>
+<article class="fact"><p><span class="num muted">21.</span> <strong>In yeast, interaction turnover outpaces gene duplication, so duplication does not drive the degree distribution.</strong> About 8.3 × 10⁻⁴ effective duplications per gene per million years, against 4.8–8.6 × 10⁻⁴ new interactions per protein pair per million years, “more than 100” genome-wide.</p><div class="meta"><span class="grade" data-g="X">X</span><span>for duplication–divergence as driver</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/cond-mat/0207043">Wagner 2003</a></span></div></article>
+<article class="fact"><p><span class="num muted">22.</span> <strong>The FKP optimization model does not produce a power law.</strong> For almost all parameter scalings, nearly all nodes have degree 1 or degrees decay exponentially.</p><div class="meta"><span class="grade" data-g="X">X</span><span>(model)</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.sciencedirect.com/science/article/pii/S0304397507001326">Berger et al. 2003/2007</a></span></div></article>
+<article class="fact"><p><span class="num muted">23.</span> <strong>Hyperbolic geometry predicts new AS Internet links across 11 BGP snapshots, and gives clustering 0.83 against 0.12 for preferential attachment.</strong> Coordinates are inferred from the same network.</p><div class="meta"><span class="grade" data-g="C">C</span><span>(upper); exponent E</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.nature.com/articles/nature11459">Papadopoulos et al. 2012</a></span></div></article>
+<article class="fact"><p><span class="num muted">24.</span> <strong>Networks densify as E ∝ N<sup>a</sup> with a = 1.08–1.68 across nine temporal datasets.</strong> Regression exponent; N spans one to two decades within each dataset, and a depends on the domain.</p><div class="meta"><span class="grade" data-g="R">R</span><span>; exponent E</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/physics/0603229">Leskovec et al. 2007</a></span></div></article>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<section class="wrap sec" id="sources" aria-labelledby="src-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Sources</span><p class="note">Every link appears in the research report. A dagger marks a source whose full text the researchers did not open; “preprint” and “peer-reviewed” repeat the report's labels.</p></aside>
+<div>
+<div class="sec-head"><h2 id="src-h">Sources</h2><p>From the report <i>Networks information and language scaling laws</i>. Titles are given where the report records them; otherwise the link text describes the content the report draws on.</p></div>
+<ol class="sources">
+<li class="src-group">The scale-free debate and network statistics</li>
+<li><a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019, “Scale-free networks are rare”, <i>Nat. Commun.</i> 10:1017</a>; arXiv versions: <a href="https://arxiv.org/abs/1801.03400">arXiv:1801.03400</a> (the report quotes its v1 abstract), <a href="https://ar5iv.labs.arxiv.org/html/1801.03400">ar5iv</a></li>
+<li><a href="https://www.nature.com/articles/s41467-019-09038-8">Holme 2019, “Rare and everywhere: perspectives on scale-free networks”, <i>Nat. Commun.</i> 10:1016</a></li>
+<li><a href="https://www.quantamagazine.org/scant-evidence-of-power-laws-found-in-real-world-networks-20180215/">Klarreich 2018, “Scant evidence of power laws found in real-world networks”, <i>Quanta</i></a></li>
+<li><a href="https://arxiv.org/abs/1811.02071">Voitalov, van der Hoorn, van der Hofstad &amp; Krioukov 2019, “Scale-free networks well done”, PRR 1:033034</a></li>
+<li><a href="https://arxiv.org/pdf/1905.09512">Serafino et al. 2021, “True scale-free networks hidden by finite size effects”, PNAS 118:e2013825118</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/">Artico, Smolyarenko, Vinciotti &amp; Wit 2020, “How rare are power-law networks really?”, <i>Proc. R. Soc. A</i> 476:20190742</a></li>
+<li><a href="https://uploads-ssl.webflow.com/58bcae2c9d6c401e73a26fed/5aa01d3e24eebb000199a0a2_loveisallyouneed.pdf">Barabási 2018, “Love is all you need: Clauset's fruitless search for scale-free networks”</a> <span class="mk mk--pre">blog PDF, not peer-reviewed</span></li>
+<li><a href="https://arxiv.org/abs/2410.22703">Cirkovic, Wang &amp; Cline 2024, “On tail inference in scale-free inhomogeneous random graphs”, arXiv:2410.22703</a> <span class="mk mk--pre">preprint</span></li>
+<li><a href="https://arxiv.org/pdf/0706.1062">Clauset, Shalizi &amp; Newman 2009, “Power-law distributions in empirical data”, <i>SIAM Rev.</i> 51:661</a> (arXiv version; <a href="https://epubs.siam.org/doi/10.1137/070710111">SIAM</a>)</li>
+<li><a href="https://amaral.northwestern.edu/media/publication_pdfs/2019_PRL_Testing-Statistical-Laws.pdf">Gerlach &amp; Altmann 2019, “Testing statistical laws in complex systems”, PRL 122:168301</a></li>
+<li><a href="https://vigna.di.unimi.it/ftp/papers/GraphStructure.pdf">Meusel, Vigna, Lehmberg &amp; Bizer 2015, web graph structure in the 2012 Common Crawl, <i>J. Web Sci.</i> 1:33</a></li>
+<li><a href="https://doi.org/10.1038/35036627">Jeong et al. 2000, metabolic networks of 43 organisms, <i>Nature</i> 407:651</a> <span class="mk mk--dag">†</span>; <a href="https://doi.org/10.1038/35075138">Jeong et al. 2001, yeast protein interactions, <i>Nature</i> 411:41</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://www.math.ucla.edu/~mason/papers/critical.pdf">Stumpf &amp; Porter 2012, “Critical truths about power laws”, <i>Science</i> 335:665</a> <span class="mk mk--unv">DOI to confirm</span></li>
+<li><a href="https://www.liebertpub.com/doi/10.1089/cmb.2006.13.810">Khanin &amp; Wit 2006, “How scale-free are biological networks?”, <i>J. Comput. Biol.</i> 13:810</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://elifesciences.org/articles/99951">Blumenthal et al. 2024, study bias in protein-interaction data, <i>eLife</i></a></li>
+<li><a href="https://doi.org/10.1038/nbt1116">Han et al. 2005, sampling of interactome networks, <i>Nat. Biotechnol.</i></a></li>
+<li><a href="https://www.pnas.org/doi/10.1073/pnas.0501179102">Stumpf, Wiuf &amp; May 2005, “Subnets of scale-free networks are not scale-free”, PNAS 102:4221</a></li>
+<li><a href="https://www.nature.com/articles/s41598-021-85903-1">Smith, Kim &amp; Walker 2021, scale-freeness of 14,936 biochemical network projections, <i>Sci. Rep.</i></a></li>
+<li><a href="https://arxiv.org/abs/1111.4503">Ugander, Karrer, Backstrom &amp; Marlow 2011, “The anatomy of the Facebook social graph”, arXiv:1111.4503</a></li>
+<li><a href="https://www.ambuehler.ethz.ch/CDstore/www2010/www/p591.pdf">Kwak, Lee, Park &amp; Moon 2010, “What is Twitter?”, WWW '10, pp. 591–600</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7334507">Zhou, Meng &amp; Stanley 2020, degree–degree distance, PNAS 117:14812</a></li>
+<li><a href="https://arxiv.org/abs/2310.08110">Zhou et al. 2023, “Scale-free networks beyond power-law degree distribution”, <i>Chaos, Solitons &amp; Fractals</i>, arXiv:2310.08110</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://academic.oup.com/pnasnexus/article/3/7/pgae236/7693351">Lynn, Holmes &amp; Palmer 2024, “Emergent scale-free networks”, <i>PNAS Nexus</i> 3:pgae236</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8233329/">Liu, Shen &amp; Tan 2021, weight-aware simplification of trade networks, <i>Sci. Rep.</i></a></li>
+<li><a href="https://arxiv.org/abs/1010.1646">Castellano &amp; Pastor-Satorras 2010, “Thresholds for epidemic spreading in networks”, PRL 105:218701</a></li>
+<li>Boguñá, Pastor-Satorras &amp; Vespignani 2004, “Cut-offs and finite size effects in scale-free networks”, <i>EPJB</i> 38:205 <span class="mk mk--dag">†</span>; Cohen, Erez, ben-Avraham &amp; Havlin 2000, PRL 85:4626 <span class="mk mk--dag">†</span>; Cohen &amp; Havlin 2003, PRL 90:058701 <span class="mk mk--dag">†</span> (no links in the report)</li>
+
+<li class="src-group">Growth mechanisms</li>
+<li><a href="https://www.mathematik.uni-muenchen.de/~kpanagio/ModelsLitSS12/DegreeSequenceBA.pdf">Bollobás, Riordan, Spencer &amp; Tusnády 2001, “The degree sequence of a scale-free random graph process”, RSA 18:279</a></li>
+<li><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/rsa.20101">Jordan 2006, extension of the proven degree range, RSA</a> <span class="mk mk--unv">extended range unverified</span></li>
+<li><a href="https://arxiv.org/abs/cond-mat/0004434">Dorogovtsev, Mendes &amp; Samukhin 2000, exact solution of growing networks with offset attachment, PRL 85:4633</a></li>
+<li><a href="https://ar5iv.arxiv.org/html/1212.0518">Gabel &amp; Redner, “Sublinear but never superlinear preferential attachment by local network growth”, arXiv:1212.0518</a></li>
+<li><a href="https://arxiv.org/pdf/0804.1366">Krapivsky &amp; Krioukov 2008, “Scale-free networks as preasymptotic regimes of superlinear preferential attachment”, PRE 78:026114</a></li>
+<li><a href="https://link.aps.org/doi/10.1103/PhysRevE.64.025102">Newman 2001, “Clustering and preferential attachment in growing networks”, PRE 64:025102</a></li>
+<li><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0137796">Pham, Sheridan &amp; Shimodaira 2015, “PAFit”, PLoS ONE 10:e0137796</a>; <a href="https://www.nature.com/articles/srep32558">2016, “Joint estimation of preferential attachment and node fitness”, <i>Sci. Rep.</i> 6:32558</a></li>
+<li><a href="https://www.cs.cmu.edu/~jure/pubs/microEvol-kdd08.pdf">Leskovec, Backstrom, Kumar &amp; Tomkins 2008, “Microscopic evolution of social networks”, KDD '08</a></li>
+<li><a href="https://arxiv.org/pdf/1303.6271">Kunegis, Blattner &amp; Moser 2013, “Preferential attachment in online networks”, WebSci '13</a></li>
+<li><a href="https://arxiv.org/html/1802.09786v1">Golosovsky 2018, kernels and fitness in network growth, arXiv:1802.09786</a></li>
+<li><a href="https://arxiv.org/html/2509.12135v1">Lee 2025, CRAN dependency growth, arXiv:2509.12135</a> <span class="mk mk--pre">preprint</span></li>
+<li><a href="https://arxiv.org/abs/1811.05008">Overgoor, Benson &amp; Ugander 2019, “Choosing to grow a graph”, WWW '19</a></li>
+<li><a href="https://www.nature.com/articles/s41598-018-21133-2">Sheridan &amp; Onodera 2018, APS citation growth and its log-normal in-degree, <i>Sci. Rep.</i> 8:2811</a></li>
+<li><a href="https://arxiv.org/abs/2001.09118">Falkenberg et al. 2020, “Identifying time dependence in network growth”, PRR 2:023352</a></li>
+<li><a href="https://arxiv.org/abs/cond-mat/0303490">Eisenberg &amp; Levanon 2003, protein age and connectivity, PRL 91:138701</a></li>
+<li><a href="https://arxiv.org/pdf/cond-mat/0207043">Wagner 2003, “How the global structure of protein interaction networks evolves”, <i>Proc. R. Soc. B</i> 270:457</a></li>
+<li><a href="https://arxiv.org/abs/cond-mat/0207366v2">Caldarelli, Capocci, De Los Rios &amp; Muñoz 2002, fitness-driven networks without growth, PRL 89:258702</a></li>
+<li>Boguñá &amp; Pastor-Satorras, hidden-variable formalism, PRE 68:036112 <span class="mk mk--dag">†</span>; Bianconi &amp; Barabási, fitness and Bose–Einstein condensation, PRL 86:5632 <span class="mk mk--dag">†</span>; Kumar et al. 2000, web copying model, FOCS <span class="mk mk--dag">†</span> (no links in the report)</li>
+<li><a href="https://arxiv.org/abs/cond-mat/0403051">Garlaschelli &amp; Loffredo 2004, “Fitness-dependent topological properties of the World Trade Web”, PRL 93:188701</a></li>
+<li><a href="https://www.nature.com/articles/s41467-023-42856-5">Zhou, Holme, Gong, Zhan, Huang, Lu &amp; Meng 2023, “The nature and nurture of network evolution”, <i>Nat. Commun.</i></a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://www.nature.com/articles/s41598-024-61940-4">Touwen, Bucur, van der Hofstad, Garavaglia &amp; Litvak 2024, “Learning the mechanisms of network growth”, <i>Sci. Rep.</i> 14:11866</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://www.pnas.org/doi/full/10.1073/pnas.0805921105">Kong, Sarshar &amp; Roychowdhury 2008, fitness in sequential web crawls, PNAS 105:13724</a></li>
+<li><a href="https://www.unifr.ch/datanetwork/en/assets/public/documents/publications/Temporal%20effects%20in%20the%20growth%20of%20networks_Yi%20Chen%20Zhang.pdf">Medo, Cimini &amp; Gualdi 2011, “Temporal effects in the growth of networks”, PRL 107:238701</a></li>
+<li><a href="https://arxiv.org/abs/q-bio/0411052">Ispolatov, Krapivsky &amp; Yuryev 2005, duplication–divergence model, PRE 71:061911</a></li>
+<li><a href="https://arxiv.org/html/2502.02386">He, Chodrow &amp; Mucha 2025, “Edge correlations and link prediction in growing hypergraphs”, PRE 112:024305</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S0304397507001326">Berger, Bollobás, Borgs, Chayes &amp; Riordan 2003/2007, “Degree distribution of the FKP network model”, <i>Theor. Comput. Sci.</i> 379:306</a></li>
+<li><a href="https://www.pnas.org/doi/10.1073/pnas.0606779104">D'Souza et al. 2007, “Emergence of tempered preferential attachment from optimization”, PNAS 104:6112</a></li>
+<li><a href="https://www.nature.com/articles/nature11459">Papadopoulos et al. 2012, “Popularity versus similarity in growing networks”, <i>Nature</i> 489:537</a></li>
+<li><a href="https://arxiv.org/abs/1903.08810">Kitsak, Voitalov &amp; Krioukov 2020, “Link prediction with hyperbolic geometry”, PRR 2:043113</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://arxiv.org/pdf/physics/0603229">Leskovec, Kleinberg &amp; Faloutsos 2007, “Graph evolution: densification and shrinking diameters”, <i>ACM TKDD</i> 1:2</a></li>
+<li><a href="https://arxiv.org/abs/1910.04788v2">Cantwell, St-Onge &amp; Young 2021, inference for growing trees, PRL 126:038301</a></li>
+<li><a href="https://www.nature.com/articles/s41467-022-34267-9">Peel, Peixoto &amp; De Domenico 2022, “Statistical inference links data and theory in network science”, <i>Nat. Commun.</i> 13:6794</a> (no growth-model selection)</li>
+<li><a href="https://snap.stanford.edu/class/cs224w-readings/newman08firstmover.pdf">Newman 2009, “The first-mover advantage in scientific publication”, <i>EPL</i> 86:68001</a>; <a href="https://arxiv.org/abs/1310.8220">Newman 2014, “Prediction of highly cited papers”, <i>EPL</i> 105:28002</a></li>
+</ol>
+<div class="doors">
+<a class="door door--stat" href="networks.html"><h3>Networks, information and language</h3><p class="small muted">The full master claim table and the cross-cutting synthesis.</p><span class="go">Section page →</span></a>
+<a class="door door--stat" href="networks-language.html"><h3>Language, citations and information</h3><p class="small muted">Zipf's law, citation distributions and the information-theoretic origins of power laws.</p><span class="go">Companion page →</span></a>
+<a class="door door--stat" href="networks-behaviour.html"><h3>The Internet and human behaviour</h3><p class="small muted">AS and router degrees, traceroute sampling, the web graph, traffic and human dynamics.</p><span class="go">Companion page →</span></a>
+<a class="door door--math" href="foundations-mechanisms.html#growth"><h3>Growth mechanisms in Foundations</h3><p class="small muted">The Yule, Simon, Price and Barabási–Albert derivations and the kernel classification.</p><span class="go">Foundations →</span></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------------- Scorecard row count ---------------- */
+  (function () {
+    var body = $("sc-body"), out = $("sc-count"), seg = $("sc-seg"), search = $("sc-search");
+    if (!body || !out) return;
+    function count() {
+      var rows = body.children, n = 0;
+      for (var i = 0; i < rows.length; i++) { if (!rows[i].hidden) n++; }
+      out.textContent = n + " of " + rows.length + " claims";
+    }
+    function later() { window.setTimeout(count, 0); }
+    if (seg) seg.addEventListener("click", later);
+    if (search) search.addEventListener("input", later);
+    count();
+  })();
+
+  /* ---------------- Growth simulation ---------------- */
+  var svg = $("sim-svg");
+  if (!svg) return;
+
+  var M = 2;                       /* links per new node */
+  var st = { mode: "pa", d: 1, gh: 2.5, n: 10000, seed: 1 };
+
+  /* seeded generator (mulberry32) so every run is repeatable */
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /* Growth with attachment probability proportional to k^delta.
+     A Fenwick tree over node weights gives O(log N) sampling and updates. */
+  function growPA(N, delta, seed) {
+    var R = rng(seed), deg = new Int32Array(N), size = 1;
+    while (size < N) size <<= 1;
+    var tree = new Float64Array(size + 1), w = new Float64Array(N);
+    function add(i, v) { for (i++; i <= size; i += i & -i) tree[i] += v; }
+    function setW(i, nw) { add(i, nw - w[i]); w[i] = nw; }
+    function find(u) {
+      var pos = 0, bit = size;
+      while (bit) { var nx = pos + bit; if (nx <= size && tree[nx] < u) { pos = nx; u -= tree[nx]; } bit >>= 1; }
+      return pos;
+    }
+    var n0 = M + 1, i, j;
+    for (i = 0; i < n0; i++) { deg[i] = M; setW(i, Math.pow(M, delta)); }
+    var tg = new Int32Array(M);
+    for (var v = n0; v < N; v++) {
+      var total = tree[size], c = 0, guard = 0;
+      while (c < M && guard < 2000) {
+        guard++;
+        var t = find(R() * total);
+        if (t >= v) t = v - 1;
+        var dup = false;
+        for (j = 0; j < c; j++) if (tg[j] === t) dup = true;
+        if (!dup) tg[c++] = t;
+      }
+      for (j = 0; j < c; j++) { var x = tg[j]; deg[x]++; setW(x, Math.pow(deg[x], delta)); }
+      deg[v] = c; setW(v, Math.pow(c, delta));
+    }
+    return { deg: deg, disc: 0 };
+  }
+
+  /* Static hidden-variable graph: h from a Pareto density with exponent gh (h >= 1),
+     2N link attempts with both endpoints chosen in proportion to h, self-loops and
+     repeated pairs discarded so the graph stays simple. */
+  function hidden(N, gh, seed) {
+    var R = rng(seed), cum = new Float64Array(N), s = 0, i;
+    for (i = 0; i < N; i++) { s += Math.pow(1 - R(), -1 / (gh - 1)); cum[i] = s; }
+    function pick() {
+      var u = R() * s, lo = 0, hi = N - 1;
+      while (lo < hi) { var mid = (lo + hi) >> 1; if (cum[mid] < u) lo = mid + 1; else hi = mid; }
+      return lo;
+    }
+    var deg = new Int32Array(N), seen = new Set(), E = M * N, disc = 0;
+    for (var e = 0; e < E; e++) {
+      var a = pick(), b = pick();
+      if (a === b) { disc++; continue; }
+      var key = a < b ? a * N + b : b * N + a;
+      if (seen.has(key)) { disc++; continue; }
+      seen.add(key); deg[a]++; deg[b]++;
+    }
+    return { deg: deg, disc: disc / E };
+  }
+
+  /* continuous maximum-likelihood (Hill) exponent above kmin; null if fewer than 50 tail points */
+  function hill(deg, kmin) {
+    var n = 0, s = 0;
+    for (var i = 0; i < deg.length; i++) { if (deg[i] >= kmin) { n++; s += Math.log(deg[i] / kmin); } }
+    return { n: n, g: n >= 50 && s > 0 ? 1 + n / s : null };
+  }
+
+  /* logarithmic bins, ten per decade, on integer degrees */
+  function bins(deg) {
+    var N = deg.length, kmax = 0, i;
+    for (i = 0; i < N; i++) if (deg[i] > kmax) kmax = deg[i];
+    var edges = [], j = 0, last = 0;
+    while (true) {
+      var e = Math.round(Math.pow(10, j / 10)); j++;
+      if (e > last) { edges.push(e); last = e; }
+      if (e > kmax) break;
+    }
+    var cnt = new Float64Array(edges.length - 1);
+    for (i = 0; i < N; i++) {
+      var k = deg[i]; if (k < 1) continue;
+      var lo = 0, hi = edges.length - 2;
+      while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (edges[mid] <= k) lo = mid; else hi = mid - 1; }
+      cnt[lo]++;
+    }
+    var pts = [];
+    for (i = 0; i < cnt.length; i++) {
+      if (!cnt[i]) continue;
+      var a = edges[i], b = edges[i + 1];
+      pts.push({ x: Math.sqrt(a * (b - 1)), p: cnt[i] / (N * (b - a)) });
+    }
+    return { pts: pts, kmax: kmax };
+  }
+
+  /* ---------------- Drawing ---------------- */
+  var PL = 60, PR = 546, PT = 18, PB = 282, XL = 0, XH = 4, YL = -8, YH = 0;
+  function px(lk) { return PL + (lk - XL) / (XH - XL) * (PR - PL); }
+  function py(lp) { return PB - (lp - YL) / (YH - YL) * (PB - PT); }
+  function log10(v) { return Math.log(v) / Math.LN10; }
+  var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+  function pow10(e) { if (e === 0) return "1"; if (e === 1) return "10"; var s = String(e), o = "10"; for (var i = 0; i < s.length; i++) o += SUP[s.charAt(i)] || ""; return o; }
+
+  function draw(b, deg) {
+    var s = '<title id="sim-svg-t">Degree distribution of the simulated network on logarithmic axes, with a reference curve</title>', e, i;
+    s += '<defs><clipPath id="ng-clip"><rect x="' + PL + '" y="' + PT + '" width="' + (PR - PL) + '" height="' + (PB - PT) + '"/></clipPath></defs>';
+    s += '<rect x="' + PL + '" y="' + PT + '" width="' + (PR - PL) + '" height="' + (PB - PT) + '" fill="none" style="stroke: var(--rule)"/>';
+    for (e = XL; e <= XH; e++) {
+      s += '<line x1="' + px(e) + '" x2="' + px(e) + '" y1="' + PT + '" y2="' + PB + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      s += '<text x="' + px(e) + '" y="' + (PB + 15) + '" font-size="11.5" text-anchor="middle" style="fill: var(--ink-2)">' + pow10(e) + '</text>';
+    }
+    for (e = YL; e <= YH; e += 2) {
+      s += '<line x1="' + PL + '" x2="' + PR + '" y1="' + py(e) + '" y2="' + py(e) + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      s += '<text x="' + (PL - 6) + '" y="' + (py(e) + 4) + '" font-size="11.5" text-anchor="end" style="fill: var(--ink-2)">' + pow10(e) + '</text>';
+    }
+    s += '<text x="' + ((PL + PR) / 2) + '" y="' + (PB + 34) + '" font-size="12" text-anchor="middle" style="fill: var(--ink-2)">degree k</text>';
+    s += '<text transform="translate(14 ' + ((PT + PB) / 2) + ') rotate(-90)" font-size="12" text-anchor="middle" style="fill: var(--ink-2)">fraction of nodes per unit degree, p(k)</text>';
+
+    var g = '<g clip-path="url(#ng-clip)">';
+    /* reference: Bollobas et al. exact form for m = 2 at total degree k = d + m, or a guide of slope -gh */
+    var d = "", k, first = true, refLabel = null;
+    if (st.mode === "pa") {
+      for (i = 0; i <= 200; i++) {
+        k = Math.pow(10, log10(M) + i * (XH - log10(M)) / 200);
+        var p = 2 * M * (M + 1) / (k * (k + 1) * (k + 2));
+        d += (first ? "M" : "L") + px(log10(k)).toFixed(1) + " " + py(log10(p)).toFixed(1); first = false;
+      }
+      refLabel = { x: px(2.6), y: py(log10(12 / (398 * 399 * 400))) - 8, t: "exact form, tail k⁻³" };
+    } else {
+      var anchor = null;
+      for (i = 0; i < b.pts.length; i++) { if (b.pts[i].x >= 8) { anchor = b.pts[i]; break; } }
+      if (anchor) {
+        var la = log10(anchor.x), lp = log10(anchor.p) + 0.25;
+        var x0 = 0.3, x1 = XH;
+        d = "M" + px(x0).toFixed(1) + " " + py(lp - st.gh * (x0 - la)).toFixed(1) + "L" + px(x1).toFixed(1) + " " + py(lp - st.gh * (x1 - la)).toFixed(1);
+        refLabel = { x: px(2.3), y: py(lp - st.gh * (2.3 - la)) - 10, t: "slope −" + st.gh.toFixed(2) };
+      }
+    }
+    if (d) g += '<path d="' + d + '" fill="none" style="stroke: var(--math)" stroke-width="1.6" stroke-dasharray="6 4"/>';
+    for (i = 0; i < b.pts.length; i++) {
+      var q = b.pts[i];
+      g += '<circle cx="' + px(log10(q.x)).toFixed(1) + '" cy="' + py(log10(q.p)).toFixed(1) + '" r="3.4" style="fill: var(--stat)"/>';
+    }
+    g += '</g>';
+    s += g;
+    if (refLabel) s += '<text x="' + refLabel.x.toFixed(1) + '" y="' + Math.max(PT + 12, Math.min(PB - 6, refLabel.y)).toFixed(1) + '" font-size="11" style="fill: var(--math); stroke: var(--paper-3); stroke-width: 3px; paint-order: stroke">' + refLabel.t + '</text>';
+    /* largest degree */
+    var xk = px(log10(Math.max(1, b.kmax)));
+    s += '<line x1="' + xk.toFixed(1) + '" x2="' + xk.toFixed(1) + '" y1="' + (PB - 16) + '" y2="' + PB + '" style="stroke: var(--bad)" stroke-width="2.5"/>';
+    var anchorEnd = xk > PR - 90;
+    s += '<text x="' + (anchorEnd ? xk - 5 : xk + 5).toFixed(1) + '" y="' + (PB - 6) + '" font-size="11" text-anchor="' + (anchorEnd ? "end" : "start") + '" style="fill: var(--bad); stroke: var(--paper-3); stroke-width: 3px; paint-order: stroke">largest k = ' + b.kmax.toLocaleString("en-US") + '</text>';
+    svg.innerHTML = s;
+  }
+
+  function f2(v) { return v == null || !isFinite(v) ? "n/a" : v.toFixed(2); }
+  function pct(v) { return (100 * v < 1 ? (100 * v).toFixed(2) : (100 * v).toFixed(1)) + "%"; }
+
+  function report(res, b, ms) {
+    var deg = res.deg, N = deg.length, sum = 0, i;
+    for (i = 0; i < N; i++) sum += deg[i];
+    var share = b.kmax / sum, reach = b.kmax / (N - 1);
+    var h = [4, 8, 16, 32].map(function (k) { return { k: k, r: hill(deg, k) }; });
+    var hs = h.map(function (o) { return "k≥" + o.k + ": " + (o.r.g == null ? "n<50" : o.r.g.toFixed(2)); }).join(" · ");
+    var dec = b.kmax > 8 ? log10(b.kmax / 8) : 0;
+    var html =
+      '<div class="s-hub"><span>Largest degree and its share of all link ends</span><b>' + b.kmax.toLocaleString("en-US") + ' (' + pct(share) + ')</b></div>' +
+      '<div class="s-hub"><span>Other nodes linked to the largest hub</span><b>' + pct(reach) + '</b></div>' +
+      '<div><span>Mean degree</span><b>' + (sum / N).toFixed(2) + '</b></div>' +
+      '<div class="s-fit" style="grid-column: 1 / -1"><span>Fitted exponent γ̂ (continuous ML) for tails above k<sub>min</sub>; needs at least 50 tail nodes</span><b>' + hs + '</b></div>' +
+      '<div><span>Decades of degree from k = 8 to the largest</span><b>' + dec.toFixed(2) + '</b></div>' +
+      (st.mode === "pa"
+        ? '<div><span>Proven range of the γ = 3 theorem at this N, in-degree up to n<sup>1/15</sup></span><b>' + Math.pow(N, 1 / 15).toFixed(2) + '</b></div>'
+        : '<div><span>Link attempts discarded as self-loops or repeats</span><b>' + pct(res.disc) + '</b></div>') +
+      '<div><span>Run</span><b>N = ' + N.toLocaleString("en-US") + ', seed ' + st.seed + ', ' + ms + ' ms</b></div>';
+    $("sim-stats").innerHTML = html;
+
+    var g4 = h[0].r.g, g8 = h[1].r.g, g16 = h[2].r.g;
+    var s, dd = st.d;
+    if (st.mode === "hv") {
+      s = "<b>No growth and no reinforcement.</b> Every node carries a hidden variable h drawn from ρ(h) ∝ h<sup>−" + st.gh.toFixed(2) + "</sup>, and links form in proportion to hh′. The degree tail inherits the exponent of ρ(h), drawn as the dashed guide. " + (g8 == null ? "Too few nodes lie above k = 8 for a fit at this N. " : "The fitted γ̂ above k = 8 is " + f2(g8) + " against " + st.gh.toFixed(2) + " for ρ(h); over so short a range the two need not match. ");
+      if (st.gh < 3) s += "Because the graph is kept simple, " + pct(res.disc) + " of link attempts between already-linked or identical nodes are discarded, which truncates the largest degrees: the report's structural cutoff, at which simple graphs with γ &lt; 3 are truncated. ";
+      s += "A reinforcement run can be tuned to a similar slope over the " + dec.toFixed(1) + " decades this network allows; the degree distribution alone does not say which process made it.";
+    } else if (Math.abs(dd - 1) < 1e-6) {
+      s = "<b>Linear kernel.</b> This is the model of the Bollobás et al. theorem, whose exact form for m = 2 is the dashed curve, with γ = 3 in the tail. The theorem is proven only for in-degrees up to n<sup>1/15</sup>, " + Math.pow(st.n, 1 / 15).toFixed(2) + " at this N. The fitted exponent moves from " + f2(g4) + " above k = 4 to " + f2(g16) + " above k = 16: near the smallest degrees the exact form is not yet k<sup>−3</sup>, and the continuous estimator is biased on integer degrees, as the report notes for small x<sub>min</sub>. The tail spans " + dec.toFixed(1) + " decades from k = 8 to the largest degree.";
+    } else if (dd < 1) {
+      s = "<b>Sublinear kernel, δ = " + dd.toFixed(2) + ".</b> The kernel classification gives a stretched-exponential tail, not a power law: the points bend below the dashed linear-kernel curve, and the largest degree is " + b.kmax.toLocaleString("en-US") + ". The fitted exponent goes from " + f2(g4) + " above k = 4 to " + f2(g16) + " above k = 16; an exponent that keeps steepening as k<sub>min</sub> rises is curvature, not one exponent. Over one to two decades such a tail can still look like a power law (the report's writer's inference). This is where most measured kernels sit: 70% of 47 temporal networks were sublinear.";
+    } else if (dd <= 1.3 + 1e-6) {
+      s = "<b>Mildly superlinear kernel, δ = " + dd.toFixed(2) + ".</b> In the limit this condenses, but Krapivsky and Krioukov show that with δ = 1.15 and m = 2 networks of N ~ 10⁴ are deeply pre-asymptotic and the condensed state needs N ~ 10¹⁷. Here the largest node holds " + pct(share) + " of all link ends and is linked to " + pct(reach) + " of the other nodes, the tail spans " + dec.toFixed(1) + " decades from k = 8, and the fitted exponent above k = 8 is " + f2(g8) + ". The master table's verdict: the superlinear case “blurs the knife-edge; kernels unidentifiable from p<sub>k</sub>”.";
+    } else {
+      s = "<b>Strongly superlinear kernel, δ = " + dd.toFixed(2) + ": condensation is visible.</b> The largest node holds " + pct(share) + " of all link ends and is linked to " + pct(reach) + " of the other nodes, far to the right of everything else. This is the condensed state of a superlinear kernel. The master table summarizes measured kernels as 0.6–1.3, so none of the kernels the report quotes sits this far into the superlinear range.";
+    }
+    $("sim-read").innerHTML = s;
+  }
+
+  var pending = false;
+  function update() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(function () {
+      pending = false;
+      var t0 = Date.now();
+      var res = st.mode === "pa" ? growPA(st.n, st.d, st.seed) : hidden(st.n, st.gh, st.seed);
+      var ms = Date.now() - t0;
+      var b = bins(res.deg);
+      draw(b, res.deg);
+      report(res, b, ms);
+    });
+  }
+
+  /* ---------------- Controls ---------------- */
+  function segBind(id, attr, fn) {
+    var seg = $(id);
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      fn(b.getAttribute(attr));
+      update();
+    });
+  }
+  var dIn = $("sim-d"), hIn = $("sim-gh");
+  function readD() { st.d = Math.round(+dIn.value * 100) / 100; $("sim-d-out").textContent = st.d.toFixed(2); }
+  function readH() { st.gh = Math.round(+hIn.value * 100) / 100; $("sim-h-out").textContent = st.gh.toFixed(2); }
+  segBind("sim-mode", "data-m", function (v) {
+    st.mode = v;
+    var pa = v === "pa";
+    $("ctl-d").hidden = !pa; $("ctl-pre").hidden = !pa; $("ctl-h").hidden = pa;
+    $("key-ref").innerHTML = pa
+      ? '<span class="sw sw--ref"></span>exact linear-kernel form for m = 2 (Bollobás et al.)'
+      : '<span class="sw sw--ref"></span>guide of slope −(exponent of ρ(h)), the inherited tail';
+  });
+  segBind("sim-n", "data-n", function (v) { st.n = +v; });
+  $("sim-pre").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    dIn.value = b.getAttribute("data-d"); readD(); update();
+  });
+  $("sim-seed").addEventListener("click", function () { st.seed += 1; $("sim-seed-out").textContent = "seed " + st.seed; update(); });
+  dIn.addEventListener("input", function () { readD(); update(); });
+  hIn.addEventListener("input", function () { readH(); update(); });
+  readD(); readH();
+  update();
+})();
+</script>
+</body>
+</html>

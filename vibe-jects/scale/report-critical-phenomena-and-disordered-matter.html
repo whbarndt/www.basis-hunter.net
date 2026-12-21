@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report: Critical phenomena and disordered matter · Scale</title>
+<meta name="description" content="Physics earns exponents with relations, not slopes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .report { padding-block: var(--s-7) var(--s-8); }
+  .report .lead-note { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); border-left: 3px solid var(--rule);
+    padding: var(--s-3) var(--s-4); margin-block: var(--s-4) var(--s-6); max-width: 75ch; }
+  .report h1 { font-size: clamp(2rem, 4.4vw, 3rem); max-width: 26ch; }
+  .report h2 { margin-top: var(--s-7); } .report h3 { margin-top: var(--s-5); }
+  .report p, .report li { max-width: 78ch; overflow-wrap: break-word; }
+  .report h1, .report h2, .report h3 { overflow-wrap: break-word; }
+  .report .scroll { overflow-x: auto; margin-block: var(--s-4); }
+  .report table { border-collapse: collapse; font-family: var(--f-ui); font-size: 0.82rem; min-width: 100%; }
+  .report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+  .report th { position: sticky; top: 0; background: var(--paper); }
+  .report a { overflow-wrap: anywhere; }
+  .report .toc { font-family: var(--f-ui); font-size: var(--t-sm); margin-block: var(--s-4); padding-left: 1.6em; }
+  .report .toc a { color: var(--ink-2); }
+  .report code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header" data-section="physics" data-page="Research report"></header>
+<main class="wrap report">
+<p class="eyebrow">Research report</p>
+<h1 id="physics-earns-exponents-with-relations-not-slopes">Physics earns exponents with relations, not slopes</h1><p class="lead-note">The research report behind the site's pages, written by Claude, an AI model, from the sources it cites; its reference list is at the end. AI can get things wrong: check the original source before relying on a claim. Corrections are dated in the report's own corrections table.</p><nav aria-label="Contents"><ol class="toc"><li><a href="#thermal-critical-points-reach-one-percent-over-three-to-seven-decades-and-still-miss-by-eight-sigma">Thermal critical points reach one percent over three to seven decades, and still miss by eight sigma</a></li><li><a href="#quantum-criticality-is-quantitative-in-insulators-and-simulators-and-contested-in-metals">Quantum criticality is quantitative in insulators and simulators, and contested in metals</a></li><li><a href="#barkhausen-noise-alone-passes-every-crackling-test">Barkhausen noise alone passes every crackling test</a></li><li><a href="#fractures-universal-08-split-into-two-classes-on-either-side-of-the-process-zone">Fracture's universal 0.8 split into two classes on either side of the process zone</a></li><li><a href="#jammings-exponents-are-exact-and-measured-over-one-decade">Jamming's exponents are exact, and measured over one decade</a></li><li><a href="#polymer-exponents-are-exact-in-simulation-and-effective-in-experiment">Polymer exponents are exact in simulation and effective in experiment</a></li><li><a href="#master-benchmark-table-across-the-six-topics">Master benchmark table across the six topics</a></li><li><a href="#the-benchmark-ladder-with-biology-placed-on-it">The benchmark ladder, with biology placed on it</a></li><li><a href="#seven-lessons-that-transfer-to-biology">Seven lessons that transfer to biology</a></li><li><a href="#developments-of-20252026-with-caveats">Developments of 2025–2026, with caveats</a></li><li><a href="#corrections-the-researchers-found-and-conflicts-between-the-notes">Corrections the researchers found, and conflicts between the notes</a></li><li><a href="#what-physics-4b-should-check">What Physics 4B should check</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#verify-before-citing">Verify before citing</a></li></ol></nav>
+<p>As of 2026, the power laws of critical phenomena and disordered matter are established at very different strengths, and what separates them is not the exponent but the evidence around it. <strong>The gold standard is the thermal critical point.</strong> Pure fluids converge on 3D Ising values to within 1–3% over about three decades of reduced temperature. The superfluid-helium λ transition, measured in orbit, gives <strong>α = −0.0127 ± 0.0003 over about seven decades</strong>, together with a hyperscaling check and a universal amplitude ratio. Even so, that best-ever measurement sits about <strong>8σ from the Monte Carlo and conformal-bootstrap value</strong> (ν = 0.6709 vs 0.6717). No new experiment or published resolution was found by September 2026, and theorists attribute the gap to experimental systematics.</p>
+<p>Among driven disordered systems, <strong>Barkhausen noise is the one crackling system that meets every criterion</strong>:</p>
+<ul>
+<li>independent size, duration and size–duration exponents that satisfy the scaling relation;</li>
+<li>average-shape collapse, with an asymmetry explained microscopically;</li>
+<li>cutoffs that scale with a tuned demagnetizing factor;</li>
+<li>the rate dependence that theory predicts;</li>
+<li>two classes, whose membership follows from the range of the elastic interaction.</li>
+</ul>
+<p><strong>Quantum criticality</strong> matches theory quantitatively only where the Hamiltonian is known (insulating magnets, Rydberg arrays), usually over a decade or less. Metallic strange metals show a robust T-linear "Planckian" phenomenology over one to three decades, but whether a quantum critical point causes it is contested.</p>
+<p><strong>Disordered matter is often non-universal.</strong> Measured exponents spread widely across systems:</p>
+<ul>
+<li>percolation conductivity: t from 2 to above 5;</li>
+<li>gel-point rheology: n from 0.15 to 0.88;</li>
+<li>martensite acoustic-emission energies: 1.6 to 2.2;</li>
+<li>superconductor–insulator transitions: zν from 0.7 to 1.4.</li>
+</ul>
+<p>The other three topics each carry a caveat:</p>
+<ul>
+<li><strong>Fracture.</strong> The "universal ζ ≈ 0.8" roughness split into two classes on either side of the process zone.</li>
+<li><strong>Jamming.</strong> The marginal-stability exponents are exact in infinite dimension and were proven as an identity in 2026, but they have been measured over about one decade.</li>
+<li><strong>Polymers.</strong> Exponents are known to about 10⁻⁵ in simulation, while experiments confirm them to ±0.01–0.03. The celebrated 3.4 viscosity exponent turned out to be pre-asymptotic.</li>
+</ul>
+<p><strong>Placed on this ladder, the strongest biology reaches the level of polymer experiments.</strong> Examples are the denatured-protein ν = 0.598 ± 0.028 and cohesin-depleted chromatin P(s) ∝ s⁻¹ over two decades. Neuronal avalanches reach the plasticity and granular rung, below Barkhausen noise. Tissue fractal dimensions and chromatin density D fall below every physics benchmark in range and in cross-checks, and tissue "jamming" has no measured critical exponents at all. The lessons that transfer are concrete: corrections to scaling routinely exceed quoted error bars, non-universality is common in disordered systems, and no single clean power law has ever established a universality class.</p>
+<p><em>How to read the numbers.</em> This report follows the Foundations convention:</p>
+<ul>
+<li><strong>Unmarked values</strong> were read from the cited source (abstract, full text, accepted manuscript or an authoritative commentary quoting it) during the research.</li>
+<li><strong>A dagger (†)</strong> marks a citation given by DOI or publisher record whose content was not re-read. Treat its qualitative statement as standard literature and spot-check it.</li>
+<li><strong>"(unverified)"</strong> marks a number the researchers recalled but could not re-read, because APS, PNAS, Science, PubMed and several other publishers blocked automated access. Such numbers appear only with the flag. Where no link existed, they were omitted. All of them are collected in the final table.</li>
+<li><strong>"(derived)"</strong> marks arithmetic done for this report from sourced numbers.</li>
+</ul>
+<p>Theory (renormalization group, scaling relations, SOC and the criticality evidence ladder) is not repeated here; it is in the Foundations report. <strong>Notation clash:</strong> the letters α, τ and β change meaning across the literatures used here, so each is defined where it appears.</p>
+<ul>
+<li>α is the specific-heat exponent in Section 1, the avalanche-duration exponent in Section 3 and the Planckian coefficient in Section 2.</li>
+<li>τ is the avalanche-size exponent in Section 3 and the fragment-mass exponent in Section 4.</li>
+<li>β is the order-parameter exponent in Section 1 and the growth exponent along the propagation direction in Section 4.</li>
+</ul>
+<h2 id="thermal-critical-points-reach-one-percent-over-three-to-seven-decades-and-still-miss-by-eight-sigma">Thermal critical points reach one percent over three to seven decades, and still miss by eight sigma</h2>
+<h3 id="fluids-converge-on-ising-values-only-once-corrections-to-scaling-are-fitted">Fluids converge on Ising values only once corrections to scaling are fitted</h3>
+<p>Pure fluids are the historical benchmark. Hocken and Moldover measured xenon, SF₆ and CO₂ by interferometry of the gravity-induced density profile, reaching −1.5×10⁻⁵ ≤ ε ≤ 5×10⁻⁵ from the critical point (<a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=925167">Hocken &amp; Moldover 1976, NIST PDF</a>).</p>
+<ul>
+<li><strong>Measured values:</strong> β = 0.329 (Xe) and ≈0.321 (SF₆, CO₂); γ = 1.23, 1.28 and 1.24.</li>
+<li><strong>Their conclusion:</strong> the exponents and amplitude ratios "tend towards the Ising values close to the critical point," and the residual spread between fluids comes from "nonuniversal corrections to scaling."</li>
+</ul>
+<p>Against the bootstrap values β = 0.32642 and γ = 1.23708 (<a href="https://arxiv.org/abs/1603.04436">Kos et al. 2016</a>), xenon's β is off by 0.003 and SF₆'s γ by 0.04. That is <strong>1–3% agreement from 1976 data</strong> (derived).</p>
+<p>The large compilations give the same picture:</p>
+<ul>
+<li><strong>Pelissetto and Vicari's tables</strong> put liquid–vapour β at roughly 0.324–0.335, γ at 1.20–1.26 and heat-capacity α at 0.10–0.12. Scatter between experiments exceeds the quoted error bars (all unverified; the tables could not be extracted) (<a href="https://arxiv.org/abs/cond-mat/0012164">Pelissetto &amp; Vicari 2002</a>).</li>
+<li><strong>Sengers and Shanks</strong> compiled experimental fluid exponents (<a href="https://www.semanticscholar.org/paper/Experimental-Critical-Exponent-Values-for-Fluids-Sengers-Shanks/b0c4022efb8c4a499b241758c739277a2721daed">Sengers &amp; Shanks 2009</a>†). Their reported conclusion is that fluids match Ising once fitted with crossover or Wegner-corrected forms, while simple power laws give "effective" exponents that drift with the fit window (unverified).</li>
+<li><strong>The researchers' estimate</strong> is that naive single-power-law fits over two decades return effective β anywhere from about 0.32 to 0.36 (an inference, not a sourced figure).</li>
+</ul>
+<p>Best-case precision is therefore about ±0.002–0.005 in β, ±0.01–0.03 in γ and ±0.01 in α (inference). That is two to three orders of magnitude looser than theory, so agreement means "consistent within experimental error," not a precision test.</p>
+<h3 id="microgravity-extends-the-range-but-exposes-an-unresolved-inconsistency">Microgravity extends the range but exposes an unresolved inconsistency</h3>
+<p>Gravity compresses a near-critical fluid because its compressibility diverges. That stratification is why experiments moved to orbit (<a href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.79.1">Barmatz et al. 2007, RMP</a>). The researchers put the ground-based limit at about 10⁻⁴–10⁻⁵ in t and the orbital limit near 10⁻⁶ (unverified).</p>
+<p>The SF₆ heat-capacity data from Spacelab show how unsettled even this benchmark remains. A reanalysis found the data "appear to be within the asymptotic critical region all the way out to |t| ≃ 10⁻²," whereas the original analysis had claimed an asymptotic region only below 1.6×10⁻⁴. The reanalysis also found the heat capacity "inconsistent with renormalization group predictions using SF₆ compressibility measurements" (<a href="https://link.springer.com/article/10.1007/s10765-004-7728-3">Barmatz, Zhong &amp; Shih 2004</a>). Two analyses of one dataset thus disagree by nearly two decades about where scaling begins, and amplitudes from two observables of the same fluid do not match. This is not a failure of universality. It shows that non-universal crossover remains hard in the best-controlled systems in physics.</p>
+<h3 id="magnets-confirm-class-assignment-and-the-random-field-magnet-is-a-warning">Magnets confirm class assignment, and the random-field magnet is a warning</h3>
+<p>Uniaxial antiferromagnets confirm 3D Ising class assignment by symmetry and dimension. Neutron values for FeF₂ are commonly quoted as ν = 0.64(1) and γ = 1.25(2) over roughly 10⁻⁴ &lt; t &lt; 10⁻¹ (unverified; the APS page returned 403) (<a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.35.4823">Belanger &amp; Yoshizawa 1987</a>†). Isotropic Heisenberg magnets (EuO, EuS, Ni, RbMnF₃) give γ ≈ 1.33–1.40 against ≈1.396. They are complicated by dipolar and anisotropy crossovers (unverified) (<a href="https://arxiv.org/abs/cond-mat/0012164">Pelissetto &amp; Vicari 2002</a>).</p>
+<p>The instructive case is the random-field Ising model. Magnetic x-ray scattering on Fe₀.₈₅Zn₀.₁₅F₂ in 10–11 T fields gives β = 0.16 ± 0.02. That value agrees with earlier experiments but "disagrees sharply with Monte Carlo and exact ground state calculations on finite-sized systems" (<a href="https://arxiv.org/abs/cond-mat/0202300">arXiv:cond-mat/0202300</a>). The simulated values are of order 0.01–0.02 (unverified). The same techniques that gave clean pure-Ising exponents give a power law that remains in unresolved conflict with theory, because slow dynamics and metastability intervene. <strong>Observing a power law is not the same as confirming a universality class, even in a magnet.</strong></p>
+<h3 id="heliums-seven-decades-end-in-an-eight-sigma-tension">Helium's seven decades end in an eight-sigma tension</h3>
+<p>The helium λ point is the most precise critical-exponent measurement ever made (<a href="https://ar5iv.labs.arxiv.org/html/cond-mat/0310163">Lipa et al. 2003</a>; <a href="https://link.aps.org/doi/10.1103/PhysRevB.68.174518">PRB 68, 174518</a>).</p>
+<ul>
+<li><strong>Range.</strong> Data run from 22 mK below to 4 μK above T_λ and reach "within 2 nK of the transition."</li>
+<li><strong>Resolution.</strong> Temperature resolution was about 5×10⁻¹⁰ K.</li>
+<li><strong>Gravity.</strong> In orbit, gravitational broadening fell to ΔT_λ &lt; 1.3×10⁻¹⁰ K, against about 1.3 μK per cm of sample height on Earth.</li>
+<li><strong>Decades.</strong> That gives about <strong>seven decades below T_λ (t ≈ 10⁻² to 10⁻⁹) but only about three above</strong> (derived).</li>
+<li><strong>Fit.</strong> The fit included confluent Wegner corrections to second order.</li>
+<li><strong>Results.</strong> α = −0.0127 ± 0.0003 and A⁺/A⁻ = 1.053 ± 0.002.</li>
+<li><strong>Hyperscaling check.</strong> Using the separately measured superfluid-density exponent ζ = 0.6705 ± 0.0006, the hyperscaling combination 3ζ + α − 2 = −0.0012 ± 0.0027 is in "excellent agreement" with the exact value 0.</li>
+</ul>
+<p>This is the template for a gold-standard experiment: a control parameter resolved to 10⁻¹⁰ K, a known bias removed, corrections fitted explicitly, two exponents tied by a relation, and a universal amplitude ratio as a second test.</p>
+<p>It is also the one place where experiment is precise enough to fail.</p>
+<ul>
+<li><strong>The theory values.</strong> Campostrini, Hasenbusch, Pelissetto and Vicari obtained ν = 0.6717(1) and α = −0.0151(3), and wrote that their α "disagrees with the most recent experimental estimate" (<a href="https://arxiv.org/abs/cond-mat/0605083">CHPV 2006</a>). Rychkov's 2020 commentary lays out the numbers: ν_EXP = 0.6709(1), bootstrap ν_CB = 0.67175(10) and Monte Carlo ν_MC = 0.67169(7) (<a href="https://www.condmatjclub.org/uploads/2020/01/JCCM_January_2020_02.pdf">Rychkov 2020, JCCM</a>).</li>
+<li><strong>The verdict.</strong> Rychkov writes that the bootstrap "decisively" backs Monte Carlo, that "a theoretical error in the critical O(2) model no longer appears a viable option," and that the likely cause is "a mundane experimental error affecting the experiment or the data analysis."</li>
+<li><strong>The size of the gap.</strong> Theory implies α ≈ −0.0152(3) against −0.0127(3). The absolute difference is only 0.0025, and it is "large" only because both error bars are tiny (derived).</li>
+<li><strong>The experiment's own history.</strong> The 1996 analysis had given α = −0.0105 ± 0.00038. The 2003 revision, which changed the fitting-range strategy and admitted previously rejected calibration data, moved α by 0.0022. That is <strong>5.8 times the 1996 error bar and 7.3 times the 2003 one</strong> (derived).</li>
+<li><strong>The independent cross-check.</strong> The ζ-based estimate of ν has an error bar about six times larger and is consistent with both sides (inference).</li>
+<li><strong>Proposed reinterpretations</strong> exist but none is established (<a href="https://arxiv.org/html/cond-mat/0410104v2">arXiv:cond-mat/0410104</a>; <a href="https://arxiv.org/html/2010.13097">arXiv:2010.13097</a>; <a href="https://arxiv.org/html/2005.12714">arXiv:2005.12714</a>).</li>
+</ul>
+<p><strong>Status in 2026:</strong> the researchers found no new space experiment and no published resolution. This absence rests on limited searching. The follow-on programs discussed in the 2007 microgravity review appear not to have flown (unverified).</p>
+<h3 id="two-dimensional-transitions-are-tested-by-amplitudes-and-functional-forms">Two-dimensional transitions are tested by amplitudes and functional forms</h3>
+<p>In two dimensions, exact solutions make theory "infinitely" precise. Onsager's β = 1/8 is the target for layered Ising magnets; the researchers recall agreement at a few percent, but the sources were not linked, so those values are in the verification table only.</p>
+<p>The Berezinskii–Kosterlitz–Thouless (BKT) transition is not a power law at all. It is an essential singularity, so its experimental confirmation rests on a universal amplitude (the superfluid-density jump) and on the correct functional form, not on an exponent. Cold atoms added a direct view of the mechanism: in a trapped 2D rubidium gas, loss of long-range coherence "coincides with the onset of proliferation of free vortices," which is "direct experimental evidence for the microscopic mechanism underlying the BKT theory" (<a href="https://www.nature.com/articles/nature04851">Hadzibabic et al. 2006</a>). The lesson for a scaling claim is that universality can be established without any exponent, through a universal number and a mechanism made visible.</p>
+<h3 id="percolation-experiments-look-more-like-biology-than-like-fluids">Percolation experiments look more like biology than like fluids</h3>
+<p>Percolation is a geometric critical point with an exact 2D theory: d_f = 91/48 ≈ 1.896, and in 3D d_f = 2.5230(1) (<a href="https://en.wikipedia.org/wiki/Percolation_critical_exponents">Percolation critical exponents</a>). The lattice conductivity exponent is t ≈ 2.0 in 3D and ≈1.30 in 2D (unverified). Real composites often violate this: continuum systems show "nonuniversal behavior of the conductivity exponent" (<a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.34.6719">PRB 34, 6719 (1986)</a>†), and tunneling between conducting grains is an established mechanism for it (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.96.066602">Grimaldi &amp; Balberg 2006</a>†). Values of t reach 5–10 in some thick-film resistors and carbon-black composites (unverified).</p>
+<p>Percolation power laws typically span one to two decades in p − p_c, because concentration cannot be tuned as finely as temperature and each concentration is a different sample (inference). In practice, measured t varies by a factor of 2–5 across systems where thermal exponents vary by about 1%. <strong>Percolation experiments are the physics case that biological scaling claims most resemble</strong>: a clean lattice theory, short ranges, one exponent per study, and heterogeneity that makes exponents non-universal.</p>
+<h3 id="dynamic-exponents-are-measured-an-order-of-magnitude-less-precisely">Dynamic exponents are measured an order of magnitude less precisely</h3>
+<p>Dynamic universality has been tested mainly through the tiny critical-viscosity exponent of fluids. The Critical Viscosity of Xenon experiment in orbit is reported to give x_η = 0.0690 ± 0.0006 over roughly t ≈ 10⁻² to 10⁻⁶, against a mode-coupling and RG value near 0.068 (both unverified) (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.82.920">Berg, Moldover &amp; Zimmerli 1999</a>†). Magnetic dynamic exponents from neutron line widths typically carry ±5–10% uncertainty (unverified).</p>
+<h3 id="what-makes-the-thermal-benchmarks-a-gold-standard">What makes the thermal benchmarks a gold standard</h3>
+<p>The thermal cases share seven features, each shown in a verified example:</p>
+<ol>
+<li>The control parameter is resolved to extreme precision.</li>
+<li>Known biases are removed, for example gravity by going to orbit.</li>
+<li>Corrections to scaling are fitted explicitly, and the effective exponent is shown to converge as the window shrinks.</li>
+<li>Several exponents are measured in one system and tied by a scaling or hyperscaling relation.</li>
+<li>A universal amplitude ratio provides a second, independent test.</li>
+<li>Physically different systems (xenon, SF₆, CO₂, FeF₂) converge on the same class.</li>
+<li>A theory far more precise than the experiment exists, so that disagreement is informative.</li>
+</ol>
+<p>For helium, the discrepancy was taken seriously for about fifteen years. Blame was assigned only after two independent theoretical methods agreed with each other.</p>
+<h2 id="quantum-criticality-is-quantitative-in-insulators-and-simulators-and-contested-in-metals">Quantum criticality is quantitative in insulators and simulators, and contested in metals</h2>
+<h3 id="scaling-range-and-the-upper-critical-dimension-decide-what-can-be-tested">Scaling range and the upper critical dimension decide what can be tested</h3>
+<p>At a quantum phase transition, the d-dimensional quantum problem maps onto a (d+z)-dimensional classical one. Above the critical coupling a "quantum-critical fan" opens in which temperature is the only energy scale, so responses scale as ħω/k_BT (<a href="https://doi.org/10.1017/CBO9780511973765">Sachdev 2011</a>†).</p>
+<p>Two structural facts limit what experiments can test:</p>
+<ul>
+<li><strong>The upper critical dimension.</strong> Because z adds to the effective dimension, many 3D metallic transitions sit at or above it. There the quartic coupling is dangerously irrelevant and <strong>ω/T scaling is violated</strong> (<a href="https://doi.org/10.1088/0034-4885/66/12/R01">Vojta 2003</a>†). Clean ω/T scaling with an anomalous exponent is therefore evidence for an interacting fixed point, while a single T-linear resistivity is weak evidence, because phonons above the Debye temperature also give it.</li>
+<li><strong>Disorder.</strong> Quenched disorder is perfectly correlated in imaginary time. It therefore produces rare regions, quantum Griffiths phases and activated scaling far more readily than at classical transitions (<a href="https://doi.org/10.1088/0305-4470/39/22/R01">Vojta 2006</a>†).</li>
+</ul>
+<p>The researchers found no community table of quantum-critical amplitude ratios comparable to the classical tables.</p>
+<h3 id="heavy-fermions-show-anomalous-scaling-but-not-one-universality-class">Heavy fermions show anomalous scaling, but not one universality class</h3>
+<p>Heavy-fermion intermetallics are the cleanest metallic quantum-critical systems, and they disprove the idea of a single metallic class.</p>
+<p><strong>CeCu₆₋ₓAuₓ.</strong> At x = 0.1, inelastic neutron scattering gave χ⁻¹ = c⁻¹[f(q) + (−iE + aT)^α] with <strong>α ≈ 0.75 at all wavevectors</strong> and E/T scaling over roughly two decades (range unverified) (<a href="https://doi.org/10.1038/35030039">Schröder et al. 2000</a>†). A q-independent anomalous exponent contradicts Hertz–Millis–Moriya theory, which predicts α = 1 and no ω/T scaling above the upper critical dimension. This result founded "local" (Kondo-breakdown) quantum criticality. The competing 2D spin-density-wave reading explains the log specific heat and linear resistivity but not α = 0.75 (<a href="https://doi.org/10.1103/RevModPhys.79.1015">Löhneysen et al. 2007</a>†).</p>
+<p><strong>YbRh₂Si₂.</strong> This is a field-tuned critical point (B_c ≈ 0.06 T in-plane). Several probes show critical behaviour:</p>
+<ul>
+<li><strong>Resistivity:</strong> Δρ ∝ T from about 10 K to 20 mK, roughly 2.5 decades (unverified ranges) (<a href="https://doi.org/10.1038/nature01774">Custers et al. 2003</a>†).</li>
+<li><strong>Hall effect:</strong> a Hall crossover whose width extrapolates to a jump at T = 0 (<a href="https://doi.org/10.1038/nature03129">Paschen et al. 2004</a>†), with a full width that scales linearly with T (<a href="https://doi.org/10.1073/pnas.1009202107">Friedemann et al. 2010</a>†).</li>
+<li><strong>Optical conductivity:</strong> terahertz measurements that obey ħω/k_BT scaling (<a href="https://www.science.org/doi/10.1126/science.aag1595">Prochaska et al. 2020</a>).</li>
+<li><strong>Critical slowing down:</strong> a logarithmic rise of the quasiparticle excitation rate below about 10 K, with fermionic critical exponent α = 0.14 ± 0.02 in the field-tuned stoichiometric compound and ≈0.29 in Fe-substituted material (<a href="https://www.nature.com/articles/s41567-023-02156-7">Yang et al. 2023</a>).</li>
+</ul>
+<p>The interpretation is contested. Zeeman-driven Lifshitz transitions can mimic the Hall crossover (<a href="https://doi.org/10.1103/PhysRevLett.106.137002">Hackl &amp; Vojta 2011</a>†), and photoemission finds a "large" Fermi surface persisting well above the Kondo scale (<a href="https://doi.org/10.1103/PhysRevX.5.011028">Kummer et al. 2015</a>†).</p>
+<p><strong>Compounds that follow standard theory.</strong> CeCu₂Si₂ and Ce(Ru,Rh)₂Si₂ follow 3D spin-density-wave predictions (Δρ ∝ T^1.5) over about one decade (<a href="https://doi.org/10.1103/RevModPhys.79.1015">Löhneysen et al. 2007</a>†).</p>
+<p><strong>A caveat on replication.</strong> The strongest data come from a small number of groups, so independent replication of exact exponent values is limited.</p>
+<h3 id="strange-metals-are-robust-phenomenology-without-a-secured-critical-point">Strange metals are robust phenomenology without a secured critical point</h3>
+<p>"Strange metals" show ρ = ρ₀ + A₁T over wide ranges. When the slope is converted into a scattering rate, ħ/τ = α_P k_BT with α_P of order one across materials whose Fermi velocities span two orders of magnitude (<a href="https://doi.org/10.1126/science.1227612">Bruin et al. 2013</a>†; α_P is the Planckian coefficient, not a critical exponent).</p>
+<ul>
+<li><strong>Overdoped cuprates.</strong> Combining the slope with specific-heat masses gives <strong>α_P ≈ 1 within roughly ±30–40%</strong> (unverified per-sample values) (<a href="https://doi.org/10.1038/s41567-018-0334-2">Legros et al. 2019</a>†). Angle-dependent magnetoresistance shows the T-linear rate is isotropic around the Fermi surface (<a href="https://doi.org/10.1038/s41586-021-03697-8">Grissonnanche et al. 2021</a>†).</li>
+<li><strong>A 2026 re-normalization.</strong> Combining optical conductivity with resistivity in LSCO, YBCO and Bi2201, a 2026 study finds a Planckian coefficient that is doping-independent across 0.1 &lt; p &lt; 0.3, with <strong>median α_P ≈ 3</strong> when ω_p² scales linearly with p. The authors attribute this to Mott physics and caution that extension beyond p ≈ 0.3 needs more data (<a href="https://www.nature.com/articles/s41467-026-75673-7">Shekhter et al. 2026</a>).</li>
+<li><strong>Why the two values differ.</strong> The factor-of-three gap from Legros most likely reflects normalization (optical ω_p² versus thermodynamic mass). That was not checked in the full text. Either way, <strong>the numerical value of the "universal" coefficient is method-dependent</strong>, and a colloquium review stresses that α_P ~ 1 is empirical, not a derived bound (<a href="https://doi.org/10.1103/RevModPhys.94.041002">Hartnoll &amp; Mackenzie 2022</a>†).</li>
+</ul>
+<p>Whether a quantum critical point underlies the strange metal is contested.</p>
+<p>The evidence for a critical point at p* ≈ 0.19–0.24 includes:</p>
+<ul>
+<li>a logarithmically diverging electronic specific heat at p* ≈ 0.23–0.24 down to about 0.5 K (<a href="https://doi.org/10.1038/s41586-019-0932-x">Michon et al. 2019</a>†);</li>
+<li>a Hall-number jump from p to 1+p (<a href="https://doi.org/10.1038/nature16983">Badoux et al. 2016</a>†);</li>
+<li>2023 x-ray scattering showing charge fluctuations that soften toward p* (<a href="https://www.nature.com/articles/s41467-023-42961-5">Arpaia et al. 2023</a>†).</li>
+</ul>
+<p>The evidence against a single critical point includes:</p>
+<ul>
+<li>a T-linear component that persists over an extended doping range, roughly p ≈ 0.18–0.30 (<a href="https://doi.org/10.1126/science.1165015">Cooper et al. 2009</a>†);</li>
+<li>incoherent, non-quasiparticle magnetotransport across the whole overdoped regime (<a href="https://doi.org/10.1038/s41586-021-03622-z">Ayres et al. 2021</a>†);</li>
+<li>a review arguing that no quantum-critical theory explains the phenomenology (<a href="https://www.science.org/doi/10.1126/science.abh4273">Phillips, Hussey &amp; Abbamonte 2022</a>).</li>
+</ul>
+<p>Several individual scaling claims are also disputed:</p>
+<ul>
+<li><strong>Optical exponent.</strong> The −2/3 optical power law in optimally doped Bi2212 (<a href="https://doi.org/10.1038/nature01978">van der Marel et al. 2003</a>†) can be mimicked by a marginal-Fermi-liquid self-energy plus a band cutoff.</li>
+<li><strong>Shot noise.</strong> Suppressed shot noise in YbRh₂Si₂ nanowires, "greatly suppressed compared to ordinary wires," is read as evidence against quasiparticles (<a href="https://www.science.org/doi/10.1126/science.abq6100">Chen et al. 2023</a>). It is a single study with contested interpretation.</li>
+<li><strong>Twisted bilayer graphene.</strong> Near-Planckian T-linear resistivity (<a href="https://doi.org/10.1103/PhysRevLett.124.076801">Cao et al. 2020</a>†) competes with an electron–phonon explanation (<a href="https://doi.org/10.1038/s41567-019-0596-3">Polshyn et al. 2019</a>†).</li>
+</ul>
+<p>The newest quantum-critical claim in cuprates is a scaling collapse from high-resolution x-ray scattering (<a href="https://www.nature.com/articles/s41467-026-72812-y">Huang et al. 2026</a>; <a href="https://arxiv.org/abs/2602.11011">arXiv:2602.11011</a>).</p>
+<ul>
+<li><strong>Data.</strong> Inverse correlation lengths of charge fluctuations in LSCO, for x = 0.12–0.18 and T = 24–80 K.</li>
+<li><strong>Collapse.</strong> They collapse onto m(x,T) = A(x_c − x)^ν + BT^ν.</li>
+<li><strong>Result.</strong> <strong>x_c = 0.195 ± 0.007 and ν = 0.74 ± 0.08</strong>, interpreted as O(4) universality (charge-density wave plus pair-density wave).</li>
+<li><strong>Caveat.</strong> The window is about half a decade in T (derived) and 0.06 in x, the fit assumes the scaling form, and it is unreplicated.</li>
+</ul>
+<p><strong>No cuprate scaling collapse covers more than about 1–1.5 decades with independently fixed exponents.</strong></p>
+<h3 id="insulating-magnets-and-quantum-simulators-deliver-universal-numbers-over-a-decade-or-less">Insulating magnets and quantum simulators deliver universal numbers over a decade or less</h3>
+<p>Where the Hamiltonian is known and there is no Fermi surface, predictions are parameter-free and experiments meet them.</p>
+<ul>
+<li><strong>CoNb₂O₆.</strong> Near its transverse critical field (≈5.5 T), neutron scattering found two bound states with mass ratio <strong>m₂/m₁ ≈ 1.6</strong>, against the golden ratio 1.618 predicted by E₈ integrable field theory (error bar unverified) (<a href="https://doi.org/10.1126/science.1180085">Coldea et al. 2010</a>†). The identification rests on one or two mass ratios, not the full spectrum.</li>
+<li><strong>KCuF₃.</strong> Neutron S(q,ω,T) collapses as a function of ħω/k_BT onto the Luttinger-liquid prediction (<a href="https://doi.org/10.1038/nmat1327">Lake et al. 2005</a>†).</li>
+<li><strong>TlCuCl₃.</strong> Pressure tunes this dimer antiferromagnet through a 3+1D critical point with a critical Higgs mode, and quantum and thermal fluctuations "can behave largely independently" (<a href="https://www.nature.com/articles/nphys2902">Merchant et al. 2014</a>). Its exponents are mean-field with log corrections and were not retrieved.</li>
+<li><strong>LiHoF₄.</strong> This transverse-field Ising magnet sits at the upper critical dimension and follows mean-field behaviour modified by hyperfine coupling (<a href="https://doi.org/10.1103/PhysRevLett.77.940">Bitko, Rosenbaum &amp; Aeppli 1996</a>†).</li>
+<li><strong>Magnon Bose–Einstein condensation.</strong> Field-induced ordering maps onto a dilute Bose gas with crossover exponent φ = 3/2 (<a href="https://doi.org/10.1038/nphys893">Giamarchi, Rüegg &amp; Tchernyshyov 2008</a>†).</li>
+<li><strong>DTN.</strong> Ultralow-temperature data give φ = 1.48 ± 0.03 (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.101.187205">Yin et al. 2008</a>†).</li>
+<li><strong>TlCuCl₃.</strong> Early fits gave φ ≈ 2.0–2.3 and moved toward 3/2 only as the window was restricted close to H_c (unverified).</li>
+<li><strong>BaCuSi₂O₆.</strong> A claimed "dimensional reduction" to φ ≈ 1 remains contested (<a href="https://doi.org/10.1038/nature04732">Sebastian et al. 2006</a>†).</li>
+</ul>
+<p>Quantum simulators give theory-matched exponents over very short ranges.</p>
+<ul>
+<li><strong>Superfluid–Mott transition.</strong> The 3D optical-lattice transition demonstrated a quantum phase transition but measured no exponent.</li>
+<li><strong>2D lattice gases.</strong> In situ density profiles of 2D caesium gases collapse onto universal functions of (μ − μ_c)/T (<a href="https://doi.org/10.1126/science.1217990">Zhang, Hung, Tung &amp; Chin 2012</a>†; exponents unverified).</li>
+<li><strong>51-atom Rydberg chain.</strong> The Kibble–Zurek exponent at the Z₂ transition is <strong>μ = 0.50(3) against the Ising value 0.5</strong>, described as the first test of quantum Kibble–Zurek scaling beyond mean field. The Z₃ transition gave μ ≈ 0.38 (theory 0.25–0.45) and Z₄ gave ≈0.25 with incomplete theory. The inverse sweep rates spanned only 0.07–0.30 μs·MHz⁻¹, <strong>a factor of about four, or 0.6 decade</strong> (<a href="https://www.nature.com/articles/s41586-019-1070-1">Keesling et al. 2019</a>).</li>
+<li><strong>256-atom 2D arrays.</strong> These gave ν ≈ 0.62 against 2+1D Ising 0.63 (unverified) (<a href="https://doi.org/10.1038/s41586-021-03582-4">Ebadi et al. 2021</a>†).</li>
+</ul>
+<h3 id="superconductorinsulator-transitions-collapse-cleanly-but-give-non-universal-exponents">Superconductor–insulator transitions collapse cleanly but give non-universal exponents</h3>
+<p>Disordered films give the most classical-looking quantum scaling, R = R_c F(δ/T^(1/zν)), which is directly analogous to finite-size scaling.</p>
+<ul>
+<li><strong>Amorphous InOx.</strong> The field-tuned transition gives zν ≈ 1.3 (commonly quoted 1.36 ± 0.05, unverified), with a critical resistance that is not the universal h/4e² predicted by dirty-boson theory (<a href="https://doi.org/10.1103/PhysRevLett.65.927">Hebard &amp; Paalanen 1990</a>†; <a href="https://doi.org/10.1103/PhysRevLett.65.923">Fisher 1990</a>†).</li>
+<li><strong>Across materials and tuning routes,</strong> zν spans about 0.7–1.4 (unverified).</li>
+<li><strong>Ultrathin crystalline Ga films.</strong> Here effective zν <em>diverges</em> as the field approaches B_c*, when finite-size scaling is applied in successive narrow temperature windows. This is a quantum Griffiths singularity with activated scaling (<a href="https://www.science.org/doi/abs/10.1126/science.aaa7154">Xing et al. 2015</a>), since reproduced in other films.</li>
+<li><strong>Anomalous metals.</strong> Intervening metallic states with saturating resistance complicate scaling in many films (<a href="https://doi.org/10.1103/RevModPhys.91.011002">Kapitulnik, Kivelson &amp; Spivak 2019</a>†).</li>
+</ul>
+<p><strong>Disorder can make "the exponent" ill-defined.</strong> That is the most transferable quantum lesson for heterogeneous biological systems.</p>
+<p>The resulting hierarchy runs from strongest to weakest:</p>
+<ol>
+<li>universal numbers in insulating magnets and simulators;</li>
+<li>anomalous-exponent collapses in heavy fermions;</li>
+<li>thermodynamic log divergences at cuprate p*;</li>
+<li>T-linear or Planckian resistivity alone.</li>
+</ol>
+<p>Compared with classical criticality, quantum criticality typically offers one to three decades rather than five to seven. Exponents are known to ±5–15% rather than 10⁻⁵, no class is agreed for strange metals, and disorder effects are much stronger.</p>
+<h2 id="barkhausen-noise-alone-passes-every-crackling-test">Barkhausen noise alone passes every crackling test</h2>
+<h3 id="the-theory-predicts-a-package-not-a-power-law">The theory predicts a package, not a power law</h3>
+<p>Crackling-noise theory predicts a set of exponents that must satisfy a relation (<a href="https://doi.org/10.1038/35065675">Sethna, Dahmen &amp; Myers 2001</a>†):</p>
+<ul>
+<li>size exponent τ, with P(S) ~ S^−τ;</li>
+<li>duration exponent α, with P(T) ~ T^−α;</li>
+<li>size–duration exponent 1/σνz, with ⟨S⟩(T) ~ T^(1/σνz);</li>
+<li>the relation (α − 1)/(τ − 1) = 1/σνz;</li>
+<li>a universal average pulse shape.</li>
+</ul>
+<p>The classes differ in all of these:</p>
+<ul>
+<li><strong>Mean field</strong> gives τ = 3/2, α = 2, 1/σνz = 2 and a symmetric parabolic shape.</li>
+<li><strong>Fitted shapes</strong> give the size–duration exponent (written γ below) as 2.0 ± 0.01 with asymmetry a = −0.01 ± 0.02 for infinite-range interactions, 1.79 ± 0.01 (a ≈ 0.04) for the long-range crack-line kernel, and 1.56 ± 0.01 (a = 0.081 ± 0.015) for local interfaces. The leftward skew comes from locality of the kernel (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3905775/">Laurson et al. 2013</a>).</li>
+<li><strong>The 3D nonequilibrium random-field Ising model</strong> gives 1/σνz = 1.77(4) (<a href="https://arxiv.org/html/cond-mat/0112133v2">Travesset, White &amp; Dahmen 2002</a>).</li>
+</ul>
+<p>Because many unrelated branching and absorbing-state processes produce the mean-field numbers, <strong>only departures from mean field, together with a class-specific shape, discriminate</strong> (theory in the Foundations report).</p>
+<h3 id="barkhausen-noise-meets-every-criterion">Barkhausen noise meets every criterion</h3>
+<p>Barkhausen avalanches separate cleanly into two bulk classes (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.84.4705">Durin &amp; Zapperi 2000</a>; <a href="https://arxiv.org/html/cond-mat/0001191v1">arXiv</a>).</p>
+<ul>
+<li><strong>Polycrystalline FeSi</strong> (long-range dipolar, mean field): <strong>τ = 1.50 ± 0.05 and α = 2.0 ± 0.2</strong>. The exponents decrease linearly with drive frequency, as the ABBM model predicts.</li>
+<li><strong>Amorphous alloys under stress</strong> (short-range elasticity): <strong>τ = 1.27 ± 0.03 and α = 1.5 ± 0.1</strong>, with no frequency dependence.</li>
+<li><strong>Cutoff scaling.</strong> Varying the demagnetizing factor k through sample length gives cutoff exponents 1/σ_k = 0.57 ± 0.10 (class 1) and 0.78 ± 0.10 (class 2). This is the crackling analogue of finite-size scaling.</li>
+<li><strong>Scaling relation.</strong> It closes for both classes: (2 − 1)/(1.5 − 1) = 2 for class 1, and (1.5 − 1)/(1.27 − 1) ≈ 1.85 against 1/σνz ≈ 1.77–1.8 for class 2 (derived).</li>
+<li><strong>Mechanism of self-tuning.</strong> The demagnetizing field acts as a restoring force that holds the domain wall at the depinning point. This is the canonical physical example of self-organized criticality as depinning plus feedback (<a href="https://doi.org/10.1103/PhysRevLett.75.276">Urbach, Madison &amp; Markert 1995</a>†).</li>
+<li><strong>Shape asymmetry.</strong> Eddy currents give the wall an effective negative mass that explains the skewed pulse shape (<a href="https://doi.org/10.1038/nphys101">Zapperi et al. 2005</a>†). Shapes collapse, and scaling functions extend "far from the critical point" (<a href="https://www.nature.com/articles/nphys1884">Papanikolaou et al. 2011</a>).</li>
+<li><strong>Quantitative fit to theory.</strong> Samples without eddy currents are "fitted extremely well" by functional-RG predictions that go beyond mean field (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.117.087201">Durin et al. 2016</a>).</li>
+<li><strong>Dimensional crossover in films.</strong> Films add a controlled crossover (<a href="https://www.nature.com/articles/s41598-018-29576-3">Bohn et al. 2018</a>):</li>
+<li>above 100 nm, polycrystalline films give τ ≈ 1.50, α ≈ 2.0 and 1/σνz ≈ 2.0, and amorphous films give 1.28, 1.5 and ≈1.8;</li>
+<li>below 50 nm, all films give a 2D dipolar class with τ ≈ 1.33, α ≈ 1.5 and 1/σνz ≈ 1.55–1.6.</li>
+</ul>
+<p>The one dissent is magneto-optical imaging of 2D films showing exponents that vary with a tuning parameter (<a href="https://www.nature.com/articles/nphys659">Ryu, Akinaga &amp; Shin 2007</a>†). Size distributions typically span about two to four decades (unverified as a general figure). No post-2020 paper overturning the two-class picture was found.</p>
+<h3 id="plasticity-is-intermittent-but-its-universality-class-is-contested">Plasticity is intermittent, but its universality class is contested</h3>
+<p>Crystal plasticity proceeds by avalanches, but two camps read the data differently.</p>
+<p><strong>The mean-field "tuned criticality" camp.</strong></p>
+<ul>
+<li><strong>Nanopillars.</strong> Pillars of eight FCC and BCC metals, 75–1000 nm across, give stress-integrated size exponents of 1.8–2.1 (Au 2.1 ± 0.1, Mo 1.85 ± 0.1, Cu 1.8 ± 0.2, Nb 1.9 ± 0.2) against a mean-field value of 2, and cutoffs that collapse as (τ_c − τ)^(−1/σ) with 1/σ = 2 (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.109.095507">Friedman et al. 2012, nanopillars</a>).</li>
+<li><strong>The limitation.</strong> Sampling was 25 Hz, so durations and shapes are unresolved, and event numbers are small.</li>
+<li><strong>A broader claim.</strong> A companion paper claims mean-field statistics across about 13 orders of magnitude in system size, from nanocrystals to earthquakes (<a href="https://www.osti.gov/biblio/1241133">Uhl et al. 2015</a>).</li>
+</ul>
+<p><strong>The "not depinning" camp.</strong></p>
+<ul>
+<li><strong>2D dislocation dynamics.</strong> Simulations give τ = 1 and cutoffs that "diverge with system size at all stresses," so plastic yielding "is not depinning" (<a href="https://arxiv.org/abs/1307.3377">Ispánovity et al. 2014</a>).</li>
+<li><strong>Zn micropillars.</strong> These give a strain-burst size exponent of 1.8 ± 0.1, an acoustic-emission energy exponent of 1.7 ± 0.1 and Omori p = 1.1 ± 0.1. The authors call the dynamics "distinctly different from depinning mechanisms" (<a href="https://www.nature.com/articles/s41467-022-29044-7">Ispánovity et al. 2022</a>).</li>
+<li><strong>Amorphous plasticity models.</strong> Mesoscale models give universal but non-mean-field exponents because of the sign-changing Eshelby kernel (<a href="https://www.nature.com/articles/ncomms15928">Budrikis et al. 2017</a>†).</li>
+<li><strong>Polycrystals.</strong> Grain boundaries truncate scale invariance (<a href="https://www.nature.com/articles/nmat1393">Richeton, Weiss &amp; Louchet 2005</a>).</li>
+</ul>
+<p>Size exponents between 1.5 and 1.8 over three decades or less, with durations and shapes largely missing, cannot separate these scenarios. <strong>Plasticity is weaker evidence for a specific class than Barkhausen noise, even though it is often cited as a flagship of mean-field crackling.</strong></p>
+<h3 id="acoustic-emission-reproduces-earthquake-laws-but-single-exponents-drift-with-drive">Acoustic emission reproduces earthquake laws, but single exponents drift with drive</h3>
+<p>Compressed Vycor (porous silica, about 28,000 events at three rates) is the benchmark for seismic-like laboratory statistics (<a href="https://link.aps.org/accepted/10.1103/PhysRevLett.110.088702">Baró et al. 2013</a>; <a href="https://arxiv.org/abs/1211.1360">arXiv</a>).</p>
+<ul>
+<li>energy exponent <strong>ε = 1.40 ± 0.05 over about seven decades</strong>;</li>
+<li>Omori p = 0.75 ± 0.10 over up to six decades;</li>
+<li>waiting-time exponents 0.93 ± 0.05 and 2.45 ± 0.08;</li>
+<li>all laws independent of compression rate.</li>
+</ul>
+<p>A mean-field energy exponent of 4/3 follows if E ~ S²/T and T ~ S^(1/2) (derived by the researchers; to be checked against the Salje–Dahmen review). On that basis Vycor is near mean field, while ice (≈1.6, unverified exact error) (<a href="https://www.nature.com/articles/35070524">Miguel et al. 2001</a>) and Zn pillars (1.7) are not.</p>
+<p>Martensitic transitions are the non-universal counterexample (<a href="https://arxiv.org/pdf/1009.2621">Rosinberg &amp; Vives 2010</a>).</p>
+<ul>
+<li><strong>Energy exponents:</strong> FePd single crystal 1.64 ± 0.1, NiMnGa 1.75 ± 0.1, and CuZnAl 1.98 ± 0.03 to 2.24 ± 0.02 depending on driving mode.</li>
+<li><strong>Clustering:</strong> the authors argue the exponents cluster by crystallographic symmetry change rather than composition.</li>
+<li><strong>Dependence on drive:</strong> exponents shift with driving and applied stress (<a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.86.214101">Niemann et al. 2012</a>†).</li>
+</ul>
+<p>Most acoustic-emission studies report one exponent and cannot test the scaling relation. Superposition, nonstationary rates and amplitude-to-energy conversions all shift ε.</p>
+<h3 id="laboratory-granular-faults-are-mean-field-over-two-and-a-half-decades">Laboratory granular faults are mean field over two and a half decades</h3>
+<p>In a 3D shear cell of PMMA beads, slip avalanches give <strong>τ = 1.5 and σ = 0.5</strong> (<a href="https://www.nature.com/articles/ncomms10641">Denisov et al. 2016</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4757786/">PMC</a>).</p>
+<ul>
+<li>The sizes collapse against the distance to a critical force.</li>
+<li>The predicted mean-size exponent (τ − 2)/σ = −1 is observed as −1.02.</li>
+<li>Dynamic range is about 2.5 decades of force.</li>
+</ul>
+<p>A follow-up attributes departures from mean field at large sizes, "runaway" events, to frictional weakening and inertia (<a href="https://www.nature.com/articles/srep43376">Denisov et al. 2017</a>).</p>
+<h3 id="imbibition-fronts-illustrate-how-conserved-dynamics-break-standard-classes">Imbibition fronts illustrate how conserved dynamics break standard classes</h3>
+<p>Forced imbibition in a disordered Hele-Shaw cell gives avalanche exponents that match none of the standard classes (note that the authors' α is the size exponent and τ the duration exponent) (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.102.094502">Planet, Santucci &amp; Ortín 2009</a>†; <a href="https://arxiv.org/html/1006.3388">Reply</a>):</p>
+<ul>
+<li>size exponent 1.00 ± 0.15;</li>
+<li>duration exponent 1.25 ± 0.25;</li>
+<li>size ~ duration^(1.33 ± 0.12).</li>
+</ul>
+<p>The exponents were challenged in a published Comment (<a href="https://arxiv.org/html/1006.3382">Pruessner 2010</a>). The authors attribute them to non-local fluid conservation. A size exponent near 1 makes the scaling relation ill-conditioned, so the data cannot test it (derived).</p>
+<h3 id="how-avalanches-are-defined-changes-the-exponents">How avalanches are defined changes the exponents</h3>
+<p>Thresholding a continuous signal splits true avalanches into sub-avalanches. That produces power-law waiting times and Omori-like clustering as artifacts (<a href="https://arxiv.org/abs/1610.08324">Janićević et al. 2016</a>); a published Comment contests this (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.119.188902">PRL 119:188902</a>†). The high-frequency power-spectrum exponent gives 1/σνz without defining avalanches at all. Resolving a shape asymmetry of a ≈ 0.08 needs about 40,000 avalanches, and the PMMA crack experiment had about 1,500 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3905775/">Laurson et al. 2013</a>).</p>
+<p>The resulting evidence hierarchy has four levels:</p>
+<ol>
+<li>a single exponent;</li>
+<li>two exponents plus the scaling relation;</li>
+<li>level 2 plus shape collapse;</li>
+<li>level 3 plus a class-specific non-mean-field shape explained microscopically, cutoff scaling with a tuned parameter, and robustness to threshold and rate.</li>
+</ol>
+<p>Placing the physical systems on it:</p>
+<ul>
+<li><strong>Barkhausen noise</strong> reaches level 4.</li>
+<li><strong>Planar crack fronts</strong> reach about level 3.</li>
+<li><strong>Granular shear and nanopillars</strong> reach level 2 plus cutoff collapse.</li>
+<li><strong>Most acoustic-emission and martensite studies</strong> stay at level 1.</li>
+</ul>
+<h2 id="fractures-universal-08-split-into-two-classes-on-either-side-of-the-process-zone">Fracture's universal 0.8 split into two classes on either side of the process zone</h2>
+<h3 id="roughness-has-two-classes-and-the-regime-ordering-reversed-after-2006">Roughness has two classes, and the regime ordering reversed after 2006</h3>
+<p>The fractal study of fracture began with maraging-steel surfaces (<a href="https://doi.org/10.1038/308721a0">Mandelbrot, Passoja &amp; Paullay 1984</a>†). The universality claim followed:</p>
+<ul>
+<li><strong>Aluminium alloys</strong> under several heat treatments gave ζ ≈ 0.8 independent of microstructure (<a href="https://doi.org/10.1209/0295-5075/13/1/013">Bouchaud, Lapasset &amp; Planès 1990</a>†).</li>
+<li><strong>Six brittle materials</strong> gave ζ = 0.87 ± 0.07 (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.68.213">Måløy et al. 1992</a>†).</li>
+<li><strong>The 1997 review</strong> described a universal ζ ≈ 0.78–0.8 at large scales and ≈0.5 at small scales or low velocities (unverified) (<a href="https://doi.org/10.1088/0953-8984/9/21/002">Bouchaud 1997</a>†; <a href="https://doi.org/10.1103/PhysRevLett.78.1062">Daguier et al. 1997</a>†).</li>
+</ul>
+<p>The modern picture differs in two ways.</p>
+<p><strong>Anisotropy.</strong> Fracture surfaces are anisotropic Family–Vicsek objects, with exponents that are "universal, independent of the crack growth velocity" (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.96.035506">Ponson, Bonamy &amp; Bouchaud 2006</a>; <a href="https://arxiv.org/abs/cond-mat/0601087">arXiv</a>).</p>
+<ul>
+<li>Along the front, ζ ≈ 0.75. Along the propagation direction, the growth exponent is β ≈ 0.6, so z = ζ/β ≈ 1.2 (values unverified).</li>
+<li><strong>The "≈0.6 parallel" figure sometimes quoted is β, not a second roughness exponent.</strong></li>
+</ul>
+<p><strong>Two classes on either side of the process zone</strong> (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.97.135504">Bonamy et al. 2006</a>; <a href="https://arxiv.org/abs/cond-mat/0608200">arXiv</a>).</p>
+<ul>
+<li><strong>Below the process zone:</strong> homogeneous silica glass, measured by AFM at nanometre scales, gives ζ ≈ 0.75, attributed to "damage screening."</li>
+<li><strong>Above the process zone:</strong> sintered glass-bead ceramics give ζ ≈ 0.4, reproduced by a line model derived from linear elastic fracture mechanics (LEFM).</li>
+<li><strong>Theory for the large-scale class:</strong> the LEFM-derived depinning model gives ζ ≈ 0.385, β ≈ 0.5 and z ≈ 0.77 (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.103.055501">Ponson 2009</a>†).</li>
+<li><strong>Sandstone:</strong> Fontainebleau sandstone gives ζ ≈ 0.40–0.45 (unverified) (<a href="https://doi.org/10.1103/PhysRevE.76.036108">Ponson et al. 2007</a>†).</li>
+<li><strong>Structure below the process zone:</strong> surfaces there are multi-affine, "reminiscent of turbulent flows," and mono-affine above (<a href="https://arxiv.org/abs/1412.7930">Vernède, Ponson &amp; Bouchaud 2015</a>).</li>
+<li><strong>Mechanism for 0.75–0.8:</strong> correlated percolation in the damage zone is a candidate (<a href="https://arxiv.org/html/cond-mat/0207360">Hansen &amp; Schmittbuhl 2003</a>), but no one has derived the exponent.</li>
+<li><strong>Evidence against universality:</strong> a 2012 study reports non-universal exponents (<a href="https://pubmed.ncbi.nlm.nih.gov/22463167/">PubMed 22463167</a>†). Anomalous scaling, where the local exponent differs from the global one, makes the measured exponent depend on sample size (<a href="https://doi.org/10.1103/PhysRevE.57.6405">López &amp; Schmittbuhl 1998</a>†).</li>
+</ul>
+<p><strong>The correction for any earlier summary:</strong> the 1990s statement "0.5 at small scales, 0.8 at large scales" is the reverse of the post-2006 picture. The modern picture puts <strong>ζ ≈ 0.75–0.8 below the process zone and ≈0.4 above it</strong>. Each class is typically seen over only 1.5–3 decades, from AFM nanometres to profilometer millimetres (<a href="https://doi.org/10.1016/j.physrep.2010.07.006">Bonamy &amp; Bouchaud 2011</a>†; <a href="https://link.springer.com/article/10.1007/s10704-016-0117-7">Ponson 2016</a>†).</p>
+<h3 id="planar-crack-fronts-resolve-the-mismatch-with-theory">Planar crack fronts resolve the mismatch with theory</h3>
+<p>Interfacial cracks between sintered PMMA plates originally gave ζ = 0.55 ± 0.05 (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.78.3888">Schmittbuhl &amp; Måløy 1997</a>†). That conflicted with the long-range elastic line at depinning, ζ = 0.388 ± 0.002 (unverified) (<a href="https://doi.org/10.1103/PhysRevE.65.025101">Rosso &amp; Krauth 2002</a>†).</p>
+<p>High-resolution imaging resolved the conflict with two regimes (<a href="https://arxiv.org/abs/1007.1188">Santucci et al. 2010</a>):</p>
+<ul>
+<li><strong>ζ = 0.60 ± 0.05 at small scales</strong>, multi-affine and attributed to damage coalescence ahead of the front;</li>
+<li><strong>ζ = 0.35 ± 0.05 at large scales</strong>, mono-affine and within one standard deviation of the line prediction (derived).</li>
+</ul>
+<p>This mirrors the surface story: one depinning class above a crossover length, and a damage-dominated regime below it.</p>
+<p><strong>Do not equate the front's in-plane 0.6 with the surface's out-of-plane 0.75–0.8.</strong> They are different exponents of different objects.</p>
+<p>The dynamics add independent exponents:</p>
+<ul>
+<li>local velocities are power-law distributed with η ≈ 2.55 ± 0.15 (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.96.045501">Måløy et al. 2006</a>†);</li>
+<li>the PMMA avalanche size–duration exponent is 1.67 ± 0.15 from scaling and 1.74 ± 0.08 from shape fits, against 1.79 for the crack-line kernel (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3905775/">Laurson et al. 2013</a>);</li>
+<li>the predicted avalanche size exponent for the line is τ = 2 − 1/(1 + ζ) ≈ 1.28 (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.101.045501">Bonamy, Santucci &amp; Ponson 2008</a>†).</li>
+</ul>
+<h3 id="fragmentation-gives-robust-power-laws-with-dimension-and-material-dependent-exponents">Fragmentation gives robust power laws with dimension- and material-dependent exponents</h3>
+<p>Fragment-mass distributions follow n(m) ∝ m^−τ over one to four decades, but τ falls into classes.</p>
+<ul>
+<li><strong>Brittle 3D.</strong> Rock comminution gives a fragmentation dimension D ≈ 2.5–2.6, or τ ≈ 1.83–1.86 (unverified) (<a href="https://doi.org/10.1029/JB091iB02p01921">Turcotte 1986</a>†).</li>
+<li><strong>Brittle 2D and shells.</strong> Glass plates give about 1.5 (<a href="https://doi.org/10.1103/PhysRevLett.78.1444">Kadono 1997</a>†) and brittle shells about 1.35 (<a href="https://pubmed.ncbi.nlm.nih.gov/15323834/">Wittel et al. 2004</a>†), both unverified.</li>
+<li><strong>Shape dependence.</strong> Dropped objects give τ that depends on shape (<a href="https://doi.org/10.1103/PhysRevLett.71.3107">Oddershede, Dimon &amp; Bohr 1993</a>†).</li>
+<li><strong>Plastic materials.</strong> Polypropylene gives "an exponent close to 1.2," a distinct class attributed to shear-dominated cracking and plastic response (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.104.095502">Timár et al. 2010</a>).</li>
+<li><strong>A branching-merging prediction.</strong> The value τ = (2D − 1)/D (unverified) is reviewed in <a href="https://doi.org/10.1080/00018730600731907">Åström 2006</a>†.</li>
+<li><strong>Fragment shapes.</strong> Natural fragments average close to a "Platonic cube" (mean face and vertex counts unverified) (<a href="https://www.pnas.org/doi/full/10.1073/pnas.2001037117">Domokos et al. 2020</a>†).</li>
+</ul>
+<p>In 2025 Villermaux argued that fragment statistics are "dictated not by the microscopic details of cracks or instabilities but by how randomness is constrained by global kinematics." He reports size-distribution exponents of <strong>1.3, 2.4 and 3.5 in one, two and three dimensions</strong>, spanning glass rods, ceramic tubes, bubbles and turbulent droplets, and explains ductile deviations by crack healing (<a href="https://physics.aps.org/articles/v18/184">APS Physics viewpoint on Villermaux 2025</a>). Converting length to mass exponents gives about 1.3, 1.7 and 1.83. The 3D value coincides with Turcotte's comminution value (conversion derived by the researchers; check before use). The proposal is too recent to have a test record.</p>
+<h3 id="failure-itself-is-not-a-critical-point-in-the-thermodynamic-limit">Failure itself is not a critical point in the thermodynamic limit</h3>
+<p>Statistical failure models produce genuine power-law precursors. The question is whether failure itself is critical.</p>
+<ul>
+<li><strong>Fiber bundles.</strong> Equal-load-sharing bundles give exact mean-field bursts ∝ Δ^(−5/2), crossing to Δ^(−3/2) near failure (unverified exponents) (<a href="https://doi.org/10.1115/1.2894060">Hemmer &amp; Hansen 1992</a>†; <a href="https://doi.org/10.1103/RevModPhys.82.499">Pradhan, Hansen &amp; Chakrabarti 2010</a>†).</li>
+<li><strong>Fuse networks.</strong> These show precursor avalanches but spinodal- or first-order-like breakdown (<a href="https://doi.org/10.1103/PhysRevLett.78.1408">Zapperi et al. 1997</a>†).</li>
+<li><strong>The RG synthesis.</strong> "The percolation fixed point expected under infinite disorder is unstable for finite disorder levels and flows toward zero-disorder nucleation behavior." Fracture has "mixed first order and continuous character," with mean-field avalanche scaling as a crossover at finite size that vanishes in the thermodynamic limit (<a href="https://arxiv.org/abs/1210.0989">Shekhawat, Zapperi &amp; Sethna 2013</a>; <a href="https://physics.aps.org/articles/v6/50">APS Physics</a>).</li>
+<li><strong>Forecasting.</strong> Time-to-failure power laws underlie Voight's failure-forecast method (<a href="https://doi.org/10.1038/332125a0">Voight 1988</a>†). Their prospective forecasting record was not assessed.</li>
+</ul>
+<p><strong>Criticality that exists only at laboratory sizes is directly relevant to finite biological systems.</strong></p>
+<h2 id="jammings-exponents-are-exact-and-measured-over-one-decade">Jamming's exponents are exact, and measured over one decade</h2>
+<h3 id="force-networks-pair-exponential-tails-with-a-critical-power-law-at-weak-forces">Force networks pair exponential tails with a critical power law at weak forces</h3>
+<p>Two claims about granular force networks are often merged and should be kept apart.</p>
+<ul>
+<li><strong>Large forces.</strong> The distribution of large contact forces is roughly exponential, as found in carbon-paper boundary measurements (<a href="https://doi.org/10.1126/science.269.5223.513">Liu et al. 1995</a>†). Under shear it becomes closer to Gaussian, with aligned force chains (<a href="https://doi.org/10.1038/nature03805">Majmudar &amp; Behringer 2005</a>†). This tail is non-critical and depends on preparation.</li>
+<li><strong>Weak forces.</strong> The critical signature is the weak-force pseudogap P(f) ∝ f^θ, paired with the gap distribution g(h) ∝ h^−γ.</li>
+</ul>
+<p>Marginal stability requires γ ≥ 1/(2+θ) (<a href="https://doi.org/10.1103/PhysRevLett.109.125502">Wyart 2012</a>†). The exact infinite-dimension solution with full replica symmetry breaking gives <strong>θ = 0.42311 and γ = 0.41269</strong> (<a href="https://doi.org/10.1088/1742-5468/2014/10/P10009">Charbonneau et al. 2014</a>†; values as quoted in <a href="https://ar5iv.labs.arxiv.org/html/2201.10755">Wang et al. 2022</a>). These saturate the bound exactly: 1/2.42311 = 0.41269 (derived). In d = 2–4 simulations, removing rattlers and "bucklers" (particles with d+1 nearly coplanar contacts) recovers the same exponents. This supports an upper critical dimension of 2 or below (<a href="https://arxiv.org/abs/1411.3975">Charbonneau et al. 2015</a>).</p>
+<p>The experimental confirmation is recent and narrow (<a href="https://www.pnas.org/doi/10.1073/pnas.2204879119">Wang, Shang, Jin &amp; Zhang 2022</a>).</p>
+<ul>
+<li><strong>System:</strong> 4,065 bidisperse photoelastic disks compressed across φ_J ≈ 84%.</li>
+<li><strong>Weak forces:</strong> <strong>θ = 0.44(2)</strong>, fitted over f ∈ [0.05, 0.6]⟨f⟩, <strong>1.1 decades</strong>.</li>
+<li><strong>Gaps:</strong> <strong>γ = 0.43(3)</strong>, fitted over h ∈ [0.012, 0.05], <strong>0.6 decade</strong>.</li>
+<li><strong>Agreement:</strong> both lie within one standard deviation of the infinite-dimension values (derived).</li>
+<li><strong>Not seen:</strong> the buckler exponent θ_ℓ ≈ 0.17.</li>
+</ul>
+<p><strong>The evidence is strong because it matches a parameter-free prediction, not because of the range.</strong></p>
+<h3 id="point-j-scaling-is-geometric-and-holds-cleanly-only-for-frictionless-spheres">Point J scaling is geometric and holds cleanly only for frictionless spheres</h3>
+<p>For frictionless soft spheres, the jamming point shows scaling laws fixed by isostatic counting (<a href="https://doi.org/10.1103/PhysRevE.68.011306">O'Hern et al. 2003</a>†):</p>
+<ul>
+<li>excess coordination Δz ∝ Δφ^(1/2);</li>
+<li>pressure p ∝ Δφ^(α−1), where α is the contact-potential exponent;</li>
+<li>modulus ratio G/B ∝ Δφ^(1/2);</li>
+<li>diverging lengths ℓ* ∝ Δφ^(−1/2) and ℓ_c ∝ Δφ^(−1/4).</li>
+</ul>
+<p>Finite-size collapse supports an upper critical dimension of 2 (<a href="https://arxiv.org/abs/1204.4915">Goodrich, Liu &amp; Nagel 2012</a>; <a href="https://arxiv.org/abs/1510.03469">Goodrich, Liu &amp; Sethna 2016</a>†). Photoelastic experiments recover Δz ∝ Δφ^(≈0.5), with a pressure exponent near 1.1 (both unverified) (<a href="https://doi.org/10.1103/PhysRevLett.98.058001">Majmudar et al. 2007</a>†). No experimental exponent for the diverging lengths was found.</p>
+<p>Point J is a mixed transition: z jumps discontinuously from 0 to 2d and then grows as a power law. Real grains complicate it further:</p>
+<ul>
+<li>friction lowers the isostatic count and makes φ_J depend on protocol;</li>
+<li>shear jamming creates jammed states below φ_J;</li>
+<li>cyclic shear jamming has been argued to be "a first-order transition with quenched disorder" (<a href="https://www.nature.com/articles/s41467-024-51319-4">Nat. Commun. 2024</a>†).</li>
+</ul>
+<h3 id="real-sandpiles-are-not-self-organized-critical-and-clogging-exponents-are-tunable">Real sandpiles are not self-organized critical, and clogging exponents are tunable</h3>
+<p>Several granular phenomena look like power laws but fail the tests that a critical point should pass.</p>
+<ul>
+<li><strong>Round-grain sandpiles.</strong> Large piles relax by quasi-periodic, system-spanning avalanches (<a href="https://doi.org/10.1103/PhysRevLett.62.40">Jaeger, Liu &amp; Nagel 1989</a>†). Mass-fluctuation scaling held only for small piles and crossed over as piles grew (<a href="https://doi.org/10.1103/PhysRevLett.65.1120">Held et al. 1990</a>†). That is the opposite of a critical point, whose scaling window widens with size.</li>
+<li><strong>Rice piles.</strong> Power laws appear only for elongated grains (<a href="https://www.nature.com/articles/379049a0">Frette et al. 1996</a>).</li>
+<li><strong>2D sheared photoelastic packings.</strong> Both local and global avalanches are power-law distributed, with cutoffs set by friction and packing fraction (<a href="https://arxiv.org/abs/1709.01012">Barés et al. 2017</a>).</li>
+<li><strong>Bottleneck clogging.</strong> Sheep, pedestrians, vibrated silos and colloids all show power-law tails of passage time lapses with an exponent that varies with conditions. Flow clogs when that exponent is at most 2 (<a href="https://www.nature.com/articles/srep07324">Zuriguel et al. 2014</a>). This is a tunable-exponent power law, not evidence of universality.</li>
+<li><strong>Dense flow.</strong> The dense-flow rheology μ(I) is a saturating function, not a power law (<a href="https://doi.org/10.1038/nature04801">Jop, Forterre &amp; Pouliquen 2006</a>†).</li>
+</ul>
+<h3 id="yielding-is-marginal-and-critical-looking-and-its-nature-is-still-debated">Yielding is marginal and critical-looking, and its nature is still debated</h3>
+<p>Plasticity in amorphous solids is governed by a pseudogap in local distances to instability, P(x) ∝ x^θ with θ &gt; 0, "unlike in depinning for which θ = 0." That sets its avalanche exponents apart from depinning classes (<a href="https://arxiv.org/abs/1403.6735">Lin, Lerner, Rosso &amp; Wyart 2014</a>).</p>
+<p>Simulations and experiments disagree on the avalanche exponent:</p>
+<ul>
+<li><strong>Particle and elastoplastic simulations</strong> give τ ≈ 1.2–1.4 (unverified) (<a href="https://arxiv.org/abs/1309.1872">Salerno &amp; Robbins 2013</a>).</li>
+<li><strong>Metallic-glass and granular experiments</strong> report about 1.5 (unverified for the glass) (<a href="https://doi.org/10.1103/PhysRevLett.112.155501">Antonaglia et al. 2014</a>†).</li>
+</ul>
+<p>The disagreement may come from inertia, finite driving rate or measurement windowing.</p>
+<p>The brittle–ductile boundary is attributed to a random critical point (<a href="https://doi.org/10.1073/pnas.1806156115">Ozawa et al. 2018</a>†). A 2025 review calls it "analogous to a spinodal transition in the presence of quenched disorder" and places glasses, foams, tissues and active matter in one framework (<a href="https://doi.org/10.1038/s42254-025-00833-5">Berthier, Biroli, Manning &amp; Zamponi 2025</a>).</p>
+<p>A 2024 photoelastic experiment tracked the exponents through yield (<a href="https://www.pnas.org/doi/10.1073/pnas.2402843121">Shang, Wang, Jin &amp; Zhang 2024</a>):</p>
+<ul>
+<li><strong>Before shear:</strong> the isotropic states start at θ ≈ 0.42 and γ ≈ 0.41.</li>
+<li><strong>During shear:</strong> stability peaks at strain 0.013 ± 0.002.</li>
+<li><strong>At yield:</strong> <strong>marginal stability γ = 1/(2+θ) is restored</strong> at strain 0.030 ± 0.005, with susceptibility peaks.</li>
+<li><strong>Open question:</strong> the authors do not decide whether yielding is first-order, second-order or spinodal.</li>
+</ul>
+<h3 id="tissue-jamming-borrows-the-concept-not-the-exponents">Tissue "jamming" borrows the concept, not the exponents</h3>
+<p>Confluent vertex models show a density-independent rigidity transition at a target shape index p₀* ≈ 3.81 (<a href="https://doi.org/10.1038/nphys3471">Bi et al. 2015</a>†). Airway epithelium is jammed below that shape index and fluid above it (<a href="https://doi.org/10.1038/nmat4357">Park et al. 2015</a>†). Zebrafish presomitic mesoderm shows a posterior-to-anterior fluid-to-solid transition (<a href="https://doi.org/10.1038/s41586-018-0479-2">Mongera et al. 2018</a>†).</p>
+<p>None of the notes found a tissue study reporting a Δz-type exponent, a pseudogap exponent or a finite-size collapse.</p>
+<h2 id="polymer-exponents-are-exact-in-simulation-and-effective-in-experiment">Polymer exponents are exact in simulation and effective in experiment</h2>
+<h3 id="the-self-avoiding-walk-is-solved-to-five-decimals-and-measured-to-two">The self-avoiding walk is solved to five decimals and measured to two</h3>
+<p><strong>Theory and simulation.</strong></p>
+<ul>
+<li>Flory's ν = 3/(d+2) gives 3/5 in 3D (<a href="https://doi.org/10.1063/1.1747243">Flory 1949</a>†). It is right for the wrong reasons: two large errors cancel.</li>
+<li>De Gennes mapped the self-avoiding walk (SAW) onto the n → 0 O(n) model (<a href="https://doi.org/10.1016/0375-9601(72)90149-1">de Gennes 1972</a>†), and Nienhuis made the 2D value 3/4 exact (<a href="https://doi.org/10.1103/PhysRevLett.49.1062">Nienhuis 1982</a>†).</li>
+<li>Pivot-algorithm Monte Carlo on walks up to 3.3×10⁷ steps gives <strong>ν = 0.587597(7)</strong> (<a href="https://arxiv.org/abs/1002.0494">Clisby 2010</a>). A refinement to 0.58759700(40) is unverified (<a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.94.052102">Clisby &amp; Dünweg 2016</a>†). Flory's 3/5 is therefore off by 2.1%.</li>
+<li>The main message of the 2016 paper, as generally cited, is that the hydrodynamic radius approaches its scaling regime extremely slowly. Diffusion-derived exponents therefore sit below ν at accessible chain lengths (unverified in detail).</li>
+</ul>
+<p><strong>Experiments.</strong></p>
+<ul>
+<li><strong>Polystyrene in good solvents</strong> gives R_g ∝ M^(0.58–0.60) over about three decades of M at best (unverified) (<a href="https://doi.org/10.1063/1.555949">Fetters et al. 1994</a>†). At ±0.01–0.03, <strong>experiment cannot distinguish 0.588 from 0.600.</strong></li>
+<li><strong>The one clean 2D test.</strong> DNA electrostatically bound to fluid cationic membranes gives <strong>ν = 0.79 ± 0.04 against 3/4, with center-of-mass diffusion D ∝ N⁻¹</strong> (Rouse-like, because the membrane screens hydrodynamics) (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.82.1911">Maier &amp; Rädler 1999</a>†; values confirmed through a citing paper, <a href="https://arxiv.org/html/cond-mat/9906021">arXiv:cond-mat/9906021</a>). The chain-length range, believed to be about one decade, is unverified.</li>
+</ul>
+<h3 id="blob-scaling-and-melt-ideality-hold-to-about-five-hundredths">Blob scaling and melt ideality hold to about five hundredths</h3>
+<p>Semidilute theory predicts two concentration exponents, each with a Flory value and a value for ν = 0.588:</p>
+<ul>
+<li>osmotic pressure: Π ∝ c^(9/4) (Flory ν) or c^2.31 (ν = 0.588);</li>
+<li>correlation length: ξ ∝ c^(−3/4) or c^(−0.77).</li>
+</ul>
+<p>The measurements:</p>
+<ul>
+<li><strong>Osmometry</strong> of poly(α-methylstyrene) collapses on a universal curve of c/c* with a high-concentration slope implying Π ∝ c^(2.25–2.3) (unverified) (<a href="https://pubs.acs.org/doi/abs/10.1021/ma50004a042">Noda et al. 1981</a>†).</li>
+<li><strong>Neutron scattering</strong> on PS in CS₂ gave ξ ∝ c^(−0.72 ± 0.06) (unverified) (<a href="https://doi.org/10.1021/ma60048a024">Daoud et al. 1975</a>†).</li>
+</ul>
+<p>Both span about 1–1.5 decades between overlap and concentrated regimes, which is too short to separate ν = 3/5 from 0.588.</p>
+<p>In melts, labelled-chain neutron scattering confirmed Flory's ideality theorem with R_g ∝ M^(0.50) (unverified) (<a href="https://doi.org/10.1021/ma60042a038">Cotton et al. 1974</a>†). This is the result that chromatin "ideal melt" arguments borrow.</p>
+<h3 id="dynamics-produced-the-fields-two-most-instructive-effective-exponents">Dynamics produced the field's two most instructive effective exponents</h3>
+<p><strong>The DNA diffusion exponent.</strong> Single-molecule DNA confirms Zimm scaling only approximately.</p>
+<ul>
+<li><strong>Relaxation:</strong> relaxation times scale as L^(1.66 ± 0.10) against 3ν ≈ 1.76 (unverified) (<a href="https://www.science.org/doi/10.1126/science.8171336">Perkins, Quake, Smith &amp; Chu 1994</a>†).</li>
+<li><strong>Diffusion:</strong> linear DNA of about 6–290 kbp (1.7 decades) gives <strong>D ∝ L^(−0.571 ± 0.014)</strong>, and circular DNA gives L^(−0.589 ± 0.018) (unverified) (<a href="https://www.pnas.org/doi/10.1073/pnas.0601903103">Robertson, Laib &amp; Smith 2006</a>†).</li>
+<li><strong>Why it matters:</strong> the linear-DNA shortfall of 0.017 exceeds its quoted uncertainty and is systematic. It is explained by slow convergence of the hydrodynamic radius and by DNA's semiflexibility (inference).</li>
+</ul>
+<p><strong>The 3.4 viscosity exponent.</strong> Reptation predicts η ∝ M³ and D ∝ M⁻² (<a href="https://doi.org/10.1063/1.1675789">de Gennes 1971</a>†). Entangled melts instead give <strong>η ∝ M^(3.4 ± 0.2)</strong>, near-universally across polymers (unverified) (<a href="https://doi.org/10.1007/BFb0050985">Berry &amp; Fox 1968</a>†). Self-diffusion gives <strong>D ∝ M^(−2.3 ± 0.1)</strong>, and literature data for seven polymers give −2.28 ± 0.05, which makes both deviations mutually consistent (<a href="https://doi.org/10.1103/PhysRevLett.83.3218">Lodge 1999</a>).</p>
+<p>Contour-length fluctuations explain the 3.4. They produce it "over an extremely wide range of M/M_e before crossing over to the asymptotic exponent of 3," checked against polystyrene at N/N_e = 22–191 (<a href="https://doi.org/10.1103/PhysRevLett.81.725">Milner &amp; McLeish 1998</a>). Whether any experiment has reached the asymptotic 3 is unresolved (<a href="https://pubs.acs.org/doi/abs/10.1021/acs.macromol.9b00993">polyisobutylene study, 2019</a>†).</p>
+<p><strong>A reproducible, near-universal exponent measured over two decades was an effective, pre-asymptotic number for decades.</strong></p>
+<h3 id="gel-point-rheology-is-non-universal-and-the-static-exponents-are-not">Gel-point rheology is non-universal, and the static exponents are not</h3>
+<p>At the gel point G′ ∝ G″ ∝ ω^n, and the measured relaxation exponent n ranges <strong>0.15–0.88</strong> across the literature (<a href="https://arxiv.org/pdf/1911.07136">Suman &amp; Joshi</a>).</p>
+<ul>
+<li><strong>Their own systems:</strong> hectorite clay gave 0.29 and a PVOH gel 0.76.</li>
+<li><strong>Their conclusion:</strong> the exponents "are neither universal constants nor independent of each other."</li>
+<li><strong>Model predictions:</strong> percolation with Rouse dynamics predicts n ≈ 0.67, and the electrical-network analogy predicts 0.71.</li>
+<li><strong>Stoichiometry:</strong> stoichiometrically balanced PDMS gives 1/2, and n shifts with stoichiometry (unverified) (<a href="https://doi.org/10.1122/1.549853">Winter &amp; Chambon 1986</a>†).</li>
+<li><strong>One near-universal quantity:</strong> a dynamic exponent κ ≈ 0.2 across 59 experiments.</li>
+</ul>
+<p>Static gel exponents generally favour percolation. Randomly branched polymers have an exact ν = 1/2 in 3D through dimensional reduction (<a href="https://doi.org/10.1103/PhysRevLett.46.871">Parisi &amp; Sourlas 1981</a>†), but that value is weakly tested experimentally. Any biological G′ ∝ ω^n inherits the same identifiability problem: a measured n does not identify a mechanism or a fractal dimension.</p>
+<h3 id="colloidal-aggregates-are-the-best-established-fractals-and-still-only-one-to-two-decades">Colloidal aggregates are the best-established fractals, and still only one to two decades</h3>
+<p>Three chemically different colloids aggregate in two limiting regimes, each "universal, independent of the chemical details" (<a href="https://doi.org/10.1038/339360a0">Lin et al. 1989</a>).</p>
+<ul>
+<li><strong>Diffusion-limited cluster aggregation (DLCA)</strong> gives d_f ≈ 1.75–1.8.</li>
+<li><strong>Ballistic aggregation</strong>, as in aerosols, gives about 1.9.</li>
+<li><strong>Reaction-limited cluster aggregation (RLCA)</strong> gives 2.1–2.2.</li>
+<li><strong>Flame soot</strong> gives about 1.8 from TEM and optics (<a href="https://www.phys.ksu.edu/personal/sor/publications/2001/light.pdf">Sorensen 2001</a>).</li>
+</ul>
+<p>Early measurements gave 1.75 ± 0.05 for gold by TEM and about 2.1 for silica by light and x-ray scattering (both unverified) (<a href="https://doi.org/10.1103/PhysRevLett.52.1433">Weitz &amp; Oliveria 1984</a>†; <a href="https://doi.org/10.1103/PhysRevLett.52.2371">Schaefer et al. 1984</a>†).</p>
+<p>The limitations are specific:</p>
+<ul>
+<li>windows are at most two decades (from 1/R_g to 1/a in q);</li>
+<li>precision is about ±0.05–0.1;</li>
+<li>2D TEM projections saturate for d_f ≳ 2;</li>
+<li>primary-particle polydispersity biases scattering estimates (<a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/(SICI)1521-4117(199802)15:1%3C3::AID-PPSC3%3E3.0.CO;2-K">Bushell &amp; Amal 1998</a>†).</li>
+</ul>
+<p><strong>d_f is a signature of growth kinetics, not a material constant.</strong> Assigning DLCA versus RLCA needs kinetic data, for example power-law versus exponential cluster growth (unverified detail), not a single d_f.</p>
+<h2 id="master-benchmark-table-across-the-six-topics">Master benchmark table across the six topics</h2>
+<p>"Decades" means the log₁₀ span of the control variable or of the scaled quantity in the cited fit. "Relations" asks whether independent exponents, relations or amplitude ratios were checked. "Collapse/FSS" asks whether a data collapse or finite-size (or cutoff) scaling was shown. Status uses four grades:</p>
+<ul>
+<li><strong>Gold standard:</strong> multi-exponent, three or more decades, corrections fitted, and a precise theory.</li>
+<li><strong>Strong:</strong> class-level confirmation by multiple signatures or by a parameter-free prediction.</li>
+<li><strong>Contested:</strong> the scaling is established but the class or mechanism is disputed.</li>
+<li><strong>Non-universal:</strong> the exponent varies with system, drive or preparation.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Phenomenon</th>
+<th>Predicted</th>
+<th>Best measured ± unc.</th>
+<th>System (source)</th>
+<th>Decades</th>
+<th>Relations checked?</th>
+<th>Collapse / FSS?</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classical</td>
+<td>3D Ising β, γ in fluids</td>
+<td>β 0.3264, γ 1.2371</td>
+<td>Xe β 0.329, γ 1.23; SF₆ ≈0.321, 1.28; CO₂ ≈0.321, 1.24</td>
+<td>Interferometry (<a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=925167">Hocken &amp; Moldover 1976</a>)</td>
+<td>~3 (to 1.5×10⁻⁵)</td>
+<td>Two exponents, amplitude ratios, three fluids</td>
+<td>Wegner corrections, no FSS needed</td>
+<td>Gold standard</td>
+</tr>
+<tr>
+<td>Classical</td>
+<td>3D Ising α, SF₆ in orbit</td>
+<td>0.110</td>
+<td>Consistent α (value unverified); inconsistent with compressibility-based RG</td>
+<td>Spacelab C_V (<a href="https://link.springer.com/article/10.1007/s10765-004-7728-3">Barmatz et al. 2004</a>)</td>
+<td>~4 (lower end unverified)</td>
+<td>Cross-observable check fails</td>
+<td>Asymptotic region disputed (10⁻⁴ vs 10⁻²)</td>
+<td>Strong, internally inconsistent</td>
+</tr>
+<tr>
+<td>Classical</td>
+<td>3D Ising, uniaxial antiferromagnet</td>
+<td>ν 0.630, γ 1.237</td>
+<td>ν 0.64(1), γ 1.25(2) (unverified)</td>
+<td>FeF₂ neutrons (<a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.35.4823">Belanger &amp; Yoshizawa 1987</a>†)</td>
+<td>~2–3 (unverified)</td>
+<td>Several exponents</td>
+<td>—</td>
+<td>Strong</td>
+</tr>
+<tr>
+<td>Classical</td>
+<td>3D XY, ⁴He λ</td>
+<td>α −0.0152(3) (from ν 0.67175(10))</td>
+<td><strong>α −0.0127(3)</strong>; ν 0.6709(1); A⁺/A⁻ 1.053(2)</td>
+<td>Orbital calorimetry (<a href="https://ar5iv.labs.arxiv.org/html/cond-mat/0310163">Lipa et al. 2003</a>)</td>
+<td>~7 below, ~3 above</td>
+<td>Hyperscaling 3ζ+α−2 = −0.0012(27)</td>
+<td>Second-order Wegner fit</td>
+<td>Gold standard, <strong>8σ tension</strong></td>
+</tr>
+<tr>
+<td>Classical</td>
+<td>3D random-field Ising</td>
+<td>β ~0.01–0.02 (simulation, unverified)</td>
+<td>β 0.16 ± 0.02</td>
+<td>Fe₀.₈₅Zn₀.₁₅F₂ x-ray (<a href="https://arxiv.org/abs/cond-mat/0202300">arXiv</a>)</td>
+<td>n.r.</td>
+<td>No</td>
+<td>No</td>
+<td>Contested (sharp disagreement)</td>
+</tr>
+<tr>
+<td>Classical</td>
+<td>2D BKT</td>
+<td>Universal ρ_s jump; exp(b/√t)</td>
+<td>Vortex proliferation at coherence loss</td>
+<td>2D Rb gas (<a href="https://www.nature.com/articles/nature04851">Hadzibabic 2006</a>)</td>
+<td>Not a power law</td>
+<td>Amplitude test</td>
+<td>—</td>
+<td>Strong (mechanism)</td>
+</tr>
+<tr>
+<td>Classical</td>
+<td>Percolation conductivity</td>
+<td>t ≈ 2.0 (3D) (unverified)</td>
+<td>2 to &gt;5 across composites (unverified values)</td>
+<td>Continuum composites (<a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.34.6719">PRB 34:6719</a>†)</td>
+<td>~1–2</td>
+<td>No</td>
+<td>Rarely</td>
+<td><strong>Non-universal</strong></td>
+</tr>
+<tr>
+<td>Classical</td>
+<td>Model-H critical viscosity</td>
+<td>x_η ≈ 0.068 (unverified)</td>
+<td>0.0690 ± 0.0006 (unverified)</td>
+<td>Xe in orbit (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.82.920">Berg et al. 1999</a>†)</td>
+<td>~4 (unverified)</td>
+<td>—</td>
+<td>—</td>
+<td>Strong (unverified)</td>
+</tr>
+<tr>
+<td>Quantum</td>
+<td>Local QC, ω/T scaling</td>
+<td>HMM: α = 1, no ω/T</td>
+<td>α ≈ 0.75 at all q</td>
+<td>CeCu₅.₉Au₀.₁ neutrons (<a href="https://doi.org/10.1038/35030039">Schröder 2000</a>†)</td>
+<td>~2 (unverified)</td>
+<td>Bulk χ gives same α</td>
+<td>E/T collapse</td>
+<td>Contested interpretation</td>
+</tr>
+<tr>
+<td>Quantum</td>
+<td>Field-tuned QCP transport</td>
+<td>3D-SDW Δρ ∝ T^1.5</td>
+<td>Δρ ∝ T; Hall width ∝ T; THz ω/T; fermionic α 0.14 ± 0.02</td>
+<td>YbRh₂Si₂ (<a href="https://doi.org/10.1038/nature01774">Custers 2003</a>†; <a href="https://www.nature.com/articles/s41567-023-02156-7">Yang 2023</a>)</td>
+<td>~2.5 (unverified)</td>
+<td>Several probes</td>
+<td>Hall-width scaling</td>
+<td>Robust data, contested mechanism</td>
+</tr>
+<tr>
+<td>Quantum</td>
+<td>Planckian dissipation</td>
+<td>ħ/τ = α_P k_BT, α_P ~ 1</td>
+<td>α_P ≈ 1 (±30–40%, unverified) vs median ≈ 3</td>
+<td>Cuprates (<a href="https://doi.org/10.1038/s41567-018-0334-2">Legros 2019</a>†; <a href="https://www.nature.com/articles/s41467-026-75673-7">Shekhter 2026</a>)</td>
+<td>1–3</td>
+<td>Not an exponent</td>
+<td>—</td>
+<td>Robust phenomenology; value method-dependent</td>
+</tr>
+<tr>
+<td>Quantum</td>
+<td>Cuprate charge-fluctuation QCP</td>
+<td>O(4) (interpretation)</td>
+<td>ν 0.74 ± 0.08; x_c 0.195 ± 0.007</td>
+<td>LSCO RIXS (<a href="https://www.nature.com/articles/s41467-026-72812-y">Huang 2026</a>)</td>
+<td>~0.5 in T</td>
+<td>One scaling form</td>
+<td>Collapse assumed in fit</td>
+<td>New, unreplicated</td>
+</tr>
+<tr>
+<td>Quantum</td>
+<td>E₈ spectrum</td>
+<td>m₂/m₁ = 1.618</td>
+<td>≈1.6 (error unverified)</td>
+<td>CoNb₂O₆ (<a href="https://doi.org/10.1126/science.1180085">Coldea 2010</a>†)</td>
+<td>Single field</td>
+<td>Universal ratio</td>
+<td>—</td>
+<td>Strong</td>
+</tr>
+<tr>
+<td>Quantum</td>
+<td>Magnon BEC crossover</td>
+<td>φ = 3/2</td>
+<td>1.48 ± 0.03 (unverified); early TlCuCl₃ 2.0–2.3</td>
+<td>DTN (<a href="https://doi.org/10.1103/PhysRevLett.101.187205">Yin 2008</a>†)</td>
+<td>~1</td>
+<td>—</td>
+<td>Window-dependent</td>
+<td>Strong (DTN); cautionary (TlCuCl₃)</td>
+</tr>
+<tr>
+<td>Quantum</td>
+<td>Quantum Kibble–Zurek</td>
+<td>μ = 0.5 (Z₂)</td>
+<td><strong>0.50(3)</strong>; Z₃ ≈0.38; Z₄ ≈0.25</td>
+<td>51-atom Rydberg chain (<a href="https://www.nature.com/articles/s41586-019-1070-1">Keesling 2019</a>)</td>
+<td>~0.6</td>
+<td>Three transitions</td>
+<td>No</td>
+<td>Strong (Z₂), narrow</td>
+</tr>
+<tr>
+<td>Quantum</td>
+<td>Superconductor–insulator</td>
+<td>Dirty bosons; R_c = h/4e²</td>
+<td>zν ≈ 0.7–1.4 (InOx ≈1.3, unverified); R_c non-universal</td>
+<td>Films (<a href="https://doi.org/10.1103/PhysRevLett.65.927">Hebard &amp; Paalanen 1990</a>†)</td>
+<td>~1</td>
+<td>—</td>
+<td>R vs δ/T^(1/zν)</td>
+<td><strong>Non-universal</strong></td>
+</tr>
+<tr>
+<td>Quantum</td>
+<td>Quantum Griffiths</td>
+<td>Activated scaling</td>
+<td>Effective zν diverges toward B_c*</td>
+<td>Ga films (<a href="https://www.science.org/doi/abs/10.1126/science.aaa7154">Xing 2015</a>)</td>
+<td>Narrow windows</td>
+<td>—</td>
+<td>Window-by-window</td>
+<td>Established (not a single power law)</td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Barkhausen, dipolar</td>
+<td>τ 3/2, α 2, 1/σνz 2</td>
+<td>τ 1.50 ± 0.05, α 2.0 ± 0.2</td>
+<td>FeSi (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.84.4705">Durin &amp; Zapperi 2000</a>)</td>
+<td>~2–4 (unverified)</td>
+<td>Relation holds; ABBM rate drift</td>
+<td>Cutoff vs k (1/σ_k 0.57 ± 0.10); shapes</td>
+<td><strong>Gold standard (crackling)</strong></td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Barkhausen, short-range</td>
+<td>τ ≈1.27, 1/σνz ≈1.56–1.8</td>
+<td>τ 1.27 ± 0.03, α 1.5 ± 0.1</td>
+<td>Amorphous alloys (same; <a href="https://www.nature.com/articles/s41598-018-29576-3">Bohn 2018</a>)</td>
+<td>~2–4 (unverified)</td>
+<td>(α−1)/(τ−1) ≈ 1.85 vs 1.77–1.8</td>
+<td>Cutoff vs k (0.78 ± 0.10); FRG fit</td>
+<td><strong>Gold standard (crackling)</strong></td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Barkhausen, 2D films</td>
+<td>2D dipolar</td>
+<td>τ ≈1.33, α ≈1.5, 1/σνz 1.55–1.6</td>
+<td>Films &lt;50 nm (<a href="https://www.nature.com/articles/s41598-018-29576-3">Bohn 2018</a>)</td>
+<td>n.r.</td>
+<td>Yes</td>
+<td>Thickness crossover</td>
+<td>Strong</td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Planar crack avalanches</td>
+<td>1/σνz 1.79 ± 0.01</td>
+<td>1.67 ± 0.15; 1.74 ± 0.08 (shape)</td>
+<td>PMMA front (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3905775/">Laurson 2013</a>)</td>
+<td>~1,500 events</td>
+<td>Partly</td>
+<td>Shape collapse; asymmetry unresolved</td>
+<td>Strong (partial)</td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Nanopillar slips</td>
+<td>Stress-integrated 2; 1/σ = 2</td>
+<td>1.8–2.1 (e.g., Au 2.1 ± 0.1)</td>
+<td>FCC/BCC pillars (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.109.095507">Friedman 2012</a>)</td>
+<td>"Several," small n</td>
+<td>No durations</td>
+<td>Stress-cutoff collapse</td>
+<td>Contested</td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Micropillar AE</td>
+<td>Not depinning</td>
+<td>Size 1.8 ± 0.1; energy 1.7 ± 0.1; Omori 1.1 ± 0.1</td>
+<td>Zn (<a href="https://www.nature.com/articles/s41467-022-29044-7">Ispánovity 2022</a>)</td>
+<td>n.r.</td>
+<td>No</td>
+<td>No</td>
+<td>Contested</td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Porous compression AE</td>
+<td>ε ≈ 4/3 (derived)</td>
+<td>ε 1.40 ± 0.05; Omori 0.75 ± 0.10</td>
+<td>Vycor (<a href="https://link.aps.org/accepted/10.1103/PhysRevLett.110.088702">Baró 2013</a>)</td>
+<td><strong>~7</strong></td>
+<td>Seismic laws, not a scaling relation</td>
+<td>Rate-independent</td>
+<td>Strong for statistics; class open</td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Martensite AE</td>
+<td>—</td>
+<td>ε 1.64 to 2.24</td>
+<td>FePd, NiMnGa, CuZnAl (<a href="https://arxiv.org/pdf/1009.2621">Rosinberg &amp; Vives 2010</a>)</td>
+<td>n.r.</td>
+<td>No</td>
+<td>No</td>
+<td><strong>Non-universal</strong></td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Granular slip</td>
+<td>τ 3/2, σ 1/2</td>
+<td>τ 1.5; (τ−2)/σ −1.02 vs −1</td>
+<td>PMMA shear cell (<a href="https://www.nature.com/articles/ncomms10641">Denisov 2016</a>)</td>
+<td>~2.5</td>
+<td>Cutoff-exponent relation</td>
+<td>Force-cutoff collapse</td>
+<td>Strong (mean field)</td>
+</tr>
+<tr>
+<td>Crackling</td>
+<td>Imbibition fronts</td>
+<td>—</td>
+<td>Size 1.00 ± 0.15; duration 1.25 ± 0.25; γ 1.33 ± 0.12</td>
+<td>Hele-Shaw (<a href="https://arxiv.org/html/1006.3388">Reply</a>)</td>
+<td>n.r.</td>
+<td>Ill-conditioned</td>
+<td>Cutoff vs rate</td>
+<td>Contested</td>
+</tr>
+<tr>
+<td>Fracture</td>
+<td>Roughness below process zone</td>
+<td>None derived</td>
+<td>ζ ≈ 0.75 (β ≈ 0.6, z ≈ 1.2 unverified)</td>
+<td>Silica glass AFM (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.97.135504">Bonamy 2006</a>)</td>
+<td>~2</td>
+<td>Anisotropic FV</td>
+<td>2D FV collapse</td>
+<td>Strong phenomenology; no theory</td>
+</tr>
+<tr>
+<td>Fracture</td>
+<td>Roughness above process zone</td>
+<td>ζ ≈ 0.385 (unverified)</td>
+<td>ζ ≈ 0.4; sandstone 0.40–0.45 (unverified)</td>
+<td>Glassy ceramics (same)</td>
+<td>~1.5–2</td>
+<td>β, z (unverified)</td>
+<td>FV</td>
+<td>Strong</td>
+</tr>
+<tr>
+<td>Fracture</td>
+<td>Interfacial crack front</td>
+<td>ζ 0.388 ± 0.002 (unverified)</td>
+<td>0.35 ± 0.05 (large); 0.60 ± 0.05 (small)</td>
+<td>PMMA (<a href="https://arxiv.org/abs/1007.1188">Santucci 2010</a>)</td>
+<td>~1–1.5 per regime</td>
+<td>Velocity statistics (unverified)</td>
+<td>Crossover length</td>
+<td>Strong (large scale)</td>
+</tr>
+<tr>
+<td>Fracture</td>
+<td>Fragment mass</td>
+<td>(2D−1)/D (unverified)</td>
+<td>Plastic ≈1.2; brittle 2D ≈1.3–1.5, 3D ≈1.6–2.0 (unverified)</td>
+<td>Various (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.104.095502">Timár 2010</a>)</td>
+<td>1–4</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Non-universal classes</strong></td>
+</tr>
+<tr>
+<td>Fracture</td>
+<td>Failure as a critical point</td>
+<td>Percolation fixed point</td>
+<td>Unstable → nucleation; criticality vanishes as L → ∞</td>
+<td>Fuse models (<a href="https://arxiv.org/abs/1210.0989">Shekhawat 2013</a>)</td>
+<td>L-dependent</td>
+<td>—</td>
+<td>FSS</td>
+<td>Not critical asymptotically</td>
+</tr>
+<tr>
+<td>Granular</td>
+<td>Weak-force pseudogap</td>
+<td>θ 0.42311, γ 0.41269</td>
+<td><strong>θ 0.44(2); γ 0.43(3)</strong></td>
+<td>Photoelastic disks (<a href="https://www.pnas.org/doi/10.1073/pnas.2204879119">Wang 2022</a>)</td>
+<td>1.1 (θ); 0.6 (γ)</td>
+<td>γ = 1/(2+θ)</td>
+<td>d = 2–4 simulations</td>
+<td>Strong (parameter-free), narrow</td>
+</tr>
+<tr>
+<td>Granular</td>
+<td>Point J coordination</td>
+<td>Δz ∝ Δφ^1/2</td>
+<td>≈0.5 (unverified)</td>
+<td>Photoelastic (<a href="https://doi.org/10.1103/PhysRevLett.98.058001">Majmudar 2007</a>†)</td>
+<td>~1 expt (unverified)</td>
+<td>Pressure, G/B in simulation</td>
+<td>N·Δφ collapse (<a href="https://arxiv.org/abs/1204.4915">Goodrich 2012</a>)</td>
+<td>Strong (frictionless)</td>
+</tr>
+<tr>
+<td>Granular</td>
+<td>Large-force tail</td>
+<td>Exponential</td>
+<td>Exponential; Gaussian-like under shear</td>
+<td>Bead packs, disks (<a href="https://doi.org/10.1126/science.269.5223.513">Liu 1995</a>†)</td>
+<td>~1–1.5 (unverified)</td>
+<td>—</td>
+<td>—</td>
+<td>Established: not a power law</td>
+</tr>
+<tr>
+<td>Granular</td>
+<td>Round-grain sandpile</td>
+<td>SOC power law</td>
+<td>Quasi-periodic at large size</td>
+<td>Sand, beads (<a href="https://doi.org/10.1103/PhysRevLett.65.1120">Held 1990</a>†)</td>
+<td>Small piles only</td>
+<td>—</td>
+<td>Fails (opposite of critical)</td>
+<td>Refuted</td>
+</tr>
+<tr>
+<td>Granular</td>
+<td>Clogging time lapses</td>
+<td>α ≤ 2 criterion</td>
+<td>Exponent varies continuously</td>
+<td>Silos, colloids, sheep (<a href="https://www.nature.com/articles/srep07324">Zuriguel 2014</a>)</td>
+<td>System-dependent</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Tunable</strong></td>
+</tr>
+<tr>
+<td>Granular</td>
+<td>Yield marginality</td>
+<td>γ = 1/(2+θ)</td>
+<td>Restored at strain 0.030 ± 0.005</td>
+<td>Photoelastic shear (<a href="https://www.pnas.org/doi/10.1073/pnas.2402843121">Shang 2024</a>)</td>
+<td>Narrow</td>
+<td>θ and γ jointly</td>
+<td>Susceptibility peaks</td>
+<td>Strong (new); nature of yielding contested</td>
+</tr>
+<tr>
+<td>Polymer</td>
+<td>3D SAW</td>
+<td>Flory 0.600; RG/MC 0.5876</td>
+<td>MC 0.587597(7); expt 0.58–0.60 (unverified)</td>
+<td>Pivot MC (<a href="https://arxiv.org/abs/1002.0494">Clisby 2010</a>); PS (<a href="https://doi.org/10.1063/1.555949">Fetters 1994</a>†)</td>
+<td>MC ~5–6; expt ~3</td>
+<td>R_g, Π, D converge on class</td>
+<td>Theta crossover variable</td>
+<td>Gold standard (theory); strong (experiment)</td>
+</tr>
+<tr>
+<td>Polymer</td>
+<td>2D SAW</td>
+<td>3/4 exact</td>
+<td><strong>0.79 ± 0.04</strong>; D ∝ N⁻¹</td>
+<td>DNA on membranes (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.82.1911">Maier &amp; Rädler 1999</a>†)</td>
+<td>~1 (unverified)</td>
+<td>Rouse D</td>
+<td>—</td>
+<td>Strong</td>
+</tr>
+<tr>
+<td>Polymer</td>
+<td>Semidilute osmotic pressure</td>
+<td>9/4 or 2.31</td>
+<td>2.25–2.3 (unverified)</td>
+<td>Poly(α-MeS) (<a href="https://pubs.acs.org/doi/abs/10.1021/ma50004a042">Noda 1981</a>†)</td>
+<td>~1.5</td>
+<td>ξ exponent (unverified)</td>
+<td>c/c* collapse</td>
+<td>Strong; cannot separate 3/5 from 0.588</td>
+</tr>
+<tr>
+<td>Polymer</td>
+<td>Zimm diffusion</td>
+<td>−0.588</td>
+<td>−0.571 ± 0.014 (unverified)</td>
+<td>DNA 6–290 kbp (<a href="https://www.pnas.org/doi/10.1073/pnas.0601903103">Robertson 2006</a>†)</td>
+<td>~1.7</td>
+<td>Circular −0.589 ± 0.018 (unverified)</td>
+<td>—</td>
+<td>Effective exponent</td>
+</tr>
+<tr>
+<td>Polymer</td>
+<td>Reptation</td>
+<td>η ∝ M³, D ∝ M⁻²</td>
+<td>η 3.4 ± 0.2 (unverified); D −2.28 ± 0.05</td>
+<td>Melts (<a href="https://doi.org/10.1103/PhysRevLett.83.3218">Lodge 1999</a>)</td>
+<td>~2</td>
+<td>η and D consistent via CLF</td>
+<td>—</td>
+<td><strong>Effective, explained</strong> (<a href="https://doi.org/10.1103/PhysRevLett.81.725">Milner &amp; McLeish</a>)</td>
+</tr>
+<tr>
+<td>Polymer</td>
+<td>Critical-gel rheology</td>
+<td>2/3 (percolation + Rouse)</td>
+<td>n 0.15–0.88</td>
+<td>Many gels (<a href="https://arxiv.org/pdf/1911.07136">Suman &amp; Joshi</a>)</td>
+<td>2–3 in ω</td>
+<td>n = z/(z+s)</td>
+<td>—</td>
+<td><strong>Non-universal</strong></td>
+</tr>
+<tr>
+<td>Polymer</td>
+<td>DLCA / RLCA d_f</td>
+<td>~1.8 / ~2.1 (simulation)</td>
+<td>1.75–1.8 / 2.1–2.2</td>
+<td>Au, silica, PS (<a href="https://doi.org/10.1038/339360a0">Lin 1989</a>; <a href="https://www.phys.ksu.edu/personal/sor/publications/2001/light.pdf">Sorensen 2001</a>)</td>
+<td>1–2 in q</td>
+<td>Growth kinetics</td>
+<td>Across chemistries</td>
+<td>Strong</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-benchmark-ladder-with-biology-placed-on-it">The benchmark ladder, with biology placed on it</h2>
+<h3 id="five-rungs-rank-the-physics-by-strength-of-evidence">Five rungs rank the physics by strength of evidence</h3>
+<p>The ladder ranks systems by how many independent kinds of evidence they combine. Range matters, but it is neither necessary nor sufficient: jamming reaches rung B with one decade, and Vycor stays at C with seven. Rungs D and E are cautionary categories that can sit at any range. <strong>Rung D contains reproducible numbers known to differ from the asymptotic value. Rung E contains exponents that vary with system or drive.</strong> The rungs map onto the Foundations criticality ladder: A and B correspond to its rungs 5–7, and C to rungs 2–4.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Criteria</th>
+<th>Physics members (range)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Precision universality</strong></td>
+<td>Three or more asymptotic decades; two or more exponents tied by a relation or amplitude ratio; corrections fitted; theory far more precise than data; convergence across microscopically different systems</td>
+<td>⁴He λ (~7 decades); pure fluids (~3–4); 2+1D directed percolation in liquid crystals (12 exponents, 8 relations; Foundations report, <a href="https://ar5iv.arxiv.org/html/0907.4297">Takeuchi et al. 2009</a>); FeF₂ (2–3, unverified)</td>
+</tr>
+<tr>
+<td><strong>B. Class-level confirmation</strong></td>
+<td>Multiple signatures (independent exponents, scaling function, collapse, cutoff scaling) <em>or</em> a parameter-free universal number; class assignment explained microscopically</td>
+<td>Barkhausen noise (2–4; the only crackling system meeting every criterion); insulating quantum magnets (E₈, KCuF₃, DTN; ≤1); good-solvent polymers (~3 in M, ±0.01–0.03); DLCA/RLCA aggregates (1–2); long-range crack-line class (1–1.5 per regime); jamming θ, γ (~1); Rydberg Z₂ KZ (0.6)</td>
+</tr>
+<tr>
+<td><strong>C. Scaling established, class contested</strong></td>
+<td>A power law or collapse over 1–3 decades with one or two exponents; mechanism or class disputed</td>
+<td>Heavy-fermion ω/T (~2); YbRh₂Si₂ (~2.5); granular shear (2.5); nanopillars and metallic glasses; Vycor AE (7, one exponent); PMMA crack avalanches; fracture ζ ≈ 0.75–0.8 below the process zone; cuprate p* and the 2026 RIXS collapse (≤1.5); yielding</td>
+</tr>
+<tr>
+<td><strong>D. Effective or pre-asymptotic</strong></td>
+<td>Reproducible to ±0.1 or better, yet known to differ from the asymptotic value because of crossovers or corrections</td>
+<td>Reptation 3.4 vs 3 (~2); DNA diffusion −0.571 vs −0.588 (~1.7); early TlCuCl₃ φ ≈ 2 vs 3/2; effective fluid β far from T_c; the SF₆ asymptotic-region reanalysis</td>
+</tr>
+<tr>
+<td><strong>E. Non-universal or tunable</strong></td>
+<td>The exponent varies continuously with material, drive, disorder or preparation</td>
+<td>Percolation conductivity (t 2 to &gt;5); gel rheology (n 0.15–0.88); martensite AE (1.6–2.2); SIT zν (0.7–1.4) and Griffiths films; clogging; fragmentation classes; Planckian α_P by normalization; round-grain sandpiles (refuted)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="where-parts-1a1c-sit-on-the-same-ladder">Where Parts 1A–1C sit on the same ladder</h3>
+<p>The table compares the strongest and most-cited biological scaling claims with their nearest physical analogue. Biological values are those reported in Parts 1A–1C, with the flags carried over.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Biology finding (Part)</th>
+<th>Value and window</th>
+<th>What it has</th>
+<th>What it lacks, judged against physics</th>
+<th>Nearest physics analogue</th>
+<th>Rung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Denatured-protein Flory exponent (1C)</td>
+<td>ν = 0.598 ± 0.028 (95% CI), 8–549 residues, 1.8 decades, 28 proteins (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC515087/">Kohn et al. 2004</a>)</td>
+<td>Theory anchor; matches the class within 0.01</td>
+<td>CI spans 0.570–0.626 (derived), so it cannot separate 0.588 from 0.600, just as synthetic polymers cannot; about 2–3 times wider than good PS data; native-like segments can mimic it</td>
+<td>Good-solvent PS (±0.01–0.03, ~3 decades); 2D DNA 0.79 ± 0.04</td>
+<td><strong>B</strong> (lower edge)</td>
+</tr>
+<tr>
+<td>Cohesin-depleted chromatin P(s) ∝ s⁻¹ (1C)</td>
+<td>γ ≈ 1.0 over 50–5,000 kb, 2 decades (<a href="https://www.biorxiv.org/content/10.1101/2022.02.01.478588v3.full">Polovnikov et al. 2023</a>)</td>
+<td>Two decades; polymer models predict ≈1–1.1 (ring melts 1.05–1.1, <a href="https://doi.org/10.1088/0034-4885/77/2/022601">Halverson 2014</a>)</td>
+<td>One exponent; γ ≠ 3/d_f exactly; no second observable (imaging R(s) test of s^1/2 vs s^1/3 unreported)</td>
+<td>Semidilute polymers (~1.5 decades, collapse, ±0.05)</td>
+<td><strong>B–C</strong></td>
+</tr>
+<tr>
+<td>Wild-type chromatin P(s) ∝ s^−1.08 (1B, 1C)</td>
+<td>0.5–7 Mb, 1.1 decades (<a href="https://doi.org/10.1126/science.1181369">Lieberman-Aiden 2009</a>)</td>
+<td>Reproducible</td>
+<td>A loop-extrusion shoulder and dip make the slope window-dependent; loop density 6.3 ± 1.2 per Mb (<a href="https://www.biorxiv.org/content/10.1101/2025.09.04.674214v2">Polovnikov 2026</a>)</td>
+<td>Reptation 3.4: a mechanism-induced intermediate regime</td>
+<td><strong>D</strong></td>
+</tr>
+<tr>
+<td>Chromatin mass-density D (1C)</td>
+<td>2.75–2.80 over 40–120 nm (<a href="https://elifesciences.org/articles/97604">Carignano 2024</a>); nanodomains 2.4–2.7 (<a href="https://doi.org/10.1038/s41467-026-71213-5">Vinayak 2026</a>); 0.5–0.6 decade</td>
+<td>Consistent across methods only qualitatively</td>
+<td>Under one decade; every value lies between random coil (2) and compact (3); cannot separate RLCA 2.1–2.2, percolation 2.52 or compact 3</td>
+<td>Colloid aggregates have 1–2 decades <em>plus</em> kinetics</td>
+<td><strong>Below ladder</strong></td>
+</tr>
+<tr>
+<td>Folded-protein d_f ≈ 2.5 / Rg ∝ N^0.4 (1C)</td>
+<td>~1.5 decades, 200 proteins (<a href="https://link.aps.org/doi/10.1103/PhysRevE.71.011912">Enright &amp; Leitner 2005</a>)</td>
+<td>Reproducible cross-protein scaling</td>
+<td>A cross-object (not within-object) relation; its 2.5 is numerically close to 3D percolation (2.52) by coincidence, not class; a core-plus-shell null fails in one direction only</td>
+<td>Near-theta effective exponents in polymers</td>
+<td><strong>D</strong></td>
+</tr>
+<tr>
+<td>IDR ν continuum (1C)</td>
+<td>≈0.35–0.6 (unverified); SAXS vs FRET dispute (<a href="https://www.science.org/doi/10.1126/science.aan5774">Riback 2017</a>; <a href="https://www.nature.com/articles/s41586-023-07004-5">Tesei 2024</a>)</td>
+<td>Proteome-scale simulation</td>
+<td>Intrachain apparent exponents; method-dependent</td>
+<td>Solvent-quality crossover (z ∝ τ√N)</td>
+<td><strong>D</strong></td>
+</tr>
+<tr>
+<td>Neuronal avalanches (Foundations, 1C context)</td>
+<td>τ = 1.6 ± 0.2, α = 1.7 ± 0.2, 1/σνz = 1.3 ± 0.05, shape collapse (<a href="https://link.aps.org/accepted/10.1103/PhysRevLett.108.208102">Friedman et al. 2012, neurons</a>); τ = 1.52 ± 0.09, α = 1.7 ± 0.1 only at one cortical state (<a href="https://www.biorxiv.org/content/10.1101/454934v1.full">Fontenele 2019</a>); sizes truncated at electrode count 27–91 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3102672/">Klaus 2011</a>)</td>
+<td>Three exponents, relation, shape collapse, a state variable</td>
+<td>See comparison below</td>
+<td>Nanopillars, granular shear</td>
+<td><strong>C</strong></td>
+</tr>
+<tr>
+<td>Tissue fractal D (1B)</td>
+<td>2D trees 1.4–1.9; 3D-measured trees 1.4–1.7; surfaces 2.2–2.8; windows centred ≈1.3 decades (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir 1998</a>)</td>
+<td>Within-pipeline trends</td>
+<td>Segmenter swaps move D by 0.04–0.07 against disease effects of 0.005–0.03 (<a href="https://arxiv.org/pdf/2101.08815">Yu &amp; Lakshminarayanan 2021</a>); no matched null; random patterns fake 1–2 decades (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger 1996</a>)</td>
+<td>Aggregate d_f is reproducible across chemistries to ±0.05–0.1</td>
+<td><strong>Below ladder</strong> (index, not exponent)</td>
+</tr>
+<tr>
+<td><em>B. subtilis</em> DLA regime (1B)</td>
+<td>1.73 ± 0.02 (<a href="https://www.sciencedirect.com/science/article/abs/pii/037843719090402E">Matsushita &amp; Fujikawa 1990</a>)</td>
+<td>Control-parameter response (nutrient, agar) plus Laplacian mechanism</td>
+<td>Window ≤1.5 decades (inferred); 2D DLA (≈1.71), not DLCA</td>
+<td>DLCA/RLCA universality with kinetic control</td>
+<td><strong>C</strong> (best in biology)</td>
+</tr>
+<tr>
+<td>Tumour vessels (1B)</td>
+<td>D 1.89 ± 0.04 with minimum-path dimension, versus invasion percolation 1.89 (secondary; <a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000</a>)</td>
+<td>Two-exponent match</td>
+<td>Secondary source; no FSS; percolation experiments are themselves non-universal in transport</td>
+<td>Percolation fractal films (1–2 decades)</td>
+<td><strong>C</strong> (if verified)</td>
+</tr>
+<tr>
+<td>Tissue "jamming" (granular note)</td>
+<td>Threshold p₀* ≈ 3.81 (<a href="https://doi.org/10.1038/nphys3471">Bi 2015</a>†; <a href="https://doi.org/10.1038/nmat4357">Park 2015</a>†)</td>
+<td>A threshold matching a model</td>
+<td>No Δz-, θ- or length-divergence exponent; density-independent, so a different control parameter from φ</td>
+<td>Granular θ = 0.44(2), Δz ∝ Δφ^1/2</td>
+<td><strong>Not on the exponent ladder</strong></td>
+</tr>
+<tr>
+<td>Metabolic scaling (1A)</td>
+<td>Local exponent 0.57 → 0.87 across 637 mammals (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones 2010</a>)</td>
+<td>Large n, many decades of mass</td>
+<td>Convex curvature; no asymptotic regime defined; WBE 3/4 needs infinitely many levels, finite model gives 0.81 (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000171">Savage 2008</a>)</td>
+<td>Effective β drifting with window; reptation 3 never reached</td>
+<td><strong>D</strong></td>
+</tr>
+<tr>
+<td>Airway and vascular trees (1A, 1B)</td>
+<td>10–16 generations, ≈1–1.6 decades; box counting 1.8 decades (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052590/">Glenny 2020</a>)</td>
+<td>Hess–Murray radius rules within regimes</td>
+<td>Finite hierarchy; regime change at the acinus</td>
+<td>Crossover lengths in fracture (process zone)</td>
+<td><strong>C–D</strong></td>
+</tr>
+<tr>
+<td>Motor-activity scaling (1C)</td>
+<td>α1 0.92 over 1.25–90 min (1.9 decades); SCN lesion abolishes the long regime (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038816/">Li 2019</a>)</td>
+<td>Intervention moves a regime</td>
+<td>Single lab; the intervention moves a crossover, not an exponent</td>
+<td>Demagnetizing-factor control in Barkhausen noise (in spirit only)</td>
+<td><strong>C</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="neuronal-avalanches-against-barkhausen-noise">Neuronal avalanches against Barkhausen noise</h3>
+<p>The comparison deserves its own paragraph because it is the most frequently drawn.</p>
+<p><strong>Where the two agree.</strong> In their best form, neuronal avalanches report three exponents, the scaling relation and a shape collapse. That is exactly the package that makes Barkhausen noise convincing.</p>
+<p><strong>Four differences, each measured in the sources.</strong></p>
+<ul>
+<li><strong>Error bars and internal consistency.</strong> Friedman et al.'s central values give (1.7 − 1)/(1.6 − 1) = 1.17 against a measured 1/σνz = 1.3 ± 0.05. With ±0.2 on both τ and α, the ratio is consistent with anything from about 0.6 to 2.3, which covers both mean field (2) and every short-range class (1.56–1.85) (derived). The measured 1/σνz of 1.3 is far from the mean-field 2, yet the shapes were described as mean-field parabolas, an internal tension the crackling note flags. Barkhausen class 2, by contrast, closes the relation to about 0.05.</li>
+<li><strong>Control parameter.</strong> Barkhausen noise has an independent control parameter, the demagnetizing factor, with measured cutoff exponents (0.57 ± 0.10 and 0.78 ± 0.10). The nearest neural analogue, Fontenele's cortical state, shows exponents that "vary continuously" and satisfy the relation only near ⟨CV⟩* = 1.4 ± 0.2. There the implied 1/σνz is (1.7 − 1)/(1.52 − 1) ≈ 1.35 (derived). That behaviour resembles drive-dependent martensite more than a self-tuned depinning wall.</li>
+<li><strong>What the cutoff reflects.</strong> Neural sizes are truncated at the electrode count (27–91), so their cutoff "collapse" rescales the observation window rather than the physical system (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3102672/">Klaus et al. 2011</a>). Klaus et al. did record about 53,000 avalanches per culture, which is enough in principle to resolve a shape asymmetry of the size that needs about 40,000 events.</li>
+<li><strong>Microscopic class and robustness.</strong> Barkhausen class membership is derived from dipolar versus short-range elasticity, and its asymmetry from eddy currents. No comparable derivation maps cortical connectivity onto a class. Neural exponents also depend on bin width and threshold, the artifact family that physics has quantified.</li>
+</ul>
+<p><strong>The verdict.</strong> Neuronal avalanches sit at rung C, alongside nanopillars and granular shear, and cortical data are best read as near-critical dynamics tuned by state, in line with the subsampling-corrected branching ratio near 0.98 (<a href="https://doi.org/10.1038/s41467-018-04725-4">Wilting &amp; Priesemann 2018</a>†) and the quantum-Griffiths lesson that heterogeneity stretches a point into a region (<a href="https://www.nature.com/articles/ncomms3521">Moretti &amp; Muñoz 2013</a>). Imitators without criticality reproduce the same signatures (<a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017</a>; <a href="https://www.eneuro.org/content/8/2/ENEURO.0551-20.2021">Destexhe &amp; Touboul 2021</a>†).</p>
+<h3 id="fractal-aggregate-d-against-tissue-d">Fractal-aggregate D against tissue D</h3>
+<p>Aggregates show what a trustworthy "fractal dimension" looks like: chemistry-independent values from 3D scattering, a known kinetic regime and ±0.05–0.1 precision. Even with those advantages, windows are one to two decades. Three contrasts follow.</p>
+<p><strong>Different objects.</strong> The biological values that land near aggregate values are mostly the wrong objects to compare:</p>
+<ul>
+<li>2D-projected trees near 1.7 are branched networks, not cluster–cluster aggregates.</li>
+<li><em>B. subtilis</em> at 1.73 is compared with 2D particle–cluster DLA (≈1.71), not with 3D DLCA.</li>
+<li>Grey-scale <em>E. coli</em> biofilm values of 2.49–2.62 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11649193/">Bottura 2024</a>) are intensity-surface dimensions of a 2D image, not mass dimensions.</li>
+</ul>
+<p><strong>Projection limits.</strong> Projection theorems cap any 2D image at min(D, 2), per the Nonlinear dynamics report. A biological 2D D above about 1.9 therefore cannot be read as a 3D aggregate class.</p>
+<p><strong>Kinetics.</strong> Chromatin D ≈ 2.4–2.9 overlaps RLCA, percolation and compact packing over half a decade. Physics distinguished DLCA from RLCA only by adding kinetics (power-law versus exponential growth). The equivalent biological test would be a time-resolved assembly measurement, not a finer box count.</p>
+<h2 id="seven-lessons-that-transfer-to-biology">Seven lessons that transfer to biology</h2>
+<p><strong>Systematic corrections to scaling exceed statistical error bars, even in the best experiments.</strong> Five cases show it:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Quoted value ± error</th>
+<th>Asymptotic or corrected value</th>
+<th>Systematic shift ÷ quoted error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⁴He α, 1996 → 2003 reanalysis</td>
+<td>−0.0105 ± 0.00038</td>
+<td>−0.0127 ± 0.0003</td>
+<td>5.8 (1996 bar); 7.3 (2003 bar) (derived)</td>
+</tr>
+<tr>
+<td>⁴He α, experiment vs theory</td>
+<td>−0.0127 ± 0.0003</td>
+<td>−0.0152 ± 0.0003</td>
+<td>≈8σ (<a href="https://www.condmatjclub.org/uploads/2020/01/JCCM_January_2020_02.pdf">Rychkov 2020</a>)</td>
+</tr>
+<tr>
+<td>DNA diffusion exponent</td>
+<td>−0.571 ± 0.014 (unverified)</td>
+<td>−0.588</td>
+<td>1.2 (derived); circular DNA gives −0.589</td>
+</tr>
+<tr>
+<td>Melt viscosity</td>
+<td>3.4 ± 0.2 (unverified)</td>
+<td>3</td>
+<td>≈2 or more, persisting for decades of research</td>
+</tr>
+<tr>
+<td>Magnon BEC φ in TlCuCl₃</td>
+<td>≈2.0–2.3 (unverified)</td>
+<td>3/2</td>
+<td>Window-dependent</td>
+</tr>
+</tbody>
+</table></div>
+<p>In fluids, the same data yield an asymptotic region starting at 10⁻⁴ or at 10⁻², depending on the analysis. <strong>A biological exponent quoted as ±0.02 from a regression over one decade has an unknown systematic error that is probably larger than the quoted one.</strong> Report effective exponents with explicit windows, show the local-slope drift, and fit a crossover model.</p>
+<p><strong>Non-universality is common in disordered systems.</strong> Percolation conductivity, gel rheology, martensite acoustic emission, superconductor–insulator zν, fragmentation and clogging all have exponents that move with chemistry, drive, stoichiometry or disorder. Quantum Griffiths films show that disorder can make "the exponent" undefined. A biological exponent that matches no known class is therefore not evidence of a new class. The physics default for heterogeneous systems is a drifting, protocol-dependent effective exponent.</p>
+<p><strong>A single clean power law never establishes a universality class.</strong></p>
+<ul>
+<li>The random-field magnet gives a clean β = 0.16 that disagrees with theory.</li>
+<li>Small sandpiles give power laws that disappear with size.</li>
+<li>Mean-field 3/2 and 2 arise from branching, drift, Griffiths phases and thresholded noise.</li>
+<li>Vycor's seven-decade energy law does not identify a class, because it is one exponent.</li>
+</ul>
+<p>Every rung-A and rung-B case combines at least two independent signatures.</p>
+<p><strong>A parameter-free prediction outweighs dynamic range.</strong> Jamming's θ = 0.44(2) over 1.1 decades is stronger evidence than many seven-decade fits, because the target 0.42311 had no free parameters. The same logic explains the strength of the E₈ golden ratio and the Kibble–Zurek μ = 0.50(3). For biology this argues for deriving a prediction before fitting, for example a crumpled-polymer γ or a Flory ν for a measured solvent quality.</p>
+<p><strong>Crossover lengths carry the physics.</strong> Fracture roughness changes class at the process zone, crack fronts at δ*, polymer statics at the thermal blob, reptation at M/M_e ~ 10²–10³, and chromatin at loop size. Parts 1A–1C reached the same conclusion independently: the crossover scale is usually the biological parameter.</p>
+<p><strong>Criticality can exist only at finite size.</strong> Fracture's percolation-like scaling is a finite-size crossover that vanishes in the thermodynamic limit (<a href="https://arxiv.org/abs/1210.0989">Shekhawat, Zapperi &amp; Sethna 2013</a>), and point J is part first-order, part critical. Biological systems are finite by construction, so "critical at the relevant size" is a legitimate claim. It must be stated as a finite-size statement with its own test: show how the cutoff or the scaling window changes with system size.</p>
+<p><strong>Definitions and symbols create false agreement.</strong> The "0.6 parallel" fracture exponent is β, not ζ. AE and imbibition papers swap α and τ. Contact scaling and density scaling of chromatin are decoupled. The Planckian coefficient differs threefold by normalization. Before comparing any biological exponent with a physics value, state the object, the direction, the estimator and the normalization.</p>
+<h2 id="developments-of-20252026-with-caveats">Developments of 2025–2026, with caveats</h2>
+<p><strong>Helium ν tension: unresolved.</strong> The 8σ gap between the 2003 orbital α and the Monte Carlo and bootstrap ν persists. The researchers found no new space experiment and no published resolution by September 2026. Theorists attribute it to experimental analysis (<a href="https://www.condmatjclub.org/uploads/2020/01/JCCM_January_2020_02.pdf">Rychkov 2020</a>). This absence rests on limited searching.</p>
+<p><strong>Parisi and Zamponi 2026: a proof in jamming theory.</strong> A paper in <em>J. Stat. Mech.</em> proves an identity, a + b = 1, among the full-replica-symmetry-breaking scaling exponents at jamming. The 2014 infinite-dimension solution had observed it numerically but not proved it (<a href="https://iopscience.iop.org/article/10.1088/1742-5468/ae7bd7">Parisi &amp; Zamponi 2026</a>; <a href="https://arxiv.org/abs/2606.03300">arXiv:2606.03300</a>).</p>
+<ul>
+<li><strong>What it shows:</strong> according to the authors and the press release, phase-space marginal stability and Wyart-type mechanical marginal stability give the same physical laws (<a href="https://www.eurekalert.org/news-releases/1133306">EurekAlert</a>).</li>
+<li><strong>How it was done:</strong> the proof was developed with an LLM assistant, reported as Claude Sonnet 4.6 and Opus 4.7, and then revised by the authors. The conversation record is deposited publicly (<a href="https://zenodo.org/records/20478428">Zenodo</a>).</li>
+<li><strong>Caveats:</strong> the result puts the mean-field relation γ = 1/(2+θ) on firm ground, but it says nothing new about finite dimensions or experiment. The gap-exponent sign convention was taken from an HTML summary and should be checked against the PDF.</li>
+</ul>
+<p><strong>Shekhter et al. 2026: a doping-independent Planckian coefficient.</strong> Optical conductivity combined with resistivity gives a Planckian coefficient that is doping-independent across 0.1 &lt; p &lt; 0.3 in three cuprate families, with median α_P ≈ 3, attributed to Mott physics (<a href="https://www.nature.com/articles/s41467-026-75673-7">Shekhter et al. 2026</a>).</p>
+<ul>
+<li><strong>Caveats:</strong> it conflicts numerically with the α_P ≈ 1 of mass-normalized analyses, most likely through normalization (not checked in full text). The authors limit their claim to p ≲ 0.3.</li>
+</ul>
+<p><strong>Huang et al. 2026: a cuprate quantum-critical collapse.</strong> High-resolution RIXS on LSCO collapses charge-fluctuation correlation lengths with ν = 0.74 ± 0.08 and x_c = 0.195 ± 0.007, interpreted as O(4) (<a href="https://www.nature.com/articles/s41467-026-72812-y">Huang et al. 2026</a>).</p>
+<ul>
+<li><strong>Caveats:</strong> the window is about half a decade in T, the scaling form is assumed, and it is unreplicated. Whether 2025–2026 work has challenged it was not checked.</li>
+</ul>
+<p><strong>Villermaux 2025: fragmentation from kinematic constraints.</strong> Fragment-size exponents of 1.3, 2.4 and 3.5 in 1D, 2D and 3D are proposed to follow from constrained randomness rather than crack microphysics (<a href="https://physics.aps.org/articles/v18/184">APS Physics</a>).</p>
+<ul>
+<li><strong>Caveats:</strong> it is new and has no test record, and it competes with crack-branching explanations.</li>
+</ul>
+<p><strong>Related recent work, by field:</strong></p>
+<ul>
+<li><strong>Yielding:</strong> the 2024 finding that yield restores marginal stability (<a href="https://www.pnas.org/doi/10.1073/pnas.2402843121">Shang et al. 2024</a>); the 2024 argument that cyclic shear jamming is first-order with quenched disorder (<a href="https://www.nature.com/articles/s41467-024-51319-4">Nat. Commun. 2024</a>†); and the 2025 review folding tissues into the yielding framework (<a href="https://doi.org/10.1038/s42254-025-00833-5">Berthier et al. 2025</a>).</li>
+<li><strong>Heavy fermions and strange metals:</strong> the 2023 YbRh₂Si₂ critical-slowing and shot-noise results (<a href="https://www.nature.com/articles/s41567-023-02156-7">Yang 2023</a>; <a href="https://www.science.org/doi/10.1126/science.abq6100">Chen 2023</a>).</li>
+<li><strong>Rydberg simulators:</strong> a 2025 tricritical Kibble–Zurek proposal for Rydberg ladders, confirmed as a listing only (<a href="https://www.nature.com/articles/s41467-025-65652-9">Nat. Commun. 2025</a>†).</li>
+</ul>
+<p><strong>Stable fields.</strong> No 2024–2026 result overturning the two-class Barkhausen picture, the two-class fracture picture, the DLCA/RLCA values or the polymer experimental exponents was found. The field's experimental polymer numbers have been essentially static since the 2000s, while computational precision keeps improving.</p>
+<h2 id="corrections-the-researchers-found-and-conflicts-between-the-notes">Corrections the researchers found, and conflicts between the notes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>What was circulating</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fracture roughness regimes</td>
+<td>1990s and earlier-overview statement: 0.5 at small scales, 0.8 at large</td>
+<td>Reversed after 2006: <strong>≈0.75–0.8 below the process zone, ≈0.4 above</strong> (<a href="https://arxiv.org/abs/cond-mat/0608200">Bonamy et al. 2006</a>). The ordering depends on material and velocity, and the interpretation changed over time</td>
+</tr>
+<tr>
+<td>"≈0.6 parallel" fracture exponent</td>
+<td>Quoted as a second roughness exponent</td>
+<td>It is β, the growth exponent along propagation; z = ζ/β ≈ 1.2 (values unverified) (<a href="https://arxiv.org/abs/cond-mat/0601087">Ponson et al. 2006</a>)</td>
+</tr>
+<tr>
+<td>Front 0.6 vs surface 0.8</td>
+<td>Sometimes equated</td>
+<td>Different exponents of different objects (in-plane front vs out-of-plane surface) (<a href="https://arxiv.org/abs/1007.1188">Santucci 2010</a>)</td>
+</tr>
+<tr>
+<td>Denisov et al. title and venue</td>
+<td>Brief merged "Universal slip dynamics in metallic glasses and granular matter" into <em>Nat. Commun.</em> 2016</td>
+<td>That title is <strong>Sci. Rep. 7:43376 (2017)</strong> (<a href="https://www.nature.com/articles/srep43376">srep43376</a>); the 2016 <em>Nat. Commun.</em> 7:10641 paper is "Universality of slip avalanches in flowing granular matter" (<a href="https://www.nature.com/articles/ncomms10641">ncomms10641</a>)</td>
+</tr>
+<tr>
+<td>Cold-atom quantum criticality authors</td>
+<td>Brief: "Zhang, Ha, Hung &amp; Chin"</td>
+<td><strong>Xibo Zhang, Chen-Lung Hung, Shih-Kuang Tung and Cheng Chin</strong> (<a href="https://doi.org/10.1126/science.1217990">Science 335:1070</a>†); confirm on the paper</td>
+</tr>
+<tr>
+<td>Maier &amp; Rädler 2D DNA</td>
+<td>Brief: "ν ≈ 0.79?"</td>
+<td><strong>Confirmed: 0.79 ± 0.04</strong>, with D ∝ N⁻¹ (via <a href="https://arxiv.org/html/cond-mat/9906021">arXiv:cond-mat/9906021</a>)</td>
+</tr>
+<tr>
+<td>Vycor energy exponent</td>
+<td>"ε ≈ 1.39" in secondary summaries</td>
+<td>Accepted manuscript: <strong>1.40 ± 0.05</strong>; the two agree within error (<a href="https://link.aps.org/accepted/10.1103/PhysRevLett.110.088702">Baró 2013</a>)</td>
+</tr>
+<tr>
+<td>Polymer experimental range</td>
+<td>Brief: N from 10³ to 10⁷, "≈4 decades"</td>
+<td>Optimistic for experiment: about 3 decades in M at best; 4 or more only in simulation</td>
+</tr>
+<tr>
+<td>Friedman et al. 2012 neuronal exponents</td>
+<td>Foundations report omitted them as unverified, with two notes disagreeing (τ ≈ 1.7 vs 1.6–1.7)</td>
+<td>Now read from the accepted manuscript: <strong>τ = 1.6 ± 0.2, α = 1.7 ± 0.2, 1/σνz = 1.3 ± 0.05</strong> (<a href="https://link.aps.org/accepted/10.1103/PhysRevLett.108.208102">accepted MS</a>)</td>
+</tr>
+<tr>
+<td>Two "Friedman et al. 2012" PRLs</td>
+<td>Easily confused</td>
+<td>Neurons: <em>PRL</em> 108:208102. Nanopillars: <em>PRL</em> 109:095507. Both are Dahmen-group papers</td>
+</tr>
+<tr>
+<td>Fontenele 2019 1/σνz</td>
+<td>Crackling note: ≈1.28 (unverified)</td>
+<td>Verified τ = 1.52 ± 0.09 and α = 1.7 ± 0.1 imply ≈1.35 through the relation (derived); quote the paper's own shape-collapse value after checking</td>
+</tr>
+<tr>
+<td>Helium theory values</td>
+<td>Foundations report flagged the bootstrap ν and the 8σ figure as unverified</td>
+<td>Now read through Rychkov's commentary: ν_CB = 0.67175(10), ν_MC = 0.67169(7), ν_EXP = 0.6709(1); CHPV 2006 values read from arXiv</td>
+</tr>
+<tr>
+<td>Denisov 2016 σ and setup</td>
+<td>Granular note: σ ≈ 0.5, with "≈0.6" in one extraction; notes describe the cell differently (tilted cell, 10–100 N; ~300,000 beads, F_c ≈ 56 N)</td>
+<td>σ = 0.5 is consistent with the verified (τ − 2)/σ = −1.02 (derived); a σ of 0.6 would give −0.83. Check the setup figures in the paper</td>
+</tr>
+<tr>
+<td>Two random-field Ising models</td>
+<td>Classical note (equilibrium RFIM β) and crackling note (nonequilibrium RFIM hysteresis, 1/σνz = 1.77)</td>
+<td>Different problems; do not transfer exponents between them</td>
+</tr>
+<tr>
+<td>Planckian coefficient</td>
+<td>α_P ≈ 1 (Legros 2019) vs ≈ 3 (Shekhter 2026)</td>
+<td>Likely normalization (thermodynamic mass vs optical ω_p²); unchecked in full text</td>
+</tr>
+<tr>
+<td>Milner &amp; McLeish crossover</td>
+<td>Extracted summary said both "deviations begin around M/M_e ≈ 300" and "approaches N³ at M/M_e &gt; 200"</td>
+<td>Internally inconsistent; consensus reading is that the effective exponent relaxes toward 3 only for M/M_e ≳ 10²–10³</td>
+</tr>
+<tr>
+<td>Travesset 2002 RFIM τ</td>
+<td>Excerpt gave a garbled τ</td>
+<td>Omitted; use Perković et al. after checking (unverified ≈1.60)</td>
+</tr>
+<tr>
+<td>Part 1B Hi-C row</td>
+<td>"P(s) ∝ s^−1.08, read as compact D = 3"</td>
+<td>Already amended in Part 1C: γ ≠ 3/d_f exactly, and contact and density scaling are decoupled</td>
+</tr>
+<tr>
+<td>Barkhausen and Durin &amp; Zapperi 2000 status</td>
+<td>Foundations cited them as standard (†)</td>
+<td>Now verified from the arXiv version: τ, α and cutoff exponents above</td>
+</tr>
+<tr>
+<td>Helium "8σ" (lines 3, 534, 646, 673, 739)</td>
+<td>"8σ" quoted as the size of the theory–experiment gap</td>
+<td><strong>Corrected 5 Dec 2026:</strong> 8σ is the bootstrap authors' own figure ("sharpening the existing decades-old 8σ discrepancy between theory and experiment", Chester et al., JHEP 06 (2020) 142, <a href="https://arxiv.org/abs/1912.03324">arXiv:1912.03324</a> abstract, opened 5 Dec 2026; the abstract gives no exponent values). It equals the gap over the experimental error alone (α 0.0025/0.0003 ≈ 8.3; ν 0.00085/0.0001 = 8.5); with both error bars in quadrature it is ≈ 6σ (α 5.9; ν vs bootstrap 6.0; ν vs Monte Carlo 6.5) (derived from this report's values, line 711). Quote "8σ (the authors' figure; ≈ 6σ with both errors combined)"</td>
+</tr>
+<tr>
+<td>DLA label "C (best in biology)" (line 605)</td>
+<td>Reads as the best biological result on the ladder</td>
+<td><strong>Corrected 5 Dec 2026:</strong> the best <em>growth</em> result in biology, as <em>Turbulence, noise, transport and growth</em> words it; this report's own denatured-protein ν at B (lower edge, line 597) ranks higher</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-physics-4b-should-check">What Physics 4B should check</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read Pelissetto &amp; Vicari 2002 tables and Sengers &amp; Shanks 2009 directly</td>
+<td>Most fluid, magnet and 2D Ising values in the master table are unverified</td>
+</tr>
+<tr>
+<td>Search specifically for any 2024–2026 ⁴He or new microgravity critical-point experiment, and any published analysis resolving the ν tension</td>
+<td>The "no resolution" statement rests on limited searching</td>
+</tr>
+<tr>
+<td>Verify Robertson 2006, Clisby &amp; Dünweg 2016, Berry &amp; Fox, and Perkins 1994 exponents</td>
+<td>These carry the "effective exponent" lesson and are unverified</td>
+</tr>
+<tr>
+<td>Test whether Huang et al. 2026's ν = 0.74 has been replicated or challenged, and reconcile Shekhter's α_P ≈ 3 with Legros's ≈1 from the full texts</td>
+<td>New, headline claims with narrow windows</td>
+</tr>
+<tr>
+<td>Carry the master-table columns into the geophysics, astrophysics and turbulence domains</td>
+<td>Lab-quake statistics (Vycor, granular faults) should be compared with field Gutenberg–Richter and Omori fits on the same criteria; the Dohnanyi collisional-cascade exponent 11/6 (unverified, not linked) coincides with the 3D fragmentation mass exponent and needs a source</td>
+</tr>
+<tr>
+<td>Check the prospective (not hindcast) record of Voight-type failure forecasting since 2020</td>
+<td>Time-to-failure power laws are phenomenologically robust but predictively unproven</td>
+</tr>
+<tr>
+<td>Look for a 3D experimental measurement of the jamming weak-force exponent θ, and for any tissue study reporting jamming exponents</td>
+<td>Both are open gaps that bear directly on biological "jamming"</td>
+</tr>
+<tr>
+<td>Look for a 2024–2026 review benchmarking neuronal avalanches against crackling standards (Plenz, Priesemann, Beggs, Muñoz, Dahmen)</td>
+<td>The notes' single broad query found none</td>
+</tr>
+<tr>
+<td>Confirm the Parisi–Zamponi 2026 gap-exponent definition and sign convention from the PDF</td>
+<td>Taken from an HTML summary</td>
+</tr>
+<tr>
+<td>Retrieve the authors and results of the 2012 "Nonuniversality of roughness exponent" PRE, and any post-2016 fracture review</td>
+<td>Needed before stating that the two-class picture is current consensus</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">Conclusion</h2>
+<p>The benchmark changes the question a dissertation should ask. Physics does not establish a power law by making the line straighter or longer. Vycor's seven decades leave the class open, while jamming's single decade confirms a parameter-free prediction. Physics establishes a law by making the exponent <em>overdetermined</em>: several exponents that must satisfy a relation, a scaling function or collapse, a control parameter that moves the cutoff as predicted, and a theory precise enough to fail. By that standard the best biological results are not weak because their windows are short. They are weak because they are underdetermined: one exponent, one observable, no tuned parameter, and no prediction fixed before the fit. The cohesin-depletion and denatured-protein results succeed as far as they do because they borrow polymer theory's predictions. The biological claims that fail do so for the same reasons as percolation composites, martensites and superconducting films, where heterogeneity makes exponents drift.</p>
+<p>The helium story supplies the calibration. Seven decades, a hyperscaling check and two independent theories were needed before an 8σ discrepancy could be diagnosed as experimental, and even then the experiment's own reanalysis had moved its central value by six to seven times its error bar. A biological exponent over one to two decades, fitted without corrections or crossovers, should be presented as an effective descriptor whose systematic uncertainty is unknown. The practical path upward is the one physics took: identify a control parameter to tune, measure a second independent exponent or scaling function, and derive the predicted number before looking at the data.</p>
+<h2 id="verify-before-citing">Verify before citing</h2>
+<p>Every number below was recalled by the researchers or read only through a secondary record, and was not re-read from its primary source. Check before quoting.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Claim or number</th>
+<th>Source to check</th>
+<th>Section</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pelissetto &amp; Vicari fluid ranges (β 0.324–0.335; γ 1.20–1.26; α 0.10–0.12)</td>
+<td><a href="https://arxiv.org/abs/cond-mat/0012164">arXiv:cond-mat/0012164</a> tables</td>
+<td>Thermal</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Sengers &amp; Shanks conclusion on effective exponents</td>
+<td><em>J. Stat. Phys.</em> 137:857 (2009)</td>
+<td>Thermal</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Effective β 0.32–0.36 from two-decade naive fits</td>
+<td>Researchers' inference</td>
+<td>Thermal</td>
+<td>inference</td>
+</tr>
+<tr>
+<td>Ground and orbital t-limits (10⁻⁴–10⁻⁵; ~10⁻⁶)</td>
+<td><a href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.79.1">Barmatz et al. 2007</a></td>
+<td>Thermal</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>SF₆ Spacelab α and lower t limit (Haupt &amp; Straub 1999)</td>
+<td><em>PRE</em> 59:1795</td>
+<td>Thermal</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>FeF₂ ν 0.64(1), γ 1.25(2), 10⁻⁴–10⁻¹; β ≈ 0.325(5)</td>
+<td><a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.35.4823">Belanger &amp; Yoshizawa 1987</a></td>
+<td>Thermal</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Heisenberg magnets γ 1.33–1.40, ν 0.68–0.72</td>
+<td>Pelissetto &amp; Vicari §5.1.2</td>
+<td>Thermal</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>RFIM simulation β ~0.01–0.02</td>
+<td>Middleton &amp; Fisher 2002</td>
+<td>Thermal</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Superfluid-density ζ attribution (Goldner/Ahlers)</td>
+<td>Lipa 2003 references</td>
+<td>Thermal</td>
+<td>unverified attribution</td>
+</tr>
+<tr>
+<td>Hasenbusch 2019 <em>PRB</em> 100:224517; Chester et al. <em>JHEP</em> 06 (2020) 142</td>
+<td>Journal records</td>
+<td>Thermal</td>
+<td>citation unverified (values verified via Rychkov)</td>
+</tr>
+<tr>
+<td>2D Ising magnets β ≈ 0.12–0.13 (Rb₂CoF₄, K₂CoF₄)</td>
+<td>Ikeda &amp; Hirakawa 1974; Birgeneau et al.</td>
+<td>Thermal</td>
+<td>unverified, no link</td>
+</tr>
+<tr>
+<td>KT jump in ⁴He films (Bishop &amp; Reppy 1978)</td>
+<td><em>PRL</em> 40:1727</td>
+<td>Thermal</td>
+<td>unverified, no link</td>
+</tr>
+<tr>
+<td>Lattice t ≈ 2.0 (3D), 1.30 (2D); composite t up to 5–10</td>
+<td>Kogut–Straley 1979; Halperin–Feng–Sen 1985</td>
+<td>Thermal</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Percolating metal films D ≈ 1.9 (Voss 1982; Kapitulnik &amp; Deutscher 1982)</td>
+<td><em>PRL</em> 49:1441, 1444</td>
+<td>Thermal</td>
+<td>unverified, no link</td>
+</tr>
+<tr>
+<td>CVX x_η = 0.0690 ± 0.0006; theory 0.068</td>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.82.920">Berg et al. 1999</a> and CVX papers</td>
+<td>Thermal</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Schröder α ≈ 0.75 range and error</td>
+<td><a href="https://doi.org/10.1038/35030039">Nature 407:351</a></td>
+<td>Quantum</td>
+<td>unverified range</td>
+</tr>
+<tr>
+<td>YbRh₂Si₂ Δρ ∝ T from 10 K to 20 mK; C/T ∝ T^−1/3</td>
+<td><a href="https://doi.org/10.1038/nature01774">Custers 2003</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Legros α_P ≈ 1 ± 30–40%</td>
+<td><a href="https://doi.org/10.1038/s41567-018-0334-2">Legros 2019</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Bruin 2013 α_P spread (≈0.7–3)</td>
+<td><a href="https://doi.org/10.1126/science.1227612">Bruin 2013</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>van der Marel −2/3 window</td>
+<td><a href="https://doi.org/10.1038/nature01978">Nature 425:271</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Chen 2023 Fano factors and full author list</td>
+<td><a href="https://www.science.org/doi/10.1126/science.abq6100">Science 382:907</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Coldea E₈ ratio error bar</td>
+<td><a href="https://doi.org/10.1126/science.1180085">Science 327:177</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>DTN φ = 1.48 ± 0.03; TlCuCl₃ φ ≈ 2.0–2.3 and Nohadani reanalysis</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.101.187205">Yin 2008</a>; Nohadani <em>PRB</em> 69:220402</td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Ebadi ν ≈ 0.62</td>
+<td><a href="https://doi.org/10.1038/s41586-021-03582-4">Nature 595:227</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Zhang–Hung–Tung–Chin exponents (z = 2, ν = 1/2) and author list</td>
+<td><a href="https://doi.org/10.1126/science.1217990">Science 335:1070</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Hebard–Paalanen zν 1.36 ± 0.05; Marković field vs thickness zν</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.65.927">PRL 65:927</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Xing 2015 νψ ≈ 0.6</td>
+<td><a href="https://www.science.org/doi/abs/10.1126/science.aaa7154">Science 350:542</a></td>
+<td>Quantum</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Barkhausen size range 2–4 decades</td>
+<td><a href="https://arxiv.org/abs/cond-mat/0404512">Durin &amp; Zapperi review, arXiv:cond-mat/0404512</a></td>
+<td>Crackling</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>ABBM rate formula τ = 3/2 − c/2, α = 2 − c</td>
+<td>Alessandro et al. 1990</td>
+<td>Crackling</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>3D RFIM τ ≈ 1.60 ± 0.06 (Perković et al.)</td>
+<td><em>PRB</em> 59:6106 (1999)</td>
+<td>Crackling</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Ice AE τ_E = 1.60 ± 0.05</td>
+<td><a href="https://www.nature.com/articles/35070524">Miguel 2001</a></td>
+<td>Crackling</td>
+<td>unverified error</td>
+</tr>
+<tr>
+<td>Dimiduk 2006 τ ≈ 1.5–1.6 over ~3 decades; Antonaglia 2014 details</td>
+<td><em>Science</em> 312:1188; <a href="https://doi.org/10.1103/PhysRevLett.112.155501">PRL 112:155501</a></td>
+<td>Crackling</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Mean-field AE energy exponent 4/3</td>
+<td>Salje &amp; Dahmen 2014 review</td>
+<td>Crackling</td>
+<td>derived, unconfirmed</td>
+</tr>
+<tr>
+<td>Fontenele 1/σνz ≈ 1.28</td>
+<td><a href="https://www.biorxiv.org/content/10.1101/454934v1.full">bioRxiv</a></td>
+<td>Crackling / ladder</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Mandelbrot 1984 D ≈ 1.28</td>
+<td><a href="https://doi.org/10.1038/308721a0">Nature 308:721</a></td>
+<td>Fracture</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Måløy 1992 ζ = 0.87 ± 0.07; Bouchaud 1997 0.8/0.5</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.68.213">PRL 68:213</a>; <a href="https://doi.org/10.1088/0953-8984/9/21/002">JPCM 9:4319</a></td>
+<td>Fracture</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Ponson 2006 β ≈ 0.6, z ≈ 1.2; Bonamy 2006 ceramic β ≈ 0.5, z ≈ 0.8</td>
+<td><a href="https://arxiv.org/abs/cond-mat/0601087">arXiv:cond-mat/0601087</a></td>
+<td>Fracture</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Ponson 2009 ζ ≈ 0.385; sandstone 0.40–0.45 (±0.04)</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.103.055501">PRL 103:055501</a>; <a href="https://doi.org/10.1103/PhysRevE.76.036108">PRE 76:036108</a></td>
+<td>Fracture</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Schmittbuhl &amp; Måløy ζ = 0.55 ± 0.05; Rosso–Krauth 0.388 ± 0.002</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.78.3888">PRL 78:3888</a>; <a href="https://doi.org/10.1103/PhysRevE.65.025101">PRE 65:025101</a></td>
+<td>Fracture</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Måløy 2006 η ≈ 2.55 ± 0.15; avalanche area ≈1.6</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.96.045501">PRL 96:045501</a></td>
+<td>Fracture</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Turcotte D 2.5–2.6; Kadono 1.5; Wittel 1.35; Åström (2D−1)/D; Domokos 6 faces, 8 vertices</td>
+<td>Links in Section 4</td>
+<td>Fracture</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Villermaux length-to-mass conversion (1.3, 1.7, 1.83)</td>
+<td>Researchers' conversion</td>
+<td>Fracture</td>
+<td>derived, unconfirmed</td>
+</tr>
+<tr>
+<td>FBM 5/2 and 3/2 burst exponents</td>
+<td><a href="https://doi.org/10.1115/1.2894060">Hemmer &amp; Hansen 1992</a>; Pradhan et al. 2005</td>
+<td>Fracture</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Majmudar 2007 β ≈ 0.5–0.55, ψ ≈ 1.1</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.98.058001">PRL 98:058001</a></td>
+<td>Granular</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Mueth 1998 fit form and β ≈ 1.5; Liu 1995 tail constants</td>
+<td><a href="https://doi.org/10.1103/PhysRevE.57.3164">PRE 57:3164</a></td>
+<td>Granular</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Salerno &amp; Robbins τ ≈ 1.25–1.3, d_f; Lin 2014 θ, τ, d_f values</td>
+<td><a href="https://arxiv.org/abs/1309.1872">arXiv:1309.1872</a>; <a href="https://arxiv.org/abs/1403.6735">arXiv:1403.6735</a></td>
+<td>Granular</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Frette 1996 rice exponent ≈2</td>
+<td><a href="https://www.nature.com/articles/379049a0">Nature 379:49</a></td>
+<td>Granular</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Tissue p₀* ≈ 3.81 (Bi 2015; Park 2015)</td>
+<td><a href="https://doi.org/10.1038/nphys3471">Nat Phys 11:1074</a>; <a href="https://doi.org/10.1038/nmat4357">Nat Mater 14:1040</a></td>
+<td>Granular / ladder</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Clisby &amp; Dünweg ν = 0.58759700(40) and R_h convergence</td>
+<td><a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.94.052102">PRE 94:052102</a></td>
+<td>Polymer</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>PS good-solvent 0.58–0.60 over M 10⁴–4×10⁷</td>
+<td><a href="https://doi.org/10.1063/1.555949">Fetters 1994</a></td>
+<td>Polymer</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Maier &amp; Rädler chain-length range (~5–50 kbp)</td>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.82.1911">PRL 82:1911</a></td>
+<td>Polymer</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Noda Π ∝ c^2.25–2.3; Daoud ξ ∝ c^−0.72±0.06; Cotton melt 0.50</td>
+<td>Links in Section 6</td>
+<td>Polymer</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Perkins τ ∝ L^1.66±0.10; Robertson −0.571 ± 0.014 / −0.589 ± 0.018</td>
+<td>Links in Section 6</td>
+<td>Polymer</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Berry &amp; Fox 3.4 ± 0.2</td>
+<td><a href="https://doi.org/10.1007/BFb0050985">Adv. Polym. Sci. 5</a></td>
+<td>Polymer</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Winter &amp; Chambon n = 1/2 for balanced PDMS</td>
+<td><a href="https://doi.org/10.1122/1.549853">J. Rheol. 30:367</a></td>
+<td>Polymer</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Weitz &amp; Oliveria d_f 1.75 ± 0.05; Schaefer ≈2.1; simulation DLCA 1.78–1.80, RLCA 2.09–2.11</td>
+<td>Links in Section 6</td>
+<td>Polymer</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Kinetic discrimination of DLCA vs RLCA (power-law vs exponential growth)</td>
+<td>Lin et al. 1990 <em>PRA</em> 41:2005</td>
+<td>Polymer / ladder</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Biology rows carried from Parts 1A–1C (IDR ν range; Suki lung avalanches)</td>
+<td>See Part 1C verification table</td>
+<td>Ladder</td>
+<td>unverified in Part 1C</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

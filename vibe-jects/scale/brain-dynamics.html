@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brain dynamics and criticality · Scale</title>
+<meta name="description" content="Is the brain critical? The five crackling-noise tests, a scorecard of 18 neural avalanche studies, the rival theories, the aperiodic EEG exponent, spike statistics, behavioural power laws and how aggregation manufactures them, each claim graded by evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: Brain dynamics and criticality subpage. Built only from tokens in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+
+  /* hero */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 { max-width: 15ch; font-size: clamp(2.3rem, 5.4vw, 3.8rem); }
+
+  /* branching-process simulator */
+  .sim { display: grid; gap: var(--s-4); border-top: 3px solid var(--stat); }
+  .sim-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: baseline; justify-content: space-between; }
+  .sim h2 { font-size: var(--t-lg); font-weight: 600; }
+  .sim .ctl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .sim .ctl label { font-weight: 600; white-space: nowrap; }
+  .sim output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; min-width: 6ch; text-align: right; }
+  @media (max-width: 520px) { .sim .ctl { grid-template-columns: minmax(0, 1fr) auto; } .sim .ctl label { grid-column: 1 / -1; } }
+  .sim svg, .agg svg { display: block; width: 100%; height: auto; background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .presets { align-self: start; }
+  .presets button { font-family: var(--f-mono); }
+  .stats { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); }
+  .stats b { font-family: var(--f-mono); color: var(--ink); font-weight: 500; }
+  .sim .read { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; min-height: 3em; }
+  .sim .read b { color: var(--ink); }
+  .fine { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.45; }
+  .key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); align-items: center; }
+  .key .sw { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+  .key .sw--now { background: var(--stat); height: 4px; }
+  .key .sw--crit { background: var(--ink-3); opacity: 0.55; height: 4px; }
+  .key .sw--ref { background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 9px); }
+  .caveat { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: var(--s-3) var(--s-4); border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--t-sm); line-height: 1.5; display: grid; gap: var(--s-2); }
+  .caveat .eyebrow { color: var(--warn); }
+
+  /* status markers carried over from the report */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px;
+        border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; margin-inline: 0.1em; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .legend li .mk { margin: 0; }
+  .offl { display: inline-block; font: 600 0.66rem/1.2 var(--f-ui); letter-spacing: 0.04em; text-transform: uppercase; padding: 0.22rem 0.4rem; border-radius: 3px; border: 1px dashed var(--ink-3); color: var(--ink-2); white-space: nowrap; }
+
+  /* tables */
+  .table-wrap table { min-width: 640px; }
+  .t-mid table { min-width: 760px; }
+  .t-wide table { min-width: 960px; }
+  .t-xwide table { min-width: 1260px; }
+  .t-narrow table { min-width: 0; }
+  td.n, th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gtxt { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.6; }
+  .gtxt .grade, td .grade { min-width: 1.45rem; height: 1.45rem; font-size: 0.7rem; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+  .count { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .ih-label { display: inline-flex; gap: var(--s-2); align-items: center; font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-bottom: var(--s-2); }
+  tr.cls th { background: var(--paper-2); color: var(--ink); padding: 0.45rem 0.6rem; }
+
+  /* avalanche scorecard */
+  .score td.st { font-weight: 600; font-family: var(--f-ui); min-width: 9rem; }
+  .score td.prep { min-width: 11rem; color: var(--ink-2); }
+  .score td.ex { min-width: 15rem; }
+  .score td.c { min-width: 6.5rem; }
+  .score td.met { font-family: var(--f-mono); white-space: nowrap; }
+  .score td.rung { min-width: 9rem; }
+  .cr { display: inline-block; font: 600 0.66rem/1 var(--f-ui); letter-spacing: 0.03em; padding: 0.22rem 0.38rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-3); background: transparent; white-space: nowrap; }
+  .cr--Y { color: var(--stat); background: var(--stat-soft); border-color: color-mix(in srgb, var(--stat) 40%, transparent); }
+  .cr--P { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+  .cr--N { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+  .cn { display: block; font-size: var(--t-xs); color: var(--ink-2); line-height: 1.4; margin-top: 0.3rem; }
+  .crit-key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); align-items: center; margin-top: var(--s-3); }
+
+  /* five criteria */
+  .crit { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--s-4); counter-reset: c; }
+  .crit li { border-top: 2px solid var(--ink); padding-top: var(--s-3); display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+  .crit .tag { font: 700 var(--t-xs)/1 var(--f-mono); color: var(--stat); }
+  .crit b { font-family: var(--f-ui); font-size: var(--t-sm); }
+  .crit p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.45; }
+  ol.ladder { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); }
+  ol.ladder li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-3); font-size: var(--t-sm); line-height: 1.45; }
+  ol.ladder .rn { font: 700 var(--t-sm)/1.45 var(--f-mono); color: var(--ink-2); }
+
+  /* dot strip (exponent comparisons) */
+  .strip { border-top: 2px solid var(--ink); font-family: var(--f-ui); font-size: var(--t-xs); }
+  .strip .r { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--s-3); align-items: center; padding: 0.42rem 0; border-bottom: 1px solid var(--rule); }
+  .strip .lab { color: var(--ink-2); line-height: 1.35; }
+  .strip .lab b { color: var(--ink); font-weight: 600; font-family: var(--f-mono); }
+  .strip .trk { position: relative; height: 20px; }
+  .strip .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+  .strip .pt { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--stat); }
+  .strip .bd { position: absolute; top: 50%; height: 10px; margin-top: -5px; border-radius: 5px; background: color-mix(in srgb, var(--stat) 55%, transparent); }
+  .strip .r--phys .pt { background: transparent; border: 2px solid var(--math); }
+  .strip .r--riv .pt { background: var(--warn); border-radius: 2px; }
+  .strip .ax .trk::before { display: none; }
+  .strip .tick { position: absolute; top: 2px; transform: translateX(-50%); font-family: var(--f-mono); color: var(--ink-2); }
+  .strip .grp { padding: 0.4rem 0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); border-bottom: 1px solid var(--rule); }
+  .strip .bar { position: absolute; left: 0; top: 50%; height: 12px; margin-top: -6px; border-radius: 0 3px 3px 0; background: color-mix(in srgb, var(--stat) 60%, transparent); }
+  .strip .truth { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+  @media (max-width: 560px) { .strip .r { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } }
+
+  /* clinical split bar */
+  .split { display: flex; height: 30px; border-radius: 4px; overflow: hidden; font: 600 var(--t-xs)/30px var(--f-ui); }
+  .split span { display: block; text-align: center; white-space: nowrap; overflow: hidden; }
+  .split .up { background: var(--stat); color: var(--paper); }
+  .split .down { background: var(--math); color: var(--paper); }
+  .split .nil { background: var(--paper-2); color: var(--ink-2); }
+  .split .rest { background: transparent; }
+
+  /* aggregation figure */
+  .agg { display: grid; gap: var(--s-3); }
+  .agg .ctl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); max-width: 34rem; }
+  .agg .ctl label { font-weight: 600; white-space: nowrap; }
+  .agg output { font-family: var(--f-mono); min-width: 5ch; text-align: right; }
+  .eq { font-family: var(--f-display); font-size: clamp(1.15rem, 2.6vw, 1.5rem); font-style: italic; padding: var(--s-2) 0; overflow-wrap: anywhere; }
+
+  /* misc */
+  .side h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .side .who { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); font-weight: 600; }
+  .side blockquote { margin: 0; padding-left: var(--s-3); border-left: 2px solid var(--rule); font-style: italic; }
+  .side ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); font-size: var(--t-sm); line-height: 1.45; }
+  .card.side { display: grid; gap: var(--s-3); align-content: start; }
+  .gline { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .gline > span { display: inline-flex; gap: 0.35rem; align-items: center; }
+  .fixlist { margin: 0; padding-left: 1.4em; display: grid; gap: var(--s-3); font-size: var(--t-sm); line-height: 1.5; max-width: 52rem; }
+  .fixlist .was { color: var(--ink-2); }
+  .fixlist .arrow { color: var(--ink-3); font-family: var(--f-ui); }
+  details.verify, details.more { border-top: 2px solid var(--ink); margin-top: var(--s-5); }
+  details.verify summary, details.more summary { cursor: pointer; font: 600 var(--t-sm)/1.3 var(--f-ui); padding: var(--s-3) 0; list-style-position: inside; }
+  details.verify summary span, details.more summary span { font-weight: 400; color: var(--ink-2); }
+  .xlink { font-family: var(--f-ui); font-size: var(--t-sm); font-weight: 600; }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+  .facts .meta .grade { min-width: 1.4rem; height: 1.4rem; font-size: 0.68rem; }
+  .figs.tight .v { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+  .door { margin-top: var(--s-5); }
+  .door--brain { border-top: 4px solid var(--stat); }
+  .door--brain .go { color: var(--stat); }
+  .sources a { word-break: break-word; }
+  .say td:first-child { color: var(--stat); }
+  .say td:nth-child(2) { color: var(--bad); }
+  .sq { font-style: italic; }
+  .mini { display: grid; gap: var(--s-2); }
+  .prose .tight-list li + li { margin-top: var(--s-1); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="brain" data-page="Brain dynamics and criticality"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hero hero--stat" aria-labelledby="page-title">
+    <div class="hero-grid">
+      <div class="stack">
+        <span class="eyebrow">Brain · Dynamics and criticality</span>
+        <h1 id="page-title">Brains hover near transitions nobody has <em>identified</em></h1>
+        <p class="lede">Scale-free activity in the brain is real, changes with brain state and is regulated by homeostasis. No neural recording meets the physics standard for criticality, and the best datasets point to different universality classes. This page scores 18 avalanche studies against that standard, then follows the same question into EEG spectra, spike trains and behaviour.</p>
+        <p class="small muted ui">Part of the <a href="brain.html">Brain</a> section. Its companion, <a href="brain-morphology.html">Neuron and brain shape</a>, covers neuron dimension, folding and wiring. Content from the research report <i>Brain dynamics and criticality</i> (Neuroscience Part 2B), current to September 2026.</p>
+        <div class="callout callout--stat">
+          <p class="small">The defensible claim across both brain reports is <strong>“regulated, tunable, near-critical scale invariance over one to three decades”</strong>. The claim “the brain is critical” is not defensible on present evidence.</p>
+        </div>
+      </div>
+
+      <div class="panel sim" aria-labelledby="sim-h">
+        <div class="sim-head">
+          <h2 id="sim-h">Avalanche sizes in a branching process</h2>
+          <span class="chip chip--stat">In-site simulation</span>
+        </div>
+        <div class="ctl">
+          <label for="sim-m">Branching ratio m</label>
+          <input type="range" id="sim-m" min="0.8" max="1" step="0.005" value="0.95" aria-describedby="sim-read">
+          <output id="sim-out" for="sim-m">0.950</output>
+        </div>
+        <div class="seg presets" id="sim-presets" role="group" aria-label="Preset branching ratios">
+          <button type="button" data-m="0.8" aria-pressed="false">0.80</button>
+          <button type="button" data-m="0.9" aria-pressed="false">0.90</button>
+          <button type="button" data-m="0.95" aria-pressed="true">0.95</button>
+          <button type="button" data-m="0.99" aria-pressed="false">0.99</button>
+          <button type="button" data-m="1" aria-pressed="false">1.00</button>
+        </div>
+        <svg id="sim-svg" viewBox="0 0 560 360" role="img" aria-labelledby="sim-svg-t">
+          <title id="sim-svg-t">Avalanche-size distribution on log–log axes for the chosen branching ratio, with the critical run and the slope −3/2 reference line</title>
+        </svg>
+        <div class="key" aria-hidden="true">
+          <span><span class="sw sw--now"></span>chosen m</span>
+          <span><span class="sw sw--crit"></span>m = 1 (critical)</span>
+          <span><span class="sw sw--ref"></span>slope −3/2, the mean-field τ</span>
+        </div>
+        <div class="stats" id="sim-stats" aria-hidden="true"></div>
+        <p class="read" id="sim-read" aria-live="polite">Move the slider to change the branching ratio.</p>
+        <div class="caveat">
+          <span class="eyebrow">What this picture cannot show</span>
+          <p>The model's cutoff moves as m is tuned, which is test C5 below. No neural dataset has shown that. And the −3/2 slope by itself proves nothing: at mean-field level, critical branching, <strong>subcritical branching with a drifting rate, Griffiths phases in heterogeneous networks, thresholded non-critical noise and latent-variable mixtures</strong> all give τ ≈ 3/2 (<i>Power law foundations</i> report; <a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a>; <a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017</a>). Poisson units under a slowly varying rate give τ ≈ 1.5 and α ≈ 2 with no critical point at all (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006081">Priesemann &amp; Shriki 2018</a>). The exponent alone does not show criticality.</p>
+        </div>
+        <p class="fine"><span class="mk mk--ih">in-site</span> 40,000 avalanches of a branching process, each started by one event. Every event triggers a Poisson number of new events with mean m. The random seed is fixed, so every visitor sees the same run, and every slider position reuses it. Sizes are capped at 10⁶ events; densities are log-binned at five bins per decade. The bend point is where the simulated density first falls below half the reference line.</p>
+        <noscript><p class="fine">The simulator needs JavaScript. The page's text and tables do not.</p></noscript>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#grades">Grades and the five tests</a><a href="#avalanches">Avalanches</a><a href="#theory">Theory</a><a href="#aperiodic">Aperiodic exponent</a><a href="#spikes">Spikes</a><a href="#behaviour">Behaviour</a><a href="#aggregation">Aggregation</a><a href="#synthesis">Synthesis</a><a href="#gaps">Open gaps</a><a href="#corrections">Corrections</a><a href="#facts">Facts</a><a href="#sources">Sources</a>
+    </nav>
+  </section>
+
+  <!-- GRADES -->
+  <section class="wrap sec" id="grades" aria-labelledby="grades-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">How claims are graded</span><p class="note">The site's ladder is set by physics. How to read it is explained on the <a href="index.html#read">home page</a>; the matching standard for fractal claims is on the <a href="fractals.html#standard">Fractals page</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="grades-h">Every claim carries a grade from the physics ladder, and no grade is ever raised</h2>
+          <p>The report grades neural claims on the benchmark rungs A–E used for physics, with R and X added, and places criticality claims on a separate eight-rung ladder (0–7) from the <i>Power law foundations</i> report. Grades and status words are copied from the report unchanged.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <span class="eyebrow" style="color: var(--stat)">Benchmark rungs</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more asymptotic decades, two or more exponents tied by relations, corrections fitted, convergence across systems.</span></li>
+              <li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation.</b> Multiple signatures or a parameter-free universal number, with a microscopic class assignment.</span></li>
+              <li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established</b> over 1–3 decades; mechanism or class contested.</span></li>
+              <li><span><span class="grade" data-g="D">D</span></span><span><b>Effective or pre-asymptotic.</b> Reproducible, but known to differ from the asymptotic value.</span></li>
+              <li><span><span class="grade" data-g="E">E</span></span><span><b>Non-universal or tunable.</b> The exponent varies with preparation, drive or state.</span></li>
+              <li><span><span class="grade" data-g="R">R</span></span><span><b>Regression descriptor.</b> A slope fitted over a short range; useful as an index.</span></li>
+              <li><span><span class="grade" data-g="X">X</span></span><span><b>Violated</b> or overturned as stated.</span></li>
+              <li><span><span class="offl">Below</span></span><span><b>Below ladder.</b> An index or description that is not an exponent claim. “Not a power law” marks claims whose best form is log-normal or exponential.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="eyebrow">Status markers, carried over unchanged</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="mk mk--unv">unverified</span></span><span><b>Unverified.</b> Background knowledge the researchers could not re-read, because publishers blocked access. Variants name the unverified part: details, values, formula or content. Written [unverified] in the report.</span></li>
+              <li><span><span class="mk">title only</span></span><span><b>Title only.</b> Only the bibliographic record was confirmed.</span></li>
+              <li><span><span class="mk">as cited</span></span><span><b>As cited.</b> Read through a later paper that quotes it.</span></li>
+              <li><span><span class="mk mk--pre">preprint</span></span><span><b>Preprint.</b> Not peer reviewed.</span></li>
+              <li><span><span class="mk mk--ih">derived</span></span><span><b>Derived.</b> The report's own arithmetic or inference. It inherits the status of its inputs.</span></li>
+              <li><span><span class="mk mk--ih">in-site</span></span><span><b>In-site.</b> A simulation or calculation run on this page, not a published result.</span></li>
+            </ul>
+            <p class="small muted" style="margin-top: var(--s-4)">Unflagged numbers were read on the primary source's page, abstract or full text, often through automated extraction; check each against the PDF before it enters a dissertation. The site's <span class="mk mk--dag">†</span> marker (cited from memory) does not occur in this report.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Crackling-noise theory predicts a package of five results, and only Barkhausen noise delivers all of them</h3>
+        <div class="prose">
+          <p>A power law alone earns nothing. A system earns a universality-class assignment only when it passes five tests at once (<a href="https://doi.org/10.1038/35065675">Sethna, Dahmen &amp; Myers 2001</a>). These five are the yardstick for every avalanche study on this page. Notation: τ for size, α for duration and 1/σνz for the size–duration exponent, ⟨S⟩(T) ∝ T<sup>1/σνz</sup>. The crackling relation is (α − 1)/(τ − 1) = 1/σνz. Mean-field directed percolation, the critical branching process, predicts τ = 3/2, α = 2, 1/σνz = 2 and a parabolic mean avalanche shape.</p>
+        </div>
+        <ol class="crit" style="margin-top: var(--s-5)">
+          <li><span class="tag">C1</span><b>Independent exponents</b><p>Size, duration and size–duration exponents measured separately, with error bars.</p></li>
+          <li><span class="tag">C2</span><b>The scaling relation</b><p>The three exponents satisfy (α − 1)/(τ − 1) = 1/σνz.</p></li>
+          <li><span class="tag">C3</span><b>Shape collapse</b><p>Average avalanche profiles of different durations collapse onto one shape.</p></li>
+          <li><span class="tag">C4</span><b>A class-specific shape</b><p>That shape is specific to one class. Many unrelated processes give the mean-field parabola.</p></li>
+          <li><span class="tag">C5</span><b>Cutoff scaling</b><p>The cutoff moves with a tuned control parameter or with physical system size, with the predicted exponent.</p></li>
+        </ol>
+        <div class="two" style="margin-top: var(--s-6)">
+          <div class="stack">
+            <h3>Barkhausen noise passes all five</h3>
+            <ul class="small" style="margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); line-height: 1.5">
+              <li><strong>Two bulk classes.</strong> τ = 1.50 ± 0.05 and α = 2.0 ± 0.2 for long-range dipolar samples; τ = 1.27 ± 0.03 and α = 1.5 ± 0.1 for short-range amorphous alloys.</li>
+              <li><strong>Cutoff exponents</strong> measured against the demagnetizing factor: 0.57 ± 0.10 and 0.78 ± 0.10.</li>
+              <li><strong>Class-specific shape.</strong> Skewed pulse shapes that eddy currents explain (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.84.4705">Durin &amp; Zapperi 2000</a>; <a href="https://www.nature.com/articles/nphys1884">Papanikolaou et al. 2011</a>).</li>
+              <li>Fitted shapes separate classes by 1/σνz: 2.0 for infinite-range interactions, 1.79 for the long-range crack-line kernel, 1.56 for local interfaces (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3905775/">Laurson et al. 2013</a>), 1.77(4) for the 3D nonequilibrium random-field Ising model, RFIM (<a href="https://arxiv.org/html/cond-mat/0112133v2">Travesset, White &amp; Dahmen 2002</a>).</li>
+            </ul>
+            <p class="small"><strong>Only departures from mean field, together with a class-specific shape, discriminate between classes.</strong></p>
+          </div>
+          <div class="stack">
+            <h3>The criticality ladder, rungs 0–7</h3>
+            <ol class="ladder">
+              <li><span class="rn">0</span><span>A log–log straight line. Not evidence.</span></li>
+              <li><span class="rn">1</span><span>A statistically validated power law (maximum likelihood, goodness of fit, alternatives).</span></li>
+              <li><span class="rn">2</span><span>Exponent matches a named class; mean-field 3/2 and 2 are non-diagnostic.</span></li>
+              <li><span class="rn">3</span><span>A scaling relation among independently measured exponents.</span></li>
+              <li><span class="rn">4</span><span>Finite-size collapse and shape collapse.</span></li>
+              <li><span class="rn">5</span><span>Susceptibility and correlation length, measured as response to a controlled perturbation.</span></li>
+              <li><span class="rn">6</span><span>Exclusion of imitators: latent-variable, Griffiths and thresholded-noise explanations.</span></li>
+              <li><span class="rn">7</span><span>The transition itself, observed by tuning a control parameter.</span></li>
+            </ol>
+            <p class="small muted">Set by liquid-crystal directed percolation, with 12 exponents and 8 relations (<a href="https://ar5iv.arxiv.org/html/0907.4297">Takeuchi et al. 2009</a>). Summarised from the <i>Power law foundations</i> report.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVALANCHES -->
+  <section class="wrap sec" id="avalanches" aria-labelledby="av-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Neural avalanches</span><p class="note">A neural avalanche is a cascade of activity bounded by silence in a chosen time bin. Its size, duration and shape are the quantities scored here.</p><p class="note">“Criteria met” counts partial passes as halves <span class="mk mk--ih">derived</span>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="av-h">No neural avalanche dataset passes all five crackling tests</h2>
+          <p>Whole-brain larval zebrafish meet about four of the five. Mouse two-photon data meet about three, but only for short avalanches. None of the 18 studies shows a cutoff that diverges as a control parameter is tuned or as physical system size grows.</p>
+        </div>
+        <div class="figs tight" role="list">
+          <div role="listitem"><span class="v">0 of 18</span><span class="k">Studies in the scorecard that meet all five criteria</span></div>
+          <div role="listitem"><span class="v">C5</span><span class="k">Missing everywhere: every collapsed cutoff used electrode, sensor or array count, a subsampling window</span></div>
+          <div role="listitem"><span class="v">≈ 4 of 5</span><span class="k">The best score, whole-brain zebrafish (Ponce-Alvarez et al. 2018)</span></div>
+        </div>
+
+        <h3 class="sub">The per-study scorecard</h3>
+        <div class="controls">
+          <div class="seg" id="av-seg" role="group" aria-label="Filter studies by preparation" data-filter-target="#av-body" data-attr="prep">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="vitro" aria-pressed="false">Cultures and slices</button>
+            <button type="button" data-value="vivo" aria-pressed="false">Animals in vivo</button>
+            <button type="button" data-value="human" aria-pressed="false">Humans</button>
+          </div>
+          <input class="search" id="av-search" type="search" placeholder="Search studies, exponents, rungs" aria-label="Search the avalanche scorecard" data-search-target="#av-table">
+          <span class="count" id="av-count" aria-live="polite"></span>
+        </div>
+        <div class="table-wrap t-xwide">
+          <table class="score" id="av-table">
+            <thead><tr><th>Study</th><th>Preparation</th><th>Reported exponents and signals</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th><th>C5</th><th>Met</th><th>Rung (4A / Found.)</th></tr></thead>
+            <tbody id="av-body"></tbody>
+          </table>
+        </div>
+        <div class="crit-key" aria-hidden="true">
+          <span><span class="cr cr--Y">Yes</span> passes</span>
+          <span><span class="cr cr--P">Part</span> partial</span>
+          <span><span class="cr cr--N">No</span> fails</span>
+          <span><span class="cr">n.t.</span> not tested</span>
+          <span><span class="cr">–</span> not an avalanche test</span>
+        </div>
+        <noscript>
+          <p class="small" style="margin-top: var(--s-3)"><strong>The scorecard is drawn by JavaScript.</strong> Criteria met, then rung (physics / Foundations): Beggs &amp; Plenz 2003, ≈0.5, C lower / 1–2; Petermann 2009, ≈1, C lower / 2; Shew 2009, ≈0.5, C lower / 2; Klaus 2011, ≈1, C / 2–3; Friedman 2012, ≈3, C / 3–4; Shriki 2013, ≈1, C lower / 2; Meisel 2013, ≈0.5, C lower / 2; Scott 2014, ≈1, C / 2; Priesemann 2014, 0 (informative negative); Wilting &amp; Priesemann 2018, not an avalanche test; Ponce-Alvarez 2018, ≈4, C upper edge (B candidate) / 4; Fontenele 2019, ≈3, C / 3–4, partial 7; Ma 2019, ≈1.5, C / 3 plus intervention; Fosque 2021, ≈2, E (tunable) / 3; Morales 2023, not scorable; Capek 2023, ≈2.5–3, C / 3–4; Castro 2024, not scorable; Xu 2024, ≈1.5, C / 3 plus intervention.</p>
+        </noscript>
+        <p class="tcap">Every control-parameter study reports a scalar distance index (κ, σ, DCC), loss of the power law, or a shift toward the ordered side, instead of a cutoff diverging as |p − p<sub>c</sub>|<sup>−1/σ</sup> with collapse across levels. A 2024 preprint on parabolic avalanches under spatial subsampling (<a href="https://www.biorxiv.org/content/10.1101/2024.02.26.582056v1.full">bioRxiv</a>) [title only] and a 2023 human-sleep avalanche study (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10520337/">iScience</a>) [title only] do not change the scorecard as far as the researchers could read.</p>
+
+        <h3 class="sub">Three exponent sets cannot all describe one brain</h3>
+        <div class="prose">
+          <p>The best-characterized datasets disagree by far more than their error bars, and class, not precision, is what separates them. The size–duration exponent is about 1.2–1.3 in rodent spiking (Friedman 2012: 1.3 ± 0.05; Fontenele 2019’s shape-collapse value [unverified], about 1.35 from its verified τ and α [derived]), about 1.85 in zebrafish and about 2 in coarse-grained short avalanches in mouse cortex.</p>
+        </div>
+        <div class="strip" role="figure" aria-label="Size–duration exponent 1/σνz for physics classes and neural datasets on one axis from 0.9 to 2.1" style="margin-top: var(--s-4)">
+          <div class="grp">Physics classes (fitted shapes)</div>
+          <div class="r r--phys"><span class="lab">Infinite-range interactions, mean field <b>2.0</b></span><span class="trk"><span class="pt" style="left: 91.67%"></span></span></div>
+          <div class="r r--phys"><span class="lab">Long-range crack-line kernel <b>1.79</b></span><span class="trk"><span class="pt" style="left: 74.17%"></span></span></div>
+          <div class="r r--phys"><span class="lab">3D nonequilibrium RFIM <b>1.77(4)</b></span><span class="trk"><span class="pt" style="left: 72.5%"></span></span></div>
+          <div class="r r--phys"><span class="lab">Local interfaces <b>1.56</b></span><span class="trk"><span class="pt" style="left: 55%"></span></span></div>
+          <div class="grp">Neural datasets</div>
+          <div class="r"><span class="lab">Mouse two-photon, short avalanches (<a href="https://www.nature.com/articles/s41467-023-37976-x">Capek 2023</a>) <b>≈ 2</b></span><span class="trk"><span class="pt" style="left: 91.67%"></span></span></div>
+          <div class="r"><span class="lab">Whole-brain zebrafish (<a href="https://www.sciencedirect.com/science/article/pii/S089662731830953X">Ponce-Alvarez 2018</a>) <b>≈ 1.85</b></span><span class="trk"><span class="pt" style="left: 79.17%"></span></span></div>
+          <div class="r"><span class="lab">Rodent spiking (<a href="https://link.aps.org/accepted/10.1103/PhysRevLett.108.208102">Friedman 2012</a>; <a href="https://www.biorxiv.org/content/10.1101/454934v1.full">Fontenele 2019</a> [unverified]) <b>1.2–1.3</b></span><span class="trk"><span class="bd" style="left: 25%; width: 8.33%"></span></span></div>
+          <div class="r"><span class="lab">Mouse two-photon, long avalanches (Capek 2023) <b>≈ 1–1.3</b></span><span class="trk"><span class="bd" style="left: 8.33%; width: 25%"></span></span></div>
+          <div class="grp">Rival without a critical point</div>
+          <div class="r r--riv"><span class="lab">Latent-drive mimic, ⟨S⟩|T ∝ T (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006081">Priesemann &amp; Shriki 2018</a>) <b>1</b></span><span class="trk"><span class="pt" style="left: 8.33%"></span></span></div>
+          <div class="r ax" aria-hidden="true"><span class="lab">1/σνz</span><span class="trk"><span class="tick" style="left: 8.33%">1.0</span><span class="tick" style="left: 29.17%">1.25</span><span class="tick" style="left: 50%">1.5</span><span class="tick" style="left: 70.83%">1.75</span><span class="tick" style="left: 91.67%">2.0</span></span></div>
+        </div>
+        <div class="two" style="margin-top: var(--s-5)">
+          <div class="card side">
+            <span class="who">Zebrafish · Ponce-Alvarez et al. 2018</span>
+            <p class="small">τ = 2.01 ± 0.03, α = 3.01 ± 0.11, 1/σνz ≈ 1.85, matched to the 3D RFIM (τ = 2.03 ± 0.03, α = 2.81 ± 0.11, σνz = 0.57 ± 0.09) and explicitly not to directed percolation.</p>
+          </div>
+          <div class="card side">
+            <span class="who">Mouse · Capek et al. 2023</span>
+            <p class="small">χ ≈ 2 with a parabolic shape, read by the authors as a DP-class, mean-field second-order transition. Their subcritical models stay at χ ≈ 1 under any coarse-graining, which they use against self-organized bistability and noise-driven alternatives.</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p><strong>The zebrafish match may involve swept-field exponents.</strong> In the 3D nonequilibrium RFIM the size exponent at the critical field is about 1.6. The value near 2.03 is τ + σβδ for avalanches integrated over the whole hysteresis loop. With 1/σνz ≈ 1.75, the loop-integrated duration exponent is 1 + (2.03 − 1) × 1.75 ≈ 2.8, the quoted α = 2.81 [derived]. The RFIM values are background from Sethna and co-workers [unverified]. If so, the recording pools avalanches from a range of distances to criticality. That fits quasicritical wandering along a Widom line and the finding that scale invariance is intermittent (<a href="https://journals.aps.org/prxlife/abstract/10.1103/PRXLife.2.023008">Castro et al. 2024</a>), and it does not fit a system parked at a critical point. The test: condition the zebrafish avalanches on a state variable and see whether τ falls toward about 1.6 near the most susceptible state.</p>
+          <ul>
+            <li><strong>Barkhausen comparison.</strong> Barkhausen class 2 shares a nearby 1/σνz of about 1.77–1.8, but its τ ≈ 1.27 and α ≈ 1.5 are far from the fish values. “Barkhausen-like” is accurate only for the size–duration exponent.</li>
+            <li><strong>Capek's shape and range.</strong> The mean-field parabola is the least class-specific shape. It discriminates sharply against one rival, latent drive, which gives flat shapes and ⟨S⟩|T ∝ T. The parabola holds only for short, few-generation avalanches; long ones give χ ≈ 1–1.3.</li>
+            <li><strong>Temporal resolution.</strong> Calcium frames at 0.47 s (fish) and 22 ms (mouse) are far coarser than spike timescales, so preprocessing could be setting the apparent class.</li>
+            <li><strong>Subsampling.</strong> Two mean-field DP models, subsampled and binned like experimental data, reproduced the rat-cortex exponents that had seemed to indicate a non-DP class (<a href="https://arxiv.org/abs/2007.13813">Carvalho et al. 2021</a>; venue conflict below).</li>
+          </ul>
+          <p>Three readings remain open: the brain is not one universality class; pipelines set the class; or tissue sits in a spinodal class that nobody has yet fitted to data (see <a href="#theory">Theory</a>).</p>
+        </div>
+
+        <h3 class="sub">Interventions carry the biological weight</h3>
+        <div class="three">
+          <div class="card stack"><span class="eyebrow">Drugs and anesthesia</span><p class="small">Picrotoxin and AP5/DNQX push κ to opposite sides of 1, and dynamic range falls on both sides of its baseline peak (<a href="https://www.jneurosci.org/content/29/49/15595">Shew 2009</a>). Anesthesia removes spatial scale invariance in mouse cortex (<a href="https://www.jneurosci.org/content/34/50/16611">Scott 2014</a>). Heptanol gap-junction block destroys zebrafish scaling.</p></div>
+          <div class="card stack"><span class="eyebrow">Sleep and waking</span><p class="small">In human EEG the branching parameter rises with time awake and recovery sleep restores it (<a href="https://www.jneurosci.org/content/33/44/17363">Meisel 2013</a>). Even the rested value, 1.17 ± 0.03, is above 1. In rats, waking drives DCC up causally and sleep restores it (<a href="https://www.nature.com/articles/s41593-023-01536-9">Xu 2024</a>).</p></div>
+          <div class="card stack"><span class="eyebrow">Monocular deprivation</span><p class="small">DCC more than triples within four hours and returns to baseline by 48 h while excitatory firing is still suppressed; rates are back only by about 84 h. Fewer than 0.5% of more than 400 model parameter combinations reproduced the data (<a href="https://www.sciencedirect.com/science/article/pii/S0896627319307378">Ma 2019</a>).</p></div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>These results show that <strong>some scaling-consistency measure is regulated</strong>. They do not show which transition is involved, or that the regulated state is critical rather than merely scale-invariant. A small DCC tests only one relation, and non-critical surrogates can satisfy it (<a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017</a>). What makes the DCC work persuasive is its dependence on state and deprivation, not its absolute value.</p>
+        </div>
+
+        <h3 class="sub">Every preprocessing step moves the exponents</h3>
+        <div class="two">
+          <div class="stack">
+            <p class="small"><strong>Time bin.</strong> In vivo spike avalanches change with bin width from 0.5 to 128 ms. Only subsampled, strongly driven, slightly subcritical models reproduce that, which led to “a slightly sub-critical regime without a separation of time scales” (<a href="https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2014.00108/full">Priesemann 2014</a>).</p>
+            <p class="small"><strong>Bin chosen to fit a hypothesis.</strong> In human MEG, α ≈ 3/2 was reported at the bin where branching is about 1; power-law fits were accepted in 98% of subjects at 1.67 ms and 89% at 10 ms (<a href="https://www.mrc-cbu.cam.ac.uk/wp-content/uploads/www/sites/3/2013/06/ShrikiEtAl_JN_2013_neural_avalanches_resting_MEG.pdf">Shriki 2013</a>). Choosing the bin by a criticality criterion builds part of the conclusion into the method [derived].</p>
+            <p class="small"><strong>Threshold.</strong> Reported unevenly: MEG held over 2.7–4.2 SD; DCC studies threshold at the 35th percentile of network activity; Capek at μ − 2σ of summed spike density.</p>
+          </div>
+          <div class="stack">
+            <p class="small"><strong>Subsampling.</strong> It changes apparent exponents (<a href="https://arxiv.org/abs/2007.13813">Carvalho et al. 2021</a>), and naive branching-ratio estimators “severely underestimate” m (<a href="https://www.nature.com/articles/s41467-018-04725-4">Wilting &amp; Priesemann 2018</a>). Temporal coarse-graining up to k = 25 recovers χ = 2 in critical models across sampling fractions of 0.01–100% and leaves subcritical models at χ ≈ 1 (Capek 2023). That is the only simulation-backed evidence that coarse-graining reveals the exponent instead of creating it.</p>
+            <p class="small"><strong>Avalanche definition.</strong> Time-binned and causal avalanches can disagree, and scale-free time-binned avalanches arise from neutral dynamics without criticality; telling them apart needs causal information about who triggers whom (<a href="https://arxiv.org/abs/1703.05079">Martinello et al. 2017</a>).</p>
+            <div class="callout callout--warn"><p class="small">A committee-proof avalanche claim reports bin, threshold, sampling fraction and avalanche definition, and <strong>shows exponents along a manipulated variable rather than as a single pair</strong>.</p></div>
+          </div>
+        </div>
+
+        <h3 class="sub">Neuronal avalanches sit at rung C, with zebrafish at its upper edge</h3>
+        <div class="table-wrap t-mid">
+          <table>
+            <thead><tr><th>Placement</th><th>Studies</th><th>What keeps them there</th></tr></thead>
+            <tbody>
+              <tr><td><span class="grade" data-g="C">C</span> upper edge, B candidate (≈4/5)</td><td>Zebrafish (Ponce-Alvarez 2018)</td><td>n = 6 fish; decades not reported; no cutoff-vs-control exponent; 2 Hz calcium frames; possibly loop-integrated rather than at-threshold exponents</td></tr>
+              <tr><td><span class="grade" data-g="C">C</span> middle (≈3/5)</td><td>Capek 2023 (mean-field parabola, short avalanches); Friedman 2012 and Fontenele 2019 (1/σνz ≈ 1.3; Fontenele’s shape-collapse value [unverified], ≈ 1.35 derived from τ and α [derived])</td><td>Exponents that depend on coarse-graining or state; internal tension between shape and exponent</td></tr>
+              <tr><td><span class="grade" data-g="E">E</span> tunable</td><td>Fosque 2021</td><td>Exponents drift with drive along a proposed Widom line</td></tr>
+              <tr><td><span class="grade" data-g="C">C</span> lower, plus a strong control-parameter signal</td><td>Shew 2009, Meisel 2013, Scott 2014, Ma 2019, Xu 2024</td><td>A scalar index moves; no exponent-level class test</td></tr>
+              <tr><td>Foundations rung 1–2</td><td>Single τ ≈ 3/2 reports</td><td>Mean-field values are non-diagnostic</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Their company at rung C is nanopillar plasticity and granular shear. Barkhausen noise, by contrast, has all five criteria, a microscopically explained class and two to four decades.</p>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p><strong>The defensible sentence:</strong> “Neural activity is repeatedly found near, and homeostatically returned toward, a regime with approximate crackling-noise scaling; exponents are pipeline- and state-dependent, and no dataset meets the full physics standard.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEORY -->
+  <section class="wrap sec" id="theory" aria-labelledby="th-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Theory</span><p class="note">Candidate transitions differ in a second observable that is not a slope. That observable is what a decisive experiment would measure.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="th-h">Theory offers at least six transitions, and the in vivo benchmark may be wrong</h2>
+          <p>There is no single “critical point of the brain”. At least five distinct transitions have been proposed, plus one near-critical regime, and theory added a sixth transition in 2025.</p>
+        </div>
+        <div class="table-wrap t-xwide">
+          <table>
+            <thead><tr><th>Candidate transition or model</th><th>Predicted signatures and exponents</th><th>Support so far</th><th>Discriminating test</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Absorbing-state / critical branching (mean-field DP)</strong></td><td>τ = 3/2, α = 2, 1/σνz = 2, parabolic shape; requires quiescence; m = 1; no oscillation at the critical point</td><td>Cultures and slices give τ ≈ 3/2 (<a href="https://doi.org/10.1523/JNEUROSCI.23-35-11167.2003">Beggs &amp; Plenz 2003</a>); short-avalanche parabola in mouse (Capek 2023); non-mean-field in vivo exponents may be subsampled DP (Carvalho 2021)</td><td>Sweep E/I or drive across m = 1 with subsampling-corrected m, plus susceptibility and cutoff scaling</td></tr>
+              <tr><td><strong>DP-like fixed point for absorbing-state (in vitro-like) spiking networks</strong></td><td>Upper critical dimension d<sub>c</sub> = 4; ν* = 1/2 + ε/16 + O(ε²); z* = 2</td><td>Non-perturbative RG of stochastic spiking networks (<a href="https://arxiv.org/html/2301.09600v4">Brinkman 2025</a>)</td><td>Verify that quiescent preparations share DP exponents at matched coarse-graining</td></tr>
+              <tr><td><strong>Spinodal, Yang–Lee-like class for spontaneously active (in vivo-like) networks</strong></td><td>Complex-valued spinodal critical point; φ³ theory with explicitly broken symmetry; d<sub>c</sub> = 6; anomalous dimension δη ≈ −ε/36</td><td>Theory only (Brinkman 2025)</td><td>Fit in vivo exponent sets against DP and Yang–Lee predictions at matched bin, modality and sampling</td></tr>
+              <tr><td><strong>Synchronization / Hopf (edge of synchronization)</strong></td><td>Mean-field-like avalanches that coexist with incipient oscillations; susceptibility peak in the Kuramoto order parameter; Hopf critical slowing; Griffiths broadening on heterogeneous connectomes</td><td>Nested oscillation–avalanche data; higher visual areas closer to the Hopf point (<a href="https://arxiv.org/abs/2310.14791">Harris 2024</a>); Landau–Ginzburg theory (<a href="https://doi.org/10.1073/pnas.1712989115">di Santo 2018</a> [unverified])</td><td>Tune cholinergic tone or anesthetic depth; test whether avalanche scaling peaks at synchronization onset rather than at an absorbing m = 1 point</td></tr>
+              <tr><td><strong>Edge of chaos / instability</strong></td><td>Lyapunov exponent → 0; R → 1; wide, zero-mean covariance distribution; coarse-graining exponents set by the eigenvalue spectrum</td><td>Quasi-universal coarse-graining exponents across mouse regions (<a href="https://www.pnas.org/doi/10.1073/pnas.2208998120">Morales 2023</a>); covariance dispersion in macaque motor cortex (<a href="https://doi.org/10.1073/pnas.1818972116">Dahmen 2019</a> [unverified]); slow electrodynamics near the edge track consciousness (<a href="https://doi.org/10.1073/pnas.2024455119">Toker 2022</a> [unverified]); one extra spike yields about 28 extra spikes in rat barrel cortex (<a href="https://doi.org/10.1038/nature09086">London 2010</a> [unverified])</td><td>Single-spike or optogenetic perturbations measuring divergence of trajectories; test whether R → 1 and avalanche signatures co-vary</td></tr>
+              <tr><td><strong>First-order / bistable (up–down; self-organized bistability)</strong></td><td>Hysteresis; bimodal occupancy; power laws plus king or dragon-king bumps; no diverging correlation length</td><td>Avalanches during up states (<a href="https://doi.org/10.1038/nphys1757">Millman 2010</a> [unverified]); cultures analysed by up/down state (<a href="https://www.frontiersin.org/journals/neural-circuits/articles/10.3389/fncir.2024.1456558/full">Front Neural Circuits 2024</a> [title only])</td><td>Slow bidirectional ramp of drive or neuromodulator to look for hysteresis loops and bumps in the size distribution</td></tr>
+              <tr><td><strong>Reverberating / quasicritical (Widom line; self-organized quasi-criticality)</strong></td><td>m ≈ 0.98; drive-dependent cutoffs; exponents drift along a line while the relation holds; intrinsic timescales of hundreds of ms</td><td>m̂ 0.963–0.998 in rat, cat and macaque (Wilting &amp; Priesemann 2018); drifting culture exponents (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.126.098101">Fosque 2021</a>); lifespan variability (<a href="https://pubmed.ncbi.nlm.nih.gov/36532868">2022</a> [title only])</td><td>Vary sensory or thalamic input h; homeostatic theory predicts m ≈ 1 − h/r*</td></tr>
+              <tr><td><strong>Class-agnostic homeostatic set-point</strong></td><td>DCC small and restored after perturbation; reset by sleep</td><td>Rodent chronic recordings (Ma 2019; Xu 2024)</td><td>Show that the restored state is critical, via a susceptibility peak and finite-size scaling, beyond being scale-invariant</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">None of the edge-of-instability signatures requires power-law avalanches, and avalanche criticality and edge-of-chaos criticality need not co-occur in the same network (<a href="https://doi.org/10.1063/1.4978998">Kanders, Lorimer &amp; Stoop 2017</a> [unverified]).</p>
+
+        <h3 class="sub">A spinodal class for spontaneously active tissue changes the benchmark</h3>
+        <div class="two">
+          <div class="prose">
+            <p>Brinkman applied the non-perturbative renormalization group to stochastic leaky-integrate spiking networks. <strong>Absorbing-state networks</strong>, where activity dies below threshold as in slices and cultures, flow to a DP-like fixed point with d<sub>c</sub> = 4. <strong>Spontaneously active networks, the in vivo case,</strong> flow to a complex-valued spinodal critical point resembling Yang–Lee φ³ theory, with d<sub>c</sub> = 6 (<a href="https://arxiv.org/html/2301.09600v4">Brinkman 2025, PRX Life</a>).</p>
+            <p>Cortex in vivo has no absorbing state. If the result holds, grading in vivo avalanches against mean-field DP (τ = 3/2, α = 2, 1/σνz = 2) tests the wrong hypothesis, and departures from mean field could be measurement effects, a genuinely different class, or a state-dependent mixture.</p>
+          </div>
+          <div class="card stack">
+            <span class="eyebrow">Limits of the model's fit</span>
+            <p class="small">Fitted to the Beggs–Plenz data with an effective dimension of about 3.2–3.4, the model gives τ* ≈ 1.6 ± 0.2 and α* ≈ 1.7 ± 0.2. Brinkman calls this “partially consistent” with the data and inconsistent with some measured exponent ratios, and notes that synaptic disorder and asymmetric connectivity could change the exponents. The implied ratio, (1.7 − 1)/(1.6 − 1) ≈ 1.17, sits close to the rodent value of about 1.2–1.3 and far from 2 [derived]. The match is suggestive and falls short of a class assignment.</p>
+            <p class="small muted">A 2026 critique states that analytic RG confirmation for realistic cortical networks “has generally eluded researchers” (<a href="https://arxiv.org/html/2604.21071">Sipling, Zhang &amp; Di Ventra 2026</a>).</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Tuning is homeostatic and quasi-critical, unlike a sandpile</h3>
+        <div class="prose">
+          <p>Depressing synapses, spike-timing and inhibitory plasticity, activity-dependent growth and glial feedback all hold model networks near a transition (Levina 2007; Girardi-Schappo 2020; Kossio 2018; Virkar 2016; all [unverified]). In every non-conservative neural model the feedback drags the system back and forth around the critical point and reaches it only with infinite timescale separation. The outcome is <strong>self-organized quasi-criticality, distinct from SOC</strong> (Bonachela 2010 [unverified]; <a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a>).</p>
+          <p>With rate homeostasis toward a target rate r* and external input h, a network settles at a branching parameter of about <strong>m ≈ 1 − h/r*</strong> (Zierenberg, Wilting &amp; Priesemann 2018 [unverified formula]). Weak input gives near-critical bursting, as in cultures; strong input gives the reverberating, subcritical state seen in vivo. One plasticity rule therefore reconciles in vitro “criticality” with in vivo subcriticality. Theorists largely agree on this reading of neural “self-organization”.</p>
+        </div>
+
+        <h3 class="sub">Functional optima sit near the transition and move with the task</h3>
+        <div class="two">
+          <div class="card side">
+            <span class="who">For an optimum near criticality</span>
+            <ul>
+              <li>Models put dynamic range at its maximum exactly at branching ratio 1 (<a href="https://doi.org/10.1038/nphys289">Kinouchi &amp; Copelli 2006</a>); others report maxima in information capacity and metastable states [unverified].</li>
+              <li>Experiments move a network across a peak: dynamic range in cultures (Shew 2009), sensory dynamic range in turtle cortex (Gautam 2015 [unverified]).</li>
+              <li>In mouse V1, coarse-graining scaling was more pronounced on successful trials and weakened when reward was removed (<a href="https://arxiv.org/abs/2410.23508">“Criticality at work”, PRX Life 2025</a>).</li>
+            </ul>
+          </div>
+          <div class="card side">
+            <span class="who">For task-dependence</span>
+            <ul>
+              <li>At m ≈ 0.98, small changes in m produce large changes in integration time and sensitivity while keeping a safety margin (Wilting 2018 [unverified]).</li>
+              <li>On neuromorphic hardware, complex memory tasks performed best near criticality and simple tasks further subcritical (Cramer 2020 [unverified]).</li>
+              <li>Sipling and co-workers argue that optima track scale invariance or long-range order, not criticality per se (<a href="https://arxiv.org/html/2604.21071">2026</a>).</li>
+            </ul>
+          </div>
+        </div>
+        <p class="small" style="margin-top: var(--s-4); max-width: var(--measure)">No in vivo study has causally moved cortex across an independently identified transition and shown a behavioural peak there. The defensible statement: <strong>the value of near-criticality lies in tunability, the optimum is near rather than at the transition, and the optimal distance depends on the task.</strong></p>
+
+        <h3 class="sub">Non-critical rivals split into no-point and extended-region families</h3>
+        <div class="two">
+          <div class="card side">
+            <span class="who">Family A · no critical point (a genuine rival)</span>
+            <ul>
+              <li><strong>Latent drive.</strong> Poisson units under a slowly varying rate give τ ≈ 1.5 and α ≈ 2. The mimic fails two crackling tests: ⟨S⟩|T ∝ T gives 1, and shapes are flat (Priesemann &amp; Shriki 2018).</li>
+              <li><strong>Latent variables.</strong> Slow shared inputs produce scaling relations and coarse-graining signatures over broad parameter ranges without fine-tuning (<a href="https://doi.org/10.1103/PhysRevLett.126.118302">Morrell 2021</a>; <a href="https://elifesciences.org/articles/89337">Morrell 2024</a>).</li>
+              <li><strong>Balanced amplification.</strong> τ ≈ 3/2 while net feedback is far from critical (Benayoun 2010 [unverified]); whether this is non-normal instability is debated.</li>
+              <li><strong>Self-sustained irregular networks and independent surrogates</strong> pass the standard tests; two non-critical systems “pass all the tests for criticality” (<a href="https://arxiv.org/abs/2002.08813">Destexhe &amp; Touboul 2021</a>).</li>
+            </ul>
+          </div>
+          <div class="card side">
+            <span class="who">Family B · criticality stretched into a region (a refinement)</span>
+            <ul>
+              <li><strong>Griffiths phases</strong> on hierarchical-modular connectomes, with power-law relaxation and continuously varying exponents (<a href="https://www.nature.com/articles/ncomms3521">Moretti &amp; Muñoz 2013</a>).</li>
+              <li><strong>Quasicriticality along a Widom line</strong> (Williams-García 2014 [unverified]).</li>
+              <li><strong>A broad edge of synchronization</strong> on heterogeneous networks (Buendía and co-workers [unverified]).</li>
+              <li><strong>Neutral dynamics</strong> in the active phase (Martinello 2017).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout callout--warn" style="margin-top: var(--s-5)">
+          <p class="small"><strong>Memory-induced long-range order (MILRO) straddles both families.</strong> Coupling fast activity to slow resources (vesicle pools, ATP transients, Na⁺/K⁺ gradients) gives scale-free statistics throughout an extended phase once the resource timescale τ<sub>D</sub> ≫ 1 (<a href="https://journals.aps.org/pre/abstract/10.1103/d7mp-pk1w">Sipling, Zhang &amp; Di Ventra, PRE</a>). In a resource model the critique cites, power-law avalanches persist over roughly 25 ≲ τ<sub>D</sub> ≲ 82 [as cited]. Two cautions: the Ma et al. model search (fewer than 0.5% of parameter sets fit) points toward fine-tuning within that model family, and whether a MILRO phase gives χ ≈ 2 and parabolic shapes has not, as far as the notes show, been tested.</p>
+        </div>
+
+        <h3 class="sub">Coarse-graining scaling does not by itself imply criticality</h3>
+        <div class="two">
+          <div class="prose">
+            <p>Phenomenological RG coarse-graining of more than 1,000 mouse CA1 neurons gave nontrivial exponents: variance ∝ K<sup>α̃</sup> with α̃ ≈ 1.4, eigenvalue decay μ ≈ 0.71, dynamic exponent z̃ ≈ 0.16, and a free-energy exponent of about 0.87–0.88 (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.123.178103">Meshulam et al. 2019</a>) [unverified values]. Shuffled data returned trivial exponents. Morales and colleagues found them quasi-universal across mouse regions and reproduced them at the edge of instability.</p>
+            <p>Solvable models show that phenomenological RG yields nontrivial exponents set by correlation structure (<a href="https://doi.org/10.1103/PhysRevResearch.2.023144">Nicoletti, Suweis &amp; Maritan 2020</a>), and latent-variable models reproduce the signatures. RG-like scaling implies criticality only with a control parameter that destroys it, a susceptibility peak, and finite-size scaling in physical size.</p>
+          </div>
+          <div class="card stack">
+            <span class="eyebrow">Measurement alone moves the exponents</span>
+            <p class="small">With the dynamics held fixed (<a href="https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2025.1724190/full">Li et al. 2026</a>):</p>
+            <ul class="small" style="margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-1)">
+              <li>α̃ rose from 1.32 to 1.51 as bins grew from 0.01 s to 10 s</li>
+              <li>β̃ fell from 0.84 to 0.71</li>
+              <li>simulated calcium gave α̃ = 1.33, spike counts 1.46</li>
+              <li>μ shifted by 0.15–0.2 even at low noise</li>
+              <li>white noise improved apparent fit quality</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub">The 2025–2026 syntheses read the same bin-width curve in opposite directions</h3>
+        <div class="two">
+          <div class="card side">
+            <span class="who">For · Hengen &amp; Shew, Neuron 2025</span>
+            <blockquote><p>“Is criticality a unified setpoint of brain function?”</p></blockquote>
+            <ul>
+              <li>Meta-analysis of avalanche distributions from 73 studies (2003–2024): 140 distributions in the journal reading, 143 in the preprint.</li>
+              <li>Bins under 10 ms found weak scale invariance; bins over 10 ms found strong. In awake single units, bin size correlates with scale-invariant range at Spearman ρ = 0.89.</li>
+              <li>Early negative spike results reflect overly fine binning; 10–100 ms is the appropriate coarse-graining.</li>
+              <li>Criticality as a homeostatic set-point, with eight testable predictions. Disease tallies: epilepsy 24 (supercritical), schizophrenia 11 (subcritical), Alzheimer's disease 4, autism 7.</li>
+              <li>Concedes that causal “manipulate criticality, measure behaviour” evidence is incomplete and that developmental evidence is mostly in vitro.</li>
+            </ul>
+            <p class="small muted"><a href="https://www.sciencedirect.com/science/article/pii/S0896627325003915">Neuron</a> · <a href="https://www.biorxiv.org/content/10.1101/2024.09.02.610815v1">bioRxiv</a></p>
+          </div>
+          <div class="card side">
+            <span class="who">Against · Sipling, Zhang &amp; Di Ventra, Trends Open 2026</span>
+            <blockquote><p>“A critical assessment of the brain criticality hypothesis”</p></blockquote>
+            <ul>
+              <li>Power laws and the crackling relation are necessary but not sufficient, because any scale-invariant system obeys the relation.</li>
+              <li>The “critical exponents” terminology is therefore misapplied.</li>
+              <li>Exponents depend on bin and threshold, making it “unclear how relevant the precise value of these exponents is”.</li>
+              <li>Scale invariance across wide parameter regimes fits MILRO better than a point; the deprivation recovery is equally compatible with a non-critical memory mechanism.</li>
+              <li>Proposed test: ATP sensors and titrated 2-deoxyglucose to vary τ<sub>D</sub>, checking whether the power laws turn exponential.</li>
+            </ul>
+            <p class="small muted"><a href="https://www.sciencedirect.com/science/article/pii/S3117347026000374">Trends Open</a> (page returned 403) · <a href="https://arxiv.org/html/2604.21071">arXiv v3, 29 May 2026</a>, the version read</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>Hengen and Shew read a monotone rise of scale-invariant range with bin width as criticality revealed by adequate coarse-graining. Three results read the same pattern as a signature of drive or measurement: Priesemann and Shriki list “distributions change markedly with bin size” as a hallmark of the latent-drive mimic; Priesemann 2014 reproduces the in vivo bin dependence only with a driven, subsampled, subcritical model; Li 2026 shows coarse-graining exponents drift with bin width at fixed dynamics. <strong>A correlation of 0.89 between bin and scale-invariant range is what both hypotheses predict</strong> [derived]. The curve cannot decide between them.</p>
+          <p>Three model-based checks would: test whether exponents become bin-invariant once ΔT is rescaled by the mean inter-event interval, as Beggs and Plenz proposed; test whether coarse-graining recovers known exponents in critical simulations and fails to create them in matched latent-drive, subcritical and MILRO simulations (Capek did the second half only for subcritical branching); and test whether 1/σνz ≈ 2 and a peaked shape survive the chosen bin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APERIODIC -->
+  <section class="wrap sec" id="aperiodic" aria-labelledby="ap-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Aperiodic exponent</span><p class="note">The aperiodic component of EEG, MEG, ECoG and LFP spectra, P(f) ∝ 1/f<sup>χ</sup>, is the most widely used “1/f” quantity in human neuroscience. It is a knee plus a tail, which is two regimes.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="ap-h">The aperiodic exponent reads kinetics and arousal, not a general E/I ratio</h2>
+          <p><strong>Robust core:</strong> χ is a moderately reliable spectral feature. It steepens with GABA<sub>A</sub> potentiation, sleep and lower arousal, and flattens with adult aging. <strong>Contested superstructure:</strong> the readings “χ = E/I ratio”, “χ = neural noise”, “χ = criticality” and “χ as a disorder biomarker”.</p>
+        </div>
+
+        <h3 class="sub" style="margin-top: 0">Fit range alone moves a true exponent of 2 down to 0.70</h3>
+        <div class="two">
+          <div class="stack">
+            <div class="strip" role="figure" aria-label="Fitted spectral exponent for a simulated true exponent of 2 at four fit ranges">
+              <div class="r"><span class="lab">Fit 1–10 Hz <b>1.97</b></span><span class="trk"><span class="bar" style="width: 89.5%"></span><span class="truth" style="left: 90.9%"></span></span></div>
+              <div class="r"><span class="lab">Fit 1–50 Hz <b>1.64</b></span><span class="trk"><span class="bar" style="width: 74.5%"></span><span class="truth" style="left: 90.9%"></span></span></div>
+              <div class="r"><span class="lab">Fit 1–100 Hz <b>1.17</b></span><span class="trk"><span class="bar" style="width: 53.2%"></span><span class="truth" style="left: 90.9%"></span></span></div>
+              <div class="r"><span class="lab">Fit 1–200 Hz <b>0.70</b></span><span class="trk"><span class="bar" style="width: 31.8%"></span><span class="truth" style="left: 90.9%"></span></span></div>
+              <div class="r ax" aria-hidden="true"><span class="lab">fitted β; vertical line = true 2</span><span class="trk"><span class="tick" style="left: 0%; transform: none">0</span><span class="tick" style="left: 45.45%">1</span><span class="tick" style="left: 90.9%">2</span></span></div>
+            </div>
+            <p class="small muted">A simulated spectrum with β = 2 plus a realistic high-frequency plateau from EMG or amplifier noise (<a href="https://link.springer.com/article/10.1007/s12021-022-09581-8">Gerster et al. 2022</a>). The last value is a 65% underestimate [derived].</p>
+          </div>
+          <div class="prose small">
+            <p>The exponent is a property of the fit as well as of the spectrum. The same study found that oscillations straddling a fit border bias the estimate by about ±18%, and that overlapping harmonics cannot be disentangled on one spectrum. A fixed-mode fit spanning a knee returns a weighted average of two regimes, so <strong>a change in timescale can masquerade as a change in exponent</strong> [derived].</p>
+            <p>A 2025 review of 143 clinical reports found <strong>56 distinct fit ranges</strong>; the most common, 1–40 Hz, was used in only 8%, and 17% stated no clear range. Only 23% of diagnostic comparisons reported the exponent values themselves, and 27% gave standardized effect sizes (<a href="https://www.medrxiv.org/content/10.1101/2024.10.14.24314925v2">Donoghue 2025</a>; <a href="https://onlinelibrary.wiley.com/doi/10.1111/ejn.70255">EJN</a>).</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Reliability is adequate for groups and marginal for individuals</h3>
+        <div class="two">
+          <div class="prose small">
+            <p><strong>Short-term.</strong> In 49 young adults, exponent ICC 0.64–0.73 and offset ICC 0.81–0.85 over 90 minutes and 30 days (<a href="https://academic.oup.com/cercor/article/34/1/bhad482/7473337">McKeown 2024</a>).</p>
+            <p><strong>Five years.</strong> In 208 adults aged 20–70, all parameters had ICCs of 0.51–0.88. The same paper cites earlier work giving an exponent ICC of <strong>0.28 in typically developing children</strong> over about six days, against 0.70 in autistic children (<a href="https://academic.oup.com/cercor/article/36/7/bhag113/8758581">Politanskaia 2026</a>).</p>
+            <p>An ICC near 0.7 means roughly 30% of between-person variance is specific to the occasion or the measurement [derived].</p>
+          </div>
+          <div>
+            <div class="table-wrap t-narrow">
+              <table>
+                <thead><tr><th>Method (resting slope)</th><th class="n">Odd–even ρ</th></tr></thead>
+                <tbody>
+                  <tr><td>Full regression, or fooof with 0 peaks</td><td class="n">≈0.93</td></tr>
+                  <tr><td>Censored regression (6–16 Hz excluded)</td><td class="n">0.91</td></tr>
+                  <tr><td>fooof with 1 peak</td><td class="n">0.85</td></tr>
+                  <tr><td>fooof with 3 peaks</td><td class="n">0.80</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tcap">Simpler is better (<a href="https://onlinelibrary.wiley.com/doi/10.1111/psyp.70272">Kałamała 2026</a>). Slope needed about 30–40 trials for ρ &gt; 0.90 and the intercept about 60. IRASA was not tested.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Synaptic kinetics is the one mechanism that passed a dose–response test</h3>
+        <div class="prose">
+          <p>Uncorrelated activity from about 16 billion neurons would give only about 10⁻² µV² at the scalp, while observed EEG is 50–200 µV², about four orders of magnitude more. Scalp EEG therefore requires weakly correlated dipoles, which a subcritical branching network with m = 0.98 supplies; near-critical correlations are needed for EEG amplitude but do not set χ (<a href="https://www.nature.com/articles/s41467-024-45922-8">Brake et al. 2024</a>).</p>
+          <p>In 14 participants, <strong>propofol lengthened the fitted inhibitory decay constant from 16.7 ± 1.4 ms to 43.2 ± 4.6 ms before loss of consciousness</strong> (p ≈ 10⁻⁴), with a dose–response matching in vitro GABA<sub>A</sub> kinetics from four independent studies. It is the clearest parameter-manipulation test of any generative account, the analogue of the one solid-state 1/f mechanism confirmed by a parameter sweep. Filtering, dendritic integration, up–down transitions and nested cross-frequency structure each explain some features [unverified]; the originating lab's 2026 review lists postsynaptic currents as the dominant source, with “many neural origins” (<a href="https://www.nature.com/articles/s41562-026-02503-7">Preston, Smith &amp; Voytek 2026</a>).</p>
+        </div>
+
+        <h3 class="sub">The E/I reading holds in one direction only</h3>
+        <div class="prose small">
+          <p>The original claim: a larger inhibitory share steepens the 30–50 Hz slope (Gao, Peterson &amp; Voytek 2017 [unverified details]). Supportive tests nearly all increase inhibition or lower arousal: propofol and xenon but not ketamine [unverified], wake to NREM to REM [unverified], attention [unverified], developing mouse prefrontal cortex (<a href="https://elifesciences.org/articles/78811">Chini 2022, eLife</a>), and dopaminergic medication in Parkinson's disease [unverified]. The bidirectional test in freely behaving mice fails:</p>
+        </div>
+        <div class="table-wrap t-mid" style="margin-top: var(--s-4)">
+          <table>
+            <thead><tr><th>Manipulation</th><th class="n">n</th><th>Effect on χ</th><th>Matches the E/I prediction?</th></tr></thead>
+            <tbody>
+              <tr><td>Pentobarbital</td><td class="n">6</td><td>Steepened (p = 0.0076)</td><td><span class="cr cr--Y">Yes</span></td></tr>
+              <tr><td>Diazepam</td><td class="n">5</td><td>Steepened (p = 0.036)</td><td><span class="cr cr--Y">Yes</span></td></tr>
+              <tr><td>Allopregnanolone</td><td class="n">5</td><td>Steepened (p = 0.041)</td><td><span class="cr cr--Y">Yes</span></td></tr>
+              <tr><td>Picrotoxin</td><td class="n">3</td><td>Raised during drug-induced sedation; no change in wake</td><td><span class="cr cr--N">No</span></td></tr>
+              <tr><td>Ketamine 10 mg/kg</td><td class="n">15</td><td>No change (p = 0.90)</td><td><span class="cr cr--N">No</span></td></tr>
+              <tr><td>PV-interneuron silencing (hM4D)</td><td class="n">4</td><td>Steepened (p = 0.044)</td><td><span class="cr cr--N">No</span> opposite</td></tr>
+              <tr><td>PV-interneuron activation (hM3D)</td><td class="n">6</td><td>No effect</td><td><span class="cr cr--N">No</span></td></tr>
+              <tr><td>Sleep</td><td class="n">–</td><td>Steepened, like inhibitory drugs</td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">The authors conclude the exponent “does not yield a reliable marker of E/I state” (<a href="https://journals.physiology.org/doi/full/10.1152/jn.00445.2023">Salvatore et al. 2024</a>; <a href="https://www.biorxiv.org/content/10.1101/2023.09.21.558828v1.full">bioRxiv</a>; author order to be checked).</p>
+        <div class="two" style="margin-top: var(--s-5)">
+          <div class="card side">
+            <span class="who">Why the mapping fails</span>
+            <p class="small">In detailed neurons the E:I-to-slope mapping is nonlinear and parameter-dependent. At low leak conductance, neurons approach the GABA<sub>A</sub> reversal potential and the predicted direction reverses. Changing inhibitory kinetics rescales the spectrum with no change in E:I (Brake 2024).</p>
+          </div>
+          <div class="card side">
+            <span class="who">Vigilance confounds everything</span>
+            <p class="small">In the PRISM cohort (n = 160: controls, Alzheimer's disease, schizophrenia), the diagnostic effect of χ was null without vigilance labels (F(2,154) = 1.54, p = 0.22) and appeared only once vigilance was included. Female χ was lower than male by 0.15–0.70 (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0301406">Østergaard 2024</a>).</p>
+          </div>
+        </div>
+        <p class="small" style="margin-top: var(--s-4); max-width: var(--measure)"><strong>The fair summary.</strong> “Steeper under GABA<sub>A</sub> potentiation, sleep and reduced arousal” is robust, plausibly through slower inhibitory kinetics. “χ reads out E/I bidirectionally” is not supported. Even so, 57% of clinical reports invoke E/I.</p>
+
+        <h3 class="sub">Clinical associations split 35/31/30</h3>
+        <div class="split" role="img" aria-label="Of diagnostic comparisons, 35% found the exponent increased, 31% decreased and 30% no difference">
+          <span class="up" style="width: 35%">35% up</span><span class="down" style="width: 31%">31% down</span><span class="nil" style="width: 30%">30% none</span><span class="rest" style="width: 4%"></span>
+        </div>
+        <p class="tcap">143 reports, 35 disorders, 8,892 patients, median group n = 34 (Donoghue 2025). The three shares sum to 96%; the report does not describe the rest. This is a vote count, and no pooled effect size exists.</p>
+        <div class="two" style="margin-top: var(--s-4)">
+          <div class="prose small">
+            <p><strong>Consistent</strong>, from strong state-like physiology: epilepsy (22 reports, χ larger pre-ictally, ictally and in onset zones); disorders of consciousness (7 reports, χ larger, lower χ predicts recovery); Parkinson's disease (25 reports, 8 of 10 diagnostic comparisons increased).</p>
+            <p><strong>Inconsistent</strong>, from trait categories: ADHD 8 lower, 3 higher, 2 null; autism 3 lower, 1 higher, 5 null; Alzheimer's disease 4 null, 2 lower, 2 higher; schizophrenia 2 higher, 2 lower, 2 null; depression inconsistent.</p>
+          </div>
+          <div class="prose small">
+            <p><strong>Aging</strong> is the most robust non-clinical association: smaller exponent and offset in 92 older against 85 young adults (<a href="https://research.sahmri.org.au/en/publications/do-age-related-differences-in-aperiodic-neural-activity-explain-d/">Merkin 2023</a>); about −0.003 exponent units per year in 532 recordings aged 8–92 (<a href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2025.1540040/full">Leroy 2025</a>).</p>
+            <p><strong>Development is non-monotonic.</strong> In 592 infants aged 2–44 months the slope steepens over the first year, the opposite of later flattening (<a href="https://www.nature.com/articles/s41467-024-50204-4">Wilkinson 2024</a>).</p>
+            <p><strong>χ is not a Hurst exponent.</strong> β = 2H − 1 (fGn) and β = 2H + 1 (fBm) assume Gaussian self-affine processes; EEG χ ≈ 1–2 sits at their boundary, knees and peaks break the assumptions, and phase-randomized surrogates preserve χ exactly (<a href="https://arxiv.org/abs/1508.02204">Kiyono 2015</a>).</p>
+          </div>
+        </div>
+
+        <h3 class="sub">What χ indexes, claim by claim</h3>
+        <div class="table-wrap t-wide">
+          <table>
+            <thead><tr><th>Claim: “χ indexes…”</th><th>Supporting evidence</th><th>Contrary or complicating evidence</th><th>Status, Sept 2026</th></tr></thead>
+            <tbody>
+              <tr><td>Synaptic current kinetics (τ<sub>E</sub>, τ<sub>I</sub>)</td><td>Propofol τ<sub>I</sub> 16.7 → 43.2 ms, dose–response matching in vitro GABA<sub>A</sub> kinetics, n = 14 (Brake 2024)</td><td>Not yet replicated in humans by another group</td><td><span class="chip chip--stat" style="white-space: normal">Well supported mechanistically</span></td></tr>
+              <tr><td>Bidirectional E/I balance</td><td>Model plus propofol (Gao 2017 [unverified]); GABA<sub>A</sub> PAMs in mice; STN dopamine (Wiest 2023 [unverified]); developmental inhibition (Chini 2022)</td><td>Ketamine null; PV silencing steepens; picrotoxin in the wrong direction (Salvatore 2024); nonlinear mapping that can reverse (Brake 2024)</td><td><span class="chip chip--warn" style="white-space: normal">Contested; unidirectional at best</span></td></tr>
+              <tr><td>Arousal / consciousness</td><td>Sleep stages and anesthesia (Lendner 2020 [unverified]; Colombo 2019 [unverified]); vigilance effects in mice and humans (Østergaard 2024)</td><td>Specificity against kinetics unclear</td><td><span class="chip chip--stat" style="white-space: normal">Robust association and a major confound</span></td></tr>
+              <tr><td>Adult aging</td><td>Merkin 2023; Leroy 2025; five-year longitudinal data (Politanskaia 2026)</td><td>Effect size depends on method (Kałamała 2026); the “neural noise” mechanism is unproven</td><td><span class="chip chip--stat" style="white-space: normal">Robust association; interpretation open</span></td></tr>
+              <tr><td>Development</td><td>Infant steepening, n = 592 (Wilkinson 2024); childhood flattening (<a href="https://www.sciencedirect.com/science/article/pii/S1878929322000202">Hill 2022</a> [unverified details])</td><td>Non-monotonic; child test–retest ICC 0.28</td><td><span class="chip chip--stat" style="white-space: normal">Robust descriptively</span></td></tr>
+              <tr><td>Epilepsy, disorders of consciousness, Parkinson's disease</td><td>Most consistent clinical directions (Donoghue 2025)</td><td>Heterogeneous methods; few effect sizes</td><td><span class="chip" style="white-space: normal">Promising</span></td></tr>
+              <tr><td>ADHD, autism, schizophrenia, Alzheimer's disease, depression</td><td>Scattered positive reports</td><td>35/31/30 split overall; vigilance-dependent nulls</td><td><span class="chip chip--warn" style="white-space: normal">Inconsistent</span></td></tr>
+              <tr><td>Timescale (knee)</td><td>Knee τ follows the cortical hierarchy and task in iEEG (Gao 2020 [unverified])</td><td>Needs knee-mode fits and good SNR</td><td><span class="chip chip--stat" style="white-space: normal">Supported in iEEG</span></td></tr>
+              <tr><td>Criticality</td><td>m = 0.98 correlations needed for EEG amplitude (Brake 2024)</td><td>1/f from filtering, superposition and up–down states; phase randomization preserves χ</td><td><span class="chip chip--bad" style="white-space: normal">Not identifiable from χ</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">On the benchmark ladder the aperiodic χ is <span class="grade" data-g="D">D</span> as an effective slope; the kinetic account is B-like for τ<sub>I</sub>.</p>
+
+        <details class="more">
+          <summary>Reporting checklist for an aperiodic-exponent claim <span>· 11 requirements</span></summary>
+          <div class="table-wrap t-wide" style="border-top: 0">
+            <table>
+              <thead><tr><th class="n">#</th><th>Requirement</th><th>Pitfall addressed (source)</th></tr></thead>
+              <tbody>
+                <tr><td class="n">1</td><td>Pre-register fixed vs knee mode and the fit range. Inspect grand-average log–log spectra for knees. For iEEG/LFP, or EEG ranges below about 2 Hz or above about 40 Hz, fit knee mode or report f<sub>k</sub> and τ</td><td>Knees turn timescale changes into exponent changes (Gerster 2022)</td></tr>
+                <tr><td class="n">2</td><td>Keep border peaks out of the range and set the upper bound below the noise/EMG plateau. Report at least two ranges (e.g., 1–40 vs 3–30 Hz, plus 30–45 Hz)</td><td>β = 2 estimated at 1.97 to 0.70 depending on range; border peaks bias by about ±18% (Gerster 2022)</td></tr>
+                <tr><td class="n">3</td><td>Report PSD method (Welch window and overlap or multitaper), frequency resolution, epoch count and referencing. Use at least 40 clean epochs for slope and 60 for offset</td><td>Trial requirements (Kałamała 2026)</td></tr>
+                <tr><td class="n">4</td><td>Report every peak setting. Prefer a fixed small number of peaks or censored regression for between-subject inference. Pre-specify fit-quality exclusions (e.g., R² &gt; 0.90)</td><td>Multi-peak fits lower internal consistency (Kałamała 2026; McKeown 2024)</td></tr>
+                <tr><td class="n">5</td><td>Report raw exponent and offset values with sign convention, plus standardized effect sizes with CIs</td><td>Only 23% and 27% of clinical reports do (Donoghue 2025)</td></tr>
+                <tr><td class="n">6</td><td>Report split-half and, where possible, test–retest reliability for the actual pipeline</td><td>ICC 0.51–0.88 over five years; 0.28 in children over six days (Politanskaia 2026)</td></tr>
+                <tr><td class="n">7</td><td>Control vigilance (staging, drowsiness, pupil, lapses), age, sex, medication, EMG, montage, and eyes open vs closed</td><td>A diagnostic effect vanished without vigilance labels (Østergaard 2024)</td></tr>
+                <tr><td class="n">8</td><td>Show that key effects survive specparam fixed and knee modes, IRASA and censored regression</td><td>Method-dependent effect sizes (Kałamała 2026)</td></tr>
+                <tr><td class="n">9</td><td>Report aperiodic-adjusted band power, never band ratios alone. Justify additive vs divisive detrending when drugs change kinetics</td><td>Band ratios conflate χ (Donoghue 2020 [unverified]); kinetics rescale spectra (Brake 2024)</td></tr>
+                <tr><td class="n">10</td><td>Run surrogates before any dynamical claim. Mechanism claims need dose–response, kinetics-vs-density manipulations or model inversion</td><td>Phase randomization preserves χ</td></tr>
+                <tr><td class="n">11</td><td>Write “aperiodic exponent (steeper/flatter)”. Invoke E/I only with converging manipulation evidence, and cite the one-directional pharmacology</td><td>Salvatore 2024; Preston 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPIKES -->
+  <section class="wrap sec" id="spikes" aria-labelledby="sp-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Spikes and populations</span><p class="note">Two quantities come closest to genuine power laws: population covariance spectra and slow correlations in oscillation envelopes. Both hold over about two decades.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="sp-h">Spikes are log-normal across cells and multi-exponential in time</h2>
+          <p>The rest of the single-neuron and population claims separate into log-normal heterogeneity across neurons and characteristic, hierarchically ordered timescales within neurons.</p>
+        </div>
+        <div class="prose">
+          <h3 style="margin-top: 0">Firing rates are log-normal, and a generic mechanism explains the skew</h3>
+          <p>Cell-attached recordings in unanesthetized rat auditory cortex gave approximately log-normal rates (Hromádka, DeWeese &amp; Zador 2008 [unverified details]). Silicon-probe recordings in hippocampus and entorhinal cortex found rates, burst propensity and synchrony all log-normal, spanning about four orders of magnitude, with each neuron's rate correlated across running, REM and slow-wave sleep (Mizuseki &amp; Buzsáki 2013 [unverified details]). In balanced networks the mean input is roughly Gaussian, and an expansive input–output function maps it into a skewed, near-log-normal rate distribution, so heavy tails need neither log-normal weights nor criticality (Roxin et al. 2011 [unverified]).</p>
+          <p>Extracellular recordings over-sample active neurons, and finite sessions censor the slowest: a 0.01 Hz neuron fires only about 36 spikes per hour [derived]. <strong>No Clauset-style likelihood-ratio comparison of rate distributions on large Neuropixels datasets was found.</strong> Committee-proof wording: “right-skewed, well described by a log-normal over about two to four decades”, with no power-law exponent quoted.</p>
+          <h3>Fractal spike trains are strongest in the periphery</h3>
+          <p>In the auditory nerve the count Fano factor grows as a power of counting time beyond roughly 0.1–1 s, ruling out renewal models (Teich 1989 [unverified]). In cat retinal ganglion and LGN cells, shuffling the interspike intervals removes the long-time growth, so the scaling comes from correlations between intervals (Teich et al. 1997 [unverified]). In cortex, juxtacellular recordings gave <strong>power-law-like ISI tails in 46 of 64 neurons, with exponents from 1.37 to 4.08</strong>, fitted by log–log regression over about one decade (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1002461">Tsubo, Isomura &amp; Fukai 2012</a>). A range of 1.4–4.1 argues against universality, and a mixture of exponential tails over a broad rate distribution produces exactly this pattern [derived]. A sum of a few Ornstein–Uhlenbeck processes with timescales from 0.1 to 100 s mimics a power law over two to three decades, the objection <a href="https://npg.copernicus.org/articles/11/495/2004/">Maraun, Rust &amp; Timmer 2004</a> raised against DFA [derived].</p>
+          <h3>Envelope LRTC is the most replicated scale-free EEG finding, over about two decades</h3>
+          <p>In ten subjects with 20-minute MEG and EEG, alpha and beta amplitude envelopes gave <strong>DFA exponents of 0.68–0.73 over about 5–300 s</strong>, 1.8 decades, against about 0.5 for shuffled controls (<a href="https://www.jneurosci.org/content/21/4/1370">Linkenkaer-Hansen et al. 2001</a>). Heritability of about 60%, a rise through adolescence and reductions in depression and early Alzheimer's disease are reported [unverified]; a stricter validation found LRTC <strong>not universal across channels and subjects</strong> (<a href="https://www.sciencedirect.com/science/article/abs/pii/S1388245710002671">Berthouze, James &amp; Farmer 2010</a>). Filters impose short-scale correlations, the upper bound should stay below about 10% of the record (so a 5-minute EEG allows roughly one decade [derived]), and few studies compare ARFIMA with ARMA. Wording: “LRTC exceeding shuffled surrogates over about 1.5–2 decades”, never “power-law memory”. The model-bound fE/I index derived from it (<a href="https://www.nature.com/articles/s41598-020-65500-4">Bruining 2020</a>) is validated mainly within its own model family and by one GABA-A agonist.</p>
+          <h3>Timescales form a hierarchy of exponentials, and population spectra are the cleanest power laws</h3>
+          <p>About 7,600 neurons from 26 monkeys, fitted with R(kΔ) = A[exp(−kΔ/τ) + B], gave τ rising from 64–77 ms in MT to 257–340 ms in ACC (<a href="https://www.nature.com/articles/nn.3862">Murray et al. 2014</a>), a hierarchy largely conserved across 17,458 neurons in mice, macaques and humans (<a href="https://www.jneurosci.org/content/45/19/e2155242025">Zeisler 2025</a>). Bayesian model selection prefers two timescales in V4, about 8 and 70 ms (<a href="https://www.nature.com/articles/s43588-022-00214-3">Zeraati 2022</a>). <strong>Over lags up to about 1 s, single-neuron autocorrelation is multi-exponential with a crossover.</strong></p>
+          <p>The stimulus-evoked covariance eigenspectrum in mouse V1 decays as λ<sub>n</sub> ∝ n<sup>−α</sup> with α ≈ 1.04 over about two decades of rank, just above the bound α &gt; 1 + 2/d that a smooth code must satisfy (<a href="https://doi.org/10.1038/s41586-019-1346-5">Stringer et al. 2019</a> [unverified values]). Imaging up to 970,546 neurons, reliable dimensionality grew as an unbounded, sublinear power law of neuron number, magnitude 0.67 ± 0.04, with sign and meaning still to check (<a href="https://www.cell.com/neuron/fulltext/S0896-6273(24)00121-1">Manley 2024</a>). These rest on cross-validated estimators, shuffle controls and, in Stringer's case, a bound derived before the fit.</p>
+        </div>
+        <h3 class="sub">Spiking and envelope statistics</h3>
+        <div class="table-wrap t-xwide">
+          <table>
+            <thead><tr><th>Quantity</th><th>Best-supported form</th><th>Parameters</th><th>Range</th><th>Controls</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Firing rates across neurons (Mizuseki &amp; Buzsáki 2013)</td><td>Log-normal (descriptive)</td><td>σ(log rate) not verified</td><td class="n">2–4 decades</td><td>Rarely a formal likelihood-ratio test; sampling bias</td><td>Robust as “skewed”; the exact form is weakly discriminated</td></tr>
+              <tr><td>Peripheral spike counts (Teich 1997)</td><td>Fractal-rate point process</td><td>α ≈ 0.3–1 (Fano) [unverified]</td><td class="n">2–3 decades of T</td><td>ISI shuffle; multiple estimators</td><td>Well supported (periphery)</td></tr>
+              <tr><td>Cortical ISI tails (Tsubo 2012)</td><td>Power-law-like in 72%, heterogeneous</td><td>1.37–4.08</td><td class="n">≈1 decade</td><td>Log–log regression only</td><td>Suggestive; not universal</td></tr>
+              <tr><td>Trial-to-trial Fano factor (Goris 2014)</td><td>Gain-modulated Poisson</td><td>–</td><td>Short windows</td><td>Model partitioning</td><td>Robust phenomenon; not evidence of fractality</td></tr>
+              <tr><td>Envelope DFA (Linkenkaer-Hansen 2001)</td><td>α &gt; 0.5; power law vs multi-exponential not discriminated</td><td>0.68–0.73</td><td class="n">≈1.8 decades</td><td>Shuffle yes; model comparison rarely</td><td>Robust LRTC; “power law” contested</td></tr>
+              <tr><td>fE/I (Bruining 2020)</td><td>Model-derived index</td><td>≈1 in controls</td><td>–</td><td>CROS model; one drug</td><td>Promising; limited independent validation</td></tr>
+              <tr><td>Single-neuron timescales (Murray 2014; Zeraati 2022)</td><td>Exponential plus offset; two timescales preferred</td><td>MT 64–77 → ACC 257–340 ms</td><td>Lags ≤ 1 s</td><td>Bayes-factor model selection</td><td>Robust hierarchy; not scale-free</td></tr>
+              <tr><td>V1 eigenspectrum (Stringer 2019)</td><td>Power law</td><td>α ≈ 1.04 [unverified]; bound α &gt; 1 + 2/d</td><td class="n">≈2 decades of rank</td><td>Cross-validated PCA; low-dimensional stimulus control</td><td>Replicated; estimator caveats</td></tr>
+              <tr><td>Dimensionality vs N (Manley 2024)</td><td>Sublinear power law</td><td>Magnitude 0.67 ± 0.04 (sign and meaning to verify)</td><td class="n">≈3 decades of N</td><td>SVCA reliability threshold</td><td>New; single lab</td></tr>
+              <tr><td>Coarse-grained activity (Meshulam 2019)</td><td>Nontrivial scaling</td><td>α̃ ≈ 1.4, μ ≈ 0.71, z̃ ≈ 0.16 [unverified]</td><td class="n">1.5–2 decades of K</td><td>Shuffle gives trivial values</td><td>Empirically robust; measurement-sensitive; interpretation contested</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEHAVIOUR -->
+  <section class="wrap sec" id="behaviour" aria-labelledby="bh-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Behaviour</span><p class="note">Each claim is labelled by the level at which it was measured: item, trial, individual or population. The level often decides the form.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="bh-h">Behavioural power laws mostly survive as population aggregates</h2>
+          <p>Practice, forgetting and mobility, and probably sleep–wake bouts, follow power laws mainly when heterogeneous individuals, items or modes are pooled.</p>
+        </div>
+        <div class="prose">
+          <h3 style="margin-top: 0">Psychophysical exponents depend on procedure</h3>
+          <p>Stevens' power law ψ = kφ<sup>n</sup> comes with textbook exponents from about 0.33 for brightness to about 3.5 for electric shock, taken from Stevens' tables [unverified]. The exponent shifts with stimulus range, modulus, spacing and number usage (Poulton 1968 [unverified]). Teghtsoonian's range hypothesis explains the catalogue: observers map every modality onto a response range of about 1.5 log units, so wide-range senses get small exponents (Teghtsoonian 1971 [unverified]). Excitable network models give a Stevens-type exponent of 1 when subcritical and <strong>0.5 at criticality</strong> (<a href="https://doi.org/10.1038/nphys289">Kinouchi &amp; Copelli 2006</a>). The model yields one exponent while the catalogue spans a factor of about ten, so <strong>criticality can explain wide dynamic range but not the catalogue</strong> [derived].</p>
+          <h3>Practice and forgetting follow exponentials per person and power laws in averages</h3>
+          <p>In most individual learning series an exponential fits better, and averaging exponentials with different rates produces a power-like group curve (<a href="https://doi.org/10.3758/BF03212979">Heathcote, Brown &amp; Mewhort 2000</a>); hierarchical Bayesian analysis agrees (Evans 2018 [content unverified]). Forgetting is less settled: power functions win in group data, averaging can produce that, individuals may still favour power functions, and across 210 datasets several two-parameter functions tie [unverified]. A 70-hour single-subject Ebbinghaus replication favoured summed-exponential and Memory Chain models by a modest ΔAIC ≈ 1.5, with a recall jump at 24 h attributed to sleep (<a href="https://doi.org/10.1371/journal.pone.0120644">Murre &amp; Dros 2015</a>).</p>
+          <h3>Reaction-time tails disagree by a factor of about four</h3>
+          <p>A log-normal body with a power-law tail gave mean tail exponents of <strong>8.21 (SD 1.24)</strong> in 20 participants and <strong>6.60 (SD 2.02)</strong> in 30, partly fitted by eye (<a href="https://doi.org/10.1037/a0014849">Holden, Van Orden &amp; Turvey 2009</a>). A pooled analysis of very large datasets claims <strong>exactly 2</strong> (<a href="https://arxiv.org/abs/0908.3432">Moscoso del Prado Martín</a>; peer-review status not identified). For 1/f in RT series, ARMA often fits as well as ARFIMA (<a href="https://doi.org/10.3758/BF03196615">Wagenmakers 2004</a>), and a Metropolis-coupled MCMC sampler reproduces both heavy-tailed response jumps and 1/f where random-walk Metropolis and Hamiltonian samplers do not (<a href="https://doi.org/10.1371/journal.pcbi.1010312">Zhu et al. 2022</a>).</p>
+          <h3>Human Lévy claims fail modern standards, and mobility is a mixture</h3>
+          <p>The Ju/'hoansi Lévy analysis rests on <strong>37 moves by one kin group</strong>, fitted by histogram regression (<a href="https://doi.org/10.1007/s10745-006-9083-4">Brown, Liebovitch &amp; Glendon 2007</a>); about 40% of Hadza foraging bouts fit a truncated Lévy walk (N [unverified]). Semantic-fluency “foraging” is reproduced by a random walk on a semantic network [unverified]. Maximum-likelihood fitting overturned most binned-regression Lévy claims in animals [unverified], and the T-cell Lévy walk did not survive data cleaning (<a href="https://f1000research.com/articles/12-87/v2">Patel 2023</a>). Phone users give truncated power-law displacements with β = 1.75 ± 0.15 [unverified], but within one transport mode displacements are roughly log-normal and the power law emerges from mixing modes [unverified]. A lockdown natural experiment on <strong>2.1 billion displacements from 4.4 million Chilean users</strong> found 81% of per-user log-normal classifications survived against 32% of power-law ones (<a href="https://arxiv.org/abs/2608.23194">Ferres &amp; Gonçalves 2026</a> [preprint]).</p>
+        </div>
+
+        <h3 class="sub">Sleep–wake bouts: a density exponent near 2.2, a locus coeruleus requirement, and a mimicry zone</h3>
+        <div class="two">
+          <div>
+            <div class="table-wrap t-narrow">
+              <table>
+                <thead><tr><th>Species</th><th class="n">n</th><th class="n">Wake-bout pdf exponent</th><th class="n">Sleep-bout τ</th></tr></thead>
+                <tbody>
+                  <tr><td>Mice</td><td class="n">5</td><td class="n">2.2 ± 0.3</td><td class="n">5.9 ± 0.8 min</td></tr>
+                  <tr><td>Rats</td><td class="n">6 (12 rec.)</td><td class="n">2.3 ± 0.2</td><td class="n">6.2 ± 1.0 min</td></tr>
+                  <tr><td>Cats</td><td class="n">9</td><td class="n">2.0 ± 0.3</td><td class="n">11.3 ± 2.0 min</td></tr>
+                  <tr><td>Humans</td><td class="n">52</td><td class="n">2.3 ± 0.3</td><td class="n">22.0 ± 3.0 min</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tcap"><a href="https://doi.org/10.1073/pnas.0408242101">Lo et al. 2004</a>. Sleep bouts were exponential, with τ ∝ M<sup>0.20 ± 0.03</sup>. Fits were Levenberg–Marquardt on binned data.</p>
+          </div>
+          <div class="prose small">
+            <p><strong>These are probability-density exponents.</strong> The often-quoted “≈1.3” is the cumulative exponent, α<sub>pdf</sub> − 1, from an earlier human-only paper (Lo 2002 [unverified]).</p>
+            <p>The power law develops over the first postnatal weeks in rats (Blumberg 2005 [unverified]) and does not emerge after locus coeruleus lesions (Gall 2009 [content unverified]). A simulation and methods paper showed multi-exponential bouts fall in a <strong>“zone of mimicry”</strong> at clinical sample sizes of 40 transitions or fewer a night (<a href="https://doi.org/10.1371/journal.pone.0014204">Chu-Shore, Westover &amp; Bianchi 2010</a>). Of the behavioural claims, this one is most directly tied to a neuromodulatory mechanism.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Behavioural and cognitive scaling</h3>
+        <div class="table-wrap t-wide">
+          <table>
+            <thead><tr><th>Phenomenon</th><th>Claimed form</th><th>Best-supported form, 2026</th><th>Level</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Magnitude estimation</td><td>ψ = kφ<sup>n</sup>, n ≈ 0.33–3.5</td><td>Compressive or expansive mapping; n depends on range and procedure</td><td>Group means</td><td>Descriptive: supported; as a sensory law: contested</td></tr>
+              <tr><td>Dynamic range at criticality</td><td>n = 0.5 at σ = 1</td><td>Model prediction; slice support</td><td>Network model</td><td>Model: supported; untested in human psychophysics</td></tr>
+              <tr><td>Practice</td><td>Power law</td><td>Exponential (often with a delayed start) per individual; power law in averages</td><td>Individual vs aggregate</td><td>Aggregate artifact largely accepted</td></tr>
+              <tr><td>Forgetting</td><td>Power law</td><td>Power, summed-exponential and Memory Chain models nearly equivalent; asymptote suggested</td><td>Group and individual</td><td>Contested</td></tr>
+              <tr><td>RT distribution tail</td><td>Log-normal plus power law, α ≈ 3–10; or α = 2</td><td>Ex-Gaussian, shifted Wald or log-normal adequate</td><td>Individual</td><td>Contested to weak</td></tr>
+              <tr><td>1/f in RT series</td><td>α ≈ 1</td><td>ARMA competitive; MC³ sampling reproduces it</td><td>Individual</td><td>Contested</td></tr>
+              <tr><td>Forager Lévy walks</td><td>μ ≈ 2</td><td>Unresolved (Ju/'hoansi n = 37); ~40% of Hadza bouts</td><td>Group / per bout</td><td>Weak to contested</td></tr>
+              <tr><td>Phone mobility</td><td>Truncated power law, β ≈ 1.6–1.75</td><td>Log-normal within modes or containers; power law from the mixture</td><td>Population vs user</td><td>Contested, leaning mixture</td></tr>
+              <tr><td>Wake bouts</td><td>pdf exponent ≈ 2.0–2.3 (CCDF ≈ 1.0–1.3)</td><td>Power law vs multi-exponential undecided at typical n; develops; needs the locus coeruleus</td><td>Pooled per species</td><td>Contested</td></tr>
+              <tr><td>Sleep bouts</td><td>Exponential, τ ∝ M<sup>0.2</sup></td><td>Exponential or multi-exponential</td><td>Pooled</td><td>Supported</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGGREGATION -->
+  <section class="wrap sec" id="aggregation" aria-labelledby="ag-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Aggregation</span><p class="note">This is the report's most repeatable finding, and it links Neuroscience to the Foundations and physiological-scaling reports.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="ag-h">Aggregation manufactures power laws at every level of the nervous system</h2>
+          <p>Aggregating heterogeneous exponential or log-normal components routinely produces power-law-looking aggregates. The level of aggregation is itself a hidden variable.</p>
+        </div>
+        <div class="two">
+          <div class="prose">
+            <p>Suppose individual units decay as e<sup>−λt</sup> and the rates λ vary across units as a Gamma distribution with shape k and scale θ. The population average is</p>
+            <p class="eq">∫ Gamma(λ; k, θ) e<sup>−λt</sup> dλ = (1 + θt)<sup>−k</sup></p>
+            <p>which has an exact power-law tail t<sup>−k</sup> [derived], a standard Laplace-transform identity. A sum of a few log-spaced relaxations, a mixture of log-normals across nested scales, or Poisson units under a slowly varying rate all do the same. This is the Bernamont–McWhorter logic of 1/f noise and the latent-variable route to Zipf's law (<a href="https://arxiv.org/abs/1310.0448">Schwab, Nemenman &amp; Mehta 2014</a>; <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1005110">Aitchison, Corradi &amp; Latham 2016</a>).</p>
+          </div>
+          <figure class="agg" aria-labelledby="agg-cap">
+            <div class="ctl">
+              <label for="agg-k">Spread of rates, shape k</label>
+              <input type="range" id="agg-k" min="0.5" max="2.5" step="0.1" value="1">
+              <output id="agg-out" for="agg-k">1.0</output>
+            </div>
+            <svg id="agg-svg" viewBox="0 0 520 330" role="img" aria-labelledby="agg-svg-t"><title id="agg-svg-t">Six exponential decays drawn from a Gamma distribution of rates, and their population average, which follows a straight line of slope minus k on log–log axes</title></svg>
+            <figcaption class="fine" id="agg-cap"><span class="mk mk--ih">in-site</span> Thin curves: six units with rates drawn from Gamma(k, θ = 1) using a fixed seed. Thick curve: the exact population average (1 + t)<sup>−k</sup>. Dashed: t<sup>−k</sup>. No single unit follows a power law; their average does, with an exponent set by the spread of rates.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="sub">The same mechanism appears in seven neural and behavioural domains</h3>
+        <div class="table-wrap t-xwide">
+          <table>
+            <thead><tr><th>Domain</th><th>Component form</th><th>Aggregate that looks scale-free</th><th>Evidence that aggregation drives it</th><th>Discriminating test</th></tr></thead>
+            <tbody>
+              <tr><td>Practice</td><td>Exponential per learner, often with a delayed start</td><td>Power law of practice</td><td>Individual series favour exponentials (Heathcote 2000; Evans 2018)</td><td>Hierarchical individual-level model comparison</td></tr>
+              <tr><td>Forgetting</td><td>Exponential per item or trace</td><td>Power-law retention</td><td>Averaging simulation (Anderson &amp; Tweney 1997); summed exponentials fit one subject (Murre &amp; Dros 2015)</td><td>Item-level models; control of learning strength</td></tr>
+              <tr><td>Mobility</td><td>Log-normal within transport mode or container</td><td>Truncated power law, β ≈ 1.6–1.75</td><td>Mode decomposition (Zhao 2015); lockdown stability of log-normal user classifications (Ferres &amp; Gonçalves 2026 [preprint])</td><td>Perturb the mixture weights and track per-user fits</td></tr>
+              <tr><td>Sleep–wake bouts</td><td>Multi-exponential with τ ≈ 0.6, 3 and 14 epochs</td><td>Power-law wake bouts</td><td>Zone of mimicry at clinical n (Chu-Shore 2010)</td><td>Maximum likelihood, KS and likelihood-ratio tests on large PSG cohorts; nights pooled per individual</td></tr>
+              <tr><td>Avalanches</td><td>Exponential avalanches under a slowly varying rate</td><td>τ ≈ 1.5, α ≈ 2</td><td>Latent-drive mimic (Priesemann &amp; Shriki 2018); latent variables (Morrell 2024)</td><td>1/σνz ≈ 2 vs 1; peaked vs flat shape; condition on the latent drive</td></tr>
+              <tr><td>Firing rates and ISI tails</td><td>Gaussian input through an expansive nonlinearity; exponential ISIs at many rates</td><td>Heavy-tailed rates; power-law-like ISI tails with exponents 1.4–4.1</td><td>Generic mechanism (Roxin 2011 [unverified]); heterogeneous exponents (Tsubo 2012)</td><td>Rate-conditioned ISI tails; Clauset tests</td></tr>
+              <tr><td>Spike-count variability and LRTC</td><td>Slow gain fluctuations; a few Ornstein–Uhlenbeck timescales</td><td>Fano factor growing with window; DFA α ≈ 0.7</td><td>Gain-modulated Poisson (Goris 2014 [unverified]); two-timescale neurons (Zeraati 2022)</td><td>ARFIMA vs multi-OU model comparison; surrogates that keep slow rate but destroy long-range structure</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p>Every behavioural or neural power-law claim should <strong>state its level</strong> (item, trial, individual, population), <strong>fit the mixture alternative explicitly</strong>, and <strong>report whether the heavy tail survives at the lowest level the data allow</strong>. Where the level can be perturbed (lockdown changing mode weights, sleep deprivation changing bouts per night, a state variable conditioning avalanches) the test becomes causal: the mixture counterpart of a control-parameter sweep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYNTHESIS -->
+  <section class="wrap sec" id="synthesis" aria-labelledby="sy-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Neuroscience synthesis</span><p class="note">Combines this report with Part 2A, <i>Fractal neurons and brain morphology</i>. About twenty scaling claims, from single arbors to whole-brain dynamics and behaviour.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="sy-h">The brain's robust regularities are characteristic scales, log-normal heterogeneity and exponents derived before they were fitted</h2>
+          <p>Fitted slopes over one or two decades are the weakest class of evidence, whether the slope is a neuron's D, an avalanche τ or the aperiodic χ. No neural claim reaches rung A, and no dynamical claim reaches B outright (the visual-cortex eigenspectrum and dimensionality straddle B–C).</p>
+        </div>
+        <div class="table-wrap t-wide">
+          <table>
+            <thead><tr><th>Verdict</th><th>Claims (part)</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Genuine power law over about two decades, with controls</strong></td><td>V1 eigenspectrum α ≈ 1 with an a priori bound (2B); unbounded dimensionality vs N (2B); envelope LRTC beyond shuffled surrogates (2B); peripheral fractal spike trains (2B); universal folding law with an a priori 5/4 exponent (cross-species range unverified), human slope 1.305 over 3,650 scans (<a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.897226/full">de Moraes 2022</a>) (2A)</td><td>Cross-validation or shuffle controls, or an exponent derived before the fit; none exceeds about three decades</td></tr>
+              <tr><td><strong>Regulated, approximately scale-invariant, class unknown</strong></td><td>Neuronal avalanches (2B); coarse-graining exponents (2B)</td><td>Three exponent sets; interventions move indices; C5 missing; rivals reproduce most signatures</td></tr>
+              <tr><td><strong>Heavy-tailed but log-normal or mixture</strong></td><td>Firing rates, synaptic strengths and interareal weights (2A, 2B); connectome degrees, not demonstrably scale-free (2A); ISI tails (2B); mobility (2B)</td><td>Generic multiplicative or nonlinear mechanisms; within-unit forms are log-normal</td></tr>
+              <tr><td><strong>Characteristic scales, crossovers and single-scale laws</strong></td><td>Neuronal timescales (2B); aperiodic knee (2B); exponential distance rule, λ ≈ 0.19 mm⁻¹ macaque and 0.77 mm⁻¹ mouse (<a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002512">Horvát 2016</a>) (2A); neuron D ≈ 1.41–1.47 as a one-decade slope across a wire-to-territory crossover (<a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025</a>; <a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland 2023</a>) (2A); concave brain–body allometry across 1,504 species (<a href="https://doi.org/10.1038/s41559-024-02451-3">Venditti, Baker &amp; Barton 2024</a>) (2A)</td><td>Fitted single exponents are window-dependent midpoints</td></tr>
+              <tr><td><strong>Aggregate artifact or unresolved mixture</strong></td><td>Practice; forgetting (partly); wake bouts at clinical n; RT tails; 1/f in behaviour (2B)</td><td>Individual-level forms differ from pooled forms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Exponents derived before fitting include the Cuntz 2/3 law (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3390826">Cuntz, Mathy &amp; Häusser 2012</a>), the 5/4 folding law and Stringer's 1 + 2/d bound.</p>
+
+        <h3 class="sub">How the neural claims sit on the physics benchmark ladder</h3>
+        <div class="table-wrap t-xwide">
+          <table>
+            <thead><tr><th>Neural claim (part)</th><th>What it has</th><th>What it lacks against physics</th><th>Nearest physics analogue</th><th>Rung</th></tr></thead>
+            <tbody>
+              <tr><td>Zebrafish avalanches (2B)</td><td>Three independent exponents, the relation, collapse, a class match, perturbation</td><td>Cutoff vs control; decades; n; possibly loop-integrated exponents</td><td>Barkhausen noise (B)</td><td class="gtxt"><span class="grade" data-g="C">C</span> upper edge (B candidate)</td></tr>
+              <tr><td>Mouse 2-photon parabolic avalanches (2B)</td><td>Collapse; mean-field shape; χ ≈ 2</td><td>Stable τ and α; relation; long avalanches</td><td>Mean-field Barkhausen class 1 and nanopillars</td><td class="gtxt"><span class="grade" data-g="C">C</span></td></tr>
+              <tr><td>Rodent spiking avalanches (2B)</td><td>Three exponents; relation at one state; state control</td><td>Class; physical-size cutoff</td><td>Martensite (exponents that drift with drive)</td><td class="gtxt"><span class="grade" data-g="C">C</span>–<span class="grade" data-g="E">E</span></td></tr>
+              <tr><td>Quasicritical culture exponents (2B)</td><td>The relation holds as exponents drift</td><td>Theory-predicted drift confirmed independently</td><td>Explained tunability in rung E</td><td class="gtxt"><span class="grade" data-g="E">E</span></td></tr>
+              <tr><td>DCC homeostasis (2B)</td><td>Causal perturbation; homeostatic return; sleep reset</td><td>Exponent-level class; susceptibility</td><td>Demagnetizing-field self-tuning, in spirit only</td><td class="gtxt"><span class="grade" data-g="C">C</span> as a regulated index</td></tr>
+              <tr><td>Coarse-graining exponents (2B)</td><td>Nontrivial; shuffle-controlled; cross-region similarity</td><td>Bin and modality invariance; physical-size scaling</td><td>Precision exponents without a class</td><td class="gtxt"><span class="grade" data-g="C">C</span></td></tr>
+              <tr><td>V1 eigenspectrum and dimensionality (2B)</td><td>Cross-validated; an a priori bound</td><td>More than two decades; a mechanism</td><td>Parameter-free bound (jamming-like logic)</td><td class="gtxt"><span class="grade" data-g="B">B</span>–<span class="grade" data-g="C">C</span></td></tr>
+              <tr><td>Envelope LRTC (2B)</td><td>Surrogate-controlled; heritable</td><td>ARFIMA model comparison; more than two decades</td><td>Pre-DDH device 1/f</td><td class="gtxt"><span class="grade" data-g="C">C</span> as description; <span class="offl">Below ladder</span> as mechanism</td></tr>
+              <tr><td>Aperiodic χ (2B)</td><td>Reliable parameterization; one kinetic dose–response</td><td>Single power law (knee); bidirectional mechanism</td><td>Schottky–Bernamont superposition; DDH for the kinetic test</td><td class="gtxt"><span class="grade" data-g="D">D</span> (effective slope); the kinetic account is B-like for τ<sub>I</sub></td></tr>
+              <tr><td>Log-normal rates (2B)</td><td>Large n; generic mechanism</td><td>Formal tail tests</td><td>Kesten and multiplicative growth</td><td class="gtxt"><span class="offl">Not a power law</span></td></tr>
+              <tr><td>Neuronal timescales (2B)</td><td>Large n; Bayesian model selection</td><td>–</td><td>Correlation length (single scale)</td><td class="gtxt"><span class="offl">Not a power law</span></td></tr>
+              <tr><td>Wake bouts (2B)</td><td>Four species; developmental and locus coeruleus control</td><td>Maximum-likelihood fitting; exclusion of a mixture</td><td>Ion-channel dwell times (X after model comparison)</td><td class="gtxt"><span class="grade" data-g="C">C</span>–<span class="grade" data-g="E">E</span>, at risk of <span class="grade" data-g="X">X</span></td></tr>
+              <tr><td>Practice power law (2B)</td><td>Group fits</td><td>Survival at the individual level</td><td>Round-grain sandpile</td><td class="gtxt"><span class="grade" data-g="X">X</span> at the individual level; <span class="grade" data-g="R">R</span> as an aggregate</td></tr>
+              <tr><td>Neuron D (2A)</td><td>3D, large n, a size control</td><td>Plateau; matched null; a value derived in advance</td><td>Aggregate d<sub>f</sub></td><td class="gtxt"><span class="offl">Below ladder</span> (index)</td></tr>
+              <tr><td>Folding law (2A)</td><td>Exponent derived a priori; three levels of test</td><td>Phylogenetic control; CI</td><td>Universality across systems</td><td class="gtxt"><span class="grade" data-g="C">C</span> upper edge</td></tr>
+              <tr><td>Cuntz 2/3 law (2A)</td><td>Exponent derived a priori; a parameter that moves it</td><td>Independent measurement of that parameter</td><td>Jamming θ</td><td class="gtxt"><span class="grade" data-g="C">C</span> upper edge</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">The closest candidates to B come from three corners: a structural law (the folding law) that needs phylogenetic statistics, a covariance bound (Stringer) that needs a wider range, and a dynamical dataset (zebrafish) that needs a control-parameter sweep.</p>
+
+        <h3 class="sub">What to say, and what not to say</h3>
+        <div class="table-wrap t-wide">
+          <table class="say">
+            <thead><tr><th>Say</th><th>Do not say</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>“Neuronal avalanches show approximate crackling-noise scaling that depends on state and is homeostatically restored.”</td><td>“The brain is critical” or “self-organized critical.”</td><td>C5 is missing everywhere; neural models give quasi-criticality, not SOC</td></tr>
+              <tr><td>“The best datasets point to different classes: RFIM-like exponents in zebrafish, a mean-field parabola for short mouse avalanches, 1/σνz ≈ 1.2–1.3 in rodent spiking.”</td><td>“Cortex is in the directed-percolation class.”</td><td>Exponent sets disagree; mean-field DP may be the wrong in vivo benchmark (Brinkman 2025)</td></tr>
+              <tr><td>“In vivo spiking in rat, cat and macaque gives a subsampling-corrected m ≈ 0.98, a reverberating, slightly subcritical regime.”</td><td>“m ≈ 0.98 in humans.”</td><td>Wilting &amp; Priesemann 2018 included no human data</td></tr>
+              <tr><td>“DCC returned to baseline within about 48 h after monocular deprivation, before firing rates recovered.”</td><td>“Criticality recovered in 24 h.”</td><td>The primary paper reads 48 h (Ma 2019); 24 h appears in later summaries</td></tr>
+              <tr><td>“Power laws and the crackling relation are necessary but not sufficient.”</td><td>“The scaling relation proves criticality.”</td><td>Surrogates and MILRO-type phases satisfy it (Touboul &amp; Destexhe 2017; Sipling 2026)</td></tr>
+              <tr><td>“Hengen &amp; Shew (2025) argue that …; Sipling, Zhang &amp; Di Ventra (2026) argue that ….”</td><td>“The field agrees that ….”</td><td>Two opposing 2025–2026 syntheses</td></tr>
+              <tr><td>“The aperiodic exponent steepens with GABA<sub>A</sub> potentiation, sleep and lower arousal, and flattens with adult age.”</td><td>“The aperiodic exponent measures the E/I ratio.”</td><td>Disinhibition does not flatten it; the mapping is nonlinear (Salvatore 2024; Brake 2024)</td></tr>
+              <tr><td>“Firing rates across neurons are right-skewed, well described by a log-normal.”</td><td>“Firing rates follow a power law.”</td><td>Log-normal form; generic mechanism</td></tr>
+              <tr><td>“Oscillation envelopes show LRTC exceeding shuffled surrogates over about 1.5–2 decades.”</td><td>“Long-range dependence” or “power-law memory,” without ARFIMA comparison.</td><td>Multi-exponential processes mimic it (Maraun 2004)</td></tr>
+              <tr><td>“Neuronal timescales form a hierarchy and are multi-exponential.”</td><td>“Scale-free autocorrelation.”</td><td>Offset and two-timescale fits (Zeraati 2022)</td></tr>
+              <tr><td>“Coarse-graining exponents are nontrivial and sensitive to measurement.”</td><td>“RG shows the brain sits at a fixed point.”</td><td>Bin and modality shift the exponents (Li 2026)</td></tr>
+              <tr><td>“Wake-bout pdf exponent ≈ 2.0–2.3 (CCDF ≈ 1.0–1.3); power law vs multi-exponential unresolved at clinical n.”</td><td>“Wake bouts have exponent 1.3,” without naming the distribution.</td><td>pdf/CCDF confusion; mimicry zone</td></tr>
+              <tr><td>“Learning curves are exponential for individuals; the power law describes averages.”</td><td>“The power law of practice.”</td><td>Heathcote 2000</td></tr>
+              <tr><td>“Neuron D ≈ 1.4 is a one-decade complexity index.”</td><td>“Neurons are fractal with D = 1.4.”</td><td>Part 2A's crossover reading</td></tr>
+              <tr><td>“Near-criticality is valuable for tunability, and the optimal distance depends on the task.”</td><td>“Criticality optimizes computation.”</td><td>Task-dependence (Cramer 2020 [unverified])</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub">Decisive experiments nobody has published</h3>
+        <div class="table-wrap t-wide">
+          <table>
+            <thead><tr><th class="n">#</th><th>Experiment</th><th>What it would decide</th><th>Feasible preparation</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td class="n">1</td><td><strong>Two-way control-parameter sweep</strong>: graded GABA<sub>A</sub> block, optogenetic E/I or a neuromodulator at many levels, measuring order parameter, susceptibility and correlation length or time together. Test S<sub>c</sub> ∝ |p − p<sub>c</sub>|<sup>−1/σ</sup>, collapse of P(S; p) across levels, and hysteresis on the return leg</td><td>Whether a transition exists, whether it is continuous or first-order, and its class</td><td>Whole-brain zebrafish light-sheet; dense Neuropixels; mesoscope</td><td>No such study found</td></tr>
+              <tr><td class="n">2</td><td><strong>Physical system-size scaling</strong>: vary active tissue rather than electrode count (culture or organoid size, optogenetic surround silencing, nested fields of view)</td><td>Rung-4 finite-size collapse in physical size</td><td>Patterned cultures; light-bead microscopy</td><td>Only window-size collapses published</td></tr>
+              <tr><td class="n">3</td><td><strong>Resource-timescale sweep</strong>: titrate 2-deoxyglucose, image vesicle recycling, use ATP sensors, map avalanche statistics along τ<sub>D</sub></td><td>MILRO (power laws persist through a phase) vs a critical point (exponential cutoffs away from it)</td><td>Cultures and slices; zebrafish</td><td>Proposed (Sipling 2026); not run</td></tr>
+              <tr><td class="n">4</td><td><strong>Matched-pipeline class test</strong>: full exponent set, shape asymmetry and coarse-graining exponents under a common bin, threshold and modality across zebrafish, mouse and cultures; fit DP, RFIM and Yang–Lee predictions</td><td>Whether class differences are biological or come from the pipeline</td><td>Public datasets</td><td>Not done</td></tr>
+              <tr><td class="n">5</td><td><strong>State-conditioned zebrafish avalanches</strong></td><td>Whether τ ≈ 2 and α ≈ 2.8 are loop-integrated exponents (τ falling toward about 1.6 at the most susceptible state)</td><td>Existing zebrafish data</td><td>This report's inference; untested</td></tr>
+              <tr><td class="n">6</td><td><strong>Causal vs time-binned avalanches</strong> from perturbation-inferred connectivity</td><td>Whether the neutral-dynamics mimic applies (Martinello 2017)</td><td>Holographic optogenetics</td><td>Not done</td></tr>
+              <tr><td class="n">7</td><td><strong>Regress out latent drive</strong> (pupil, locomotion, arousal) and retest scaling</td><td>Latent-variable rival (Morrell 2024)</td><td>Allen and IBL data with behaviour</td><td>Not done at scale</td></tr>
+              <tr><td class="n">8</td><td><strong>Bidirectional aperiodic pharmacology</strong>: dose–response for excitatory and inhibitory manipulations, receptor kinetics vs density, vigilance clamped</td><td>Whether χ has any bidirectional E/I content</td><td>Rodent and human pharmaco-EEG</td><td>Only one-directional success</td></tr>
+              <tr><td class="n">9</td><td><strong>Interventional behaviour at a known distance to criticality</strong></td><td>Whether function peaks at the transition in vivo</td><td>Closed-loop optogenetics with task</td><td>Correlational only (“Criticality at work”)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="two">
+          <a class="door door--brain" href="brain-morphology.html">
+            <span class="eyebrow" style="color: var(--stat)">Companion subpage · Part 2A</span>
+            <h3>Neuron and brain shape</h3>
+            <p class="small muted">Neuron dimension as a one-decade index, the folding law, wiring rules and brain–body allometry: the structural half of this synthesis.</p>
+            <span class="go">Open neuron and brain shape <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="door door--brain" href="brain.html">
+            <span class="eyebrow" style="color: var(--stat)">Section main page</span>
+            <h3>Brain</h3>
+            <p class="small muted">The section overview, linking shape and dynamics with the evidence grades used across the site.</p>
+            <span class="go">Open the Brain section <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN GAPS -->
+  <section class="wrap sec" id="gaps" aria-labelledby="gp-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Open gaps</span><p class="note">Several of these can be run on public data. Each answers a question that more slopes cannot.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="gp-h">Twelve gaps a fractals-in-biology dissertation could close</h2>
+          <p>The committee-proof contribution is an explicit crossover or mixture model, a matched-pipeline null, or a manipulated variable along which exponents or cutoffs move as a named mechanism predicts.</p>
+        </div>
+        <div class="table-wrap t-wide">
+          <table>
+            <thead><tr><th class="n">#</th><th>Gap</th><th>Why it is open</th><th>Design</th></tr></thead>
+            <tbody>
+              <tr><td class="n">1</td><td><strong>Clauset-style audit of neural distributions</strong> (rates, ISI tails, avalanche sizes on Allen/IBL Neuropixels)</td><td>No likelihood-ratio comparison of rates or ISI tails found</td><td>Maximum-likelihood fits with goodness-of-fit and Vuong tests against log-normal, gamma and stretched exponential; censoring-aware likelihoods</td></tr>
+              <tr><td class="n">2</td><td><strong>Wake-bout reanalysis on large sleep cohorts</strong> (SHHS, MESA)</td><td>No 2015–2026 maximum-likelihood reanalysis found; clinical n sits in the mimicry zone</td><td>Pool nights per individual; power law vs multi-exponential by likelihood ratio; age and disease contrasts</td></tr>
+              <tr><td class="n">3</td><td><strong>Matched-pipeline re-analysis of public avalanche data</strong></td><td>Exponent sets disagree; bin argument unresolved</td><td>Common bin rule; matched latent-drive, subcritical and MILRO simulations through the same pipeline</td></tr>
+              <tr><td class="n">4</td><td><strong>Loop-integrated vs at-threshold test in zebrafish</strong></td><td>This report's inference only</td><td>Condition avalanches on a state variable; look for τ drifting toward the at-threshold RFIM value</td></tr>
+              <tr><td class="n">5</td><td><strong>Joint reliability of χ, DFA-H, Higuchi FD and MF-DFA width</strong> on the same EEG</td><td>No such study found</td><td>One dataset, test–retest, surrogate nulls, vigilance-controlled</td></tr>
+              <tr><td class="n">6</td><td><strong>Fractal-fluency physiology with vigilance and aperiodic controls</strong></td><td>Small physiological samples (Part 2A); χ tracks arousal</td><td>Pre-registered EEG while viewing images at different D; χ, offset, knee and envelope LRTC with vigilance labels</td></tr>
+              <tr><td class="n">7</td><td><strong>ARFIMA vs multi-OU model comparison for envelope LRTC</strong></td><td>Most LRTC studies skip model comparison</td><td>Local slopes with simulation bands; Bayesian ARFIMA</td></tr>
+              <tr><td class="n">8</td><td><strong>Power-law vs multi-exponential single-neuron autocorrelation beyond 1 s</strong></td><td>No formal model selection at long lags found</td><td>abcTau-style comparison on long recordings</td></tr>
+              <tr><td class="n">9</td><td><strong>IRASA vs specparam vs knee-mode benchmark</strong></td><td>No head-to-head comparison found</td><td>Same data, reliability and simulated ground truth</td></tr>
+              <tr><td class="n">10</td><td><strong>Quantitative meta-analysis of χ in disorders</strong></td><td>Only a vote count exists; 27% report effect sizes</td><td>Contact authors; pooled g and I²; vigilance as moderator</td></tr>
+              <tr><td class="n">11</td><td><strong>Cross-domain mixture audit of behavioural power laws</strong></td><td>No systematic re-analysis found</td><td>Individual-level hierarchical fits for practice, forgetting, RT and bouts</td></tr>
+              <tr><td class="n">12</td><td><strong>Brinkman class test</strong></td><td>Yang–Lee predictions not yet fitted to data</td><td>Compare DP and Yang–Lee exponent sets with in vivo data at matched coarse-graining</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORRECTIONS -->
+  <section class="wrap sec" id="corrections" aria-labelledby="cor-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Corrections and conflicts</span><p class="note">Statuses are never upgraded. Where the notes disagree, both readings are shown with the check that would settle them.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="cor-h">Twelve common statements were corrected, and nine conflicts are resolved or flagged</h2></div>
+        <h3 style="margin-bottom: var(--s-3)">Corrections</h3>
+        <ol class="fixlist">
+          <li><span class="was">Lo et al. wake-bout exponent “≈1.3”</span> <span class="arrow">→</span> pdf exponent 2.0–2.3 across species; ≈1.3 is the CCDF exponent from the 2002 human paper (2002 value [unverified]).</li>
+          <li><span class="was">Chu-Shore et al. 2010 reported age and disease differences</span> <span class="arrow">→</span> a simulation and methods paper defining a “zone of mimicry”, with no empirical age or disease comparison.</li>
+          <li><span class="was">Chini et al. 2022 in <i>Neuron</i></span> <span class="arrow">→</span> <i>eLife</i> 11:e78811.</li>
+          <li><span class="was">Fosque et al. 2021 authors “Fosque, Williams, Ghosh, Tay &amp; Wessel”</span> <span class="arrow">→</span> most likely Fosque, Williams-García, Beggs &amp; Ortiz; confirm on the APS page.</li>
+          <li><span class="was">Wilting &amp; Priesemann 2018 included human data</span> <span class="arrow">→</span> rat hippocampus, anesthetised cat V1 and macaque PFC only.</li>
+          <li><span class="was">DCC recovery “~24 h” (Hengen &amp; Shew 2025; Sipling et al. 2026)</span> <span class="arrow">→</span> back to baseline by 48 h in the primary paper; firing rates by about 84 h.</li>
+          <li><span class="was">Hengen &amp; Shew meta-analysed “143 distributions”</span> <span class="arrow">→</span> 140 (journal) vs 143 (bioRxiv) from 73 studies; “320 papers” vs “299 papers”. Cite the version read.</li>
+          <li><span class="was">Manley et al. 2024 dimensionality exponent “−0.67”</span> <span class="arrow">→</span> magnitude 0.67 ± 0.04; sign and meaning unverified.</li>
+          <li><span class="was">“Pathania et al. 2021”, “Bush et al. 2024”, a Martinez-Cancino aperiodic critique</span> <span class="arrow">→</span> not located; unresolved.</li>
+          <li><span class="was">Salvatore et al. 2024 author order</span> <span class="arrow">→</span> the bioRxiv summary gave “Lambert et al.”; check the <i>J Neurophysiol</i> page.</li>
+          <li><span class="was">Leroy et al. 2025 change in “µV²/Hz per year”</span> <span class="arrow">→</span> the exponent is dimensionless; the source misreports the unit.</li>
+          <li><span class="was">Capek et al. 2023 favours synchronization over DP</span> <span class="arrow">→</span> the authors argue for a DP-class second-order transition; “synchronization of cell assemblies” is in the title.</li>
+        </ol>
+
+        <h3 style="margin: var(--s-6) 0 var(--s-3)">Conflicts between the notes</h3>
+        <ol class="fixlist">
+          <li><span class="chip chip--warn">Confirm</span> Carvalho et al. 2021 venue: <i>Front Comput Neurosci</i> vs <i>Front Neural Circuits</i>; the fncir DOI prefix suggests the latter.</li>
+          <li><span class="chip chip--warn">Read full text</span> Martinello et al. 2017: one note says causal avalanches are scale-free in the non-critical active phase, the other that binned ones look critical and causal ones do not. Only the abstract fragment is verified.</li>
+          <li><span class="chip chip--stat">Resolved</span> PRR 2:023144 (2020) is by Nicoletti, Suweis &amp; Maritan (confirmed 30 September 2026); the Foundations report has been corrected.</li>
+          <li><span class="chip">Both unverified</span> Meshulam free-energy exponent: 0.88 ± 0.01 vs 0.87 ± 0.03.</li>
+          <li><span class="chip">Version difference</span> Hengen &amp; Shew literature count: 320 vs 299 papers.</li>
+          <li><span class="chip">Report raw numbers</span> Ponce-Alvarez scaling-relation gap: “about 2σ” vs about 1–2 SE depending on error combination.</li>
+          <li><span class="chip chip--warn">Verify</span> Friedman 2012 values (τ = 1.6 ± 0.2, α = 1.7 ± 0.2, 1/σνz = 1.3 ± 0.05) come from the accepted manuscript via earlier reports.</li>
+          <li><span class="chip chip--warn">Unresolved</span> Sleep and criticality: Xu 2024 says waking drives away and sleep restores; Hengen &amp; Shew call the literature split.</li>
+          <li><span class="chip">Later model preferred</span> Gao 2017 (E:I monotone onto slope) vs Brake 2024 (nonlinear, can reverse at low leak).</li>
+        </ol>
+
+        <details class="verify">
+          <summary>Items still to verify <span>· 45 entries from the report's verify-before-citing table</span></summary>
+          <div class="table-wrap t-wide" style="border-top: 0">
+            <table>
+              <thead><tr><th>Item</th><th>Where used</th><th>Flag</th><th>What to check</th></tr></thead>
+              <tbody>
+                <tr><td>RFIM at-threshold τ ≈ 1.60 and loop-integrated τ + σβδ ≈ 2.03 (3D); integrated duration ≈ 2.8</td><td>Zebrafish inference, experiment 5, conclusion</td><td>Background; this report's inference</td><td>Perković, Dahmen &amp; Sethna (3D RFIM numerics); Sethna, Dahmen &amp; Myers 2001</td></tr>
+                <tr><td>Ponce-Alvarez 2018 volume, pages, DOI</td><td>Scorecard</td><td>Partly unverified</td><td><i>Neuron</i> 100(6) record</td></tr>
+                <tr><td>Petermann 2009 exponent, n, bin rule, array-size cutoff</td><td>Scorecard</td><td>Unverified</td><td>PNAS 106:15921 full text</td></tr>
+                <tr><td>Morales 2023 exponent values and dataset identity</td><td>Scorecard; theory table</td><td>Not retrieved</td><td>PNAS e2208998120 figures</td></tr>
+                <tr><td>Shriki 2013 author list and DOI</td><td>Scorecard</td><td>Partly unverified</td><td>J Neurosci 33:7079</td></tr>
+                <tr><td>Capek 2023 article number</td><td>Scorecard</td><td>Unverified</td><td>Nat Commun 14</td></tr>
+                <tr><td>Fontenele 2019 1/σνz from shape collapse (≈1.2–1.3; the checked figure is ≈1.35 [derived] from τ and α)</td><td>Exponent sets</td><td>Unverified</td><td>PRL 122:208101</td></tr>
+                <tr><td>Friedman 2012 τ, α, 1/σνz</td><td>Scorecard</td><td>From earlier reports</td><td>Accepted manuscript</td></tr>
+                <tr><td>Carvalho 2021 venue and quoted claims</td><td>Preprocessing</td><td>Conflict</td><td>DOI 10.3389/fncir.2020.576727</td></tr>
+                <tr><td>Martinello 2017 causal-vs-binned direction</td><td>Rivals, experiment 6</td><td>Conflict</td><td>PRX 7:041071 full text</td></tr>
+                <tr><td>Brinkman 2025 exponents (ν*, δη, τ*, α*)</td><td>Theory table</td><td>Verified from arXiv v4</td><td>Published PRX Life version, DOI 10.1103/kjx5-1hwy</td></tr>
+                <tr><td>Dahmen 2019 macaque R value</td><td>Theory table</td><td>Unverified</td><td>PNAS 116:13051</td></tr>
+                <tr><td>Zierenberg 2018 m ≈ 1 − h/r*</td><td>Tuning</td><td>Unverified formula</td><td>PRX 8:031018</td></tr>
+                <tr><td>Cramer 2020, Wilting 2018 (Front Syst), Gollo 2017 task-dependence details</td><td>Functional optima</td><td>Unverified</td><td>Primary papers</td></tr>
+                <tr><td>“Criticality at work” authors</td><td>Functional optima</td><td>Not extracted</td><td>PRX Life 3:033026</td></tr>
+                <tr><td>Sun et al. 2025 MILRO plateau 25 ≲ τ<sub>D</sub> ≲ 82</td><td>MILRO</td><td>As cited</td><td>Primary Sun et al. paper</td></tr>
+                <tr><td>Sipling, Zhang &amp; Di Ventra 2026 journal version</td><td>Syntheses</td><td>arXiv v3 read; journal page 403</td><td>Trends Open PII S3117347026000374</td></tr>
+                <tr><td>Hengen &amp; Shew 140 vs 143 distributions; 299 vs 320 papers</td><td>Syntheses, corrections</td><td>Version conflict</td><td><i>Neuron</i> 113(16) final text</td></tr>
+                <tr><td>Meshulam 2019 exponents</td><td>Coarse-graining, spiking table</td><td>Unverified; notes disagree on β̃</td><td>PRL 123:178103</td></tr>
+                <tr><td><s>Nicoletti 2020 attribution of PRR 2:023144</s></td><td>Coarse-graining</td><td>Resolved 30 Sept 2026: verified</td><td>Morrell et al. 2021 reference [32]</td></tr>
+                <tr><td>Gao 2017, Lendner 2020, Colombo 2019, Waschke 2021, Wiest 2023, Voytek 2015 n and effect sizes</td><td>Aperiodic section</td><td>Unverified</td><td>Primary papers</td></tr>
+                <tr><td>Miller 2009 χ ≈ 4 above ~75–80 Hz</td><td>Mechanisms</td><td>Unverified</td><td>PLoS Comput Biol 5:e1000609</td></tr>
+                <tr><td>Bédard 2006 and the impedance debate</td><td>Mechanisms</td><td>Unverified; contested</td><td>PRL 97:118102; later impedance studies</td></tr>
+                <tr><td>Salvatore 2024 author order</td><td>E/I test table</td><td>Conflict</td><td>J Neurophysiol record</td></tr>
+                <tr><td>Hill 2022 n and age range</td><td>Aperiodic claims table</td><td>Unverified</td><td>Dev Cogn Neurosci 54:101076</td></tr>
+                <tr><td>Stringer 2019 α ≈ 1.04 ± 0.02 and recording count</td><td>Eigenspectra</td><td>Unverified</td><td>Nature 571:361</td></tr>
+                <tr><td>Manley 2024 exponent sign and meaning</td><td>Dimensionality, corrections</td><td>Unverified</td><td><i>Neuron</i> 112:1694 figures</td></tr>
+                <tr><td>Teich 1989/1997 α ranges; Lowen &amp; Teich estimator claims</td><td>Fractal spike trains</td><td>Unverified</td><td>Primary papers</td></tr>
+                <tr><td>Churchland 2010 Fano values and dataset count</td><td>Fano section</td><td>Unverified</td><td>Nat Neurosci 13:369</td></tr>
+                <tr><td>Linkenkaer-Hansen 2007 heritability ≈ 60%; Smit 2011; Montez 2009 direction</td><td>LRTC</td><td>Unverified</td><td>Primary papers</td></tr>
+                <tr><td>Clinical LRTC effect sizes Δα ≈ 0.03–0.1</td><td>LRTC</td><td>Unverified</td><td>Primary papers</td></tr>
+                <tr><td>Mizuseki &amp; Buzsáki 2013 four-decade span; Hromádka 2008 details</td><td>Rates</td><td>Unverified</td><td>Primary papers</td></tr>
+                <tr><td>Roxin 2011 mechanism</td><td>Rates, aggregation</td><td>Unverified</td><td>J Neurosci 31:16217</td></tr>
+                <tr><td>Stevens exponent catalogue (0.33–3.5)</td><td>Psychophysics</td><td>Unverified (textbook)</td><td>Stevens 1957; Stevens 1975 tables</td></tr>
+                <tr><td>Teghtsoonian 1971 range relation</td><td>Psychophysics</td><td>Unverified</td><td>Psychol Rev 78:71</td></tr>
+                <tr><td>Heathcote 2000 dataset counts</td><td>Practice</td><td>Unverified</td><td>Psychon Bull Rev 7:185 abstract</td></tr>
+                <tr><td>Evans 2018; Averell &amp; Heathcote 2011 content</td><td>Practice, forgetting</td><td>Citation confirmed; content unverified</td><td>Primary papers</td></tr>
+                <tr><td>Moscoso del Prado Martín peer-review status</td><td>RT tails</td><td>Unknown</td><td>Venue search</td></tr>
+                <tr><td>Raichlen 2014 N and μ values</td><td>Foraging</td><td>Unverified</td><td>PNAS 111:728</td></tr>
+                <tr><td>Gonzalez 2008 β = 1.75 ± 0.15; Brockmann 2006 β ≈ 0.59</td><td>Mobility</td><td>Unverified</td><td>Nature papers</td></tr>
+                <tr><td>Ferres &amp; Gonçalves 2026</td><td>Mobility, aggregation</td><td>Preprint</td><td>Peer-reviewed version when available</td></tr>
+                <tr><td>Lo 2002 human CCDF ≈ 1.3</td><td>Sleep bouts, corrections</td><td>Unverified</td><td>EPL 57:625</td></tr>
+                <tr><td>Blumberg 2005; Gall 2009 locus coeruleus lesion result</td><td>Sleep bouts</td><td>Unverified or content unverified</td><td>PNAS 102:14860; Sleep 32:920</td></tr>
+                <tr><td>Human-sleep avalanche study (iScience 2023); bioRxiv 2024 parabolic subsampling</td><td>Scorecard notes</td><td>Title only</td><td>Full texts</td></tr>
+                <tr><td>2026 <i>Front Comput Neurosci</i> symmetry-breaking avalanche shapes; arXiv 2604.21832 hierarchical criticality</td><td>Not used</td><td>Title only</td><td>Full texts, if relevant (<a href="https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2026.1744991/full">Frontiers</a>; <a href="https://pith.science/paper/2604.21832">listing</a>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin: var(--s-4) 0; max-width: var(--measure)"><strong>Preprints and preprint versions used on this page:</strong> Ferres &amp; Gonçalves 2026 lockdown mobility (<a href="https://arxiv.org/abs/2608.23194">arXiv:2608.23194</a>); Fontenele et al. 2019 (<a href="https://www.biorxiv.org/content/10.1101/454934v1.full">bioRxiv version</a>, published in PRL); Sipling, Zhang &amp; Di Ventra 2026 (<a href="https://arxiv.org/html/2604.21071">arXiv v3</a>, journal page unread); Brinkman 2025 (<a href="https://arxiv.org/html/2301.09600v4">arXiv v4</a>); Donoghue 2025 (<a href="https://www.medrxiv.org/content/10.1101/2024.10.14.24314925v2">medRxiv</a>, also in EJN); Moscoso del Prado Martín (<a href="https://arxiv.org/abs/0908.3432">arXiv:0908.3432</a>, peer-review status not identified).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Fun facts</span><p class="note">Each fact carries its source and its status. A grade appears where the report gives one.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Fourteen things worth knowing about brain dynamics</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts" data-filter-target="#fact-list" data-attr="kind">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="aval" aria-pressed="false">Avalanches</button>
+            <button type="button" data-value="eeg" aria-pressed="false">EEG and spikes</button>
+            <button type="button" data-value="beh" aria-pressed="false">Behaviour</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list"></div>
+        <noscript><p class="small muted">The fact cards are drawn by JavaScript. Every fact also appears in the sections above.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Full research report: <i>Brain dynamics and criticality</i> (Neuroscience Part 2B, September 2026), with the criticality ladder and imitator list from <i>Power law foundations and mechanisms</i>. Items marked unverified in the text were not re-read.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://doi.org/10.1038/35065675">Sethna, Dahmen &amp; Myers 2001, crackling noise</a></li>
+          <li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.84.4705">Durin &amp; Zapperi 2000, Barkhausen noise classes, <i>PRL</i></a></li>
+          <li><a href="https://www.nature.com/articles/nphys1884">Papanikolaou et al. 2011, avalanche shapes</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3905775/">Laurson et al. 2013, avalanche shapes by class</a></li>
+          <li><a href="https://arxiv.org/html/cond-mat/0112133v2">Travesset, White &amp; Dahmen 2002, 3D RFIM</a></li>
+          <li><a href="https://ar5iv.arxiv.org/html/0907.4297">Takeuchi et al. 2009, directed percolation in liquid crystals</a></li>
+          <li><a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018, quasi-criticality in non-conservative models (ar5iv)</a></li>
+          <li><a href="https://doi.org/10.1523/JNEUROSCI.23-35-11167.2003">Beggs &amp; Plenz 2003, neuronal avalanches, <i>J Neurosci</i></a></li>
+          <li><a href="https://www.pnas.org/doi/10.1073/pnas.0904089106">Petermann et al. 2009, awake macaque avalanches, <i>PNAS</i></a></li>
+          <li><a href="https://www.jneurosci.org/content/29/49/15595">Shew et al. 2009, dynamic range at criticality, <i>J Neurosci</i></a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3102672/">Klaus, Yu &amp; Plenz 2011, cutoff vs electrode count in cultures</a></li>
+          <li><a href="https://link.aps.org/accepted/10.1103/PhysRevLett.108.208102">Friedman et al. 2012, exponents and shape collapse in cultures, <i>PRL</i> accepted manuscript</a></li>
+          <li><a href="https://www.mrc-cbu.cam.ac.uk/wp-content/uploads/www/sites/3/2013/06/ShrikiEtAl_JN_2013_neural_avalanches_resting_MEG.pdf">Shriki et al. 2013, avalanches in resting MEG</a></li>
+          <li><a href="https://www.jneurosci.org/content/33/44/17363">Meisel et al. 2013, sleep deprivation and criticality</a></li>
+          <li><a href="https://www.jneurosci.org/content/34/50/16611">Scott et al. 2014, voltage imaging of avalanches</a></li>
+          <li><a href="https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2014.00108/full">Priesemann et al. 2014, spike avalanches in vivo</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-018-04725-4">Wilting &amp; Priesemann 2018, subsampling-corrected branching ratio, <i>Nat Commun</i></a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S089662731830953X">Ponce-Alvarez et al. 2018, whole-brain zebrafish avalanches, <i>Neuron</i></a></li>
+          <li><a href="https://www.biorxiv.org/content/10.1101/454934v1.full">Fontenele et al. 2019, exponents that vary with cortical state (bioRxiv version)</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S0896627319307378">Ma et al. 2019, DCC after monocular deprivation</a></li>
+          <li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.126.098101">Fosque et al. 2021, quasicriticality, <i>PRL</i></a></li>
+          <li><a href="https://www.pnas.org/doi/10.1073/pnas.2208998120">Morales, di Santo &amp; Muñoz 2023, quasi-universal scaling, <i>PNAS</i></a></li>
+          <li><a href="https://www.nature.com/articles/s41467-023-37976-x">Capek et al. 2023, parabolic avalanches, <i>Nat Commun</i></a></li>
+          <li><a href="https://journals.aps.org/prxlife/abstract/10.1103/PRXLife.2.023008">Castro et al. 2024, intermittent scale invariance, <i>PRX Life</i></a></li>
+          <li><a href="https://www.nature.com/articles/s41593-023-01536-9">Xu et al. 2024, waking, sleep and DCC</a></li>
+          <li><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006081">Priesemann &amp; Shriki 2018, latent-drive avalanches</a></li>
+          <li><a href="https://arxiv.org/abs/2007.13813">Carvalho et al. 2021, subsampled directed percolation</a></li>
+          <li><a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017, power laws without criticality</a></li>
+          <li><a href="https://arxiv.org/abs/2002.08813">Destexhe &amp; Touboul 2021, non-critical systems that pass the tests</a></li>
+          <li><a href="https://arxiv.org/abs/1703.05079">Martinello et al. 2017, neutral theory and avalanches</a></li>
+          <li><a href="https://arxiv.org/abs/2310.14791">Harris et al. 2024, tracking the distance to a Hopf bifurcation</a></li>
+          <li><a href="https://arxiv.org/html/2301.09600v4">Brinkman 2025, non-perturbative RG of spiking networks</a></li>
+          <li><a href="https://doi.org/10.1038/nphys289">Kinouchi &amp; Copelli 2006, dynamic range maximal at branching ratio 1</a></li>
+          <li><a href="https://arxiv.org/abs/2410.23508">“Criticality at work”, <i>PRX Life</i> 2025</a></li>
+          <li><a href="https://doi.org/10.1103/PhysRevLett.126.118302">Morrell, Sederberg &amp; Nemenman 2021, latent variables, <i>PRL</i></a></li>
+          <li><a href="https://elifesciences.org/articles/89337">Morrell, Nemenman &amp; Sederberg 2024, <i>eLife</i></a></li>
+          <li><a href="https://www.nature.com/articles/ncomms3521">Moretti &amp; Muñoz 2013, Griffiths phases</a></li>
+          <li><a href="https://journals.aps.org/pre/abstract/10.1103/d7mp-pk1w">Sipling, Zhang &amp; Di Ventra, memory-induced long-range order, <i>PRE</i></a></li>
+          <li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.123.178103">Meshulam et al. 2019, coarse-graining neural activity, <i>PRL</i></a></li>
+          <li><a href="https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2025.1724190/full">Li et al. 2026, measurement and coarse-graining exponents</a></li>
+          <li><a href="https://doi.org/10.1103/PhysRevResearch.2.023144">Nicoletti, Suweis &amp; Maritan 2020, phenomenological RG, <i>PRR</i></a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S0896627325003915">Hengen &amp; Shew 2025, is criticality a unified setpoint?, <i>Neuron</i></a></li>
+          <li><a href="https://arxiv.org/html/2604.21071">Sipling, Zhang &amp; Di Ventra 2026, a critical assessment (arXiv v3)</a></li>
+          <li><a href="https://link.springer.com/article/10.1007/s12021-022-09581-8">Gerster et al. 2022, separating aperiodic and periodic components</a></li>
+          <li><a href="https://www.medrxiv.org/content/10.1101/2024.10.14.24314925v2">Donoghue 2025, aperiodic activity in clinical reports (medRxiv)</a></li>
+          <li><a href="https://academic.oup.com/cercor/article/34/1/bhad482/7473337">McKeown et al. 2024, test–retest reliability, <i>Cereb Cortex</i></a></li>
+          <li><a href="https://academic.oup.com/cercor/article/36/7/bhag113/8758581">Politanskaia et al. 2026, five-year stability, <i>Cereb Cortex</i></a></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/10.1111/psyp.70272">Kałamała et al. 2026, internal consistency</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-024-45922-8">Brake et al. 2024, synaptic kinetics and aperiodic EEG</a></li>
+          <li><a href="https://journals.physiology.org/doi/full/10.1152/jn.00445.2023">Salvatore et al. 2024, aperiodic exponent and E/I, <i>J Neurophysiol</i></a></li>
+          <li><a href="https://elifesciences.org/articles/78811">Chini, Pfeffer &amp; Hanganu-Opatz 2022, <i>eLife</i></a></li>
+          <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0301406">Østergaard et al. 2024, vigilance and the aperiodic exponent, <i>PLOS One</i></a></li>
+          <li><a href="https://www.nature.com/articles/s41562-026-02503-7">Preston, Smith &amp; Voytek 2026, review</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-024-50204-4">Wilkinson et al. 2024, infant aperiodic activity</a></li>
+          <li><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1002461">Tsubo, Isomura &amp; Fukai 2012, ISI tails</a></li>
+          <li><a href="https://www.jneurosci.org/content/21/4/1370">Linkenkaer-Hansen et al. 2001, long-range temporal correlations</a></li>
+          <li><a href="https://www.nature.com/articles/s41598-020-65500-4">Bruining et al. 2020, functional E/I index</a></li>
+          <li><a href="https://www.nature.com/articles/nn.3862">Murray et al. 2014, hierarchy of neuronal timescales</a></li>
+          <li><a href="https://www.nature.com/articles/s43588-022-00214-3">Zeraati, Engel &amp; Levina 2022, estimating timescales</a></li>
+          <li><a href="https://doi.org/10.1038/s41586-019-1346-5">Stringer et al. 2019, V1 covariance eigenspectrum, <i>Nature</i></a></li>
+          <li><a href="https://www.cell.com/neuron/fulltext/S0896-6273(24)00121-1">Manley et al. 2024, unbounded dimensionality, <i>Neuron</i></a></li>
+          <li><a href="https://doi.org/10.3758/BF03212979">Heathcote, Brown &amp; Mewhort 2000, individual learning curves</a></li>
+          <li><a href="https://doi.org/10.1371/journal.pone.0120644">Murre &amp; Dros 2015, Ebbinghaus replication</a></li>
+          <li><a href="https://doi.org/10.1037/a0014849">Holden, Van Orden &amp; Turvey 2009, RT distributions</a></li>
+          <li><a href="https://doi.org/10.1371/journal.pcbi.1010312">Zhu et al. 2022, sampling and 1/f in cognition</a></li>
+          <li><a href="https://doi.org/10.1007/s10745-006-9083-4">Brown, Liebovitch &amp; Glendon 2007, Ju/'hoansi foraging</a></li>
+          <li><a href="https://arxiv.org/abs/2608.23194">Ferres &amp; Gonçalves 2026, lockdown mobility (preprint)</a></li>
+          <li><a href="https://doi.org/10.1073/pnas.0408242101">Lo et al. 2004, sleep–wake bouts across species, <i>PNAS</i></a></li>
+          <li><a href="https://doi.org/10.1371/journal.pone.0014204">Chu-Shore, Westover &amp; Bianchi 2010, zone of mimicry</a></li>
+          <li><a href="https://npg.copernicus.org/articles/11/495/2004/">Maraun, Rust &amp; Timmer 2004, multi-exponential processes and DFA</a></li>
+          <li><a href="https://arxiv.org/abs/1310.0448">Schwab, Nemenman &amp; Mehta 2014, Zipf's law from latent variables</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function normal(r) { var u = r() || 1e-12, v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  var SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  function pow10(e) { if (e === 0) return "1"; if (e === 1) return "10"; return "10" + String(e).split("").map(function (c) { return SUP[c] || c; }).join(""); }
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+
+  /* ---------------- Branching-process avalanche simulator (in-site) ---------------- */
+  var N_AV = 40000, CAP = 1e6, SEED = 20261004, BPD = 5, NB = 6 * BPD;
+  function poisson(lam, r) {
+    if (lam <= 0) return 0;
+    if (lam < 30) { var L = Math.exp(-lam), k = 0, p = 1; do { k++; p *= r(); } while (p > L); return k - 1; }
+    return Math.max(0, Math.round(lam + Math.sqrt(lam) * normal(r)));
+  }
+  function simulate(m) {
+    var r = rng(SEED), counts = new Float64Array(NB), capped = 0, maxS = 0, sum = 0, used = 0, over = 0;
+    for (var i = 0; i < N_AV; i++) {
+      var a = 1, S = 1;
+      while (a > 0 && S < CAP) { a = poisson(m * a, r); S += a; }
+      if (S >= CAP) { capped++; continue; }
+      used++; sum += S; if (S > maxS) maxS = S; if (S > 1000) over++;
+      var b = Math.floor(Math.log10(S) * BPD + 1e-9); if (b >= 0 && b < NB) counts[b]++;
+    }
+    var pts = [];
+    for (var k = 0; k < NB; k++) {
+      var lo = Math.ceil(Math.pow(10, k / BPD) - 1e-9), hi = Math.ceil(Math.pow(10, (k + 1) / BPD) - 1e-9), nInt = hi - lo;
+      if (counts[k] > 0 && nInt > 0) {
+        var sMid = Math.sqrt(lo * Math.max(lo, hi - 1));
+        pts.push({ s: sMid, p: counts[k] / (N_AV * nInt), n: counts[k] });
+      }
+    }
+    return { pts: pts, capped: capped, maxS: maxS, mean: used ? sum / used : 0, over: over };
+  }
+  var REF_A = 0.4; // reference line P(S) = 0.4 S^(-3/2)
+  function bend(res) {
+    for (var i = 0; i < res.pts.length; i++) {
+      var q = res.pts[i];
+      if (q.s >= 3 && q.p < 0.5 * REF_A * Math.pow(q.s, -1.5)) return q.s;
+    }
+    return null;
+  }
+  var PL = 58, PR = 548, PT = 14, PB = 316, X0 = 0, X1 = 6, Y0 = -11, Y1 = 0;
+  function px(ls) { return PL + (ls - X0) / (X1 - X0) * (PR - PL); }
+  function py(lp) { return PT + (Y1 - lp) / (Y1 - Y0) * (PB - PT); }
+  function series(res, style, r) {
+    var d = "", s = "";
+    res.pts.forEach(function (q, i) {
+      var x = px(Math.log10(q.s)), y = py(Math.log10(q.p));
+      if (y > PB) return;
+      d += (d ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+      if (r) s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" style="' + style.replace("stroke:", "fill:") + '"/>';
+    });
+    return '<path d="' + d + '" fill="none" style="' + style + '" stroke-width="' + (r ? 2 : 3) + '" stroke-linejoin="round"/>' + s;
+  }
+  function frame() {
+    var s = '<title id="sim-svg-t">Avalanche-size distribution on log–log axes for the chosen branching ratio, with the critical run and the slope −3/2 reference line</title>';
+    s += '<rect x="' + PL + '" y="' + PT + '" width="' + (PR - PL) + '" height="' + (PB - PT) + '" fill="none" style="stroke: var(--rule)"/>';
+    for (var e = 0; e <= 6; e++) {
+      var x = px(e);
+      s += '<line x1="' + x + '" x2="' + x + '" y1="' + PT + '" y2="' + PB + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      s += '<text x="' + x + '" y="' + (PB + 18) + '" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">' + pow10(e) + '</text>';
+    }
+    for (var f = 0; f >= -10; f -= 2) {
+      var y = py(f);
+      s += '<line x1="' + PL + '" x2="' + PR + '" y1="' + y + '" y2="' + y + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      s += '<text x="' + (PL - 6) + '" y="' + (y + 4) + '" font-size="13" text-anchor="end" style="fill: var(--ink-2)">' + pow10(f) + '</text>';
+    }
+    s += '<text x="' + ((PL + PR) / 2) + '" y="' + (PB + 38) + '" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">avalanche size S (events)</text>';
+    s += '<text transform="translate(14 ' + ((PT + PB) / 2) + ') rotate(-90)" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">probability density P(S)</text>';
+    // reference line, slope -3/2
+    var ls1 = Math.min(6, (Math.log10(REF_A) - Y0) / 1.5);
+    s += '<line x1="' + px(0) + '" y1="' + py(Math.log10(REF_A)) + '" x2="' + px(ls1) + '" y2="' + py(Math.log10(REF_A) - 1.5 * ls1) + '" style="stroke: var(--ink)" stroke-width="1.6" stroke-dasharray="6 5"/>';
+    // cap marker
+    s += '<line x1="' + px(6) + '" x2="' + px(6) + '" y1="' + PT + '" y2="' + PB + '" style="stroke: var(--warn)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<text x="' + (px(6) - 6) + '" y="' + (PT + 16) + '" font-size="12" text-anchor="end" style="fill: var(--warn)">simulation cap</text>';
+    return s;
+  }
+  var CRIT = null, simSvg = $("sim-svg"), slider = $("sim-m"), out = $("sim-out"), pending = false;
+  function drawSim() {
+    pending = false;
+    var m = parseFloat(slider.value);
+    if (!CRIT) CRIT = simulate(1);
+    var res = m >= 0.9999 ? CRIT : simulate(m);
+    var b = bend(res), s = frame();
+    s += series(CRIT, "stroke: var(--ink-3); opacity: 0.45", 0);
+    if (b) s += '<line x1="' + px(Math.log10(b)) + '" x2="' + px(Math.log10(b)) + '" y1="' + PT + '" y2="' + PB + '" style="stroke: var(--stat)" stroke-width="1.2" stroke-dasharray="2 4"/>' +
+                '<text x="' + (px(Math.log10(b)) + 6) + '" y="' + (PB - 10) + '" font-size="12" style="fill: var(--stat)">bend ≈ ' + fmt(b) + '</text>';
+    s += series(res, "stroke: var(--stat)", 3.2);
+    simSvg.innerHTML = s;
+    out.textContent = m.toFixed(3);
+    slider.setAttribute("aria-valuetext", "m = " + m.toFixed(3));
+    $("sim-stats").innerHTML = '<span>Largest avalanche <b>' + fmt(res.maxS) + '</b></span><span>Over 1,000 events <b>' + (100 * res.over / N_AV).toFixed(2) + '%</b></span><span>Mean size <b>' + res.mean.toFixed(1) + '</b></span>' + (res.capped ? '<span>Reached the cap <b>' + res.capped + '</b></span>' : "");
+    var txt;
+    if (b) txt = "<b>Subcritical, m = " + m.toFixed(3) + ".</b> Small avalanches follow the −3/2 line, then the distribution bends away near S ≈ " + fmt(b) + ". Moving m toward 1 pushes the bend to larger sizes.";
+    else if (m < 0.9999) txt = "<b>Near critical, m = " + m.toFixed(3) + ".</b> The distribution stays close to the −3/2 line out to the largest avalanches sampled here (" + fmt(res.maxS) + " events). A bend still exists beyond them.";
+    else txt = "<b>Critical, m = 1.</b> The distribution follows the −3/2 line until the simulation's own cap of 10⁶ events, which " + res.capped + " of the 40,000 avalanches reached. In a finite system the cutoff is set by system size.";
+    $("sim-read").innerHTML = txt;
+    Array.prototype.forEach.call($("sim-presets").querySelectorAll("button"), function (bt) { bt.setAttribute("aria-pressed", String(Math.abs(parseFloat(bt.getAttribute("data-m")) - m) < 1e-6)); });
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(drawSim); } }
+  slider.addEventListener("input", schedule);
+  $("sim-presets").addEventListener("click", function (e) { var bt = e.target.closest("button"); if (!bt) return; slider.value = bt.getAttribute("data-m"); schedule(); });
+  drawSim();
+
+  /* ---------------- Aggregation figure (in-site) ---------------- */
+  function gamma(k, r) {
+    if (k < 1) return gamma(k + 1, r) * Math.pow(r() || 1e-12, 1 / k);
+    var d = k - 1 / 3, c = 1 / Math.sqrt(9 * d);
+    for (;;) {
+      var x, v; do { x = normal(r); v = 1 + c * x; } while (v <= 0);
+      v = v * v * v; var u = r();
+      if (u < 1 - 0.0331 * x * x * x * x) return d * v;
+      if (Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v;
+    }
+  }
+  var AL = 52, AR = 508, AT = 12, AB = 282, TX0 = -2, TX1 = 4, AY0 = -8, AY1 = 0;
+  function ax(lt) { return AL + (lt - TX0) / (TX1 - TX0) * (AR - AL); }
+  function ay(ly) { return AT + (AY1 - Math.max(AY0, ly)) / (AY1 - AY0) * (AB - AT); }
+  function curve(fn, style, w, dash, from) {
+    var d = "", start = from == null ? TX0 : from;
+    for (var lt = start; lt <= TX1 + 1e-9; lt += 0.02) {
+      var ly = fn(Math.pow(10, lt));
+      if (!isFinite(ly)) break;
+      d += (d ? "L" : "M") + ax(lt).toFixed(1) + " " + ay(ly).toFixed(1);
+      if (ly < AY0) break;
+    }
+    return '<path d="' + d + '" fill="none" style="' + style + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + '/>';
+  }
+  function drawAgg() {
+    var k = parseFloat($("agg-k").value), r = rng(7);
+    $("agg-out").textContent = k.toFixed(1);
+    var s = '<title id="agg-svg-t">Six exponential decays drawn from a Gamma distribution of rates, and their population average, which follows a straight line of slope minus k on log–log axes</title>';
+    s += '<rect x="' + AL + '" y="' + AT + '" width="' + (AR - AL) + '" height="' + (AB - AT) + '" fill="none" style="stroke: var(--rule)"/>';
+    for (var e = TX0; e <= TX1; e++) {
+      s += '<line x1="' + ax(e) + '" x2="' + ax(e) + '" y1="' + AT + '" y2="' + AB + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      s += '<text x="' + ax(e) + '" y="' + (AB + 17) + '" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">' + pow10(e) + '</text>';
+    }
+    for (var f = 0; f >= -8; f -= 2) {
+      s += '<line x1="' + AL + '" x2="' + AR + '" y1="' + ay(f) + '" y2="' + ay(f) + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      s += '<text x="' + (AL - 6) + '" y="' + (ay(f) + 4) + '" font-size="13" text-anchor="end" style="fill: var(--ink-2)">' + pow10(f) + '</text>';
+    }
+    s += '<text x="' + ((AL + AR) / 2) + '" y="' + (AB + 36) + '" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">time t (units of 1/θ)</text>';
+    for (var i = 0; i < 6; i++) {
+      var lam = gamma(k, r);
+      s += curve(function (t) { return -lam * t / Math.LN10; }, "stroke: var(--ink-3)", 1.2, null);
+    }
+    s += curve(function (t) { return -k * Math.log10(t); }, "stroke: var(--ink)", 1.5, "6 5", 0);
+    s += curve(function (t) { return -k * Math.log10(1 + t); }, "stroke: var(--stat)", 3.2, null);
+    s += '<text x="' + (AR - 8) + '" y="' + (AT + 18) + '" font-size="13" text-anchor="end" style="fill: var(--stat)">average: (1 + t)⁻ᵏ, tail slope −' + k.toFixed(1) + '</text>';
+    s += '<text x="' + (AL + 8) + '" y="' + (AB - 10) + '" font-size="12" style="fill: var(--ink-2)">single units: exponential</text>';
+    $("agg-svg").innerHTML = s;
+    $("agg-k").setAttribute("aria-valuetext", "shape k = " + k.toFixed(1) + ", tail slope minus " + k.toFixed(1));
+  }
+  $("agg-k").addEventListener("input", drawAgg);
+  drawAgg();
+
+  /* ---------------- Avalanche scorecard ---------------- */
+  function G(x) { return '<span class="grade" data-g="' + x + '">' + x + '</span>'; }
+  function A(t, u) { return "<a href='" + u + "'>" + t + "</a>"; }
+  var CRL = { Y: "Yes", P: "Part", N: "No", T: "n.t.", D: "–" };
+  function C(code, note) { return '<span class="cr cr--' + code + '">' + CRL[code] + '</span>' + (note ? '<span class="cn">' + note + '</span>' : ""); }
+  var T = C("T"), D = C("D");
+  // [prep, study, preparation, exponents and signals, C1..C5, met, rung]
+  var AV = [
+    ["vitro", A("Beggs &amp; Plenz 2003", "https://doi.org/10.1523/JNEUROSCI.23-35-11167.2003"), "Rat cortical slices and cultures, LFP", "τ ≈ 3/2 (" + A("as cited", "https://arxiv.org/html/2604.21071") + ")", C("N"), T, T, T, C("N"), "≈0.5", G("C") + " lower / 1–2"],
+    ["vivo", A("Petermann et al. 2009", "https://www.pnas.org/doi/10.1073/pnas.0904089106"), "Awake macaque, chronic arrays, nLFP", "τ ≈ 1.5; cutoff vs array size [unverified]", C("N"), T, T, T, C("P", "array window [unverified]"), "≈1", G("C") + " lower / 2"],
+    ["vitro", A("Shew et al. 2009", "https://www.jneurosci.org/content/29/49/15595"), "Rat cortex–VTA co-cultures on MEAs, 16 cultures, 47 experiments", "κ = 1.14 ± 0.01 at baseline; picrotoxin 1.51; AP5/DNQX 0.81; dynamic range peaks at baseline (5.0 vs 2.4 and 3.4)", C("N"), T, T, T, C("P", "drugs move κ, not a cutoff"), "≈0.5", G("C") + " lower / 2 plus a functional peak"],
+    ["vitro", A("Klaus, Yu &amp; Plenz 2011", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3102672/"), "Cultures, about 53,000 avalanches per culture", "Cutoff collapses against electrode count (27–91)", C("P"), T, T, T, C("P", "window, not tissue"), "≈1", G("C") + " / 2–3"],
+    ["vitro", A("Friedman et al. 2012", "https://link.aps.org/accepted/10.1103/PhysRevLett.108.208102"), "Rat cortical cultures, spikes", "τ = 1.6 ± 0.2; α = 1.7 ± 0.2; 1/σνz = 1.3 ± 0.05", C("Y", "wide errors"), C("P", "(1.7 − 1)/(1.6 − 1) = 1.17 vs 1.3 [derived]"), C("Y"), C("P", "shapes called parabolic, which conflicts with 1.3"), C("N"), "≈3", G("C") + " / 3–4"],
+    ["human", A("Shriki et al. 2013", "https://www.mrc-cbu.cam.ac.uk/wp-content/uploads/www/sites/3/2013/06/ShrikiEtAl_JN_2013_neural_avalanches_resting_MEG.pdf"), "Human resting MEG, 124 subjects", "α ≈ 3/2 at the bin where branching ≈ 1; no uncertainty given; cutoff linear in array size (R² = 0.99); phase-shuffled and empty-room controls abolish the power law", C("N"), T, T, T, C("P", "sensor window"), "≈1", G("C") + " lower / 2"],
+    ["human", A("Meisel et al. 2013", "https://www.jneurosci.org/content/33/44/17363"), "Human EEG, 40 h sleep deprivation, 8 men", "Branching σ 1.17 ± 0.03 (0–9 h) → 1.45 ± 0.09 (30–39 h); recovery sleep restores it", C("N"), T, T, T, C("P", "time awake moves σ"), "≈0.5", G("C") + " lower / 2"],
+    ["vivo", A("Scott et al. 2014", "https://www.jneurosci.org/content/34/50/16611"), "Mouse L2/3, voltage imaging, pentobarbital → wake", "Slope ≈ −1.5 when awake, 2.6% ± 0.6% deviation, 2.8 ± 0.2 decades; κ invariant under spatial coarse-graining only when awake; anesthetised 13% ± 3%", C("N"), T, T, T, C("P", "state"), "≈1", G("C") + " / 2"],
+    ["vivo human", A("Priesemann et al. 2014", "https://www.frontiersin.org/journals/systems-neuroscience/articles/10.3389/fnsys.2014.00108/full"), "Rat, cat and macaque spikes; human intracranial LFP (5 subjects)", "No clean spike power law; bin-dependent LFP slopes; reproduced only by a subsampled, driven, slightly subcritical model", C("N"), C("N"), T, T, T, "0 (informative negative)", "Against criticality at the observed scale"],
+    ["vivo", A("Wilting &amp; Priesemann 2018", "https://www.nature.com/articles/s41467-018-04725-4"), "Rat hippocampus, anesthetised cat V1, macaque PFC (no human data)", "Subsampling-invariant m̂ median 0.984 (0.963–0.998); autocorrelation 100–2,000 ms", D, D, D, D, D, "Not an avalanche test", "Distance-to-criticality estimate"],
+    ["vivo", A("Ponce-Alvarez et al. 2018", "https://www.sciencedirect.com/science/article/pii/S089662731830953X"), "Larval zebrafish, 6–8 dpf, whole-brain light-sheet Ca²⁺, 6 larvae + 2 on heptanol, 41k–89k ROIs, dt = 0.47 s", "τ = 2.01 ± 0.03; α = 3.01 ± 0.11; σνz = 0.54 ± 0.02 (1/σνz ≈ 1.85); spectrum ∝ 1/f<sup>1/σνz</sup>", C("Y"), C("Y", "1.99 predicted vs 1.85 measured, within about 1–2 SE depending on how errors combine [derived]"), C("Y"), C("P", "exponent set matches RFIM; no shape-asymmetry test reported"), C("P", "heptanol abolishes scaling and visual stimulation shifts toward the ordered side; no cutoff exponent"), "≈4", G("C") + " upper edge (B candidate) / 4"],
+    ["vivo", A("Fontenele et al. 2019", "https://www.biorxiv.org/content/10.1101/454934v1.full"), "Urethane-anesthetised rat V1/A1, spikes", "τ = 1.52 ± 0.09, α = 1.7 ± 0.1 only at ⟨CV⟩* = 1.4 ± 0.2; implied ratio ≈ 1.35 [derived]; exponents vary continuously with CV", C("Y"), C("P", "one state only"), C("Y"), C("N", "non-mean-field, no class match"), C("P", "state variable moves the system through the relation"), "≈3", G("C") + " / 3–4, partial 7"],
+    ["vivo", A("Ma et al. 2019", "https://www.sciencedirect.com/science/article/pii/S0896627319307378"), "Freely behaving rats, V1, 7 rats × 7 days", "DCC = |β<sub>emp</sub> − (α−1)/(τ−1)| &lt; 0.2 at baseline; more than triples in the first 4 h after monocular deprivation; back to baseline by 48 h, before firing rates recover", C("P"), C("Y", "as the metric"), T, T, C("P", "perturbation plus homeostatic return"), "≈1.5", G("C") + " / 3 plus intervention"],
+    ["vitro", A("Fosque et al. 2021", "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.126.098101"), "Mouse and rat organotypic cultures (3 public datasets)", "τ 1.57–1.65; α 1.73–1.98; relation “approximately holds” as exponents drift with drive", C("P"), C("Y"), T, T, C("P", "drive, inferred via a model"), "≈2", G("E") + " tunable / 3"],
+    ["vivo", A("Morales, di Santo &amp; Muñoz 2023", "https://www.pnas.org/doi/10.1073/pnas.2208998120"), "Mouse, public recordings across many regions", "“Quasi-universal” coarse-graining scaling; exponent values not retrieved", C("P"), T, T, T, T, "Not scorable", G("C") + " / 3 (renormalization-group track)"],
+    ["vivo", A("Capek et al. 2023", "https://www.nature.com/articles/s41467-023-37976-x"), "Awake mice, 2-photon, ACC/mPFC, S1, V1, plus mesoscope and Allen data", "χ<sub>short</sub> ≈ 2 with parabolic collapse; χ<sub>long</sub> ≈ 1–1.3; size slope crosses 1 under coarse-graining; shuffles abolish χ ≈ 2; rest vs locomotion leaves χ unchanged", C("P"), C("N", "authors: relation singular as α → 1"), C("Y"), C("Y", "but the mean-field parabola is the least discriminating shape"), C("N"), "≈2.5–3", G("C") + " / 3–4"],
+    ["vivo", A("Castro et al. 2024", "https://journals.aps.org/prxlife/abstract/10.1103/PRXLife.2.023008"), "Urethane rat V1, 3 h", "Scaling regime occupied ≈75% of the time; “scale invariance is intermittent”", D, D, D, D, C("P", "spontaneous state"), "Not scorable", "State-dependence evidence"],
+    ["vivo", A("Xu et al. 2024", "https://www.nature.com/articles/s41593-023-01536-9"), "Freely behaving rats, V1, 8 rats, 10–14 days", "Waking raises DCC and sleep lowers it; 90 min of enforced waking raises it; DCC predicts sleep/wake transitions better than slow-wave activity", C("P"), C("Y", "as the metric"), T, T, C("P", "state"), "≈1.5", G("C") + " / 3 plus intervention"]
+  ];
+  var avBody = $("av-body");
+  avBody.innerHTML = AV.map(function (r) {
+    return '<tr data-prep="' + r[0] + '"><td class="st">' + r[1] + '</td><td class="prep">' + r[2] + '</td><td class="ex">' + r[3] + '</td>' +
+      [4, 5, 6, 7, 8].map(function (i) { return '<td class="c">' + r[i] + '</td>'; }).join("") +
+      '<td class="met">' + r[9] + '</td><td class="rung gtxt">' + r[10] + '</td></tr>';
+  }).join("");
+  function avCount() {
+    var rows = avBody.querySelectorAll("tr"), shown = 0;
+    Array.prototype.forEach.call(rows, function (r) { if (!r.hidden) shown++; });
+    $("av-count").textContent = "Showing " + shown + " of " + rows.length + " studies";
+  }
+  // Document-level listeners run after site.js's element-level filter and search handlers.
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#av-seg button")) avCount(); });
+  document.addEventListener("input", function (e) { if (e.target === $("av-search")) avCount(); });
+  avCount();
+
+  /* ---------------- Facts ---------------- */
+  // [kind, text (bold lead | rest), sources [[label, url]], status, grade or null]
+  var FACTS = [
+    ["aval", "Only one crackling system passes all five tests.| Barkhausen noise in magnets has two measured classes (τ = 1.50 ± 0.05 and 1.27 ± 0.03), cutoff exponents and class-specific pulse shapes. No neural dataset does.", [["Durin & Zapperi 2000", "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.84.4705"], ["Papanikolaou et al. 2011", "https://www.nature.com/articles/nphys1884"]], "Physics benchmark", "B"],
+    ["aval", "The best brain dataset is a fish.| Whole-brain light-sheet imaging of larval zebrafish gave τ = 2.01 and α = 3.01, matching the 3D random-field Ising model rather than directed percolation.", [["Ponce-Alvarez et al. 2018", "https://www.sciencedirect.com/science/article/pii/S089662731830953X"]], "Upper edge, B candidate; n = 6 fish", "C"],
+    ["aval", "Even a rested human brain branches slightly above 1.| EEG branching was 1.17 ± 0.03 in the first nine hours awake and 1.45 ± 0.09 after 30–39 hours; recovery sleep restored it.", [["Meisel et al. 2013", "https://www.jneurosci.org/content/33/44/17363"]], "Lower C, strong control-parameter signal", "C"],
+    ["aval", "The scaling recovers before the neurons do.| After one eye was closed, the deviation from criticality more than tripled within four hours and was back to baseline by 48 h, while firing rates took about 84 h.", [["Ma et al. 2019", "https://www.sciencedirect.com/science/article/pii/S0896627319307378"]], "A regulated index; later summaries say 24 h, the primary paper 48 h", "C"],
+    ["aval", "In vivo spiking runs slightly subcritical.| A subsampling-corrected branching ratio of about 0.98 (0.963–0.998) was found in rat, cat and macaque. No human data were included.", [["Wilting & Priesemann 2018", "https://www.nature.com/articles/s41467-018-04725-4"]], "Distance-to-criticality estimate", null],
+    ["aval", "The same curve, two opposite readings.| Bin size correlates with the scale-invariant range at ρ = 0.89. One 2025 synthesis reads that as criticality revealed; a 2026 one reads it as a measurement confound.", [["Hengen & Shew 2025", "https://www.sciencedirect.com/science/article/pii/S0896627325003915"], ["Sipling et al. 2026", "https://arxiv.org/html/2604.21071"]], "Unresolved; both hypotheses predict it", null],
+    ["eeg", "Your EEG needs correlated neurons.| Uncorrelated activity from about 16 billion neurons would give about 10⁻² µV² at the scalp; observed EEG is 50–200 µV², about four orders of magnitude more.", [["Brake et al. 2024", "https://www.nature.com/articles/s41467-024-45922-8"]], "Checked; model plus human data", null],
+    ["eeg", "Propofol slows inhibition before you lose consciousness.| The fitted inhibitory decay constant went from 16.7 to 43.2 ms, matching in vitro GABA-A kinetics.", [["Brake et al. 2024", "https://www.nature.com/articles/s41467-024-45922-8"]], "Well supported mechanistically; n = 14", null],
+    ["eeg", "The fit range can erase most of an exponent.| A simulated spectrum with true exponent 2 returns 1.97 when fitted to 10 Hz and 0.70 when fitted to 200 Hz.", [["Gerster et al. 2022", "https://link.springer.com/article/10.1007/s12021-022-09581-8"]], "Simulation", null],
+    ["eeg", "Disorders push the 1/f exponent every which way.| Across 143 clinical reports, 35% of comparisons found it increased, 31% decreased and 30% found no difference.", [["Donoghue 2025", "https://www.medrxiv.org/content/10.1101/2024.10.14.24314925v2"]], "Vote count, not a meta-analysis", null],
+    ["eeg", "Nearly a million neurons at once.| Light Beads Microscopy imaged up to 970,546 neurons, and the reliable dimensionality of their activity kept growing with neuron number.", [["Manley et al. 2024", "https://www.cell.com/neuron/fulltext/S0896-6273(24)00121-1"]], "New; single lab; exponent sign to verify", null],
+    ["beh", "Wake bouts have a density exponent near 2.2, not 1.3.| Mice, rats, cats and humans share a wake-bout density exponent of 2.0–2.3; the famous 1.3 is the cumulative exponent.", [["Lo et al. 2004", "https://doi.org/10.1073/pnas.0408242101"]], "C–E, at risk of X", null],
+    ["beh", "The power law of practice lives in group averages.| Most individual learning curves are better fitted by an exponential; averaging exponentials with different rates makes the group curve look like a power law.", [["Heathcote, Brown & Mewhort 2000", "https://doi.org/10.3758/BF03212979"]], "X at the individual level; R as an aggregate", null],
+    ["beh", "Lockdown split the mixture.| In 2.1 billion displacements by 4.4 million Chilean users, 81% of per-user log-normal classifications survived lockdown against 32% of power-law ones.", [["Ferres & Gonçalves 2026", "https://arxiv.org/abs/2608.23194"]], "Preprint, not peer reviewed", null]
+  ];
+  var KIND = { aval: "Avalanches", eeg: "EEG and spikes", beh: "Behaviour" };
+  function amp(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  $("fact-list").innerHTML = FACTS.map(function (f, i) {
+    var parts = f[1].split("|"), text = "<strong>" + amp(parts[0]) + "</strong>" + amp(parts.slice(1).join(""));
+    var src = f[2].map(function (s) { return '<a href="' + s[1] + '">' + amp(s[0]) + "</a>"; }).join("; ");
+    var st = f[3], cls = /^Preprint|Unresolved|Vote|Simulation/.test(st) ? "chip chip--warn" : /^(Checked|Well supported|Physics)/.test(st) ? "chip chip--stat" : "chip";
+    var g = f[4] ? '<span class="grade" data-g="' + f[4] + '" title="Grade ' + f[4] + '">' + f[4] + "</span>" : "";
+    return '<article class="fact" data-kind="' + f[0] + '"><p><span class="num muted">' + (i + 1) + '.</span> ' + text + '</p><div class="meta">' + g + '<span class="' + cls + '" style="white-space: normal">' + amp(st) + '</span><span>' + KIND[f[0]] + ' · ' + src + "</span></div></article>";
+  }).join("");
+
+  /* ---------------- Status markers: wrap the report's bracketed flags in compact tags ---------------- */
+  var MK = /\[(unverified(?: details| values| formula)?|content unverified|title only|as cited|preprint|derived)\]/g;
+  function tag(word) {
+    var s = document.createElement("span");
+    if (/unverified/.test(word)) { s.className = "mk mk--unv"; s.title = "Could not be re-read; verify before citing"; }
+    else if (word === "preprint") { s.className = "mk mk--pre"; s.title = "Preprint, not peer reviewed"; }
+    else if (word === "derived") { s.className = "mk mk--ih"; s.title = "The report's own arithmetic or inference"; }
+    else { s.className = "mk"; s.title = word === "title only" ? "Only the bibliographic record was confirmed" : "Read through a later paper that quotes it"; }
+    s.textContent = word;
+    return s;
+  }
+  (function markers() {
+    var root = document.getElementById("main"); if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || p.closest("script, style, svg, .mk, title")) return NodeFilter.FILTER_REJECT;
+        MK.lastIndex = 0;
+        return MK.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var t = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      MK.lastIndex = 0;
+      while ((m = MK.exec(t))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+        frag.appendChild(tag(m[1]));
+        last = m.index + m[0].length;
+      }
+      if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

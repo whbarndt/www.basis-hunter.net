@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecology and evolution · Scale</title>
+<meta name="description" content="Fifty-three ecological and evolutionary scaling claims, from population chaos and Taylor's law to forest fragments and fire sizes, each with its range in decades, its status as the research report gives it, and whether alternatives were tested.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: the Ecology and evolution hub. Shared tokens and components live in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+  .hub-hero { padding-block: var(--s-7) var(--s-5); display: grid; gap: var(--s-5); }
+  .hub-hero h1 { max-width: 22ch; font-size: clamp(2.2rem, 5vw, 3.5rem); }
+  .hub-hero h1 em { font-style: italic; color: var(--stat); }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+  @media (max-width: 860px) { .hero-top { grid-template-columns: minmax(0, 1fr); } }
+
+  /* status markers (same look as the other section pages) */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .legend li .mk, .legend li .st { margin: 0; }
+  .legend--wide li { grid-template-columns: 5.4rem minmax(0, 1fr); }
+  .gtext { font: 500 var(--t-xs)/1.35 var(--f-mono); color: var(--ink-2); }
+  .offl { display: inline-grid; place-items: center; min-height: 1.6rem; padding-inline: 0.3rem; font: 700 0.62rem/1.05 var(--f-ui); letter-spacing: 0.03em; text-transform: uppercase; text-align: center; border-radius: 4px; border: 1.5px dotted var(--ink-3); color: var(--ink-3); background: var(--paper-3); vertical-align: middle; }
+  .p4 { display: inline-block; font: 600 0.68rem/1.35 var(--f-mono); padding: 0.16rem 0.36rem; border-radius: 3px; border: 1.5px solid var(--ink); color: var(--ink); background: var(--paper-3); }
+  .p4--off { border-style: dotted; border-color: var(--ink-3); color: var(--ink-2); }
+  .p4--x { border-color: var(--bad); color: var(--bad); }
+  .p4--lo { border-color: var(--ink-3); color: var(--ink-2); }
+  .p4--r { border-style: dashed; border-color: var(--ink-3); color: var(--ink-2); }
+
+  /* status words, copied from the report's master table */
+  .st { display: inline-block; font: 600 0.66rem/1.3 var(--f-ui); letter-spacing: 0.01em; padding: 0.16rem 0.4rem; border-radius: 3px; border: 1px dashed var(--ink-3); color: var(--ink-2); background: var(--paper-3); }
+  .st[data-k="robust"] { border: 1px solid color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .st[data-k="accepted"] { border: 1px solid var(--ink); color: var(--ink); }
+  .st[data-k="contested"] { border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); color: var(--warn); background: var(--warn-soft); }
+  .st[data-k="failed"] { border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); background: transparent; }
+
+  /* ---------- the claims chart ---------- */
+  .cchart { display: grid; gap: var(--s-3); position: relative; }
+  .cchart > .skip:focus { left: 0; top: -2.4rem; }
+  .ctop { display: grid; gap: var(--s-2); font-family: var(--f-ui); }
+  .frow { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+  .flab { font: 600 var(--t-xs)/1.2 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); min-width: 6.4rem; }
+  .cchart .seg { border-radius: 18px; }
+  .cchart .seg button { padding: 0.42rem 0.62rem; }
+  .ctop .count { font-size: var(--t-sm); color: var(--ink-2); }
+  .cgrid { --strip: minmax(0, 23rem); border-top: 2px solid var(--ink); }
+  .chead, .crow { display: grid; grid-template-columns: minmax(0, 1fr) var(--strip); gap: var(--s-2) var(--s-5); align-items: center; }
+  .chead { position: sticky; top: calc(57px + env(safe-area-inset-top, 0px)); z-index: 4; background: var(--paper); padding: var(--s-2) 0 2px; border-bottom: 1px solid var(--ink-3); align-items: end; }
+  .chead .lbl { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); padding-bottom: 0.25rem; }
+  .zones { display: grid; grid-template-columns: 1fr 3fr; font: 600 0.64rem/1.2 var(--f-ui); color: var(--ink-2); margin-bottom: 3px; }
+  .zones span { padding: 0 0.25rem 2px; border-bottom: 1px solid var(--rule); }
+  .zones span + span { border-left: 1px dashed var(--ink-3); }
+  .ticks { position: relative; height: 1rem; font: 500 0.66rem/1 var(--f-mono); color: var(--ink-3); }
+  .ticks span { position: absolute; top: 0.15rem; transform: translateX(-50%); }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+  .cgrp { font: 700 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); padding: var(--s-4) 0 var(--s-2); border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; align-items: baseline; }
+  .cgrp small { font: 500 var(--t-xs)/1.3 var(--f-ui); text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+  .cgrp[hidden] { display: none; }
+  .crows > div[data-row] { border-bottom: 1px solid var(--rule); }
+  .crow {
+    appearance: none; -webkit-appearance: none; background: transparent; border: 0; margin: 0; width: 100%;
+    text-align: left; font: inherit; color: inherit; padding: 0.42rem 0; cursor: pointer; border-radius: 0;
+  }
+  .crow:hover { background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+  .crow[aria-expanded="true"] { background: var(--paper-2); }
+  .crow .lab { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: baseline; min-width: 0; padding-left: 0.2rem; }
+  .crow .no { font: 600 0.68rem/1.3 var(--f-mono); color: var(--ink-3); min-width: 1.9rem; }
+  .crow .ln { font: 600 var(--t-sm)/1.3 var(--f-ui); color: var(--ink); }
+  .crow .tw { font: 600 0.72rem/1 var(--f-ui); color: var(--ink-3); margin-left: auto; padding-right: 0.3rem; }
+  .crow[aria-expanded="true"] .tw { transform: rotate(90deg); }
+  .cstrip {
+    display: block; position: relative; height: 1.7rem; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+    background: linear-gradient(to right, color-mix(in srgb, var(--warn-soft) 70%, transparent) 0 25%, transparent 25% 100%);
+  }
+  .cstrip--none { background: none; border-right-color: transparent; }
+  .cstrip .vl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--ink-3); }
+  .cstrip .vg { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--rule); }
+  .cstrip .bar { position: absolute; left: 0; top: 50%; height: 6px; transform: translateY(-50%); border-radius: 0 3px 3px 0; background: color-mix(in srgb, var(--ink) 42%, transparent); }
+  .cstrip .bar--iv { background: color-mix(in srgb, var(--ink) 14%, transparent); border: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); height: 8px; }
+  .cstrip .bar--fl { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 70%, transparent) 0 6px, transparent 6px 9px); }
+  .cstrip .bar--iv.bar--fl { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 30%, transparent) 0 6px, transparent 6px 9px); border-color: color-mix(in srgb, var(--warn) 70%, transparent); }
+  .cstrip .bar--lb { background: linear-gradient(to right, color-mix(in srgb, var(--ink) 42%, transparent), transparent); border-radius: 0; }
+  .cstrip .bar--lb.bar--fl { background: linear-gradient(to right, color-mix(in srgb, var(--warn) 70%, transparent), transparent); }
+  .cstrip .ov { position: absolute; right: 1.3rem; top: 50%; transform: translateY(-50%); font: 600 0.66rem/1 var(--f-mono); color: var(--ink); background: var(--paper-3); padding: 0.1rem 0.25rem; border-radius: 3px; }
+  .cstrip .nw { position: absolute; left: 1.5rem; right: 0.3rem; top: 50%; transform: translateY(-50%); font: italic 400 var(--t-xs)/1.15 var(--f-body); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .am { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; transform: translate(-50%, -50%); border: 2px solid var(--ink); border-radius: 50%; background: var(--paper-3); }
+  .am--y { background: var(--ink); }
+  .am--p { background: linear-gradient(to right, var(--ink) 50%, var(--paper-3) 50%); }
+  .am--n { border-color: var(--ink-3); }
+  .am--o { width: 0.62rem; height: 0.62rem; border-radius: 1px; border: 1.5px solid var(--ink-3); background: var(--paper-2); }
+  .cdet { padding: var(--s-3) var(--s-3) var(--s-4); background: var(--paper-2); display: grid; gap: var(--s-3); }
+  .cdet[hidden] { display: none; }
+  .cdet dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); }
+  @media (max-width: 640px) { .cdet dl { grid-template-columns: minmax(0, 1fr); } }
+  .cdet dt { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .cdet dd { margin: 0.2rem 0 0; font-size: var(--t-sm); line-height: 1.45; }
+  .cdet .go { font: 600 var(--t-sm)/1.2 var(--f-ui); }
+  .ckey { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font: 500 var(--t-xs)/1.4 var(--f-ui); color: var(--ink-2); align-items: center; }
+  .ckey .k { display: inline-flex; gap: 0.45rem; align-items: center; }
+  .ckey i { display: inline-block; flex: none; position: static; transform: none; }
+  .ckey i.b { width: 1.6rem; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 42%, transparent); }
+  .ckey i.bi { width: 1.6rem; height: 8px; border: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); border-radius: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .ckey i.bl { width: 1.6rem; height: 6px; background: linear-gradient(to right, color-mix(in srgb, var(--ink) 42%, transparent), transparent); }
+  .ckey i.bf { width: 1.6rem; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 70%, transparent) 0 6px, transparent 6px 9px); }
+  .ctable summary { font: 600 var(--t-sm)/1.3 var(--f-ui); cursor: pointer; padding: var(--s-2) 0; }
+  .ctable td { min-width: 9rem; }
+  .ctable td:first-child { min-width: 2.4rem; font: 600 var(--t-xs)/1.5 var(--f-mono); color: var(--ink-2); }
+  .ctable td:nth-child(2) { font-family: var(--f-ui); font-weight: 600; min-width: 11rem; }
+  .ctable tr.grp td { font: 700 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); background: var(--paper-2); padding-left: 0.5rem; }
+  @media (max-width: 720px) {
+    .chead, .crow { grid-template-columns: minmax(0, 1fr); }
+    .chead .lbl { display: none; }
+    .crow { padding: 0.45rem 0 0.4rem; }
+  }
+
+  /* doors and topic cards */
+  .door-wrap { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+  .door .eyebrow { color: var(--stat); }
+  .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-4) var(--s-5); margin-top: var(--s-6); }
+  .topic { display: grid; gap: var(--s-2); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .topic .no { font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .topic h3 { font-family: var(--f-ui); font-size: var(--t-md); font-weight: 700; line-height: 1.3; }
+  .topic p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .topic .go { font: 600 var(--t-sm)/1.3 var(--f-ui); }
+
+  /* tables */
+  .ltab th, .gtab th, .otab th, .ctab th, .dtab th { white-space: normal; }
+  .ltab td { min-width: 8rem; }
+  .ltab td:first-child { font-family: var(--f-ui); font-weight: 600; min-width: 9.5rem; }
+  .ltab td:nth-child(2) { min-width: 8.6rem; }
+  .gtab td { min-width: 8.6rem; }
+  .gtab td:first-child { font-family: var(--f-ui); font-weight: 600; }
+  .ctab td { min-width: 12rem; }
+  .ctab td:first-child { font-family: var(--f-ui); font-weight: 600; }
+  .dtab td { min-width: 10rem; }
+  .dtab td:first-child { min-width: 13rem; }
+  .otab td { min-width: 10rem; }
+  .otab td:first-child { font-family: var(--f-ui); font-weight: 700; min-width: 9.5rem; }
+  .otab td:nth-child(3) { min-width: 15rem; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+
+  /* sorted outcomes, placements, generators */
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-4) var(--s-5); }
+  .feat { display: grid; gap: var(--s-2); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .feat--bad { border-top-color: var(--bad); }
+  .feat--stat { border-top-color: var(--stat); }
+  .feat .no { font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .feat h3 { font-family: var(--f-ui); font-size: var(--t-md); font-weight: 700; line-height: 1.3; }
+  .feat p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .eq { font-family: var(--f-mono); font-size: 0.86em; white-space: nowrap; }
+  .gen { align-content: start; gap: var(--s-3); }
+  .gen h3 { font-size: var(--t-lg); }
+
+  /* exchanges */
+  .words { display: grid; gap: var(--s-5); }
+  .exch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
+  .exch > h3 { grid-column: 1 / -1; font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .exch .side { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+  .exch .who { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .exch .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .exch .note { grid-column: 1 / -1; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; border-left: 3px solid var(--stat); padding-left: var(--s-3); }
+  @media (max-width: 700px) { .exch { grid-template-columns: minmax(0, 1fr); } }
+
+  /* across the site */
+  .across { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+  .xsec { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .xsec .t { font-family: var(--f-ui); font-weight: 700; font-size: var(--t-sm); }
+  .xsec p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .facts .meta .st { white-space: normal; }
+  .sources a { word-break: break-word; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="ecology"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hub-hero" aria-labelledby="hub-title">
+    <div class="hero-top">
+      <div class="stack">
+        <span class="eyebrow">Ecology and evolution</span>
+        <h1 id="hub-title">Likelihood tests dissolve most of ecology's power laws, and what survives is <em>windowed</em></h1>
+      </div>
+      <p class="lede">Judged by the Foundations checklist, almost none of the celebrated power laws of ecology and evolution survives as a scale-free law. What survives is a smaller set of windowed regularities whose exponents are fixed by crossovers, mixtures, constraints and sampling. The chart lists the 53 claims the research report grades, with each one's range, status and test of alternatives.</p>
+    </div>
+
+    <figure class="fig cchart" id="claims" aria-labelledby="c-cap">
+      <a class="skip" href="#pages">Skip the chart</a>
+      <div class="ctop">
+        <div class="frow">
+          <span class="flab" id="f-topic-l">Topic</span>
+          <div class="seg" role="group" aria-labelledby="f-topic-l" id="f-topic">
+            <button type="button" data-value="all" aria-pressed="true">All seven</button>
+            <button type="button" data-value="1" aria-pressed="false">Chaos</button>
+            <button type="button" data-value="2" aria-pressed="false">Taylor's law</button>
+            <button type="button" data-value="3" aria-pressed="false">Macroecology</button>
+            <button type="button" data-value="4" aria-pressed="false">Movement</button>
+            <button type="button" data-value="5" aria-pressed="false">Size and food webs</button>
+            <button type="button" data-value="6" aria-pressed="false">Macroevolution</button>
+            <button type="button" data-value="7" aria-pressed="false">Landscapes and fire</button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="flab" id="f-status-l">Status word</span>
+          <div class="seg" role="group" aria-labelledby="f-status-l" id="f-status">
+            <button type="button" data-value="all" aria-pressed="true">Any</button>
+            <button type="button" data-value="robust" aria-pressed="false">Robust</button>
+            <button type="button" data-value="accepted" aria-pressed="false">Gold standard, accepted or supported</button>
+            <button type="button" data-value="contested" aria-pressed="false">Contested or debated</button>
+            <button type="button" data-value="failed" aria-pressed="false">Refuted, rejected or overturned</button>
+            <button type="button" data-value="other" aria-pressed="false">Other wording</button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="flab" id="f-alt-l">Alternatives tested?</span>
+          <div class="seg" role="group" aria-labelledby="f-alt-l" id="f-alt">
+            <button type="button" data-value="all" aria-pressed="true">Any</button>
+            <button type="button" data-value="y" aria-pressed="false">Yes</button>
+            <button type="button" data-value="p" aria-pressed="false">Partly</button>
+            <button type="button" data-value="n" aria-pressed="false">No, none or not stated</button>
+            <button type="button" data-value="o" aria-pressed="false">Described in other words</button>
+          </div>
+        </div>
+        <span class="count" id="c-count" aria-live="polite"></span>
+      </div>
+      <div class="cgrid">
+        <div class="chead" aria-hidden="true">
+          <span class="lbl">Claim · status (2026), in the report's words</span>
+          <div>
+            <div class="zones"><span>Under 2</span><span>Range in decades, where the table gives a number</span></div>
+            <div class="ticks"><span style="left:0">0</span><span style="left:25%">2</span><span style="left:50%">4</span><span style="left:75%">6</span><span style="left:100%">8</span></div>
+          </div>
+        </div>
+        <div class="crows" id="c-rows"></div>
+      </div>
+      <div class="ckey" aria-label="Chart key">
+        <span class="k"><i class="b"></i>Range in decades, as the table states it</span>
+        <span class="k"><i class="bi"></i>Stated as an interval or an upper bound</span>
+        <span class="k"><i class="bl"></i>Lower bound (“&gt;4”, “or more”)</span>
+        <span class="k"><i class="bf"></i>Range flagged as the report's inference</span>
+        <span class="k"><i class="am am--y"></i>Alternatives tested: yes</span>
+        <span class="k"><i class="am am--p"></i>Partly</span>
+        <span class="k"><i class="am am--n"></i>No, none, not stated or not reported</span>
+        <span class="k"><i class="am am--o"></i>The table describes the comparison in other words</span>
+      </div>
+      <figcaption id="c-cap"><b>Figure</b>Each row is one claim from the report's master table, grouped by its seven topics and kept in table order. A bar shows the range in linear decades of the independent variable or of the fitted tail, where the table gives a number: 24 of the 53 rows do. The other 29 give no range, or a measure that is not in decades (a series length, a duration, a lattice size), and the row prints the table's words instead. The shaded band marks ranges under two decades, the minimum the Foundations report sets. The marker shows the table's “Alternatives tested?” column, which records whether a likelihood or information-criterion comparison against a named non-power-law form was run. Status words are copied from the report; the status filter matches the words printed in each status, so a status with two words (“Reddening robust; 1/f contested”) appears under both and is coloured by the less favourable word. Select a row for the claimed form, the best-supported form, the mechanism and the source. <a href="#grades">How to read statuses and markers</a>.</figcaption>
+      <details class="ctable">
+        <summary>Show all 53 rows as a table</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Law or pattern</th><th>Claimed form, exponent ± spread</th><th>Range (decades)</th><th>n</th><th>Alternatives tested?</th><th>Best-supported form</th><th>Mechanism(s)</th><th>Status (2026)</th></tr></thead>
+            <tbody id="c-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+
+    <div class="figs" role="list">
+      <div role="listitem"><span class="v">α = 1.967</span><span class="k">Exponent of global forest-patch sizes (95% CI 1.964–1.970), from the one analysis that compared a power law with cutoff, log-normal and exponential forms. The interval excludes the 2D random-percolation value 187/91 ≈ 2.055, so the result sits on rung C.</span></div>
+      <div role="listitem"><span class="v">~23 decades</span><span class="k">Width of the Sheldon ocean size spectrum, slope −1.04 (95% CI −1.05 to −1.02). It is the widest range in the table, and it was established by regression on log bins of aggregated biomass, not by a likelihood test. Rung R.</span></div>
+      <div role="listitem"><span class="v">Rung C</span><span class="k">The highest rung of the physics ladder that a genuinely ecological scaling result reaches. Ecology has no rung-A result, and its only rung-B match is a theorem about sampling.</span></div>
+    </div>
+  </section>
+
+  <!-- SUBPAGES -->
+  <section class="wrap sec" id="pages" aria-labelledby="pages-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Two subpages</span><p class="note">Both are built from one research report, <i>Ecology and evolution scaling laws</i>. This page carries its master table, its ladder and its cross-cutting synthesis.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="pages-h">Seven topics on two subpages: the headline power laws of the 1990s did not survive re-analysis</h2>
+          <p>Lévy flights at μ = 2, fossil extinction sizes at τ ≈ 2, 1/f extinction spectra, scale-free food webs and self-organized-critical forest fires failed likelihood re-analysis, proved indistinguishable from non-power-law alternatives, or were traced to artefacts. Each subpage gives the full evidence for its topics; the cards below summarise them.</p>
+        </div>
+        <div class="two">
+          <div class="door-wrap">
+            <a class="door door--stat" href="ecology-populations.html">
+              <span class="eyebrow">Subpage · topics 1–3</span>
+              <h3>Populations and communities</h3>
+              <ul>
+                <li>With flexible embeddings, 34% (58 of 172) of long field population series test as chaotic. <i>Tribolium</i> remains the one experimental demonstration that is hard to attack.</li>
+                <li>Taylor's law holds almost everywhere because sampling, the negative-binomial crossover, feasible-set combinatorics and Tweedie convergence all produce it.</li>
+                <li>Species–area and abundance laws are windowed regularities fixed largely by species number, individuals and area.</li>
+              </ul>
+              <span class="go">Open populations and communities <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Populations and communities sections"><a href="ecology-populations.html#chaos">Chaos</a><a href="ecology-populations.html#forecasting">Forecasting</a><a href="ecology-populations.html#taylor">Taylor's law</a><a href="ecology-populations.html#species-area">Species–area</a><a href="ecology-populations.html#abundance">Abundance</a><a href="ecology-populations.html#scorecard">Scorecard</a><a href="ecology-populations.html#ladder">Ladder</a><a href="ecology-populations.html#facts">Facts</a><a href="ecology-populations.html#sources">Sources</a></nav>
+          </div>
+          <div class="door-wrap">
+            <a class="door door--stat" href="ecology-landscapes.html">
+              <span class="eyebrow">Subpage · topics 4–7</span>
+              <h3>Movement, size and landscapes</h3>
+              <ul>
+                <li>Lévy foraging failed re-analysis, and heavy-tailed steps survive as mixtures.</li>
+                <li>The Sheldon spectrum spans about 23 decades but has never faced a likelihood test. Food webs are the one case where a power-law claim was tested and rejected.</li>
+                <li>Fossil power laws dissolved under re-analysis, while tree-shape scaling survives. Forest fragments pass the strictest test, while fire sizes taper or turn log-normal.</li>
+              </ul>
+              <span class="go">Open movement, size and landscapes <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Movement, size and landscapes sections"><a href="ecology-landscapes.html#levy">Lévy walks</a><a href="ecology-landscapes.html#size-spectra">Size spectra</a><a href="ecology-landscapes.html#food-webs">Food webs</a><a href="ecology-landscapes.html#macroevolution">Macroevolution</a><a href="ecology-landscapes.html#landscapes">Landscapes</a><a href="ecology-landscapes.html#fragments">Fragments</a><a href="ecology-landscapes.html#fire">Fire</a><a href="ecology-landscapes.html#scorecard">Scorecard</a><a href="ecology-landscapes.html#ladder">Ladder</a><a href="ecology-landscapes.html#facts">Facts</a><a href="ecology-landscapes.html#sources">Sources</a></nav>
+          </div>
+        </div>
+
+        <div class="topics" id="topics">
+          <div class="topic"><span class="no">Topic 1</span><h3>Chaos is common in short-lived populations</h3><p>The first flexible meta-analysis found chaos in 11% of 27 field series, and that figure stood for a quarter-century. With adaptive delay embeddings, 34% of 172 series now test as chaotic: 81% of phytoplankton series and 16% of mammal series. The authors' own caveat is that 42% of the chaotic series lost that classification when truncated to 30 points, and 33 of 34 plankton series came from one location.</p><a class="go" href="ecology-populations.html#chaos">Chaos <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Topic 1</span><h3>The Lyapunov allometry is a regression</h3><p>Among chaotic series the Lyapunov exponent scales as M<sup>−0.15</sup> (± 0.013 SE). Its 95% interval, [−0.176, −0.124] <span class="mk mk--ih">derived</span>, contains −1/6 and excludes the metabolic −1/4. The fit is ordinary least squares on series with λ &gt; 0 only, with laboratory and field data mixed, so it sits at rung R. Its per-generation reading flips between M<sup>+1/12</sup> and mass-invariance <span class="mk mk--ih">derived</span> depending on a generation-time exponent that nobody has pinned down.</p><a class="go" href="ecology-populations.html#forecasting">Forecasting and predictability <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Topic 2</span><h3>Taylor's law is a statistical attractor</h3><p>Across 115 relationships, 77.8% of spatial and 88.6% of temporal exponents fall between 1 and 2. Six mechanism classes produce the law, and four of them need no ecology. Outside ecology the exponent leaves the band: Norwegian counties gave 3.95, falling to 2.77, and US tornado outbreaks give 4.33 ± 0.44. No pre-registered factorial experiment was found in which b moved in a predicted direction.</p><a class="go" href="ecology-populations.html#taylor">Taylor's law <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Topic 3</span><h3>Species–area slopes depend on the window</h3><p>Across 465 island datasets, z averaged 0.321 with a standard deviation of 0.164. The power model ranked first among 20, with a mean AICc weight of only 0.207. Datasets spanning about two decades of area gave an inflated mean z of 0.438. Continental curves are triphasic and collapse onto one function after rescaling by mean range size, which the report calls macroecology's strongest scaling result.</p><a class="go" href="ecology-populations.html#species-area">Species–area <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Topic 3</span><h3>The hollow-curve abundance distribution is nearly uninformative</h3><p>In 16,209 communities the log-series was best by AICc in 69.2% and Zipf in 6.0%, but the top models “provide roughly equivalent fits in most cases”. The feasible set of integer partitions already has a hollow shape, matching observed distributions with R² of 0.58–0.93. “Power-law SAD” is not a supported description of any dataset in these tests.</p><a class="go" href="ecology-populations.html#abundance">Abundance <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Topic 4</span><h3>Lévy foraging survives only as mixtures</h3><p>The claim that μ = 2 maximizes encounters is called “generically unfounded” for two or more dimensions by its critics; a robustness version is alive but untested empirically. In marine predators, 61 of 94 track sections (65%) were best fit by a truncated power law with mean μ = 1.94, compared only with an exponential. Swarming bacteria show Lévy-like superdiffusion over 3–4 orders of magnitude in the authors' words (0.02–45 s, 3.4 decades; 0.3–400 µm, 3.1 decades <span class="mk mk--ih">derived</span>), which is physics and says nothing about search optimality.</p><a class="go" href="ecology-landscapes.html#levy">Lévy walks <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Topic 5</span><h3>Size spectra are wide and weakly tested</h3><p>The ocean spectrum is a line stitched through group-level biomass estimates over about 23 decades. Individual-level likelihood fits in 22 streams give a density exponent λ = −1.22 (95% CrI −1.24 to −1.20) against a theoretical value near −1.95 <span class="mk mk--pre">preprint</span>. Mammal body-size distributions are bounded diffusions, not power laws. Food-web degree distributions proved mostly exponential or uniform <span class="mk mk--dag">†</span>, so the scale-free claim sits at rung X.</p><a class="go" href="ecology-landscapes.html#size-spectra">Size spectra <span aria-hidden="true">→</span></a> <a class="go" href="ecology-landscapes.html#food-webs">Food webs <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Topic 6</span><h3>Fossil power laws dissolved, and tree shape survives</h3><p>Extinction sizes were fitted with τ = 2.0 ± 0.2, but the fit is compatible with an exponential, and a record of about 77 intervals <span class="mk mk--unv">count unverified</span> cannot discriminate the forms in principle. The 1/f extinction spectrum was an interpolation artefact. Across phylogenies, cumulative branch size scales with η = 1.44 ± 0.01 over nearly three decades, six standard errors <span class="mk mk--ih">derived</span> from the 3/2 that theory now predicts.</p><a class="go" href="ecology-landscapes.html#macroevolution">Macroevolution <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Topic 7</span><h3>Forest fragments pass the strictest test</h3><p>About 130 million tropical forest fragments follow power laws with “almost identical exponents” across three continents, and an independent global analysis found α = 1.967 against cutoff, log-normal and exponential forms. Dryland patch sizes change form with degradation and are correlates of ecosystem state at rung E, not leading indicators. Periodic vegetation has a characteristic wavelength and identifies its mechanism far more specifically than any heavy tail.</p><a class="go" href="ecology-landscapes.html#fragments">Fragments <span aria-hidden="true">→</span></a> <a class="go" href="ecology-landscapes.html#patches">Patch patterns <span aria-hidden="true">→</span></a> <a class="go" href="ecology-landscapes.html#landscapes">Landscape dimensions <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Topic 7</span><h3>Fire sizes taper or turn log-normal</h3><p>In 2015 a power law gave a good fit for 93% of the global 2° grid cells with important fire activity; a year later, with maximum likelihood, the same group found it “not rejected” in only two of eight regions, with a log-normal fitting across environments. The forest-fire model behind self-organized-criticality readings is not critical on lattices up to 65,536². For Veritasium's “Game of Life” video, the report finds the fire-suppression story holds for dry, frequent-fire conifer forests but not for chaparral, and climate is a comparable driver.</p><a class="go" href="ecology-landscapes.html#fire">Fire <span aria-hidden="true">→</span></a> <a class="go" href="ecology-landscapes.html#video">The video, claim by claim <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRADES -->
+  <section class="wrap sec" id="grades" aria-labelledby="grades-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Statuses and markers</span><p class="note">Status words, rungs and flags are copied from the report and never upgraded. <a href="index.html#read">How the site grades evidence</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="grades-h">Statuses, rungs and markers are the report's own, and unmarked values were checked against the cited source</h2>
+          <p>The master table grades each claim against the <a href="foundations-fitting.html#checklists">Foundations checklists</a>: maximum-likelihood fitting, a chosen and bootstrapped x<sub>min</sub>, goodness of fit, likelihood-ratio tests against log-normal, truncated and exponential alternatives, curvature, and a stated window in decades. The ladder further down is the benchmark ladder of the <a href="physics.html#grades">Physics section</a>.</p>
+        </div>
+        <div class="two">
+          <div class="stack" style="align-content: start">
+            <div class="card">
+              <span class="eyebrow" style="color: var(--stat)">Status vocabulary of the master table</span>
+              <ul class="legend legend--wide" style="margin-top: var(--s-4)">
+                <li><span><span class="st" data-k="robust">Robust</span></span><span><b>Robust.</b> The pattern is real and replicated. Most robust rows carry a qualifier, such as “form weakly identified” or “within window”.</span></li>
+                <li><span><span class="st" data-k="contested">Contested</span></span><span><b>Contested.</b> The claim is disputed in the literature. The chart groups “Active debate” with it.</span></li>
+                <li><span><span class="st" data-k="failed">Refuted</span></span><span><b>Refuted.</b> The chart groups the table's other words for a failed claim with it: “rejected”, “falsified”, “overturned” and “unsupported”.</span></li>
+                <li><span><span class="st">Descriptive</span></span><span><b>Descriptive.</b> A useful regularity without a mechanism claim; one row, the Lyapunov allometry. The report's vocabulary also lists <b>artefact</b>, which the table uses in its best-supported-form and mechanism columns.</span></li>
+                <li><span><span class="st" data-k="accepted">Accepted</span></span><span><b>Gold standard, accepted, supported.</b> Used for six rows, two of them qualified: “Accepted as physics, not foraging”, “Supported as heavy tail”.</span></li>
+                <li><span><span class="st">Other</span></span><span><b>Other wording.</b> Twenty-one further statuses use none of these words, for example “Widest range, weakest test” and “Strongest ecological distribution test”. They are printed as written, and the chart's “Other wording” filter holds them together with the descriptive row.</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="eyebrow">Exponent conventions</span>
+              <p class="small" style="margin-top: var(--s-3)">α or τ is the density exponent, p(x) ∝ x<sup>−α</sup>, so the complementary-CDF exponent is α − 1 and the Zipf exponent is 1/(α − 1). “Range” is decades of the independent variable or of the fitted tail.</p>
+              <p class="small" style="margin-top: var(--s-2)">Size spectra use further conventions. If the individual size distribution has density n(M) ∝ M<sup>λ</sup>, abundance per logarithmic mass bin scales as M<sup>λ+1</sup> and biomass per logarithmic bin as M<sup>λ+2</sup> <span class="mk mk--ih">derived</span>. Equal biomass per log class therefore means λ ≈ −2. Comparisons must convert first; the detail is on <a href="ecology-landscapes.html#size-spectra">Movement, size and landscapes</a>.</p>
+              <p class="small muted" style="margin-top: var(--s-2)">This site calls a pattern a complexity index under one decade, a limited-range fractal at one to two decades with a null and a benchmark, and a fractal at two or more decades with a passed null.</p>
+            </div>
+          </div>
+          <div class="stack" style="align-content: start">
+            <div class="card">
+              <span class="eyebrow">Markers, as the report defines them</span>
+              <ul class="legend legend--wide" style="margin-top: var(--s-4)">
+                <li><span class="gtext">no mark</span><span><b>Checked.</b> “Values without a mark were checked against the cited source by the researchers.”</span></li>
+                <li><span><span class="mk mk--unv">unverified</span></span><span><b>Unverified.</b> A number recalled from background knowledge or read only from a secondary summary. It is reproduced only with the flag attached, and several such numbers were omitted.</span></li>
+                <li><span><span class="mk mk--dag">†</span></span><span><b>Dagger.</b> A standard citation given through its DOI or publisher page whose content was not re-read during the research.</span></li>
+                <li><span><span class="mk mk--ih">derived</span></span><span><b>Derived.</b> Algebra done for the report, not quoted from a paper.</span></li>
+                <li><span><span class="mk mk--ih">inference</span></span><span><b>Inference.</b> The report's own inference, labelled as such in its text.</span></li>
+                <li><span><span class="mk mk--pre">preprint</span></span><span><b>Preprint.</b> Known to the report only as a preprint. An arXiv link to work the report treats as published is tagged <span class="mk">arXiv</span>.</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="eyebrow" style="color: var(--math)">The physics benchmark ladder, as this report summarises it</span>
+              <ul class="legend" style="margin-top: var(--s-4)">
+                <li><span><span class="grade" data-g="A">A</span></span><span>Precision universality.</span></li>
+                <li><span><span class="grade" data-g="B">B</span></span><span>Class-level confirmation, or a parameter-free prediction matched.</span></li>
+                <li><span><span class="grade" data-g="C">C</span></span><span>Scaling established, with class or mechanism contested.</span></li>
+                <li><span><span class="grade" data-g="D">D</span></span><span>Effective or pre-asymptotic.</span></li>
+                <li><span><span class="grade" data-g="E">E</span></span><span>Non-universal or tunable.</span></li>
+                <li><span><span class="grade" data-g="R">R</span></span><span>Empirical regression or interpolating fit.</span></li>
+                <li><span><span class="grade" data-g="X">X</span></span><span>Violated or overturned.</span></li>
+              </ul>
+              <p class="small muted" style="margin-top: var(--s-3)">The full criteria are on <a href="physics.html#grades">Physics of scaling</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATTERN -->
+  <section class="wrap sec" id="pattern" aria-labelledby="pat-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">What the table shows</span><p class="note">The report's reading of its own status column, and the first half of its conclusion.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="pat-h">Every claim framed as dynamical criticality failed, and the survivors are geometric or statistical</h2>
+          <p>Read down the status column and one pattern dominates. The claims that survive a likelihood comparison fall into three kinds, and the claims once framed as signatures of criticality are the ones that failed.</p>
+        </div>
+        <div class="feats">
+          <div class="feat feat--stat"><span class="no">Survives</span><h3>Windowed and state-dependent</h3><p>Island z, dryland patch sizes and fire sizes. The pattern is real inside a window, and its form or exponent changes with the state of the system.</p></div>
+          <div class="feat feat--stat"><span class="no">Survives</span><h3>Constraint-generated</h3><p>Taylor's law, abundance distributions and energetic equivalence. Sampling, totals and ranges fix the shape before biology acts.</p></div>
+          <div class="feat feat--stat"><span class="no">Survives</span><h3>Not a power law at all</h3><p>Body-size distributions, predator–prey mass ratios and periodic vegetation. The report classes each as not a power law at all.</p></div>
+          <div class="feat feat--bad"><span class="no">Failed</span><h3>Framed as criticality</h3><p>Extinction sizes and spectra, forest-fire self-organized criticality, Lévy μ = 2 and scale-free food webs.</p></div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p><strong>Forest-fragment sizes are the exception that passed a modern test</strong>, and even there the fitted exponent is not the one the proposed mechanism predicts.</p>
+          <p>Ecology reverses the ordering that physics leads one to expect. In physics the most secure power laws are dynamical and critical, tied together by exponent relations. In ecology and evolution every claim framed as dynamical criticality failed: self-organized forest fires, extinction avalanches, 1/f macroevolution and optimal Lévy search. The survivors are geometric (forest fragments, tree shape, the rescaled species–area curve) or statistical (Taylor's law as a sampling theorem, the feasible-set hollow curve).</p>
+          <p>The firmest dynamical result is not a power law. <i>Tribolium</i> chaos was predicted in advance by a stochastic model and produced by setting a bifurcation parameter by hand. It earns its standing through the one thing no ecological scaling claim has yet done: moving a control parameter and watching the predicted regime change.</p>
+          <p>The Lyapunov allometry shows the same pattern in miniature. Its interval excludes −1/4, which makes it informative, but its per-generation meaning flips between +1/12 and zero depending on a life-history exponent nobody has pinned down. The measured quantity is solid, and the story built on it rests on a derivation.</p>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p class="small">Taylor's law holds almost everywhere precisely because sampling, the negative-binomial crossover (local slope 1.5 at μ = k, the same algebra as <a href="life-physiology.html#molecular">gene-expression noise</a>), feasible-set combinatorics and Tweedie convergence all produce it. The report applies the same lesson to the shape of species abundance distributions, to Lévy-like tails from composite walks and to fat-tailed fossil diversity from rate heterogeneity. <a href="#generators">The three generators</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LADDER -->
+  <section class="wrap sec" id="ladder" aria-labelledby="lad-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">On the physics ladder</span><p class="note">Rungs are this report's placements against the benchmark ladder of the two Physics reports (Parts 4A and 4B). Each subpage repeats the rows for its own topics: <a href="ecology-populations.html#ladder">populations</a>, <a href="ecology-landscapes.html#ladder">landscapes</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="lad-h">On the physics ladder, ecology's best scaling results reach rung C</h2>
+          <p>The Physics reports ranked systems by how many independent kinds of evidence they combine, and found that <a href="physics.html#range">range in decades is neither necessary nor sufficient</a>: jamming reached rung B with one decade, Vycor acoustic emission stayed at C with seven, and convection stayed at C with seven to eleven. The <a href="physics.html#gold">gold-standard laws share five features</a>: exponents tied by relations, a theory fixed before the measurement and more precise than the data, a second observable that is not a slope, a control parameter that moves something as predicted, and an accounting for systematic error and corrections to scaling.</p>
+        </div>
+        <div class="table-wrap ltab">
+          <table>
+            <thead><tr><th>Ecology or evolution claim</th><th>Rung</th><th>Value and window</th><th>What it has</th><th>What it lacks, judged against physics</th><th>Nearest physics analogue</th></tr></thead>
+            <tbody>
+              <tr><td>Forest fragment sizes (Saravia 2018; Taubert 2018)</td><td><span class="p4">C, upper edge; possibly D if the exponent is cutoff-contaminated</span></td><td>α = 1.967 (1.964–1.970) and regions 1.895–2.01 (Saravia, global); ≳5 decades (estimate); ~10⁸ fragments (Taubert, tropical)</td><td>MLE against cutoff, log-normal and exponential (Saravia); two sensors; three continents; perimeter and edge-distance laws as second observables; largest-patch fluctuations</td><td>Exponent excludes 187/91 and lies below 2, inconsistent with τ = 1 + d/D for D ≤ 2 <span class="mk mk--ih">derived</span>; no finite-size collapse; no independent D; plantations mixed in</td><td>2D percolation experiments (1–2 decades, non-universal); Vycor (7 decades, one exponent)</td></tr>
+              <tr><td>Continental SAR collapse (Storch 2012)</td><td><span class="p4">C</span></td><td>One triphasic curve after rescaling by mean range size</td><td>Data collapse with a geometrically meaningful scaling variable; ~12,000 species; EVT model predicts inflections (Borda-de-Água 2025)</td><td>Not a single exponent; no collapse-quality metric retrieved</td><td>KNO scaling at ISR energies (collapse with one dominant scale)</td></tr>
+              <tr><td>Tree branch-size allometry (Herrada 2008)</td><td><span class="p4">C, D character</span></td><td>η = 1.44 ± 0.01, ~3 decades of subtree size</td><td>Thousands of trees; several generative models predict 3/2</td><td>6 SE from 3/2 <span class="mk mk--ih">derived</span>; artefact critique unresolved</td><td>Reptation 3.4 vs 3 (effective exponent)</td></tr>
+              <tr><td>Bacterial swarm Lévy walks (Ariel 2015)</td><td><span class="p4">C</span></td><td>MSD 1.6, stable β = 1.27, 3.1–3.4 decades (0.02–45 s; 0.3–400 µm)</td><td>Two exponents consistent with α + β = 3; mechanistic chaotic-flow model</td><td>Two species; not a foraging test</td><td>Rotating-flow Lévy walks with measured flight PDFs</td></tr>
+              <tr><td>Microbial macroecology laws (Grilli 2020)</td><td><span class="p4">C</span></td><td>Gamma fluctuations, TL exponent 2, log-normal means</td><td>Three laws reproduced jointly by one model</td><td>Mechanism not unique; environmental-noise limit is generic</td><td>Multiplicative growth noise in cells (Part 1C)</td></tr>
+              <tr><td>Macroevolutionary crossover at ~40 Myr (Spiridonov &amp; Lovejoy 2022)</td><td><span class="p4">C</span></td><td>Sign change of Haar exponents near 40 Myr</td><td>Scale-resolved analysis; a crossover with a proposed cause</td><td>Exponents not extracted; single record</td><td>Wall turbulence log-region located by rescaling</td></tr>
+              <tr><td>Generalized TL in carabids (Giometto 2015)</td><td><span class="p4">B for the sampling theorem; uninformative about ecology</span></td><td>b₁₂ = 2.005, b₁₃ = 3.005, b₁₄ = 3.994 vs k/j</td><td>Parameter-free prediction matched across three moments</td><td>The prediction is about limited sampling, so ecology gains nothing</td><td>Jamming θ, a parameter-free number</td></tr>
+              <tr><td>Ecological TL exponents (Xiao 2015)</td><td><span class="p4 p4--lo">E</span></td><td>b mostly 1–2</td><td>Ubiquity; spatial vs temporal contrasts</td><td>Four process-free attractors; b insensitive to manipulation</td><td>Hooge's α<sub>H</sub>, a figure of merit</td></tr>
+              <tr><td>Local size spectra (NEON streams <span class="mk mk--pre">preprint</span>)</td><td><span class="p4 p4--lo">E</span></td><td>λ = −1.22 (−1.24 to −1.20)</td><td>Bounded-power-law likelihood; 2.4 M individuals</td><td>Departs from theory; temperature conflict</td><td>Percolation conductivity (non-universal t)</td></tr>
+              <tr><td>Dryland patch sizes (Berdugo 2017)</td><td><span class="p4 p4--lo">E</span></td><td>Power law → truncated → exponential</td><td>Likelihood model comparison; 115 sites</td><td>Form changes with state; fails under heterogeneous pressure</td><td>Martensite AE (drive-dependent exponents)</td></tr>
+              <tr><td>Fire sizes (Hantson 2016; Malamud 2005 <span class="mk mk--dag">†</span>)</td><td><span class="p4 p4--lo">E; pure power law X</span></td><td>β ~1.3–1.8 by region <span class="mk mk--unv">unverified</span>; log-normal preferred in 6 of 8 regions</td><td>Large n; covariates explain exponent</td><td>Exponent varies with climate and people</td><td>Fragmentation classes</td></tr>
+              <tr><td>Population 1/f (Vasseur &amp; Yodzis 2004)</td><td><span class="p4 p4--lo">E / below ladder</span></td><td>β varies by habitat</td><td>Long records</td><td>No AR(1) surrogates, no parameter sweep, no second spectrum</td><td>General 1/f, β 0.5–1.5</td></tr>
+              <tr><td>Sheldon spectrum (Hatton 2021)</td><td><span class="p4 p4--r">R</span></td><td>−1.04 (−1.05 to −1.02), ~23 decades of body mass</td><td>Unmatched width; 12 groups</td><td>Binned regression of aggregated estimates; no alternatives; ends deviate; derivation depends on ε and β</td><td>Convection Nu–Ra (C despite 11 decades); tokamak regressions</td></tr>
+              <tr><td>Lyapunov allometry (Rogers 2022)</td><td><span class="p4 p4--r">R</span></td><td>b = −0.15 ± 0.013</td><td>Excludes −1/4</td><td>λ &gt; 0 truncation; lab + field; OLS only</td><td>IPB98 confinement regressions; mammal BMR</td></tr>
+              <tr><td>Island SAR z (Triantis 2012)</td><td><span class="p4 p4--r">R/E</span></td><td>0.32 ± 0.16</td><td>20 models by AICc</td><td>Top weight 0.21; window-inflated</td><td>Empirical regression</td></tr>
+              <tr><td>Energetic equivalence (Isaac 2013)</td><td><span class="p4 p4--r">R (artefact)</span></td><td>−0.75, r² = 0.65</td><td>Six decades of mass</td><td>Tightness produced by mass range</td><td>Range-inflated r²</td></tr>
+              <tr><td><i>Tribolium</i> chaos (Costantino 1997)</td><td><span class="p4 p4--off">Off the exponent ladder; meets the control-parameter criterion of rungs A–B</span></td><td>λ &gt; 0 at c<sub>pa</sub> = 0.25, 0.35; λ = 0 at 0.10</td><td>A priori model; control parameter moved through predicted regimes; replicates</td><td>Not an exponent claim; one system</td><td>Directed percolation in liquid crystals (transition observed by tuning)</td></tr>
+              <tr><td>Plankton mesocosm chaos (Benincà 2008)</td><td><span class="p4 p4--off">Off ladder; strong descriptive</span></td><td>λ &gt; 0, 2,300 d</td><td>Long constant-condition record</td><td>No manipulation; exponents in SI</td><td>—</td></tr>
+              <tr><td>Periodic vegetation and mussel beds (Liu 2014)</td><td><span class="p4 p4--off">Off ladder; mechanism identified</span></td><td>Characteristic wavelengths</td><td>Experiments and models identify mechanism</td><td>Not scale-free, by design</td><td>Dendrite selection (a characteristic scale)</td></tr>
+              <tr><td>Scale-free food webs (Dunne 2002 <span class="mk mk--dag">†</span>)</td><td><span class="p4 p4--x">X (connectance collapse C)</span></td><td>Power-law degrees</td><td>—</td><td>Exponential after likelihood comparison</td><td>Scale-free networks (rare)</td></tr>
+              <tr><td>Lévy μ = 2 in albatross and early species (Edwards 2011 <span class="mk mk--dag">†</span>)</td><td><span class="p4 p4--x">X</span></td><td>μ ≈ 2</td><td>—</td><td>Artefacts and failed MLE re-analysis</td><td>T-cell Lévy walks</td></tr>
+              <tr><td>Marine predators (Humphries 2010)</td><td><span class="p4 p4--lo">E (C at best)</span></td><td>μ = 1.94 ± 0.43 in 65% of sections</td><td>MLE vs exponential</td><td>No mixture or CCRW alternative; exponent varies</td><td>—</td></tr>
+              <tr><td>Fossil extinction sizes and 1/f (Newman &amp; Palmer <span class="mk">arXiv</span>; Kirchner &amp; Weil 1998)</td><td><span class="p4 p4--x">X</span></td><td>τ = 2.0 ± 0.2; 1/f</td><td>—</td><td>n ≈ 77 <span class="mk mk--unv">unverified</span>; exponential fits; interpolation artefact</td><td>Round-grain sandpile SOC</td></tr>
+              <tr><td>Genus lifetimes (Newman &amp; Palmer <span class="mk">arXiv</span>)</td><td><span class="p4 p4--x">X (inconclusive)</span></td><td>α = 1.6 ± 0.1 over one decade (10–100 Myr)</td><td>—</td><td>Exponential fits comparably</td><td>—</td></tr>
+              <tr><td>Forest-fire model (Grassberger 2002 <span class="mk">arXiv</span>)</td><td><span class="p4 p4--x">X</span></td><td>SOC fire sizes</td><td>—</td><td>Not critical at 65,536²</td><td>BTW SOC as the source of 1/f</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Source: <i>Ecology and evolution scaling laws</i>, “On the physics ladder, ecology's best scaling results reach rung C”. All 25 rows are shown; source links for each claim are in the chart at the top of the page and in the sources list. The count of about 77 fossil stages is flagged unverified in the report's master table. The eleven-decade end of the convection range is flagged unverified on <a href="physics.html#range">Physics of scaling</a>. Benchmarks are described on <a href="physics-critical.html#ladder">Critical phenomena</a> and <a href="physics-turbulence.html#ladder">Turbulence, noise and growth</a>.</p>
+
+        <h3 class="sub" id="placements">Four placements need explaining</h3>
+        <div class="feats">
+          <div class="feat"><span class="no">Rung C</span><h3>Forest fragments are probably the strongest ecological power law, and still earn only rung C</h3><p>They combine the largest sample (about 10⁸ tropical fragments in Taubert’s map), a range of roughly five decades or more <span class="mk mk--ih">inference</span>, replication across continents and sensors, and a Clauset-style comparison against the standard alternatives. Nothing else in ecology combines all four. But the exponent that passed the test does not match the class the mechanism names. The global upper bound of 1.970 lies 0.085 below 187/91 ≈ 2.055, and even the steepest regional value, 2.01, falls short <span class="mk mk--ih">derived</span>. Any value below 2 is inconsistent with hyperscaling for a two-dimensional cluster: τ = 1.967 would require D ≈ 2.07 <span class="mk mk--ih">derived</span>. Forest cover in many tropical regions is also well above 0.59 while the distributions still look critical.</p></div>
+          <div class="feat"><span class="no">Rung R</span><h3>The Sheldon spectrum is the widest scaling range in biology and one of the least tested</h3><p>Twenty-three decades is roughly three times the range of helium's λ-point measurement, but range was never what made helium a gold standard. The spectrum is a regression through group-level biomass estimates, with no likelihood test, no alternative distribution and deviating ends. It sits with convection and the tokamak regressions: useful, predictive at the order-of-magnitude level, and not a class exponent.</p></div>
+          <div class="feat"><span class="no">Off the exponent ladder</span><h3><i>Tribolium</i> has the feature ecological scaling claims lack</h3><p>The model was written down first, a control parameter was moved by hand, and the predicted sequence of regimes was observed, including the quasi-periodic boundary at λ = 0. That is the logic of observing a transition by tuning, rung 7 of the <a href="foundations-mechanisms.html#ladder">Foundations criticality ladder</a>, applied to a dynamical claim instead of a scaling claim. No ecological power law has been tested this way.</p></div>
+          <div class="feat feat--bad"><span class="no">Rung X</span><h3>Lévy and extinction power laws failed re-analysis</h3><p>The Lévy case failed through artefacts (nest time, one-dimensional depth steps, log-binned regression) and through likelihood comparisons that preferred exponential or composite alternatives. The extinction case failed because about 77 intervals <span class="mk mk--unv">count unverified</span> cannot discriminate forms and because the 1/f spectrum was an interpolation artefact. What survives is real but is not a power law: heavy-tailed steps in some contexts, and a continuous, right-skewed extinction distribution.</p></div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p>Ecology has <strong>no rung-A result</strong>, and its only rung-B match is a theorem about sampling: the carabid exponents confirm b<sub>jk</sub> = k/j to within 0.01 of each predicted value, and in doing so show that the beetle data sit in the regime where Taylor's law carries no ecological information. The best genuinely ecological scaling results (fragment sizes, the continental species–area collapse, tree shape, swarm Lévy walks, microbial macroecology) sit at rung C. The Physics reports place the best of biology one rung higher, at B (lower edge): the denatured-protein Flory exponent and chromosomal-locus subdiffusion; <i>B. subtilis</i> DLA morphology and neuronal avalanches sit at C.</p>
+          <p>Three things would lift the fragment result to rung B: a finite-size-scaling collapse with the cutoff moving as a power of analysis-window size, an independently measured fragment mass–radius dimension checked against τ = 1 + 2/D, and consistency between the size and perimeter exponents already reported.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATORS -->
+  <section class="wrap sec" id="generators" aria-labelledby="gen-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Three generators</span><p class="note">The report's cross-cutting section. The same three generators appear in cells and brains: <a href="life.html#crossovers">Life</a>, <a href="brain-dynamics.html#aggregation">Brain dynamics</a>, <a href="foundations-mechanisms.html#imitators">Foundations</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="gen-h">Crossovers, mixtures and sampling manufacture ecological scaling</h2>
+          <p>An exponent that lies between two limiting regimes reports where the data sit relative to a crossover scale. A heavy tail built from pooled units reports the heterogeneity among those units. A hollow curve or a tight log–log line fixed by totals and ranges reports arithmetic. None of the three is evidence of scale-free dynamics. What remains biological is the crossover scale, the heterogeneity distribution, and the deviation of data from an explicit null. The three generators recur in all seven topics.</p>
+        </div>
+
+        <div class="three">
+          <div class="card stack gen" id="crossovers">
+            <span class="eyebrow" style="color: var(--stat)">Crossovers</span>
+            <h3>The negative binomial is the gene-expression noise law in the field</h3>
+            <p class="small">For negative-binomial counts, <span class="eq">V = μ + μ²/k</span>. The local log–log slope is <span class="eq">(1 + 2μ/k)/(1 + μ/k)</span>, which runs from 1 (Poisson, μ ≪ k) through <strong>exactly 1.5 at μ = k</strong> to 2 (multiplicative, μ ≫ k) <span class="mk mk--ih">local slope derived</span>.</p>
+            <p class="small">The gene-expression law <span class="eq">CV² = a/μ + b</span> is identical, crossing 1.5 at μ* = a/b, roughly 10 molecules in <i>E. coli</i> <span class="mk mk--unv">unverified inputs</span> (Taniguchi et al. 2010 <span class="mk mk--dag">†</span>). A log–log fit over any window symmetric about μ* returns exactly 1.5, and a window spanning a decade on either side has local slopes from about 1.09 to 1.91 at its ends <span class="mk mk--ih">derived</span>.</p>
+            <p class="small">An ecological Taylor exponent of 1.5–1.6 therefore reports the ratio of the observed range of means to the aggregation parameter k. The positive log–log curvature it implies is testable, and the crossover density k is the biological parameter.</p>
+          </div>
+          <div class="card stack gen" id="mixtures">
+            <span class="eyebrow" style="color: var(--stat)">Mixtures</span>
+            <h3>Pooled exponentials become power laws</h3>
+            <p class="small">If units decay exponentially at rate λ and rates vary across units as a gamma distribution with shape k and scale θ, the pooled survival function is <span class="eq">(1 + θt)<sup>−k</sup></span>, an exact power-law tail <span class="mk mk--ih">derived</span>. The pooled density has exponent k + 1. This is superstatistics (Beck &amp; Cohen 2003 <span class="mk mk--dag">†</span>).</p>
+            <p class="small"><b>Step lengths.</b> Exponential movement modes with exponentially distributed rates (k = 1) give a step-length density with μ = 2 exactly <span class="mk mk--ih">derived</span>. <b>Taxon lifetimes.</b> Exponential survivorship within clades with gamma-distributed clade rates gives α = k + 1, so α = 1.6 ± 0.1 would mean k ≈ 0.6, a between-clade coefficient of variation of about 1.3 <span class="mk mk--ih">derived</span>. <b>Diversity.</b> Rate heterogeneity among clades explains fat-tailed Phanerozoic fluctuations better than SOC-type alternatives.</p>
+            <p class="small">The level of aggregation is itself a hidden variable: individuals pooled into a species, species into a clade, clades into the biota, sites into a Taylor plot, communities into an abundance comparison, taxonomic groups into a Sheldon spectrum.</p>
+          </div>
+          <div class="card stack gen" id="constraints">
+            <span class="eyebrow" style="color: var(--stat)">Constraints and sampling</span>
+            <h3>Arithmetic fixes the shape before biology acts</h3>
+            <p class="small">The feasible set of integer partitions of N individuals into S species matches observed abundance distributions with R² up to 0.93, and the same combinatorics produce Taylor's law with average R² of 0.88–0.93 and most exponents in 1–2.</p>
+            <p class="small">Random sampling of any skewed distribution gives Taylor's law with b = γ₁/CV <span class="mk mk--ih">derived</span> (Cohen &amp; Xu 2015 <span class="mk mk--dag">†</span>). Limited replication drives the sample exponent to 2 whatever the population exponent. A wide mass range produces a tight M<sup>−0.75</sup> density line even when energy use varies by five to eight orders of magnitude at fixed mass.</p>
+            <p class="small">A log-normal abundance distribution produces z ≈ 0.25 almost inevitably (Preston 1962 <span class="mk mk--dag">†</span>). Sampling depth moves an abundance distribution between log-series-like and log-normal shapes <span class="mk mk--ih">inference</span>. And at about 77 intervals <span class="mk mk--unv">count unverified</span>, fossil extinction data cannot distinguish a power law from a log-normal or exponential at all.</p>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p><strong>Crossovers appear in every other topic too.</strong> The continental species–area curve is triphasic, with a middle “power law” between two steeper phases. Island z inflates when the window shrinks to two decades. Krummel's landscape dimension changes at a patch size set by land ownership versus topography <span class="mk mk--dag">†</span>. Fire-scar synchrony breaks where bottom-up control gives way to top-down climate <span class="mk mk--dag">†</span>. Extinction spectra are exponential at low frequency and 1/f² at high frequency. Macroevolutionary rates switch from climate to biotic control near 40 Myr. In each case the break carries the ecology and the slope on either side is secondary.</p>
+          <p>The same logic covers heterogeneous regions in fire data: pooling regions whose exponents track climate and population produces a global distribution with curvature that no single exponent describes <span class="mk mk--ih">inference</span>.</p>
+        </div>
+
+        <h3 class="sub" id="generator-table">Ten ecological “laws”, the generator behind each, and the test that discriminates</h3>
+        <div class="table-wrap gtab">
+          <table>
+            <thead><tr><th>Ecological “law”</th><th>Component or constraint</th><th>Aggregate that looks scale-free</th><th>Evidence that the generator drives it</th><th>Discriminating test</th></tr></thead>
+            <tbody>
+              <tr><td>Taylor's law, b ≈ 1.5</td><td>Poisson plus gamma heterogeneity (negative binomial)</td><td>Straight log–log line with b between 1 and 2</td><td>Exponent 1 → 2 with noise type (<a href="https://www.fs.usda.gov/rm/pubs_journals/2014/rmrs_2014_kalyuzhny_m001.pdf">Kalyuzhny 2014</a>); insensitive to manipulation (<a href="https://royalsocietypublishing.org/rsbl/article-abstract/8/2/316/49287/Taylor-s-Law-holds-in-experimental-bacterial?redirectedFrom=fulltext">Ramsayer 2012</a> <span class="mk mk--dag">†</span>)</td><td>Fit V = αμ + βμ² vs aμ<sup>b</sup>; test curvature; report k with CI</td></tr>
+              <tr><td>Taylor's law, b ≈ 2</td><td>Few replicates of multiplicative growth</td><td>b₁₂ ≈ 2, b<sub>jk</sub> ≈ k/j</td><td>Carabids match k/j (<a href="https://lab.rockefeller.edu/cohenje/assets/file/407GiomettoFormentinRinaldoCohenMaritanGeneralizedTaylorsLawPNAS2015.pdf">Giometto 2015</a>)</td><td>Compare t with log R; increase replication</td></tr>
+              <tr><td>Hollow-curve SAD</td><td>Feasible set given S and N</td><td>Log-series-like curve</td><td>R² 0.58–0.93 (<a href="https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=1735&amp;context=biology_facpub">Locey &amp; White 2013</a>); top models tie (<a href="https://peerj.com/articles/2823/">Baldridge 2016</a>)</td><td>Deviations from the feasible-set central tendency; joint multi-pattern tests</td></tr>
+              <tr><td>Energetic equivalence</td><td>Wide mass range</td><td>Slope near −0.75, r² 0.65</td><td>Subsets over narrower ranges lose the fit (<a href="http://www.cts.cuni.cz/~Storch/publications/Isaac_et_al_2013.pdf">Isaac 2013</a>)</td><td>Residual variance in energy flux at fixed mass</td></tr>
+              <tr><td>Lévy step lengths</td><td>Mixture of exponential modes</td><td>Power-law-looking histogram, μ ≈ 2</td><td>Composite walks fit as well (<a href="https://www.researchgate.net/publication/221859276_Comment_on_Levy_Walks_Evolve_Through_Interaction_Between_Movement_and_Environmental_Complexity">Jansen 2012</a>); Lévy walk ≈ multi-scale CCRW (<a href="https://www.nature.com/articles/srep04409">Reynolds 2014</a> <span class="mk mk--dag">†</span>)</td><td>Lévy walk vs CCRW/HMM likelihood per individual (<a href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12412">Auger-Méthé 2015</a>)</td></tr>
+              <tr><td>Pooled genus lifetimes</td><td>Exponential survivorship with clade rate heterogeneity</td><td>α ≈ 1.6 over one decade</td><td>Exponential fits comparably (<a href="https://arxiv.org/pdf/adap-org/9908002">Newman &amp; Palmer</a> <span class="mk">arXiv</span>); neutral regimes (<a href="https://arxiv.org/abs/q-bio/0511002">Pigolotti 2005</a> <span class="mk">arXiv</span>)</td><td>Fit gamma-mixture vs power law; estimate clade-rate distribution directly</td></tr>
+              <tr><td>Fat-tailed diversity</td><td>Rates conserved within, heterogeneous among clades</td><td>Fat tails read as SOC</td><td>Superstatistics wins model comparison (<a href="https://arxiv.org/abs/1707.09268">Rominger 2019</a> <span class="mk">arXiv</span>)</td><td>Condition on clade; test tail at lowest taxonomic level</td></tr>
+              <tr><td>Sheldon spectrum</td><td>Group-level estimates stitched together</td><td>One line over 23 decades</td><td>Composite construction (<a href="https://www.science.org/doi/10.1126/sciadv.abh3732">Hatton 2021</a>)</td><td>Individual-level MLE within and across groups (<a href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12641">Edwards 2017</a>)</td></tr>
+              <tr><td>Dryland patch sizes</td><td>Local facilitation under a global cover constraint</td><td>Power law far from p<sub>c</sub></td><td>Automaton without tuning (<a href="https://caylor.eri.ucsb.edu/assets/pdfs/publications/Nature-2007-Scanlon-11.pdf">Scanlon 2007</a>)</td><td>Manipulate the constraint; test shape change with MLE (<a href="https://doi.org/10.1111/2041-210X.13058">Génin 2018</a> <span class="mk mk--dag">†</span>)</td></tr>
+              <tr><td>Global fire sizes</td><td>Regions with different exponents</td><td>Curved pooled distribution</td><td>Exponent tracks climate and people (<a href="https://www.frames.gov/catalog/18758">Hantson 2015</a>)</td><td>Fit per region, then test the pooled mixture</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p class="small"><b class="ui">The rule that follows.</b> State the level at which a scaling claim is made (individual, population, species, clade, site, region). Fit the mixture or crossover model explicitly and compare it with the power law by likelihood. Report whether the heavy tail survives at the lowest level the data allow. Compute the constraint null (feasible set, sampling skewness, range restriction) before interpreting any exponent. Where the level or the constraint can be perturbed, by thinning replicates, rarefying samples, or conditioning on clade or behavioural state, the test becomes causal, which is the mixture counterpart of a control-parameter sweep.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTESTED -->
+  <section class="wrap sec" id="contested" aria-labelledby="con-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Contested work</span><p class="note">Each side in its own words where the report quotes it, and in the report's summary where it does not. Where the report could not re-read a paper, the flag stays.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="con-h">The report records thirteen conflicts between sources, and several remain unresolved</h2>
+          <p>Two of them are set out side by side here. The table after them lists all thirteen with the report's reading of each. The dispute over how common chaos is in field populations is set out on <a href="ecology-populations.html#chaos">Populations and communities</a>.</p>
+        </div>
+        <div class="words">
+          <div class="exch">
+            <h3>Is an inverse-square Lévy walk an optimal search strategy?</h3>
+            <div class="side"><span class="who">The hypothesis and its defenders</span><p>The hypothesis states that “inverse square Lévy walks are optimal search strategies because they maximise the encounter rate with sparse, randomly distributed, replenishable targets”. The original authors' Comment argued that the critics decoupled step scale from detection radius and so left the original regime (Buldyrev et al. 2021 <span class="mk mk--dag">†</span>; <span class="mk mk--unv">paraphrase unverified</span>). Guinard and Korman argue that when a searcher cannot detect targets while moving, only μ = 2 is near-optimal simultaneously for every target size (2021 <span class="mk mk--dag">†</span>; <span class="mk mk--unv">content unverified</span>).</p></div>
+            <div class="side"><span class="who">Critics</span><p>Levernier and colleagues argued that the dependence of encounter rate on target density is “independent of the Lévy exponent α for the biologically relevant case d≥2”. Their Reply maintained that optimality “is generically unfounded” and holds only under conditions “which are unlikely to be verified biologically”. A 2026 simulation study attributes the optimum to “quick immediate revisits” and path resurveying, and finds that the assumed trade-off between near and far targets “does not actually exist”; no response to it was found.</p></div>
+            <p class="note">The report's reading: the strong hypothesis (μ = 2 maximizes encounters generically) is largely refuted in two or more dimensions. A robustness hypothesis (μ = 2 hedges across unknown target sizes under intermittent detection) is alive but untested empirically. A third, mechanistic view holds that heavy tails are by-products of neural, physical or collective dynamics and need not be adaptive. Full account on <a href="ecology-landscapes.html#levy">Movement, size and landscapes</a>.</p>
+          </div>
+          <div class="exch">
+            <h3>Are forests fragmented near a percolation critical point?</h3>
+            <div class="side"><span class="who">For near-critical fragmentation</span><p>Taubert and colleagues found fragment-size and perimeter distributions following power laws with “almost identical exponents” across continents, reproduced them with a percolation-based model, and concluded that fragmentation is “close to the critical point of percolation”. Saravia and colleagues reported that South America, Southeast Asia and Africa met all their criticality criteria. Fischer and colleagues found forest area against distance to edge following a power law with coefficient near −1, read as consistent with a percolation transition.</p></div>
+            <div class="side"><span class="who">Against, from the fitted exponent</span><p>The one likelihood-tested exponent, α = 1.967 (95% CI 1.964–1.970), excludes the 2D random-percolation value 187/91 ≈ 2.055. An exponent below 2 is inconsistent with τ = 1 + d/D for clusters of dimension D ≤ 2 <span class="mk mk--ih">derived</span>. Forest cover in many tropical regions is well above 0.59, which points to correlated or feedback-driven clustering and not simple random percolation. Whether Taubert and colleagues compared the power law formally with log-normal or truncated alternatives is unclear.</p></div>
+            <p class="note">The report's reading: the regularity is robust and the criticality is unproven. Either the hyperscaling relation does not apply because the process is not critical percolation, or the fitted value is an effective exponent pulled down by the cutoff function (rung D). Full account on <a href="ecology-landscapes.html#fragments">Movement, size and landscapes</a>.</p>
+          </div>
+        </div>
+
+        <h3 class="sub" id="conflicts">Thirteen conflicts between sources</h3>
+        <div class="table-wrap ctab">
+          <table>
+            <thead><tr><th>Conflict</th><th>Side A</th><th>Side B</th><th>The report's reading</th></tr></thead>
+            <tbody>
+              <tr><td>Latitude and SAR slope</td><td>Steeper z at low latitude across 794 SARs (<a href="https://pure.qub.ac.uk/en/publications/the-imprint-of-the-geographical-evolutionary-and-ecological-conte/">Drakare 2006</a>)</td><td>No latitude effect for island SARs (<a href="http://macroecointern.dk/pdf-reprints/Triantis_JoB_2012.pdf">Triantis 2012</a>)</td><td>Probably design-dependent (all SAR types vs islands only); unresolved</td></tr>
+              <tr><td>Temperature and stream size spectra</td><td>“Vary with local temperature” (2022 title, <a href="https://onlinelibrary.wiley.com/doi/10.1111/gcb.15862">GCB</a> <span class="mk mk--dag">†</span>); “Temperature and resource supply drive continental variation” (later title, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13291765/">PMC13291765</a> <span class="mk mk--dag">†</span>)</td><td>“No evidence that λ varied with temperature” (<a href="https://www.biorxiv.org/content/10.1101/2024.01.09.574822v1">2024</a> <span class="mk mk--pre">preprint</span>)</td><td>Unresolved; whether the PMC paper is the preprint's published version is unknown</td></tr>
+              <tr><td>Neutral theory and SADs</td><td>Neutral zero-sum multinomial beats log-normal at BCI (<a href="https://www.nature.com/articles/nature01883">Volkov 2003</a>)</td><td>No zero-sum-multinomial advantage in ~95% of tests (<a href="https://www.nature.com/articles/nature01583">McGill 2003</a>)</td><td>Itself evidence that SADs discriminate poorly</td></tr>
+              <tr><td>Interactions and TL slope</td><td>Competition lowers b (<a href="https://www.nature.com/articles/nature01471">Kilpatrick &amp; Ives 2003</a>)</td><td>Competition does not change b in microcosms (<a href="https://royalsocietypublishing.org/rsbl/article-abstract/8/2/316/49287/Taylor-s-Law-holds-in-experimental-bacterial?redirectedFrom=fulltext">Ramsayer 2012</a> <span class="mk mk--dag">†</span>)</td><td>Experiments favour the attractor view</td></tr>
+              <tr><td>Global fire sizes</td><td>Power law fits 93% of cells (<a href="https://www.frames.gov/catalog/18758">Hantson 2015</a>)</td><td>Power law rejected in 6 of 8 regions (<a href="https://www.frames.gov/catalog/22037">Hantson 2016</a>)</td><td>Same group; the stricter test supersedes</td></tr>
+              <tr><td>Suppression and chaparral fire size</td><td>Suppression makes fewer, larger fires (<a href="https://doi.org/10.1126/science.219.4590.1287">Minnich 1983</a> <span class="mk mk--dag">†</span>)</td><td>No such effect in shrublands (<a href="https://doi.org/10.1126/science.284.5421.1829">Keeley 1999</a> <span class="mk mk--dag">†</span>)</td><td>Keeley's reading is the current consensus for chaparral</td></tr>
+              <tr><td>Distribution of extinction rates</td><td>Log-normal for PBDB genera (<a href="https://www.pnas.org/doi/10.1073/pnas.0802597105">Alroy 2008</a>, per Crampton)</td><td>“Conspicuously not log-normally distributed” for graptoloid species (<a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5087EF20386EBF62F34118FC244CE383/S0094837326101079a.pdf/spectrum_of_extinction_rate_magnitude.pdf">Crampton 2026</a>)</td><td>Different level and resolution; unreconciled</td></tr>
+              <tr><td>Rocky-intertidal dynamics</td><td>Edge of chaos (<a href="https://www.pnas.org/doi/10.1073/pnas.1421968112">Benincà 2015</a>)</td><td>Stochastic quasi-cycles (<a href="https://arxiv.org/html/2409.19378">arXiv 2409.19378</a> <span class="mk mk--pre">preprint</span>)</td><td>Open; preprint unreviewed</td></tr>
+              <tr><td>μ = 2 optimality</td><td>Optimal in the original regime (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.126.048901">Buldyrev et al. 2021</a> <span class="mk mk--dag">†</span>); robust across target sizes (<a href="https://www.science.org/doi/10.1126/sciadv.abe8211">Guinard &amp; Korman 2021</a> <span class="mk mk--dag">†</span>)</td><td>“Generically unfounded” (<a href="https://arxiv.org/abs/2103.12584">Levernier 2021</a> <span class="mk">arXiv</span>); model artefact (<a href="https://www.sciencedirect.com/science/article/pii/S0304380026001754">Pyke 2026</a>)</td><td>Strong version refuted in d ≥ 2; robustness version untested</td></tr>
+              <tr><td>Tree-shape exponent</td><td>1.44 ± 0.01 measured (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2447175/">Herrada 2008</a>)</td><td>3/2 predicted (<a href="https://arxiv.org/html/2510.13270v1">Kleinbölting et al.</a> <span class="mk">arXiv</span>); artefact (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0004611">PLoS ONE 2009</a>)</td><td>Six standard errors apart <span class="mk mk--ih">derived</span>; unresolved</td></tr>
+              <tr><td>Fragment exponent vs percolation</td><td>“Close to the critical point” (<a href="https://www.nature.com/articles/nature25508">Taubert 2018</a>)</td><td>α = 1.967 (1.964–1.970) vs 187/91 (<a href="https://www.nature.com/articles/s41598-018-36120-w">Saravia 2018</a>)</td><td>Regularity robust; criticality unproven</td></tr>
+              <tr><td>Kalahari exponents</td><td>0.89–2.86 across sites as read during the research</td><td>Range looks implausibly wide for one cover gradient</td><td>Check the paper's table (<a href="https://caylor.eri.ucsb.edu/assets/pdfs/publications/Nature-2007-Scanlon-11.pdf">Scanlon 2007</a>)</td></tr>
+              <tr><td>Species-specific TL exponent</td><td>b as an evolved species trait (Taylor 1961)</td><td>b varies with age, environment and scale (<a href="https://arxiv.org/pdf/2506.18154">2025 review</a> <span class="mk mk--pre">preprint</span>)</td><td>Species-invariance refuted</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORRECTIONS -->
+  <section class="wrap sec" id="corrections" aria-labelledby="cor-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Corrections</span><p class="note">Found while checking the research brief and common citations against the sources. The corrections for each topic are listed on its subpage.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="cor-h">The research corrected or qualified 26 citations and claims, and ten of them bear on content</h2>
+          <p>Sixteen concern a venue, title, year or volume: the ocean size spectrum of Hatton et al. 2021 is in <i>Science Advances</i>, not <i>Science</i>; the rocky-intertidal “edge of chaos” paper is in <i>PNAS</i>, not <i>Ecology Letters</i>; the dryland patch-size study of Berdugo et al. 2017 is in <i>Nature Ecology &amp; Evolution</i>, not <i>PNAS</i>. The other ten bear on the content of a claim and are grouped below.</p>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="no">Size spectra</span><h3>The slope formula “−1 + log ε / log β” is mis-specified</h3><p>Abundance per log mass class scales as M<sup>(log ε / log β − 3/4)</sup>. The form in the research brief gives −1.25 at ε = 0.1 and β = 10⁴, not −1 <span class="mk mk--ih">derived</span>; form after Brown et al. 2004 <span class="mk mk--dag">†</span>.</p></div>
+          <div class="feat"><span class="no">Tree shape</span><h3>η = 1.44 is not the exponent of a size distribution</h3><p>It is the exponent of cumulative branch size, C ~ A<sup>η</sup>, and not P(A) ∝ A<sup>−1.44</sup>. Verified through Kleinbölting et al. <span class="mk">arXiv</span>.</p></div>
+          <div class="feat"><span class="no">Taylor's law</span><h3>“b = 2 asymptotically” describes the sample exponent</h3><p>Under multiplicative growth with limited replication the <em>sample</em> exponent tends to 2. The population exponent is log E(A²)/log E(A) <span class="mk mk--ih">derived</span>. The tests in Giometto et al. 2015 used Black Rock Forest trees and carabid beetles, not protist microcosms.</p></div>
+          <div class="feat"><span class="no">Lyapunov allometry</span><h3>The exponent is per unit time, not per generation</h3><p>λ was expressed in month⁻¹. The fetched text of Rogers et al. 2022 describes a local-linear time-delay embedding model, not Gaussian-process EDM; this is still to be verified in its Methods.</p></div>
+          <div class="feat"><span class="no">Chaos</span><h3>Two points left open by the report on nonlinear dynamics are closed</h3><p>The plankton horizon of 15–30 days is stated in the abstract of Benincà et al. 2008. The “Anderson &amp; Gillooly” predictability paper exists, in <i>Population Ecology</i> (2020), but its exponent is <span class="mk mk--unv">unverified</span> <span class="mk mk--dag">†</span>.</p></div>
+          <div class="feat"><span class="no">Not located</span><h3>Three cited items could not be found</h3><p>A “Toker et al.” critique of Rogers et al., possibly nonexistent; “Cohen &amp; Xu 2016, TL with quadratic term”; and “Jiang, Cohen et al. 2014 microcosm TL”, where the Jiang et al. 2014 work found is theoretical (birth–death). Searches were negative.</p></div>
+        </div>
+        <p class="tcap">Source: <i>Ecology and evolution scaling laws</i>, “Citation and content corrections”, 26 rows. The corrections for each topic are listed on <a href="ecology-populations.html#corrections">Populations and communities</a> and <a href="ecology-landscapes.html#corrections">Movement, size and landscapes</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVELOPMENTS -->
+  <section class="wrap sec" id="developments" aria-labelledby="dev-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">2024–2026</span><p class="note">Listed neutrally, with what was and was not read. Items known only as preprints are labelled.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="dev-h">Most 2024–2026 items were confirmed only by title or abstract</h2>
+          <p>Of the 19 entries, five were read as text: the graptoloid extinction study, the preferential-coalescent paper, the 2025 Taylor's-law review, the stream size-spectrum preprint and an interview. The rest were confirmed by abstract, title or record only.</p>
+        </div>
+        <div class="table-wrap dtab">
+          <table>
+            <thead><tr><th>Item</th><th>Claim or topic</th><th>What was verified</th><th>Caveat</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5087EF20386EBF62F34118FC244CE383/S0094837326101079a.pdf/spectrum_of_extinction_rate_magnitude.pdf">Crampton, Foote, Sadler &amp; Cooper 2026</a>, <i>Paleobiology</i></td><td>Extinction magnitudes continuous and unimodal; mass extinctions differ by duration</td><td>Full text</td><td>One clade (graptoloids) and one interval (485–411 Ma)</td></tr>
+              <tr><td><a href="https://arxiv.org/html/2510.13270v1">Kleinbölting, Goldenfeld &amp; Berg 2025/2026</a> <span class="mk">arXiv</span>, labelled <i>PRE</i> 2026</td><td>Preferential coalescent predicts tree-shape η = 3/2</td><td>arXiv text and reprint</td><td>Published volume unconfirmed; gap to 1.44 unaddressed in notes</td></tr>
+              <tr><td><a href="https://www.sciencedirect.com/science/article/pii/S0304380026001754">Pyke, Kepert &amp; Chivers 2026</a>, <i>Ecological Modelling</i></td><td>μ = 2 optimum is a model artefact</td><td>Abstract</td><td>Simulation study; no response yet</td></tr>
+              <tr><td><a href="https://www.nature.com/articles/s41467-025-59253-9">Gao, Abdullah &amp; Wu 2025</a>, <i>Nature Communications</i></td><td>Powerbend unifies SADs across animals, plants and microbes</td><td>Abstract and key numbers</td><td>Extra parameter; sequencing-depth robustness and replication unknown</td></tr>
+              <tr><td><a href="https://www.nature.com/articles/s41467-025-59239-7">Borda-de-Água et al. 2025</a>, <i>Nature Communications</i></td><td>Extreme-value theory derives the triphasic SAR</td><td>Abstract and key numbers</td><td>GBIF sampling biases not assessed in notes</td></tr>
+              <tr><td><a href="https://www.pnas.org/doi/10.1073/pnas.2604256123">“Memory, chaos, and noise in ecological forecasting”, <i>PNAS</i> 2026</a></td><td>Likely decomposes forecast limits</td><td>Title and DOI only</td><td>Authors and results unknown; not yet read</td></tr>
+              <tr><td><a href="https://link.springer.com/article/10.1007/s00285-026-02445-8">“Elusive chaos”, <i>J Math Biol</i> 2026</a></td><td>Revisits a data-based flour-beetle model with delay</td><td>Title and DOI only</td><td>Bearing on the 1997 result unknown</td></tr>
+              <tr><td><a href="https://arxiv.org/html/2409.19378">arXiv 2409.19378</a> (2024) <span class="mk mk--pre">preprint</span></td><td>Rocky-intertidal cycles as stochastic quasi-cycles</td><td>Abstract-level</td><td>Preprint</td></tr>
+              <tr><td><a href="https://www.biorxiv.org/content/10.1101/2024.01.09.574822v1">NEON streams 2024</a> <span class="mk mk--pre">preprint</span> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13291765/">PMC13291765</a></td><td>λ ≈ −1.2 with no temperature effect; later title claims temperature drives variation</td><td>Preprint full text; later paper title only</td><td>Direct conflict (see the table above)</td></tr>
+              <tr><td><a href="https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.14312">Wesner et al. 2024</a>, <i>MEE</i></td><td>Hierarchical Bayesian size spectra</td><td>Record only</td><td>Methods paper</td></tr>
+              <tr><td><a href="https://www.pnas.org/doi/10.1073/pnas.2305153121">Kéfi et al. 2024</a>, <i>PNAS</i></td><td>Self-organization as a resilience mechanism in drylands</td><td>Title and URL</td><td>Findings not read</td></tr>
+              <tr><td><a href="https://onlinelibrary.wiley.com/doi/10.1002/ldr.5534"><i>Land Degradation &amp; Development</i> 2025</a>; <a href="https://onlinelibrary.wiley.com/doi/10.1111/geb.70098"><i>GEB</i> 2025</a></td><td>Patch-size power laws and grazing across drylands</td><td>Existence only</td><td>Findings not read</td></tr>
+              <tr><td><a href="https://arxiv.org/pdf/2506.18154">2025 TL review, arXiv 2506.18154</a> <span class="mk mk--pre">preprint</span></td><td>Pattern universal, mechanisms context-dependent</td><td>Full text</td><td>Authorship and publication status <span class="mk mk--unv">unverified</span></td></tr>
+              <tr><td><a href="https://royalsocietypublishing.org/doi/10.1098/rspa.2025.0248"><i>Proc R Soc A</i> 2025</a>; <a href="https://nsojournals.onlinelibrary.wiley.com/doi/10.1002/oik.10956?af=R">Ma 2025, <i>Oikos</i></a></td><td>TL parameter inference; Taylor's power law of networks</td><td>Records only</td><td>Content <span class="mk mk--unv">unverified</span></td></tr>
+              <tr><td><a href="https://arxiv.org/html/2510.03958v1">arXiv 2510.03958</a> (2025) <span class="mk mk--pre">preprint</span>; <a href="https://link.springer.com/article/10.1007/s10980-026-02304-3"><i>Landscape Ecology</i> 2026</a></td><td>HMM state inference is scale-dependent; joint activity and movement phases</td><td>Records only</td><td>Content <span class="mk mk--unv">unverified</span></td></tr>
+              <tr><td><a href="https://www.nature.com/articles/s41467-026-75655-9"><i>Nature Communications</i> 2026</a></td><td>Climate–carbon regime transitions and biosphere vulnerability</td><td>Title only</td><td>Relevance to extinction clustering untested</td></tr>
+              <tr><td><a href="https://www.nature.com/articles/s41559-025-02959-2"><i>Nature Ecology &amp; Evolution</i> 2025</a>; <a href="https://www.nature.com/articles/s41598-026-46697-2"><i>Scientific Reports</i> 2026</a></td><td>Selection and life-history explanations of mammal size distributions</td><td>Titles only</td><td>Content <span class="mk mk--unv">unverified</span></td></tr>
+              <tr><td><a href="https://onlinelibrary.wiley.com/doi/10.1111/brv.13153">Glazier 2025</a>, <i>Biol Rev</i></td><td>“Does death drive the scaling of life?”</td><td>Title only</td><td>Possibly relevant to Lyapunov allometry</td></tr>
+              <tr><td><a href="https://dynamicecology.wordpress.com/2025/02/24/are-chaotic-population-dynamics-common-after-all-interview-with-tanya-rogers-and-steven-munch/">Dynamic Ecology interview 2025</a></td><td>Authors defend chaos prevalence against “complexity, not chaos”</td><td>Full text</td><td>Informal; not peer reviewed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGETS -->
+  <section class="wrap sec" id="targets" aria-labelledby="tar-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Conclusion</span><p class="note">The second half of the report's conclusion: what to measure in place of a slope.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="tar-h">The quantities that carry ecological information are the ones a slope hides</h2>
+          <p>The practical consequence is a change of target. Each quantity below can be estimated with a confidence interval, compared against a mixture or crossover model by likelihood, and tested by perturbation: thinning, rarefaction, conditioning on clade or state, or varying the analysis window.</p>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="no">01</span><h3>The aggregation density k</h3><p>Where Taylor's law bends from Poisson to multiplicative variance.</p></div>
+          <div class="feat"><span class="no">02</span><h3>The mean range size</h3><p>The scaling variable that collapses continental species–area curves.</p></div>
+          <div class="feat"><span class="no">03</span><h3>The 40-Myr break</h3><p>Where macroevolutionary rates switch from climate to biotic control.</p></div>
+          <div class="feat"><span class="no">04</span><h3>The spread of extinction rates among clades</h3><p>The heterogeneity that a pooled heavy tail reports.</p></div>
+          <div class="feat"><span class="no">05</span><h3>The number of movement modes</h3><p>What lies behind a heavy-tailed step histogram.</p></div>
+          <div class="feat"><span class="no">06</span><h3>The gap between 1.967 and 187/91</h3><p>The distance between the forest-fragment exponent and random percolation.</p></div>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p>Forest fragments are the one ecological pattern measured over enough decades and with enough objects to support a physics-grade finite-size-scaling test. That makes them the most promising place to turn a rung-C regularity into a rung-B result, or to show that the proposed criticality does not hold.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACROSS THE SITE -->
+  <section class="wrap sec" id="across" aria-labelledby="acr-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Across the site</span><p class="note">All twelve sections are live.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="acr-h">Ecology borrows its checklist from Foundations and its ladder from Physics</h2></div>
+        <div class="across" id="across-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Ecology facts</span><p class="note">Each fact carries the status the report gives the claim it belongs to, where there is one, and a source.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Fourteen things worth knowing</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts" data-filter-target="#fact-list" data-attr="part">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="p" aria-pressed="false">Populations and communities</button>
+            <button type="button" data-value="l" aria-pressed="false">Movement, size and landscapes</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN PROJECTS -->
+  <section class="wrap sec" id="open" aria-labelledby="open-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Open projects</span><p class="note">Ordered by how directly a fractal-measurement group could close each gap with public data and existing software.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="open-h">Twelve open projects that public data could settle</h2>
+          <p>Each would move a claim up or down the ladder instead of adding another exponent. The subpages set out the projects for their own topics: <a href="ecology-populations.html#open">populations and communities</a>, <a href="ecology-landscapes.html#open">movement, size and landscapes</a>.</p>
+        </div>
+        <div class="table-wrap otab">
+          <table>
+            <thead><tr><th>Project</th><th>Why it is open</th><th>Design</th><th>Data and tools</th><th>What it would settle</th></tr></thead>
+            <tbody>
+              <tr><td>Unified likelihood re-fit of fire-size and patch-size distributions</td><td>No 2020–2026 re-analysis of fire, fragment or patch sizes under one protocol was found; Malamud 2005 and Kéfi 2007 used regression; Hantson 2015 and 2016 disagree</td><td>One pipeline: discrete or continuous MLE with bootstrapped x<sub>min</sub>; Deluca–Corral (a, b) scan for truncated power laws; Vuong tests against log-normal, stretched exponential, tapered and competing-hazard forms; extreme-value tail indices; decorrelation for spatial autocorrelation</td><td>Global Fire Atlas (<a href="https://doi.org/10.5194/essd-11-529-2019">Andela 2019</a>); Hansen-type forest cover; dryland imagery; spatialwarnings (<a href="https://doi.org/10.1111/2041-210X.13058">Génin 2018</a> <span class="mk mk--dag">†</span>); <a href="https://arxiv.org/pdf/1212.5828">Deluca &amp; Corral 2013</a> <span class="mk">arXiv</span></td><td>Which systems have regularly varying tails, which are log-normal, and whether exponents track climate and land use as covariates</td></tr>
+              <tr><td>Finite-size scaling of forest fragments</td><td>τ ≈ 1.97 sits below 187/91 and below 2 <span class="mk mk--ih">derived</span>; no collapse test was found</td><td>Vary analysis-window size L across tiles; test cutoff ∝ L<sup>D</sup> and collapse of P(s)s<sup>τ</sup> against s/L<sup>D</sup>; measure fragment mass–radius D independently; check τ = 1 + 2/D and size–perimeter consistency</td><td>Landsat and MODIS forest cover (<a href="https://www.nature.com/articles/s41598-018-36120-w">Saravia 2018</a>); plantation masks</td><td>Whether “near-critical fragmentation” is percolation, correlated percolation, or an effective exponent; a route from rung C toward B</td></tr>
+              <tr><td>Movebank-wide Lévy versus CCRW test</td><td>No field-wide test on the post-2011 standard was found</td><td>Standardized step extraction with turn-threshold and sampling-rate sensitivity; per-individual likelihood comparison of truncated power law, exponential mixtures, CCRW and HMMs (<a href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12412">Auger-Méthé 2015</a>); report tail decades and μ with CIs</td><td>Movebank tracks; moveHMM-type software</td><td>The true frequency of scale-free movement across taxa, and whether μ ≈ 2 is a mixture signature (k = 1 <span class="mk mk--ih">derived</span>)</td></tr>
+              <tr><td>Likelihood fitting of the Sheldon spectrum</td><td>The 23-decade slope rests on binned regression of aggregated estimates</td><td>Fit bounded power laws to individual-level data within groups and across overlapping groups with sizeSpectra; compare with domed and curved spectra; convert conventions explicitly</td><td>Plankton imaging, fisheries surveys, NEON; <a href="https://github.com/andrew-edwards/sizeSpectra">sizeSpectra</a>; <a href="https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.14312">Wesner 2024</a> <span class="mk mk--dag">†</span></td><td>Whether the global envelope is a single power law, a stitched set of segments, or a curved spectrum</td></tr>
+              <tr><td>Modern likelihood test of fossil extinctions and lifetimes</td><td>No Clauset-style or Vuong test of PBDB extinction magnitudes or genus durations was found</td><td>Sampling-standardized rates; power law vs log-normal vs gamma-mixture (superstatistics) vs exponential; unimodality tests; clade-conditioned survivorship to estimate the clade-rate distribution directly</td><td>Paleobiology Database; <a href="https://arxiv.org/abs/1707.09268">Rominger 2019</a> <span class="mk">arXiv</span> code logic; <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5087EF20386EBF62F34118FC244CE383/S0094837326101079a.pdf/spectrum_of_extinction_rate_magnitude.pdf">Crampton 2026</a> approach</td><td>Whether pooled heavy tails are fully explained by rate heterogeneity (predicted k ≈ 0.6 for lifetimes <span class="mk mk--ih">derived</span>)</td></tr>
+              <tr><td>Refit of the Lyapunov allometry</td><td>OLS on λ &gt; 0 only, lab and field mixed, no phylogeny reported</td><td>Censored (Tobit-type) regression including non-chaotic series; PGLS; errors-in-variables; separate lab and field fits; regress λ on measured generation time</td><td>GPDD; <a href="https://repository.library.noaa.gov/view/noaa/59599/noaa_59599_DS1.pdf">Rogers et al. 2022 data description</a>; <a href="https://github.com/tanyalrogers/MTE_EDM">MTE-EDM code</a></td><td>Whether −1/6 survives truncation correction; whether per-generation λ is invariant or scales as M<sup>+1/12</sup></td></tr>
+              <tr><td>Allometric time rescaling in hierarchical EDM</td><td>MTE-EDM rescaled by temperature only</td><td>Rescale time by M<sup>−1/4</sup> or by measured generation time across species; compare forecast skill and λ estimates</td><td>Same series as Munch et al. 2023</td><td>Whether body mass constrains nonparametric dynamics as temperature does</td></tr>
+              <tr><td>Taylor's law as a crossover</td><td>Few studies report the negative-binomial crossover density k with a CI or test curvature</td><td>Fit V = αμ + βμ² vs aμ<sup>b</sup> on untransformed moments; report μ* = α/β; compare with sampling and feasible-set nulls; synchrony partition</td><td>Rothamsted Insect Survey; BBS; microbiome datasets</td><td>Whether reported b values are crossover midpoints, and where biology deviates from nulls</td></tr>
+              <tr><td>Tree-shape exponent under sampling control</td><td>1.44 ± 0.01 vs predicted 3/2; artefact critique unresolved</td><td>Re-estimate η on large, densely sampled trees; subsample taxa to measure the bias; compare per-tree and pooled estimates</td><td>TreeBASE, Open Tree of Life</td><td>Whether η converges to 3/2 with sampling completeness (rung D) or stays at 1.44</td></tr>
+              <tr><td>Occupancy–area curves as box-counting dimensions</td><td>Kunin's scale–area curve is a box-counting dimension, and no 2020–2026 meta-analysis of distribution-level dimensions was found</td><td>Apply the Part 1B <a href="life-morphology.html#protocol">box-counting protocol</a> (plateau selection, grid offsets, nulls, local slopes) to atlas data across grains</td><td>National atlases; GBIF</td><td>Whether species ranges have a plateau dimension or only a smooth curvature</td></tr>
+              <tr><td>Perimeter–area crossover in landscapes</td><td>Krummel's two-regime D was never re-tested with confidence intervals and a break test</td><td>Segmented regression with estimated breakpoint; raster-grain sensitivity; many landscapes with known land-use history</td><td>Land-cover maps; FRAGSTATS plus custom estimators</td><td>Whether the break reliably separates anthropogenic from natural boundary processes</td></tr>
+              <tr><td>Prospective test of patch-size warnings</td><td>No prospective validation with error rates was found</td><td>Pre-register a patch-size shift criterion and follow sites under grazing or drought</td><td>Repeat imagery of dryland plots</td><td>Whether patch-size change is a leading indicator or only a state correlate</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Research report: <i>Ecology and evolution scaling laws</i>. Every link on this page appears in it. Link text describes a source's content where the report gives no title. The chart rows and tables carry further links, and each subpage lists the references for its own topics.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://repository.library.noaa.gov/view/noaa/59599/noaa_59599_DS1.pdf">Rogers, Johnson &amp; Munch 2022, chaos in 172 population series and the Lyapunov allometry (full text)</a></li>
+          <li><a href="https://people.maths.ox.ac.uk/griffit4/Math_Alive/constantino_chaotic_dynamics_science_1997.pdf">Costantino et al. 1997, chaotic dynamics in <i>Tribolium</i> cultures</a></li>
+          <li><a href="https://www.nature.com/articles/nature06512">Benincà et al. 2008, chaos in a plankton mesocosm, <i>Nature</i></a></li>
+          <li><a href="https://www.nature.com/articles/s42003-019-0715-9">Toker et al. 2020, Chaos Decision Tree applied to heart-rate recordings</a></li>
+          <li><a href="https://escholarship.org/uc/item/56w349bh">Munch et al. 2023, forecasting on a metabolic time step</a></li>
+          <li><a href="https://www.journals.uchicago.edu/doi/10.1086/682050">Xiao, Locey &amp; White 2015, feasible-set null for Taylor's law</a></li>
+          <li><a href="https://lab.rockefeller.edu/cohenje/assets/file/407GiomettoFormentinRinaldoCohenMaritanGeneralizedTaylorsLawPNAS2015.pdf">Giometto et al. 2015, generalized Taylor's law under limited sampling</a></li>
+          <li><a href="https://lab.rockefeller.edu/cohenje/assets/file/20190701COHENTaylor%E2%80%99sLawUnivTokyoKomabaMathSHORT.pdf">Cohen 2019, lecture slides on Taylor's law</a></li>
+          <li><a href="https://www.pnas.org/doi/10.1073/pnas.1503824112">Cohen &amp; Xu 2015, random sampling of skewed distributions and Taylor's law</a> <span class="mk mk--dag">†</span></li>
+          <li><a href="https://www.fs.usda.gov/rm/pubs_journals/2014/rmrs_2014_kalyuzhny_m001.pdf">Kalyuzhny et al. 2014, demographic and environmental noise in forest plots and bird surveys</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-020-18529-y">Grilli 2020, three macroecological laws of microbial communities</a></li>
+          <li><a href="https://arxiv.org/pdf/2506.18154">2025 review of Taylor's law, arXiv 2506.18154</a> <span class="mk mk--pre">preprint</span>; authorship and publication status <span class="mk mk--unv">unverified</span></li>
+          <li><a href="http://macroecointern.dk/pdf-reprints/Triantis_JoB_2012.pdf">Triantis, Guilhaumon &amp; Whittaker 2012, 20 models fitted to island species–area data</a></li>
+          <li><a href="https://www.nature.com/articles/nature11226">Storch, Keil &amp; Jetz 2012, collapse of continental species–area curves, <i>Nature</i></a></li>
+          <li><a href="https://www.nature.com/articles/s41467-025-59239-7">Borda-de-Água et al. 2025, extreme-value derivation of the triphasic curve, <i>Nature Communications</i></a></li>
+          <li><a href="https://peerj.com/articles/2823/">Baldridge et al. 2016, abundance-distribution models in 16,209 communities</a></li>
+          <li><a href="https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=1735&amp;context=biology_facpub">Locey &amp; White 2013, the feasible set and abundance distributions</a></li>
+          <li><a href="https://www.journals.uchicago.edu/doi/full/10.1086/679576">Xiao, McGlinn &amp; White 2015, joint test of maximum-entropy predictions in 60 forests</a></li>
+          <li><a href="http://www.cts.cuni.cz/~Storch/publications/Isaac_et_al_2013.pdf">Isaac, Storch &amp; Carbone 2013, energetic equivalence as a null</a></li>
+          <li><a href="https://www.nature.com/articles/nature09985">He &amp; Hubbell 2011, species–area relationships and extinction estimates, <i>Nature</i></a></li>
+          <li><a href="https://arxiv.org/abs/2002.00278">Levernier et al. 2020, inverse-square Lévy walks and search optimality</a> <span class="mk">arXiv</span>; <a href="https://arxiv.org/abs/2103.12584">2021 Reply</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevLett.126.048901">Buldyrev et al. 2021, Comment on Levernier et al.</a> <span class="mk mk--dag">†</span></li>
+          <li><a href="https://www.science.org/doi/10.1126/sciadv.abe8211">Guinard &amp; Korman 2021, “Intermittent inverse-square Lévy walks are optimal for finding targets of all sizes”</a> <span class="mk mk--dag">†</span></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S0304380026001754">Pyke, Kepert &amp; Chivers 2026, simulation study of the μ = 2 optimum, <i>Ecological Modelling</i></a></li>
+          <li><a href="https://www.scienceopen.com/document_file/81101a16-cbb9-4e94-a3a0-b319690940df/PubMedCentral/81101a16-cbb9-4e94-a3a0-b319690940df.pdf">Reynolds 2018, status review of Lévy walk research, <i>Biology Open</i></a></li>
+          <li><a href="https://plymsea.ac.uk/6189/1/nature09116.pdf">Humphries et al. 2010, maximum-likelihood analysis of 55 marine predators, <i>Nature</i></a></li>
+          <li><a href="https://esajournals.onlinelibrary.wiley.com/doi/abs/10.1890/10-1182.1">Edwards 2011, re-analysis of published Lévy datasets</a> <span class="mk mk--dag">†</span></li>
+          <li><a href="https://www.nature.com/articles/ncomms9396">Ariel et al. 2015, Lévy-like superdiffusion in swarming bacteria</a></li>
+          <li><a href="https://www.science.org/doi/10.1126/sciadv.abh3732">Hatton et al. 2021, the global ocean size spectrum, <i>Science Advances</i></a>; <a href="https://www.biorxiv.org/content/10.1101/2021.04.03.438320v1.full">bioRxiv full text</a></li>
+          <li><a href="https://www.biorxiv.org/content/10.1101/2024.01.09.574822v1">NEON streams 2024, individual size distributions in 22 streams</a> <span class="mk mk--pre">preprint</span></li>
+          <li><a href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210X.12641">Edwards et al. 2017, likelihood fitting of size spectra</a></li>
+          <li><a href="https://doi.org/10.1890/03-9000">Brown et al. 2004, the energetic derivation of the size-spectrum slope</a> <span class="mk mk--dag">†</span></li>
+          <li><a href="https://www.science.org/doi/10.1126/science.1157534">Clauset &amp; Erwin 2008, diffusion model of mammal body sizes, <i>Science</i></a></li>
+          <li><a href="https://www.pnas.org/doi/10.1073/pnas.192407699">Dunne, Williams &amp; Martinez 2002, food-web degree distributions</a> <span class="mk mk--dag">†</span></li>
+          <li><a href="https://arxiv.org/pdf/adap-org/9908002">Newman &amp; Palmer, review of extinction models and fossil statistics</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5087EF20386EBF62F34118FC244CE383/S0094837326101079a.pdf/spectrum_of_extinction_rate_magnitude.pdf">Crampton, Foote, Sadler &amp; Cooper 2026, the spectrum of extinction-rate magnitude in graptoloids, <i>Paleobiology</i></a></li>
+          <li><a href="https://www.nature.com/articles/26384">Kirchner &amp; Weil 1998, “No fractals in fossil extinction statistics”</a></li>
+          <li><a href="https://arxiv.org/abs/1707.09268">Rominger, Fuentes &amp; Marquet 2019, superstatistics of Phanerozoic diversity</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://www.nature.com/articles/s41586-022-04867-y">Spiridonov &amp; Lovejoy 2022, Haar fluctuation analysis of macroevolution</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2447175/">Herrada et al. 2008, branch-size scaling in phylogenetic trees</a></li>
+          <li><a href="https://arxiv.org/html/2510.13270v1">Kleinbölting, Goldenfeld &amp; Berg, the preferential coalescent</a> <span class="mk">arXiv</span>; labelled <i>PRE</i> 2026, volume unconfirmed</li>
+          <li><a href="https://www.nature.com/articles/nature25508">Taubert et al. 2018, fragment sizes in tropical forests, <i>Nature</i></a></li>
+          <li><a href="https://www.nature.com/articles/s41598-018-36120-w">Saravia, Doyle &amp; Bond-Lamberty 2018, power-law tests of global forest patches</a></li>
+          <li><a href="https://www.science.org/doi/10.1126/sciadv.abg7012">Fischer et al. 2021, “Accelerated forest fragmentation leads to critical increase in tropical forest edge area”, <i>Science Advances</i></a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Percolation_critical_exponents">Percolation critical exponents, reference summary</a></li>
+          <li><a href="https://caylor.eri.ucsb.edu/assets/pdfs/publications/Nature-2007-Scanlon-11.pdf">Scanlon et al. 2007, tree-cluster sizes across the Kalahari</a></li>
+          <li><a href="https://www.nature.com/articles/s41559-016-0003">Berdugo et al. 2017, dryland patch sizes and multifunctionality, <i>Nature Ecology &amp; Evolution</i></a></li>
+          <li><a href="https://www.nature.com/articles/ncomms6234">Liu et al. 2014, two pattern scales in mussel beds</a></li>
+          <li><a href="https://www.pnas.org/doi/10.1073/pnas.0500880102">Malamud, Millington &amp; Perry 2005, US wildfire sizes by ecoregion, <i>PNAS</i></a> <span class="mk mk--dag">†</span></li>
+          <li><a href="https://www.frames.gov/catalog/18758">Hantson, Pueyo &amp; Chuvieco 2015, global fire-size distributions</a>; <a href="https://www.frames.gov/catalog/22037">2016, likelihood tests in eight regions</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0202022v1">Grassberger 2002, the forest-fire model on large lattices</a> <span class="mk">arXiv</span>; <a href="https://arxiv.org/abs/cond-mat/0201306">Pruessner &amp; Jensen 2002</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/pdf/0706.1062">Clauset, Shalizi &amp; Newman 2009, maximum-likelihood fitting and tests of power laws</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://www.youtube.com/watch?v=HBluLfX2F_k">Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (video)</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var POP = "ecology-populations.html", LAN = "ecology-landscapes.html";
+  var PNAME = {}; PNAME[POP] = "Populations and communities"; PNAME[LAN] = "Movement, size and landscapes";
+  var TOPIC = {
+    1: ["1. Chaos and forecasting", POP], 2: ["2. Taylor's law", POP], 3: ["3. Macroecology", POP], 4: ["4. Movement", LAN],
+    5: ["5. Size and food webs", LAN], 6: ["6. Macroevolution", LAN], 7: ["7. Landscapes and fire", LAN]
+  };
+  var MK = {
+    u: '<span class="mk mk--unv">unverified</span>', d: '<span class="mk mk--dag">†</span>', i: '<span class="mk mk--ih">inference</span>',
+    x: '<span class="mk mk--ih">derived</span>', p: '<span class="mk mk--pre">preprint</span>', a: '<span class="mk">arXiv</span>'
+  };
+  /* {u} {d} {i} {x} {p} {a} become markers; {u:text} is an unverified marker with the report's own wording. */
+  function fx(s) {
+    return String(s).replace(/\{u:([^}]+)\}/g, '<span class="mk mk--unv">$1</span>').replace(/\{([udixpa])\}/g, function (m, k) { return MK[k]; });
+  }
+  function strip(s) { return fx(s).replace(/<span class="mk[^>]*>([^<]*)<\/span>/g, "($1)").replace(/<[^>]+>/g, ""); }
+  function src(list) {
+    return list.map(function (s) { return '<a href="' + s[1] + '">' + s[0] + '</a>' + (s[2] ? " " + MK[s[2]] : ""); }).join("; ");
+  }
+  function st(r) { var k = r.sc.indexOf("failed") !== -1 ? "failed" : r.sc.indexOf("contested") !== -1 ? "contested" : r.sc[0]; return '<span class="st"' + (k !== "other" ? ' data-k="' + k + '"' : "") + '>' + r.st + '</span>'; }
+
+  /* ---------------- The master table: 53 claims ----------------
+     Copied from the report's master table. t: topic. s: sources [label, url, marker]. f: claimed form, exponent and spread.
+     r: the Range (decades) cell. d: [lo, hi] where that cell gives a number of decades; iv = interval or upper bound,
+     lb = lower bound, fl = flagged as the report's inference. k: why there is no bar (nd = a measure that is not in decades,
+     w = words only, ns = "Not stated", na = a dash). N: n. a: the Alternatives tested? cell; ac: y = begins "Yes", p = "Partly",
+     n = No / None / Not stated / Not reported / dash, or a cell saying that only a regression was run or that no distributional alternative was fitted (rows 1.4, 5.1, 5.7), o = described in other words. b: best-supported form. m: mechanism(s).
+     st: Status (2026), verbatim. sc: which status words it contains (robust, accepted, contested, failed, other). */
+  var R = [
+    { id: "1.1", t: 1, n: "Prevalence of field chaos", s: [["Rogers 2022", "https://repository.library.noaa.gov/view/noaa/59599/noaa_59599_DS1.pdf"]], f: "34% chaotic by Jacobian Lyapunov exponent (58/172); 41% RQA; 51% permutation entropy; ≤10% with E = 1", r: "Series of 30–197 points", k: "nd", N: "172 series, 138 taxa, 57 locations", a: "Yes: estimators calibrated on simulated systems; E = 1 and 1-D parametric fits compared", ac: "y", b: "Chaos in 81% of phytoplankton, 16% of mammal series", m: "High-dimensional nonlinear density dependence", st: "Robust; no formal rebuttal located; spatial non-independence", sc: ["robust"], h: POP + "#chaos" },
+    { id: "1.2", t: 1, n: "<i>Tribolium</i> chaos", s: [["Costantino 1997", "https://people.maths.ox.ac.uk/griffit4/Math_Alive/constantino_chaotic_dynamics_science_1997.pdf"]], f: "λ &gt; 0 at cannibalism c<sub>pa</sub> = 0.25 and 0.35; λ = 0 (invariant loop) at 0.10", r: "80 weeks", k: "nd", N: "24 cultures, 8 treatments", a: "A priori stochastic LPA model, parameter manipulated", ac: "o", b: "Chaos", m: "Stage-structured cannibalism", st: "Gold standard", sc: ["accepted"], h: POP + "#chaos" },
+    { id: "1.3", t: 1, n: "Plankton mesocosm chaos", s: [["Benincà 2008", "https://www.nature.com/articles/nature06512"]], f: "λ &gt; 0 for every species; horizon 15–30 d", r: "&gt;2,300 d", k: "nd", N: "1 food web", a: "Lyapunov estimators; values in SI {u}", ac: "o", b: "Chaos", m: "Trophic interactions", st: "Accepted", sc: ["accepted"], h: POP + "#chaos" },
+    { id: "1.4", t: 1, n: "Lyapunov allometry", s: [["Rogers 2022", "https://repository.library.noaa.gov/view/noaa/59599/noaa_59599_DS1.pdf"]], f: "λ ∝ M<sup>b</sup>, b = −0.15 ± 0.013 (SE)", r: "Phytoplankton to mammals", k: "w", N: "d.f. = 74 (λ &gt; 0 only; lab + field)", a: "OLS only; no curvature, phylogenetic or errors-in-variables fit reported", ac: "n", b: "Regression slope near −1/6", m: "Unexplained; shallower than r<sub>max</sub>", st: "Descriptive (rung R)", sc: ["other"], h: POP + "#forecasting" },
+    { id: "1.5", t: 1, n: "Cycle-period allometry", s: [["arXiv 1004.3951", "https://arxiv.org/pdf/1004.3951", "p"]], f: "Period ∝ M<sup>0.11–0.27</sup> in herbivore groups; none for predators", r: "Not stated", k: "ns", N: "Not stated", a: "Not stated", ac: "n", b: "—", m: "Generation-time scaling", st: "Preprint-level", sc: ["other"], h: POP + "#forecasting" },
+    { id: "1.6", t: 1, n: "Reddened population spectra", s: [["Inchausti &amp; Halley 2001", "https://www.science.org/doi/10.1126/science.293.5530.655", "d"], ["Vasseur &amp; Yodzis 2004", "https://vasseurlab.yale.edu/sites/default/files/2004_vasseur_yodzis_ecology.pdf"]], f: "1/f<sup>β</sup>, β &gt; 0; variance grows with record length", r: "1–2 in frequency", d: [1, 2], iv: 1, N: "~544 GPDD series {u}; 152 environmental series", a: "Rarely against AR(1) or trend nulls", ac: "o", b: "Reddened spectrum; long memory unestablished", m: "Coloured forcing, undercompensation, non-stationarity", st: "Reddening robust; 1/f contested", sc: ["robust", "contested"], h: POP + "#forecasting" },
+
+    { id: "2.1", t: 2, n: "Ecological Taylor's law (TL)", s: [["Xiao, Locey &amp; White 2015", "https://www.journals.uchicago.edu/doi/10.1086/682050"]], f: "s² = a·m<sup>b</sup>; 77.8% of spatial and 88.6% of temporal b in 1–2", r: "Varies by study", k: "w", N: "115 relationships (45 spatial, 70 temporal)", a: "Feasible-set null: ~40% of spatial b outside its 95% CI", ac: "o", b: "Power law as description; convex curvature expected where negative-binomial", m: "Sampling, NB crossover, feasible set, Tweedie, multiplicative growth, noise type, interactions, synchrony", st: "Universal pattern; b non-diagnostic alone", sc: ["other"], h: POP + "#taylor" },
+    { id: "2.2", t: 2, n: "Generalized TL, carabids", s: [["Giometto 2015", "https://lab.rockefeller.edu/cohenje/assets/file/407GiomettoFormentinRinaldoCohenMaritanGeneralizedTaylorsLawPNAS2015.pdf"]], f: "b₁₂ = 2.005 (1.984–2.025); b₁₃ = 3.005; b₁₄ = 3.994, predicted k/j", r: "Not stated", k: "ns", N: "26 species × 8 years", a: "Parameter-free large-deviation prediction", ac: "o", b: "Limited-replication sample regime", m: "Multiplicative growth with few replicates", st: "Prediction matched; a statement about sampling", sc: ["other"], h: POP + "#taylor" },
+    { id: "2.3", t: 2, n: "Voles, spatial vs temporal", s: [["Cohen slides", "https://lab.rockefeller.edu/cohenje/assets/file/20190701COHENTaylor%E2%80%99sLawUnivTokyoKomabaMathSHORT.pdf"]], f: "Spatial 1.43 ± 0.13; temporal 1.61 ± 0.14", r: "Not stated", k: "ns", N: "85 populations × 31 years", a: "Density-dependent vs independent models", ac: "o", b: "Two distinct b", m: "Density dependence", st: "Verified", sc: ["other"], h: POP + "#taylor" },
+    { id: "2.4", t: 2, n: "TL under manipulation", s: [["Ramsayer 2012", "https://royalsocietypublishing.org/rsbl/article-abstract/8/2/316/49287/Taylor-s-Law-holds-in-experimental-bacterial?redirectedFrom=fulltext", "d"], ["PLoS ONE 2020", "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0242692"]], f: "b unchanged by competition or yeast", r: "—", k: "na", N: "Microcosms", a: "Experimental treatments", ac: "o", b: "TL invariant to biology", m: "Statistical attractor", st: "Interaction mechanism unsupported experimentally", sc: ["failed"], h: POP + "#taylor" },
+    { id: "2.5", t: 2, n: "Humans, tornadoes", s: [["Cohen slides", "https://lab.rockefeller.edu/cohenje/assets/file/20190701COHENTaylor%E2%80%99sLawUnivTokyoKomabaMathSHORT.pdf"]], f: "Norway b 3.95 → 2.77 (1978 → 2010); tornadoes 4.33 ± 0.44", r: "Not stated", k: "ns", N: "18 counties; 1960–2010 outbreaks", a: "—", ac: "n", b: "b &gt; 2", m: "Heavy tails, concentration", st: "Shows “1 &lt; b &lt; 2” is ecological, not mathematical", sc: ["other"], h: POP + "#taylor" },
+
+    { id: "3.1", t: 3, n: "Island species–area relationship (SAR)", s: [["Triantis 2012", "http://macroecointern.dk/pdf-reprints/Triantis_JoB_2012.pdf"]], f: "S = cA<sup>z</sup>; z = 0.321 ± 0.164 (0.064–1.312); 51% in 0.2–0.4", r: "Often ~2; z inflated to 0.438 at ~2", d: [2, 2], N: "465 of 601 datasets", a: "Yes: 20 models, NLS, AICc; mean top weight 0.207", ac: "y", b: "Power best in plurality; asymptote in 13%", m: "Immigration–extinction, habitat diversity, sampling", st: "Robust pattern; form weakly identified", sc: ["robust"], h: POP + "#species-area" },
+    { id: "3.2", t: 3, n: "All SAR types", s: [["Drakare 2006", "https://pure.qub.ac.uk/en/publications/the-imprint-of-the-geographical-evolutionary-and-ecological-conte/"]], f: "z varies with latitude, body size, design, ecosystem", r: "Scale-dependent", k: "w", N: "794", a: "Partly", ac: "p", b: "Context-dependent power", m: "Context", st: "Robust; z not universal", sc: ["robust"], h: POP + "#species-area" },
+    { id: "3.3", t: 3, n: "Nested grassland SAR", s: [["Dengler 2020", "https://onlinelibrary.wiley.com/doi/full/10.1111/jbi.13697"], ["Zhang 2021", "https://onlinelibrary.wiley.com/doi/10.1111/jvs.13044"]], f: "Power beats log and saturating; z rises below 1 m² under rooted recording", r: "≥4 grains per series", k: "nd", N: "6,664 series, 202,579 plots", a: "Yes", ac: "y", b: "Power within window", m: "Aggregation, sampling", st: "Robust within window", sc: ["robust"], h: POP + "#species-area" },
+    { id: "3.4", t: 3, n: "Continental SAR and endemics–area relationship", s: [["Storch 2012", "https://www.nature.com/articles/nature11226"], ["Borda-de-Água 2025", "https://www.nature.com/articles/s41467-025-59239-7"]], f: "Triphasic; one curve after rescaling by mean range size; EVT phases slope ~1, ~0.29, ~1", r: "Plot to continent", k: "w", N: "~12,000 vertebrate species; 4 taxa × 5 landmasses", a: "Partly", ac: "p", b: "Curved, universal after rescaling", m: "Range-size geometry", st: "Strong for curvature", sc: ["other"], h: POP + "#species-area" },
+    { id: "3.5", t: 3, n: "Microbial taxa–area", s: [["Horner-Devine 2004", "https://pages.uoregon.edu/bohannanlab/pubs/Horner-Devineetal04.pdf"], ["Green 2004", "https://www.nature.com/articles/nature03034"]], f: "Bacteria z = 0.019–0.040; fungi 0.074; plants 0.103", r: "~4 (3 cm–300 m)", d: [4, 4], N: "Single sites", a: "Few", ac: "o", b: "Shallow power", m: "Dispersal; OTU breadth", st: "Confounded by OTU definition", sc: ["other"], h: POP + "#species-area" },
+    { id: "3.6", t: 3, n: "Species abundance distribution (SAD), macro-organisms", s: [["Baldridge 2016", "https://peerj.com/articles/2823/"]], f: "Log-series best in 69.2%; Poisson log-normal and NB ~12% each; Zipf 6.0%", r: "—", k: "na", N: "16,209 communities", a: "Yes: MLE, AICc", ac: "y", b: "Log-series, weakly", m: "Neutral, MaxEnt, feasible set", st: "Hollow curve robust; form weakly identified", sc: ["robust"], h: POP + "#abundance" },
+    { id: "3.7", t: 3, n: "SAD, microbes", s: [["Shoemaker 2017", "https://www.nature.com/articles/s41559-017-0107"], ["Gao 2025", "https://www.nature.com/articles/s41467-025-59253-9"]], f: "Log-normal; “powerbend” n<sup>−s</sup> e<sup>−λn</sup> best in 67.0%", r: "—", k: "na", N: "&gt;20,000 samples; 15,329 SADs", a: "Yes: AIC", ac: "y", b: "Log-normal or powerbend", m: "Stochastic logistic dynamics with environmental noise", st: "Active debate", sc: ["contested"], h: POP + "#abundance" },
+    { id: "3.8", t: 3, n: "METE joint predictions", s: [["Xiao, McGlinn &amp; White 2015", "https://www.journals.uchicago.edu/doi/full/10.1086/679576"]], f: "SAD R² 96%; size–density R² negative", r: "—", k: "na", N: "60 forests, &gt;300,000 trees", a: "Multi-pattern", ac: "o", b: "Fails jointly", m: "Maximum entropy", st: "Strong version falsified", sc: ["failed"], h: POP + "#abundance" },
+    { id: "3.9", t: 3, n: "Species–time", s: [["White 2006", "https://digitalcommons.usu.edu/biology_facpub/368"]], f: "S = cT<sup>w</sup>; w 0.2–0.4", r: "Series lengths", k: "nd", N: "984 series, 9 taxa", a: "Power vs log: both fit", ac: "o", b: "Ambiguous", m: "Turnover, sampling", st: "Robust; form ambiguous", sc: ["robust"], h: POP + "#abundance" },
+    { id: "3.10", t: 3, n: "Distance decay", s: [["Soininen 2007", "https://sciences.ucf.edu/biology/d4lab/wp-content/uploads/sites/23/2020/08/Soininen-etal-2007.pdf"]], f: "Mean halving distance 639 km", r: "Not stated", k: "ns", N: "401 relationships", a: "Three regression forms", ac: "o", b: "Exponential or power by context", m: "Dispersal, gradients", st: "Robust pattern", sc: ["robust"], h: POP + "#abundance" },
+    { id: "3.11", t: 3, n: "Energetic equivalence", s: [["Isaac 2013", "http://www.cts.cuni.cz/~Storch/publications/Isaac_et_al_2013.pdf"]], f: "Density ∝ M<sup>−0.75</sup>; r² = 0.65", r: "~6", d: [6, 6], N: "Damuth's mammals", a: "Range-subset test", ac: "o", b: "Range-restriction artefact", m: "None established", st: "“Paradox”; a null, not a law", sc: ["other"], h: POP + "#abundance" },
+
+    { id: "4.1", t: 4, n: "μ = 2 optimality", s: [["Levernier 2020", "https://arxiv.org/abs/2002.00278", "a"], ["Pyke 2026", "https://www.sciencedirect.com/science/article/pii/S0304380026001754"]], f: "μ = 2 maximizes encounter rate", r: "—", k: "na", N: "Theory", a: "Dimension, revisits, persistence", ac: "o", b: "“Generically unfounded” in d ≥ 2; robustness version alive", m: "Search kinetics", st: "Contested, largely refuted", sc: ["contested", "failed"], h: LAN + "#levy" },
+    { id: "4.2", t: 4, n: "Albatross 1996 and early single-species claims", s: [["Reynolds 2018", "https://www.scienceopen.com/document_file/81101a16-cbb9-4e94-a3a0-b319690940df/PubMedCentral/81101a16-cbb9-4e94-a3a0-b319690940df.pdf"]], f: "μ ≈ 2 from log-binned flight durations {u}", r: "Not stated", k: "ns", N: "Few birds {u}", a: "None", ac: "n", b: "Non-power-law after cleaning {u:details unverified}", m: "Time on the nest counted as flight {u}", st: "Refuted; conceded by Lévy proponents", sc: ["failed"], h: LAN + "#levy" },
+    { id: "4.3", t: 4, n: "Marine predators 2008", s: [["Sims 2008", "https://conservationbytes.com/wp-content/uploads/2011/03/sims-et-al-2008-nature.pdf"]], f: "μ = 2.12 ± 0.31 (1.34–2.91)", r: "Not stated", k: "ns", N: "24 individuals, 1.21 M vertical steps", a: "Log-binned LS, AIC/BIC vs exponential", ac: "o", b: "Superseded", m: "—", st: "Weak", sc: ["other"], h: LAN + "#levy" },
+    { id: "4.4", t: 4, n: "Marine predators 2010", s: [["Humphries 2010", "https://plymsea.ac.uk/6189/1/nature09116.pdf"]], f: "61 of 94 sections (65%) truncated power law, mean μ = 1.94 ± 0.43; 27 (29%) exponential", r: "1–3 {i}", d: [1, 3], iv: 1, fl: 1, N: "55 individuals, 12.3 M steps", a: "MLE vs exponential only", ac: "o", b: "Context-dependent heavy tail", m: "Habitat switching", st: "Contested; mixtures not tested", sc: ["contested"], h: LAN + "#levy" },
+    { id: "4.5", t: 4, n: "Re-analyses", s: [["Edwards 2011", "https://esajournals.onlinelibrary.wiley.com/doi/abs/10.1890/10-1182.1", "d"]], f: "Earlier Lévy claims (boats, deer, bees, seals, jackals, monkeys)", r: "—", k: "na", N: "Count {u}", a: "MLE, bounded PL vs exponential, GOF", ac: "o", b: "Mostly not Lévy {u:unverified count}", m: "—", st: "Largely refuted", sc: ["failed"], h: LAN + "#levy" },
+    { id: "4.6", t: 4, n: "Mussels", s: [["Reynolds 2014", "https://www.nature.com/articles/srep04409", "d"]], f: "μ ≈ 2 {u}", r: "Not stated", k: "ns", N: "Not stated", a: "Composite Brownian vs PL", ac: "o", b: "Multi-scale composite walk", m: "Conspecific patterning", st: "Reinterpreted", sc: ["other"], h: LAN + "#levy" },
+    { id: "4.7", t: 4, n: "Swarming bacteria", s: [["Ariel 2015", "https://www.nature.com/articles/ncomms9396"]], f: "MSD exponent 1.6; Lévy-stable β = 1.27", r: "3–4 in the authors' words; 3.4 (0.02–45 s) and 3.1 (0.3–400 µm) {x}", d: [3.1, 3.4], iv: 1, N: "2 species", a: "Normal diffusion", ac: "o", b: "Lévy-like superdiffusion", m: "Collective chaotic flow", st: "Accepted as physics, not foraging", sc: ["accepted"], h: LAN + "#levy" },
+
+    { id: "5.1", t: 5, n: "Sheldon ocean spectrum", s: [["Hatton 2021, bioRxiv full text of the <i>Science Advances</i> paper", "https://www.biorxiv.org/content/10.1101/2021.04.03.438320v1.full"]], f: "Abundance per log class ∝ M<sup>−1.04</sup> (−1.05 to −1.02); ~1 Gt per decade", r: "~23", d: [23, 23], N: "12 groups, ~40,000 grid points, &gt;220,000 samples", a: "Robust to binning; no distributional alternatives; ends deviate", ac: "n", b: "Flat biomass envelope", m: "PPMR × transfer efficiency × metabolism", st: "Widest range, weakest test", sc: ["other"], h: LAN + "#size-spectra" },
+    { id: "5.2", t: 5, n: "Local individual size distributions", s: [["NEON streams 2024", "https://www.biorxiv.org/content/10.1101/2024.01.09.574822v1", "p"]], f: "λ = −1.22 (−1.24 to −1.20) vs theory ≈ −1.95", r: "Typically 3–6", d: [3, 6], iv: 1, N: "22 streams, 133 samples, 2.4 M individuals", a: "Bounded power law, Bayesian", ac: "o", b: "Bounded power law, shallow", m: "Metabolic exponent ≈ 0.4? subsidies?", st: "Departs from theory; temperature effect contested", sc: ["contested"], h: LAN + "#size-spectra" },
+    { id: "5.3", t: 5, n: "Mammal body-size distribution", s: [["Clauset &amp; Erwin 2008", "https://www.science.org/doi/10.1126/science.1157534"]], f: "Right-skewed on log scale; not a power law", r: "~6–8", d: [6, 8], iv: 1, N: "4,002 species", a: "Diffusion model vs energetic optimum", ac: "o", b: "Cladogenetic diffusion with a lower bound", m: "Cope's rule vs size-dependent extinction", st: "Well supported", sc: ["accepted"], h: LAN + "#size-spectra" },
+    { id: "5.4", t: 5, n: "Maximum rate of size change", s: [["Evans 2012", "https://www.pnas.org/doi/10.1073/pnas.1120774109"]], f: "max Δlog M ∝ Δt<sup>0.25</sup>", r: "~7 in generations", d: [7, 7], N: "1,453 rates, 28 orders", a: "Not reported", ac: "n", b: "Envelope", m: "Evolvability limits", st: "Robust envelope", sc: ["robust"], h: LAN + "#size-spectra" },
+    { id: "5.5", t: 5, n: "Predator–prey mass ratio (PPMR)", s: [["Barnes 2010", "https://research-portal.uea.ac.uk/en/publications/global-patterns-in-predatorprey-size-relationships-reveal-size-de"], ["Brose 2006", "https://esajournals.onlinelibrary.wiley.com/doi/10.1890/0012-9658%282006%2987%5B2411%3ACBRINF%5D2.0.CO%3B2"]], f: "Broad; rises with predator mass; herbivores ≫ carnivores", r: "10", d: [10, 10], N: "29,582 prey records, 21 locations", a: "Covariates", ac: "o", b: "Not constant", m: "Foraging, gape, metabolic type", st: "Robust regularities", sc: ["robust"], h: LAN + "#food-webs" },
+    { id: "5.6", t: 5, n: "Food-web degree distributions", s: [["Dunne 2002", "https://www.pnas.org/doi/10.1073/pnas.192407699", "d"], ["Camacho 2002", "https://doi.org/10.1103/PhysRevLett.88.228102", "d"]], f: "Exponential or uniform; power-law-like only at low connectance; collapse by mean degree", r: "≤2", d: [0, 2], iv: 1, N: "Tens of webs", a: "Yes", ac: "y", b: "Connectance-scaled exponential universality", m: "Niche assembly; MaxEnt given S and L", st: "Scale-free rejected", sc: ["failed"], h: LAN + "#food-webs" },
+    { id: "5.7", t: 5, n: "Link–species scaling", s: [["Martinez 1992", "https://doi.org/10.1086/285382", "d"]], f: "L ∝ S<sup>b</sup>, b between 1 and 2", r: "1–2", d: [1, 2], iv: 1, N: "Compilations", a: "OLS", ac: "n", b: "Unresolved", m: "Sampling, diet breadth", st: "Contested", sc: ["contested"], h: LAN + "#food-webs" },
+
+    { id: "6.1", t: 6, n: "Extinction sizes", s: [["Newman &amp; Palmer", "https://arxiv.org/pdf/adap-org/9908002", "a"], ["Crampton 2026", "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5087EF20386EBF62F34118FC244CE383/S0094837326101079a.pdf/spectrum_of_extinction_rate_magnitude.pdf"]], f: "τ = 2.0 ± 0.2", r: "~1–2", d: [1, 2], iv: 1, N: "~77 stages {u}; 2,045 graptoloid species", a: "Exponential fits within errors; unimodality tests", ac: "o", b: "Continuous, unimodal, right-skewed, leptokurtic", m: "Forcing plus heterogeneity", st: "Power law unsupported", sc: ["failed"], h: LAN + "#macroevolution" },
+    { id: "6.2", t: 6, n: "Extinction spectrum", s: [["Newman &amp; Eble 1999", "https://pmc.ncbi.nlm.nih.gov/articles/PMC1690062"], ["Kirchner &amp; Weil 1998", "https://www.nature.com/articles/26384"]], f: "1/f", r: "~1–2 in frequency", d: [1, 2], iv: 1, N: "Family and genus data", a: "Two-regime spectrum; interpolation critique", ac: "o", b: "Exponential at low f, 1/f² at high f", m: "Interpolation artefact", st: "Refuted", sc: ["failed"], h: LAN + "#macroevolution" },
+    { id: "6.3", t: 6, n: "Diversity fluctuations", s: [["Rominger 2019", "https://arxiv.org/abs/1707.09268", "a"], ["Spiridonov &amp; Lovejoy 2022", "https://www.nature.com/articles/s41586-022-04867-y"]], f: "Fat tails; claimed SOC", r: "Phanerozoic", k: "w", N: "PBDB genera", a: "Superstatistics vs birth–death vs complexity models", ac: "o", b: "Superstatistical; Haar crossover ~40 Myr", m: "Clade rate heterogeneity; climate below 40 Myr", st: "Multi-regime view dominant", sc: ["other"], h: LAN + "#macroevolution" },
+    { id: "6.4", t: 6, n: "Genus lifetimes, pooled", s: [["Newman &amp; Palmer", "https://arxiv.org/pdf/adap-org/9908002", "a"]], f: "α = 1.6 ± 0.1", r: "~1 (10–100 Myr)", d: [1, 1], N: "Sepkoski genera", a: "Exponential (τ = 40.1 Myr) fits comparably", ac: "o", b: "Inconclusive", m: "Neutral regimes t<sup>−3/2</sup> → t<sup>−2</sup> → exponential", st: "Inconclusive", sc: ["other"], h: LAN + "#macroevolution" },
+    { id: "6.5", t: 6, n: "Species per genus (Willis)", s: [["Newman &amp; Palmer", "https://arxiv.org/pdf/adap-org/9908002", "a"]], f: "β = 1.5 ± 0.1 (angiosperms)", r: "Not stated", k: "ns", N: "Floras", a: "Not stated", ac: "n", b: "Heavy tail", m: "Yule branching", st: "Supported as heavy tail", sc: ["accepted"], h: LAN + "#macroevolution" },
+    { id: "6.6", t: 6, n: "Tree branch-size allometry", s: [["Herrada 2008", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2447175/"]], f: "C ~ A<sup>η</sup>, η = 1.44 ± 0.01; single trees 1.4–1.5", r: "~3", d: [3, 3], N: "TreeBASE", a: "Null models; artefact critique", ac: "o", b: "η ≈ 1.4–1.5", m: "Age-dependent speciation; niche construction; preferential coalescent (3/2)", st: "Robust regularity; universality contested", sc: ["robust", "contested"], h: LAN + "#macroevolution" },
+    { id: "6.7", t: 6, n: "Evolution models", s: [["Newman &amp; Palmer", "https://arxiv.org/pdf/adap-org/9908002", "a"]], f: "Bak–Sneppen τ ≈ 1; NKCS τ = 1.18 ± 0.03; coherent noise ≈ 2 {u}", r: "Simulations", k: "w", N: "—", a: "—", ac: "n", b: "Forcing models match τ ≈ 2", m: "External stress", st: "Interaction-only SOC mismatches data", sc: ["other"], h: LAN + "#macroevolution" },
+
+    { id: "7.1", t: 7, n: "Tropical fragment sizes", s: [["Taubert 2018", "https://www.nature.com/articles/nature25508"]], f: "Power law, “almost identical” exponents across continents; τ ≈ 1.9 {u}", r: "~5 or more {i}", d: [5, 5], lb: 1, fl: 1, N: "~130 M fragments", a: "Percolation model; formal distribution tests unclear", ac: "o", b: "Power law", m: "Near-critical percolation", st: "Robust regularity", sc: ["robust"], h: LAN + "#fragments" },
+    { id: "7.2", t: 7, n: "Global forest patches", s: [["Saravia 2018", "https://www.nature.com/articles/s41598-018-36120-w"]], f: "α = 1.967 (1.964–1.970); regions 1.895–2.01", r: "&gt;4", d: [4, 4], lb: 1, N: "Continental regions, 2000–2015", a: "Yes: cutoff, log-normal, exponential; AIC, KS", ac: "y", b: "Power law", m: "Near-critical fragmentation", st: "Strongest ecological distribution test", sc: ["other"], h: LAN + "#fragments" },
+    { id: "7.3", t: 7, n: "Perimeter–area D", s: [["Krummel 1987", "https://doi.org/10.2307/3565520", "d"]], f: "D ≈ 1.2 small, ≈ 1.5 large patches {u}", r: "2–3", d: [2, 3], iv: 1, N: "One region", a: "None", ac: "n", b: "Crossover", m: "Human vs natural boundaries", st: "Classic, untested crossover", sc: ["other"], h: LAN + "#landscapes" },
+    { id: "7.4", t: 7, n: "Habitat thresholds", s: [["Andrén 1994", "https://doi.org/10.2307/3545823", "d"], ["Swift &amp; Hannon 2010", "https://onlinelibrary.wiley.com/doi/10.1111/j.1469-185X.2009.00093.x"]], f: "Configuration matters below ~10–30% habitat {u}", r: "—", k: "na", N: "Dozens of studies", a: "Partly", ac: "p", b: "Species-specific", m: "Percolation plus demography", st: "No universal value", sc: ["other"], h: LAN + "#landscapes" },
+    { id: "7.5", t: 7, n: "Kalahari clusters", s: [["Scanlon 2007", "https://caylor.eri.ucsb.edu/assets/pdfs/publications/Nature-2007-Scanlon-11.pdf"]], f: "CCDF exponent 0.89–2.86 across sites {u:needs checking}", r: "~1.5", d: [1.5, 1.5], N: "6 sites, 4–65% cover", a: "Random maps rejected; log-normal not reported", ac: "o", b: "Power law far from p<sub>c</sub>", m: "Local facilitation plus global constraint", st: "Influential, short range", sc: ["other"], h: LAN + "#patches" },
+    { id: "7.6", t: 7, n: "Dryland patch sizes", s: [["Berdugo 2017", "https://www.nature.com/articles/s41559-016-0003"], ["Kéfi 2011", "https://doi.org/10.1111/j.1461-0248.2010.01553.x", "d"]], f: "Power law → truncated → exponential with degradation", r: "2–3", d: [2, 3], iv: 1, N: "115 sites", a: "Yes", ac: "y", b: "State-dependent", m: "Facilitation plus constraint", st: "State correlate, not reliable warning", sc: ["other"], h: LAN + "#patches" },
+    { id: "7.7", t: 7, n: "Periodic vegetation and mussel beds", s: [["Rietkerk &amp; van de Koppel 2008", "https://doi.org/10.1016/j.tree.2007.10.013", "d"], ["Liu 2014", "https://www.nature.com/articles/ncomms6234"]], f: "Characteristic wavelengths", r: "Single scales", k: "w", N: "Hundreds of sites; experiments", a: "Spectral peaks; experiments", ac: "o", b: "Not scale-free", m: "Scale-dependent feedback; phase separation", st: "Well supported", sc: ["accepted"], h: LAN + "#patches" },
+    { id: "7.8", t: 7, n: "US fire sizes", s: [["Malamud 2005", "https://www.pnas.org/doi/10.1073/pnas.0500880102", "d"]], f: "β ≈ 1.30–1.81 by ecoregion {u}", r: "4–6", d: [4, 6], iv: 1, N: "~88,900 fires", a: "No", ac: "n", b: "Varies with region", m: "SOC framing", st: "Argues against universality", sc: ["other"], h: LAN + "#fire" },
+    { id: "7.9", t: 7, n: "Global fire sizes", s: [["Hantson 2015", "https://www.frames.gov/catalog/18758"], ["2016", "https://www.frames.gov/catalog/22037"]], f: "Power law fits 93% of 2° cells; then not rejected in only 2 of 8 regions", r: "3–4", d: [3, 4], iv: 1, N: "Global MODIS 2002–2010", a: "Yes (2016: MLE, χ²)", ac: "y", b: "Log-normal preferred", m: "Climate and humans", st: "Power law a first approximation", sc: ["other"], h: LAN + "#fire" },
+    { id: "7.10", t: 7, n: "Forest-fire model", s: [["Grassberger 2002", "https://arxiv.org/abs/cond-mat/0202022v1", "a"], ["Pruessner &amp; Jensen 2002", "https://arxiv.org/abs/cond-mat/0201306", "a"]], f: "SOC, power-law fire sizes", r: "Lattices to 65,536²", k: "nd", N: "Simulation", a: "Finite-size scaling", ac: "o", b: "Not critical; simple scaling violated", m: "—", st: "Overturned", sc: ["failed"], h: LAN + "#fire" }
+  ];
+
+  var MAX = 8;
+  var ANAME = { y: "yes", p: "partly", n: "no, none or not stated", o: "described in other words" };
+  function pct(x) { return Math.max(0, Math.min(MAX, x)) / MAX * 100; }
+  function noBar(r) {
+    if (r.k === "nd") return "Not in decades: " + fx(r.r);
+    if (r.k === "w") return fx(r.r) + " (no number given)";
+    if (r.k === "ns") return "Range not stated";
+    return "No range given";
+  }
+  function stripHTML(r) {
+    var h = '<span class="vl" style="left:25%"></span><span class="vg" style="left:50%"></span><span class="vg" style="left:75%"></span>';
+    if (!r.d) return '<span class="am am--' + r.ac + '" style="left:0.7rem"></span><span class="nw">' + noBar(r) + '</span>';
+    var lo = r.d[0], hi = r.d[1], fl = r.fl ? " bar--fl" : "";
+    if (r.iv && hi > lo) {
+      if (lo > 0) h += '<span class="bar' + fl + '" style="width:' + pct(lo).toFixed(2) + '%"></span>';
+      h += '<span class="bar bar--iv' + fl + '" style="left:' + pct(lo).toFixed(2) + '%;width:' + (pct(hi) - pct(lo)).toFixed(2) + '%"></span>';
+    } else {
+      h += '<span class="bar' + fl + '" style="width:' + pct(hi).toFixed(2) + '%"></span>';
+    }
+    if (r.lb) h += '<span class="bar bar--lb' + fl + '" style="left:' + pct(hi).toFixed(2) + '%;width:12%"></span>';
+    if (hi > MAX) h += '<span class="ov">' + fx(r.r) + ' decades →</span>';
+    var pos = hi >= MAX ? "calc(100% - 0.55rem)" : pct(hi).toFixed(2) + "%";
+    return h + '<span class="am am--' + r.ac + '" style="left:' + pos + '"></span>';
+  }
+
+  (function buildChart() {
+    var host = document.getElementById("c-rows"), tb = document.getElementById("c-tbody"); if (!host) return;
+    var html = "", rows = "";
+    [1, 2, 3, 4, 5, 6, 7].forEach(function (t) {
+      html += '<div class="cgrp" data-grp="' + t + '">' + TOPIC[t][0] + '<small>on ' + PNAME[TOPIC[t][1]] + '</small></div>';
+      rows += '<tr class="grp"><td colspan="9">' + TOPIC[t][0] + '</td></tr>';
+      R.filter(function (r) { return r.t === t; }).forEach(function (r) {
+        var id = "c-" + r.id.replace(".", "-");
+        var page = r.h.split("#")[0];
+        html += '<div data-row="1" data-t="' + r.t + '" data-st="' + r.sc.join(" ") + '" data-al="' + r.ac + '">' +
+          '<button type="button" class="crow" aria-expanded="false" aria-controls="' + id + '" aria-label="' + r.id + ' ' + strip(r.n) + '. Status: ' + strip(r.st).replace(/"/g, "") + '. Range: ' + (r.d ? strip(r.r) + ' decades' : strip(noBar(r))) + '. Alternatives tested: ' + ANAME[r.ac] + '.">' +
+            '<span class="lab"><span class="no">' + r.id + '</span><span class="ln">' + r.n + '</span>' + st(r) + '<span class="tw" aria-hidden="true">›</span></span>' +
+            '<span class="cstrip' + (r.d ? '' : ' cstrip--none') + '" aria-hidden="true">' + stripHTML(r) + '</span>' +
+          '</button>' +
+          '<div class="cdet" id="' + id + '" hidden><dl>' +
+            '<div><dt>Claimed form, exponent ± spread</dt><dd>' + fx(r.f) + '</dd></div>' +
+            '<div><dt>Best-supported form</dt><dd>' + fx(r.b) + '</dd></div>' +
+            '<div><dt>Mechanism(s)</dt><dd>' + fx(r.m) + '</dd></div>' +
+            '<div><dt>Status (2026)</dt><dd>' + st(r) + '</dd></div>' +
+            '<div><dt>Range (decades), as the table gives it</dt><dd>' + fx(r.r) + '</dd></div>' +
+            '<div><dt>n</dt><dd>' + fx(r.N) + '</dd></div>' +
+            '<div><dt>Alternatives tested?</dt><dd>' + fx(r.a) + '</dd></div>' +
+            '<div><dt>Source</dt><dd>' + src(r.s) + '</dd></div>' +
+          '</dl><a class="go" href="' + r.h + '">Read the evidence on ' + PNAME[page] + ' <span aria-hidden="true">→</span></a></div>' +
+        '</div>';
+        rows += '<tr><td>' + r.id + '</td><td>' + r.n + ' (' + src(r.s) + ')</td><td>' + fx(r.f) + '</td><td>' + fx(r.r) + '</td><td>' + fx(r.N) + '</td><td>' + fx(r.a) + '</td><td>' + fx(r.b) + '</td><td>' + fx(r.m) + '</td><td>' + st(r) + '</td></tr>';
+      });
+    });
+    host.innerHTML = html;
+    if (tb) tb.innerHTML = rows;
+    host.addEventListener("click", function (e) {
+      var b = e.target.closest(".crow"); if (!b) return;
+      var open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", String(!open));
+      document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+    });
+    var segs = [document.getElementById("f-topic"), document.getElementById("f-status"), document.getElementById("f-alt")];
+    function val(seg) { var b = seg.querySelector('[aria-pressed="true"]'); return b ? b.getAttribute("data-value") : "all"; }
+    function apply() {
+      var t = val(segs[0]), s = val(segs[1]), a = val(segs[2]), n = 0, total = 0, seen = {};
+      Array.prototype.forEach.call(host.querySelectorAll("[data-row]"), function (r) {
+        total++;
+        var ok = (t === "all" || r.getAttribute("data-t") === t) &&
+          (s === "all" || r.getAttribute("data-st").split(" ").indexOf(s) !== -1) &&
+          (a === "all" || r.getAttribute("data-al") === a);
+        r.hidden = !ok;
+        if (ok) { n++; seen[r.getAttribute("data-t")] = true; }
+      });
+      Array.prototype.forEach.call(host.querySelectorAll(".cgrp"), function (g) { g.hidden = !seen[g.getAttribute("data-grp")]; });
+      document.getElementById("c-count").textContent = n + " of " + total + " claims shown. Select a row for its best-supported form, mechanism and source.";
+    }
+    segs.forEach(function (seg) {
+      seg.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        apply();
+      });
+    });
+    apply();
+  })();
+
+  /* ---------------- Across the site ---------------- */
+  var ACROSS = [
+    ["foundations", 'Every claim on this page is graded against the <a href="foundations-fitting.html#checklists">Foundations checklists</a>. The Foundations finding that at n = 100 synthetic power-law, log-normal and exponential samples all pass a goodness-of-fit test with p &gt; 0.1 is why about 77 fossil stages ' + fx("{u:count unverified}") + ' cannot settle the extinction-size question. Self-organized criticality, which the forest-fire and extinction claims invoked, is examined on <a href="foundations-mechanisms.html#soc">Mechanisms</a>.'],
+    ["physics", 'The <a href="physics.html#ladder">benchmark ladder</a> comes from the Physics reports. Percolation experiments, the analogue for forest fragments, “look more like biology than like fluids”. The gold standard for Lévy walks remains cold-atom experiments whose exponent was tuned by lattice depth as theory predicted (<a href="physics-turbulence.html#diffusion">anomalous diffusion</a>). The report on nonlinear dynamics supplies the predictability time T<sub>p</sub> ≈ λ<sup>−1</sup> ln(Δ/δ₀) and the finding that <a href="physics-chaos.html#hurst">DFA cannot prove long memory</a>.'],
+    ["life", 'The gene-expression noise law CV² = a/μ + b is the negative-binomial crossover of Taylor\'s law in another system (<a href="life-physiology.html#molecular">molecular noise</a>). Natural mortality scales as M<sup>−0.25</sup> (95% CI −0.26 to −0.24) across 1,535 species, the metabolic expectation that the Lyapunov allometry excludes. Across 14 forest plots with more than 2 million stems, the −2 power law for tree sizes was “unequivocally rejected” (<a href="life-metabolic.html#forests">forests</a>).'],
+    ["brain", 'The mixture argument comes from the Brain report on dynamics: pooled exponentials with gamma-distributed rates give an exact power-law tail, the mechanism it found behind the power laws of practice and forgetting, human mobility and sleep–wake bouts (<a href="brain-dynamics.html#aggregation">aggregation</a>).'],
+    ["fractals", 'Kunin\'s scale–area curve, the area a species occupies against the grain of the survey grid, is a box-counting dimension of a species\' range. It inherits every box-counting pitfall: plateau selection, grid offset, and curvature at both ends set by finite individuals and finite ranges (<a href="fractals.html#standard">the Fractals standard</a>; <a href="life-morphology.html#protocol">the box-counting protocol</a>). A landscape dimension is a descriptor over a stated grain, extent and patch-size range.'],
+    ["networks", "Food-web degree distributions are, in the report's words, the clearest ecological parallel to Broido and Clauset's finding that scale-free networks are rare: mostly exponential or uniform, with power-law-like forms only at the lowest connectance " + MK.d + "."],
+    ["earth", "Fire-size exponents on this page vary with climate, vegetation, cropland and population, the opposite of universality. They are reported here from the ecological literature only."]
+  ];
+  (function () {
+    var host = document.getElementById("across-grid"); if (!host || !window.PL_SITE) return;
+    var byId = {}; window.PL_SITE.sections.forEach(function (s) { byId[s.id] = s; });
+    host.innerHTML = ACROSS.map(function (a) {
+      var s = byId[a[0]]; if (!s) return "";
+      var head = s.status === "live" && s.href ? '<a class="t" href="' + s.href + '">' + s.title + '</a>' : '<span class="t">' + s.title + '<span class="state state--soon">In preparation</span></span>';
+      return '<div class="xsec">' + head + '<p>' + a[1] + '</p></div>';
+    }).join("");
+  })();
+
+  /* ---------------- Facts ----------------
+     [subpage, text, status as the report gives it (or ""), status kind, source label, url (or "" when the label is ready-made HTML), marker] */
+  var FACTS = [
+    ["p", "Truncating the series to 30 points removed the chaos classification from 42% of the series first classed as chaotic, so short data produce false negatives.", "Robust; no formal rebuttal located; spatial non-independence", "robust", "Rogers et al. 2022", "https://repository.library.noaa.gov/view/noaa/59599/noaa_59599_DS1.pdf", ""],
+    ["p", "The same toolkit gives the opposite verdict in physiology: the Chaos Decision Tree classified heart-rate recordings from healthy, heart-failure and atrial-fibrillation groups as predominantly stochastic.", "", "", "Toker et al. 2020", "https://www.nature.com/articles/s42003-019-0715-9", ""],
+    ["p", "Rescaling time by a Boltzmann–Arrhenius factor (default E = 0.65 eV) beat standard simplex forecasting in 18 of 19 ectotherm series, raising skill by about 20% on average. Body mass does not enter the rescaling.", "", "", "Munch et al. 2023", "https://escholarship.org/uc/item/56w349bh", ""],
+    ["p", "Prime numbers obey Taylor's law, with variance ≈ mean²/3 so that b → 2. The law requires no biology at all.", "", "", "Cohen 2019 slides", "https://lab.rockefeller.edu/cohenje/assets/file/20190701COHENTaylor%E2%80%99sLawUnivTokyoKomabaMathSHORT.pdf", ""],
+    ["p", "Reversed species–area curves over-estimate extinction, by more than 160% in some cases, because the area needed to remove the last individual of a species is “almost always much larger” than the area needed to encounter the first.", "", "", "He &amp; Hubbell 2011", "https://www.nature.com/articles/nature09985", ""],
+    ["p", "Maximum-entropy theory captured 96% of rank–abundance variation in 60 forest communities, yet its size–density predictions all had negative R². Passing the abundance test is nearly free, and failing a joint test is the informative outcome.", "Strong version falsified", "failed", "Xiao, McGlinn &amp; White 2015", "https://www.journals.uchicago.edu/doi/full/10.1086/679576", ""],
+    ["p", "Implied population energy flux varies by 5–6 orders of magnitude among similar-sized mammals and 7–8 among birds, so energetic equivalence works as a null hypothesis without a mechanism.", "“Paradox”; a null, not a law", "other", "Isaac, Storch &amp; Carbone 2013", "http://www.cts.cuni.cz/~Storch/publications/Isaac_et_al_2013.pdf", ""],
+    ["l", "Fish above 10 g have lost about 2 Gt of biomass (about 60%), and “the largest size-classes have experienced a near 90% reduction in biomass since 1800”.", "Widest range, weakest test", "other", "Hatton et al. 2021", "https://www.science.org/doi/10.1126/sciadv.abh3732", ""],
+    ["l", "The often-repeated size-spectrum formula “slope = −1 + log ε / log β” is mis-specified. With ε = 0.1 and β = 10⁴ it gives −1.25, not −1; the metabolic term is −3/4.", "", "", '<a href="https://doi.org/10.1890/03-9000">form after Brown et al. 2004</a> ' + MK.d, "", "x"],
+    ["l", "In 2,045 graptoloid species, 63% of extinctions lie within intervals previously classified as “background” extinction. Mass extinctions differ mainly in the duration of elevated rates, with event slopes about 2–2.5 times background.", "Power law unsupported", "failed", "Crampton et al. 2026", "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5087EF20386EBF62F34118FC244CE383/S0094837326101079a.pdf/spectrum_of_extinction_rate_magnitude.pdf", ""],
+    ["l", "The tree-shape exponent 1.44 is an allometry of cumulative branch size, C ~ A<sup>η</sup>, not the exponent of a size distribution. Balanced trees give C ~ A ln A and maximally unbalanced combs give C ~ A².", "Robust regularity; universality contested", "contested", "Herrada et al. 2008", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2447175/", ""],
+    ["l", "About 130 million tropical forest fragments were mapped from 30 m remote sensing: 55.5 million in the Americas, 44.8 million in Africa and 30.5 million in Asia–Australia. The commonly quoted exponent of about 1.9 is unverified.", "Robust regularity", "robust", "Taubert et al. 2018", "https://www.nature.com/articles/nature25508", "u"],
+    ["l", "Mussel beds form nets at about 15 cm by behavioural aggregation and bands at 5–10 m by facilitation plus algal depletion. With both processes, beds persisted over a wider range of conditions and recovered faster.", "Well supported", "accepted", "Liu et al. 2014", "https://www.nature.com/articles/ncomms6234", ""],
+    ["l", "The forest-fire model that motivated self-organized-criticality readings of fire is not critical over any reachable range. Lattices up to 65,536² gave results “incompatible with all previous conjectures”, and simple scaling “is clearly violated”.", "Overturned", "failed", '<a href="https://arxiv.org/abs/cond-mat/0202022v1">Grassberger 2002</a> ' + MK.a + '; <a href="https://arxiv.org/abs/cond-mat/0201306">Pruessner &amp; Jensen 2002</a> ' + MK.a, "", ""]
+  ];
+  (function () {
+    var host = document.getElementById("fact-list"); if (!host) return;
+    var KIND = { p: "Populations", l: "Landscapes" };
+    host.innerHTML = FACTS.map(function (f) {
+      var flag = f[6] ? " " + MK[f[6]] : "";
+      var chip = f[2] ? '<span class="st"' + (f[3] !== "other" ? ' data-k="' + f[3] + '"' : "") + '>' + f[2] + '</span>' : "";
+      return '<article class="fact" data-part="' + f[0] + '"><p>' + f[1] + '</p><div class="meta"><span class="chip">' + KIND[f[0]] + '</span>' + chip + '<span>' + (f[5] ? '<a href="' + f[5] + '">' + f[4] + '</a>' : f[4]) + flag + '</span></div></article>';
+    }).join("");
+  })();
+})();
+</script>
+</body>
+</html>

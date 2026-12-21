@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fractals · Scale</title>
+<meta name="description" content="Fractals in mathematics and in nature: what they are, the records for size and scaling range, and the standard this site uses before calling anything a fractal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: the Fractals hub. Shared tokens and components live in assets/site.css. */
+  .hub-hero { padding-block: var(--s-7) var(--s-5); display: grid; gap: var(--s-5); }
+  .hub-hero h1 { max-width: 19ch; font-size: clamp(2.3rem, 5.2vw, 3.7rem); }
+  .hub-hero h1 em { font-style: italic; color: var(--math); }
+  .hub-hero h1 .stat { font-style: italic; color: var(--stat); }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+  @media (max-width: 860px) { .hero-top { grid-template-columns: minmax(0, 1fr); } }
+
+  /* twin zoom instrument */
+  .instrument { display: grid; gap: var(--s-4); }
+  .twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  @media (max-width: 700px) { .twin { grid-template-columns: minmax(0, 1fr); } }
+  .pane { display: grid; gap: var(--s-2); min-width: 0; }
+  .pane .head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; font-family: var(--f-ui); }
+  .pane .head .name { font-weight: 700; font-size: var(--t-sm); }
+  .pane--math .head .name { color: var(--math); }
+  .pane--stat .head .name { color: var(--stat); }
+  .viewport { position: relative; aspect-ratio: 4 / 3; width: 100%; max-width: 100%; border-radius: var(--radius); overflow: hidden; background: var(--paper-3); border: 1px solid var(--rule); }
+  .pane--math .viewport { border-top: 3px solid var(--math); }
+  .pane--stat .viewport { border-top: 3px solid var(--stat); }
+  .viewport canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .viewport .scalebar { position: absolute; left: 12px; bottom: 10px; font: 500 var(--t-xs)/1.2 var(--f-mono); color: var(--ink-2); background: color-mix(in srgb, var(--paper-3) 85%, transparent); padding: 3px 6px; border-radius: 3px; }
+  .readout { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); line-height: 1.45; min-height: 2.9em; }
+  .readout b { color: var(--ink); }
+  .pill { display: inline-block; font: 700 0.68rem/1 var(--f-ui); letter-spacing: 0.06em; text-transform: uppercase; padding: 0.3rem 0.45rem; border-radius: 3px; margin-right: 0.4rem; vertical-align: 0.1em; }
+  .pill--ok { background: var(--math-soft); color: var(--math); }
+  .pill--stat { background: var(--stat-soft); color: var(--stat); }
+  .pill--end { background: var(--warn-soft); color: var(--warn); }
+  .zoombar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .zoombar label { font-weight: 600; white-space: nowrap; }
+  .zoombar output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 11ch; text-align: right; }
+  @media (max-width: 520px) { .zoombar { grid-template-columns: minmax(0, 1fr) auto; } .zoombar label { grid-column: 1 / -1; } }
+  .window-strip { display: grid; gap: 4px; font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .window-strip .track { position: relative; height: 8px; border-radius: 4px; background: var(--paper-2); overflow: hidden; }
+  .window-strip .fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; }
+  .window-strip .mark { position: absolute; top: -3px; width: 2px; height: 14px; background: var(--ink); }
+  .pane--math .window-strip .fill { background: linear-gradient(90deg, var(--math) 85%, color-mix(in srgb, var(--math) 0%, transparent)); right: 0; }
+  .pane--stat .window-strip .fill { background: var(--stat); }
+
+  /* Koch iteration strip */
+  .koch-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+  .koch-steps figure { display: grid; gap: var(--s-1); }
+  .koch-steps svg { width: 100%; height: auto; display: block; }
+  .koch-steps figcaption { font: 500 var(--t-xs)/1.35 var(--f-ui); color: var(--ink-2); }
+  @media (max-width: 560px) { .koch-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .formula { font-family: var(--f-mono); font-size: 0.95rem; background: var(--paper-2); padding: 0.15rem 0.4rem; border-radius: 3px; white-space: nowrap; }
+  .eq { font-family: var(--f-display); font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-style: italic; padding: var(--s-3) 0; }
+
+  /* build list */
+  .builds { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--s-4); margin-top: var(--s-5); }
+  .build { display: grid; gap: var(--s-2); align-content: start; border-top: 1px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .build .n { font-family: var(--f-display); font-size: var(--t-xl); line-height: 1.1; }
+  .build p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.45; }
+
+  /* scale chart */
+  .scale-chart svg { display: block; width: 100%; min-width: 680px; height: auto; }
+  .scale-legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); align-items: center; }
+  .scale-legend .sw { display: inline-block; width: 22px; height: 8px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .scale-legend .sw--dash { background: repeating-linear-gradient(90deg, var(--ink-2) 0 5px, transparent 5px 9px); height: 3px; }
+  .answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); margin-bottom: var(--s-6); }
+  @media (max-width: 760px) { .answers { grid-template-columns: minmax(0, 1fr); } }
+  .answer { display: grid; gap: var(--s-3); align-content: start; }
+  .answer .q { font-family: var(--f-ui); font-weight: 700; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); }
+  .answer .a { font-family: var(--f-display); font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.25; }
+
+  /* box-count demo */
+  .bc { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+  @media (max-width: 680px) { .bc { grid-template-columns: minmax(0, 1fr); } .bc .ring { max-width: 220px; } }
+  .bc .ring { aspect-ratio: 1; width: 100%; background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); display: block; }
+  .bc-plot svg { display: block; width: 100%; height: auto; }
+  .bc-read { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); }
+  .bc-read b { font-family: var(--f-mono); color: var(--ink); font-size: 1.05rem; }
+  .tiers td:first-child { white-space: nowrap; font-family: var(--f-mono); }
+  .tiers td:last-child { font-weight: 600; }
+
+  /* across the site */
+  .across { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+  .xsec { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .xsec .t { font-family: var(--f-ui); font-weight: 700; font-size: var(--t-sm); }
+  .xsec p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+:root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="fractals"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hub-hero" aria-labelledby="hub-title">
+    <div class="hero-top">
+      <div class="stack">
+        <span class="eyebrow">Fractals</span>
+        <h1 id="hub-title">The same pattern at every scale, <em>forever</em> in mathematics, <span class="stat">briefly</span> in nature</h1>
+      </div>
+      <p class="lede">A fractal repeats its structure as you magnify it. In mathematics the repetition never ends. In nature it always does, usually after a magnification of about twenty. This page sets out both kinds, the records for size and range, and the standard this site applies before calling anything a fractal.</p>
+    </div>
+
+    <div class="instrument" aria-label="Zoom comparison of a mathematical and a statistical fractal">
+      <div class="twin">
+        <div class="pane pane--math">
+          <div class="head"><span class="name">Mathematical: the Koch curve</span><span class="chip chip--math">Exact rule, infinite range</span></div>
+          <div class="viewport"><canvas id="koch" aria-label="Koch curve at the chosen magnification" role="img"></canvas><span class="scalebar" id="koch-scale"></span></div>
+          <div class="window-strip" aria-hidden="true"><span>Scaling window: no lower or upper limit</span><div class="track"><div class="fill"></div><div class="mark" id="koch-mark"></div></div></div>
+          <p class="readout" id="koch-read"></p>
+        </div>
+        <div class="pane pane--stat">
+          <div class="head"><span class="name">Statistical: a diffusion-limited aggregate</span><span class="chip chip--stat">Random growth, finite range</span></div>
+          <div class="viewport"><canvas id="dla" aria-label="Diffusion-limited aggregation cluster at the chosen magnification" role="img"></canvas><span class="scalebar" id="dla-scale"></span></div>
+          <div class="window-strip" aria-hidden="true"><span id="dla-window">Scaling window: one particle to the whole cluster</span><div class="track"><div class="fill" id="dla-fill"></div><div class="mark" id="dla-mark"></div></div></div>
+          <p class="readout" id="dla-read"></p>
+        </div>
+      </div>
+      <div class="zoombar">
+        <label for="zoom">Magnification</label>
+        <input type="range" id="zoom" min="0" max="5" step="0.01" value="0" aria-describedby="zoom-out">
+        <output id="zoom-out" for="zoom">×1</output>
+      </div>
+      <div class="row">
+        <button class="btn" id="zoom-play" type="button" aria-pressed="false">Play the zoom</button>
+        <span class="small muted ui">Both panels share one magnification. The aggregate is grown live in your browser by random walkers, so it differs from any printed DLA but follows the same rules.</span>
+      </div>
+    </div>
+
+    <div class="figs" role="list">
+      <div role="listitem"><span class="v">∞</span><span class="k">Decades of scaling in the Koch curve or the Mandelbrot set, by definition</span></div>
+      <div role="listitem"><span class="v">≈ 1.3</span><span class="k">Decades in a typical published natural fractal, a magnification of about 20 (Avnir et al. 1998)</span></div>
+      <div role="listitem"><span class="v">≈ 9</span><span class="k">Decades in the widest geometric range measured, fault-surface roughness, joined from several instruments</span></div>
+    </div>
+  </section>
+
+  <!-- WHAT A FRACTAL IS -->
+  <section class="wrap sec" id="what" aria-labelledby="what-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">What a fractal is</span><p class="note">A decade is a factor of ten in scale. Counting decades is how this site compares every fractal and power law.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="what-h">A fractal fills space at a rate between the whole numbers</h2></div>
+        <div class="prose">
+          <p>Cover a shape with boxes of side <i>ε</i> and count how many boxes touch it. For a smooth line, halving the box size doubles the count. For a filled square it quadruples it. For a fractal the count grows at an in-between rate, and that rate is its dimension <i>D</i>:</p>
+          <p class="eq">N(ε) ∝ ε<sup>−D</sup>, &nbsp;so&nbsp; D = log N ÷ log(1/ε)</p>
+          <p>The Koch curve shows how this works. Each step replaces every segment with four segments one third as long. Magnify by 3 and you find 4 copies of the whole, so <span class="formula">D = log 4 / log 3 ≈ 1.2619</span>. The curve is more than a line and less than an area.</p>
+        </div>
+        <div class="koch-steps" id="koch-steps" style="margin-top: var(--s-5)"></div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>Every drawing above, like every screen, print or physical build, is a finite step of the rule. Each has dimension exactly 1. Only the infinite limit has dimension 1.2619. That single fact divides fractals into the two kinds this site treats separately.</p>
+        </div>
+
+        <div class="two" style="margin-top: var(--s-6)">
+          <a class="door door--math" href="fractals-mathematical.html">
+            <span class="eyebrow" style="color: var(--math)">Subpage · infinite scaling range</span>
+            <h3>Mathematical fractals</h3>
+            <p class="small muted">Exact objects defined by a rule and its limit. Their dimensions are theorems, computations or open problems, so this subpage grades results by proof status.</p>
+            <ul>
+              <li>Only a minority of famous fractals have a proved closed-form dimension: Cantor, Koch, Sierpiński, Menger, the edge of the Mandelbrot set, the Weierstrass graph and the 2D random curves.</li>
+              <li>The edge of the Mandelbrot set has dimension exactly 2. Its area is still unknown: about 1.50659 by pixel counts, and proved only to be at most 1.68288.</li>
+              <li>The Apollonian gasket's dimension is now known to 128 digits, 1.3056867280…</li>
+              <li>In 2025 Wang and Zahl posted a proof of the Kakeya conjecture in three dimensions. It is still a preprint, and it was cited in Hong Wang's 2026 Fields Medal.</li>
+            </ul>
+            <span class="go">Open mathematical fractals <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="door door--stat" href="fractals-statistical.html">
+            <span class="eyebrow" style="color: var(--stat)">Subpage · finite scaling range</span>
+            <h3>Statistical fractals</h3>
+            <p class="small muted">Measured objects that look alike in a statistical sense over a limited range of scales. This subpage grades each claim on the site's evidence ladder.</p>
+            <ul>
+              <li>A survey of 96 log–log plots from experimental physics papers found ranges centred on 1.3 decades, mostly 0.5–2.</li>
+              <li>The strongest cases are kinetic and critical classes in physics and chemistry: colloidal aggregates, growing fronts and polymers.</li>
+              <li>Cloud edges lead the Earth sciences, with dimension about 1.35 from 1 km to 1,000 km.</li>
+              <li>No biological structure has yet been shown to be fractal over two or more decades with a plateau and a tested non-fractal alternative.</li>
+            </ul>
+            <span class="go">Open statistical fractals <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE THEY MEET -->
+  <section class="wrap sec" id="meet" aria-labelledby="meet-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Where the two meet</span><p class="note">Random fractals are the bridge: exact in the limit, statistical in every sample.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="meet-h">Every built fractal is a few generations of an exact rule</h2></div>
+        <div class="prose">
+          <p>Once a mathematical fractal is drawn or built, it has a finite range like anything in nature. The difference is that a mathematical fractal has a defined rule and a limit, while a natural one has only statistical self-similarity over the scales where it was measured. Each iteration of a rule adds a fixed number of decades: about 0.48 per step for the Koch curve, 0.30 for the Sierpiński gasket and 0.15 for the dragon curve. Three Koch steps already span as much as a typical natural fractal.</p>
+          <p>Random fractals sit between the two. Brownian motion, percolation clusters and the SLE curves have dimensions that are proved to hold at every scale, yet every simulated or physical sample stops at a lattice spacing below and a system size above. Their exact values serve natural data as <strong>null hypotheses to test against</strong>, never as identities. The value 4/3, for example, is at once the dimension of a Brownian path's outer edge, a percolation cluster's accessible perimeter and a predicted self-avoiding walk, and is also close to measured cloud edges. A measured D near 1.33 cannot by itself say which of these it is.</p>
+        </div>
+        <div class="builds">
+          <div class="build"><span class="n">1.58</span><p>Electrons confined by CO molecules to a Sierpiński triangle on copper behaved “as if they live in 1.58 dimensions” (Kempkes et al., <i>Nature Physics</i> 2019).</p></div>
+          <div class="build"><span class="n">66,048</span><p>Business cards in Jeannine Mosely's level-3 Menger sponge, built 1995–2005. Three levels span 1.43 decades.</p></div>
+          <div class="build"><span class="n">Level 4</span><p>MegaMenger (2014) assembled a level-4 sponge from pieces built at many sites. It was never put together in one place.</p></div>
+          <div class="build"><span class="n">4–6 levels</span><p>Fractal electrodes for retinal implants are H-trees, an exact rule built over one to 1.5 decades. Tested in simulation and cell culture so far.</p></div>
+          <div class="build"><span class="n">6–12 octaves</span><p>Game and film terrain sums noise octaves, giving band-limited fractional Brownian motion over 1.8–3.6 decades: an exact recipe for a statistical fractal.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECORDS -->
+  <section class="wrap sec" id="records" aria-labelledby="rec-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Records</span><p class="note">Ranges are counted in linear decades: length, frequency or wavenumber. Area and mass decades are not comparable and are converted first.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="rec-h">The largest fractal-like structure, and the widest range ever measured</h2></div>
+        <div class="answers">
+          <div class="answer">
+            <span class="q">Largest by physical size</span>
+            <p class="a">The cosmic web of galaxies. Its clustering has a dimension near 2 out to about 100 million light-years and fades into uniformity, dimension 3, by about 350 million light-years.</p>
+            <p class="small muted">D = 2.1 ± 0.05 over 0.5–20 h⁻¹ Mpc, about 1.6 decades (Sylos Labini 2011). N(R) ∝ R³ beyond about 70 h⁻¹ Mpc (Hogg et al. 2005), and uniform to within 1% by 70–80 h⁻¹ Mpc (Scrimgeour et al. 2012). This is a crossover, not a fractal universe: a fractal with D₂ below 2.97 is excluded above about 80 h⁻¹ Mpc at 99.99% confidence. Grades: the small-scale D ≈ 2 is an effective local slope (D); the D₂ → 3 crossover is B (analogue); an unbounded fractal universe is X.</p>
+          </div>
+          <div class="answer">
+            <span class="q">Widest scaling range</span>
+            <p class="a">About nine decades for a shape (fault-surface roughness, 50 µm to 50 km) and about seven for a spectrum (interstellar turbulence, 2,000 km to 70 au). Both join several instruments.</p>
+            <p class="small muted">No single unspliced measurement exceeds about 6–7 decades. The best single-instrument record is Voyager 1's in-situ density spectrum, about 6.4 decades (Lee &amp; Lee 2019). The “10 or more decades” for interstellar turbulence holds only with lower-resolution data spliced on (Armstrong et al. 1995).</p>
+          </div>
+        </div>
+        <figure class="fig scale-chart">
+          <div class="chart-scroll"><svg id="scale-svg" role="img" aria-labelledby="scale-title scale-desc"></svg></div>
+          <div class="scale-legend">
+            <span><span class="sw" style="background: var(--math)"></span>Exact fractal</span>
+            <span><span class="sw" style="background: var(--stat)"></span>Measured shape</span>
+            <span><span class="sw" style="background: var(--ink-3)"></span>Measured spectrum (not a shape)</span>
+            <span><span class="sw" style="background: var(--ink)"></span>Human-made</span>
+            <span><span class="sw sw--dash"></span>Spliced from other data, or a crossover</span>
+          </div>
+          <figcaption><b>Figure</b>Each bar is the range over which one scaling law was reported. Fault data have a gap between 10 m and 200 m. The interstellar spectrum's dashed extension reaches the outer scale of about 10¹⁸ m only by adding Faraday-rotation and density-gradient constraints. The Voyager 1 bar has the reported length, about 6.4 decades, but the report gives no window in metres, so its placement is illustrative. The bottom bar shows the length of a typical published window; its position on the ruler is arbitrary.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARD -->
+  <section class="wrap sec" id="standard" aria-labelledby="std-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">The standard</span><p class="note">This standard applies to every fractal claim on the site, in every section.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="std-h">A straight line on a log–log plot proves very little</h2>
+          <p>Box-counting returns a slope for any picture, fractal or not. Fit it over a short enough range and the slope can be almost anything between 1 and 2. Try it below on a plain ring, which is not a fractal at all.</p>
+        </div>
+
+        <div class="panel">
+          <div class="bc">
+            <canvas class="ring" id="ring" width="440" height="440" aria-label="A thick ring, the shape being box-counted" role="img"></canvas>
+            <div class="stack">
+              <div class="bc-plot" id="bc-plot"></div>
+              <div class="zoombar" style="grid-template-columns: auto minmax(0,1fr)">
+                <label for="bc-win">Fit window (one decade)</label>
+                <input type="range" id="bc-win" min="0" max="1.7" step="0.01" value="0.35">
+              </div>
+              <div class="bc-read" aria-live="polite">
+                <span>Fitted D <b id="bc-d">–</b></span>
+                <span>R² <b id="bc-r2">–</b></span>
+                <span>Boxes <b id="bc-range">–</b> px</span>
+              </div>
+              <p class="small muted" id="bc-note">A smooth ring 16 pixels wide, 800 pixels across, counted with boxes from 1 to 512 pixels.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p>Fractal claims in the literature are mostly short. Of 165 experimental <i>Physical Review</i> papers from 1990–1996 with “fractal” in the title or abstract, only 86 showed a log–log plot from which a range could be read, and the ranges centred on 1.3 decades. Randomly scattered rods produce a decade of apparent fractal scaling whenever they cover less than one eleventh of a line (Hamburger et al. 1996). The authors of a leading dimension-estimation library warn that automatic window finders “will deduce a linear region no matter what” (Datseris et al. 2023).</p>
+          <p>So this site asks for three things beyond a good fit: a <strong>plateau</strong> in the local slope, a <strong>null comparison</strong> run through the same pipeline (a random or Euclidean shape of matched density), and a <strong>benchmark</strong> on a synthetic fractal of known dimension. The words used for a claim depend on what it meets.</p>
+        </div>
+
+        <div class="table-wrap tiers" style="margin-top: var(--s-5)">
+          <table>
+            <thead><tr><th>Scaling window</th><th>Evidence required</th><th>What this site calls it</th></tr></thead>
+            <tbody>
+              <tr><td>&lt; 1 decade</td><td>Window stated in physical units</td><td>Complexity index</td></tr>
+              <tr><td>1–2 decades</td><td>Window stated, plus a matched null and a synthetic benchmark</td><td>Limited-range fractal</td></tr>
+              <tr><td>≥ 2 decades</td><td>A null comparison passed; ideally a mechanism or a second, independent exponent</td><td>Fractal</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top: var(--s-3); max-width: var(--measure)">For rough surfaces, profiles and time series (self-affine objects) the site reports the Hurst exponent H with its estimator and band, and gives D = 2 − H only as a model-dependent conversion.</p>
+
+        <div class="two" style="margin-top: var(--s-6)">
+          <div class="card">
+            <span class="eyebrow" style="color: var(--math)">Mathematical claims: proof status</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="status" data-s="P">P</span></span><span><b>Proved.</b> A refereed theorem, e.g. the Mandelbrot set's edge has dimension 2.</span></li>
+              <li><span><span class="status" data-s="CAP">CAP</span></span><span><b>Computer-assisted proof.</b> Certified computation, e.g. the Apollonian gasket to 128 digits.</span></li>
+              <li><span><span class="status" data-s="RB">RB</span></span><span><b>Rigorous bounds.</b> A proved interval, e.g. the Mandelbrot set's area.</span></li>
+              <li><span><span class="status" data-s="C">C</span></span><span><b>Conjectured.</b> Open, including exact physics predictions.</span></li>
+              <li><span><span class="status" data-s="N">N</span></span><span><b>Numerical.</b> Simulation without certified error, e.g. DLA ≈ 1.71.</span></li>
+              <li><span><span class="status" data-s="PP">PP</span></span><span><b>Preprint.</b> No journal publication confirmed by 30 September 2026; added to the claimed status, e.g. P-claimed [PP].</span></li>
+              <li><span><span class="status" data-s="F">F</span></span><span><b>Folklore.</b> Repeated without a source, or contradicted by one.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="eyebrow" style="color: var(--stat)">Measured claims: evidence ladder</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more asymptotic decades, linked exponents, corrections fitted, convergence across systems.</span></li>
+              <li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation.</b> Several signatures or a parameter-free universal number, with a microscopic class assignment.</span></li>
+              <li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established</b> over 1–3 decades; mechanism or class contested.</span></li>
+              <li><span><span class="grade" data-g="D">D</span></span><span><b>Effective.</b> Reproducible, but known to differ from the asymptotic value.</span></li>
+              <li><span><span class="grade" data-g="E">E</span></span><span><b>Tunable.</b> The exponent changes with material or preparation.</span></li>
+              <li><span><span class="grade" data-g="R">R</span></span><span><b>Regression descriptor.</b> A slope fitted over a short range, or by a method that returns a “D” for non-fractal input.</span></li>
+              <li><span><span class="grade" data-g="X">X</span></span><span><b>Violated</b> or overturned as stated.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERCEPTION -->
+  <section class="wrap sec" id="perception" aria-labelledby="per-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Perception and art</span><p class="note">Claims and critiques are given in each side's own terms. Most of this research comes from Richard Taylor's group at the University of Oregon.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="per-h">Why fractals appeal to us, and what that research has shown</h2>
+          <p>Human-made and perceived fractals have no universality class to confirm. What matters is whether a dimension is reproducible, whether it tells things apart, and whether an effect on people replicates.</p>
+        </div>
+        <div class="three">
+          <div class="stack">
+            <h3>Fractal fluency</h3>
+            <p class="small">People tend to prefer natural-type fractals of moderate complexity. Preference peaked at D ≈ 1.3–1.5 in 220 participants (Spehar et al. 2003), at 1.2 in 443 people on four continents (Street et al. 2016) and at 1.3 in a later study (Robles et al. 2020). For exact fractals, preference rises with D for most people (Bies et al. 2016). For designed patterns, 66% preferred higher D and 34% lower, with the most agreement at D = 1.6 (Robles et al. 2021).</p>
+            <div class="row"><span class="chip chip--stat">Mid-D trend: strong</span><span class="chip">One universal optimum: weak</span><span class="chip">Stress reduction: weak to mixed</span></div>
+          </div>
+          <div class="stack">
+            <h3>Pollock's poured paintings</h3>
+            <p class="small">Taylor, Micolich and Jonas (1999) found two regimes in Pollock's poured paintings, a fine “drip” regime and a larger regime; the group's 2000 article gives box sizes from 2.08 m down to 0.8 mm. The drip dimension rose from close to 1 (1943) to 1.72 (<i>Blue Poles</i>, 1952). In 2006 Jones-Smith and Mathur argued the ranges were “too small … to be usefully considered as fractal”. Taylor's group replied that rejecting limited-range fractals would eliminate “half the published investigations of physical fractals”.</p>
+            <div class="row"><span class="chip chip--stat">Distinctive multiscale statistics: strong</span><span class="chip">Authentication by fractals alone: weak</span></div>
+          </div>
+          <div class="stack">
+            <h3>Neurons and electrodes</h3>
+            <p class="small">The same group describes hippocampal CA1 and retinal bipolar cells as “limited-range fractals”, with D ≈ 1.4–1.5 over about one decade, from more than 500 reconstructed cells. Its fractal electrodes for retinal implants are H-trees with four to six levels, tested in simulation (2017) and in cell culture (2022). No test in a living animal was found.</p>
+            <div class="row"><span class="chip chip--stat">Limited-range descriptor: fair</span><span class="chip chip--warn">In vivo: no test found</span></div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top: var(--s-6)">
+          <p><strong>Where the Pollock question stands in 2026.</strong> Both sides agree on the measured ranges, and under this site's tiers both regimes are limited-range fractals. Independent studies support distinctive multiscale statistics in Pollock's poured work, and machine-learning classifiers separate his poured paintings from others with 93% to about 96% accuracy in independent work and 98.9% in the group's own 2024 study. Taylor's group describes fractal analysis as one line of evidence alongside provenance, connoisseurship and materials. No blinded, pre-registered third-party test on contested works has been published, and no pre-registered replication of fractal-preference results was found.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACROSS THE SITE -->
+  <section class="wrap sec" id="across" aria-labelledby="acr-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Across the site</span><p class="note">Fractals turn up in nearly every section. All twelve sections are live.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="acr-h">Where fractals appear in the other sections</h2></div>
+        <div class="across" id="across-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUN FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Fractal facts</span><p class="note">Each fact carries its source and its status as worded in the fact tables of the two research reports.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Seventeen things worth knowing</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts" data-filter-target="#fact-list" data-attr="kind">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="math" aria-pressed="false">Mathematical</button>
+            <button type="button" data-value="stat" aria-pressed="false">Statistical</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Full research reports: <i>Mathematical fractals and their geometry</i> (30 September 2026) and <i>Statistical fractals in nature</i> (1 October 2026).</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998, <i>Science</i> survey of scaling ranges</a></li>
+          <li><a href="https://qserver.usc.edu/wp-content/uploads/2014/03/Scaling.pdf">Malcai et al. 1997, survey of <i>Physical Review</i> fractal papers</a></li>
+          <li><a href="https://arxiv.org/pdf/cond-mat/9604123">Hamburger et al. 1996, apparent fractality of random structures</a></li>
+          <li><a href="https://pubs.aip.org/aip/cha/article/33/10/102101/2916352/Estimating-fractal-dimensions-A-comparative-review">Datseris et al. 2023, comparison of dimension estimators</a></li>
+          <li><a href="https://ar5iv.labs.arxiv.org/html/1110.4041">Sylos Labini 2011, galaxy correlations</a></li>
+          <li><a href="https://arxiv.org/abs/1205.6812">Scrimgeour et al. 2012, WiggleZ homogeneity scale</a></li>
+          <li><a href="https://arxiv.org/abs/astro-ph/0411197">Hogg et al. 2005, SDSS homogeneity</a></li>
+          <li><a href="https://api.openalex.org/works/doi:10.1086/175515">Armstrong et al. 1995 abstract, via OpenAlex</a></li>
+          <li><a href="https://www.nature.com/articles/s41550-018-0650-6">Lee &amp; Lee 2019, Voyager 1 density spectrum</a></li>
+          <li><a href="https://www.ipgp.fr/~klinger/web_Yann/papiers/candela_JGR12.pdf">Candela et al. 2012, fault roughness</a></li>
+          <li><a href="https://npg.copernicus.org/articles/13/541/2006/">Gagnon et al. 2006, Earth topography</a></li>
+          <li><a href="https://api.openalex.org/works/doi:10.1126/science.216.4542.185">Lovejoy 1982 abstract, via OpenAlex</a></li>
+          <li><a href="https://www.nature.com/articles/s41567-018-0328-0">Kempkes et al. 2019, <i>Nature Physics</i> 15:127</a></li>
+          <li><a href="https://doi.org/10.2307/120965">Shishikura 1998, dimension of the Mandelbrot set's boundary</a></li>
+          <li><a href="https://arxiv.org/abs/2406.04922">Vytnova &amp; Wormell 2024, Apollonian gasket dimension</a></li>
+          <li><a href="https://arxiv.org/pdf/1410.1212">Bittner et al. 2017, Mandelbrot set area bound</a></li>
+          <li><a href="https://arxiv.org/abs/2502.17655">Wang &amp; Zahl 2025, Kakeya sets in ℝ³ (preprint)</a></li>
+          <li><a href="https://www.nature.com/articles/20833">Taylor, Micolich &amp; Jonas 1999, <i>Nature</i> 399:422 †</a></li>
+          <li><a href="https://www.nature.com/articles/nature05398">Jones-Smith &amp; Mathur 2006, <i>Nature</i></a></li>
+          <li><a href="https://www.nature.com/articles/nature05399">Taylor, Micolich &amp; Jonas 2006, reply, <i>Nature</i></a></li>
+          <li><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00060/full">Taylor et al. 2011, <i>Frontiers in Human Neuroscience</i></a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8416160/">Robles et al. 2021, fractal-based design</a></li>
+          <li><a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland et al. 2023, neuron fractality</a></li>
+          <li><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0265685">Moslehi et al. 2022, <i>PLOS One</i>, fractal electrodes</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888"; }
+  function fmtPow(x) { // 10^x as ×N with sensible formatting
+    var v = Math.pow(10, x);
+    if (v < 1000) return "×" + (v < 10 ? String(parseFloat(v.toFixed(1))) : Math.round(v).toLocaleString("en-US"));
+    if (v < 1e6) return "×" + Math.round(v).toLocaleString("en-US");
+    return "×10^" + x.toFixed(1);
+  }
+
+  /* ---------------- Koch iteration strip ---------------- */
+  function kochPoints(depth) {
+    var pts = [[0, 0], [1, 0]];
+    for (var d = 0; d < depth; d++) {
+      var next = [pts[0]];
+      for (var i = 0; i < pts.length - 1; i++) {
+        var a = pts[i], b = pts[i + 1], dx = (b[0] - a[0]) / 3, dy = (b[1] - a[1]) / 3;
+        var p1 = [a[0] + dx, a[1] + dy], p3 = [a[0] + 2 * dx, a[1] + 2 * dy];
+        var c = Math.cos(Math.PI / 3), s = Math.sin(Math.PI / 3);
+        var p2 = [p1[0] + dx * c - dy * s, p1[1] + dx * s + dy * c];
+        next.push(p1, p2, p3, b);
+      }
+      pts = next;
+    }
+    return pts;
+  }
+  (function drawSteps() {
+    var host = document.getElementById("koch-steps"); if (!host) return;
+    var html = "";
+    for (var k = 0; k < 4; k++) {
+      var pts = kochPoints(k);
+      var d = pts.map(function (p, i) { return (i ? "L" : "M") + (6 + p[0] * 188).toFixed(2) + " " + (64 - p[1] * 188).toFixed(2); }).join("");
+      var n = Math.pow(4, k), len = Math.pow(4 / 3, k);
+      html += '<figure><svg viewBox="0 0 200 72" aria-hidden="true"><path d="' + d + '" fill="none" style="stroke: var(--math)" stroke-width="1.6" stroke-linejoin="round"/></svg>' +
+        '<figcaption>Step ' + k + ': ' + n + ' segment' + (n > 1 ? "s" : "") + ' of length 1/' + Math.pow(3, k) + '; total length ' + len.toFixed(2) + '</figcaption></figure>';
+    }
+    host.innerHTML = html;
+  })();
+
+  /* ---------------- Twin zoom ---------------- */
+  var zoom = document.getElementById("zoom"), zoomOut = document.getElementById("zoom-out");
+  var kc = document.getElementById("koch"), dc = document.getElementById("dla");
+  var kctx = kc.getContext("2d"), dctx = dc.getContext("2d");
+
+  function sizeCanvas(c) {
+    var r = c.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    return { w: w, h: h, dpr: dpr };
+  }
+
+  // Koch zoom about the curve's left endpoint, where magnifying by 3 reproduces the picture exactly.
+  function drawKoch(s) {
+    var g = sizeCanvas(kc), W = g.w, H = g.h;
+    kctx.fillStyle = css("--paper-3"); kctx.fillRect(0, 0, W, H);
+    var log3M = s / Math.log10(3), f = log3M - Math.floor(log3M), m = Math.pow(3, f);
+    var base = W * 0.84, scale = base * m, ox = W * 0.08, oy = H * 0.8;
+    kctx.strokeStyle = css("--math"); kctx.lineWidth = 1.4 * g.dpr; kctx.lineJoin = "round";
+    kctx.beginPath(); kctx.moveTo(ox, oy);
+    var minPx = 1.6 * g.dpr;
+    (function seg(ax, ay, bx, by) {
+      var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy) * scale;
+      // cull segments whose bump cannot reach the viewport
+      var sx = ox + Math.min(ax, bx) * scale, ex = ox + Math.max(ax, bx) * scale;
+      if (sx > W + L || ex < -L) { kctx.lineTo(ox + bx * scale, oy - by * scale); return; }
+      if (L < minPx) { kctx.lineTo(ox + bx * scale, oy - by * scale); return; }
+      var tx = dx / 3, ty = dy / 3, c = 0.5, sn = Math.sqrt(3) / 2;
+      var p1x = ax + tx, p1y = ay + ty, p3x = ax + 2 * tx, p3y = ay + 2 * ty;
+      var p2x = p1x + tx * c - ty * sn, p2y = p1y + tx * sn + ty * c;
+      seg(ax, ay, p1x, p1y); seg(p1x, p1y, p2x, p2y); seg(p2x, p2y, p3x, p3y); seg(p3x, p3y, bx, by);
+    })(0, 0, 1, 0);
+    kctx.stroke();
+    // scale bar: width of view in units of the original curve length
+    var viewW = 1 / (0.84 * Math.pow(10, s));
+    document.getElementById("koch-scale").textContent = "view width = " + (viewW >= 0.01 ? viewW.toPrecision(2) : viewW.toExponential(1)) + " × curve length";
+    document.getElementById("koch-read").innerHTML = '<span class="pill pill--ok">Still self-similar</span>At <b>' + fmtPow(s) + '</b> the curve shows the same pattern as at ×1. Magnifying by 3 at this point reproduces the picture exactly, with no smallest scale.';
+    document.getElementById("koch-mark").style.left = (s / 5 * 100) + "%";
+  }
+
+  // DLA: lattice random walkers stick to a growing cluster (seeded, so every visitor sees the same cluster).
+  var DLA = { G: 641, N: 7000, pts: [], grid: null, rmax: 1, done: false, target: [0, 0], R0: 0 };
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rand = rng(20261001);
+  (function initDLA() {
+    var G = DLA.G, c = (G - 1) / 2;
+    DLA.grid = new Uint8Array(G * G);
+    DLA.grid[c * G + c] = 1; DLA.pts.push([0, 0]); DLA.c = c;
+  })();
+  function growSome(k) {
+    var G = DLA.G, c = DLA.c, grid = DLA.grid;
+    for (var n = 0; n < k && DLA.pts.length < DLA.N; n++) {
+      var rl = DLA.rmax + 5, kill = Math.min(c - 2, DLA.rmax * 2 + 40);
+      var a = rand() * 2 * Math.PI, x = Math.round(rl * Math.cos(a)), y = Math.round(rl * Math.sin(a));
+      for (var steps = 0; steps < 400000; steps++) {
+        var d = Math.sqrt(x * x + y * y);
+        if (d > kill) { a = rand() * 2 * Math.PI; x = Math.round(rl * Math.cos(a)); y = Math.round(rl * Math.sin(a)); continue; }
+        if (d > DLA.rmax + 8) { // long jump: safe because no cluster site lies within this distance
+          var j = d - DLA.rmax - 5, b = rand() * 2 * Math.PI;
+          x = Math.round(x + j * Math.cos(b)); y = Math.round(y + j * Math.sin(b)); continue;
+        }
+        var gx = x + c, gy = y + c, i = gy * G + gx;
+        if (grid[i - 1] || grid[i + 1] || grid[i - G] || grid[i + G]) {
+          grid[i] = 1; DLA.pts.push([x, y]);
+          if (d + 1 > DLA.rmax) DLA.rmax = d + 1;
+          break;
+        }
+        var r = rand();
+        if (r < 0.25) x++; else if (r < 0.5) x--; else if (r < 0.75) y++; else y--;
+      }
+    }
+    if (DLA.pts.length >= DLA.N && !DLA.done) {
+      DLA.done = true;
+      // zoom target: a particle on a branch about 55% of the way out
+      var best = null, want = 0.55 * DLA.rmax, bd = 1e9;
+      for (var q = 0; q < DLA.pts.length; q++) {
+        var p = DLA.pts[q], dd = Math.abs(Math.sqrt(p[0] * p[0] + p[1] * p[1]) - want);
+        if (dd < bd && p[0] > 0) { bd = dd; best = p; }
+      }
+      DLA.target = best || [0, 0];
+    }
+  }
+  function drawDLA(s) {
+    var g = sizeCanvas(dc), W = g.w, H = g.h;
+    dctx.fillStyle = css("--paper-3"); dctx.fillRect(0, 0, W, H);
+    var R = Math.max(DLA.rmax, 20);
+    var span0 = 2.5 * R;                 // lattice units across the view at ×1
+    var M = Math.pow(10, s), span = span0 / M;
+    var u = W / span;                      // pixels per lattice unit
+    var t = DLA.done ? DLA.target : [0, 0];
+    // ease the center from the cluster center (×1) to the target (high zoom)
+    var w = Math.min(1, s / 1.2), cx = t[0] * w, cy = t[1] * w;
+    dctx.fillStyle = css("--stat");
+    var half = span / 2 + 1, halfY = half * H / W + 1, pts = DLA.pts;
+    if (u < 2.2) {
+      var sz = Math.max(u, 1.1 * g.dpr);
+      for (var i = 0; i < pts.length; i++) {
+        var px = pts[i][0] - cx, py = pts[i][1] - cy;
+        if (px < -half || px > half || py < -halfY || py > halfY) continue;
+        dctx.fillRect(W / 2 + px * u - sz / 2, H / 2 + py * u - sz / 2, sz, sz);
+      }
+    } else {
+      var rad = u * 0.5;
+      dctx.beginPath();
+      for (var k = 0; k < pts.length; k++) {
+        var ax = pts[k][0] - cx, ay = pts[k][1] - cy;
+        if (ax < -half || ax > half || ay < -halfY || ay > halfY) continue;
+        var X = W / 2 + ax * u, Y = H / 2 + ay * u;
+        dctx.moveTo(X + rad, Y); dctx.arc(X, Y, rad, 0, Math.PI * 2);
+      }
+      dctx.fill();
+    }
+    var decadesTotal = Math.log10(2 * R);  // particle (1 unit) to cluster diameter
+    var fov = span;                        // particle diameters across the view
+    document.getElementById("dla-scale").textContent = "view width ≈ " + (fov >= 10 ? Math.round(fov).toLocaleString("en-US") : fov.toPrecision(2)) + " particle diameters";
+    var read = document.getElementById("dla-read");
+    if (!DLA.done) read.innerHTML = '<span class="pill pill--stat">Growing</span><b>' + DLA.pts.length.toLocaleString("en-US") + '</b> of ' + DLA.N.toLocaleString("en-US") + ' particles have stuck so far.';
+    else if (fov > 25) read.innerHTML = '<span class="pill pill--stat">Branching structure</span>At <b>' + fmtPow(s) + '</b> the cluster still shows branches within branches. Its outer cutoff is the cluster itself, about ' + Math.round(2 * R) + ' particles across.';
+    else if (fov > 3) read.innerHTML = '<span class="pill pill--end">Near the inner cutoff</span>At <b>' + fmtPow(s) + '</b> only a handful of particles remain in view. The branching pattern is running out.';
+    else read.innerHTML = '<span class="pill pill--end">Below the inner cutoff</span>At <b>' + fmtPow(s) + '</b> the view holds a single particle. There is no further structure: the scaling stopped after about ' + decadesTotal.toFixed(1) + ' decades.';
+    document.getElementById("dla-window").textContent = "Scaling window: one particle to the whole cluster, about " + decadesTotal.toFixed(1) + " decades";
+    document.getElementById("dla-fill").style.width = Math.min(100, decadesTotal / 5 * 100) + "%";
+    document.getElementById("dla-mark").style.left = (s / 5 * 100) + "%";
+  }
+
+  function render() {
+    var s = parseFloat(zoom.value);
+    zoomOut.textContent = fmtPow(s) + " · " + s.toFixed(2) + " decades";
+    drawKoch(s); drawDLA(s);
+  }
+  zoom.addEventListener("input", render);
+
+  // grow the aggregate in visible steps, so the page is complete at rest and the growth is watchable
+  (function grow() {
+    growSome(reduceMotion ? DLA.N : 160);
+    drawDLA(parseFloat(zoom.value));
+    if (!DLA.done) requestAnimationFrame(grow); else render();
+  })();
+
+  var playing = false, raf = 0, t0 = 0, playBtn = document.getElementById("zoom-play");
+  function step(ts) {
+    if (!t0) t0 = ts;
+    var period = 16000, ph = ((ts - t0) % period) / period;
+    var s = 5 * (ph < 0.5 ? ph * 2 : (1 - ph) * 2);
+    s = 5 * (0.5 - 0.5 * Math.cos(Math.PI * s / 5));
+    zoom.value = s.toFixed(2); render();
+    if (playing) raf = requestAnimationFrame(step);
+  }
+  playBtn.addEventListener("click", function () {
+    playing = !playing;
+    playBtn.setAttribute("aria-pressed", String(playing));
+    playBtn.textContent = playing ? "Pause" : "Play the zoom";
+    if (playing) { t0 = 0; var cur = parseFloat(zoom.value); raf = requestAnimationFrame(step); if (cur > 0) t0 = 0; }
+    else cancelAnimationFrame(raf);
+  });
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(render, 80); });
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", function () { render(); drawRing(); drawBC(); drawScale(); });
+  }
+  new MutationObserver(function () { render(); drawRing(); drawBC(); drawScale(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  render();
+
+  /* ---------------- Scale ruler ---------------- */
+  var ROWS = [
+    { label: "Koch curve, Mandelbrot set and every exact fractal", note: "every scale, by definition", cls: "math", infinite: true },
+    { label: "Galaxy distribution, D ≈ 2.1", note: "≈ 1.6 decades; uniform (D = 3) beyond ≈ 3.2–3.7 × 10²⁴ m", cls: "stat", segs: [[2.3e22, 9.2e23, "solid"], [9.2e23, 3.5e24, "dash"]] },
+    { label: "Interstellar electron density (Armstrong et al. 1995)", note: "≈ 6.7 decades; ≥ 10 only when spliced", cls: "spec", segs: [[2e6, 1e13, "solid"], [1e13, 1e18, "dash"]] },
+    { label: "Interstellar turbulence in situ (Voyager 1)", note: "≈ 6.4 decades, one instrument", cls: "spec", segs: [[1e6, 2.25e12, "solid"]] },
+    { label: "Fault-surface roughness", note: "≈ 9 decades, spliced; gap 10–200 m", cls: "stat", segs: [[5e-5, 10, "solid"], [200, 5e4, "solid"]] },
+    { label: "Earth topography (multifractal)", note: "≈ 7.6 decades", cls: "stat", segs: [[0.5, 2e7, "solid"]] },
+    { label: "Cloud perimeters (Lovejoy 1982)", note: "3 decades, D ≈ 1.35", cls: "stat", segs: [[1e3, 1e6, "solid"]] },
+    { label: "Pollock's poured paintings (box sizes)", note: "≈ 3.4 decades, two regimes", cls: "human", segs: [[8e-4, 2.08, "solid"]] },
+    { label: "A typical published fractal (length only)", note: "≈ 1.3 decades", cls: "key", segs: [[1e-4, 2e-3, "key"]] }
+  ];
+  var MARKS = [[1.7, "a person"], [1.27e7, "Earth"], [1.5e11, "Earth–Sun"], [9.46e15, "1 light-year"], [1e21, "Milky Way"]];
+  function drawScale() {
+    var svg = document.getElementById("scale-svg"); if (!svg) return;
+    var W = 1000, L = 10, Rr = 990, top = 34, rowH = 50, H = top + ROWS.length * rowH + 44;
+    var lo = -5, hi = 25;
+    function X(v) { return L + (Math.log10(v) - lo) / (hi - lo) * (Rr - L); }
+    var col = { math: "var(--math)", stat: "var(--stat)", spec: "var(--ink-3)", human: "var(--ink)", key: "var(--ink-2)" };
+    var out = '<title id="scale-title">Scaling ranges on one logarithmic ruler, from 10 micrometres to 10²⁵ metres</title>';
+    out += '<desc id="scale-desc">Bars show the reported scaling range of each record holder in metres. Exact fractals extend without limit. Dashed parts are spliced extensions or crossovers.</desc>';
+    // ticks
+    var labels = { "-5": "10 µm", "-3": "1 mm", "0": "1 m", "3": "1 km", "5": "100 km", "10": "10¹⁰ m", "15": "10¹⁵ m", "20": "10²⁰ m", "25": "10²⁵ m" };
+    for (var e = lo; e <= hi; e++) {
+      var x = X(Math.pow(10, e)), major = labels[String(e)];
+      out += '<line x1="' + x + '" x2="' + x + '" y1="' + (top - (major ? 8 : 4)) + '" y2="' + (H - 40) + '" style="stroke: var(--rule)" stroke-width="' + (major ? 1 : 0.5) + '"/>';
+      if (major) out += '<text x="' + x + '" y="' + (top - 14) + '" text-anchor="' + (e === lo ? "start" : e === hi ? "end" : "middle") + '" font-size="12" style="fill: var(--ink-2)">' + major + '</text>';
+    }
+    // landmarks
+    MARKS.forEach(function (m, i) {
+      var x = X(m[0]);
+      out += '<line x1="' + x + '" x2="' + x + '" y1="' + top + '" y2="' + (H - 34) + '" style="stroke: var(--ink-3)" stroke-dasharray="2 4" stroke-width="1"/>';
+      out += '<text x="' + x + '" y="' + (H - 20 + (i % 2) * 12) + '" text-anchor="middle" font-size="11" style="fill: var(--ink-3)">' + m[1] + '</text>';
+    });
+    ROWS.forEach(function (r, i) {
+      var y = top + i * rowH + 18, c = col[r.cls];
+      var bars = "";
+      var firstX = L;
+      if (r.infinite) {
+        bars += '<line x1="' + (L + 8) + '" x2="' + (Rr - 8) + '" y1="' + (y + 12) + '" y2="' + (y + 12) + '" style="stroke:' + c + '" stroke-width="8"/>';
+        bars += '<path d="M' + L + ' ' + (y + 12) + ' l12 -9 v18 z M' + Rr + ' ' + (y + 12) + ' l-12 -9 v18 z" style="fill:' + c + '"/>';
+        firstX = L + 20;
+      } else {
+        r.segs.forEach(function (sg, j) {
+          var x1 = X(sg[0]), x2 = X(sg[1]);
+          if (j === 0) firstX = x1;
+          if (sg[2] === "solid") bars += '<rect x="' + x1 + '" y="' + (y + 8) + '" width="' + Math.max(2, x2 - x1) + '" height="8" rx="2" style="fill:' + c + '"/>';
+          else if (sg[2] === "dash") bars += '<line x1="' + x1 + '" x2="' + x2 + '" y1="' + (y + 12) + '" y2="' + (y + 12) + '" style="stroke:' + c + '" stroke-width="3" stroke-dasharray="6 5"/>';
+          else bars += '<rect x="' + x1 + '" y="' + (y + 8) + '" width="' + (x2 - x1) + '" height="8" rx="2" style="fill: none; stroke:' + c + '" stroke-dasharray="3 3" stroke-width="1.5"/>';
+        });
+      }
+      out += '<text x="' + L + '" y="' + (y + 1) + '" font-size="13" font-weight="600" style="fill: var(--ink)">' + r.label + '<tspan font-weight="400" style="fill: var(--ink-2)"> · ' + r.note + '</tspan></text>';
+      out += bars;
+    });
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = out;
+  }
+  drawScale();
+
+  /* ---------------- Box-counting a plain ring ---------------- */
+  var BC = (function () {
+    var S = 1024, R = 400, T = 16, c = S / 2, pix = [];
+    for (var y = 0; y < S; y++) {
+      var dy = y + 0.5 - c;
+      for (var x = 0; x < S; x++) {
+        var dx = x + 0.5 - c, r = Math.sqrt(dx * dx + dy * dy);
+        if (r >= R - T / 2 && r < R + T / 2) pix.push(x, y);
+      }
+    }
+    var sizes = [], seen = {};
+    for (var k = 0; k <= 18; k++) { var e = Math.round(Math.pow(2, k / 2)); if (!seen[e] && e <= 512) { seen[e] = 1; sizes.push(e); } }
+    var counts = sizes.map(function (e) {
+      var set = new Set(), nb = Math.ceil(S / e);
+      for (var i = 0; i < pix.length; i += 2) set.add(((pix[i + 1] / e) | 0) * nb + ((pix[i] / e) | 0));
+      return set.size;
+    });
+    return { sizes: sizes, counts: counts, lx: sizes.map(function (e) { return Math.log10(1 / e); }), ly: counts.map(function (n) { return Math.log10(n); }) };
+  })();
+  function fit(a) { // window of box sizes with log10(e) in [a, a+1]
+    var xs = [], ys = [];
+    for (var i = 0; i < BC.sizes.length; i++) { var le = Math.log10(BC.sizes[i]); if (le >= a - 1e-9 && le <= a + 1 + 1e-9) { xs.push(BC.lx[i]); ys.push(BC.ly[i]); } }
+    var n = xs.length; if (n < 3) return null;
+    var mx = 0, my = 0; for (var j = 0; j < n; j++) { mx += xs[j]; my += ys[j]; } mx /= n; my /= n;
+    var sxx = 0, sxy = 0, syy = 0; for (j = 0; j < n; j++) { sxx += (xs[j] - mx) * (xs[j] - mx); sxy += (xs[j] - mx) * (ys[j] - my); syy += (ys[j] - my) * (ys[j] - my); }
+    var b = sxy / sxx; return { D: b, a0: my - b * mx, r2: (sxy * sxy) / (sxx * syy), xs: xs, n: n, lo: Math.pow(10, a), hi: Math.pow(10, a + 1) };
+  }
+  // range of D over all one-decade windows, for the caption
+  (function () {
+    var mn = 9, mxD = 0, minR2 = 1;
+    for (var a = 0; a <= 1.709; a += 0.01) { var f = fit(a); if (!f) continue; mn = Math.min(mn, f.D); mxD = Math.max(mxD, f.D); minR2 = Math.min(minR2, f.r2); }
+    document.getElementById("bc-note").innerHTML = "A smooth ring 16 pixels wide and 800 pixels across, counted with boxes from 1 to 512 pixels. Across all one-decade windows the fitted D runs from <b>" + mn.toFixed(2) + "</b> to <b>" + mxD.toFixed(2) + "</b>, and every fit has R² of at least " + minR2.toFixed(3) + ". The ring is not a fractal at any scale: it is an area below 16 pixels and a line above. These values are computed live in your browser; the research report's own control (an in-house simulation), on 4,096 × 4,096-pixel images, gave D = 1.10–1.77 with every R² above 0.996.";
+  })();
+  function drawRing() {
+    var cv = document.getElementById("ring"), g = cv.getContext("2d"), W = cv.width;
+    g.fillStyle = css("--paper-3"); g.fillRect(0, 0, W, W);
+    g.strokeStyle = css("--ink"); g.lineWidth = 16 * W / 1024;
+    g.beginPath(); g.arc(W / 2, W / 2, 400 * W / 1024, 0, Math.PI * 2); g.stroke();
+    var f = fit(parseFloat(document.getElementById("bc-win").value));
+    if (f) { // show the largest box of the window as a grid patch
+      var e = f.hi * W / 1024; g.strokeStyle = css("--warn"); g.lineWidth = 1;
+      var x0 = W / 2 + 400 * W / 1024 * Math.cos(-0.6) - e, y0 = W / 2 + 400 * W / 1024 * Math.sin(-0.6) - e;
+      g.strokeRect(x0, y0, e * 2, e * 2); g.beginPath(); g.moveTo(x0 + e, y0); g.lineTo(x0 + e, y0 + 2 * e); g.moveTo(x0, y0 + e); g.lineTo(x0 + 2 * e, y0 + e); g.stroke();
+    }
+  }
+  function drawBC() {
+    var host = document.getElementById("bc-plot"); var a = parseFloat(document.getElementById("bc-win").value), f = fit(a);
+    var W = 560, H = 300, l = 52, r = 14, t = 14, b = 44;
+    var xmin = -2.8, xmax = 0.1, ymin = 0, ymax = 5.2;
+    function X(v) { return l + (v - xmin) / (xmax - xmin) * (W - l - r); }
+    function Y(v) { return H - b - (v - ymin) / (ymax - ymin) * (H - t - b); }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Log of box count against log of inverse box size, with the fitted window highlighted">';
+    for (var gx = -2.5; gx <= 0.01; gx += 0.5) s += '<line x1="' + X(gx) + '" x2="' + X(gx) + '" y1="' + t + '" y2="' + (H - b) + '" style="stroke: var(--rule)" stroke-width="0.7"/><text x="' + X(gx) + '" y="' + (H - b + 16) + '" font-size="11" text-anchor="middle" style="fill: var(--ink-2)">' + gx.toFixed(1) + '</text>';
+    for (var gy = 0; gy <= 5; gy++) s += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(gy) + '" y2="' + Y(gy) + '" style="stroke: var(--rule)" stroke-width="0.7"/><text x="' + (l - 8) + '" y="' + (Y(gy) + 4) + '" font-size="11" text-anchor="end" style="fill: var(--ink-2)">' + gy + '</text>';
+    s += '<text x="' + ((l + W - r) / 2) + '" y="' + (H - 6) + '" font-size="12" text-anchor="middle" style="fill: var(--ink-2)">log₁₀(1 / box size in pixels)</text>';
+    s += '<text x="14" y="' + ((t + H - b) / 2) + '" font-size="12" text-anchor="middle" transform="rotate(-90 14 ' + ((t + H - b) / 2) + ')" style="fill: var(--ink-2)">log₁₀ N</text>';
+    if (f) {
+      var x1 = Math.log10(1 / f.hi), x2 = Math.log10(1 / f.lo);
+      s += '<rect x="' + X(x1) + '" y="' + t + '" width="' + (X(x2) - X(x1)) + '" height="' + (H - t - b) + '" style="fill: var(--warn-soft)"/>';
+      s += '<line x1="' + X(x1 - 0.25) + '" x2="' + X(x2 + 0.25) + '" y1="' + Y(f.a0 + f.D * (x1 - 0.25)) + '" y2="' + Y(f.a0 + f.D * (x2 + 0.25)) + '" style="stroke: var(--warn)" stroke-width="2"/>';
+    }
+    // reference slopes
+    s += '<line x1="' + X(-2.8) + '" x2="' + X(-0.2) + '" y1="' + Y(0.55) + '" y2="' + Y(0.55 + 2.6) + '" style="stroke: var(--ink-3)" stroke-dasharray="4 4" stroke-width="1"/><text x="' + X(-0.95) + '" y="' + Y(2.6) + '" font-size="11" style="fill: var(--ink-3)">slope 1</text>';
+    for (var i = 0; i < BC.lx.length; i++) {
+      var inW = f && BC.lx[i] >= Math.log10(1 / f.hi) - 1e-9 && BC.lx[i] <= Math.log10(1 / f.lo) + 1e-9;
+      s += '<circle cx="' + X(BC.lx[i]) + '" cy="' + Y(BC.ly[i]) + '" r="' + (inW ? 4.2 : 3.2) + '" style="fill: ' + (inW ? "var(--ink)" : "var(--paper-3)") + '; stroke: var(--ink)" stroke-width="1.2"/>';
+    }
+    s += '</svg>';
+    host.innerHTML = s;
+    if (f) {
+      document.getElementById("bc-d").textContent = f.D.toFixed(2);
+      document.getElementById("bc-r2").textContent = f.r2.toFixed(4);
+      document.getElementById("bc-range").textContent = Math.round(f.lo) + "–" + Math.round(f.hi);
+    }
+  }
+  document.getElementById("bc-win").addEventListener("input", function () { drawBC(); drawRing(); });
+  drawBC(); drawRing();
+
+  /* ---------------- Across the site ---------------- */
+  var ACROSS = [
+    ["foundations", "Why a fractal dimension and a power-law exponent are the same mathematics, and how to fit either one without fooling yourself."],
+    ["life", "Airway and blood-vessel trees; retinal vessel dimension as a cardiovascular risk marker; box-counting practice for tissue images."],
+    ["brain", "Neuron arbors as limited-range fractals with D ≈ 1.4–1.5 over about one decade; scale-free activity in the brain."],
+    ["physics", "Percolation clusters, diffusion-limited aggregation (D ≈ 1.71 in simulations), growing fronts, turbulent interfaces and strange attractors."],
+    ["ecology", "Habitat and coral-reef structure, and the contested Lévy-flight foraging claims."],
+    ["earth", "Coastlines, cloud edges (D ≈ 1.35), river networks, fault roughness and topography."],
+    ["cosmos", "The galaxy distribution and its crossover to uniformity; interstellar turbulence; edges of molecular clouds."],
+    ["networks", "Zipf's law, the scale-free network dispute and long-range correlations in language."],
+    ["economics", "Mandelbrot's heavy-tailed cotton prices and the multifractal models that followed."],
+    ["society", "The fractal dimension of urban boundaries and built-up areas, and why it rises as cities fill in."],
+    ["technology", "Fractal antennas (multiband behaviour established, beating size limits not) and space-filling curves in map indexing."]
+  ];
+  (function () {
+    var host = document.getElementById("across-grid"); if (!host || !window.PL_SITE) return;
+    var byId = {}; window.PL_SITE.sections.forEach(function (s) { byId[s.id] = s; });
+    host.innerHTML = ACROSS.map(function (a) {
+      var s = byId[a[0]]; if (!s) return "";
+      var head = s.status === "live" && s.href ? '<a class="t" href="' + s.href + '">' + s.title + '</a>' : '<span class="t">' + s.title + '<span class="state state--soon">In preparation</span></span>';
+      return '<div class="xsec">' + head + '<p>' + a[1] + '</p></div>';
+    }).join("");
+  })();
+
+  /* ---------------- Facts ---------------- */
+  var FACTS = [
+    ["math", "Every Koch snowflake ever shown on a screen has dimension exactly 1. Only the infinite limit has dimension log 4 / log 3 ≈ 1.26.", "P", "Proved (derived)", "Falconer 2014 †", null],
+    ["math", "Nobody knows the area of the Mandelbrot set. Pixel counts give about 1.50659; the best proof only says it is at most 1.68288.", "N vs RB", "Numerical vs rigorous bound", "Bittner et al. 2017", "https://arxiv.org/pdf/1410.1212"],
+    ["math", "The Apollonian gasket's dimension is known to 128 digits, 1.3056867280…, and the long-quoted 1.305688 was wrong in the sixth decimal.", "CAP", "Computer-assisted proof", "Vytnova & Wormell 2024", "https://arxiv.org/abs/2406.04922"],
+    ["math", "Mandelbrot guessed from pictures that the outer edge of a Brownian path has dimension 4/3. Lawler, Schramm and Werner proved it, and Werner won a Fields Medal.", "P", "Proved", "Lawler, Schramm & Werner 2001", "https://arxiv.org/abs/math/0010165"],
+    ["math", "Every exact 2D percolation exponent was a simple fraction until the backbone turned out to be transcendental: 1.6433331633…", "PP", "Preprint", "Nolin, Qian, Sun & Zhuang", "https://arxiv.org/abs/2309.05050"],
+    ["math", "In three dimensions, any set containing a needle pointing in every direction must have full dimension 3. The 2025 proof is part of Hong Wang's 2026 Fields Medal.", "P-claimed [PP]", "Claimed proof, preprint", "Wang & Zahl 2025", "https://arxiv.org/abs/2502.17655"],
+    ["math", "Roman masons laid Sierpiński-like triangles three to four levels deep into church floors centuries before Sierpiński described his triangle in 1915.", null, "Documented", "Conversano & Tedeschini Lalli 2011", "http://www.formulas.it/formulog/wp-content/uploads/2014/12/sierpinski-aplimat.pdf"],
+    ["math", "Electrons penned into a Sierpiński triangle of carbon monoxide molecules behave “as if they live in 1.58 dimensions”.", null, "Experiment, finite generations", "Kempkes et al. 2019", "https://www.nature.com/articles/s41567-018-0328-0"],
+    ["stat", "A typical published natural fractal spans about 1.3 decades of scale, a magnification of only about 20.", null, "Established (survey; “centred around”, not a published median)", "Avnir et al. 1998", "https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf"],
+    ["stat", "Almost half the papers never showed the plot: of 165 experimental Physical Review fractal papers, only 86 included a log–log plot from which a range could be read.", null, "Verified; 79 of 165 in-house", "Malcai et al. 1997", "https://qserver.usc.edu/wp-content/uploads/2014/03/Scaling.pdf"],
+    ["stat", "“The universe is a fractal” failed its test. The WiggleZ survey excludes a fractal with D₂ below 2.97 above about 80 h⁻¹ Mpc at 99.99% confidence.", "B (analogue)", "Established", "Scrimgeour et al. 2012", "https://arxiv.org/abs/1205.6812"],
+    ["stat", "Cloud edges have the same wiggliness, D ≈ 1.35, from 1 km to 1,000 km. Global weather models reproduce it to within 10%.", "C", "Established; D itself via secondary source", "Lovejoy 1982", "https://api.openalex.org/works/doi:10.1126/science.216.4542.185"],
+    ["stat", "China's measured coastline grows from about 13,800 km to about 21,900 km when the ruler shrinks from 1 km to 100 m.", null, "Verified", "Ma, Liu & Chen 2016", "https://www.ias.ac.in/public/Volumes/jess/125/08/1615-1621.pdf"],
+    ["stat", "Tumour blood vessels branch like a percolation cluster, D ≈ 1.89, while normal vessels measure about 1.70.", "C", "Verified; mouse models", "Baish & Jain 2000", "https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1"],
+    ["stat", "Gold, silica and plastic colloids form the same two cluster shapes, D ≈ 1.8 if every collision sticks and ≈ 2.1 if sticking is rare. Chemistry hardly matters; speed does.", "B", "Verified qualitatively; Lin's digits †", '<a href="https://doi.org/10.1038/339360a0">Lin et al. 1989</a>; <a href="https://www.phys.ksu.edu/personal/sor/publications/2001/light.pdf">Sorensen 2001</a>', null],
+    ["stat", "Of 32 suspected Pollocks found in 2003, the six Taylor analysed were inconsistent with Pollock's work. Harvard's analysis of three of the works later found pigments and paints not available until after his death.", null, "Verified", "NPR; Harvard Crimson 2007", "https://www.thecrimson.com/article/2007/2/22/potentially-pollock-more-than-10-years/"],
+    ["stat", "Whales, wolves, frogs, crickets and songbirds also produce 1/f patterns: 17 species and more than 1,000 recordings.", null, "Verified", "Jermyn et al. 2023", "https://www.nature.com/articles/s41598-023-28444-z"]
+  ];
+  (function () {
+    var host = document.getElementById("fact-list"); if (!host) return;
+    host.innerHTML = FACTS.map(function (f) {
+      var key = f[2] ? (f[0] === "math" ? (f[2].indexOf("[PP]") >= 0 ? "PP" : f[2].split(" ")[0]) : f[2].charAt(0)) : "";
+      var badge = f[2] ? (f[0] === "math" ? '<span class="status" data-s="' + key + '">' + f[2] + '</span>' : '<span class="grade" data-g="' + key + '">' + f[2] + '</span>') : "";
+      var kind = f[0] === "math" ? '<span class="chip chip--math">Mathematical</span>' : '<span class="chip chip--stat">Statistical</span>';
+      var src = f[5] ? '<a href="' + f[5] + '">' + f[4] + '</a>' : f[4];
+      return '<article class="fact" data-kind="' + f[0] + '"><p>' + f[1] + '</p><div class="meta">' + kind + badge + '<span>' + f[3] + '</span><span>· ' + src + '</span></div></article>';
+    }).join("");
+  })();
+})();
+</script>
+
+</body>
+</html>

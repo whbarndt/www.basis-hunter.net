@@ -1,0 +1,1841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report: Fractal neurons and brain morphology · Scale</title>
+<meta name="description" content="Finite windows bound every neural scaling claim">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .report { padding-block: var(--s-7) var(--s-8); }
+  .report .lead-note { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); border-left: 3px solid var(--rule);
+    padding: var(--s-3) var(--s-4); margin-block: var(--s-4) var(--s-6); max-width: 75ch; }
+  .report h1 { font-size: clamp(2rem, 4.4vw, 3rem); max-width: 26ch; }
+  .report h2 { margin-top: var(--s-7); } .report h3 { margin-top: var(--s-5); }
+  .report p, .report li { max-width: 78ch; overflow-wrap: break-word; }
+  .report h1, .report h2, .report h3 { overflow-wrap: break-word; }
+  .report .scroll { overflow-x: auto; margin-block: var(--s-4); }
+  .report table { border-collapse: collapse; font-family: var(--f-ui); font-size: 0.82rem; min-width: 100%; }
+  .report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+  .report th { position: sticky; top: 0; background: var(--paper); }
+  .report a { overflow-wrap: anywhere; }
+  .report .toc { font-family: var(--f-ui); font-size: var(--t-sm); margin-block: var(--s-4); padding-left: 1.6em; }
+  .report .toc a { color: var(--ink-2); }
+  .report code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header" data-section="brain" data-page="Research report"></header>
+<main class="wrap report">
+<p class="eyebrow">Research report</p>
+<h1 id="finite-windows-bound-every-neural-scaling-claim">Finite windows bound every neural scaling claim</h1><p class="lead-note">The research report behind the site's pages, written by Claude, an AI model, from the sources it cites; its reference list is at the end. AI can get things wrong: check the original source before relying on a claim. Corrections are dated in the report's own corrections table.</p><nav aria-label="Contents"><ol class="toc"><li><a href="#neuron-and-glia-dimensions-cluster-by-estimator-and-arbor-size-not-by-cell-type">Neuron and glia dimensions cluster by estimator and arbor size, not by cell type</a></li><li><a href="#wiring-laws-predict-length-delay-and-junctions-not-a-dimension">Wiring laws predict length, delay and junctions, not a dimension</a></li><li><a href="#a-dimension-near-14-is-a-slope-across-the-wire-to-territory-crossover">A dimension near 1.4 is a slope across the wire-to-territory crossover</a></li><li><a href="#richard-taylors-program-runs-five-lines-at-five-levels-of-evidence">Richard Taylor's program runs five lines at five levels of evidence</a></li><li><a href="#brain-allometry-is-curved-and-grade-shifted-the-folding-law-is-the-strongest-universality-claim">Brain allometry is curved and grade-shifted; the folding law is the strongest universality claim</a></li><li><a href="#connectomes-are-heavy-tailed-log-normal-in-strength-and-exponential-in-space">Connectomes are heavy-tailed, log-normal in strength and exponential in space</a></li><li><a href="#on-the-physics-benchmark-ladder-most-neural-scaling-sits-at-rung-c-or-below">On the physics benchmark ladder, most neural scaling sits at rung C or below</a></li><li><a href="#dissertation-scale-opportunities-surfaced-by-the-notes">Dissertation-scale opportunities surfaced by the notes</a></li><li><a href="#corrections-the-researchers-found-and-conflicts-between-the-notes">Corrections the researchers found, and conflicts between the notes</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#verify-before-citing">Verify before citing</a></li></ol></nav>
+<p>As of 2026, <strong>the fractal dimension (D) of neurons and glia is a reproducible, pipeline-specific complexity index measured over about one decade of scale.</strong> It is not a scale-free exponent. Two-dimensional values run from about 1.1 (embryonic Purkinje cells) to 1.86 (adult human Purkinje drawings). Three-dimensional reconstructions give 1.41–1.47: the median for about 100 rat CA1 pyramidal neurons is 1.41, and 453 mouse bipolar cells give 1.47 ± 0.01. The 3D value falls as arbor size grows, so it is not a size-free measure of "complexity". The best-supported laws of arbor form are wiring laws: the Cuntz 2/3 length law across 6,577 cells, Pareto-optimal length-versus-delay trade-offs across 14,145 arbors, and the 2026 surface-minimization account of junctions. None of these predicts a non-trivial dimension. An optimally wired tree looks like a wire (D = 1) below the spacing between its targets and fills space (D = 2 or 3) above it. The researchers therefore infer that <strong>D ≈ 1.4 fitted over one decade is best read as a slope across that crossover.</strong> Richard Taylor's program is strongest where its claims are descriptive and its data are large:</p>
+<ul>
+<li>3D neuron reconstructions;</li>
+<li>about 1,600 model comparators;</li>
+<li>a 14-versus-51 Pollock authentication test;</li>
+<li>multiscale Pollock statistics, which independent machine-learning groups have confirmed.</li>
+</ul>
+<p>The program's constraint and causal claims are still open: fractal optimization of neurons, stress reduction by mid-D images, and fractal electrodes in vivo. Brain-scale laws are curved or grade-shifted. The brain–body relation is significantly concave across 1,504 mammals. The "86 billion" neuron figure rests on four male brains, and its defensible 95% interval is 73–99 × 10⁹. The universal folding law is the strongest universality claim in the field: it has an a priori exponent of 5/4 and a pooled human slope of 1.305 across 3,650 scans, but it has not been tested with phylogenetic controls. Connectomes are heavy-tailed but not demonstrably scale-free. Synaptic strengths are log-normal or mixtures of log-normals, and anatomical wiring decays exponentially with distance. No group has yet applied the full Clauset protocol to FlyWire, MICrONS or H01, which is one of several open problems that fit a fractal-biology dissertation.</p>
+<p><em>How to read this report.</em> This is Neuroscience Part 2A of the roadmap. It uses the evidence levels and checklists of the earlier reports.</p>
+<p>Levels of explanation:</p>
+<ul>
+<li><strong>Descriptive</strong>: D or an exponent summarizes a pattern over a stated window.</li>
+<li><strong>Constraint</strong>: a named constraint forces the value.</li>
+<li><strong>Causal</strong>: an intervention moves the value as a named mechanism predicts.</li>
+</ul>
+<p>Status flags:</p>
+<ul>
+<li><strong>Unflagged</strong> numbers were read on the primary source's page, abstract or full text. Many were read through automated full-text extraction, so check every number against the PDF before it enters a dissertation.</li>
+<li><strong>[unverified]</strong> marks a number or claim the researchers could not re-read, because PubMed, PMC, PNAS, APS and several publishers blocked access; it comes from background knowledge.</li>
+<li><strong>[title only]</strong> means only the bibliographic record was confirmed.</li>
+<li><strong>[secondary]</strong> means the number was read through a review or later paper that quotes it.</li>
+</ul>
+<p>Derivations the researchers made themselves are labelled as inferences. All flagged items are collected in the final table.</p>
+<h2 id="neuron-and-glia-dimensions-cluster-by-estimator-and-arbor-size-not-by-cell-type">Neuron and glia dimensions cluster by estimator and arbor size, not by cell type</h2>
+<h3 id="three-founding-framings-one-of-which-survived">Three founding framings, one of which survived</h3>
+<p>Fractal analysis of single neurons started around 1989–1990 in three parallel groups:</p>
+<ul>
+<li><strong>The NIH group</strong> (Smith, Marks, Lange and colleagues) introduced box-counting and dilation estimators for cultured spinal neurons (<a href="https://www.sciencedirect.com/science/article/abs/pii/0165027089901003">Smith et al. 1989</a>; values [unverified]).</li>
+<li><strong>Montague and Friedlander</strong> reported class-specific D in cat retinal ganglion cells (RGCs) that stayed constant while the dendritic field grew, and read this as an "intrinsic growth strategy" (<a href="https://www.pnas.org/doi/abs/10.1073/pnas.86.18.7223">Montague &amp; Friedlander 1989</a>; content [unverified]).</li>
+<li><strong>Caserta, Stanley and colleagues</strong> reported a mass–radius D near 1.68, close to two-dimensional diffusion-limited aggregation (DLA, about 1.70), and proposed Laplacian growth (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.64.95">Caserta et al. 1990</a>; value [unverified]).</li>
+</ul>
+<p>A published Comment appeared in the same volume year, so the DLA reading was contested almost immediately (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.65.3064">PRL 65:3064</a>; argument [title only]). Panico and Sterling's "Retinal neurons and vessels are not fractal but space-filling" appeared in 1995 (<a href="https://onlinelibrary.wiley.com/doi/10.1002/cne.903610311">Panico &amp; Sterling 1995</a>; argument [unverified]). The morphometric framing, D as a class or complexity descriptor, won in practice.</p>
+<p>The methodological ceiling was set early. Across 192 cat RGCs, seven estimators gave "different but consistent" values. <strong>Binary silhouettes gave higher D than outlines, and outlines higher than skeletons</strong> (<a href="https://www.academia.edu/21002185/Neurons_and_fractals_how_reliable_and_useful_are_calculations_of_fractal_dimensions">Jelinek &amp; Fernández 1998</a>). The authors' own scope statement remains the correct one: comparisons are valid within one method, "even if an exact numeric value of the dimension is not realised."</p>
+<h3 id="the-verified-numbers">The verified numbers</h3>
+<p>The one early paper whose full text the researchers could read is Takeda et al. (1992) on cerebellar Purkinje cells (<a href="https://d.docksci.com/fractal-dimension-of-dendritic-tree-of-cerebellar-purkinje-cell-during-onto-and-_5e7db44a097c4771308b456d.html">Takeda et al. 1992</a>). It is a model of both the field's findings and its limits:</p>
+<ul>
+<li><strong>Mouse development.</strong> D rose from <strong>1.57 ± 0.01 at P7 to 1.77 ± 0.03 at P50</strong>, with n = 4–6 cells per age.</li>
+<li><strong>Human development.</strong> Human cells rose from <strong>1.11 ± 0.07 at 12 weeks of gestation to 1.86 ± 0.03 in adults</strong>. About 97% of adult complexity was reached before birth.</li>
+<li><strong>Plateau.</strong> D saturated while "the overall tree size further increases".</li>
+<li><strong>Window and fit.</strong> The example scaling window was <strong>4.1–20.5 µm, a factor of five and less than one decade</strong>, yet every fit had R² &gt; 0.998. This is Halley's "elephant on log–log axes" in miniature: a high R² over a short window says nothing about power-law behaviour (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>).</li>
+<li><strong>Phylogeny.</strong> The phylogenetic series (lamprey 1.13, shark 1.48, frog 1.45, turtle 1.65, perch 1.74, bird 1.72, human 1.86) rests on one to three cells per species. It is not monotonic, since perch exceeds frog and turtle.</li>
+</ul>
+<p>"D rises with maturation, then plateaus while size keeps growing" also appears in the RGC and cultured-neuron work [unverified there]. It is the most reproducible qualitative finding in the single-cell literature.</p>
+<p>Modern 3D work comes mostly from the Taylor laboratory:</p>
+<ul>
+<li><strong>Smith et al. (2021)</strong> traced about 100 Golgi-Cox-stained CA1 pyramidal neurons from 13–16-month-old rats, giving <strong>105 basal and 113 apical arbors</strong>. Box counting on voxelized models gave <strong>median D = 1.41 (basal) and 1.42 (apical), with natural neurons clustered between 1.33 and 1.51</strong>. Fits covered "at least one order of magnitude", and the window with the highest R² was chosen (<a href="https://www.nature.com/articles/s41598-021-81421-2">Smith et al. 2021</a>).</li>
+<li><strong>Rowland et al. (2023)</strong> analysed the 105 basal arbors (3,354 branches) and separated two quantities: <strong>single-branch D ≈ 1.03 and arbor D ≈ 1.4 over 4–40 µm</strong>. Straightening branches changed arbor D more than making them wander did (<a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland et al. 2023</a>).</li>
+<li><strong>Taylor, Brouse and Rowland (2025)</strong> measured <strong>453 mouse retinal bipolar cells</strong> reconstructed by serial block-face electron microscopy and deposited in NeuroMorpho. Their 3D box-counting D was <strong>1.47 ± 0.01</strong>, measured from branch width (0.25 µm) to one-fifth of the largest arbor extent. D fell with arbor radius: <strong>1.53 below 10 µm, 1.47 at 10–20 µm, 1.44 above 20 µm</strong>. D was inversely related to total dendritic length. It arises from the joint distribution of "weave" angles and fork lengths, not from a power law in fork lengths alone (<a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025</a>).</li>
+</ul>
+<p>This is the largest verified 3D single-type dataset. Its size dependence matters for everything that follows.</p>
+<p>Glia provide the most reproducible disease contrasts:</p>
+<ul>
+<li><strong>Microglia in a rat neuraminidase neuroinflammation model.</strong> About 480 cells were analysed. <strong>Saline-control D was 1.40–1.45 in hippocampus but 1.30–1.35 in septofimbrial nucleus and hypothalamus.</strong> After neuraminidase, D fell significantly (P &lt; 0.001) in all three regions at 2, 4 and 12 h. Lacunarity also fell, from 0.41–0.44 to 0.31–0.37. Convex-hull measures, not D, defined the leading principal components (<a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2017.00235/full">Fernández-Arjona et al. 2017</a>). <strong>The regional baseline difference (≈0.1) is as large as the activation effect</strong>, so microglial D is an activation index only within a region imaged and thresholded the same way.</li>
+<li><strong>Astrocytes in more than 1,000 GFAP-stained human post-mortem cells</strong> (table below). Silhouette D ran from 1.43 (protoplasmic) to 1.50 (activated). Outlines of the same cells gave 0.13–0.15 lower (<a href="https://rjme.ro/RJME/resources/files/500309381390.pdf">Pirici et al. 2009</a>).</li>
+<li><strong>Cultured hippocampal neurons, independent of the Taylor group.</strong> A 2026 <em>Neuroinformatics</em> study reports that the Abl-kinase inhibitor imatinib lowered skeleton FD from about <strong>1.56 ± 0.04 to 1.36 ± 0.05</strong> (n ≈ 111), with FD agreeing with a classical complexity index under bootstrap (<a href="https://link.springer.com/article/10.1007/s12021-026-09802-4">Asir RV A et al. 2026</a>; [partially verified]).</li>
+</ul>
+<h3 id="table-a-neuron-and-glia-d-values">Table (a): neuron and glia D values</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Cell type</th>
+<th>Species</th>
+<th>2D/3D</th>
+<th>Estimator (image)</th>
+<th>D ± spread</th>
+<th>Scaling range</th>
+<th>n</th>
+<th>Reference</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purkinje, P7 → P50 → P100</td>
+<td>Mouse</td>
+<td>2D, planar drawings</td>
+<td>Box count</td>
+<td>1.57 ± 0.01 → 1.77 ± 0.03 → 1.76 ± 0.02</td>
+<td>≈4–20 µm (&lt;1 decade)</td>
+<td>4–6 per age</td>
+<td><a href="https://d.docksci.com/fractal-dimension-of-dendritic-tree-of-cerebellar-purkinje-cell-during-onto-and-_5e7db44a097c4771308b456d.html">Takeda 1992</a></td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Purkinje, 12 wk gestation → adult</td>
+<td>Human</td>
+<td>2D</td>
+<td>Box count</td>
+<td>1.11 ± 0.07 → 1.51 ± 0.03 → 1.80 ± 0.02 (newborn) → 1.86 ± 0.03</td>
+<td>As above</td>
+<td>2–3 per stage</td>
+<td>Takeda 1992</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Purkinje, adult, six non-human vertebrates</td>
+<td>Lamprey to bird</td>
+<td>2D</td>
+<td>Box count</td>
+<td>1.13 to 1.74</td>
+<td>As above</td>
+<td>1–3 per species</td>
+<td>Takeda 1992</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>CA1 pyramidal, basal / apical</td>
+<td>Rat</td>
+<td>3D (confocal, Neurolucida)</td>
+<td>Box count, voxelized</td>
+<td>Median 1.41 / 1.42; range 1.33–1.51</td>
+<td>≥1 decade, max-R² window</td>
+<td>105 / 113 arbors</td>
+<td><a href="https://www.nature.com/articles/s41598-021-81421-2">Smith 2021</a></td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>CA1 basal, branch vs arbor</td>
+<td>Rat</td>
+<td>3D</td>
+<td>Box count, coastline, tortuosity</td>
+<td>Branch ≈1.03; arbor ≈1.4</td>
+<td>4–40 µm (1 decade)</td>
+<td>105 arbors, 3,354 branches</td>
+<td><a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland 2023</a></td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Retinal bipolar</td>
+<td>Mouse, P30</td>
+<td>3D (SBEM)</td>
+<td>Box count</td>
+<td>1.47 ± 0.01; 1.53 / 1.47 / 1.44 by radius bin</td>
+<td>0.25 µm to L_max/5 (≈1.2 decades, inferred)</td>
+<td>453</td>
+<td><a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025</a></td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Cultured hippocampal, control → imatinib</td>
+<td>Rat</td>
+<td>2D skeleton, dense culture</td>
+<td>FD and lacunarity</td>
+<td>≈1.56 ± 0.04 → 1.36 ± 0.05</td>
+<td>Not reported</td>
+<td>≈111</td>
+<td><a href="https://link.springer.com/article/10.1007/s12021-026-09802-4">Asir RV A 2026</a></td>
+<td>Partially verified</td>
+</tr>
+<tr>
+<td>Retinal neurons</td>
+<td>Cat/chick</td>
+<td>2D</td>
+<td>Mass–radius</td>
+<td>≈1.68 ± 0.15 (vs 2D DLA ≈1.70)</td>
+<td>Not reported</td>
+<td>Not reported</td>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.64.95">Caserta 1990</a></td>
+<td>Unverified; contested</td>
+</tr>
+<tr>
+<td>RGC α/β/γ</td>
+<td>Cat</td>
+<td>2D</td>
+<td>Box count / dilation</td>
+<td>Class-dependent; constant in development</td>
+<td>Not reported</td>
+<td>Not reported</td>
+<td><a href="https://www.pnas.org/doi/abs/10.1073/pnas.86.18.7223">Montague &amp; Friedlander 1989</a></td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>RGC, 2D vs 3D on the same cells</td>
+<td>Cat</td>
+<td>2D and 3D</td>
+<td>Several</td>
+<td>Not retrieved</td>
+<td>Not reported</td>
+<td>Not reported</td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/7752679/">Caserta 1995</a></td>
+<td>Title only</td>
+</tr>
+<tr>
+<td>RGC, seven estimators</td>
+<td>Cat</td>
+<td>2D</td>
+<td>Box, dilation, mass–radius, intersections</td>
+<td>Silhouette &gt; outline &gt; skeleton</td>
+<td>Not reported</td>
+<td>192</td>
+<td><a href="https://www.academia.edu/21002185/Neurons_and_fractals_how_reliable_and_useful_are_calculations_of_fractal_dimensions">Jelinek &amp; Fernández 1998</a></td>
+<td>Verified (ordering)</td>
+</tr>
+<tr>
+<td>Microglia, surveillant</td>
+<td>Rat</td>
+<td>2D</td>
+<td>FracLac box count</td>
+<td>1.40–1.45 (hippocampus); 1.30–1.35 (septofimbrial, hypothalamus)</td>
+<td>Not reported</td>
+<td>≈480 total</td>
+<td><a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2017.00235/full">Fernández-Arjona 2017</a></td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Microglia, neuraminidase-activated</td>
+<td>Rat</td>
+<td>2D</td>
+<td>FracLac</td>
+<td>Significant decrease (P &lt; 0.001) at 2, 4, 12 h</td>
+<td>Not reported</td>
+<td>Same</td>
+<td>Fernández-Arjona 2017</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Microglia, ramified (review)</td>
+<td>Various</td>
+<td>2D</td>
+<td>FracLac</td>
+<td>1.40–1.50 (peak ≈1.42)</td>
+<td>Not reported</td>
+<td>Review</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien 2013</a></td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Astrocytes, protoplasmic / fibrous / activated</td>
+<td>Human post-mortem</td>
+<td>2D, 6 µm GFAP</td>
+<td>FracLac silhouette (outline)</td>
+<td>1.43 ± 0.04 (1.29) / 1.46 ± 0.06 (1.34) / 1.50 ± 0.05 (1.35)</td>
+<td>Not reported</td>
+<td>&gt;1,000 total</td>
+<td><a href="https://rjme.ro/RJME/resources/files/500309381390.pdf">Pirici 2009</a></td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Astrocytes, AD frontal cortex</td>
+<td>Human</td>
+<td>2D</td>
+<td>Silhouette / outline</td>
+<td>1.36 ± 0.01 / 1.16 ± 0.02</td>
+<td>Not reported</td>
+<td>Subset</td>
+<td>Pirici 2009</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Astrocytes, hemorrhagic stroke, temporal subcortical</td>
+<td>Human</td>
+<td>2D</td>
+<td>Silhouette</td>
+<td>1.61 ± 0.09</td>
+<td>Not reported</td>
+<td>Subset</td>
+<td>Pirici 2009</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Cultured spinal neurons</td>
+<td>Mouse</td>
+<td>2D border</td>
+<td>Dilation / box count</td>
+<td>≈1.1–1.6, rising with differentiation</td>
+<td>Not reported</td>
+<td>Not reported</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/0165027089901003">Smith 1989</a></td>
+<td>Unverified</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three bands emerge:</p>
+<ul>
+<li>skeletons and outlines, about 1.1–1.35;</li>
+<li>3D whole arbors and 2D glial silhouettes, about 1.3–1.6;</li>
+<li>dense planar Purkinje drawings, about 1.75–1.86.</li>
+</ul>
+<p>These bands reflect the estimator and the arbor's geometry, not a cell-type constant. No verified D values were found for motor neurons, mitral or granule cells, specific interneuron classes, or apical versus basal dendrites analysed separately outside CA1. <strong>No box-counting D has been computed across NeuroMorpho.Org as a whole.</strong> The largest 3D single-type set remains the 453 bipolar cells.</p>
+<h3 id="two-dimensions-three-pitfalls-and-a-size-dependence">Two dimensions, three pitfalls, and a size dependence</h3>
+<p><strong>Projection.</strong> The researchers note a background result, not source-verified this session. By Marstrand's projection theorem, a set in ℝ³ with dimension below 2 keeps its dimension under projection onto almost every plane. In principle, then, a 3D arbor with D ≈ 1.4 should project to 1.4. In practice, finite branch width, overlap and occlusion bias projected values, and dense arbors saturate toward 2. <strong>So 2D and 3D values agree only for sparse, thin arbors analysed as skeletons.</strong> Takeda's near-planar Purkinje cells are the favourable case, and projected pyramidal neurons are not. Most pre-2010 values are 2D projections of camera-lucida or Golgi drawings. They should not be pooled with 3D values of 1.4–1.5.</p>
+<p><strong>Representation, grid and range.</strong> Three method choices each move D by about as much as reported biological effects:</p>
+<ul>
+<li>Silhouette versus outline D differs by 0.13–0.15 in the same astrocytes, and by 0.20 in Alzheimer's frontal cortex (1.36 versus 1.16) (<a href="https://rjme.ro/RJME/resources/files/500309381390.pdf">Pirici et al. 2009</a>).</li>
+<li>Grid orientation changes box-counting D enough that the Belgrade group proposed a rotation-averaged method (<a href="https://pubmed.ncbi.nlm.nih.gov/25936217">Ristanović et al. 2014</a>; magnitude [unverified]).</li>
+<li>On ideal fractals, grid origin biases D by up to −9% and line thickness by +38% on average (<a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato et al. 2000</a>).</li>
+</ul>
+<p>A 2025 review names "sensitivity to imaging quality, dataset resolution, and computational methods" as the source of "significant variability and reproducibility issues" (<a href="https://www.sciencedirect.com/science/article/pii/S2950588725000734">Torres-Rico et al. 2025</a>).</p>
+<p><strong>Two quantities share one name.</strong> Per-branch tortuosity "fractal dimension", as in the L-Measure feature [unverified], sits near 1.0–1.1. Whole-arbor box-counting D sits near 1.4–1.5. Rowland et al.'s 1.03 versus 1.4 shows they are different objects.</p>
+<p><strong>D is not a size-free complexity index.</strong> The bipolar result makes this point sharply. Within one cell type, one reconstruction method and one estimator, <strong>D falls from 1.53 to 1.44 as arbor radius rises, and it falls as total dendritic length rises</strong> (<a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025</a>). "Higher D means more complex" therefore fails across cells of different size. The same fixed branch width is proportionally thicker "ink" in a small arbor, and the window from 0.25 µm to L_max/5 covers different physical scales in different cells. The researchers infer that D sits between pure size measures (length, span) and pure topology (branch count, Strahler order), and is partly redundant with Sholl area and with length normalized by span. <strong>Studies that report D alone cannot show that it adds information.</strong> That requires a multivariate model with length and hull held fixed, and such models are rarely reported.</p>
+<h3 id="disease-signals-differ-in-sign-by-cell-type">Disease signals differ in sign by cell type</h3>
+<ul>
+<li><strong>Microglia.</strong> Activation lowers D through retraction and thickening. This is the most reproducible cellular "D as biomarker" result (<a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2017.00235/full">Fernández-Arjona et al. 2017</a>). A 2025 review describes it as consistent across chronic-stress and 3xTg Alzheimer's models (<a href="https://www.sciencedirect.com/science/article/pii/S2950588725000734">Torres-Rico et al. 2025</a>; primary papers [secondary]).</li>
+<li><strong>Astrocytes.</strong> Reactive and stroke gliosis raises silhouette D, up to 1.61 ± 0.09 in hemorrhagic stroke. Alzheimer's frontal cortex is not elevated, which the authors attribute to more fibrous-type astrocytes (<a href="https://rjme.ro/RJME/resources/files/500309381390.pdf">Pirici et al. 2009</a>).</li>
+<li><strong>Neuronal dendrites.</strong> Direct single-neuron D evidence is thin for Alzheimer's disease, Down syndrome, schizophrenia and epilepsy. These fields use Sholl and spine metrics.</li>
+</ul>
+<p>The same 2025 review quotes "hippocampus control FD ~1.45; severe AD ~1.75". This is a tissue-level optical measure that <em>rises</em> with disease, and it must not be cited as dendritic D. The review also quotes astrocyte values of 2.74–2.84 from another study alongside 2D values without comment (<a href="https://www.sciencedirect.com/science/article/pii/S2950588725000734">Torres-Rico et al. 2025</a>). A committee should distrust any pooled "FD biomarker" claim that does not name the cell type and the kind of dimension: 2D silhouette, outline, 3D arbor, tissue texture or cortical surface.</p>
+<h2 id="wiring-laws-predict-length-delay-and-junctions-not-a-dimension">Wiring laws predict length, delay and junctions, not a dimension</h2>
+<h3 id="from-cajals-economy-to-pareto-fronts">From Cajal's economy to Pareto fronts</h3>
+<p>Cajal's "conservation of space, time and material" became two research programs. The first optimizes <strong>component placement</strong>. Cherniak reported that the <em>C. elegans</em> ganglion layout minimizes total wire among all 11! ≈ 4 × 10⁷ orderings [unverified; no retrievable link]. Chen, Hall and Chklovskii predicted most <em>C. elegans</em> neuron positions from a quadratic wiring cost but found a minority of significant outliers (<a href="https://doi.org/10.1073/pnas.0506806103">Chen et al. 2006</a>; [unverified]). The second optimizes <strong>wire geometry</strong>. Chklovskii, Schikorski and Stevens derived that axons plus dendrites should fill 3/5 of grey matter to minimize conduction delay (<a href="https://doi.org/10.1016/S0896-6273%2802%2900679-7">Chklovskii et al. 2002</a>; [unverified]).</p>
+<p>Strict minimization failed at the whole-network level. Kaiser and Hilgetag found layouts with substantially shorter wiring than the real ones, because long projections shorten processing paths (<a href="https://doi.org/10.1371/journal.pcbi.0020095">Kaiser &amp; Hilgetag 2006</a>; percentages [unverified]). Tracer data give a quantitative version. Re-placing cortical areas by simulated annealing shortens total wiring by <strong>12% in mouse but only 5% in macaque</strong> (<a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002512">Horvát et al. 2016</a>). The field's defensible phrasing is now "economical, near a cost–function Pareto front", not "minimal".</p>
+<p>At the single-arbor scale, the Pareto framing has the largest test to date. Across <strong>14,145 NeuroMorpho arbors, 92.21% lay closer to the length-versus-delay Pareto front than centroid-based control trees</strong> (p &lt; 10⁻³²²). They also beat Barabási–Albert trees (99.99%) and random spanning trees (100%). <strong>Dendrites sat almost on the front (distance ratio ≈ 1.01); axons sat farther (1.13 ± 0.14)</strong>, and plant shoots were Pareto-optimal too (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6532510/">Chandrasekhar &amp; Navlakha 2019</a>). Reconstructed cat V1 axons sit between the minimum spanning tree (MST) and the shortest-path tree, trading material against delay (<a href="https://doi.org/10.1371/journal.pcbi.1000711">Budd et al. 2010</a>; [unverified]).</p>
+<h3 id="the-cuntz-23-law-is-the-best-supported-dendritic-scaling-law">The Cuntz 2/3 law is the best-supported dendritic scaling law</h3>
+<p>Cuntz and colleagues turned the trade-off into a generative rule. Target points are connected by a greedy extended MST that minimizes <strong>total length + bf × path length to the root</strong>. The balancing factor bf sets the weight on conduction delay. Fitted values are about <strong>0.4 for insect dendrites, 0.6 for starburst amacrine cells, 0.85 for dentate granule cells and 0.4–0.7 for cortical pyramidal cells</strong>. The resulting trees reproduce branch-order, path-length and Sholl distributions and electrotonic signatures (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000877">Cuntz et al. 2010</a>).</p>
+<p>The scaling law follows from MST geometry via the Beardwood–Halton–Hammersley theorem: <strong>L = c·V^(1/3)·n^(2/3)</strong> in 3D and L ∝ A^(1/2)·n^(1/2) for planar arbors. Here L is total length, V the spanning volume and n the number of targets or branch points (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3390826">Cuntz, Mathy &amp; Häusser 2012</a>). The evidence:</p>
+<ul>
+<li><strong>Data.</strong> Across <strong>6,577 reconstructions in 142 datasets</strong>, the pooled exponent is <strong>0.70</strong>. The per-dataset exponent is <strong>0.72 ± 0.10</strong> across 74 datasets with at least 10 cells, and the equation's RMSE is 6.4%.</li>
+<li><strong>Theory.</strong> Raising bf from 0 to 0.9 moves the theoretical exponent from <strong>0.66 to 0.72</strong>. So the spread above 2/3 partly encodes cell-type-specific bf rather than noise.</li>
+<li><strong>Direct test.</strong> Forty-seven olfactory periglomerular neurons gave 0.67 at bf = 0.2 with 1.8% RMSE.</li>
+<li><strong>Controls.</strong> Random wiring gives an exponent near 1. The fractal distribution-network model of West, Brown and Enquist predicts 4/3.</li>
+</ul>
+<p>Cuntz and colleagues conclude that dendrites "are functionally distinct from distribution networks". For a fractal-biology dissertation, that sentence is the key point. The best-tested dendritic law is a statement about the length of a space-filling optimal tree, and <strong>it neither needs nor implies a non-trivial fractal dimension</strong> (Part 1B reached the same verdict).</p>
+<p>Developmental work links process to law. In Drosophila sensory neurons, stochastic overgrowth followed by retraction ends near Cuntz-optimal wiring (<a href="https://elifesciences.org/articles/60920">Ferreira Castro et al. 2020</a>; details [unverified]). A "stretch-and-fill" preprint argues that class IV arbors keep optimal wiring while scaling with the growing larva (<a href="https://www.biorxiv.org/content/10.1101/2020.07.07.191064v2">Baltruschat et al. 2020</a>; journal status [unverified]).</p>
+<p>Two related "universal" laws from the Stevens laboratory could not be checked:</p>
+<ul>
+<li>a size-scaled, near-universal arbor density profile (<a href="https://pubmed.ncbi.nlm.nih.gov/20399728/">Snider, Pillai &amp; Stevens 2010, <em>Neuron</em></a>; content [unverified]);</li>
+<li>a power-law fall of branch density with arbor size (<a href="https://pubmed.ncbi.nlm.nih.gov/22169536/">Teeter &amp; Stevens 2011, <em>Curr Biol</em></a>; exponent [unverified]).</li>
+</ul>
+<p>The researchers derived a consistency check between these laws and the 2/3 law. If n ∝ L (a constant density of targets per unit length), the 2/3 law implies L ∝ V, a constant length density. Any fall of branch density with size must then come from n growing sub-linearly. This is a quick test to run on NeuroMorpho.</p>
+<h3 id="diameter-rules-are-compartment-specific-and-junctions-minimize-surface">Diameter rules are compartment-specific, and junctions minimize surface</h3>
+<p>No single diameter rule holds for neurites. Classic branch-point laws take the form d_p^η = Σd_i^η, with η = 3/2 (Rall), 2 (da Vinci) or 3 (Murray).</p>
+<ul>
+<li><strong>Axons.</strong> Minimizing delay at fixed volume predicts η = 3 for myelinated and 2.5 for unmyelinated axons. Sixty-three cat motor-fibre branch points gave <strong>mean η = 2.67 and best fit 2.57</strong>, which rejects Rall's 1.5 for these axons (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC201017">Chklovskii &amp; Stepanyants 2003</a>).</li>
+<li><strong>Drosophila class IV dendrites.</strong> These obey none of the three power laws. <strong>Cross-sectional area scales with the number of tips a branch supports, plus a constant minimum-diameter term</strong>, consistent with microtubule transport supplying growing tips (<a href="https://www.pnas.org/doi/10.1073/pnas.2022395118">Liao, Liang &amp; Howard 2021</a>; abstract read via <a href="https://datadryad.org/dataset/doi:10.5061/dryad.wstqjq2mp">Dryad</a>).</li>
+<li><strong>Tapering.</strong> Optimal current transfer predicts a quadratic taper, r(x) = α(L − x)² + r_L. It matches dentate granule cells and fly HS/VS cells, matches L5 pyramidal cells only moderately, and does not match Purkinje cells (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4856390">Bird &amp; Cuntz 2016</a>).</li>
+</ul>
+<p>Most D studies analyse skeletons, so they ignore these rules. Yet the rules decide whether an arbor is self-similar in mass or only in outline.</p>
+<p>The 2026 result from Meng, Piazza, Both, Barzel and Barabási changes the local picture. Length-minimizing Steiner trees predict planar bifurcations with 120° junctions. Real physical networks violate this systematically (<a href="https://www.nature.com/articles/s41586-025-09784-4">Meng et al. 2026</a>):</p>
+<ul>
+<li>The six network classes studied were human and fly neurons, human vasculature, tropical trees, corals and <em>Arabidopsis</em>.</li>
+<li><strong>About 15% of nodes across network classes are not bifurcations</strong> (trifurcations and higher). In human neurons, bifurcations (degree-3 nodes) make up 79%.</li>
+<li>Orthogonal "sprouts" make up 12.9–52.8% of branchings. <strong>In the human connectome, 3,911 of 4,003 sprouts (about 98%) end in a synapse.</strong></li>
+<li>Real networks are about 25% longer than Steiner predictions.</li>
+</ul>
+<p>The authors explain these features by <strong>minimizing the surface of thick links</strong>, using mathematics from minimal surfaces and string theory. The consequence for fractal analysis is the researchers' inference. Junction geometry lives at the scale of branch width, which is the lower cutoff of every box-counting window. A theory in which thickness shapes junctions predicts that the lower crossover of D is not a nuisance but part of the design.</p>
+<h3 id="space-filling-and-self-avoidance-give-arbors-a-characteristic-spacing">Space-filling and self-avoidance give arbors a characteristic spacing</h3>
+<p>Many sensory arbors cover their territory completely and uniformly. <strong>Self-avoidance</strong> (Dscam1 in flies, clustered protocadherins in vertebrates) and <strong>tiling</strong> between cells of the same type enforce this. Tip-dynamics models reproduce the resulting space-filling class IV arbors: tips switch between growing, shrinking and pausing, and retract on contact (<a href="https://www.science.org/doi/10.1126/sciadv.abn0080">Shree et al. 2022</a>; details [unverified]). So do branching–annihilating random walks (<a href="https://doi.org/10.1016/j.cub.2020.10.054">Palavalli et al. 2021</a>; authorship and venue [unverified]). Both mechanisms produce <strong>a finite branch spacing set by the contact and retraction distance</strong>. That is a characteristic length, which is the opposite of scale invariance. Panico and Sterling made the anatomical version of the argument for retinal neurons and vessels: they look one-dimensional below the inter-branch spacing and fill their territory above it (<a href="https://onlinelibrary.wiley.com/doi/10.1002/cne.903610311">Panico &amp; Sterling 1995</a>; argument [unverified]).</p>
+<h2 id="a-dimension-near-14-is-a-slope-across-the-wire-to-territory-crossover">A dimension near 1.4 is a slope across the wire-to-territory crossover</h2>
+<h3 id="the-researchers-derivation">The researchers' derivation</h3>
+<p>The notes contain one interpretive result that matters more than any single number in this report. <strong>It is the researchers' own inference, not a published derivation, and it should be presented and tested as such.</strong></p>
+<p>Take an optimal tree connecting n targets spread through a volume V, with length L = c·V^(1/3)·n^(2/3). Let s = (V/n)^(1/3) be the mean inter-target spacing. Box counting sees different regimes depending on the box size ε.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Box size ε</th>
+<th>What a box sees</th>
+<th>Box count N(ε)</th>
+<th>Local slope −d log N/d log ε</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ε ≪ branch width w</td>
+<td>Solid tube</td>
+<td>≈ V_tube/ε³</td>
+<td>3</td>
+</tr>
+<tr>
+<td>w ≪ ε ≪ s</td>
+<td>Isolated wires</td>
+<td>≈ L/ε</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>s ≪ ε ≪ arbor size R</td>
+<td>Every box in the territory occupied</td>
+<td>≈ V/ε³ (or A/ε² when planar)</td>
+<td><strong>3 (or 2)</strong></td>
+</tr>
+<tr>
+<td>ε → R</td>
+<td>Whole arbor in a few boxes</td>
+<td>→ 1</td>
+<td>Falls toward 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Setting L/ε = V/ε³ places the wire-to-territory crossover at ε* = √(V/L) = s/√c. This refinement is this report's own arithmetic from the notes' formulas. The crossover sits at the inter-target spacing, up to the Cuntz constant.</p>
+<p>A least-squares slope fitted over one decade that straddles ε* returns a number between 1 and 3 (or 2 in projection). Which number depends on where the window sits relative to w, s and R, not on any scale-free mechanism. <strong>A value near 1.4 is what one expects when the window lies mostly in the wire regime and reaches into the crossover.</strong> On this reading:</p>
+<ul>
+<li><strong>Consistency.</strong> The 2/3 law and D ≈ 1.4 are consistent, and neither implies the other. The 2/3 exponent describes how L scales with n and V <em>across cells</em>; D describes a window <em>within</em> one cell.</li>
+<li><strong>Two crossovers.</strong> D is best reported as an index of branch spacing relative to window and arbor size. It depends on two crossovers: branch width at the bottom and target spacing at the top.</li>
+</ul>
+<p>The researchers add one more inference, which depends on a geometric-probability result they could not verify. For targets on a set of dimension D_t, MST length scales as n^((D_t − 1)/D_t). Uniform 3D targets give 2/3. <strong>The measured Cuntz exponents of 0.72 ± 0.10 lie mostly above 2/3, which would require D_t &gt; 3.</strong> So those exponents reflect conduction-delay weighting (bf &gt; 0), not fractal target distributions. Only exponents below 2/3 could signal fractally clustered synaptic targets. This turns the 2/3 law into a test of whether synapses are fractally distributed, a test no one has run.</p>
+<h3 id="how-the-reading-connects-to-the-taylor-lab-optimum-panicosterling-part-1c-and-the-bipolar-result">How the reading connects to the Taylor-lab optimum, Panico–Sterling, Part 1C and the bipolar result</h3>
+<p><strong>The connectivity–cost optimum.</strong> Smith et al. built about 1,600 "distorted" neurons by scaling weave and fork angles by α = 0.25–2.0 and equalizing branch lengths. They computed:</p>
+<ul>
+<li>connectivity as projected dendritic area including a spine layer;</li>
+<li>building cost as material volume;</li>
+<li>operating cost as membrane area.</li>
+</ul>
+<p>Their conclusion is that above D ≈ 1.4 mass costs show diminishing returns while energy costs rise rapidly (<a href="https://www.nature.com/articles/s41598-021-81421-2">Smith et al. 2021</a>). One note's extraction puts the model's derivative-ratio optimum at <strong>D ≈ 1.26–1.34</strong>, slightly below the measured 1.41. The authors read the gap as evidence that real neurons weight connectivity more heavily than their simple ratios do. The paper also reports that earlier partial-arbor analyses had "under-estimated the neuron scaling exponent slightly (1.38)" (source of the 1.38 [unverified]).</p>
+<p>The crossover reading does not refute this optimum; it can <strong>translate</strong> it. Profile area, material volume and membrane area are all functions of how densely the arbor fills its territory, that is, of n/V, w and bf. If D is mainly an index of spacing relative to the window, then "D is optimized near 1.4" and "branch density is optimized for connectivity against cost" may be one statement in two coordinate systems. The discriminating question is sharper: <strong>does D carry information about the optimum beyond what n/V, bf, branch width and arbor size already carry?</strong></p>
+<p><strong>Panico and Sterling.</strong> Their "space-filling, not fractal" critique is the same crossover argument made from anatomy rather than from optimal-wiring theory (<a href="https://onlinelibrary.wiley.com/doi/10.1002/cne.903610311">Panico &amp; Sterling 1995</a>).</p>
+<p><strong>Part 1C.</strong> Part 1C (Physiological, cellular and molecular scaling) found across noise, heart rate, chromatin and proteins that "what was published as a single scaling exponent is better described as two asymptotic regimes joined at a characteristic scale." Its rule was that the crossover scale is the biologically meaningful parameter. Part 1B (Fractal morphology and its measurement) had already cited the general result that finite branching trees give intermediate box-counting slopes whatever their growth rule (<a href="https://www.mdpi.com/2227-7390/10/5/839">Cheeseman &amp; Vrscay 2022</a>). It also cited the finding that random arrangements fake one to two decades of scaling (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996</a>). Dendrites are the neural instance of that pattern, and their crossover scale is the target spacing.</p>
+<p><strong>The bipolar size dependence.</strong> The crossover reading predicts the bipolar result qualitatively; this is an inference. The window runs from a fixed 0.25 µm to one-fifth of arbor size, so small arbors spend proportionally more of their window near the width crossover, where the local slope is still falling from 3 toward 1. That raises their fitted D. <strong>D falling from 1.53 to 1.44 with arbor radius is what a window fixed at one end in microns and at the other end in arbor units should do</strong> (<a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025</a>). The same geometry explains why D correlates inversely with total length.</p>
+<h3 id="four-tests-that-would-settle-the-reading">Four tests that would settle the reading</h3>
+<p>The researchers found <strong>no paper that computes box-counting D for TREES/MST arbors as bf and n/V vary</strong>. Four studies, all feasible with public data, would decide between "limited-range fractal target" and "crossover index":</p>
+<ol>
+<li><strong>Local slopes against ε/s.</strong> For each real neuron, plot the local slope against ε/s, with s estimated from branch-point density or, in EM volumes, from synapse density. A fractal gives a plateau. A crossover gives a sigmoid that collapses across cells when plotted against ε/s. The collapse measure of Bhattacharjee and Seno, described in the Foundations report, quantifies the collapse.</li>
+<li><strong>A matched MST null.</strong> Generate Cuntz trees with matched n, V, branch width and bf, voxelize them at 4 voxels/µm, and pass them through the identical box-counting and window-selection code. If the null returns 1.4 ± the natural spread, D is explained by the cost function. If real neurons differ systematically, D carries extra structure. Part 1B singled out this "trees, DLA clusters and null trees through one pipeline" comparison as never having been run.</li>
+<li><strong>Predict D from geometry alone.</strong> Predict each bipolar cell's D from (w, s, R) with the crossover model. Test whether the residual correlates with anything functional.</li>
+<li><strong>Extend the window.</strong> EM volumes resolve 0.1 µm branches on arbors hundreds of microns across, a potential three to 3.5 decades. If a plateau appears there, the fractal reading gains ground that one-decade confocal data cannot give it.</li>
+</ol>
+<h2 id="richard-taylors-program-runs-five-lines-at-five-levels-of-evidence">Richard Taylor's program runs five lines at five levels of evidence</h2>
+<p>The University of Oregon program connects neuron morphology, neural interfaces, visual perception, eye movements and abstract art through one variable, D. It also shares one hypothesis across lines: matching electrode geometry to neuronal geometry will improve the interface. The 2024 book chapter on "fractal resonance" asks this directly (<a href="https://link.springer.com/chapter/10.1007/978-3-031-47606-8_44">Springer ch. 44</a>; content [title only]). The lines differ a great deal in data size, independence and explanatory level, so each is assessed separately below. The standard is the one used throughout this roadmap:</p>
+<ul>
+<li>a local-slope window;</li>
+<li>a matched null;</li>
+<li>benchmarking;</li>
+<li>uncertainty from replication;</li>
+<li>a declared level of claim.</li>
+</ul>
+<h3 id="fractal-neurons-strong-data-and-a-constructive-model-the-matched-null-is-still-to-come">Fractal neurons: strong data and a constructive model; the matched null is still to come</h3>
+<p><strong>Strengths.</strong> The data are among the most carefully built in the neuronal-D literature. Smith et al. reconstructed about 100 CA1 neurons in 3D from Golgi-Cox confocal stacks, imaged at 0.4 µm in-plane with 2 µm z-steps and traced in Neurolucida (<a href="https://www.nature.com/articles/s41598-021-81421-2">Smith et al. 2021</a>). The follow-up used <strong>453 EM-reconstructed bipolar cells</strong>, a sample an order of magnitude larger than any earlier single-type 3D study (<a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025</a>). The <strong>roughly 1,600 computationally distorted neurons</strong> are a mechanism-linked comparator that few neuronal-D studies attempt: they vary branch angles systematically and trace how connectivity and cost move with D. The group states its limits openly:</p>
+<ul>
+<li>The window is about one decade.</li>
+<li>The spine-layer width is the model's only input parameter.</li>
+<li>α was capped at 2.0 for physical plausibility.</li>
+<li>Only one cell type was studied.</li>
+<li>"Limited-range fractal" is in the title of the 2023 paper (<a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland et al. 2023</a>).</li>
+</ul>
+<p><strong>Critiques and replies.</strong> The researchers found <strong>no published critique directed specifically at these neuron papers</strong>. The counterpoints in the literature are general ones: Panico and Sterling's space-filling argument, Cuntz's contrast between dendrites and fractal distribution networks, and the Halley and Hamburger demonstrations that one to two decades of apparent scaling arise from random or finite structure. The group's position, stated in the neuron papers and in its Pollock reply (below), is that about one decade is enough for functional optimization and that limited-range fractals are standard practice in physics. That description of practice is accurate. Avnir et al. found that experimental fractal claims in <em>Physical Review</em> journals had scaling ranges centred on about <strong>1.3 decades</strong> (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998</a>).</p>
+<p><strong>Independent work.</strong> Other groups have taken up FD as a morphometric readout. Examples are the 2026 cultured-neuron imatinib study (<a href="https://link.springer.com/article/10.1007/s12021-026-09802-4">Asir RV A et al. 2026</a>) and a 2025 review proposing FD as an early cellular biomarker (<a href="https://www.sciencedirect.com/science/article/pii/S2950588725000734">Torres-Rico et al. 2025</a>). This supports the measurement's usefulness, not the optimization hypothesis. <strong>No independent 3D box-counting replication of CA1 D ≈ 1.41, and no independent test of the optimization claim, was found.</strong></p>
+<p><strong>Status.</strong> Descriptive: well supported, with D ≈ 1.4–1.5 over about one decade in two cell types and 500+ cells. Constraint: supported by modelling with proxy metrics (profile area, volume, surface). Causal: no intervention that changes D and measures connectivity or energy use has been reported.</p>
+<h3 id="fractal-electrodes-simulated-and-in-vitro-gains-independent-electrochemical-support-no-in-vivo-test-yet">Fractal electrodes: simulated and in vitro gains, independent electrochemical support, no in vivo test yet</h3>
+<p><strong>The simulation.</strong> The implant line began with a simulation. A three-iteration H-tree electrode was compared with square and grid electrodes of equal 50 µm² covering area, using passive rod-bipolar models 30 µm above the electrode. The fractal needed <strong>0.32 V rather than 0.90 V to stimulate all nine modelled neurons</strong>. It stayed under the titanium-nitride charge-density limit (0.83 versus 1.01 mC/cm²) and predicted better acuity (<a href="https://www.nature.com/articles/s41598-017-06762-3">Watterson, Montgomery &amp; Taylor 2017</a>). The authors list the limits: a passive neuron model, no fabrication and no tissue.</p>
+<p><strong>In vitro work.</strong> Vertically aligned carbon-nanotube (VACNT) H-trees with D = 1.1, 1.5 and 2.0 and four to six repeating levels were compared with 44 fractal and 38 Euclidean electrodes. <strong>Neurons adhered to the nanotubes, and glial coverage on them was about tenfold lower than in the gaps.</strong> Ninety percent of electrodes "herded" neurons, which motivated a "Goldilocks" range of D ≈ 1.5–2.0 with m ≈ 4–5 (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0265685">Moslehi et al. 2022a</a>). A second study, with 11 fractal and 7 grid electrodes on mouse retinal co-cultures, found the two geometries win on different measures (<a href="https://www.nature.com/articles/s41598-022-21742-y">Moslehi et al. 2022b</a>):</p>
+<ul>
+<li><strong>Fractals gave higher glial coverage of the gaps (p = 0.0002).</strong></li>
+<li><strong>Grids gave the highest neurite density (p = 0.0013 on VACNT).</strong></li>
+</ul>
+<p>The 2024 <em>Bioengineering</em> paper on neuron fractality over nanotube electrodes could not be read (<a href="https://doi.org/10.3390/bioengineering11080823">DOI</a>; [title only]).</p>
+<p><strong>Independent support.</strong> Other groups using different fractal geometries support the general electrical principle:</p>
+<ul>
+<li>Finite-element models of Sierpinski-carpet electrodes, with a preliminary single-subject median-nerve test, needed <strong>22% less input power</strong> for equal activation (<a href="https://www.frontiersin.org/articles/10.3389/fneng.2013.00003/full">Golestanirad et al. 2013</a>).</li>
+<li>Platinum Vicsek fractals, compared with circular and perimeter-matched serpentine electrodes of equal area, gave <strong>57% higher cathodal charge-storage capacity, a charge-injection limit of 510.5 versus 295.1 µC/cm², and up to 47% lower energy use</strong> (<a href="https://www.nature.com/articles/s41598-018-22545-w">Park, Takmakov &amp; Lee 2018</a>). The authors warned of possible faster platinum dissolution and called in vivo validation "essential".</li>
+</ul>
+<p><strong>Status.</strong> Preclinical: simulation plus in vitro cell assembly. <strong>No in vivo implantation of Taylor-design electrodes, and no cell-level stimulation or recording on them, was found.</strong> Here "fractal" means a designed multiscale geometry of roughly one to 1.5 decades, not a statistical scaling claim, so the box-counting checklist does not apply. The relevant control is an electrode matched on area, perimeter and gap statistics, and Park et al.'s serpentine design shows how to build one. The UO press describes a "bionic eye" goal with Lund University collaborators (<a href="https://news.uoregon.edu/content/bio-inspired-technology-could-one-day-lead-bionic-eye">UO News</a>).</p>
+<h3 id="fractal-fluency-robust-preference-trends-small-physiological-samples-one-independent-replication">Fractal fluency: robust preference trends, small physiological samples, one independent replication</h3>
+<p>The perceptual claim has three parts:</p>
+<ul>
+<li>Preference for <strong>statistical</strong> fractals peaks at mid-D, about 1.3–1.5.</li>
+<li>Preference for <strong>exact</strong> fractals rises with D.</li>
+<li>Mid-D viewing is physiologically restorative.</li>
+</ul>
+<p>The table lists the primary studies found, with Taylor's co-authorship stated because the brief asked for it.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Study</th>
+<th>N</th>
+<th>Stimuli</th>
+<th>Main result</th>
+<th>Effect size</th>
+<th>Taylor co-author</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0097849303001547">Spehar et al. 2003</a></td>
+<td>[unverified]</td>
+<td>[unverified]</td>
+<td>Mid-D preference (title: "Universal aesthetic of fractals")</td>
+<td>[unverified]</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00060/full">Taylor et al. 2011 review</a></td>
+<td>220 pooled</td>
+<td>Several studies</td>
+<td>Peak at D = 1.3–1.5 (p &lt; 0.0001)</td>
+<td>Not given</td>
+<td>Yes (review)</td>
+</tr>
+<tr>
+<td><a href="https://www.frontiersin.org/articles/10.3389/fnhum.2016.00213/full">Street et al. 2016</a></td>
+<td>443, four continents</td>
+<td>81 midpoint-displacement fractals, D 1.1–1.9, 2AFC</td>
+<td>Overall peak D = 1.2; men 1.2, women 1.6; choice of complex images 22% in Europe vs 3% in Central Asia</td>
+<td>F(1.467, 777.46) = 35.06</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00350/full">Spehar, Walker &amp; Taylor 2016</a></td>
+<td>310 + 50</td>
+<td>Noise, spectral slopes 0.5–2.5</td>
+<td>Peaked profile in ≈50% / 32%; "smoothies" ≈20% / 31%; "sharpies" ≈20% / 27%; stable within person</td>
+<td>Two factors explain &gt;80% of variance between individuals</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00210/full">Bies et al. 2016</a></td>
+<td>42 + 18</td>
+<td>Exact fractals</td>
+<td>Preference rises with D in 76% of participants</td>
+<td>η² = 0.35 (0.53 for Sierpinski carpets)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="https://www.nature.com/articles/s41599-020-00648-y">Robles et al. 2020</a></td>
+<td>178 (82 adults, 96 children aged 3–10)</td>
+<td>Statistical and exact, D 1.1–1.9</td>
+<td>Statistical peak D = 1.3; exact monotonic; no age difference</td>
+<td>Main effect of D η²p = .02; individual-difference R² = .01</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="https://journals.sagepub.com/doi/10.1068/p5918">Hagerhall et al. 2008</a></td>
+<td>31</td>
+<td>Horizon silhouettes, D 1.14–1.70</td>
+<td>Frontal alpha peaks at D ≈ 1.3</td>
+<td>Quadratic F(1,29) = 6.38, p = .02</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Skin conductance (<a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00060/full">2011 review</a>)</td>
+<td>24</td>
+<td>Images during a stressor</td>
+<td>Smallest stress rise at D = 1.4</td>
+<td>Not given in review</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>NASA-funded skin conductance (<a href="https://www.mdpi.com/2071-1050/13/2/823">Taylor 2021 review</a>)</td>
+<td>Not given</td>
+<td>Not given</td>
+<td>"60% dampening"</td>
+<td>Not given</td>
+<td>Yes (review)</td>
+</tr>
+<tr>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0360132325011758">Ibrahim et al. 2025</a></td>
+<td>Not in abstract</td>
+<td>Immersive VR interiors, D = 1.2, 1.3–1.5, 1.8; Trier Social Stress Test; SCL and HRV</td>
+<td>Best recovery at mid-D; D = 1.8 slowed recovery</td>
+<td>Not in abstract</td>
+<td>No affiliation apparent</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What is robust.</strong> Across at least five samples with N from 42 to 443, in adults and children, statistical fractals show a population-level tendency to peak at intermediate D. People also fall into stable preference types. The group's own later papers frame the finding this way. Street et al. stress "the fragility of universal claims", and Spehar et al. find the peaked profile in only about a third to a half of people.</p>
+<p><strong>What is weaker.</strong></p>
+<ul>
+<li>The effect sizes vary a lot, from η²p = .02 in the developmental study to η² = .35–.53 for exact fractals.</li>
+<li>The physiological evidence rests on primary samples of 24–31 and on figures reported in reviews without n.</li>
+<li>The EEG result is a quadratic trend at p = .02 across four D levels.</li>
+</ul>
+<p><strong>Independence.</strong> The multi-lab preference studies (UNSW, Liverpool John Moores, Oregon Psychology, Lund/SLU) all include Taylor as a co-author. <strong>The only clearly unaffiliated test found, Ibrahim et al. 2025, agrees on mid-D recovery.</strong> No fractal-specific meta-analysis or pre-registered replication of the stress effect was found. A 2015 EEG follow-up exists but was not read (<a href="https://www.semanticscholar.org/paper/Human-physiological-benefits-of-viewing-nature:-EEG-Hagerhall-Laike/98a5174e4fd6e14a871c971c945cd97337eb2cbd">Hagerhall et al. 2015</a>; [title only]).</p>
+<p><strong>Applications.</strong> As context, the 2021 review describes applied designs: Mohawk Group's <strong>"Relaxing Floors"</strong> carpet collection (D ≈ 1.6–1.7, launched 2019), fractal blinds, ceiling tiles, solar-panel electrodes and "Sinai" mirror systems (<a href="https://www.mdpi.com/2071-1050/13/2/823">Taylor 2021</a>; <a href="https://www.mohawkgroup.com/products/soft-surface/collections/running-line-collections/relaxing-floors">Mohawk Group</a>; <a href="https://news.uoregon.edu/content/new-carpeting-will-have-people-walking-fractals">UO News</a>). No independent evaluation of health outcomes from these products was found.</p>
+<p><strong>Status.</strong> The preference trend is descriptive and replicated. The "fractal fluency" explanation, that the visual system is tuned to natural D, is an associative framework whose core causal claim has not been tested directly.</p>
+<h3 id="eye-movement-scaling-d-14-in-six-observers-with-the-window-not-reported">Eye-movement scaling: D ≈ 1.4 in six observers, with the window not reported</h3>
+<p>The 2011 review reports that the gaze trajectories of <strong>six observers</strong> had D ≈ 1.4–1.5 whatever the stimulus D (1.1–1.9), measured by box counting on gaze coordinates (<a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00060/full">Taylor et al. 2011</a>). The 2021 review adds that the result held in participants with and without neurological conditions (<a href="https://www.mdpi.com/2071-1050/13/2/823">Taylor 2021</a>). The primary chapter was not located, and the scaling window was not obtained.</p>
+<p>Gaze paths are bounded by screen size and eye-tracker resolution, so the window is probably short; this is an inference to check. Invariance across stimuli fits intrinsic oculomotor dynamics. It would also fit a box-counting window that captures a bounded random walk's crossover, a hypothesis the researchers raise and that no published critique makes. <strong>The natural test is a null of random walks and Lévy flights constrained to the same screen area and fixation count, analysed through the same pipeline.</strong></p>
+<h3 id="the-pollock-analyses-both-sides-describe-the-same-numbers-and-independent-classifiers-support-the-descriptive-claim">The Pollock analyses: both sides describe the same numbers, and independent classifiers support the descriptive claim</h3>
+<p><strong>The original claim.</strong> Taylor, Micolich and Jonas reported two-regime scaling in Pollock's poured paintings (<a href="https://www.nature.com/articles/20833">Taylor et al. 1999</a>). The group's 2000 <em>Physics World</em> article gives the details (<a href="https://plus.maths.org/content/fractal-expressionism">reprint</a>):</p>
+<ul>
+<li><strong>Drip regime.</strong> About 1 mm to 5 cm, <strong>1.1–1.3 decades</strong>.</li>
+<li><strong>Lévy regime.</strong> About 1 cm to 2.5 m, <strong>about 2 decades</strong>.</li>
+<li><strong>Transition length.</strong> Typically 1–5 cm.</li>
+<li><strong>Career trend.</strong> The drip dimension D_D rose from about 1.0 in 1943 to <strong>1.72 in 1952</strong> (<em>Blue Poles</em>).</li>
+</ul>
+<p>The 2011 review describes the scaling as spanning "2.5 m down to 1 mm". That is about 3.4 decades in total, split across two regimes, and not "four orders of magnitude" as one summary of that review put it. The authentication paper used "Dimensional Interplay Analysis" on <strong>14 Pollocks against 51 non-Pollocks (37 student paintings and 14 of unknown origin)</strong>. It reported 100% success at identifying Pollocks and 100% failure for the non-Pollocks (<a href="https://www.sciencedirect.com/science/article/abs/pii/S016786550600208X">Taylor et al. 2007</a>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Claim or result</th>
+<th>Published response</th>
+<th>Reply</th>
+<th>Assessment against the roadmap standards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scaling range</strong></td>
+<td>Two regimes: drip 1.1–1.3 decades, Lévy ≈2</td>
+<td>"Too small a range to be usefully considered as fractal" (<a href="https://www.nature.com/articles/nature05398">Jones-Smith &amp; Mathur 2006</a>)</td>
+<td>Dismissing limited-range fractals would "eliminate approximately half" of published physical fractal studies; the description is physically sound and useful (<a href="https://www.nature.com/articles/nature05399">Taylor, Micolich &amp; Jonas 2006</a>)</td>
+<td>Both are accurate. The drip regime falls below the two-decade heuristic, the Lévy regime meets it, and the reply correctly describes practice (Avnir: median ≈1.3 decades). The disagreement is over what limited-range scaling can be used <em>for</em></td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>14 vs 51 classified perfectly</td>
+<td>Of seven paintings analysed, two authentic Pollocks (<em>Untitled</em> c. 1950; <em>The Wooden Horse</em>, 1948) failed the criteria, and two works commissioned from drip-technique artists passed "comfortably"; the criteria "provide no information about artistic authenticity" (<a href="https://arxiv.org/abs/0710.4917">Jones-Smith, Mathur &amp; Krauss 2009</a>; <a href="https://link.aps.org/doi/10.1103/PhysRevE.79.046111">PRE</a>)</td>
+<td>The critique is "an extremely simplistic misrepresentation": the method was never a stand-alone authenticator but is useful "when coupled with … provenance, connoisseurship and materials analysis" (<a href="https://arxiv.org/abs/0712.1652">Micolich et al. 2007</a>)</td>
+<td>The 14-vs-51 result is a real out-of-sample test, but a small one. The critics' counter-examples are adversarial nulls. Neither side's sample would satisfy a modern classifier-validation standard</td>
+</tr>
+<tr>
+<td><strong>Method</strong></td>
+<td>Box counting of layers and composite</td>
+<td>Layer and composite cannot all be fractal; the noise parameter depends on magnification; composites behave multifractally at small scales</td>
+<td>The critics' box counting gives D &gt; 2, impossible for a 2D image; the critics' own <em>Wooden Horse</em> analysis shows layer and composite fractality together (<a href="https://arxiv.org/abs/0712.1652">Micolich et al. 2007</a>)</td>
+<td>A technical dispute that only open code and shared images can resolve. Whether the comment was published in <em>PRE</em> is [unverified]</td>
+</tr>
+<tr>
+<td><strong>Counterexample images</strong></td>
+<td>—</td>
+<td>A star-field image produced in minutes met the published criteria (<a href="https://www.sciencedaily.com/releases/2006/12/061204123447.htm">ScienceDaily 2006</a>, press-release characterization)</td>
+<td>The group's analysis found the critics' star patterns "not fractal" (<a href="https://blogs.uoregon.edu/richardtaylor/2017/01/04/the-facts-about-pollocks-fractals/">Taylor blog 2017</a>, self-reported)</td>
+<td>Unresolved in the peer-reviewed record found here</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Independent computational work</strong> supports the <em>descriptive</em> claim that Pollock's poured paintings have distinctive multiscale statistics:</p>
+<ul>
+<li>Shamir's feature-based classifier reached <strong>93% accuracy on 26 Pollocks, with fractal features dominant</strong> (<a href="https://www.inderscienceonline.com/doi/abs/10.1504/IJART.2015.067389">Shamir 2015</a>; fractal dominance [secondary]).</li>
+<li>Shamir's 2024 study separated authentic from fake Pollocks in "∼96% of the cases", with "fractals provid[ing] the strongest differences" (<a href="https://accscience.com/journal/AC/2/2/10.36922/ac.1628">Shamir 2024</a>; dataset size not captured).</li>
+<li>Alvarez-Ramirez and colleagues used 2D detrended fluctuation analysis on about 30 paintings from 1930–55. They found transitions in 1937–38 and 1945–46 and increasing multifractal complexity from 1945 to 1950 (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0960077915003999">Alvarez-Ramirez et al. 2016</a>). This is the main independent support for the career trend.</li>
+<li>A paper whose title argues for features "beyond box counting and fractals" could not be read (<a href="https://www.spiedigitallibrary.org/conference-proceedings-of-spie/7251/1/Multiple-visual-features-for-the-computer-authentication-of-Jackson-Pollocks/10.1117/12.806245.full">Irfan &amp; Stork 2009</a>; [title only]).</li>
+</ul>
+<p>The group's own 2024 ResNet50 study trained on multiscale tiles (10–210 cm) of <strong>189 Pollock and 399 non-Pollock works</strong>. It reached <strong>98.9% accuracy</strong>, and its "Pollock Matching Factor" correlated with a scale-invariance parameter (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0302962">Smith et al. 2024</a>). The holdout set was 14 Pollocks and 23 non-Pollocks, and the authors describe the method as complementary to connoisseurship and materials analysis. Taylor's blog reports two further points (<a href="https://blogs.uoregon.edu/richardtaylor/2017/01/04/the-facts-about-pollocks-fractals/">Taylor blog 2017</a>; self-reported):</p>
+<ul>
+<li>the 2005 analysis of the disputed Matter paintings found "significant deviations";</li>
+<li>materials analysis later dated their pigments to after Pollock's death.</li>
+</ul>
+<p><strong>Status.</strong> The descriptive claim of distinctive multiscale statistics is supported by several independent methods. The career trend has one independent confirmation. Whether the statistics are power laws over a meaningful range, and whether any single fractal criterion can authenticate, remains disputed.</p>
+<h3 id="program-level-summary-and-the-questions-a-committee-would-ask">Program-level summary and the questions a committee would ask</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Strongest evidence</th>
+<th>Level reached</th>
+<th>Independent support</th>
+<th>Open question</th>
+<th>Study that would answer it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fractal neurons</td>
+<td>3D CA1 (≈100 neurons); n = 453 bipolar; ≈1,600 distorted models</td>
+<td>Descriptive: strong. Constraint: modelled</td>
+<td>Uptake of FD as a readout; no replication of 1.41</td>
+<td>Is D ≈ 1.4 special, or what any optimal tree of matched density gives?</td>
+<td>Cuntz-style MST null trees with matched n, V, width and bf, through the identical voxelization and window rule (section above)</td>
+</tr>
+<tr>
+<td>Window</td>
+<td>"At least one decade", max-R² window</td>
+<td>—</td>
+<td>—</td>
+<td>Is there a local-slope plateau?</td>
+<td>Fixed a-priori windows plus local-slope plots; window-sensitivity analysis; EM data to extend to 3 decades</td>
+</tr>
+<tr>
+<td>Model optimum</td>
+<td>1.26–1.34 (one extraction) vs measured 1.41</td>
+<td>Constraint</td>
+<td>None</td>
+<td>Does D add information beyond n/V and bf?</td>
+<td>Refit the connectivity–cost model with n/V, bf and w as explicit covariates; test whether D remains predictive</td>
+</tr>
+<tr>
+<td>Electrodes</td>
+<td>Simulation; in vitro herding; independent electrochemistry</td>
+<td>Preclinical</td>
+<td>Golestanirad 2013; Park 2018</td>
+<td>Do gains survive in tissue, and against matched non-fractal controls?</td>
+<td>Stimulation thresholds on retinal explants and then in vivo, against area-, perimeter- and gap-matched controls</td>
+</tr>
+<tr>
+<td>Fluency: preference</td>
+<td>N up to 443; five samples</td>
+<td>Descriptive, replicated</td>
+<td>Ibrahim 2025 (stress recovery)</td>
+<td>How large and how universal?</td>
+<td>Multi-site, pre-registered 2AFC with a stimulus set fixed in advance and random-effects modelling of preference types</td>
+</tr>
+<tr>
+<td>Fluency: physiology</td>
+<td>EEG n = 31; skin conductance n = 24</td>
+<td>Associative</td>
+<td>Ibrahim 2025</td>
+<td>Is the mid-D stress effect real, and how big?</td>
+<td>Pre-registered replication with power analysis, primary report of the NASA study, effect sizes with confidence intervals</td>
+</tr>
+<tr>
+<td>Eye movements</td>
+<td>6 observers</td>
+<td>Descriptive</td>
+<td>None found</td>
+<td>Is D ≈ 1.4 intrinsic or a boundary artifact?</td>
+<td>Bounded random-walk and Lévy nulls matched on screen area and fixation count; report the window</td>
+</tr>
+<tr>
+<td>Pollock</td>
+<td>14 vs 51; 98.9% ResNet; independent ML at 93–96%</td>
+<td>Descriptive, independently supported</td>
+<td>Shamir 2015, 2024; Alvarez-Ramirez 2016</td>
+<td>Out-of-sample performance on contested works</td>
+<td>Blinded, pre-registered test on works not used in any training, with open code, run by a third party</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="brain-allometry-is-curved-and-grade-shifted-the-folding-law-is-the-strongest-universality-claim">Brain allometry is curved and grade-shifted; the folding law is the strongest universality claim</h2>
+<h3 id="brainbody-scaling-is-concave-not-a-single-power-law">Brain–body scaling is concave, not a single power law</h3>
+<p><strong>The classical baseline.</strong> Brain mass E was fitted as a single power law E = k·P^α of body mass P:</p>
+<ul>
+<li>α ≈ 2/3 (Jerison), rationalized as surface–volume scaling;</li>
+<li>α ≈ 0.75 (Martin), tied to maternal metabolic rate (<a href="https://doi.org/10.1038/293057a0">Martin 1981</a>; value [unverified]).</li>
+</ul>
+<p>Slopes also fall as the taxonomic level of comparison drops, from about 0.7–0.8 among orders to about 0.2–0.4 within species (<a href="https://doi.org/10.1111/j.1558-5646.1979.tb04694.x">Lande 1979</a>; values [unverified]).</p>
+<p><strong>Modern phylogenetic analyses</strong> replace the single line in three ways:</p>
+<ul>
+<li><strong>Static versus evolutionary slopes.</strong> Across <strong>20,213 specimens of 4,587 jawed-vertebrate species</strong>, evolutionary brain–body allometries are "remarkably constant" across classes. Within-species (static) slopes in birds and mammals are "shallower and more variable" than in other vertebrates, which the authors link to extended fetal brain growth (<a href="https://doi.org/10.1038/s41559-018-0632-1">Tsuboi et al. 2018</a>).</li>
+<li><strong>Grade shifts.</strong> An analysis of about 1,400 living and fossil mammals attributes many apparent increases in relative brain size to <strong>decreases in body size</strong>, and places major shifts after the K–Pg extinction and near the Eocene–Oligocene transition (<a href="https://doi.org/10.1126/sciadv.abe2101">Smaers et al. 2021</a>; details [unverified]).</li>
+<li><strong>Curvature.</strong> Across <strong>1,504 mammal species</strong>, the relationship is <strong>log-curvilinear</strong>: the median quadratic coefficient is β = −0.019, with no posterior mass above zero and R² = 0.89. It beat multi-slope linear models with a Bayes factor of 155.85, and it showed "no significant variation in the curvilinear relationship among orders" (<a href="https://doi.org/10.1038/s41559-024-02451-3">Venditti, Baker &amp; Barton 2024</a>). The same analysis puts the human-lineage rate of relative brain-size evolution at 23 times the mammalian background.</li>
+</ul>
+<p>The researchers add their own arithmetic. With β ≈ −0.019, the local slope changes by about −0.04 per decade of body mass, so it drifts by about 0.3 across the eight decades from shrew to whale. That drift is enough to make the old "2/3 versus 3/4" dispute a matter of which range was fitted. Venditti's single curved relation and Smaers's clade-specific shifts are partly in tension, and a committee may probe this.</p>
+<p><strong>The encephalization quotient (EQ)</strong> is a residual from a reference line whose exponent, curvature and taxonomic scope are all contested. It also conflates brain and body evolution. It should be treated as a model-dependent quantity, not a natural constant. On the Physics 4B ladder, brain–body allometry sits with metabolic allometry: an <strong>empirical regression with a drifting local exponent</strong>, not a class exponent.</p>
+<h3 id="neuron-number-rules-are-clade-grades-and-the-86-billion-figure-is-60100-billion">Neuron-number rules are clade grades, and the 86-billion figure is 60–100 billion</h3>
+<p>The isotropic fractionator homogenizes tissue and counts neuronal nuclei (<a href="https://doi.org/10.1523/JNEUROSCI.4526-04.2005">Herculano-Houzel &amp; Lent 2005</a>; [unverified]). It produced clade-specific <strong>cellular scaling rules</strong>, all [unverified]:</p>
+<ul>
+<li><strong>Rodents</strong> (six species): brain mass scales as roughly N^1.5–1.6, so mean neuron size rises with brain size (<a href="https://doi.org/10.1073/pnas.0604911103">Herculano-Houzel et al. 2006</a>).</li>
+<li><strong>Primates:</strong> mass scales roughly linearly with N (<a href="https://doi.org/10.1073/pnas.0611396104">Herculano-Houzel et al. 2007</a>).</li>
+<li><strong>Parrots and corvids:</strong> they pack primate-like numbers of pallial neurons into small brains (<a href="https://doi.org/10.1073/pnas.1517131113">Olkowicz et al. 2016</a>). Neuron-number grade shifts across 242 amniotes are largest in primates, corvids and parrots (<a href="https://doi.org/10.1073/pnas.2121624119">Kverková et al. 2022</a>).</li>
+</ul>
+<p>These rules are cellular grade shifts. They were fitted on species means with modest n and without the phylogenetic models now standard for brain–body data.</p>
+<p>The flagship human number is <strong>86.1 ± 8.1 × 10⁹ neurons (mean ± SD) from n = 4 male brains</strong> (<a href="https://doi.org/10.1002/cne.21974">Azevedo et al. 2009</a>). Goriely's statistical critique (<a href="https://academic.oup.com/brain/article/148/3/689/7909879">Goriely 2024</a>) makes four points:</p>
+<ul>
+<li>With n = 4, the 95% confidence interval for the mean is <strong>73.1–99.0 × 10⁹</strong>.</li>
+<li>The same method applied to five female brains gave <strong>67.3 × 10⁹ (61.5–73.1)</strong>.</li>
+<li>The two intervals do not overlap, and the discrepancy is unexplained.</li>
+<li>The nine individual values span about 62–94 × 10⁹.</li>
+</ul>
+<p>Two replies appeared in <em>Brain</em> in 2025, one titled "Yes, the human brain has around 86 billion neurons" (<a href="https://academic.oup.com/brain/article/148/5/e37/8003626">reply 1</a>; <a href="https://academic.oup.com/brain/article/148/8/e72/8113925">reply 2</a>; arguments [title only]). The critique concerns inference on a mean from small samples, not bias in the fractionator. <strong>The defensible phrasing is "about 60–100 × 10⁹, with about 86 × 10⁹ in the only male sample of four."</strong></p>
+<p>Related claims, all [unverified]:</p>
+<ul>
+<li>Non-neuronal cell density is roughly invariant, so glia/neuron ratios track neuron size rather than intelligence (<a href="https://doi.org/10.3389/fnana.2014.00127">Mota &amp; Herculano-Houzel 2014</a>).</li>
+<li>Cerebellar and cortical neuron numbers covary at roughly 4:1 (<a href="https://doi.org/10.3389/fnana.2010.00012">Herculano-Houzel 2010</a>).</li>
+<li>Brain energy per neuron is roughly constant (<a href="https://doi.org/10.1371/journal.pone.0017514">Herculano-Houzel 2011</a>).</li>
+<li>Axon diameters grow only weakly with brain size, so interhemispheric delays lengthen (<a href="https://doi.org/10.1523/JNEUROSCI.5559-05.2008">Wang et al. 2008</a>; journal believed to be <em>J Neurosci</em>).</li>
+</ul>
+<h3 id="white-matter-scales-super-linearly-with-grey-matter">White matter scales super-linearly with grey matter</h3>
+<ul>
+<li><strong>Measurement.</strong> Across 45 mammals, white-matter volume W scales with grey-matter volume G with exponent <strong>1.28 in neocortex and 1.13 in cerebellum, with non-overlapping 95% confidence intervals</strong> (<a href="https://doi.org/10.1159/000068880">Bush &amp; Allman 2003</a>).</li>
+<li><strong>Wiring derivation.</strong> Zhang and Sejnowski derived "4/3 minus a small correction for the thickness of the cortex" from local cortical uniformity plus compact long-range wiring. The fitted value usually quoted is 1.23 across 59 species (<a href="https://doi.org/10.1073/pnas.090504197">Zhang &amp; Sejnowski 2000</a>; value and n [unverified]).</li>
+<li><strong>Folding derivation.</strong> Mota and colleagues re-derive W/G scaling from the universal folding law instead of wire minimization (<a href="https://doi.org/10.1073/pnas.1716956116">Mota et al. 2019</a>; content [unverified]).</li>
+</ul>
+<p>Two mechanisms therefore predict similar exponents. None of the W–G fits the researchers could check used phylogenetic control, so their confidence intervals are probably too narrow.</p>
+<h3 id="the-universal-folding-law-holds-within-humans-but-its-universality-across-clades-lacks-phylogenetic-control">The universal folding law holds within humans, but its universality across clades lacks phylogenetic control</h3>
+<p>Mota and Herculano-Houzel showed that "the degree of cortical folding scales uniformly across lissencephalic and gyrencephalic species, across individuals, and within individual cortices as a function of the product of cortical surface area and the square root of cortical thickness." The law is <strong>A_t·T^(1/2) = k·A_e^(5/4)</strong>, where A_t is total area, T is thickness and A_e is exposed area. They derived it from minimizing the effective free energy of a self-avoiding surface under axonal tension, and the same model explains crumpled paper balls (<a href="https://doi.org/10.1126/science.aaa9101">Mota &amp; Herculano-Houzel 2015</a>). Some details remain open:</p>
+<ul>
+<li>The number of species is commonly cited as 62, but a later paper says "50+ mammalian hemispheres". The fitted slope with its confidence interval is [unverified].</li>
+<li>A <em>Science</em> Technical Comment and a Response exist (<a href="https://doi.org/10.1126/science.aad0127">comment</a>; <a href="https://doi.org/10.1126/science.aad2346">response</a>; substance [title only]).</li>
+</ul>
+<p><strong>Tests within humans:</strong></p>
+<ul>
+<li>The law holds across age and sex, and Alzheimer's disease shifts the offset rather than the slope (<a href="https://doi.org/10.1073/pnas.1610175113">Wang et al. 2016</a>; n and author list [unverified]).</li>
+<li>It holds across lobes within individual brains (<a href="https://doi.org/10.1038/s42003-019-0421-7">Wang et al. 2019</a>).</li>
+<li>The variables can be re-parameterized into three independent components (<a href="https://doi.org/10.1016/j.neuroimage.2020.117546">Wang et al. 2021</a>): an offset or "tension" term K, a shape term S and a size term I.</li>
+<li>The largest test pooled <strong>3,650 subjects (3,095 controls aged 4–96 and 555 with Alzheimer's disease) from nine public datasets</strong>. It found a pooled self-similarity slope of <strong>α = 1.305 against the theoretical 1.25</strong>. In controls, K declines with age. In Alzheimer's disease it stays "virtually flat" and I is constantly reduced (p &lt; 0.001) (<a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.897226/full">de Moraes et al. 2022</a>).</li>
+<li>A 2024 follow-up links K, S and I to cognitive and cerebrospinal-fluid biomarkers (<a href="https://www.nature.com/articles/s41598-023-50780-3">Sci Rep 2024</a>; effect sizes [unverified]).</li>
+</ul>
+<p>The human slope is about 4% above theory. Without a reported confidence interval, the researchers could not say whether that gap is significant. Candidate explanations are FreeSurfer's definition of the convex hull, site effects, or a genuine small deviation.</p>
+<p>Mechanical models answer a different question. A stiff cortical layer that grows tangentially faster than its core buckles into gyri whose wavelength scales with thickness. A swelling 3D-printed gel brain reproduces primary sulci (<a href="https://doi.org/10.1073/pnas.1406015111">Tallinen et al. 2014</a>; <a href="https://doi.org/10.1038/nphys3632">Tallinen et al. 2016</a>; details [unverified]). The Mota law specifies a scaling constraint and Tallinen specifies how folds form, so the two are complementary.</p>
+<p><strong>For a committee:</strong> the folding law has what most biological scaling claims lack, an exponent derived before the fit and tested within and across species. It lacks two things. <strong>It has no phylogenetic mixed-model test of its claimed freedom from grade shifts.</strong> And within humans it spans less than one decade, whereas across species the span is roughly four to five decades [unverified].</p>
+<h3 id="three-different-cortical-dimensions-should-not-be-compared-as-one-quantity">Three different cortical dimensions should not be compared as one quantity</h3>
+<p>Three numbers near 2.5 circulate in the literature, and they measure different things.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>"Cortical dimension"</th>
+<th>Typical value</th>
+<th>What scales against what</th>
+<th>Where it is measured</th>
+<th>Scale range</th>
+<th>Source and status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cross-species area–volume dimension</strong></td>
+<td>D ≈ 2.7</td>
+<td>Cortical surface area against brain volume across species: A ∝ V^≈0.9 gives D = 3 × 0.9</td>
+<td>Between species</td>
+<td>≈4–5 decades of volume</td>
+<td>Hofman 1991, <em>J Hirnforsch</em> (no retrievable source; [unverified], inferred from the exponent); related A ∝ V^0.9 model in <a href="https://doi.org/10.1159/000121313">Prothero &amp; Sundsten 1984</a> [unverified]</td>
+</tr>
+<tr>
+<td><strong>Folding-law ensemble dimension</strong></td>
+<td>d_f = 2.5</td>
+<td>Thickness-corrected total area against exposed area across brains: A_t·T^½ ∝ A_e^(5/4)</td>
+<td>Between species and between individuals</td>
+<td>≈4–5 decades across species; &lt;1 decade within humans</td>
+<td><a href="https://doi.org/10.1126/science.aaa9101">Mota &amp; Herculano-Houzel 2015</a>; human slope 1.305 in <a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.897226/full">de Moraes 2022</a></td>
+</tr>
+<tr>
+<td><strong>Single-surface MRI FD</strong></td>
+<td>2.2–2.6 (box counting, spherical harmonics); ≈2.80 ± 0.05 (FFT)</td>
+<td>Box count or spectral power against scale for one brain's pial, white or ribbon surface</td>
+<td>Within one brain</td>
+<td>≈1–1.5 decades (e.g., 1–16 mm)</td>
+<td><a href="https://pages.stat.wisc.edu/~mchung/teaching/MIA/reading/fractal.kiselev.NI.2003.pdf">Kiselev et al. 2003</a>; <a href="https://cmadan.com/papers/MadaKens2016NI.pdf">Madan &amp; Kensinger 2016</a>; <a href="https://doi.org/10.1038/s41598-020-73961-w">Marzi et al. 2020</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The researchers reconcile the first two by thickness. Cortical thickness grows with brain size, so a volume-based exponent that folds thickness growth into the surface can exceed the thickness-corrected 2.5 without contradiction. The link between the second and third is weaker. Many MRI studies give a central value near 2.5, which is numerically close to d_f = 2.5, but <strong>the agreement is "consistent in magnitude, not a test"</strong>. Single-surface values depend on the scale window, which Marzi et al. automated, and on which surface is chosen. The closest like-for-like attempt coarse-grains cortical surfaces of 11 primate species and humans and reports one self-similar shape across species near 2.5, with age and Alzheimer's effects concentrated at particular spatial scales (<a href="https://elifesciences.org/articles/92080">Wang et al. 2024, <em>eLife</em></a>; numbers [title only]).</p>
+<p><strong>A comparison between any two rows needs the same variables, the same thickness correction and the same scale window.</strong> No one has published that as a formal test.</p>
+<h3 id="cortical-fd-in-disease-consistent-direction-no-harmonized-effect-sizes">Cortical FD in disease: consistent direction, no harmonized effect sizes</h3>
+<p><strong>Within humans.</strong> Single-surface FD is sensitive to age and reliable:</p>
+<ul>
+<li>Test–retest ICC on the cortical ribbon is 0.77–0.94 (<a href="https://cmadan.com/papers/MadaKens2017BI.pdf">Madan &amp; Kensinger 2017</a>).</li>
+<li>FD was more sensitive to age than cortical thickness or gyrification index (<a href="https://cmadan.com/papers/MadaKens2016NI.pdf">Madan &amp; Kensinger 2016</a>).</li>
+</ul>
+<p><strong>The systematic review.</strong> A review of <strong>30 structural-MRI studies</strong> across neurodegenerative diseases found the following (<a href="https://doi.org/10.1016/j.arr.2022.101651">Ziukelis et al. 2022</a>):</p>
+<ul>
+<li><strong>Direction.</strong> Most studies found lower FD in patients, and 10 of 14 that tested it found FD–severity correlations.</li>
+<li><strong>Diseases.</strong> In mild cognitive impairment, FD distinguished converters from non-converters. Huntington's disease showed FD changes before symptoms despite normal volume. Multiple sclerosis gave mixed results, including some <em>elevated</em> grey-matter FD.</li>
+<li><strong>Specificity.</strong> FD did not separate Alzheimer's disease from frontotemporal dementia well.</li>
+<li><strong>Methods.</strong> Box counting was used in 20 of 30 studies and spherical harmonics in 8. Samples ranged from 11 to 632 subjects, 26 of 30 studies were cross-sectional, and only 9 and 7 adjusted for age and sex respectively. Atrophy can move pial FD either way, and there is no standard pipeline.</li>
+</ul>
+<p><strong>Later work.</strong> In mild cognitive impairment with leukoaraiosis, cortical grey-matter FD outperformed volumes and thickness as a predictor of dementia (<a href="https://doi.org/10.3389/fnhum.2023.1231513">Marzi et al. 2023</a>; AUC [unverified]). A broader systematic review covers clinical and non-clinical samples (<a href="https://doi.org/10.1111/ejn.15631">Meregalli et al. 2022</a>; [title only]).</p>
+<p><strong>Summary.</strong> No pooled effect sizes (Hedges' g) were found. The defensible statement is that cortical FD is a reliable, age-sensitive index whose disease effects replicate in direction but not yet in magnitude.</p>
+<h2 id="connectomes-are-heavy-tailed-log-normal-in-strength-and-exponential-in-space">Connectomes are heavy-tailed, log-normal in strength and exponential in space</h2>
+<h3 id="scale-free-brain-claims-failed-the-modern-standard">"Scale-free brain" claims failed the modern standard</h3>
+<p>The benchmark from the Foundations report is Clauset–Shalizi–Newman:</p>
+<ul>
+<li>maximum-likelihood fitting of the exponent and x_min;</li>
+<li>a bootstrap goodness-of-fit p-value;</li>
+<li>Vuong likelihood-ratio comparisons against log-normal, stretched-exponential and truncated alternatives, over at least two decades.</li>
+</ul>
+<p>By this standard strongly scale-free networks are rare, and log-normals often fit as well or better (<a href="https://doi.org/10.1038/s41467-019-08746-5">Broido &amp; Clauset 2019</a>).</p>
+<p><strong>Voxel fMRI.</strong> The early voxel-level fMRI claims of degree exponent γ ≈ 2 used least-squares fits to log–log histograms, with no maximum likelihood and no alternatives tested (<a href="https://doi.org/10.1103/PhysRevLett.94.018102">Eguíluz et al. 2005</a>; <a href="https://doi.org/10.1016/j.neuroimage.2008.08.010">van den Heuvel et al. 2008</a>; [unverified]).</p>
+<p><strong>Region-level networks.</strong> At the 90-region level, degree distributions are exponentially truncated power laws (<a href="https://doi.org/10.1523/JNEUROSCI.3874-05.2006">Achard et al. 2006</a>; [unverified]). The "scale-free versus truncated" verdict flips with node definition and threshold (<a href="https://doi.org/10.1016/j.neuroimage.2009.12.051">Hayasaka &amp; Laurienti 2010</a>; <a href="https://doi.org/10.1016/j.neuroimage.2009.12.027">Zalesky et al. 2010</a>; [unverified]). A correlation-threshold network inherits much of its degree distribution from BOLD spatial autocorrelation and parcellation. Voxel γ ≈ 2 is therefore best treated as a methodological product.</p>
+<p><strong>A 2025 revisit.</strong> Two diffusion-MRI connectomes of about 8 × 10⁵ nodes and 4.7 × 10⁷ edges gave edge-weight tails with α ≈ 3.0–3.1. <strong>Node strength was not power law</strong>: it was a truncated power law in one connectome and a stretched exponential in the other. The fits used KS-distance minimization without Vuong tests (<a href="https://arxiv.org/html/2407.17220v2">Cirunay et al. 2025</a>).</p>
+<h3 id="the-em-connectomes-large-sparse-spatially-local-and-mostly-not-fitted">The EM connectomes: large, sparse, spatially local, and mostly not fitted</h3>
+<p>The flagship EM connectome papers describe their networks in detail but mostly do not fit tail models:</p>
+<ul>
+<li><strong>FlyWire.</strong> <strong>About 139,000 proofread neurons and about 54.5 million synapses</strong> (<a href="https://doi.org/10.1038/s41586-024-07558-y">Dorkenwald et al. 2024</a>; counts [unverified]). The network analysis kept connections with ≥5 synapses, leaving <strong>127,978 neurons and 2.6 million connections</strong>. It found:</li>
+<li>mean in- and out-degree 20.5;</li>
+<li>a rich club from total degree 37 that vanishes above 92;</li>
+<li>reciprocity 0.138;</li>
+<li>a giant strongly connected component holding 93.3% of neurons;</li>
+<li>small-world coefficient 141.</li>
+</ul>
+<p><strong>"Only 3% of neuron pairs have arbours within 50 μm of each other, but such pairs make 71% of all connections."</strong> No parametric form was fitted to degree or weight distributions (<a href="https://www.nature.com/articles/s41586-024-07968-y">Lin et al. 2024</a>).</p>
+<ul>
+<li><strong>MICrONS.</strong> The mouse visual-cortex volume contains <strong>524 million synapses</strong>. Proofread inhibitory axons carry 99–14,019 output synapses, and no distribution fits were reported (<a href="https://www.nature.com/articles/s41586-025-08790-w">MICrONS Consortium 2025</a>).</li>
+<li><strong>H01.</strong> In the human temporal-cortex fragment, <strong>96.49% of axonal inputs make a single synapse, 2.99% two and 0.35% three</strong>. Rare connections of up to about 50 synapses depart from a stochastic null (P &lt; 10⁻¹⁰). No log-normal or power-law form was fitted (<a href="https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2024/05/09142702/science.adk4858.pdf">Shapson-Coe et al. 2024</a>).</li>
+</ul>
+<p>The H01 numbers fall by about an order of magnitude per added synapse. The researchers read this as a near-geometric bulk of incidental contacts plus a selected strong tail: two mechanisms that one power law would conflate.</p>
+<p><strong>Power-law weight fits come mainly from one group.</strong> Cirunay, Ódor, Papp and Deco report edge-weight tails with α ≈ 3.1–3.5 for the fly hemibrain, FlyWire and larva, and α = 3.7 ± 1.2 for H01. They conjecture a directed-percolation origin that predicts α = 3 (<a href="https://arxiv.org/html/2407.17220v2">Cirunay et al. 2025</a>). Their follow-up weakens the case:</p>
+<ul>
+<li>The male optic lobe gives α ≈ 4.46, with a KS distance of <strong>0.3182 for the power law against 0.3892 for the log-normal</strong>.</li>
+<li>The best-fitting family for MICrONS <strong>changes between releases</strong>: a stretched exponential for v117 and power laws for v343 and v1507.</li>
+<li>Node strength, called log-normal in 2025, is now a "dual power law".</li>
+</ul>
+<p>(<a href="https://www.biorxiv.org/content/10.1101/2025.11.10.687553v2">Cirunay, Papp &amp; Ódor 2025/2026</a>.) <strong>With KS distances of 0.3–0.4, every candidate fits badly, and choosing the smallest KS is not model selection.</strong> The ≥5-synapse threshold also left-censors weights. Incomplete proofreading truncates arbors and thins both tails.</p>
+<p><strong>C. elegans.</strong> For the worm, Varshney et al. wrote that degree tails "can be fit by the power law" and that the gap-junction network is "consistent with ... scale-free". Their degree range is only about 1–25, and the exponents sit inside images (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1001066">Varshney et al. 2011</a>). The single-scale, exponential reading of the worm comes from Amaral et al., who used the older White data (<a href="https://doi.org/10.1073/pnas.200327197">Amaral et al. 2000</a>; [unverified]).</p>
+<h3 id="strength-is-log-normal-and-multiplicative-plasticity-explains-why">Strength is log-normal, and multiplicative plasticity explains why</h3>
+<p>Every well-measured strength-like variable is log-normal or a mixture of log-normals. This is the most robust heavy-tailed feature of connectomes, and it is not a power law:</p>
+<ul>
+<li><strong>Paired recordings.</strong> EPSP amplitudes in rat L5 are log-normal, with bidirectional connections over-represented (<a href="https://doi.org/10.1371/journal.pbio.0030068">Song et al. 2005</a>; [unverified]).</li>
+<li><strong>Spine imaging.</strong> In vivo spine sizes are log-normal, and their fluctuations are <strong>multiplicative</strong>: change is proportional to size (<a href="https://doi.org/10.1523/JNEUROSCI.6130-10.2011">Loewenstein, Kuras &amp; Rumpel 2011</a>; [unverified]).</li>
+<li><strong>Size dynamics.</strong> Synaptic size dynamics follow a Kesten process, x_{t+1} = a_t·x_t + b_t, even without activity (<a href="https://doi.org/10.1371/journal.pcbi.1003846">Statman et al. 2014</a>; [unverified]). The Foundations report explains the consequence: the same Kesten mechanism yields log-normal bodies or power-law tails depending on its parameters, so the distribution alone does not identify the regime.</li>
+<li><strong>EM spine volumes.</strong> In the MICrONS pilot, 1,960 synapses spanned more than two orders of magnitude. <strong>A two-component log-normal mixture beat a single log-normal (p &lt; 10⁻³⁹).</strong> The small state had μ = −1.42 and the large state μ = −0.77 in log₁₀ µm³, with weights 0.77 and 0.23. The binary state was strongly correlated within connected pairs (φ = 0.637) (<a href="https://mcgovern.mit.edu/wp-content/uploads/2025/12/elife-76120-v2.pdf">Dorkenwald et al. 2022</a>).</li>
+<li><strong>Firing rates.</strong> Firing rates are log-normal too (<a href="https://doi.org/10.1038/nrn3687">Buzsáki &amp; Mizuseki 2014</a>; [unverified]).</li>
+</ul>
+<p>A dissertation should report mixture fits, not single-family tail fits.</p>
+<h3 id="anatomical-wiring-follows-an-exponential-distance-rule">Anatomical wiring follows an exponential distance rule</h3>
+<p>Interareal connection probability decays as <strong>p(d) ∝ e^(−λd)</strong>. The decay constant is <strong>λ ≈ 0.19 mm⁻¹ in macaque and 0.77 mm⁻¹ in mouse (95% CI 0.72–0.83)</strong>, and about 4.4 mm⁻¹ for local grey matter in both species. Combined with the interareal distance distribution, this exponential distance rule (EDR) predicts <strong>log-normal interareal weights spanning about five orders of magnitude</strong> and graph densities of about 0.66–0.68 (<a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002512">Horvát et al. 2016</a>). The one-parameter macaque model also reproduces motifs, cliques and core–periphery structure (<a href="https://doi.org/10.1016/j.neuron.2013.07.036">Ercsey-Ravasz et al. 2013</a>; [unverified] detail). An EDR model extends to the Drosophila neuropil projectome (<a href="https://direct.mit.edu/netn/article/9/3/869/128460/The-exponential-distance-rule-based-network-model">Network Neuroscience 2025</a>; [title only]).</p>
+<p><strong>λ scales roughly inversely with brain size, since the macaque-to-mouse ratio is about 4.</strong> The researchers read this as allometry of a single-scale law, not a power law in distance. Power-law decay was generally not tested as an alternative. The functional counterclaim, that weak fMRI ties have power-law lengths with α ≈ 3.1, was not compared with exponential decay (<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2012.00123/full">Gallos, Sigman &amp; Makse 2012</a>). <strong>This is the clearest textbook case in neuroscience of a heavy tail generated by a non-power-law mechanism: an exponential spatial rule plus a distance distribution gives log-normal weights.</strong></p>
+<h3 id="fractal-and-hierarchical-network-organization-is-real-but-short-ranged">Fractal and hierarchical network organization is real but short-ranged</h3>
+<p>Networks show several finite-range scaling relations, all of them measured over narrow ranges:</p>
+<ul>
+<li><strong>Box-covering dimension.</strong> Strong-link fMRI modules have d_B = 1.9 ± 0.1, while weak ties make the whole network small-world (<a href="https://www.pnas.org/doi/10.1073/pnas.1106612109">Gallos, Makse &amp; Sigman 2012</a>).</li>
+<li><strong>Rent's rule.</strong> Human MRI, DSI and <em>C. elegans</em> networks "obey Rent's rule". The dimensionality of their interconnect topology exceeds the 2 or 3 of their embedding space, and they are "cost-efficiently wired [but] did not strictly minimize wiring costs" (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000748">Bassett et al. 2010</a>; exponents need a PDF check).</li>
+<li><strong>Rich clubs.</strong> Rich clubs appear in human DTI (<a href="https://doi.org/10.1523/JNEUROSCI.3539-11.2011">van den Heuvel &amp; Sporns 2011</a>; [unverified]) and in FlyWire.</li>
+<li><strong>Range.</strong> In a 90–1,000-node parcellation, box sizes span only about 1–6 hops, so d_B is a slope over less than a decade. The researchers infer that an EDR-embedded graph automatically shows Rent-like scaling and a finite d_B. <strong>These "fractal" properties should therefore be benchmarked against EDR null graphs before being read as independent design principles.</strong></li>
+<li><strong>Small-worldness.</strong> The small-world index is density-dependent and uninformative in dense interareal graphs (<a href="https://doi.org/10.1007/s00429-015-1035-6">Hilgetag &amp; Goulas 2016</a>; <a href="https://doi.org/10.3389/fnhum.2016.00096">Papo et al. 2016</a>; [unverified]). FlyWire's value of 141 against the worm's 3.21 shows how strongly it grows with N and sparsity.</li>
+</ul>
+<h3 id="table-d-connectome-distributions-fitted-forms-and-rigor">Table (d): connectome distributions, fitted forms and rigor</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Scale and dataset</th>
+<th>Quantity</th>
+<th>Claimed form</th>
+<th>Best-supported form (2026)</th>
+<th>Rigorous test (MLE + GoF + Vuong LR)?</th>
+<th>Key reference</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fMRI voxels</td>
+<td>Degree</td>
+<td>Power law, γ ≈ 2</td>
+<td>Depends on resolution and threshold</td>
+<td>No (log–log least squares)</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.94.018102">Eguíluz 2005</a> [unverified]</td>
+<td>Refuted / artifact-prone</td>
+</tr>
+<tr>
+<td>fMRI, 90 regions</td>
+<td>Degree</td>
+<td>Truncated power law</td>
+<td>Truncated power law or exponential (indistinguishable at N = 90)</td>
+<td>Partial model comparison</td>
+<td><a href="https://doi.org/10.1523/JNEUROSCI.3874-05.2006">Achard 2006</a> [unverified]</td>
+<td>Supported, low power</td>
+</tr>
+<tr>
+<td>DTI, ≈8 × 10⁵ nodes</td>
+<td>Edge weight; node strength</td>
+<td>Power law α ≈ 3.0–3.1; strength truncated or stretched exponential</td>
+<td>Weight tail possibly power law; strength not power law</td>
+<td>KS minimization only</td>
+<td><a href="https://arxiv.org/html/2407.17220v2">Cirunay 2025</a></td>
+<td>Contested</td>
+</tr>
+<tr>
+<td>Tracer, macaque and mouse</td>
+<td>Interareal weight (FLN)</td>
+<td>Log-normal over ≈5 decades</td>
+<td><strong>Log-normal</strong>, derived from the EDR</td>
+<td>Fit plus generative derivation</td>
+<td><a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002512">Horvát 2016</a>; <a href="https://doi.org/10.1093/cercor/bhs270">Markov 2014</a></td>
+<td>Robust</td>
+</tr>
+<tr>
+<td>Tracer</td>
+<td>Connection probability vs distance</td>
+<td>Exponential (EDR)</td>
+<td><strong>Exponential</strong>, λ ≈ 0.19 / 0.77 mm⁻¹</td>
+<td>Out-of-sample graph prediction; power law not tested</td>
+<td><a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002512">Horvát 2016</a>; <a href="https://doi.org/10.1016/j.neuron.2013.07.036">Ercsey-Ravasz 2013</a></td>
+<td>Robust</td>
+</tr>
+<tr>
+<td><em>C. elegans</em></td>
+<td>Degree; synapse multiplicity</td>
+<td>Power-law tails ("consistent with scale-free")</td>
+<td>Heavy-tailed over ≈1–1.5 decades; form undecided</td>
+<td>No</td>
+<td><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1001066">Varshney 2011</a></td>
+<td>Contested, underpowered</td>
+</tr>
+<tr>
+<td>FlyWire (≥5 synapses)</td>
+<td>Degree</td>
+<td>Heavy-tailed with rich club (k 37–92)</td>
+<td>Truncated heavy tail; no form fitted</td>
+<td>Rich club against ER and configuration nulls only</td>
+<td><a href="https://www.nature.com/articles/s41586-024-07968-y">Lin 2024</a></td>
+<td>Robust (qualitative)</td>
+</tr>
+<tr>
+<td>Fly hemibrain, FlyWire, larva, optic lobe</td>
+<td>Synapses per edge</td>
+<td>Power law α ≈ 3.1–3.5 (4.46 in optic lobe)</td>
+<td>Heavy-tailed; power law vs log-normal undecided (KS 0.32 vs 0.39)</td>
+<td>KS, AIC, BIC; <strong>no Vuong LR</strong></td>
+<td><a href="https://arxiv.org/html/2407.17220v2">Cirunay 2025</a>; <a href="https://www.biorxiv.org/content/10.1101/2025.11.10.687553v2">Cirunay 2025/26</a></td>
+<td>Contested; one group</td>
+</tr>
+<tr>
+<td>Fly</td>
+<td>Node strength</td>
+<td>Log-normal (2025) → "dual power law" (2026)</td>
+<td>Undecided</td>
+<td>Same</td>
+<td>Same</td>
+<td>Contested (revised by the authors)</td>
+</tr>
+<tr>
+<td>MICrONS</td>
+<td>Synapses per edge</td>
+<td>Power law (v343, v1507) / stretched exponential (v117)</td>
+<td>Depends on release</td>
+<td>KS, AIC, BIC</td>
+<td><a href="https://www.biorxiv.org/content/10.1101/2025.11.10.687553v2">Cirunay 2025/26</a></td>
+<td>Contested; sensitive to proofreading</td>
+</tr>
+<tr>
+<td>MICrONS</td>
+<td>Output synapses per axon</td>
+<td>None claimed</td>
+<td>Wide range (99–14,019, inhibitory)</td>
+<td>None</td>
+<td><a href="https://www.nature.com/articles/s41586-025-08790-w">MICrONS 2025</a></td>
+<td>Descriptive</td>
+</tr>
+<tr>
+<td>H01</td>
+<td>Synapses per connection</td>
+<td>Rare strong connections are non-random</td>
+<td>Near-geometric bulk plus non-random tail; power law α = 3.7 ± 1.2 (Cirunay)</td>
+<td>Stochastic null (P &lt; 10⁻¹⁰); no LR</td>
+<td><a href="https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2024/05/09142702/science.adk4858.pdf">Shapson-Coe 2024</a></td>
+<td>Robust (qualitative)</td>
+</tr>
+<tr>
+<td>Mouse V1 EM</td>
+<td>Spine-head volume</td>
+<td>Two log-normals</td>
+<td><strong>Log-normal mixture</strong></td>
+<td>Mixture vs single log-normal, p &lt; 10⁻³⁹</td>
+<td><a href="https://mcgovern.mit.edu/wp-content/uploads/2025/12/elife-76120-v2.pdf">Dorkenwald 2022</a></td>
+<td>Robust</td>
+</tr>
+<tr>
+<td>Rat L5, paired recordings</td>
+<td>EPSP amplitude</td>
+<td>Log-normal</td>
+<td>Log-normal</td>
+<td>Distribution fit</td>
+<td><a href="https://doi.org/10.1371/journal.pbio.0030068">Song 2005</a> [unverified]</td>
+<td>Robust, widely replicated</td>
+</tr>
+<tr>
+<td>In vivo spines</td>
+<td>Size dynamics</td>
+<td>Multiplicative → log-normal</td>
+<td>Kesten-type dynamics</td>
+<td>Dynamics model</td>
+<td><a href="https://doi.org/10.1523/JNEUROSCI.6130-10.2011">Loewenstein 2011</a> [unverified]</td>
+<td>Robust mechanism</td>
+</tr>
+<tr>
+<td>fMRI modules</td>
+<td>Box-covering d_B</td>
+<td>Fractal modules</td>
+<td>d_B = 1.9 ± 0.1 over &lt;1 decade</td>
+<td>Box-covering slope</td>
+<td><a href="https://www.pnas.org/doi/10.1073/pnas.1106612109">Gallos 2012</a></td>
+<td>Supported, limited range</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="on-the-physics-benchmark-ladder-most-neural-scaling-sits-at-rung-c-or-below">On the physics benchmark ladder, most neural scaling sits at rung C or below</h2>
+<p>The Physics 4A and 4B reports ranked scaling claims by how many independent kinds of evidence they combine. Range in decades mattered, but it was neither necessary nor sufficient:</p>
+<ul>
+<li>Jamming reaches the second rung with one decade because its exponent is a parameter-free prediction.</li>
+<li>Vycor acoustic emission stays at the third rung with seven decades and one exponent.</li>
+</ul>
+<p>The rungs are:</p>
+<ul>
+<li><strong>A. Precision universality.</strong> Three or more asymptotic decades, several exponents tied by relations, and theory more precise than data. Examples: ⁴He λ over about seven decades; directed percolation in liquid crystals, with 12 exponents and 8 relations (<a href="https://ar5iv.arxiv.org/html/0907.4297">Takeuchi et al. 2009</a>).</li>
+<li><strong>B. Class-level confirmation or a parameter-free prediction matched.</strong> Examples: Barkhausen noise, good-solvent polymers, colloidal aggregates at ±0.05–0.1 over one to two decades <em>with</em> kinetics.</li>
+<li><strong>C. Scaling established, mechanism contested.</strong></li>
+<li><strong>D. Effective or pre-asymptotic exponents.</strong></li>
+<li><strong>E. Non-universal or tunable exponents.</strong></li>
+<li><strong>R. Empirical regressions.</strong></li>
+<li><strong>X. Violated claims.</strong></li>
+</ul>
+<p>Part 1B placed tissue fractal dimensions <strong>below the ladder</strong>, as within-pipeline indices rather than exponents. The neural claims in this report sit as follows.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Neural claim</th>
+<th>Value and window</th>
+<th>What it has</th>
+<th>What it lacks against physics</th>
+<th>Nearest physics analogue</th>
+<th>Rung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D neuron arbor D (CA1, bipolar)</td>
+<td>1.41–1.47; ≈1–1.2 decades</td>
+<td>Large n (≈100 + 453); 3D; model comparator; a control-like variable (arbor size moves D)</td>
+<td>Plateau test; matched null; a value derived before the fit; a second observable</td>
+<td>Aggregate d_f (1–2 decades, but with kinetics and chemistry independence); random-sphere fakes (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger 1996</a>)</td>
+<td><strong>Below ladder</strong> (index); constraint-level modelling</td>
+</tr>
+<tr>
+<td>2D Purkinje D</td>
+<td>1.11–1.86; &lt;1 decade (factor 5)</td>
+<td>Developmental trend</td>
+<td>Everything above; n of 1–6</td>
+<td>—</td>
+<td><strong>Below ladder</strong></td>
+</tr>
+<tr>
+<td>Glial D in activation</td>
+<td>Microglia ↓, astrocytes ↑</td>
+<td>Within-region contrasts, P &lt; 0.001</td>
+<td>Regional baseline as large as the effect</td>
+<td>HRV α1 as an autonomic index (Physics 4B)</td>
+<td><strong>Off-ladder</strong> (biomarker index)</td>
+</tr>
+<tr>
+<td>Cuntz 2/3 length law</td>
+<td>Pooled 0.70; per dataset 0.72 ± 0.10; 6,577 cells</td>
+<td>Exponent derived a priori (BHH theorem); a parameter (bf) that moves the exponent as predicted</td>
+<td>bf is fitted, not independently measured; decades of n and V not stated in the notes</td>
+<td>Parameter-free jamming θ; good-solvent polymer ν</td>
+<td><strong>C, upper edge</strong> (path to B if bf is measured independently)</td>
+</tr>
+<tr>
+<td>Axon branch-point η</td>
+<td>2.57–2.67 vs predicted 2.5–3; 63 branch points</td>
+<td>Theory predicts the value</td>
+<td>Small n; measurement spread ≈0.4 µm</td>
+<td>Hess–Murray rules in vascular trees (Part 1A)</td>
+<td><strong>C</strong></td>
+</tr>
+<tr>
+<td>Surface-minimizing junctions (Meng 2026)</td>
+<td>≈15% non-bifurcations; ≈98% of human sprouts end in synapses</td>
+<td>Second observables (junction degree, sprout angle, synapse at sprout) predicted by one principle across six systems</td>
+<td>Independent replication</td>
+<td>Dendrite selection constant (4B rung B)</td>
+<td><strong>B candidate</strong>, pending replication</td>
+</tr>
+<tr>
+<td>Pollock drip / Lévy D</td>
+<td>1.1–1.3 / ≈2 decades</td>
+<td>Out-of-sample test (14 vs 51); independent classifiers agree on multiscale distinctiveness</td>
+<td>Plateau test; open criteria; larger blinded holdouts</td>
+<td>Not a universality claim; descriptive feature</td>
+<td><strong>Off-ladder descriptor</strong>; below ladder as an exponent</td>
+</tr>
+<tr>
+<td>Gaze-trajectory D</td>
+<td>≈1.4–1.5; window not reported; n = 6</td>
+<td>Stimulus invariance</td>
+<td>Window, null, n</td>
+<td>Bounded random walks</td>
+<td><strong>Below ladder</strong></td>
+</tr>
+<tr>
+<td>Fractal-fluency preference</td>
+<td>Peak at D ≈ 1.3 (statistical)</td>
+<td>N up to 443; replicated trend</td>
+<td>Not a scaling claim; judged by psychophysics standards</td>
+<td>—</td>
+<td><strong>Off-ladder</strong></td>
+</tr>
+<tr>
+<td>Brain–body allometry</td>
+<td>Concave, β = −0.019; ≈8 decades</td>
+<td>1,504 species; Bayesian phylogenetics</td>
+<td>A single exponent does not exist</td>
+<td>Metabolic scaling; tokamak regressions (Physics 4B)</td>
+<td><strong>R with D character</strong></td>
+</tr>
+<tr>
+<td>Cellular scaling rules</td>
+<td>Rodent ≈1.5–1.6; primate ≈1.0 [unverified]</td>
+<td>Clade contrasts</td>
+<td>Phylogenetic control; CIs; n</td>
+<td>—</td>
+<td><strong>R</strong></td>
+</tr>
+<tr>
+<td>W–G matter</td>
+<td>1.23–1.28 vs 4/3 minus a correction</td>
+<td>Exponent derived a priori</td>
+<td>Phylogenetic control; a single mechanism (two derivations compete)</td>
+<td>Effective exponents with corrections</td>
+<td><strong>C–D</strong></td>
+</tr>
+<tr>
+<td>Universal folding law</td>
+<td>5/4 derived; cross-species ≈4–5 decades [unverified]; humans 1.305</td>
+<td>A priori exponent; within-individual, within-species and cross-species tests; crumpled-paper analogue</td>
+<td>Phylogenetic mixed-model test; CI on 1.305 vs 1.25</td>
+<td>Universality across microscopically different systems (fluids → Ising)</td>
+<td><strong>C, upper edge</strong>; the strongest universality candidate in the field</td>
+</tr>
+<tr>
+<td>Cortical MRI FD</td>
+<td>2.2–2.8 by method; ≈1–1.5 decades</td>
+<td>ICC 0.77–0.94; age effects</td>
+<td>Harmonized effect sizes; a like-for-like link to d_f</td>
+<td>HRV α1</td>
+<td><strong>Off-ladder</strong> (index)</td>
+</tr>
+<tr>
+<td>Neuronal avalanches (from Physics 4A)</td>
+<td>τ = 1.6 ± 0.2, α = 1.7 ± 0.2, shape collapse (<a href="https://link.aps.org/accepted/10.1103/PhysRevLett.108.208102">Friedman et al. 2012</a>)</td>
+<td>Three exponents, a relation, a collapse</td>
+<td>Wide errors; exponents depend on state; cutoff set by electrode count</td>
+<td>Barkhausen noise</td>
+<td><strong>C</strong></td>
+</tr>
+<tr>
+<td>EM connectome weights</td>
+<td>α ≈ 3–4.5; KS 0.3–0.4</td>
+<td>Very large n</td>
+<td>LR tests; stable model family across releases</td>
+<td>—</td>
+<td><strong>Below ladder</strong> / contested</td>
+</tr>
+<tr>
+<td>Voxel fMRI "scale-free"</td>
+<td>γ ≈ 2</td>
+<td>—</td>
+<td>Survives no change of node definition</td>
+<td>T-cell Lévy walks, round-grain sandpiles</td>
+<td><strong>X</strong></td>
+</tr>
+<tr>
+<td>Exponential distance rule</td>
+<td>λ 0.19 / 0.77 mm⁻¹</td>
+<td>Generative, out-of-sample graph prediction; λ scales with brain size</td>
+<td>Formal LR test against a power law</td>
+<td>A single-scale law, like a correlation length</td>
+<td><strong>Not a power law</strong>; the strongest connectome regularity</td>
+</tr>
+<tr>
+<td>Log-normal strengths + multiplicative plasticity</td>
+<td>Mixture p &lt; 10⁻³⁹; Kesten dynamics</td>
+<td>The generating dynamics measured directly</td>
+<td>—</td>
+<td>Lesson 7 of Physics 4B: measure the generating distribution</td>
+<td><strong>Not a power law</strong>; mechanism-level</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Neuron D and Pollock scaling fall short for the same reason.</strong> The problem is not that one to 1.3 decades is too few, since jamming succeeds with one. The problem is that neither yet has <strong>a number derived before the fit, a second observable that is not a slope, or a control parameter whose effect was predicted in advance</strong>. The bipolar size dependence is a natural control parameter: the crossover model predicts D(R) quantitatively, and that makes it testable. The folding law comes closest to the physics standard. It predicts 5/4 a priori, it is tested across three levels (lobes, individuals, species), and it has a physical analogue. What keeps it at rung C is the lack of phylogenetic control and of a confidence interval on the human deviation, not the idea itself.</p>
+<h2 id="dissertation-scale-opportunities-surfaced-by-the-notes">Dissertation-scale opportunities surfaced by the notes</h2>
+<p>Each row is an open gap that the notes identified. It can be closed with public data or with the group's existing reconstructions, imaging and electrode-fabrication capability.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Opportunity</th>
+<th>Evidence that it is open</th>
+<th>Design</th>
+<th>Data and tools</th>
+<th>Why it suits the Taylor group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Box-counting D of balancing-factor MST trees as bf and n/V vary</strong></td>
+<td>No paper computes D for TREES/MST arbors (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000877">Cuntz 2010</a>); Part 1B's matched-null gap</td>
+<td>Generate trees over a bf × n/V × width grid; voxelize at 4 voxels/µm; apply the identical window rule; map D(bf, n/V)</td>
+<td>TREES toolbox; existing 3D box-counting code</td>
+<td>It directly tests whether D ≈ 1.4 is special. Either outcome is publishable, and it recasts the connectivity–cost optimum as a density optimum</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Crossover collapse and D(R) prediction</strong></td>
+<td>Bipolar D falls with size (<a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025</a>); no local-slope plots published</td>
+<td>Local slope vs ε/s for 453 bipolar cells and CA1 arbors; collapse measure; predict each cell's D from (w, s, R)</td>
+<td>The group's own data</td>
+<td>It converts a limitation into a quantitative, falsifiable prediction</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Re-fit the 2/3 law on current NeuroMorpho and EM connectomes</strong></td>
+<td>No 2023–2026 re-fit found; the original used 6,577 cells (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3390826">Cuntz 2012</a>)</td>
+<td>Per-type exponents with phylogenetic and dataset random effects; flag exponents below 2/3 as candidate fractal-target signatures</td>
+<td>NeuroMorpho; H01; MICrONS; FlyWire skeletons</td>
+<td>It turns the 2/3 law into a test of fractally distributed synapses</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>A NeuroMorpho-wide D atlas with synthetic benchmarks</strong></td>
+<td>No cross-repository D found; no shared benchmark suite (Part 1B)</td>
+<td>Standard 3D pipeline; synthetic fractals at matched voxel size; report D, window, plateau, n/V</td>
+<td>NeuroMorpho</td>
+<td>It establishes the group's pipeline as the field standard</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Extend the window to three decades with EM arbors</strong></td>
+<td>Every confocal study stops at about one decade</td>
+<td>Box-count EM-reconstructed pyramidal arbors from 0.1 µm to arbor scale, using only cells whose arbors are not cut by the volume edge; look for a plateau</td>
+<td>H01, MICrONS</td>
+<td>This is the decisive test of the limited-range fractal claim</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Full Clauset protocol on FlyWire, MICrONS and H01</strong></td>
+<td>No independent MLE + GoF + Vuong analysis; one group's KS fits change family between releases</td>
+<td>Pre-registered; degree, strength, weights; censoring-aware likelihoods; Voitalov tail-index cross-check</td>
+<td>Public connectomes</td>
+<td>Methods transfer directly from the Foundations report</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Branch-point η and taper at EM resolution</strong></td>
+<td>No large-scale survey; light-microscope diameters are unreliable</td>
+<td>Measure η per compartment; test Rall, Murray, delay and tip-count rules and quadratic taper</td>
+<td>H01, MICrONS</td>
+<td>It links mass self-similarity to skeleton D</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Surface-minimization junctions in the group's data</strong></td>
+<td>Meng et al. 2026 is new; neuronal replication is limited</td>
+<td>Count trifurcations and sprouts in CA1 and bipolar arbors; relate them to D's lower crossover</td>
+<td>Existing reconstructions</td>
+<td>It connects a 2026 Nature principle to the group's datasets</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Box-covering d_B and Rent exponents against EDR null graphs</strong></td>
+<td>No d_B for cellular connectomes; "fractal" network properties may follow from the EDR</td>
+<td>Compute d_B and Rent's p on FlyWire and MICrONS and on distance-matched EDR graphs</td>
+<td>Public connectomes</td>
+<td>It moves fractal network claims from description to constraint</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Like-for-like cortical dimension tests</strong></td>
+<td>The three cortical dimensions have never been compared on the same brains</td>
+<td>On one primate or lifespan dataset, compute area–volume D, folding-law d_f and box-count FD with a common surface and window; run a phylogenetic mixed-model test of the folding law</td>
+<td>Public MRI; comparative collections</td>
+<td>It resolves the "2.5 versus 2.7 versus 2.2–2.8" confusion</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>In vivo and explant tests of fractal electrodes</strong></td>
+<td>No in vivo test of Taylor-design electrodes found</td>
+<td>Stimulation thresholds on retinal explants, then an animal implant, against area-, perimeter- and gap-matched controls</td>
+<td>Existing VACNT fabrication; Lund collaboration</td>
+<td>It is the step that turns the preclinical case into a translational one</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Pre-registered, multi-site replication of fractal-fluency physiology</strong></td>
+<td>Physiological samples of 24–31; one unaffiliated replication</td>
+<td>Registered report; power analysis; skin conductance, HRV and EEG; stimuli fixed in advance; independent site leads</td>
+<td>New data</td>
+<td>It gives the physiology claim the evidential weight the preference work already has</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Out-of-sample Pollock test</strong></td>
+<td>Holdouts of 14 vs 23 and 14 vs 51; the dispute is technical</td>
+<td>Blinded third-party test on works unseen in training, including commissioned imitations; open code</td>
+<td>Museum and authentication-board images</td>
+<td>It settles the authentication question on neutral ground</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>Gaze D with bounded-walk nulls</strong></td>
+<td>n = 6; window unreported</td>
+<td>Report the window; compare with random-walk and Lévy nulls matched on screen and fixation statistics</td>
+<td>Eye-tracking</td>
+<td>A small, clean study that would firm up or reframe a frequently cited result</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="corrections-the-researchers-found-and-conflicts-between-the-notes">Corrections the researchers found, and conflicts between the notes</h2>
+<h3 id="corrections-to-the-brief">Corrections to the brief</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Brief said</th>
+<th>Correct</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The 2026 <em>Neuroinformatics</em> cultured-neuron FD paper is from Taylor's group</td>
+<td>Asir RV A, Karri S, Kabirova M, Firer M, Michaelevski I (2026), <em>Neuroinformatics</em> 24:44; Taylor is not an author (<a href="https://link.springer.com/article/10.1007/s12021-026-09802-4">Springer</a>)</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>The 2018 <em>Sci Rep</em> fractal-microelectrode electrochemistry paper is by Watterson et al.</td>
+<td>Park H, Takmakov P, Lee H (2018) (<a href="https://www.nature.com/articles/s41598-018-22545-w">Sci Rep</a>)</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Fernández-Arjona's microglia model used LPS</td>
+<td>Intracerebroventricular <strong>neuraminidase</strong> (<a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2017.00235/full">Frontiers</a>)</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Wen &amp; Chklovskii 2008 is in <em>PLoS Comput Biol</em></td>
+<td><em>J Neurophysiol</em> 99:2320 (<a href="https://journals.physiology.org/doi/full/10.1152/jn.00280.2007">journal</a>); the 2005 <em>PLoS Comput Biol</em> paper by the same authors concerns grey/white segregation [unverified]</td>
+<td>Venue verified</td>
+</tr>
+<tr>
+<td>Teeter &amp; Stevens 2011 venue</td>
+<td><em>Current Biology</em> 21:2105 (<a href="https://pubmed.ncbi.nlm.nih.gov/22169536/">PubMed</a>)</td>
+<td>Title only</td>
+</tr>
+<tr>
+<td>Snider et al. 2010 venue</td>
+<td><em>Neuron</em> 66:45 (<a href="https://pubmed.ncbi.nlm.nih.gov/20399728/">PubMed</a>)</td>
+<td>Title only</td>
+</tr>
+<tr>
+<td>Varshney et al. 2011 called <em>C. elegans</em> degree distributions exponential</td>
+<td>They reported power-law-fittable tails and a gap-junction network "consistent with ... scale-free"; the exponential reading is Amaral et al. 2000 (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1001066">Varshney 2011</a>)</td>
+<td>Verified quotes</td>
+</tr>
+<tr>
+<td>"Bae et al. 2025" (MICrONS functional wiring)</td>
+<td><strong>Ding et al. 2025</strong>, with Bae as a co-author (<a href="https://www.nature.com/articles/s41586-025-08840-3">Nature</a>)</td>
+<td>Authorship [unverified]</td>
+</tr>
+<tr>
+<td>Wang SS-H 2008 axon scaling is in <em>PNAS</em></td>
+<td>Most likely <em>J Neurosci</em> 28:4047 (<a href="https://doi.org/10.1523/JNEUROSCI.5559-05.2008">DOI</a>)</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Palavalli et al. 2021 is a PRX paper from the Hartmann lab</td>
+<td>Believed to be <em>Curr Biol</em> 31:459, Lecuit/Rupprecht labs (<a href="https://doi.org/10.1016/j.cub.2020.10.054">DOI</a>)</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Wang et al. 2016 folding paper by "Wang, Leitão, Mota"</td>
+<td>Believed to be Wang, Necus, Kaiser, Mota (<a href="https://doi.org/10.1073/pnas.1610175113">PNAS</a>)</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>"Leiwe" tests of the folding law</td>
+<td>No source found under that name</td>
+<td>Unresolved</td>
+</tr>
+<tr>
+<td>Taylor-group title "Neuron arbor geometry is sized to optimize a trade-off between connectivity and cost"</td>
+<td>Not located; possibly a working title or thesis chapter</td>
+<td>Unresolved</td>
+</tr>
+<tr>
+<td>Watterson et al. 2016/2018 papers on electrical properties</td>
+<td>Not confirmed; a <em>Nano Letters</em> transparent fractal-electrode paper may be relevant (<a href="https://pubs.acs.org/doi/abs/10.1021/nl501738b">ACS</a>; authors [unverified])</td>
+<td>Unresolved</td>
+</tr>
+<tr>
+<td>FlyWire "~50 million synapses"</td>
+<td>About 54.5 million (<a href="https://doi.org/10.1038/s41586-024-07558-y">Dorkenwald 2024</a>)</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Pollock scaling spans "four orders of magnitude" (a summary of the 2011 review)</td>
+<td>2.5 m to 1 mm is about 3.4 decades, split across two regimes</td>
+<td>Arithmetic</td>
+</tr>
+<tr>
+<td>Panico &amp; Sterling 1995: "argument [unverified]" (line 35); "Title only" (verify table, line 646)</td>
+<td><strong>Corrected 5 Dec 2026:</strong> abstract read (Europe PMC, doi:10.1002/cne.903610311): arbors and vessels showed "no greater self-similarity than the controls"; "the biological patterns studied here are not fractal"; they show a "fractal dimension" of 2, filling space "down to some cut-off scale". The log–log curvature detail is not in the abstract and stays [unverified]; the "same crossover argument" reading (line 200) is this report's inference</td>
+<td>Abstract read 5 Dec 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="conflicts-between-the-notes-and-with-earlier-reports">Conflicts between the notes and with earlier reports</h3>
+<p><strong>CA1 papers:</strong></p>
+<ul>
+<li><strong>Does Smith et al. 2021 engage Cuntz?</strong> The Taylor-program note says the paper cites Cuntz et al. 2012. The wiring note says it "does not discuss the Cuntz 2/3 law". The likely reconciliation is that it cites Cuntz without engaging the scaling law; check the reference list and discussion.</li>
+<li><strong>Rat counts.</strong> Part 1B attached "33 rats" to Smith et al. 2021, while the Taylor-program note attaches 33 male PVGc rats to Rowland et al. 2023. Both papers draw on the same colony; confirm the count per paper.</li>
+<li><strong>Rowland window.</strong> The 2023 paper's window is given as "4–40 µm, one decade" in the results and as "one to 1.5 orders of magnitude" in its stated limitations.</li>
+<li><strong>Model optimum.</strong> The wiring note's extraction gives a model optimum of <strong>1.26–1.34</strong>. The Taylor-program note gives "diminishing returns above D ≈ 1.4". These may be two descriptions of the same figure; verify before quoting either.</li>
+<li><strong>Human Purkinje D.</strong> Part 1B carried "human Purkinje ≈1.8" as secondary via Smith 2021. It is now verified from Takeda 1992: 1.80 in newborns and 1.86 in adults.</li>
+</ul>
+<p><strong>Other conflicts:</strong></p>
+<ul>
+<li><strong>Caserta 1990.</strong> The value appears as 1.68 ± 0.15 (neuron note, Part 1B) and "≈1.7 versus 1.71" (wiring note). All versions are unverified.</li>
+<li><strong>Pollock authentication date.</strong> It is a "2005 analysis" in Taylor's blog and a 2007 publication in <em>Pattern Recognition Letters</em>.</li>
+<li><strong>Folding-law sample.</strong> "62 species" is common recall; de Moraes 2022 writes "50+ mammalian hemispheres".</li>
+<li><strong>Mouse interareal density.</strong> 0.68 in Horvát 2016 against about 97% in Gămănuţ 2018 (<a href="https://doi.org/10.1016/j.neuron.2017.12.037">Neuron</a>; [unverified]). The difference probably reflects area sets and thresholds.</li>
+<li><strong>Bassett 2010.</strong> An automated extraction gave a topological dimension of 1.8–2.1, which contradicts the verbatim abstract (topological dimension above the Euclidean 2 or 3). Use the abstract and check Table 1.</li>
+<li><strong>Fly node strength.</strong> Cirunay et al. described it as log-normal in 2025 and as a "dual power law" in 2025/26, and the later paper says the earlier fits "should be considered with some criticism".</li>
+<li><strong>The 2025 NeuroMarkers review.</strong> It mixes 2D cellular FD, 3D or surface astrocyte FD (2.74–2.84) and tissue-level FD that rises with disease, without distinguishing them.</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>The notes change how the neural fractal question should be framed. At every scale examined, the robust results are one of two kinds:</p>
+<ul>
+<li><strong>single-scale laws</strong>: the exponential distance rule, log-normal strengths generated by multiplicative dynamics, and a characteristic branch spacing set by self-avoidance;</li>
+<li><strong>exponents derived before they were fitted</strong>: the Cuntz 2/3 law, the 5/4 folding law, and delay-optimal branch-point rules.</li>
+</ul>
+<p>Fitted slopes over one decade (neuron D, voxel degree exponents, box-covering d_B) are the weakest class of evidence, in neuroscience as in physics. For the fractal-neuron program, this suggests a constructive reformulation, not a retreat. If D ≈ 1.4 indexes where a one-decade window sits relative to target spacing, then the connectivity–cost optimum becomes a claim about optimal branch density. The Cuntz framework makes that claim quantitative, and the group's own 453-cell size dependence can test it. That turns a limited-range descriptive number into a falsifiable constraint-level hypothesis, which is the rung the program's modelling already aims at.</p>
+<p>The second implication is practical. The one-decade ceiling on neuronal D was a limit of confocal data, not of neurons. EM volumes released in 2024–2025 resolve 0.1 µm branches across arbors hundreds of microns wide, so the plateau test that has been impossible since 1989 can now be run. The same volumes allow the first full Clauset audit of connectome tails. A dissertation that runs the MST null, the ε/s collapse and the EM-window test would answer the committee's first three questions about fractal neurons with data rather than argument. The folding law, meanwhile, needs only a phylogenetic mixed model and a confidence interval on the human slope to become the neural sciences' strongest candidate for rung B, a result that is worth someone's thesis.</p>
+<h2 id="verify-before-citing">Verify before citing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where used</th>
+<th>Flag</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caserta et al. 1990 D ≈ 1.68 ± 0.15; cell source</td>
+<td>Neuron history, Table (a)</td>
+<td>Unverified</td>
+<td>PRL 64:95 PDF; the PRL 65:3064 Comment's authors and argument</td>
+</tr>
+<tr>
+<td>Montague &amp; Friedlander 1989/1991 class-specific D, constant in development</td>
+<td>Table (a)</td>
+<td>Unverified</td>
+<td>PNAS 86:7223; J Neurosci 11:1440</td>
+</tr>
+<tr>
+<td>Smith et al. 1989 cultured-neuron D ≈ 1.1–1.6</td>
+<td>Table (a)</td>
+<td>Unverified</td>
+<td>J Neurosci Methods 27:173</td>
+</tr>
+<tr>
+<td>Caserta et al. 1995 2D vs 3D result</td>
+<td>Table (a)</td>
+<td>Title only</td>
+<td>J Neurosci Methods 56:133</td>
+</tr>
+<tr>
+<td>Panico &amp; Sterling 1995 argument and log–log curvature</td>
+<td>Wiring, crossover</td>
+<td>Title only</td>
+<td>J Comp Neurol 361:479</td>
+</tr>
+<tr>
+<td>Asir RV A et al. 2026 FD 1.56 → 1.36, n ≈ 111</td>
+<td>Table (a), Taylor section</td>
+<td>Partially verified</td>
+<td>Neuroinformatics 24:44 PDF</td>
+</tr>
+<tr>
+<td>Smith 2021 model optimum 1.26–1.34 and "1.38" prior estimate</td>
+<td>Crossover, committee table</td>
+<td>Single extraction</td>
+<td>Sci Rep 11:2332 results and discussion</td>
+</tr>
+<tr>
+<td>Smith 2021 engagement with Cuntz 2012</td>
+<td>Conflicts</td>
+<td>Conflicting notes</td>
+<td>Reference list and discussion</td>
+</tr>
+<tr>
+<td>Bipolar window ≈1.2 decades</td>
+<td>Table (a)</td>
+<td>Researchers' arithmetic</td>
+<td>Fractal Fract 9:9 methods</td>
+</tr>
+<tr>
+<td>Marstrand projection argument for arbors</td>
+<td>2D vs 3D</td>
+<td>Background</td>
+<td>Mattila's projection theorems; Caserta 1995 data</td>
+</tr>
+<tr>
+<td>L-Measure per-branch "Fractal_Dim" ≈1.0–1.1</td>
+<td>Pitfalls</td>
+<td>Unverified</td>
+<td>Scorcioni et al. 2008 Nat Protoc</td>
+</tr>
+<tr>
+<td>Ristanović 2014 orientation effect size</td>
+<td>Pitfalls</td>
+<td>Title only</td>
+<td>Theor Biol Forum</td>
+</tr>
+<tr>
+<td>MST length ∝ n^((D_t−1)/D_t) for fractal targets</td>
+<td>Crossover inference</td>
+<td>Unverified theorem</td>
+<td>Geometric-probability literature</td>
+</tr>
+<tr>
+<td>ε* = s/√c crossover location</td>
+<td>Crossover derivation</td>
+<td>This report's arithmetic</td>
+<td>Numerical check on TREES trees</td>
+</tr>
+<tr>
+<td>Snider 2010 universal density; Teeter &amp; Stevens 2011 exponent</td>
+<td>Wiring laws</td>
+<td>Title only</td>
+<td>Neuron 66:45; Curr Biol 21:2105</td>
+</tr>
+<tr>
+<td>Wen et al. 2009; Stepanyants 2002 filling fraction; Chklovskii 2002 3/5</td>
+<td>Wiring laws</td>
+<td>Unverified</td>
+<td>PNAS 106:12536; Neuron 34:275; Neuron 34:341</td>
+</tr>
+<tr>
+<td>Kaiser &amp; Hilgetag 2006 percentage reductions</td>
+<td>Wiring laws</td>
+<td>Unverified</td>
+<td>PLoS Comput Biol 2:e95</td>
+</tr>
+<tr>
+<td>Cherniak 11! ganglion result</td>
+<td>Wiring laws</td>
+<td>Unverified, no link</td>
+<td>J Neurosci 14:2418</td>
+</tr>
+<tr>
+<td>Budd 2010, Ferreira Castro 2020, Shree 2022, Palavalli 2021 details</td>
+<td>Wiring laws</td>
+<td>Unverified</td>
+<td>Primary PDFs</td>
+</tr>
+<tr>
+<td>Moslehi 2022a species (rat)</td>
+<td>Electrodes</td>
+<td>Verify</td>
+<td>PLoS ONE 17:e0265685 methods</td>
+</tr>
+<tr>
+<td><em>Bioengineering</em> 2024 CNT-neuron fractality</td>
+<td>Electrodes</td>
+<td>Title only</td>
+<td>Bioengineering 11:823</td>
+</tr>
+<tr>
+<td>Spehar 2003 N and stimuli</td>
+<td>Fluency table</td>
+<td>Unverified</td>
+<td>Computers &amp; Graphics 27:813</td>
+</tr>
+<tr>
+<td>Skin-conductance n = 24; NASA "60%"</td>
+<td>Fluency table</td>
+<td>Secondary (reviews)</td>
+<td>Primary reports; Taylor 2006 <em>Leonardo</em></td>
+</tr>
+<tr>
+<td>Hagerhall 2015 EEG follow-up</td>
+<td>Fluency</td>
+<td>Title only</td>
+<td>Journal, n and results</td>
+</tr>
+<tr>
+<td>Ibrahim et al. 2025 n</td>
+<td>Fluency</td>
+<td>Not in abstract</td>
+<td>Building and Environment 286:113705</td>
+</tr>
+<tr>
+<td>Gaze D, six observers; scaling window</td>
+<td>Eye movements</td>
+<td>Secondary (review)</td>
+<td>Fairbanks &amp; Taylor 2011 chapter</td>
+</tr>
+<tr>
+<td>Shamir 2015 "fractal features dominant"; Shamir 2024 dataset</td>
+<td>Pollock</td>
+<td>Secondary / incomplete</td>
+<td>IJART 8:1; Arts &amp; Communication 2(2)</td>
+</tr>
+<tr>
+<td>Micolich et al. comment published in PRE?</td>
+<td>Pollock</td>
+<td>Unverified</td>
+<td>PRE record</td>
+</tr>
+<tr>
+<td>Taylor blog: Matter paintings, materials dating</td>
+<td>Pollock</td>
+<td>Self-reported</td>
+<td>Harvard Straus Center report</td>
+</tr>
+<tr>
+<td>Martin 1981 exponent; taxon-level slopes</td>
+<td>Allometry</td>
+<td>Unverified</td>
+<td>Nature 293:57; Lande 1979</td>
+</tr>
+<tr>
+<td>Smaers 2021 fossil count and method</td>
+<td>Allometry</td>
+<td>Unverified</td>
+<td>Sci Adv 7:eabe2101</td>
+</tr>
+<tr>
+<td>Cellular scaling exponents (rodent, primate, birds)</td>
+<td>Neuron number</td>
+<td>Unverified</td>
+<td>PNAS 2006, 2007, 2016; Kverková 2022</td>
+</tr>
+<tr>
+<td>Azevedo 2009 cortical/cerebellar split, non-neuronal count</td>
+<td>Neuron number</td>
+<td>Unverified</td>
+<td>J Comp Neurol 513:532</td>
+</tr>
+<tr>
+<td><em>Brain</em> 2025 replies to Goriely</td>
+<td>Neuron number</td>
+<td>Title only</td>
+<td>Brain 148:e37, e72</td>
+</tr>
+<tr>
+<td>Zhang &amp; Sejnowski 1.23 ± 0.01, 59 species</td>
+<td>W–G</td>
+<td>Unverified</td>
+<td>PNAS 97:5621</td>
+</tr>
+<tr>
+<td>Mota 2019 W/G derivation</td>
+<td>W–G</td>
+<td>Unverified</td>
+<td>PNAS 116:15253</td>
+</tr>
+<tr>
+<td>Mota &amp; Herculano-Houzel 2015 species n and slope CI</td>
+<td>Folding law</td>
+<td>Unverified</td>
+<td>Science supplementary tables</td>
+</tr>
+<tr>
+<td>Science technical comment substance</td>
+<td>Folding law</td>
+<td>Title only</td>
+<td>Science aad0127 / aad2346</td>
+</tr>
+<tr>
+<td>Wang 2016 N and authors</td>
+<td>Folding law</td>
+<td>Unverified</td>
+<td>PNAS 113:12820</td>
+</tr>
+<tr>
+<td>de Moraes 2022 CI on α = 1.305</td>
+<td>Folding law</td>
+<td>Not reported in notes</td>
+<td>Front Neurosci 16:897226</td>
+</tr>
+<tr>
+<td>Hofman 1991 D ≈ 2.7</td>
+<td>Three cortical dimensions</td>
+<td>Unverified, no source retrieved</td>
+<td>J Hirnforsch 32:103</td>
+</tr>
+<tr>
+<td>Wang 2024 eLife primate FD values</td>
+<td>Three cortical dimensions</td>
+<td>Title only</td>
+<td>eLife 12:RP92080</td>
+</tr>
+<tr>
+<td>Marzi 2023 AUC; "fractalbrain" venue</td>
+<td>Cortical FD</td>
+<td>Unverified</td>
+<td>Front Hum Neurosci 17:1231513</td>
+</tr>
+<tr>
+<td>Tallinen 2014/2016 critical expansion ratio</td>
+<td>Folding mechanics</td>
+<td>Unverified</td>
+<td>PNAS 111:12667; Nat Phys 12:588</td>
+</tr>
+<tr>
+<td>Herculano-Houzel 2010, 2011; Wang 2008 axon scaling</td>
+<td>Other brain scaling</td>
+<td>Unverified</td>
+<td>Primary PDFs</td>
+</tr>
+<tr>
+<td>Eguíluz 2005, van den Heuvel 2008, Achard 2006, Hayasaka 2010, Zalesky 2010 parameters</td>
+<td>Connectome</td>
+<td>Unverified</td>
+<td>Primary PDFs</td>
+</tr>
+<tr>
+<td>Dorkenwald 2024 counts; hemibrain counts</td>
+<td>Connectome</td>
+<td>Unverified</td>
+<td>Nature 634:124; eLife 9:e57443</td>
+</tr>
+<tr>
+<td>Varshney 2011 exponents (embedded in images)</td>
+<td>Connectome</td>
+<td>Not extractable</td>
+<td>Figures</td>
+</tr>
+<tr>
+<td>Song 2005, Loewenstein 2011, Statman 2014, Buzsáki &amp; Mizuseki 2014 parameters</td>
+<td>Log-normal strengths</td>
+<td>Unverified</td>
+<td>Primary PDFs</td>
+</tr>
+<tr>
+<td>Ercsey-Ravasz 2013 λ = 0.188, N</td>
+<td>EDR</td>
+<td>Unverified (0.19 confirmed via Horvát)</td>
+<td>Neuron 80:184</td>
+</tr>
+<tr>
+<td>Bassett 2010 Rent exponents (Table 1)</td>
+<td>Network fractality</td>
+<td>Extraction conflict</td>
+<td>PLoS Comput Biol 6:e1000748</td>
+</tr>
+<tr>
+<td>Cirunay 2025/26 journal version</td>
+<td>Connectome</td>
+<td>Volume and pages unchecked</td>
+<td>Chaos Solitons Fractals</td>
+</tr>
+<tr>
+<td>Torres-Rico 2025 primary sources (Chen 2024, Liu 2024, Pirici 2017, Apachigawo 2023)</td>
+<td>Glia, disease</td>
+<td>Secondary</td>
+<td>Primary papers</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

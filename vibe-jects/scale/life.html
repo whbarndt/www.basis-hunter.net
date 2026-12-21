@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Life and physiology · Scale</title>
+<meta name="description" content="Scaling in living systems, from whole-body metabolism and tissue shape to heart rhythms, chromatin and proteins: what is and is not scale-free, with each claim's window in decades and its grade as the reports give it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: the Life and physiology hub. Shared tokens and components live in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+  .hub-hero { padding-block: var(--s-7) var(--s-5); display: grid; gap: var(--s-5); }
+  .hub-hero h1 { max-width: 22ch; font-size: clamp(2.2rem, 5vw, 3.5rem); }
+  .hub-hero h1 em { font-style: italic; color: var(--stat); }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+  @media (max-width: 860px) { .hero-top { grid-template-columns: minmax(0, 1fr); } }
+
+  /* status markers (same look as the Life subpages) */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--tit { border-style: dashed; color: var(--ink-3); background: transparent; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .legend li .mk, .legend li .vd, .legend li .lv { margin: 0; }
+  .offl { display: inline-grid; place-items: center; min-height: 1.6rem; padding-inline: 0.3rem; font: 700 0.62rem/1.05 var(--f-ui); letter-spacing: 0.03em; text-transform: uppercase; text-align: center; border-radius: 4px; border: 1.5px dotted var(--ink-3); color: var(--ink-3); background: var(--paper-3); }
+  .gtext { font: 500 var(--t-xs)/1.35 var(--f-mono); color: var(--ink-2); }
+
+  /* levels of explanation (1A, 1B) and verdicts (1C), styled as on the subpages */
+  .lv { display: inline-block; font: 600 0.7rem/1.25 var(--f-ui); letter-spacing: 0.02em; padding: 0.22rem 0.45rem; border-radius: 4px; border: 1px solid var(--ink-3); color: var(--ink-2); background: var(--paper-3); }
+  .lv--con { border-color: color-mix(in srgb, var(--stat) 55%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .lv--cau { border-color: var(--stat); color: var(--paper); background: var(--stat); }
+  .lv--val { border-color: var(--ink); color: var(--paper); background: var(--ink); }
+  .lv--no { border-color: color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); background: transparent; }
+  .vd { display: inline-block; font: 600 0.7rem/1.3 var(--f-ui); letter-spacing: 0.01em; padding: 0.2rem 0.42rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-3); }
+  .vd[data-v="r"] { background: var(--stat); color: var(--paper); border-color: var(--stat); }
+  .vd[data-v="rn"] { color: var(--stat); background: var(--stat-soft); border-color: color-mix(in srgb, var(--stat) 40%, transparent); }
+  .vd[data-v="c"] { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+  .vd[data-v="a"] { color: var(--bad); background: transparent; border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+  .vd[data-v="o"] { border-style: dashed; border-color: var(--ink-3); }
+  .p4 { display: inline-block; font: 600 0.66rem/1.3 var(--f-mono); padding: 0.16rem 0.36rem; border-radius: 3px; border: 1.5px solid var(--ink); color: var(--ink); background: var(--paper-3); white-space: nowrap; }
+  .p4--off { border-style: dotted; border-color: var(--ink-3); color: var(--ink-3); }
+
+  /* ---------- the window chart ---------- */
+  .wchart { display: grid; gap: var(--s-3); }
+  .wtop { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; justify-content: space-between; font-family: var(--f-ui); }
+  .wtop .count { font-size: var(--t-sm); color: var(--ink-2); }
+  .wtop .controls { margin: 0; }
+  .wtop .flab { font: 600 var(--t-xs)/1 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  .wgrid { --strip: minmax(0, 26rem); }
+  .whead, .wrow { display: grid; grid-template-columns: minmax(0, 1fr) var(--strip); gap: var(--s-2) var(--s-5); align-items: center; }
+  .whead { padding-bottom: var(--s-2); border-bottom: 2px solid var(--ink); }
+  .whead .lbl { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  .zones { display: grid; grid-template-columns: 1fr 1fr 2fr; font: 600 0.64rem/1.2 var(--f-ui); color: var(--ink-2); margin-bottom: 4px; }
+  .zones span { padding: 0 0.25rem 2px; border-bottom: 1px solid var(--rule); border-left: 1px dashed var(--ink-3); }
+  .ticks { position: relative; height: 1rem; font: 500 0.66rem/1 var(--f-mono); color: var(--ink-3); }
+  .ticks span { position: absolute; top: 0.15rem; transform: translateX(-50%); }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+  .wgrp { font: 700 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); padding: var(--s-4) 0 var(--s-2); border-bottom: 1px solid var(--rule); display: flex; gap: 0.5rem; align-items: center; }
+  .wgrp[hidden] { display: none; }
+  .wrows > div[data-row] { border-bottom: 1px solid var(--rule); }
+  .wrow {
+    appearance: none; -webkit-appearance: none; background: transparent; border: 0; margin: 0; width: 100%;
+    text-align: left; font: inherit; color: inherit; padding: 0.42rem 0; cursor: pointer; border-radius: 0;
+  }
+  .wrow:hover { background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+  .wrow[aria-expanded="true"] { background: var(--paper-2); }
+  .wrow .lab { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: baseline; min-width: 0; padding-left: 0.2rem; }
+  .wrow .ln { font: 600 var(--t-sm)/1.3 var(--f-ui); color: var(--ink); }
+  .wrow .pt { font: 600 0.62rem/1 var(--f-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .wrow .dec { font: 500 var(--t-xs)/1.3 var(--f-mono); color: var(--ink-2); }
+  .wrow .lab .vd, .wrow .lab .lv { font-size: 0.64rem; padding: 0.14rem 0.36rem; white-space: normal; }
+  .wrow .tw { font: 600 0.72rem/1 var(--f-ui); color: var(--ink-3); margin-left: auto; padding-right: 0.3rem; }
+  .wrow[aria-expanded="true"] .tw { transform: rotate(90deg); }
+  .wstrip {
+    display: block; position: relative; height: 1.7rem; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+    background: linear-gradient(to right, color-mix(in srgb, var(--warn-soft) 70%, transparent) 0 25%, color-mix(in srgb, var(--stat-soft) 55%, transparent) 25% 50%, transparent 50% 100%);
+  }
+  .wstrip .vl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--ink-3); }
+  .wstrip .bar { position: absolute; left: 0; top: 50%; height: 6px; transform: translateY(-50%); border-radius: 0 3px 3px 0; background: color-mix(in srgb, var(--ink) 38%, transparent); }
+  .wstrip .bar--iv { border-radius: 0 3px 3px 0; background: color-mix(in srgb, var(--ink) 14%, transparent); border: 1px dashed color-mix(in srgb, var(--ink) 45%, transparent); height: 8px; }
+  .wstrip .bar--fl { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 65%, transparent) 0 6px, transparent 6px 9px); }
+  .wstrip .ov { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); font: 600 0.66rem/1 var(--f-mono); color: var(--ink); background: var(--paper-3); padding: 0.1rem 0.25rem; border-radius: 3px; }
+  .wstrip .nw { position: absolute; left: 1.4rem; top: 50%; transform: translateY(-50%); font: italic 400 var(--t-xs)/1 var(--f-body); color: var(--ink-3); white-space: nowrap; }
+  .wm { position: absolute; top: 50%; width: 0.82rem; height: 0.82rem; transform: translate(-50%, -50%); border: 2px solid var(--ink); background: var(--ink); }
+  .wm--th { background: var(--math); border-color: var(--math); }
+  .wm--iv { border-radius: 50%; background: var(--stat); border-color: var(--stat); }
+  .wm--sg { width: 0.7rem; height: 0.7rem; transform: translate(-50%, -50%) rotate(45deg); background: var(--ink); border-color: var(--ink); }
+  .wm--no { border-radius: 50%; background: var(--paper-3); border-color: var(--ink-3); }
+  .wdet { padding: var(--s-3) var(--s-3) var(--s-4); background: var(--paper-2); display: grid; gap: var(--s-3); }
+  .wdet[hidden] { display: none; }
+  .wdet dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); }
+  @media (max-width: 640px) { .wdet dl { grid-template-columns: minmax(0, 1fr); } }
+  .wdet dt { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .wdet dd { margin: 0.2rem 0 0; font-size: var(--t-sm); line-height: 1.45; }
+  .wdet .go { font: 600 var(--t-sm)/1.2 var(--f-ui); }
+  .wkey { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font: 500 var(--t-xs)/1.4 var(--f-ui); color: var(--ink-2); align-items: center; }
+  .wkey .k { display: inline-flex; gap: 0.45rem; align-items: center; }
+  .wkey i { display: inline-block; flex: none; width: 0.75rem; height: 0.75rem; border: 2px solid var(--ink); }
+  .wkey i.th { background: var(--math); border-color: var(--math); }
+  .wkey i.iv { border-radius: 50%; background: var(--stat); border-color: var(--stat); }
+  .wkey i.sg { width: 0.62rem; height: 0.62rem; transform: rotate(45deg); background: var(--ink); }
+  .wkey i.no { border-radius: 50%; background: var(--paper-3); border-color: var(--ink-3); }
+  .wkey i.b { width: 1.6rem; height: 6px; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--ink) 38%, transparent); }
+  .wkey i.bi { width: 1.6rem; height: 8px; border: 1px dashed color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .wkey i.bf { width: 1.6rem; height: 6px; border: 0; border-radius: 3px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 65%, transparent) 0 6px, transparent 6px 9px); }
+  @media (max-width: 720px) {
+    .whead, .wrow { grid-template-columns: minmax(0, 1fr); }
+    .whead .lbl { display: none; }
+    .wrow { padding: 0.45rem 0 0.4rem; }
+  }
+
+  /* doors */
+  .door-wrap { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+  .door .eyebrow { color: var(--stat); }
+
+  /* tables */
+  .verdict td:first-child { font-family: var(--f-ui); font-weight: 600; min-width: 11rem; }
+  .verdict td { min-width: 12rem; }
+  .saytab td { min-width: 15rem; }
+  .saytab td:nth-child(2) { color: var(--ink-2); }
+  .xtab td { min-width: 9rem; }
+  .xtab td:first-child { min-width: 3rem; font: 600 var(--t-xs)/1.4 var(--f-ui); color: var(--ink-2); }
+  .xtab td:nth-child(2) { font-family: var(--f-ui); font-weight: 600; }
+  .ltab td { min-width: 10rem; }
+  .ltab td:first-child { font-family: var(--f-ui); font-weight: 600; min-width: 12rem; }
+  .ltab td:last-child { min-width: 7rem; }
+  .ctab td { min-width: 13rem; }
+  .ctab td:first-child { font-family: var(--f-ui); font-weight: 600; }
+
+  /* six conclusions and open questions */
+  .gaps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-4) var(--s-5); counter-reset: gap; }
+  .gaps li { counter-increment: gap; display: grid; gap: var(--s-2); align-content: start; border-top: 1px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .gaps li::before { content: counter(gap, decimal-leading-zero); font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .gaps h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; line-height: 1.3; }
+  .gaps p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .gaps .meta { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font: 500 var(--t-xs)/1.3 var(--f-ui); }
+
+  /* contested exchanges */
+  .words { display: grid; gap: var(--s-5); }
+  .exch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
+  .exch > h3 { grid-column: 1 / -1; font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .exch .side { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+  .exch .who { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .exch .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .exch .note { grid-column: 1 / -1; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; border-left: 3px solid var(--stat); padding-left: var(--s-3); }
+  @media (max-width: 700px) { .exch { grid-template-columns: minmax(0, 1fr); } }
+
+  /* across the site */
+  .across { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+  .xsec { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .xsec .t { font-family: var(--f-ui); font-weight: 700; font-size: var(--t-sm); }
+  .xsec p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .facts .meta .vd, .facts .meta .lv { font-size: 0.64rem; white-space: normal; }
+  .sources a { word-break: break-word; }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="life"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hub-hero" aria-labelledby="hub-title">
+    <div class="hero-top">
+      <div class="stack">
+        <span class="eyebrow">Life and physiology</span>
+        <h1 id="hub-title">Living systems scale over <em>one to two decades</em>, and what survives has a second anchor in theory or intervention</h1>
+      </div>
+      <p class="lede">From whole-body metabolism to tissue shape, heart rhythms, chromatin and proteins, biological scaling holds over one to two decades and then bends at a biologically meaningful scale. A fitted exponent depends on where its window sits. The claims that survive scrutiny are tied to a theory or moved by an intervention; none rests securely on a log–log slope alone. The chart places the section's main claims by the decades they span.</p>
+    </div>
+
+    <figure class="fig wchart" id="windows" aria-labelledby="w-cap">
+      <div class="wtop">
+        <div class="controls">
+          <span class="flab" id="f-part-l">Report</span>
+          <div class="seg" role="group" aria-labelledby="f-part-l" id="f-part">
+            <button type="button" data-value="all" aria-pressed="true">All three</button>
+            <button type="button" data-value="a" aria-pressed="false">Metabolic (1A)</button>
+            <button type="button" data-value="b" aria-pressed="false">Morphology (1B)</button>
+            <button type="button" data-value="c" aria-pressed="false">Physiology (1C)</button>
+          </div>
+          <span class="flab" id="f-anc-l">Second anchor</span>
+          <div class="seg" role="group" aria-labelledby="f-anc-l" id="f-anc">
+            <button type="button" data-value="all" aria-pressed="true">Any</button>
+            <button type="button" data-value="th" aria-pressed="false">Theory</button>
+            <button type="button" data-value="iv" aria-pressed="false">Intervention</button>
+            <button type="button" data-value="sg" aria-pressed="false">Second signature</button>
+            <button type="button" data-value="no" aria-pressed="false">None named</button>
+          </div>
+        </div>
+        <span class="count" id="w-count" aria-live="polite"></span>
+      </div>
+      <div class="wgrid">
+        <div class="whead" aria-hidden="true">
+          <span class="lbl">Claim · grade in its own report · window in decades</span>
+          <div>
+            <div class="zones"><span>Complexity index</span><span>Limited-range fractal at most</span><span>“Fractal” only with a passed null</span></div>
+            <div class="ticks"><span style="left:0">0</span><span style="left:25%">1</span><span style="left:50%">2</span><span style="left:75%">3</span><span style="left:100%">4</span></div>
+          </div>
+        </div>
+        <div class="wrows" id="w-rows"></div>
+      </div>
+      <div class="wkey" aria-label="Chart key">
+        <span class="k"><i class="th"></i>Theory anchor</span>
+        <span class="k"><i class="iv"></i>Intervention anchor</span>
+        <span class="k"><i class="sg"></i>Second signature (1B)</span>
+        <span class="k"><i class="no"></i>None named</span>
+        <span class="k"><i class="b"></i>Window as stated</span>
+        <span class="k"><i class="bi"></i>Stated as an interval or upper bound</span>
+        <span class="k"><i class="bf"></i>Unverified, preprint or inferred range</span>
+      </div>
+      <figcaption id="w-cap"><b>Figure</b>Each row is one of the section's main claims from the three Life reports. Bars show its scaling window in linear decades (log₁₀ of the ratio of the largest to the smallest scale fitted), as the reports state it; select a row for the window in physical units. Shading marks the site's wording tiers. Markers show the second anchor the Part 1C synthesis names (theory or intervention), or the second signature the Part 1B report names; a hollow marker means none is named. Grades are each report's own: levels of explanation for 1A and 1B, verdicts for 1C. Where the Physics report <i>Critical phenomena and disordered matter</i> (Part 4A) places a claim on its benchmark ladder, the row's details say so. Allometries span many decades of body mass but are curved, so range alone does not make them scale-free. <a href="#grades">How the grades work</a>.</figcaption>
+    </figure>
+
+    <div class="figs" role="list">
+      <div role="listitem"><span class="v">1–2 decades</span><span class="k">The width of biological scaling windows, almost without exception: airways 10–16 generations, vascular trees 3–11 levels, imaging D windows centred near 1.3 decades, heart-rate α1 0.6 decade.</span></div>
+      <div role="listitem"><span class="v">None</span><span class="k">Claims across the three Biology reports that rest securely on a log–log slope alone. What survives is anchored by a theory or by an intervention.</span></div>
+      <div role="listitem"><span class="v">1 group</span><span class="k">Behind each of Part 1C's three verified prognostic results (post-infarction α1, activity α, sway MSE). The only large independent test, MESA (n = 1,963), found α1 predicted nothing.</span></div>
+    </div>
+  </section>
+
+  <!-- SUBPAGES -->
+  <section class="wrap sec" id="pages" aria-labelledby="pages-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Three subpages</span><p class="note">Built from the three Biology reports: <i>Metabolic scaling and transport networks</i> (Part 1A), <i>Fractal morphology and its measurement</i> (Part 1B) and <i>Physiological, cellular and molecular scaling</i> (Part 1C).</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="pages-h">Bodies, tissues and molecules fail the same test in three different ways</h2>
+          <p>Metabolic scaling fails because the curve bends. Tissue fractal dimensions fail because the image pipeline moves them more than biology does. Physiological and molecular exponents fail because most are two regimes joined at a crossover. Each subpage gives the full evidence; this page gives the synthesis across all three.</p>
+        </div>
+        <div class="three">
+          <div class="door-wrap">
+            <a class="door door--stat" href="life-metabolic.html">
+              <span class="eyebrow">Subpage · Part 1A</span>
+              <h3>Metabolic scaling and networks</h3>
+              <ul>
+                <li>Mammal basal metabolic rate is convex: the local exponent rises from 0.57 to 0.87 across 637 species, so published exponents run from 0.67 to about 0.76.</li>
+                <li>Across 3,965 eukaryote species the slope is 0.96.</li>
+                <li>The fractal-network (WBE) model gives 3/4 only with infinitely many levels. At real network sizes it predicts 0.81, outside every empirical confidence interval.</li>
+                <li>Real lungs and arteries are self-similar over about 10–16 airway generations and 3–11 vascular levels, about 1–3 decades of radius.</li>
+              </ul>
+              <span class="go">Open metabolic scaling <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Metabolic scaling sections"><a href="life-metabolic.html#mammals">Mammals</a><a href="life-metabolic.html#across-life">Across life</a><a href="life-metabolic.html#theory">Theory</a><a href="life-metabolic.html#networks">Networks</a><a href="life-metabolic.html#scorecard">WBE scorecard</a><a href="life-metabolic.html#heartbeats">Heartbeats</a><a href="life-metabolic.html#forests">Forests</a><a href="life-metabolic.html#checklist">Checklist</a><a href="life-metabolic.html#designs">Designs</a></nav>
+          </div>
+          <div class="door-wrap">
+            <a class="door door--stat" href="life-morphology.html">
+              <span class="eyebrow">Subpage · Part 1B</span>
+              <h3>Fractal morphology</h3>
+              <ul>
+                <li>Swapping one retinal vessel segmenter for another shifts D by 0.04–0.07, more than any pooled disease effect (0.005–0.03).</li>
+                <li>Adult airway trees have 23–26 generations, at most about 2.3 decades of diameter; the best airway box-counting fit spans 1.8 decades.</li>
+                <li>No plant structure has passed a two-decade local-slope test, and roots failed the one explicit test.</li>
+                <li>Only <i>B. subtilis</i> on hard, nutrient-poor agar matches a physical universality class with evidence beyond a single number. Only bone texture reached the clinic.</li>
+              </ul>
+              <span class="go">Open fractal morphology <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Fractal morphology sections"><a href="life-morphology.html#noise">Method noise</a><a href="life-morphology.html#effects">Effect sizes</a><a href="life-morphology.html#protocol">Protocol</a><a href="life-morphology.html#development">Development</a><a href="life-morphology.html#plants">Plants</a><a href="life-morphology.html#bacteria">Bacteria</a><a href="life-morphology.html#biomarkers">Biomarkers</a><a href="life-morphology.html#clustering">Clustering</a><a href="life-morphology.html#gaps">Gaps</a></nav>
+          </div>
+          <div class="door-wrap">
+            <a class="door door--stat" href="life-physiology.html">
+              <span class="eyebrow">Subpage · Part 1C</span>
+              <h3>Physiological rhythms and molecules</h3>
+              <ul>
+                <li>Almost no physiological, cellular or molecular “fractal” claim passes the full standard of a fixed window, spectrum-matched surrogates and a formal model comparison.</li>
+                <li>Theory-anchored survivors: denatured proteins (ν = 0.598 ± 0.028 over 1.8 decades), cohesin-depleted chromatin (P(s) ∝ s<sup>−1</sup> over two decades) and the noise law CV² = a/mean + b.</li>
+                <li>Post-infarction α1 (RR 3.0; n = 446) and activity α1 (HR 1.26 per SD; n = 1,275) each rest on one research group.</li>
+                <li>Molecular networks are heavy-tailed but rarely scale-free, and study bias alone can manufacture protein-interaction power laws.</li>
+              </ul>
+              <span class="go">Open physiological rhythms <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Physiological rhythms sections"><a href="life-physiology.html#heart">Heart</a><a href="life-physiology.html#rhythms">Rhythms</a><a href="life-physiology.html#prognosis">Prognosis</a><a href="life-physiology.html#complexity">Complexity</a><a href="life-physiology.html#chromatin">Chromatin</a><a href="life-physiology.html#molecular">Molecular</a><a href="life-physiology.html#proteins">Proteins</a><a href="life-physiology.html#crossovers">Crossovers</a><a href="life-physiology.html#scorecard">Scorecard</a></nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRADES -->
+  <section class="wrap sec" id="grades" aria-labelledby="grades-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Grades</span><p class="note">Each report keeps its own grading, copied unchanged and never upgraded. The physics ladder appears only where the Physics report places a biology claim on it. <a href="index.html#read">How the site grades evidence</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="grades-h">Three grading systems meet on this page, and none is translated into another</h2>
+          <p>Parts 1A and 1B grade claims by level of explanation. Part 1C keeps those levels and adds four verdicts. Separately, the Physics report <i>Critical phenomena and disordered matter</i> (Part 4A) places the strongest biology findings on its benchmark ladder. Those rungs are that report's judgement, attributed to it wherever they appear.</p>
+        </div>
+        <div class="two">
+          <div class="stack">
+            <div class="card">
+              <span class="eyebrow" style="color: var(--stat)">Levels of explanation · Parts 1A, 1B and 1C</span>
+              <ul class="legend" style="margin-top: var(--s-4)">
+                <li><span><span class="lv">Desc.</span></span><span><b>Descriptive.</b> Y scales as X<sup>α</sup> over a stated range, with the power law preferred over alternatives.</span></li>
+                <li><span><span class="lv lv--con">Constr.</span></span><span><b>Constraint.</b> α is what an identified constraint forces, shown by α staying invariant while everything but the constraint's inputs varies.</span></li>
+                <li><span><span class="lv lv--cau">Causal</span></span><span><b>Causal.</b> A mechanism with independently verified preconditions, where an intervention on its parameter moves the exponent as predicted.</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="eyebrow" style="color: var(--stat)">Verdicts · Part 1C</span>
+              <ul class="legend" style="margin-top: var(--s-4)">
+                <li><span><span class="vd" data-v="r">Robust</span></span><span><b>Robust.</b> Reproducible and either theory-anchored or supported by model comparison.</span></li>
+                <li><span><span class="vd" data-v="rn">RBNF</span></span><span><b>Robust but not fractal.</b> Reproducible scaling that is an effective exponent over a short window, a crossover, or a structural signature.</span></li>
+                <li><span><span class="vd" data-v="c">Contested</span></span><span><b>Contested.</b> Evidence on both sides, or support from one cohort, lab or method only.</span></li>
+                <li><span><span class="vd" data-v="a">Artifact</span></span><span><b>Likely artifact.</b> Explained by sampling, preprocessing or a short-memory or log-normal alternative.</span></li>
+                <li><span><span class="vd" data-v="o">Other</span></span><span><b>Other wording.</b> Where the report words a verdict differently, such as “Robust allometry”, the chip carries its words exactly.</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <span class="eyebrow">Benchmark ladder · Physics Part 4A</span>
+              <ul class="legend" style="margin-top: var(--s-4)">
+                <li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more asymptotic decades, two or more exponents tied by a relation, theory far more precise than data. No biology claim is placed here.</span></li>
+                <li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation.</b> Multiple signatures, or a parameter-free universal number, with the class explained microscopically.</span></li>
+                <li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established, class contested.</b> A power law or collapse over 1–3 decades.</span></li>
+                <li><span><span class="grade" data-g="D">D</span></span><span><b>Effective or pre-asymptotic.</b> Reproducible, but known to differ from the asymptotic value.</span></li>
+                <li><span><span class="grade" data-g="E">E</span></span><span><b>Non-universal or tunable.</b> The exponent varies with material, drive or preparation.</span></li>
+                <li><span><span class="offl">Below</span></span><span><b>Below the ladder.</b> An index rather than an exponent, or a window under one decade.</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="eyebrow">Status markers, carried over unchanged</span>
+              <ul class="legend" style="margin-top: var(--s-4)">
+                <li><span><span class="mk mk--unv">unverified</span></span><span><b>[unverified].</b> Not re-read from the primary source; check before citing.</span></li>
+                <li><span><span class="mk mk--pre">preprint</span></span><span><b>Preprint.</b> Not peer reviewed, or read on a preprint server.</span></li>
+                <li><span><span class="mk">secondary</span></span><span><b>Secondary.</b> Read only through a review that quotes it.</span></li>
+                <li><span><span class="mk mk--tit">title only</span></span><span><b>Title only.</b> Only the bibliographic record was confirmed.</span></li>
+                <li><span><span class="mk mk--ih">derived</span></span><span><b>Derived or inferred.</b> The reports' own arithmetic or reasoning; it inherits the status of its inputs.</span></li>
+                <li><span><span class="mk mk--dag">†</span></span><span><b>Dagger.</b> Used by the Physics report for a citation given by DOI or publisher record whose content was not re-read. The three Life reports do not use it.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout--math" style="margin-top: var(--s-5)">
+          <p class="small"><strong>Wording tiers.</strong> Under one decade, a measurement is at most a <b>complexity index</b>. Over 1–2 decades with a matched null and a benchmark, it is a <b>limited-range fractal</b>. Only two or more decades with a passed null earn <b>fractal</b>. The standard is set out on the <a href="fractals.html#standard">Fractals page</a> and, for natural objects, on <a href="fractals-statistical.html#standard">Statistical fractals</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT SURVIVES -->
+  <section class="wrap sec" id="survives" aria-labelledby="surv-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">What survives</span><p class="note">The Part 1C report closes with a synthesis across all three Biology reports. It is given here, shortened, with its six conclusions in the report's order.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="surv-h">Biology is not short of power laws but of nulls, windows and replications</h2>
+          <p>Read together, the three reports support six cross-cutting conclusions. Every domain examined, from whole-body metabolism to nucleosome packing, yields one to two decades of scaling that bends at a biologically meaningful scale.</p>
+        </div>
+        <ol class="gaps">
+          <li><h3>Scaling windows are one to two decades, almost without exception</h3><p>Airways are self-similar for about 10–16 generations and vascular trees for about 3–11 levels, roughly 1–3 decades of radius (1A). Imaging D windows are centred near 1.3 decades (1B). Heart-rate α1 spans 0.6 decade; wild-type chromatin contacts 1.1, reaching 2.0 only without cohesin; chromatin density D 0.5–0.6; protein size–length 1.5–1.8; surface D one (1C). The exceptions are DNA compositional correlations (about 3 decades, multi-regime), single-molecule protein fluctuations (about 4), molecular dynamics (13, in silico) and motor activity across both its regimes. At one decade, exponents that differ by 0.1 are barely distinguishable, so much of the historical debate over exact values was underpowered.</p></li>
+          <li><h3>Curvature and crossovers are the signal, not the noise</h3><p>Mammalian metabolic scaling is convex, with a local exponent rising from 0.57 to 0.87 (1A). Finite trees give intermediate box-counting slopes whatever their growth rule (1B). Noise, heart rate, activity, posture, chromatin and proteins all show crossovers (1C). The scale at which a regime changes (a generation, a loop size, a molecule count, a respiratory period) is more reproducible and more interpretable than the exponent on either side.</p></li>
+          <li><h3>Heavy-tailed distributions rarely pass modern tests</h3><p>Biological networks are mostly “not scale-free”. Transcript Zipf laws and family-size power laws have never been tested by likelihood against the log-normal. Forest size distributions are set by demography (1A). The default expectation for a biological size or abundance distribution is a log-normal-like body with a possibly regularly varying tail, established by extreme-value estimators.</p></li>
+          <li><h3>What survives has a second anchor: theory or intervention</h3><p><b>Theory:</b> the Flory exponent (0.598 ± 0.028 measured against 0.588), crumpled or ring-melt chromatin γ ≈ 1–1.1, the Poisson 1/μ noise term, and the Hess–Murray radius rules within flow regimes (1A). <b>Intervention:</b> loss of body-mass scaling in cultured fibroblasts (1A); nutrient-controlled colony transitions and post-pneumonectomy shear homeostasis (1B); SCN lesions, autonomic blockade, cohesin depletion and metronome pacing (1C). No claim in Category 1 rests securely on a log–log slope alone.</p></li>
+          <li><h3>Measurement pipelines set many of the numbers</h3><p>Segmentation moves tissue D more than disease does (1B). Part 1C adds the Hi-C capture radius, interactome study bias, heart-rate software alignment, specparam settings and SAXS-versus-FRET dye effects. Reproducibility therefore requires reporting the pipeline as a first-class variable.</p></li>
+          <li><h3>Prognostic value is real, modest, single-cohort, and not evidence of fractality</h3><p>Only bone texture is in clinical use (1B). Part 1C's three verified prognostic results each come from one group, and the only large independent test, MESA, was null for α1. A predictive index can be clinically useful without the underlying dynamics being scale-free, and conversely.</p></li>
+        </ol>
+
+        <h3 class="sub">What is and is not scale-free, stated for a committee</h3>
+        <div class="table-wrap verdict">
+          <table>
+            <thead><tr><th>Category</th><th>Claims</th><th>Their grades in the reports</th></tr></thead>
+            <tbody>
+              <tr><td>Scale-free in a defensible sense: about two decades, with theory</td><td>Denatured and good-solvent polymer statistics of proteins; loop-free chromatin contacts at 50 kb–5 Mb</td><td><span class="vd" data-v="r">Robust (theory-anchored)</span> <span class="vd" data-v="r">Robust (only ≥2-decade case)</span></td></tr>
+              <tr><td>Genuine long-range dependence, confirmed by model comparison in some series</td><td>Free-walking stride intervals</td><td><span class="vd" data-v="r">Robust (LRD supported); meaning contested</span></td></tr>
+              <tr><td>Robust scaling relations that are not fractal</td><td>Allometries of genome content and metabolic rate (curved); noise–mean laws (crossover); folded-protein packing (effective d<sub>f</sub>)</td><td><span class="vd" data-v="o">Robust allometry</span> <span class="lv">Descriptive, strong</span> <span class="vd" data-v="rn">Robust but not fractal (crossover)</span> <span class="vd" data-v="rn">Robust but not fractal</span></td></tr>
+              <tr><td>Scale-dependent descriptors, to be reported only with windows</td><td>Everything else in the Part 1C scorecard, including heart-rate variability, activity, chromatin density D, surface D and aperiodic neural spectra</td><td>Mostly <span class="vd" data-v="rn">Robust but not fractal</span> or <span class="vd" data-v="c">Contested</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub">Wording the synthesis recommends</h3>
+        <div class="table-wrap saytab">
+          <table>
+            <thead><tr><th>Say</th><th>Do not say</th></tr></thead>
+            <tbody>
+              <tr><td>“α1 over 4–16 beats, an empirical index of autonomic state, predicted mortality in post-infarction patients with EF ≤ 35%.”</td><td>“Loss of fractal heart-rate dynamics predicts death.”</td></tr>
+              <tr><td>“Stride-interval fluctuations are long-range dependent (ARFIMA preferred over ARMA) under free walking; the exponent depends on task constraints.”</td><td>“Healthy gait is fractal and aging destroys it.”</td></tr>
+              <tr><td>“Motor-activity fluctuations scale over 1.25–90 min and 2–10 h; the long-scale regime depends on the SCN in rodents.”</td><td>“Human behaviour is scale-free.”</td></tr>
+              <tr><td>“P(s) ∝ s<sup>−1</sup> over 50 kb–5 Mb after cohesin depletion; wild-type P(s) has a loop-extrusion shoulder at ~100–200 kb.”</td><td>“Chromatin is a fractal globule.”</td></tr>
+              <tr><td>“Chromatin mass density scales with an effective D ≈ 2.75 over 40–120 nm within packing domains.”</td><td>“The nucleus is a fractal with D = 2.8.”</td></tr>
+              <tr><td>“Noise follows CV² = a/μ + b, with a crossover at μ* = a/b.”</td><td>“Gene expression obeys Taylor's law with exponent 1.5.”</td></tr>
+              <tr><td>“PPI degree distributions are heavy-tailed; scale-freeness is not identifiable from study-biased data.”</td><td>“The interactome is scale-free with γ = 2.4.”</td></tr>
+              <tr><td>“Folded proteins pack with effective d<sub>f</sub> ≈ 2.5 across a 1.5-decade range of N.”</td><td>“Proteins are fractals.”</td></tr>
+              <tr><td>“Complexity index X, with parameters and spectral controls stated, changed with age in task Y.”</td><td>“Aging is a loss of complexity.”</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p>The report's posture for a dissertation: <strong>report effective exponents over stated one-to-two-decade windows, model crossovers explicitly, and reserve “fractal” or “scale-free” for claims that beat a null and move under a manipulation.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROSSOVERS -->
+  <section class="wrap sec" id="crossovers" aria-labelledby="cx-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Crossovers</span><p class="note">The regime boundaries named across the three reports. The full Part 1C table, with what a single fitted exponent does in each case, is on <a href="life-physiology.html#crossovers">Physiological rhythms and molecules</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="cx-h">Where a regime changes is the biology, and the fitted exponent is its by-product</h2>
+          <p>What was published as one exponent is often two regimes joined at a characteristic scale. A fit whose window spans the join returns any value between the two asymptotes. The same shape turns up in all three reports.</p>
+        </div>
+        <div class="table-wrap xtab">
+          <table>
+            <thead><tr><th>Part</th><th>System</th><th>The two regimes</th><th>Where they meet</th></tr></thead>
+            <tbody>
+              <tr><td>1A</td><td>Arterial trees</td><td>Area-preserving branching in large pulsatile vessels; Murray's cube rule in small Poiseuille vessels</td><td>The pulsatile-to-Poiseuille transition: never directly measured, and the key free parameter for curvature</td></tr>
+              <tr><td>1A</td><td>Human airways</td><td>A conducting tree that follows Hess–Murray homothety; an acinus with a different, diffusion-dominated design</td><td>The acinus, after about 10–16 self-similar generations</td></tr>
+              <tr><td>1A</td><td>Mammal metabolic rate</td><td>Local exponent near 0.57 in small mammals; near 0.87 in large ones</td><td>No single break: the log–log relation is convex throughout</td></tr>
+              <tr><td>1B</td><td>Branching organs</td><td>Inner cutoffs: the terminal unit, the Turing wavelength, the 45 µm salivary inhibition radius. Outer cutoffs: thoracic cavity, fat pad, kidney crowding</td><td>Together they cap the fittable window at roughly 1–2 decades</td></tr>
+              <tr><td>1C</td><td>Expression noise</td><td>Poisson or bursty counting, Var ∝ μ; extrinsic or growth noise, Var ∝ μ²</td><td>μ* = a/b, roughly 10 molecules in <i>E. coli</i> <span class="mk mk--unv">unverified inputs</span></td></tr>
+              <tr><td>1C</td><td>Heart rate (DFA)</td><td>α1 over 4–16 beats, dominated by respiratory sinus arrhythmia; α2 over longer scales, a sleep–wake mixture</td><td>About 16 beats; the respiratory period sits inside the α1 window</td></tr>
+              <tr><td>1C</td><td>Motor activity</td><td>α1 over 1.25–90 min; α2 over 2–10 h, dependent on the SCN</td><td>About 1.5–2 h</td></tr>
+              <tr><td>1C</td><td>Chromatin contacts P(s)</td><td>Intra-loop and extrusion shoulder; crumpled background with γ ≈ 1–1.1</td><td>Loop size about 100–200 kb; N<sub>e</sub> ≈ 700 kb</td></tr>
+              <tr><td>1C</td><td>Neural spectra</td><td>Flat below the knee; a 1/f<sup>χ</sup> tail above it</td><td>f<sub>knee</sub>, which gives a timescale τ = 1/(2πf<sub>knee</sub>)</td></tr>
+              <tr><td>1C</td><td>Protein interior</td><td>Dense core, M ∝ r³; looser surface shell</td><td>Shell thickness δ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>Three mathematical facts make the pattern predictable. Any smooth join between two power laws gives a sigmoidal local exponent, and a window symmetric about the join returns exactly the midpoint, so Taylor exponents near 1.5, DFA exponents near 1 and chromatin slopes near −0.8 are often midpoints, not universality classes. A sum of a few relaxations with log-spaced timescales imitates a power law over about as many decades as there are processes. And the apparatus can create or move a crossover: the Hi-C capture radius, heart-rate software alignment, fixed-tolerance multiscale entropy, and the aggregation of study-biased interaction data.</p>
+          <p>The practical rule is to fit the two-regime model explicitly, compare it with a single power law by AIC or BIC, report the crossover scale with its uncertainty, and test it by perturbation. The strongest results already have that shape: RAD21 titration moved loop density from about 10 to 4.5 loops per Mb, SCN lesions remove the long-scale activity regime, and metronomes flip gait from persistent to anti-persistent.</p>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p class="small">“A dissertation that reports ‘crossover at s* with CI, moved by manipulation M’ is making a stronger, more falsifiable claim than one that reports ‘fractal exponent α’.” Part 1C, on the common pattern.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LADDER -->
+  <section class="wrap sec" id="ladder" aria-labelledby="lad-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">On the physics ladder</span><p class="note">Every rung in this table is the judgement of the Physics report <i>Critical phenomena and disordered matter</i> (Part 4A), not of the Life reports, which do not use letter grades. Its values carry the flags of Parts 1A–1C.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="lad-h">Judged against physics, biology's best claim reaches the lower edge of rung B</h2>
+          <p>Part 4A compared the strongest and most-cited biology findings with their nearest physical analogue. Two theory-anchored polymer results come closest to class-level confirmation. Curved allometry and effective exponents sit at D, and tissue fractal dimensions fall below the ladder because they are indices, not exponents.</p>
+        </div>
+        <div class="table-wrap ltab">
+          <table>
+            <thead><tr><th>Biology finding (Part)</th><th>Value and window</th><th>What it lacks, judged against physics</th><th>Rung (4A)</th></tr></thead>
+            <tbody>
+              <tr><td>Denatured-protein Flory exponent (1C)</td><td>ν = 0.598 ± 0.028, 8–549 residues, 1.8 decades, 28 proteins</td><td>Its CI spans 0.570–0.626 <span class="mk mk--ih">derived</span>, so it cannot separate 0.588 from 0.600; about 2–3 times wider than good polystyrene data</td><td><span class="p4">B (lower edge)</span></td></tr>
+              <tr><td>Cohesin-depleted chromatin, P(s) ∝ s<sup>−1</sup> (1C)</td><td>γ ≈ 1.0 over 50–5,000 kb, 2 decades</td><td>One exponent; γ ≠ 3/d<sub>f</sub> exactly; no second observable</td><td><span class="p4">B–C</span></td></tr>
+              <tr><td><i>B. subtilis</i> DLA regime (1B)</td><td>D = 1.73 ± 0.02</td><td>Window ≤ 1.5 decades (inferred); matches 2D DLA, not aggregate classes</td><td><span class="p4">C (best growth result in biology)</span></td></tr>
+              <tr><td>Tumour vessels (1B)</td><td>D 1.89 ± 0.04 with a minimum-path dimension, against invasion percolation 1.89 <span class="mk">secondary</span></td><td>Secondary source; no finite-size scaling</td><td><span class="p4">C (if verified)</span></td></tr>
+              <tr><td>Motor-activity scaling (1C)</td><td>α1 0.92 over 1.25–90 min (1.9 decades); SCN lesion abolishes the long regime</td><td>Single lab; the intervention moves a crossover, not an exponent</td><td><span class="p4">C</span></td></tr>
+              <tr><td>Airway and vascular trees (1A, 1B)</td><td>10–16 generations, ≈ 1–1.6 decades; box counting over 1.8 decades</td><td>A finite hierarchy, with a regime change at the acinus</td><td><span class="p4">C–D</span></td></tr>
+              <tr><td>Wild-type chromatin, P(s) ∝ s<sup>−1.08</sup> (1B, 1C)</td><td>0.5–7 Mb, 1.1 decades</td><td>A loop-extrusion shoulder and dip make the slope window-dependent</td><td><span class="p4">D</span></td></tr>
+              <tr><td>Folded-protein d<sub>f</sub> ≈ 2.5 (1C)</td><td>About 1.5 decades, 200 proteins</td><td>A cross-object relation; its closeness to 3D percolation (2.52) is coincidence, not class</td><td><span class="p4">D</span></td></tr>
+              <tr><td>Disordered-region ν continuum (1C)</td><td>≈ 0.35–0.6 <span class="mk mk--unv">unverified</span></td><td>Intrachain apparent exponents; method-dependent</td><td><span class="p4">D</span></td></tr>
+              <tr><td>Metabolic scaling (1A)</td><td>Local exponent 0.57 → 0.87 across 637 mammals</td><td>Convex curvature; no asymptotic regime defined; finite WBE gives 0.81</td><td><span class="p4">D</span></td></tr>
+              <tr><td>Chromatin mass-density D (1C)</td><td>2.75–2.80 over 40–120 nm; 0.5–0.6 decade</td><td>Under one decade; cannot separate aggregate, percolation or compact values</td><td><span class="p4 p4--off">Below ladder</span></td></tr>
+              <tr><td>Tissue fractal D (1B)</td><td>2D trees 1.4–1.9; 3D-measured trees 1.4–1.7; surfaces 2.2–2.8; windows centred ≈ 1.3 decades</td><td>Segmenter swaps move D by 0.04–0.07 against disease effects of 0.005–0.03; no matched null</td><td><span class="p4 p4--off">Below ladder (index, not exponent)</span></td></tr>
+              <tr><td>Tissue “jamming”</td><td>Threshold p₀* ≈ 3.81 (Bi 2015 <span class="mk mk--dag">†</span>; Park 2015 <span class="mk mk--dag">†</span>)</td><td>No Δz-, θ- or length-divergence exponent; density-independent, so a different control parameter from packing fraction</td><td><span class="p4 p4--off">Not on the exponent ladder</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Source: <i>Critical phenomena and disordered matter</i> (Physics Part 4A), “Where Parts 1A–1C sit on the same ladder”. That table also places neuronal avalanches at rung C; they are covered in the <a href="brain.html">Brain</a> section. The Physics section is in preparation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANGES -->
+  <section class="wrap sec" id="changes" aria-labelledby="ch-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Between the reports</span><p class="note">Part 1C was written after Parts 1A and 1B and corrects or extends them in places. Rows that concern the Category 5 report on nonlinear dynamics belong to the Physics section, in preparation.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="ch-h">Part 1C amends the earlier Biology reports in nine places</h2>
+        </div>
+        <div class="table-wrap ctab">
+          <table>
+            <thead><tr><th>Part 1C finding</th><th>Earlier report</th><th>How it bears</th></tr></thead>
+            <tbody>
+              <tr><td>Chromatin D of 2.4–2.9 holds over ≈ 0.5–0.6 decade</td><td>1B: 3D surfaces cluster at 2.2–2.8 over windows centred near 1.3 decades</td><td>Chromatin falls in the same band with shorter windows. Part 1B's Hi-C row (“−1.08, read as compact D = 3”) needs amending: γ ≠ 3/d<sub>f</sub> exactly, and contact and density scaling are decoupled.</td></tr>
+              <tr><td>Pathology “chromatin fractal dimension” is 2D texture box counting</td><td>1B: 8-bit intensity mapping can move grey-scale D by up to 0.36</td><td>Treat pathology chromatin D values as within-pipeline ranks, not physical dimensions.</td></tr>
+              <tr><td>Protein surface D is 2.0 (solvent-accessible) or 2.5–2.6 (contact) over one decade</td><td>1B listed Lewis &amp; Rees ≈ 2.4 as unverified</td><td>Replace it with the verified, method-dependent range.</td></tr>
+              <tr><td>Lung-inflation avalanches arise from threshold cascades on a branching tree</td><td>1A: airways self-similar for about 10–16 generations</td><td>The avalanche power law sits on a finite tree, so its cutoff should track tree depth <span class="mk mk--ih">inference</span>.</td></tr>
+              <tr><td>Regulator counts scale as genes<sup>1.87</sup> in bacteria</td><td>1A: the scaling-relation checklist; prokaryote metabolic exponents of 1.66–1.96</td><td>The same kind of claim as the 1A allometries, needing the same checklist. The parallel is suggestive; no causal link is claimed.</td></tr>
+              <tr><td>Growth laws are affine</td><td>1A: cells hold size; Marshall's warning that a two-fold range makes any curve look straight</td><td>The most precise cellular laws are linear, not power laws.</td></tr>
+              <tr><td>The beats-per-breath invariant, applied to heart-rate windows</td><td>1A: the beats-per-breath invariant (Stahl 1967)</td><td>The respiratory period sits at about 4–5 beats, inside the 4–16-beat α1 window, so α1 should be respiration-dominated across species <span class="mk mk--ih">derived; untested</span>. No cross-species HRV scaling study was found.</td></tr>
+              <tr><td>Measurement shapes exponents: capture radius, study bias, software, specparam, SAXS versus FRET</td><td>1B: pipelines, not tissues, set most D values</td><td>Generalises Part 1B's thesis from images to time series, contact maps and interactomes.</td></tr>
+              <tr><td>Intervention-anchored results: SCN lesion, atropine, cohesin depletion, metronome</td><td>1A: three levels of explanation</td><td>These are Part 1C's only causal-level results. Each moves a <em>crossover</em> or <em>regime</em>, not a universal exponent.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTESTED -->
+  <section class="wrap sec" id="contested" aria-labelledby="con-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Contested work</span><p class="note">Each side in its own words where the reports quote it, and in the reports' summary where they do not. Where the reports could not re-read a paper, the flag stays.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="con-h">Three disputes divide the field, and in each the evidence narrowed the claim rather than settling it</h2>
+        </div>
+        <div class="words">
+          <div class="exch">
+            <h3>Does a fractal transport network set the 3/4 exponent?</h3>
+            <div class="side"><span class="who">WBE and its formalisers</span><p>Area-preserving branching in large vessels makes blood volume grow as N<sub>c</sub><sup>4/3</sup>; with two closures, that gives 3/4. Savage et al. 2008, WBE-affiliated, state that “the 3/4 exponent only holds exactly in the limit of organisms of infinite size”. To the circularity charge, Brown, West and Enquist 2005 replied that capillary density falls as M<sup>−1/4</sup> and that invariance applies to the capillary, not its service volume <span class="mk mk--unv">unverified</span>.</p></div>
+            <div class="side"><span class="who">Critics</span><p>Dodds, Rothman and Weitz 2001 found “little evidence for rejecting α = 2/3 in favor of α = 3/4”. Kozłowski and Konarzewski argued that invariant terminal units each supplying a fixed tissue volume should number ∝ M¹, so N<sub>c</sub> ∝ M<sup>3/4</sup> needs capillaries to serve growing volumes; their rejoinder maintained the charge <span class="mk mk--unv">unverified</span>.</p></div>
+            <p class="note">The 1A report's reading: the algebra is correct asymptotically; the consistency of the closures is still argued; and empirical adequacy fails, a case made by WBE-affiliated authors. Banavar et al. 2010, co-authored by Brown of WBE, add: “Quarter-power scaling can arise even when there is no underlying fractality.” With realistic sizes the finite model gives 0.81, which “is not within the 95% confidence intervals for any exponents determined from empirical data”. Full account on <a href="life-metabolic.html#theory">Metabolic scaling and networks</a>.</p>
+          </div>
+          <div class="exch">
+            <h3>Is the protein-interaction network scale-free?</h3>
+            <div class="side"><span class="who">For scale-free tails</span><p>Consistent tail-index estimators find power-law tails with γ in (2, 3] (Voitalov et al. 2019). Finite-size scaling across about 200 networks finds protein-interaction networks consistent with scale-free behaviour (Serafino et al. 2021).</p></div>
+            <div class="side"><span class="who">Against</span><p>In IntAct, the aggregated network passes a power-law test (p = 0.35) but only about 29% of individual studies do, and bait usage correlates with degree (r = 0.57). Blumenthal et al. 2024 conclude that “the PL property can emerge from the aggregation of non-PL networks”.</p></div>
+            <p class="note">The 1C report leaves this unresolved. Its defensible sentence: molecular networks are heavy-tailed, rarely scale-free by the Broido–Clauset standard, and whether the true interactome is scale-free “cannot be identified from current, study-biased data”.</p>
+          </div>
+          <div class="exch">
+            <h3>Does aging erode physiological complexity?</h3>
+            <div class="side"><span class="who">Loss-of-complexity hypothesis</span><p>Healthy physiological output is multiscale, fractal and long-range correlated, and aging and disease erode it (Lipsitz &amp; Goldberger 1992). The Harvard group now frames complexity as the capacity to adapt (Manor et al. 2010). Lower sway complexity predicted falls in 738 adults aged 70 or older, where sway speed and area did not (Zhou et al. 2017).</p></div>
+            <div class="side"><span class="who">Critics and a rival framework</span><p>The direction of change depends on the system's dynamics and the task (Vaillancourt &amp; Newell 2002). In EEG, an apparent coarse-scale entropy loss in older adults reflected increased high-frequency power (Kosciessa et al. 2020). Critical slowing down reads a rise in autocorrelation as lost resilience, the opposite story for the same datum.</p></div>
+            <p class="note">The 1C report: the hypothesis has narrowed to a measure- and task-specific claim about adaptive capacity, and no study was found that meets even three of its five criteria for an adequate test. Full account on <a href="life-physiology.html#complexity">Physiological rhythms and molecules</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACROSS THE SITE -->
+  <section class="wrap sec" id="across" aria-labelledby="acr-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Across the site</span><p class="note">All twelve sections are live.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="acr-h">The Life section borrows its standards from the rest of the site</h2></div>
+        <div class="across" id="across-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Life facts</span><p class="note">Each fact carries the level or verdict its report gives, or its status where no grade applies, and a source.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Sixteen things worth knowing</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts" data-filter-target="#fact-list" data-attr="part">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="a" aria-pressed="false">Metabolic</button>
+            <button type="button" data-value="b" aria-pressed="false">Morphology</button>
+            <button type="button" data-value="c" aria-pressed="false">Physiology</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN QUESTIONS -->
+  <section class="wrap sec" id="open" aria-labelledby="open-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Open questions</span><p class="note">Each gap is open in the reports' reading of the literature. Most can be closed with public data, existing images or one laboratory.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="open-h">Eleven questions a fractal-biology dissertation could close</h2>
+          <p>The missing layers are explicit crossover models, spectrum-matched surrogates, external cohorts and likelihood tests. None of the questions below needs another fitted slope.</p>
+        </div>
+        <ol class="gaps" id="gap-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Research reports: <i>Metabolic scaling and transport networks</i> (Biology Part 1A), <i>Fractal morphology and its measurement</i> (Part 1B), <i>Physiological, cellular and molecular scaling</i> (Part 1C), and, for the ladder placements, <i>Critical phenomena and disordered matter</i> (Physics Part 4A). Each subpage lists its complete references.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010, curvature in metabolic scaling</a></li>
+          <li><a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">White &amp; Seymour 2005, allometric scaling of mammalian metabolism, <i>J Exp Biol</i></a></li>
+          <li><a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019, scaling across 3,965 eukaryotes, <i>PNAS</i></a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/mori2010a.pdf">Mori et al. 2010, plant respiration from seedlings to giant trees</a></li>
+          <li><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000171">Savage et al. 2008, finite-size WBE, <i>PLoS Comput Biol</i></a></li>
+          <li><a href="https://arxiv.org/abs/physics/0007096">Dodds, Rothman &amp; Weitz 2001, re-examination of the 3/4 law</a></li>
+          <li><a href="https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2435.2005.01021.x">Kozłowski &amp; Konarzewski 2005, rejoinder on WBE closures</a> <span class="mk mk--unv">unverified</span></li>
+          <li><a href="https://pdodds.w3.uvm.edu/research/papers/others/2010/banavar2010a.pdf">Banavar et al. 2010, the 2/3–3/4 bound on supply networks</a></li>
+          <li><a href="https://arxiv.org/pdf/1509.02824">Newberry et al. 2015, branching asymmetry in human arteries</a></li>
+          <li><a href="https://journals.physiology.org/doi/full/10.1152/ajpregu.00568.2006">Brown, Gratton &amp; Stuart 2007, cultured fibroblasts</a> <span class="mk mk--unv">unverified</span></li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/1966/stahl1966a.pdf">Stahl 1967, mammalian respiratory and heart rates</a></li>
+          <li><a href="https://arxiv.org/html/2604.27856">Taye 2026, lifetime heartbeats in 230 species</a> <span class="mk mk--pre">preprint</span></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2288695">de Magalhães et al. 2007, metabolism and longevity</a></li>
+          <li><a href="https://repository.si.edu/bitstream/handle/10088/4196/Muller-Landau_et_al_2006-2.pdf">Muller-Landau et al. 2006, tree size distributions in 14 plots</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-026-10291-3">Snelling et al. 2026, insect tracheoles, <i>Nature</i></a></li>
+          <li><a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1.full.pdf">Mederacke et al. 2026, airway branching and diameter scaling</a> <span class="mk mk--pre">bioRxiv preprint</span>; published as <a href="https://www.cell.com/cell-systems/fulltext/S2405-4712(26)00186-9"><i>Cell Systems</i> 17(8):101704</a> (August 2026)</li>
+          <li><a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang et al. 2016, retinal D and method noise</a></li>
+          <li><a href="https://arxiv.org/pdf/2101.08815">Yu &amp; Lakshminarayanan 2021, retinal D meta-analysis</a> <span class="mk mk--pre">preprint</span></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13512524/">Jiang et al. 2026, calibration of grey-scale D</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052590/">Glenny et al. 2020, mouse airway trees in four strains</a></li>
+          <li><a href="https://www.jci.org/articles/view/120693">Bodduluri et al. 2018, airway D in 8,135 COPDGene participants</a></li>
+          <li><a href="https://cmadan.com/papers/MadaKens2016NI.pdf">Madan &amp; Kensinger 2016, cortical D and age</a></li>
+          <li><a href="https://ar5iv.arxiv.org/html/cond-mat/0409763">Kim 2004, cauliflower cross-sections</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://academic.oup.com/aob/article-abstract/64/5/499/142805">Tatsumi et al. 1989, crop root D</a></li>
+          <li><a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.00149/full">Bouda, Caplan &amp; Saiers 2016, roots are not self-similar</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/abs/pii/037843719090402E">Matsushita &amp; Fujikawa 1990, DLA-like bacterial colonies</a></li>
+          <li><a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000, fractals and cancer</a></li>
+          <li><a href="https://portal.research.lu.se/en/publications/a-meta-analysis-of-trabecular-bone-score-in-fracture-risk-predict/">McCloskey et al. 2016, Trabecular Bone Score meta-analysis</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-020-2635-8">Meyer et al. 2020, cardiac trabeculation, <i>Nature</i></a></li>
+          <li><a href="https://royalsocietypublishing.org/rsos/article/3/5/160091/36562/Novel-Fibonacci-and-non-Fibonacci-structure-in-the">Swinton et al. 2016, Fibonacci structure in 657 sunflowers</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996, apparent fractality of random structures</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998, “Is the geometry of nature fractal?”, <i>Science</i></a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC515087/">Kohn et al. 2004, denatured proteins follow the Flory law, <i>PNAS</i></a></li>
+          <li><a href="https://www.biorxiv.org/content/10.1101/2022.02.01.478588v3.full">Polovnikov et al. 2023, crumpled polymer with loops</a> (published as <a href="https://doi.org/10.1103/PhysRevX.13.041029"><i>PRX</i> 13:041029</a>)</li>
+          <li><a href="https://www.biorxiv.org/content/10.1101/2025.09.04.674214v2">Polovnikov et al. 2026, loop density from the P(s) dip</a> <span class="mk mk--pre">preprint</span></li>
+          <li><a href="https://courses.cs.duke.edu/spring13/compsci662/pdf/lieberman-aiden.2009.pdf">Lieberman-Aiden et al. 2009, Hi-C contact scaling</a></li>
+          <li><a href="https://elifesciences.org/articles/97604">Carignano et al. 2024, chromatin packing domains</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9233241/">Sassi et al. 2022, the noise–mean law</a></li>
+          <li><a href="https://arxiv.org/html/physics/0307001">van Nimwegen 2003, regulator-count scaling</a></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevE.71.011912">Enright &amp; Leitner 2005, folded-protein mass fractal</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1260227/">Goetze &amp; Brickmann 1992, protein surface dimensions</a></li>
+          <li><a href="https://ntrs.nasa.gov/search.jsp?R=20040141719">Huikuri et al. 2000, α1 after myocardial infarction</a></li>
+          <li><a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2018.01117/full">Costa et al. 2018, heart-rate fragmentation in MESA</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038816/">Li et al. 2019, activity fractality and mortality in 1,275 adults</a></li>
+          <li><a href="https://amaral.northwestern.edu/media/publication_pdfs/Amaral-2001-Phys.Rev.Lett.-86-6026.pdf">Amaral et al. 2001, autonomic blockade and multifractality</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2942973">Dingwell et al. 2010, stride-interval persistence</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1330394/">McManus et al. 1988, ion-channel gating models</a> <span class="mk mk--tit">title only</span></li>
+          <li><a href="https://www.nature.com/articles/s42003-019-0715-9">Toker et al. 2020, chaos tests on heart rate</a></li>
+          <li><a href="https://npg.copernicus.org/articles/11/495/2004/">Maraun, Rust &amp; Timmer 2004, DFA slopes and long memory</a></li>
+          <li><a href="https://arxiv.org/pdf/0706.1062">Clauset, Shalizi &amp; Newman 2009, power-law distributions in data</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019, scale-free networks are rare</a></li>
+          <li><a href="https://elifesciences.org/articles/99951">Blumenthal et al. 2024, study bias and interactome power laws</a></li>
+          <li><a href="https://arxiv.org/abs/1905.09512">Serafino et al. 2021, finite-size scaling of networks</a></li>
+          <li><a href="https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.1.033034">Voitalov et al. 2019, scale-free networks well done</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/1482430/">Lipsitz &amp; Goldberger 1992, loss of complexity and aging</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0197458001002470">Vaillancourt &amp; Newell 2002, task-dependent change in complexity</a></li>
+          <li><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1007885">Kosciessa, Kloosterman &amp; Garrett 2020, entropy and spectral power</a></li>
+          <li><a href="https://journals.physiology.org/doi/full/10.1152/japplphysiol.00390.2010">Manor et al. 2010, complexity as adaptive capacity</a></li>
+          <li><a href="https://www.nature.com/articles/s41598-017-03422-4">Zhou et al. 2017, sway complexity and falls</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S1053811926004003">Wijesinghe et al. 2026, lifespan fMRI complexity</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var MET = "life-metabolic.html", MOR = "life-morphology.html", PHY = "life-physiology.html";
+  var PLAB = { a: "1A", b: "1B", c: "1C" };
+  var PNAME = { a: "Metabolic scaling and networks", b: "Fractal morphology", c: "Physiological rhythms and molecules" };
+  var FLAG = {
+    unv: '<span class="mk mk--unv">unverified</span>',
+    pre: '<span class="mk mk--pre">preprint</span>',
+    sec: '<span class="mk">secondary</span>',
+    tit: '<span class="mk mk--tit">title only</span>',
+    ih: '<span class="mk mk--ih">derived</span>'
+  };
+  var ANAME = { th: "Theory", iv: "Intervention", sg: "Second signature", no: "None named" };
+  var GROUP = { th: "Anchored by theory", iv: "Anchored by an intervention", sg: "Anchored by a second signature", no: "No second anchor named" };
+
+  function lv(t, mod) { return '<span class="lv' + (mod ? " lv--" + mod : "") + '">' + t + '</span>'; }
+  function vd(t, v) { return '<span class="vd" data-v="' + v + '">' + t + '</span>'; }
+
+  /* ---------------- Window chart data ----------------
+     p: part (a = 1A, b = 1B, c = 1C). d: [lo, hi] in decades, or null where no window is stated.
+     iv: true when the window is given as an interval or an upper bound. fl: true for an unverified,
+     preprint or inferred range. dl: decades as the report states them. w: window in physical units.
+     g: grade in its own report. r4: Physics 4A rung, if that report gives one. an: second anchors,
+     as the Part 1C synthesis (theory, intervention) or the Part 1B report (second signature) names them. */
+  var R = [
+    { p: "c", n: "Denatured-protein size, R<sub>g</sub> ∝ N<sup>ν</sup>", d: [1.8, 1.8], dl: "1.8 decades", w: "8–549 residues (1.8 decades), 28 proteins",
+      v: "ν = 0.598 ± 0.028, matching the self-avoiding-walk Flory value of 0.588", g: vd("Robust (theory-anchored)", "r"), r4: "B (lower edge)", an: ["th"],
+      ar: "Theory: the Flory exponent for a self-avoiding polymer.", href: PHY + "#proteins" },
+    { p: "c", n: "Cohesin-depleted chromatin contacts, P(s) ∝ s<sup>−1</sup>", d: [2, 2], dl: "2.0 decades", w: "50–5,000 kb (2.0 decades)",
+      v: "γ ≈ 1.0, where crumpled and ring-melt polymer models predict ≈ 1–1.1", g: vd("Robust (only ≥2-decade case)", "r"), r4: "B–C", an: ["th", "iv"],
+      ar: "Theory: crumpled or ring-melt γ ≈ 1–1.1. Intervention: cohesin loss erases the wild-type shoulder.", href: PHY + "#chromatin" },
+    { p: "c", n: "Expression noise law, CV² = a/μ + b", d: [2, 2], dl: "~2 decades per regime", w: "About 2 decades of mean abundance in each of two regimes",
+      v: "The Taylor exponent moves from 1 to 2 across the crossover μ* = a/b; exactly 1.5 when the window is centred on μ*", g: vd("Robust but not fractal (crossover)", "rn"), r4: null, an: ["th"],
+      ar: "Theory: the Poisson 1/μ noise term, derived from telegraph and negative-binomial models.", href: PHY + "#molecular" },
+    { p: "a", n: "Hess–Murray homothety in human airways", d: [1.0, 1.6], iv: true, dl: "≈ 1.0–1.6 decades", w: "About 10 generations by classic morphometry, modelled over generations 6–16 of 23–26: about 1.0–1.6 decades of diameter",
+      v: "Diameter ratio 2<sup>−1/3</sup> per generation in the conducting tree; the acinus follows a different, diffusion-dominated design", g: lv("Murray radii: survives approximately"), r4: "C–D (airway and vascular trees)", an: ["th"],
+      ar: "Theory: the Hess–Murray radius rules within each flow regime.", href: MET + "#networks" },
+    { p: "c", n: "Motor-activity fluctuations", d: [1.9, 1.9], dl: "1.9 + 0.7 decades", w: "α1 over 1.25–90 min (1.9 decades); α2 over 2–10 h (0.7 decade)",
+      v: "α1 0.92 (SD 0.06), α2 0.82 (SD 0.10) in 1,275 adults; mortality HR 1.26 per SD lower α1", g: vd("Robust, causally anchored; single lab", "r"), r4: "C", an: ["iv"],
+      ar: "Intervention: SCN lesions abolish the long-scale regime in rodents.", href: PHY + "#rhythms" },
+    { p: "c", n: "Free-walking stride intervals", d: [1.5, 2], iv: true, fl: true, dl: "~1.5–2 decades " + FLAG.ih, w: "About 1.5–2 decades, the report's inference; the window in strides is not stated",
+      v: "DFA α ≈ 0.75–0.9; ARFIMA preferred over ARMA; shuffled and cross-correlated surrogates", g: vd("Robust (LRD supported); meaning contested", "r"), r4: null, an: ["iv"],
+      ar: "Intervention: metronome pacing makes gait anti-persistent. Also supported by model comparison.", href: PHY + "#rhythms" },
+    { p: "c", n: "Heart-rate multifractality and atropine", d: [1.5, 1.5], dl: "1.5 decades", w: "32–1,024 beats (1.5 decades)",
+      v: "Width 0.16 ± 0.04 in 18 controls; atropine collapsed it to 0.03 (n = 6 per arm), but a 2026 study found atropine raised short-scale multifractality at 9–120 s", g: vd("Contested (method-replicated, cohort-limited)", "c") + " " + vd("Blockade: contested (scale-dependent)", "c"), r4: null, an: ["iv"],
+      ar: "Intervention: autonomic blockade.", href: PHY + "#heart" },
+    { p: "b", n: "<i>B. subtilis</i> colonies on hard, nutrient-poor agar", d: [1, 1.5], iv: true, dl: "≤ 1–1.5 decades", w: "Colonies a few centimetres across with branches about a millimetre wide: at most 1–1.5 decades",
+      v: "D = 1.73 ± 0.02 against 2D DLA ≈ 1.71; five reproducible pattern regions as nutrient and agar vary", g: lv("Constraint, approaching causal", "con"), r4: "C (best growth result in biology)", an: ["iv"],
+      ar: "Intervention: nutrient concentration moves the pattern as Laplacian growth predicts.", href: MOR + "#bacteria" },
+    { p: "b", n: "Airway diameter scaling (Mederacke et al. 2026)", d: null, w: "Upper generations only; the first ~8 mouse generations largely follow Hess–Murray",
+      v: "D³ ∝ N<sub>tips</sub> with γ = 0.98 ± 0.03 in humans; after canine pneumonectomy the regrown tree stays Murray-compliant. Mederacke et al. 2026 (<i>Cell Systems</i> 17(8):101704; numbers read from the bioRxiv preprint) " + FLAG.pre,
+      g: lv("The closest any biological fractal claim comes to causal", "con") + " " + lv("1A: approaches causal", "con"), r4: null, an: ["iv"],
+      ar: "Intervention: post-pneumonectomy shear homeostasis, a quasi-intervention.", href: MOR + "#development" },
+    { p: "a", n: "Cultured fibroblasts lose body-mass scaling", d: null, w: "No window: an intervention result",
+      v: "Fibroblasts from about 10 species, mouse to horse, lose body-mass dependence under common culture conditions (Brown, Gratton &amp; Stuart 2007) " + FLAG.unv, g: lv("Constraint (systemic control), non-discriminating", "con"), r4: null, an: ["iv"],
+      ar: "Intervention: removing the systemic milieu removes the scaling.", href: MET + "#cells" },
+    { p: "b", n: "Tumour vessels", d: [1.5, 1.5], dl: "~1.5 decades", w: "About 1.5 decades in box-counting fits of tumour and normal vasculature (1A)",
+      v: "D 1.89 ± 0.04 and minimum-path dimension 1.10, against invasion percolation 1.89 and 1.13 " + FLAG.sec, g: lv("Constraint-style two-exponent match", "con") + " " + lv("1A: descriptive, protocol-bound"), r4: "C (if verified)", an: ["sg"],
+      ar: "Second signature: a two-exponent match to invasion percolation, named in the 1B conclusion.", href: MOR + "#clustering" },
+    { p: "a", n: "Metabolic rate across all eukaryotes", d: [20, 20], dl: "~20 decades", w: "About 20 decades of body mass, 3,965 species",
+      v: "Slope 0.96 ± 0.006, near-isometric, although many groups scale sublinearly internally", g: lv("Descriptive; establishes Simpson structure"), r4: null, an: ["no"],
+      ar: "None named.", href: MET + "#across-life" },
+    { p: "a", n: "Plant respiration, seedling to giant tree", d: [9, 9], dl: "9 decades", w: "9 decades of plant mass, 271 plants of 64 species",
+      v: "Single fit 0.844 (0.824–0.863); the local exponent falls from 1.408 to 0.805 ± 0.018", g: lv("Descriptive, strong for curvature"), r4: null, an: ["no"],
+      ar: "None named.", href: MET + "#across-life" },
+    { p: "a", n: "Mammal basal metabolic rate", d: [6, 6], dl: "~6 decades", w: "About 6 decades of body mass, 637 species (endpoints not stated)",
+      v: "Convex: the local exponent rises from 0.57 in small mammals to 0.87 in large ones; published exponents run from 0.67 to about 0.76", g: lv("Descriptive, strong"), r4: "D", an: ["no"],
+      ar: "None named. The synthesis lists it among robust scaling relations that are not fractal (curved).", href: MET + "#mammals" },
+    { p: "c", n: "Single-molecule protein memory", d: [4, 4], fl: true, dl: "~4 decades " + FLAG.unv, w: "10<sup>−4</sup>–1 s (about 4 decades) " + FLAG.unv,
+      v: "H ≈ 0.74 " + FLAG.unv + "; several mechanisms fit " + FLAG.tit, g: vd("Robust phenomenology; mechanism contested", "o"), r4: null, an: ["no"],
+      ar: "None named.", href: PHY + "#proteins" },
+    { p: "c", n: "DNA sequence correlations", d: [3, 3], dl: "~3 decades", w: "10³–10⁶ bp (about 3 decades), across several regimes",
+      v: "α ≈ 0.6 in intron-rich sequence " + FLAG.unv + "; compositional mosaics", g: vd("Robust but not fractal (compositional, multi-regime)", "rn"), r4: null, an: ["no"],
+      ar: "None named.", href: PHY + "#chromatin" },
+    { p: "c", n: "Zipf's law in gene expression", d: [2, 3], iv: true, fl: true, dl: "2–3 decades " + FLAG.unv, w: "2–3 decades of rank " + FLAG.unv,
+      v: "ζ ≈ 1 " + FLAG.unv + " by rank-plot least squares; no likelihood test against the log-normal, and sampling nulls reproduce it", g: vd("Contested / likely artifact", "a"), r4: null, an: ["no"],
+      ar: "None named.", href: PHY + "#molecular" },
+    { p: "c", n: "Ion-channel “fractal” gating", d: [1, 2], iv: true, dl: "≤ 1–2 decades", w: "At most 1–2 decades of dwell time",
+      v: "k ∝ t<sup>1−D</sup>; Markov models with a few states win by likelihood " + FLAG.tit, g: vd("Likely artifact (strong form)", "a"), r4: null, an: ["no"],
+      ar: "None named.", href: PHY + "#rhythms" },
+    { p: "b", n: "Crop root systems", d: [1.9, 1.9], dl: "1.9 decades", w: "0.28–21 mm (about 1.9 decades), seven crops",
+      v: "D 1.48–1.58. The only explicit self-similarity test, on 36 digitised shrub root systems, found them “not statistically self-similar”", g: lv("Plant D: descriptive"), r4: null, an: ["no"],
+      ar: "None named.", href: MOR + "#plants" },
+    { p: "b", n: "Retinal vessel D", d: [1.8, 1.8], fl: true, dl: "1.8 decades " + FLAG.pre, w: "Not reported in most studies; one multifractal study fits ~10–600 px on 700 × 605 px images " + FLAG.pre,
+      v: "Control means 1.40–1.81 across 28 studies; swapping one vessel segmenter moves D by 0.04–0.07, against pooled disease effects of 0.005–0.03", g: lv("Descriptive association"), r4: "Below ladder (index, not exponent)", an: ["no"],
+      ar: "None named.", href: MOR + "#noise" },
+    { p: "b", n: "Mouse airway trees, four strains", d: [1.8, 1.8], dl: "1.8 decades", w: "Boxes of 32–2,048 voxels at 9.4 µm (1.8 decades)",
+      v: "D 1.54–1.67 at a fixed count of about 25–26 generations; r² 0.994–0.995", g: lv("No level assigned"), r4: "C–D (airway and vascular trees)", an: ["no"],
+      ar: "None named.", href: MOR + "#development" },
+    { p: "c", n: "Folded-protein packing, R<sub>g</sub> ∝ N<sup>0.4</sup>", d: [1.5, 1.5], dl: "~1.5 decades", w: "About 1.5 decades of chain length, 200 proteins",
+      v: "Effective mass dimension d<sub>f</sub> ≈ 2.5", g: vd("Robust but not fractal", "rn"), r4: "D", an: ["no"],
+      ar: "None named.", href: PHY + "#proteins" },
+    { p: "c", n: "Regulator counts ∝ genes<sup>1.87</sup>", d: [1.3, 1.3], dl: "~1.3 decades", w: "About 1.3 decades of gene number, more than 100 genomes",
+      v: "1.87 ± 0.13 in bacteria; 1.26 ± 0.10 in eukaryotes; phylogenetic control unclear", g: vd("Robust allometry", "o"), r4: null, an: ["no"],
+      ar: "None named.", href: PHY + "#molecular" },
+    { p: "b", n: "Cortical ribbon D", d: [1.2, 1.2], dl: "1.2 decades", w: "1–16 mm (1.2 decades), 427 adults",
+      v: "D explained 51.7% of age variance, against 33.5% for cortical thickness", g: lv("Descriptive"), r4: null, an: ["no"],
+      ar: "None named.", href: MOR + "#biomarkers" },
+    { p: "b", n: "Cauliflower cross-sections", d: [1.2, 1.2], dl: "1.2 decades", w: "100–1,600 µm, four dyadic box sizes (1.2 decades)",
+      v: "1.88 ± 0.02; the widely quoted 3D “2.8” is an extrapolation (1.5 × section D), not a measurement", g: lv("Plant D: descriptive"), r4: null, an: ["no"],
+      ar: "None named.", href: MOR + "#plants" },
+    { p: "c", n: "Wild-type chromatin contacts, P(s) ∝ s<sup>−1.08</sup>", d: [1.1, 1.1], dl: "1.1 decades", w: "0.5–7 Mb (1.1 decades), two cell lines",
+      v: "A loop-extrusion shoulder and dip; the slope averages across the transition", g: vd("Robust but not fractal (effective, one decade)", "rn"), r4: "D", an: ["no"],
+      ar: "None named for the slope itself.", href: PHY + "#chromatin" },
+    { p: "a", n: "Area preservation in large arteries", d: [1, 1], dl: "~1 decade", w: "Arteries of 0.6–6.8 mm, about one decade; 1,240 segments",
+      v: "Radius exponent a = 0.43–0.49 by two of four estimators, against WBE's 1/2; estimators span 0.30–0.49", g: lv("Descriptive, fails range criterion"), r4: null, an: ["no"],
+      ar: "None named.", href: MET + "#networks" },
+    { p: "c", n: "Protein surface D", d: [1, 1], dl: "1.0 decade", w: "Probe radii 1.5–15 Å (1.0 decade), 53 proteins",
+      v: "2.0 for the solvent-accessible surface, 2.5–2.6 for the contact surface", g: vd("Robust but not fractal (operational)", "rn"), r4: null, an: ["no"],
+      ar: "None named.", href: PHY + "#proteins" },
+    { p: "c", n: "Aperiodic neural spectra", d: [0, 1], iv: true, dl: "&lt; 1 decade per regime", w: "Under one decade per regime; χ ≈ 4 reported at 80–500 Hz in ECoG " + FLAG.unv,
+      v: "A knee and a 1/f<sup>χ</sup> tail, not one power law; a fixed-range slope mixes the two", g: vd("Robust but not fractal (Lorentzian + tail); E/I contested", "rn"), r4: null, an: ["no"],
+      ar: "None named.", href: PHY + "#rhythms" },
+    { p: "c", n: "Heart-rate DFA α1", d: [0.6, 0.6], dl: "0.6 decade", w: "4–16 beats (0.6 decade)",
+      v: "α1 < 0.75 predicted mortality after infarction (RR 3.0; n = 446), but predicted nothing in MESA (n = 1,963)", g: vd("Robust but not fractal (autonomic index)", "rn"), r4: null, an: ["no"],
+      ar: "None named.", href: PHY + "#heart" },
+    { p: "b", n: "Human airway tree D (COPDGene)", d: [0.6, 0.6], dl: "≈ 0.6 decade", w: "About 6 generations resolved by CT (≈ 0.6 decade of diameter); the fit ran from one voxel to image size",
+      v: "1.56 ± 0.07 in nonsmokers to 1.45 ± 0.07 in GOLD 3–4, n = 8,135", g: lv("Descriptive, within-pipeline"), r4: "Below ladder (index, not exponent)", an: ["no"],
+      ar: "None named.", href: MOR + "#biomarkers" },
+    { p: "c", n: "Chromatin mass-density D", d: [0.5, 0.6], iv: true, dl: "0.5–0.6 decade", w: "40–120 nm (0.5–0.6 decade)",
+      v: "D 2.75–2.80 within packing domains; nanodomains 2.4–2.7", g: vd("Robust but not fractal (≲1 decade)", "rn"), r4: "Below ladder", an: ["no"],
+      ar: "None named.", href: PHY + "#chromatin" },
+    { p: "a", n: "WBE fractal network as the cause of 3/4", d: null, w: "Needs infinitely many levels; measured self-similar windows are 10–16 airway generations and 3–11 vascular levels",
+      v: "With realistic network sizes the model predicts 0.81, outside every empirical confidence interval, with curvature of the wrong sign", g: lv("Neither constraint nor causal established", "no"), r4: null, an: ["no"],
+      ar: "None: its symmetry and space-filling preconditions fail, and no intervention exists.", href: MET + "#theory" }
+  ];
+
+  function pct(x) { return Math.max(0, Math.min(4, x)) / 4 * 100; }
+  function strip(s) { return s.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&amp;/g, "&"); }
+
+  function stripHTML(r) {
+    var h = '<span class="vl" style="left:25%"></span><span class="vl" style="left:50%"></span>';
+    if (!r.d) {
+      h += '<span class="nw">No window stated</span>';
+      return h + markers(r, "0.6rem", true);
+    }
+    var lo = r.d[0], hi = r.d[1];
+    if (r.iv && hi > lo) {
+      if (lo > 0) h += '<span class="bar' + (r.fl ? " bar--fl" : "") + '" style="width:' + pct(lo).toFixed(2) + '%"></span>';
+      h += '<span class="bar bar--iv" style="left:' + pct(lo).toFixed(2) + '%;width:' + (pct(hi) - pct(lo)).toFixed(2) + '%"></span>';
+    } else {
+      h += '<span class="bar' + (r.fl ? " bar--fl" : "") + '" style="width:' + pct(hi).toFixed(2) + '%"></span>';
+    }
+    if (hi > 4) h += '<span class="ov">' + (hi >= 10 ? Math.round(hi) : hi) + ' →</span>';
+    var pos = hi >= 4 ? "calc(100% - 0.5rem)" : pct(hi).toFixed(2) + "%";
+    return h + markers(r, pos, false);
+  }
+  function markers(r, pos, left) {
+    return r.an.map(function (a, i) {
+      var p = i === 0 ? pos : "calc(" + pos + (left ? " + 1rem" : " - 1.05rem") + ")";
+      return '<span class="wm wm--' + a + '" style="left:' + p + '"></span>';
+    }).join("");
+  }
+
+  (function buildChart() {
+    var host = document.getElementById("w-rows"); if (!host) return;
+    var order = ["th", "iv", "sg", "no"], html = "";
+    order.forEach(function (gk) {
+      var rows = R.filter(function (r) { return r.an[0] === gk; });
+      rows.sort(function (a, b) { return (b.d ? b.d[1] : -1) - (a.d ? a.d[1] : -1); });
+      html += '<div class="wgrp" data-grp="' + gk + '"><span class="wm wm--' + gk + '" style="position:static;transform:none;display:inline-block' + (gk === "sg" ? ';transform:rotate(45deg)' : '') + '"></span>' + GROUP[gk] + '</div>';
+      rows.forEach(function (r) {
+        var id = "w-" + R.indexOf(r);
+        html += '<div data-row="1" data-part="' + r.p + '" data-anc="' + r.an.join(" ") + '" data-grp="' + gk + '">' +
+          '<button type="button" class="wrow" aria-expanded="false" aria-controls="' + id + '" aria-label="' + strip(r.n) + '. Part ' + PLAB[r.p] + '. Window: ' + (r.d ? strip(r.dl) : "not stated") + '. Grade: ' + strip(r.g) + '. Second anchor: ' + r.an.map(function (a) { return ANAME[a]; }).join(" and ") + '.">' +
+            '<span class="lab"><span class="ln">' + r.n + '</span><span class="pt">' + PLAB[r.p] + '</span>' + (r.d ? '<span class="dec">' + r.dl + '</span>' : '') + r.g + '<span class="tw" aria-hidden="true">›</span></span>' +
+            '<span class="wstrip" aria-hidden="true">' + stripHTML(r) + '</span>' +
+          '</button>' +
+          '<div class="wdet" id="' + id + '" hidden><dl>' +
+            '<div><dt>Window in physical units</dt><dd>' + r.w + '</dd></div>' +
+            '<div><dt>Value</dt><dd>' + r.v + '</dd></div>' +
+            '<div><dt>Grade in its own report (' + PLAB[r.p] + ')</dt><dd>' + r.g + '</dd></div>' +
+            '<div><dt>Physics Part 4A ladder</dt><dd>' + (r.r4 ? 'The Physics report <i>Critical phenomena and disordered matter</i> places it at rung <b>' + r.r4 + '</b>.' : 'Not placed on the benchmark ladder.') + '</dd></div>' +
+            '<div><dt>Second anchor</dt><dd>' + r.ar + '</dd></div>' +
+          '</dl><a class="go" href="' + r.href + '">Read more on ' + PNAME[r.p] + ' <span aria-hidden="true">→</span></a></div>' +
+        '</div>';
+      });
+    });
+    host.innerHTML = html;
+    host.addEventListener("click", function (e) {
+      var b = e.target.closest(".wrow"); if (!b) return;
+      var open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", String(!open));
+      document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+    });
+    var fp = document.getElementById("f-part"), fa = document.getElementById("f-anc");
+    function val(seg) { var b = seg.querySelector('[aria-pressed="true"]'); return b ? b.getAttribute("data-value") : "all"; }
+    function apply() {
+      var p = val(fp), a = val(fa), n = 0, total = 0, seen = {};
+      Array.prototype.forEach.call(host.querySelectorAll("[data-row]"), function (r) {
+        total++;
+        var ok = (p === "all" || r.getAttribute("data-part") === p) && (a === "all" || r.getAttribute("data-anc").split(" ").indexOf(a) !== -1);
+        r.hidden = !ok;
+        if (ok) { n++; seen[r.getAttribute("data-grp")] = true; }
+      });
+      Array.prototype.forEach.call(host.querySelectorAll(".wgrp"), function (g) { g.hidden = !seen[g.getAttribute("data-grp")]; });
+      document.getElementById("w-count").textContent = n + " of " + total + " claims shown. Select a row for its window and grades.";
+    }
+    [fp, fa].forEach(function (seg) {
+      seg.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        apply();
+      });
+    });
+    apply();
+  })();
+
+  /* ---------------- Across the site ---------------- */
+  var ACROSS = [
+    ["fractals", 'The Fractals section sets the standard every tissue dimension here is judged by: <a href="fractals.html#standard">a plateau, a matched null and a benchmark</a>. The <a href="fractals-statistical.html#decades">decades rule</a> on Statistical fractals explains why every mechanism has an inner and an outer cutoff, the same logic by which Part 1B finds organ trees capped at about two decades.'],
+    ["brain", 'Neurons are the neural case of the same lessons. Part 1B reads neuron D near 1.4 as a constraint-level hypothesis not yet tested against matched null trees (<a href="brain-morphology.html#crossover">Neuron and brain shape</a>). Part 1C finds the aperiodic spectrum a knee and a tail, not one power law (<a href="brain-dynamics.html#aperiodic">Brain dynamics</a>).'],
+    ["physics", "The Physics report on critical phenomena places the biology findings on its benchmark ladder (see above). The Category 5 report on nonlinear dynamics supplies the DFA and multifractal nulls, the chaos verdict on heart rate and the theory of critical slowing down that Part 1C applies."],
+    ["foundations", "The scaling-relation, fractal-dimension and distribution checklists that grade every claim here, the three levels of explanation, and the Gibrat and Kesten multiplicative routes that molecular noise instantiates."],
+    ["ecology", "The Lyapunov-exponent allometry λ ∝ M<sup>−1/6</sup> belongs to ecological populations, not physiology, because physiological series are not demonstrably chaotic. Forest size distributions follow demography and light competition."]
+  ];
+  (function () {
+    var host = document.getElementById("across-grid"); if (!host || !window.PL_SITE) return;
+    var byId = {}; window.PL_SITE.sections.forEach(function (s) { byId[s.id] = s; });
+    host.innerHTML = ACROSS.map(function (a) {
+      var s = byId[a[0]]; if (!s) return "";
+      var head = s.status === "live" && s.href ? '<a class="t" href="' + s.href + '">' + s.title + '</a>' : '<span class="t">' + s.title + '<span class="state state--soon">In preparation</span></span>';
+      return '<div class="xsec">' + head + '<p>' + a[1] + '</p></div>';
+    }).join("");
+  })();
+
+  /* ---------------- Facts ----------------
+     [part, text, grade chip HTML or "", status text, source label, url, flag] */
+  var FACTS = [
+    ["a", "Kleiber's 1932 fit used 13 species, mostly domestic mammals and a few birds, over 3.7 decades of mass, and gave 0.74 with an r² of about 0.999. A 1964 symposium later adopted kg<sup>0.75</sup> as a standard by vote.", "", "Fails almost every checklist item; vote tally", "White &amp; Seymour 2005", "https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism", "unv"],
+    ["a", "Heart rate scales with body mass at −0.25 and breathing rate at −0.26, so mammals take about 4.5 heartbeats per breath whatever their size: the residual mass exponent is only −0.01.", lv("Descriptive, moderate"), "Heart rate −1/4", "Stahl 1967", "https://pdodds.w3.uvm.edu/files/papers/others/1966/stahl1966a.pdf", ""],
+    ["a", "“A billion heartbeats” holds for non-primate placental mammals, about 10⁹ within a factor of 1.44. Primates get 2.41 times more, birds 3.42 times more.", lv("Descriptive within clades; fails across clades"), "Lifetime-beat invariance", "Taye 2026", "https://arxiv.org/html/2604.27856", "pre"],
+    ["a", "The rate-of-living idea fails its causal test: with phylogenetic contrasts, residual basal metabolic rate does not predict longevity in mammals (p = 0.68, n = 300) or birds (p = 0.99, n = 167).", lv("Causal claim tested and rejected", "no"), "Rate-of-living", "de Magalhães et al. 2007", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2288695", ""],
+    ["a", "Across 14 forest plots and more than 2 million stems, the predicted −2 power law for tree sizes was “unequivocally rejected”; a quasi-Weibull form won in 24 of 27 datasets.", lv("Meets the distribution checklist", "con"), "Tree-size −2 rejected", "Muller-Landau et al. 2006", "https://repository.si.edu/bitstream/handle/10088/4196/Muller-Landau_et_al_2006-2.pdf", ""],
+    ["a", "In flight muscle of 44 insect species, the volume taken by oxygen-carrying tracheoles rises only 1.8-fold over a 10,000-fold range of mass. Diffusive supply does not limit insect size.", lv("Precondition test that rejects a supply constraint", "con"), "Tracheolar supply", "Snelling et al. 2026", "https://www.nature.com/articles/s41586-026-10291-3", ""],
+    ["b", "Cauliflower's famous D ≈ 2.8 was never measured in 3D. It is 1.5 × 1.88, extrapolated from 2D cross-sections fitted over 1.2 decades, and it is often misattributed to Grey and Kjems 1989.", lv("Plant D: descriptive"), "Citation correction", "Kim 2004", "https://ar5iv.arxiv.org/html/cond-mat/0409763", ""],
+    ["b", "In grey-scale estimators, the choice of 8-bit intensity mapping alone moves D by up to 0.36 while R² stays above 0.999.", "", "Method noise", "Jiang et al. 2026", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13512524/", ""],
+    ["b", "The only fractal-family measure in routine clinical use, the Trabecular Bone Score, is a variogram slope rather than a box count. Across 14 cohorts (n = 17,809), each SD lower carried a hip-fracture HR of 2.22 after FRAX adjustment.", lv("Validated prognostic", "val"), "Regulatory details", "McCloskey et al. 2016", "https://portal.research.lu.se/en/publications/a-meta-analysis-of-trabecular-bone-score-in-fracture-risk-predict/", "unv"],
+    ["b", "Heart-muscle trabeculation D in 18,096 UK Biobank participants, replicated in 6,356, mapped to 16 genetic loci, and Mendelian randomisation linked it to heart failure. The direction of effect still has to be checked.", lv("Causal (epidemiological) for geometry", "cau"), "Not a mechanism for D", "Meyer et al. 2020", "https://www.nature.com/articles/s41586-020-2635-8", ""],
+    ["b", "Of 768 spiral counts on 657 sunflowers, 73.6% were exact Fibonacci numbers and about 18% had no Fibonacci structure. Phyllotaxis is scale-invariant packing, not a fractal.", "", "Category error to call it fractal", "Swinton et al. 2016", "https://royalsocietypublishing.org/rsos/article/3/5/160091/36562/Novel-Fibonacci-and-non-Fibonacci-structure-in-the", ""],
+    ["c", "A Taylor exponent of 1.5 in gene expression marks the boundary between Poisson and extrinsic noise. A window centred on the crossover returns exactly the midpoint of 1 and 2.", vd("Robust but not fractal (crossover)", "rn"), "Noise law", "Sassi et al. 2022", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9233241/", ""],
+    ["c", "Is the healthy heart chaotic? Chaos tests on 15 heart-rate series came out stochastic once surrogates were used.", vd("Likely artifact", "a"), "Healthy heart is chaotic", "Toker et al. 2020", "https://www.nature.com/articles/s42003-019-0715-9", ""],
+    ["c", "In IntAct, the aggregated interaction network passes a power-law test (p = 0.35), but only about 29% of the individual studies inside it do.", vd("Contested", "c"), "PPI networks scale-free", "Blumenthal et al. 2024", "https://elifesciences.org/articles/99951", ""],
+    ["c", "Resting brain complexity does not simply decline with age. In 504 people aged 6–85, fMRI complexity followed an inverted U, peaking at 23 years.", vd("Robust description; contradicts universal loss", "o"), "No spectral control", "Wijesinghe et al. 2026", "https://www.sciencedirect.com/science/article/pii/S1053811926004003", ""],
+    ["c", "Because every mammal takes about 4.5 heartbeats per breath, the respiratory period falls at about 4–5 beats, inside the 4–16-beat window of heart-rate α1, in every mammal.", "", "Untested prediction", "Stahl 1967, via Part 1C", "https://pdodds.w3.uvm.edu/files/papers/others/1966/stahl1966a.pdf", "ih"]
+  ];
+  (function () {
+    var host = document.getElementById("fact-list"); if (!host) return;
+    var KIND = { a: "Metabolic", b: "Morphology", c: "Physiology" };
+    host.innerHTML = FACTS.map(function (f) {
+      var flag = f[6] ? " " + FLAG[f[6]] : "";
+      return '<article class="fact" data-part="' + f[0] + '"><p>' + f[1] + '</p><div class="meta"><span class="chip">' + KIND[f[0]] + '</span>' + f[2] + '<span>' + f[3] + flag + '</span><span>· <a href="' + f[5] + '">' + f[4] + '</a></span></div></article>';
+    }).join("");
+  })();
+
+  /* ---------------- Open questions ---------------- */
+  var GAPS = [
+    ["a", "Find where the flow regime switches", "Cast or micro-CT one homologous arterial tree in 8–12 mammal species spanning at least four decades of mass, and locate the break from area-preserving to Murray-like branching. Its scaling decides the sign of metabolic curvature before anyone fits metabolic data.", MET + "#designs"],
+    ["a", "Follow one network end to end", "No study has followed a single mammalian network from trunk to capillary or alveolus. Light-sheet or synchrotron imaging plus CT of one small-mammal lung or kidney would give the first full-depth local-slope plot.", MET + "#designs"],
+    ["a", "Test blood velocity instead of the exponent", "WBE predicts velocity ∝ M<sup>0</sup>; Banavar's bound predicts M<sup>1/12</sup>. Detecting 1/12 at three standard errors needs roughly 50 species with phylogenetic regression.", MET + "#designs"],
+    ["b", "Pass trees, DLA clusters and null trees through one pipeline", "No paper has done it. Render synthetic DLA, percolation and matched null trees at the microscope's voxel size, PSF and noise, and test real tissue against its null distribution.", MOR + "#gaps"],
+    ["b", "Measure test–retest reliability for D", "Test–retest ICCs exist only for MRI cortex. Re-image, re-section and re-stain subsets, and decompose variance across animal, section, image, segmentation and threshold.", MOR + "#gaps"],
+    ["b", "Ask which process sets D itself", "Perturb Turing kinetics, explant density or flow independently in developing organs, and see which one moves D or its window. No experiment has asked.", MOR + "#gaps"],
+    ["c", "Compare short-memory and long-memory models, then test prognosis", "No physiological paper compares ARMA or Ornstein–Uhlenbeck mixtures with ARFIMA by information criterion and then asks which model's parameters carry the prognostic signal.", PHY + "#gaps"],
+    ["c", "Replicate activity fractality outside one cohort", "Run the Li windows on UK Biobank or NHANES accelerometry, with wear-time handling, test–retest ICC from repeated weeks and an explicit crossover estimate.", PHY + "#gaps"],
+    ["c", "Select a chromatin model by likelihood across species", "Compare a single power law with extrusion-plus-crumpled and block-copolymer models on public Hi-C and Micro-C data from yeast to human, with confidence intervals on loop density and the entanglement crossover.", PHY + "#gaps"],
+    ["c", "Test molecular distributions against the log-normal", "No Clauset or Voitalov tests exist for transcriptome or proteome abundances, gene-family sizes or interactome degrees. Apply maximum likelihood with likelihood ratios and a study-bias correction.", PHY + "#gaps"],
+    ["c", "Map the noise crossover", "Fit two-term models to spike-in-calibrated single-cell data across tissues and species, report μ* with confidence intervals, and test whether it tracks growth rate.", PHY + "#gaps"]
+  ];
+  (function () {
+    var host = document.getElementById("gap-list"); if (!host) return;
+    var KIND = { a: "Metabolic · 1A", b: "Morphology · 1B", c: "Physiology · 1C" };
+    host.innerHTML = GAPS.map(function (g) {
+      return '<li><h3>' + g[1] + '</h3><p>' + g[2] + '</p><div class="meta"><span class="chip">' + KIND[g[0]] + '</span><a href="' + g[3] + '">Where it comes from</a></div></li>';
+    }).join("");
+  })();
+})();
+</script>
+</body>
+</html>

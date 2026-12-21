@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earth and climate · Scale</title>
+<meta name="description" content="Ninety-four Earth and climate scaling claims, from earthquakes and river networks to clouds, coastlines and climate spectra, each with its grade, its exponent convention, its range in decades and its fit method as the research report gives them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: the Earth and climate hub. Shared tokens and components live in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+  .hub-hero { padding-block: var(--s-7) var(--s-5); display: grid; gap: var(--s-5); }
+  .hub-hero h1 { max-width: 23ch; font-size: clamp(2.2rem, 5vw, 3.5rem); }
+  .hub-hero h1 em { font-style: italic; color: var(--stat); }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+  @media (max-width: 860px) { .hero-top { grid-template-columns: minmax(0, 1fr); } }
+
+  /* markers, as the report defines them */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .cdet .mk, td .mk, .topic .mk, .prose .mk, .fact .mk { white-space: normal; line-height: 1.3; }
+  .legend li .mk { margin: 0; }
+  .legend--wide li { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  .gtext { font: 500 var(--t-xs)/1.35 var(--f-mono); color: var(--ink-2); }
+
+  /* grades: the site's .grade chips, plus plain labels for results that are not rungs reached by a natural law */
+  .glab { display: inline-block; font: 600 0.68rem/1.3 var(--f-mono); padding: 0.16rem 0.36rem; border-radius: 4px; border: 1.5px dotted var(--ink-3); color: var(--ink-2); background: var(--paper-3); vertical-align: middle; }
+  .gq { font: 600 0.7rem/1.3 var(--f-ui); color: var(--ink-2); }
+  .gr { display: inline; }
+  .gr .grade, .gr .glab { margin-block: 1px; }
+  .ty { display: inline-block; font: 600 0.62rem/1 var(--f-ui); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); margin-right: 0.35rem; white-space: nowrap; }
+  .ty--no { border-style: dashed; color: var(--ink-3); }
+
+  /* website category and verdict chips; a chip takes the colour of its least favourable word */
+  .cat, .vd { display: inline-block; font: 600 0.66rem/1.3 var(--f-ui); letter-spacing: 0.01em; padding: 0.16rem 0.4rem; border-radius: 3px; border: 1px dashed var(--ink-3); color: var(--ink-2); background: var(--paper-3); }
+  .cat[data-c="safe"], .vd[data-k="ok"] { border: 1px solid color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .cat[data-c="caveat"], .vd[data-k="part"] { border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); color: var(--warn); background: var(--warn-soft); }
+  .cat[data-c="caution"], .vd[data-k="bad"] { border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); background: transparent; }
+  .cat[data-c="excl"] { border: 1px dashed color-mix(in srgb, var(--bad) 55%, transparent); color: var(--bad); background: transparent; }
+
+  /* ---------- the claims chart ---------- */
+  .cchart { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); position: relative; }
+  .cchart > * { min-width: 0; }
+  .cchart > .skip:focus { left: 0; top: -2.4rem; }
+  .ctop { display: grid; gap: var(--s-2); font-family: var(--f-ui); }
+  .frow { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+  .flab { font: 600 var(--t-xs)/1.2 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); min-width: 6.4rem; }
+  .cchart .seg { border-radius: 18px; }
+  .cchart .seg button { padding: 0.42rem 0.62rem; }
+  .ctop .count { font-size: var(--t-sm); color: var(--ink-2); }
+  .cgrid { --strip: minmax(0, 22rem); border-top: 2px solid var(--ink); }
+  .chead, .crow { display: grid; grid-template-columns: minmax(0, 1fr) var(--strip); gap: var(--s-2) var(--s-5); align-items: center; }
+  .chead { position: sticky; top: calc(57px + env(safe-area-inset-top, 0px)); z-index: 4; background: var(--paper); padding: var(--s-2) 0 2px; border-bottom: 1px solid var(--ink-3); align-items: end; }
+  .chead .lbl { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); padding-bottom: 0.25rem; }
+  .chead .ax, .cstrip { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); gap: 0 var(--s-2); align-items: center; }
+  .chead .ax { align-items: end; }
+  .chead .ax .lbl { padding-bottom: 0.1rem; }
+  .zones { display: grid; grid-template-columns: 1fr 3fr; font: 600 0.64rem/1.2 var(--f-ui); color: var(--ink-2); margin-bottom: 3px; }
+  .zones span { padding: 0 0.25rem 2px; border-bottom: 1px solid var(--rule); }
+  .zones span + span { border-left: 1px dashed var(--ink-3); }
+  .ticks { position: relative; height: 1rem; font: 500 0.66rem/1 var(--f-mono); color: var(--ink-3); }
+  .ticks span { position: absolute; top: 0.15rem; transform: translateX(-50%); }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+  .cgrp { font: 700 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); padding: var(--s-4) 0 var(--s-2); border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; align-items: baseline; }
+  .cgrp small { font: 500 var(--t-xs)/1.3 var(--f-ui); text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+  .cgrp[hidden] { display: none; }
+  .crows > div[data-row] { border-bottom: 1px solid var(--rule); }
+  .crow {
+    appearance: none; -webkit-appearance: none; background: transparent; border: 0; margin: 0; width: 100%;
+    text-align: left; font: inherit; color: inherit; padding: 0.42rem 0; cursor: pointer; border-radius: 0;
+  }
+  .crow:hover { background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+  .crow[aria-expanded="true"] { background: var(--paper-2); }
+  .crow .lab { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; align-items: center; min-width: 0; padding-left: 0.2rem; }
+  .crow .no { font: 600 0.68rem/1.3 var(--f-mono); color: var(--ink-3); min-width: 1.5rem; }
+  .crow .ln { font: 600 var(--t-sm)/1.3 var(--f-ui); color: var(--ink); }
+  .crow .tw { font: 600 0.72rem/1 var(--f-ui); color: var(--ink-3); margin-left: auto; padding-right: 0.3rem; }
+  .crow[aria-expanded="true"] .tw { transform: rotate(90deg); }
+  .crow .ex { flex-basis: 100%; padding-left: 2rem; font: 500 0.72rem/1.4 var(--f-mono); color: var(--ink-2); }
+  .cstrip .rt { font: 500 0.68rem/1.3 var(--f-mono); color: var(--ink-2); }
+  .cstrip .rt--no { font: italic 400 var(--t-xs)/1.25 var(--f-body); color: var(--ink-3); }
+  .trk {
+    display: block; position: relative; height: 1.7rem; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+    background: linear-gradient(to right, color-mix(in srgb, var(--warn-soft) 70%, transparent) 0 25%, transparent 25% 100%);
+  }
+  .trk--none { background: none; border-color: transparent; }
+  .trk .vl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--ink-3); }
+  .trk .vg { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--rule); }
+  .trk .bar { position: absolute; left: 0; top: 50%; height: 6px; transform: translateY(-50%); border-radius: 0 3px 3px 0; background: color-mix(in srgb, var(--ink) 42%, transparent); }
+  .trk .bar--iv { background: color-mix(in srgb, var(--ink) 14%, transparent); border: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); height: 8px; }
+  .trk .bar--fl { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 70%, transparent) 0 6px, transparent 6px 9px); }
+  .trk .bar--iv.bar--fl { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 30%, transparent) 0 6px, transparent 6px 9px); border-color: color-mix(in srgb, var(--warn) 70%, transparent); }
+  .trk .bar--2 { top: 82%; height: 3px; background: color-mix(in srgb, var(--ink) 26%, transparent); }
+  .trk .ov { position: absolute; right: 0.3rem; top: 50%; transform: translateY(-50%); font: 600 0.66rem/1 var(--f-mono); color: var(--ink); background: var(--paper-3); padding: 0.1rem 0.25rem; border-radius: 3px; }
+  .cdet { padding: var(--s-3) var(--s-3) var(--s-4); background: var(--paper-2); display: grid; gap: var(--s-3); }
+  .cdet[hidden] { display: none; }
+  .cdet dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); }
+  @media (max-width: 640px) { .cdet dl { grid-template-columns: minmax(0, 1fr); } }
+  .cdet dt { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .cdet dd { margin: 0.2rem 0 0; font-size: var(--t-sm); line-height: 1.45; }
+  .cdet .go { font: 600 var(--t-sm)/1.2 var(--f-ui); }
+  .ckey { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font: 500 var(--t-xs)/1.4 var(--f-ui); color: var(--ink-2); align-items: center; }
+  .ckey .k { display: inline-flex; gap: 0.45rem; align-items: center; }
+  .ckey i { display: inline-block; flex: none; }
+  .ckey i.b { width: 1.6rem; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 42%, transparent); }
+  .ckey i.bi { width: 1.6rem; height: 8px; border: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); border-radius: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .ckey i.bf { width: 1.6rem; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 70%, transparent) 0 6px, transparent 6px 9px); }
+  .ckey i.b2 { width: 1.6rem; height: 3px; background: color-mix(in srgb, var(--ink) 26%, transparent); }
+  .ctable summary { font: 600 var(--t-sm)/1.3 var(--f-ui); cursor: pointer; padding: var(--s-2) 0; }
+  .ctable td { min-width: 8.5rem; }
+  .ctable td:first-child { min-width: 2.2rem; font: 600 var(--t-xs)/1.5 var(--f-mono); color: var(--ink-2); }
+  .ctable td:nth-child(2) { font-family: var(--f-ui); font-weight: 600; min-width: 10rem; }
+  .ctable tr.grp td { font: 700 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); background: var(--paper-2); padding-left: 0.5rem; }
+  @media (max-width: 720px) {
+    .chead, .crow { grid-template-columns: minmax(0, 1fr); }
+    .chead .lbl { display: none; }
+    .chead .ax .lbl { display: block; }
+    .crow { padding: 0.45rem 0 0.4rem; }
+    .crow .ex { padding-left: 0.2rem; }
+    .cstrip { padding-left: 0.2rem; }
+  }
+
+  /* doors and domain cards */
+  .door-wrap { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+  .door .eyebrow { color: var(--stat); }
+  .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4) var(--s-5); margin-top: var(--s-6); }
+  .topic { display: grid; gap: var(--s-2); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .topic .no { font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .topic h3 { font-family: var(--f-ui); font-size: var(--t-md); font-weight: 700; line-height: 1.3; }
+  .topic p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .topic .go { font: 600 var(--t-sm)/1.3 var(--f-ui); }
+
+  /* tables */
+  .ltab th, .stab th, .otab th, .vtab th, .ftab th { white-space: normal; }
+  .ltab td:first-child { min-width: 3rem; }
+  .ltab td:nth-child(2) { font-family: var(--f-ui); font-weight: 600; min-width: 10rem; }
+  .ltab td:nth-child(3) { min-width: 16rem; }
+  .stab td { min-width: 10rem; }
+  .stab td:first-child { font-family: var(--f-ui); font-weight: 600; }
+  .stab td:nth-child(2) { min-width: 15rem; }
+  .vtab td { min-width: 9rem; }
+  .vtab td:first-child { min-width: 3.2rem; font: 600 var(--t-xs)/1.5 var(--f-mono); color: var(--ink-2); }
+  .vtab td:nth-child(3) { min-width: 16rem; }
+  .vtab td:nth-child(4) { min-width: 11rem; }
+  .otab td { min-width: 10rem; }
+  .otab td:first-child { font-family: var(--f-ui); font-weight: 700; min-width: 10rem; }
+  .otab td:nth-child(2) { min-width: 16rem; }
+  .ftab td { min-width: 10rem; }
+  .ftab td:first-child { font-family: var(--f-mono); font-size: var(--t-xs); min-width: 8rem; white-space: nowrap; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+
+  /* feature cards */
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4) var(--s-5); }
+  .feat { display: grid; gap: var(--s-2); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .feat--bad { border-top-color: var(--bad); }
+  .feat--stat { border-top-color: var(--stat); }
+  .feat--warn { border-top-color: var(--warn); }
+  .feat .no { font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .feat h3 { font-family: var(--f-ui); font-size: var(--t-md); font-weight: 700; line-height: 1.3; }
+  .feat p, .feat li { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .feat ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-1); }
+  .eq { font-family: var(--f-mono); font-size: 0.86em; white-space: nowrap; }
+  .tally { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font: 500 var(--t-sm)/1.4 var(--f-ui); color: var(--ink-2); align-items: center; margin-top: var(--s-4); }
+  .tally span { display: inline-flex; gap: 0.4rem; align-items: center; }
+  .tally b { font-family: var(--f-mono); color: var(--ink); }
+
+  /* exchanges */
+  .words { display: grid; gap: var(--s-5); }
+  .exch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
+  .exch > h3 { grid-column: 1 / -1; font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .exch .side { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+  .exch .who { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .exch .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .exch .note { grid-column: 1 / -1; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; border-left: 3px solid var(--stat); padding-left: var(--s-3); }
+  @media (max-width: 700px) { .exch { grid-template-columns: minmax(0, 1fr); } }
+
+  /* what can safely be said */
+  .say { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  @media (max-width: 820px) { .say { grid-template-columns: minmax(0, 1fr); } }
+  .say .card { display: grid; gap: var(--s-3); align-content: start; }
+  .say .card h3 { font-family: var(--f-ui); font-size: var(--t-md); font-weight: 700; }
+  .say .card ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-1); font-size: var(--t-sm); line-height: 1.5; }
+  .say .how { font-size: var(--t-sm); color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+
+  /* across the site */
+  .across { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+  .xsec { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .xsec .t { font-family: var(--f-ui); font-weight: 700; font-size: var(--t-sm); }
+  .xsec p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .facts .meta .gr { margin-right: 0.1rem; }
+  .sources a { word-break: break-word; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="earth"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hub-hero" aria-labelledby="hub-title">
+    <div class="hero-top">
+      <div class="stack">
+        <span class="eyebrow">Earth and climate</span>
+        <h1 id="hub-title">Of about ninety Earth and climate scaling claims, one reaches rung B, and only <em>provisionally</em></h1>
+      </div>
+      <p class="lede">That one is the mass–size dimension of snowflake aggregates, d<sub>f</sub> ≈ 2.05 ± 0.1. Its grade rests on one group's simulation-plus-theory study over about 1–1.5 decades, and the observational check is on aggregate aspect ratios, not on d<sub>f</sub>. A second tier is established scaling with a contested mechanism. Everything else is non-universal, a descriptive regression, or violated as stated. The chart lists all 94 rows of the research report's master claim table.</p>
+    </div>
+
+    <figure class="fig cchart" id="claims" aria-labelledby="c-cap">
+      <a class="skip" href="#pages">Skip the chart</a>
+      <div class="ctop">
+        <div class="frow">
+          <span class="flab" id="f-dom-l">Domain</span>
+          <div class="seg" role="group" aria-labelledby="f-dom-l" id="f-dom">
+            <button type="button" data-value="all" aria-pressed="true">All eight</button>
+            <button type="button" data-value="1" aria-pressed="false">Seismology</button>
+            <button type="button" data-value="2" aria-pressed="false">Rivers, landscapes, lakes</button>
+            <button type="button" data-value="3" aria-pressed="false">Wildfires</button>
+            <button type="button" data-value="4" aria-pressed="false">Hydrology</button>
+            <button type="button" data-value="5" aria-pressed="false">Atmosphere and clouds</button>
+            <button type="button" data-value="6" aria-pressed="false">Mass movements, eruptions, ice</button>
+            <button type="button" data-value="7" aria-pressed="false">Coastlines and islands</button>
+            <button type="button" data-value="8" aria-pressed="false">Climate</button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="flab" id="f-gr-l">Grade contains</span>
+          <div class="seg" role="group" aria-labelledby="f-gr-l" id="f-gr">
+            <button type="button" data-value="all" aria-pressed="true">Any</button>
+            <button type="button" data-value="B" aria-pressed="false">B (provisional)</button>
+            <button type="button" data-value="C" aria-pressed="false">C</button>
+            <button type="button" data-value="D" aria-pressed="false">D</button>
+            <button type="button" data-value="E" aria-pressed="false">E</button>
+            <button type="button" data-value="R" aria-pressed="false">R</button>
+            <button type="button" data-value="X" aria-pressed="false">X</button>
+            <button type="button" data-value="Am" aria-pressed="false">A, inside a model, theorem or theory</button>
+            <button type="button" data-value="bl" aria-pressed="false">Below ladder or no rung</button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="flab" id="f-cat-l">What can be said</span>
+          <div class="seg" role="group" aria-labelledby="f-cat-l" id="f-cat">
+            <button type="button" data-value="all" aria-pressed="true">Any</button>
+            <button type="button" data-value="safe" aria-pressed="false">Safe headline</button>
+            <button type="button" data-value="caveat" aria-pressed="false">Caveat required</button>
+            <button type="button" data-value="caution" aria-pressed="false">Cautionary example</button>
+            <button type="button" data-value="excl" aria-pressed="false">Not a power law</button>
+            <button type="button" data-value="none" aria-pressed="false">No category assigned</button>
+          </div>
+        </div>
+        <span class="count" id="c-count" aria-live="polite"></span>
+      </div>
+      <div class="cgrid">
+        <div class="chead" aria-hidden="true">
+          <span class="lbl">Claim · grade · exponent with its type, as the table gives them</span>
+          <div class="ax">
+            <span class="lbl">Range, in the table's words</span>
+            <div>
+              <div class="zones"><span>Under 2</span><span>Decades, where the table gives a number</span></div>
+              <div class="ticks"><span style="left:0">0</span><span style="left:25%">2</span><span style="left:50%">4</span><span style="left:75%">6</span><span style="left:100%">8</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="crows" id="c-rows"></div>
+      </div>
+      <div class="ckey" aria-label="Chart key">
+        <span class="k"><i class="b"></i>Range in decades, as the table states it</span>
+        <span class="k"><i class="bi"></i>Stated as an interval or an upper bound</span>
+        <span class="k"><i class="bf"></i>Flagged by the table: “claimed”, “total” or [unverified]</span>
+        <span class="k"><i class="b2"></i>A second range in the same cell</span>
+        <span class="k"><span class="grade" data-g="C">C</span>A rung of the ladder</span>
+        <span class="k"><span class="glab">A (model)</span>An exact result inside a model or theorem, or a label that is not a rung</span>
+      </div>
+      <figcaption id="c-cap"><b>Figure</b>Each row is one row of the report's master claim table, in table order under the report's eight domain headings. The grade is copied from the table's grade cell; a cell with two letters shows both. The line under each name is the table's exponent cell, with a tag for its type: PDF (density) or CCDF (exceedance) for a distribution, reg for a regression or conditional-mean exponent, spec for a spectral exponent, H for a Hurst-type exponent, D for a fractal dimension named by estimator. A bar shows the range in linear decades where the table's “Data; decades” cell gives a number: <span id="c-nd"></span> rows do, and the others print what the cell says instead. The shaded band marks ranges under two decades, the report's “two-decade standard”. The third filter uses the four groups of the report's guidance on <a href="#say">what can safely be said</a>; the report names laws, and this page matched them to table rows, so a row may carry two groups or none. Select a row for the form, data, fit method, alternatives tested, rationale and sources. The table has no mechanism column: where the report's <a href="#soc">audit of self-organized criticality</a> names the law, the row quotes that audit's best-supported explanation. <a href="#grades">How to read grades and markers</a>.</figcaption>
+      <details class="ctable">
+        <summary>Show all 94 rows as a table</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Law</th><th>Form</th><th>Exponent (type)</th><th>Data; decades</th><th>Method</th><th>Alternatives tested</th><th>Grade</th><th>Rationale</th></tr></thead>
+            <tbody id="c-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+
+    <div class="figs" role="list">
+      <div role="listitem"><span class="v">B (provisional)</span><span class="k">The highest rung any Earth or climate law reaches: snowflake aggregates, mass–size dimension d<sub>f</sub> ≈ 2.05 ± 0.1. One group's simulation-plus-theory study over about 1–1.5 decades; the aircraft comparison matches simulated aspect ratios, not d<sub>f</sub>. Holding B without qualification would need independent replication.</span></div>
+      <div role="listitem"><span class="v">β ≈ 0.61–0.68</span><span class="k">CCDF exponent of the Gutenberg–Richter law in seismic moment at the global scale, over about 5 decades of moment (M<sub>w</sub> 5.75 to 9.1, a range the report derives), fitted by maximum likelihood and tested against tapered alternatives. Rung C: no theory gives the value.</span></div>
+      <div role="listitem"><span class="v">19–36%</span><span class="k">Bias in measured cloud-size exponents from finite-domain truncation alone (DeWitt &amp; Garrett 2024). The report's conclusion is that the first-order uncertainty in geophysical exponents is methodological, not statistical.</span></div>
+    </div>
+  </section>
+
+  <!-- SUBPAGES -->
+  <section class="wrap sec" id="pages" aria-labelledby="pages-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Two subpages</span><p class="note">Both are built from one research report, <i>Earth and climate scaling laws</i>. This page carries its master table and its cross-cutting sections.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="pages-h">Eight domains on two subpages: a few laws hold over a stated window, and many more show how exponents are made</h2>
+          <p>For each domain the report asks what the laws are, how good the evidence is (data, decades, fit method), which mechanisms have been proposed, and what grade each claim earns. Each subpage gives the full evidence for its domains; the cards below summarise them.</p>
+        </div>
+        <div class="two">
+          <div class="door-wrap">
+            <a class="door door--stat" href="earth-solid.html">
+              <span class="eyebrow">Subpage · seismology, rivers, hazards, ice, coasts</span>
+              <h3>Solid Earth and hazards</h3>
+              <ul>
+                <li>The Gutenberg–Richter law in seismic moment is quasi-universal at the global scale and earns rung C; regional b-values are rung E, and no theory predicts β ≈ 2/3.</li>
+                <li>River networks are the only Earth-science case in which several exponents are tied by scaling relations and checked in the same basins. Horton ratios are statistically inevitable in random networks.</li>
+                <li>Landslide, rockfall, avalanche and eruption distributions are shaped by inventory methods, and coastline dimensions are regression-grade over about 1–3 decades.</li>
+              </ul>
+              <span class="go">Open solid Earth and hazards <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Solid Earth and hazards sections"><a href="earth-solid.html#seismology">Seismology</a><a href="earth-solid.html#rivers">Rivers</a><a href="earth-solid.html#topography">Topography</a><a href="earth-solid.html#lakes">Lakes</a><a href="earth-solid.html#mass-movements">Mass movements</a><a href="earth-solid.html#ice">Ice</a><a href="earth-solid.html#coastlines">Coastlines</a><a href="earth-solid.html#islands">Islands</a><a href="earth-solid.html#scorecard">Scorecard</a><a href="earth-solid.html#facts">Facts</a><a href="earth-solid.html#sources">Sources</a></nav>
+          </div>
+          <div class="door-wrap">
+            <a class="door door--stat" href="earth-climate.html">
+              <span class="eyebrow">Subpage · fire, hydrology, atmosphere, climate</span>
+              <h3>Fire, water, air and climate</h3>
+              <ul>
+                <li>Wildfire sizes fail a pure power-law test: the one Clauset–Shalizi–Newman test gives “with cut-off”.</li>
+                <li>The Hurst phenomenon is secure as a statistic but not as proof of long memory. Cloud geometry is robust across sensors but almost entirely regression-fitted.</li>
+                <li>Climate variability is a red continuum of piecewise-approximate power-law segments. Tipping-point early warnings are qualitatively replicated, but their timing extrapolations are not robust.</li>
+              </ul>
+              <span class="go">Open fire, water, air and climate <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Fire, water, air and climate sections"><a href="earth-climate.html#wildfires">Wildfires</a><a href="earth-climate.html#hydrology">Hydrology</a><a href="earth-climate.html#floods">Floods</a><a href="earth-climate.html#clouds">Clouds</a><a href="earth-climate.html#rain">Rain</a><a href="earth-climate.html#snowflakes">Snowflakes</a><a href="earth-climate.html#climate">Climate</a><a href="earth-climate.html#tipping">Tipping points</a><a href="earth-climate.html#scorecard">Scorecard</a><a href="earth-climate.html#facts">Facts</a><a href="earth-climate.html#sources">Sources</a></nav>
+          </div>
+        </div>
+
+        <div class="topics" id="domains">
+          <div class="topic"><span class="no">Domain 1 · rows 1–16</span><h3>Seismology is the most statistically mature field in the compilation</h3><p>It adopted maximum-likelihood estimation (Aki 1965) about 45 years before Clauset, Shalizi and Newman. The Gutenberg–Richter law in moment is quasi-universal at the global scale, with CCDF β ≈ 0.61–0.68 across plate-boundary types (Bird &amp; Kagan 2004). Its weaknesses are the choice of completeness magnitude, where methods disagree by 0.5 magnitude units at the median (Lombardi et al. 2025), the rarity of goodness-of-fit tests, and the absence of any mechanism that predicts β ≈ 2/3.</p><a class="go" href="earth-solid.html#seismology">Seismology <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Domain 2 · rows 17–30</span><h3>River exponents are tied together, and Horton ratios are uninformative</h3><p>Drainage-area τ (PDF ≈ 1.43), Hack's h (a conditional-mean exponent), sinuosity and relief self-affinity were all measured in 21 basins, and two scaling relations among them were verified (Rigon et al. 1996). The window is only about 2 decades of area inside each basin. Horton ratios are statistically inevitable in random networks (Kirchner 1993), and topography is not a single fractal. The lake-size tail is fitted to Clauset-style standards: PDF τ = 2.14 above 0.46 km² after a 2017 corrigendum.</p><a class="go" href="earth-solid.html#rivers">Rivers <span aria-hidden="true">→</span></a> <a class="go" href="earth-solid.html#topography">Topography <span aria-hidden="true">→</span></a> <a class="go" href="earth-solid.html#lakes">Lakes <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Domain 3 · rows 31–34</span><h3>Wildfire sizes have a heavy tail with a cutoff</h3><p>For 203,785 wildfires on US federal land the pure power law had p = 0.05 and lost to a power law with cutoff (Clauset, Shalizi &amp; Newman 2009). The satellite datasets define “a fire” through merging windows and detection floors. The report infers that climate change is moving the upper cutoff <span class="mk mk--ih">writer's inference</span>; no paper found tests whether the exponent changes.</p><a class="go" href="earth-climate.html#wildfires">Wildfires <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Domain 4 · rows 35–50</span><h3>The Hurst phenomenon is secure as a statistic, not as proof of long memory</h3><p>Hydrology's tail and multifractal parameters are regional and estimator-dependent. Hydrology's best power law is the 1/f spectrum of stream chemistry, measured on 45 solutes at one Welsh site with spectral slopes of 1.03 ± 0.11 and 1.06 ± 0.15 over 3–4 decades, from hours to decades (Kirchner &amp; Neal 2013). Three mechanisms reproduce that spectrum, so the slope alone cannot identify the cause.</p><a class="go" href="earth-climate.html#hydrology">Hydrology <span aria-hidden="true">→</span></a> <a class="go" href="earth-climate.html#floods">Floods <span aria-hidden="true">→</span></a> <a class="go" href="earth-climate.html#rain">Rain <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Domain 5 · rows 51–64</span><h3>Cloud geometry is replicated across sensors and fitted almost only by regression</h3><p>The area–perimeter dimension of clouds is D = 1.35 ± 0.05 over about 3 decades of length, an ensemble value fitted across many clouds, and cloud-size power laws span about 5 decades of area. Finite-domain truncation alone biases the size exponents by 19–36% (DeWitt &amp; Garrett 2024), and no full Clauset-style analysis with truncation correction and likelihood-ratio tests has been published. Snowflake aggregates carry the section's one <span class="gr"><span class="grade" data-g="B">B</span> <span class="gq">(provisional)</span></span>.</p><a class="go" href="earth-climate.html#clouds">Clouds <span aria-hidden="true">→</span></a> <a class="go" href="earth-climate.html#rain">Rain clusters <span aria-hidden="true">→</span></a> <a class="go" href="earth-climate.html#snowflakes">Snowflakes <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Domain 6 · rows 65–75</span><h3>Inventory methods shape landslide, rockfall, avalanche and eruption exponents</h3><p>Amalgamation of landslide polygons shifts the fitted exponent by up to about 50% (Marc &amp; Hovius 2015). The LiDAR survey interval changes the rockfall exponent (Williams et al. 2019 <span class="mk mk--dag">†</span>). Under-recording produces the volcanic b = 0.46 (Brown et al. 2014). No geohazard study measured a second exponent tied to the first by a scaling relation, which is why nothing in this domain exceeds C.</p><a class="go" href="earth-solid.html#mass-movements">Mass movements <span aria-hidden="true">→</span></a> <a class="go" href="earth-solid.html#ice">Ice <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Domain 7 · rows 76–84</span><h3>Coastline dimensions are regression-grade</h3><p>They span about 1–3 decades, differ by up to about 0.1 between estimators on the same line (Ma, Liu &amp; Chen 2016), and fail stronger tests of Schramm–Loewner evolution (Abril et al. 2024, <i>Physica A</i> 653:130066). The island-area (Korčák) tail, CCDF K ≈ 0.65 by maximum likelihood over 1–10⁵ km², earns rung C; Imre and Novotný argue that the exponent “is not directly related to fractal dimension”.</p><a class="go" href="earth-solid.html#coastlines">Coastlines <span aria-hidden="true">→</span></a> <a class="go" href="earth-solid.html#islands">Islands <span aria-hidden="true">→</span></a></div>
+          <div class="topic"><span class="no">Domain 8 · rows 85–94</span><h3>Climate variability is a red continuum, not a universal exponent</h3><p>The continuum is made of piecewise-approximate power-law segments, each spanning at most about 3 decades, and a sum of three relaxation processes reproduces it (Fredriksen &amp; Rypdal 2017). For the Atlantic overturning circulation, the paper by Ditlevsen and Ditlevsen gives a 95% interval of 2037–2109 with a maximum-likelihood estimate of 2065; “2025–2095” is the press-release figure. The report grades any specific tipping date below the ladder.</p><a class="go" href="earth-climate.html#climate">Climate <span aria-hidden="true">→</span></a> <a class="go" href="earth-climate.html#tipping">Tipping points <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRADES -->
+  <section class="wrap sec" id="grades" aria-labelledby="grades-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Grades and markers</span><p class="note">Grades, conventions and flags are copied from the report and never upgraded. <a href="index.html#read">How the site grades evidence</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="grades-h">Grades reuse the series benchmark ladder, and every distribution exponent is labelled PDF or CCDF</h2>
+          <p>The ladder is the one defined for <a href="physics.html#grades">critical phenomena and disordered matter</a>. It ranks claims by how many independent kinds of evidence they combine. Range matters, but it is neither necessary nor sufficient.</p>
+        </div>
+        <div class="table-wrap ltab">
+          <table>
+            <thead><tr><th>Rung</th><th>Meaning</th><th>Criteria in brief</th></tr></thead>
+            <tbody>
+              <tr><td><span class="grade" data-g="A">A</span></td><td>Precision universality</td><td>Three or more asymptotic decades; two or more exponents tied by a relation or amplitude ratio; corrections fitted; theory far more precise than data; convergence across microscopically different systems</td></tr>
+              <tr><td><span class="grade" data-g="B">B</span></td><td>Class-level confirmation</td><td>Multiple signatures (independent exponents, scaling function, collapse, cutoff scaling) <i>or</i> a parameter-free universal number; class assignment explained microscopically</td></tr>
+              <tr><td><span class="grade" data-g="C">C</span></td><td>Scaling established, class or mechanism contested</td><td>A power law or collapse over about 1–3 decades with one or two exponents; mechanism disputed</td></tr>
+              <tr><td><span class="grade" data-g="D">D</span></td><td>Effective or pre-asymptotic</td><td>Reproducible, but known to differ from the asymptotic value because of crossovers or corrections</td></tr>
+              <tr><td><span class="grade" data-g="E">E</span></td><td>Non-universal or tunable</td><td>The exponent varies continuously with material, drive, region, method or preparation</td></tr>
+              <tr><td><span class="grade" data-g="R">R</span></td><td>Empirical regression or descriptive law</td><td>No claim to asymptotic universality; typically ordinary least squares on log–log axes with no model comparison</td></tr>
+              <tr><td><span class="grade" data-g="X">X</span></td><td>Violated or refuted</td><td>The claim as stated fails a test</td></tr>
+              <tr><td><span class="glab">A (model)</span></td><td>Exact inside a model or theorem</td><td>Marks an exact result inside a model or theorem, such as Scheidegger's network, the fold normal form or the Bhattacharya trend theorem. It says nothing about nature.</td></tr>
+              <tr><td><span class="glab">Below ladder</span></td><td>Not rated</td><td>Marks claims too weakly supported to rate, or indices that are not exponents.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Source: <i>Earth and climate scaling laws</i>, “Grading scheme: the series benchmark ladder”. Several of the research notes behind the report used looser local meanings for D and E (“narrow range”, “weak”); the report re-mapped every grade to the definitions above, so some differ from the notes by one symbol. On this page no law of nature carries an A: every A in the chart is an exact result inside a model, theorem or theory and is printed as a plain label.</p>
+
+        <div class="two" style="margin-top: var(--s-6)">
+          <div class="stack" style="align-content: start">
+            <div class="card">
+              <span class="eyebrow" style="color: var(--stat)">Exponent conventions: PDF and CCDF differ by one</span>
+              <p class="small" style="margin-top: var(--s-3)"><b>PDF (density):</b> p(x) ∝ x<sup>−α</sup>. <b>CCDF (exceedance, cumulative):</b> N(≥x) ∝ x<sup>−(α−1)</sup>. A PDF exponent of 2.4 is a CCDF exponent of 1.4. Much of the apparent disagreement in the landslide, floe, fire and cloud literatures comes from mixing the two.</p>
+              <p class="small" style="margin-top: var(--s-2)"><b>The Gutenberg–Richter b-value is a CCDF exponent in magnitude.</b> Using M₀ ∝ 10<sup>1.5 M<sub>w</sub></sup>, it converts to a CCDF exponent in seismic moment of β = 2b/3, and to a moment PDF exponent of 1 + β.</p>
+              <p class="small" style="margin-top: var(--s-2)"><b>Area to volume.</b> If V ∝ A<sup>γ</sup>, a PDF in area with exponent α<sub>A</sub> becomes a PDF in volume with α<sub>V</sub> = 1 + (α<sub>A</sub> − 1)/γ. <b>Diameter to area.</b> If A ∝ d², the PDF exponents satisfy α<sub>A</sub> = (α<sub>d</sub> + 1)/2.</p>
+            </div>
+            <div class="card">
+              <span class="eyebrow">Exponents that describe relations, not distributions</span>
+              <ul class="legend legend--wide" style="margin-top: var(--s-4)">
+                <li><span class="gtext">reg</span><span>Hack's h, Flint's θ, hydraulic-geometry and area–volume exponents are conditional-mean or regression exponents.</span></li>
+                <li><span class="gtext">spec</span><span>Spectral β is defined by S(f) ∝ f<sup>−β</sup>.</span></li>
+                <li><span class="gtext">H</span><span>Hurst exponents are labelled H<sub>fGn</sub> (Hurst convention, 0.5 = white noise) or H<sub>Haar</sub> (Lovejoy's fluctuation convention, 0 = 1/f).</span></li>
+                <li><span class="gtext">D</span><span>Fractal dimensions are labelled by estimator: divider, box-counting, correlation, area–perimeter or level-set.</span></li>
+              </ul>
+              <p class="small muted" style="margin-top: var(--s-3)">This site calls a pattern a complexity index under one decade, a limited-range fractal at one to two decades with a null and a benchmark, and a fractal at two or more decades with a passed null. Ranges are stated in linear decades.</p>
+            </div>
+          </div>
+          <div class="stack" style="align-content: start">
+            <div class="card">
+              <span class="eyebrow">Markers, as the report defines them</span>
+              <ul class="legend legend--wide" style="margin-top: var(--s-4)">
+                <li><span class="gtext">no mark</span><span><b>Unflagged in report.</b> The report does not say that unmarked values were checked against their sources, so this page does not call them checked.</span></li>
+                <li><span><span class="mk mk--unv">unverified</span></span><span><b>[unverified].</b> “The claim comes from background knowledge or an unopened source.”</span></li>
+                <li><span><span class="mk mk--dag">†</span></span><span><b>Dagger.</b> “A source was located but its full text was not opened, so attached numbers come from abstracts or secondary sources.”</span></li>
+                <li><span><span class="mk mk--ih">derived</span></span><span><b>[derived].</b> “Arithmetic done by the researchers or the writer from cited numbers.”</span></li>
+                <li><span><span class="mk mk--ih">inferred</span></span><span><b>[inferred].</b> “A convention or interpretation deduced rather than stated in the source.”</span></li>
+                <li><span><span class="mk mk--ih">writer's inference</span></span><span><b>Writer's inference.</b> Marks “conclusions drawn in this synthesis rather than stated by any source”.</span></li>
+                <li><span><span class="mk mk--pre">preprint</span></span><span><b>Peer-review status</b> is labelled for every 2024–2026 preprint and rapid study. An arXiv link to work the report cites with a journal is tagged <span class="mk">arXiv</span>.</span></li>
+              </ul>
+            </div>
+            <div class="callout callout--warn">
+              <p class="small">The report's guidance for every law it calls safe: state the exponent convention, the data span in decades, and the fit method, and call it a power law “over the observed range”, not a universal law. <a href="#say">What can safely be said</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATTERN -->
+  <section class="wrap sec" id="pattern" aria-labelledby="pat-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">What the grades show</span><p class="note">The report's opening summary of its own table. Evidence for each law is on the subpages.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="pat-h">One law reaches a provisional B, a second tier reaches C, and the rest is non-universal, regression-grade or violated</h2>
+          <p>The report graded about ninety claimed power laws, fractal dimensions and scaling relations across eight domains. It sorts them as follows.</p>
+        </div>
+        <div class="feats">
+          <div class="feat feat--stat"><span class="no"><span class="gr"><span class="grade" data-g="B">B</span> <span class="gq">(provisional)</span></span></span><h3>Class-level confirmation, held only provisionally</h3><p>The mass–size dimension of snowflake aggregates, d<sub>f</sub> ≈ 2.05 ± 0.1. The evidence is one group's study, published venue unverified, over roughly 1–1.5 decades of aggregate size. The aircraft comparison matches simulated aspect ratios, not d<sub>f</sub> itself. A second, independent, observation-based estimate for unrimed aggregates would secure B; a spread wider than ±0.1 across campaigns would demote it to C/E. <a href="earth-climate.html#snowflakes">Snowflakes</a>.</p></div>
+          <div class="feat"><span class="no"><span class="grade" data-g="C">C</span></span><h3>Established scaling with a contested mechanism</h3><p>Gutenberg–Richter in seismic moment (CCDF β ≈ 0.61–0.68 over about 5 decades, fitted by maximum likelihood and tested against tapered alternatives); Omori decay with p ≈ 1; the lake-size tail (PDF τ ≈ 2.1 above about 0.5 km²); drainage-area scaling (PDF τ ≈ 1.43, tied to Hack's exponent by a verified scaling relation); Tokunaga branching; 1/f stream chemistry; the island-area (Korčák) tail (CCDF K ≈ 0.65); cloud perimeter D ≈ 1.35 and cloud-size power laws over about 5 decades of area; glacier calving and iceberg sizes; and event-scale flood peak–area scaling.</p></div>
+          <div class="feat"><span class="no"><span class="grade" data-g="E">E</span></span><h3>Non-universal</h3><p>Landslides, rockfalls, snow avalanches, wildfires and flood tails. On this rung the exponent varies continuously with material, drive, region, method or preparation.</p></div>
+          <div class="feat"><span class="no"><span class="grade" data-g="R">R</span></span><h3>Descriptive regressions</h3><p>Horton ratios, hydraulic geometry, most coastline dimensions and climate spectral slopes.</p></div>
+          <div class="feat feat--bad"><span class="no"><span class="grade" data-g="X">X</span></span><h3>Violated as stated</h3><p>Pure power-law fire sizes, single-fractal topography, Marshall–Palmer raindrops as a power law, power-law Dansgaard–Oeschger waiting times, coastlines as SLE curves, and the characteristic-earthquake model as a general law.</p></div>
+        </div>
+        <div class="tally" id="tally" aria-label="Number of master-table rows whose grade cell contains each grade"></div>
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p><strong>The recurring reason is methodological.</strong> Completeness thresholds, detection limits, image truncation, polygon amalgamation, survey intervals, merging windows, regional pooling, proxy smoothing and superposed relaxation processes all move or manufacture exponents, and most of these literatures still fit by log–log regression without likelihood-ratio tests. <a href="#measurement">Eleven such mechanisms</a> recur across the eight domains.</p>
+          <p><strong>Matching a celebrated number shows little.</strong> Several different theories predict 4/3 and 187/91, so matching them says almost nothing about mechanism (<a href="#coincidences">the coincidences</a>). Self-organized criticality is not demonstrated as the cause of any geophysical power law; the better-tested explanations are branching cascades, threshold mechanics, fragmentation, finite-size effects, optimization and plain statistics (<a href="#soc">the audit</a>).</p>
+          <p>The strongest results are those where a second exponent or a process-based prediction was tested: Rigon's scaling relations for rivers, the recession-based flood-tail criterion, and the snowflake dimension. The Earth sciences supply a small number of headline-safe examples and a much larger number of instructive cautionary ones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEASUREMENT -->
+  <section class="wrap sec" id="measurement" aria-labelledby="mea-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Eleven mechanisms</span><p class="note">The report's cross-cutting section. Related catalogues: <a href="ecology.html#generators">the generators of ecological scaling</a> and <a href="foundations-mechanisms.html#imitators">the imitators of criticality</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="mea-h">Every Earth-science dataset passes through an instrument, a threshold and an object-definition rule before any exponent is fitted</h2>
+          <p>Crossovers, mixtures, sampling and aggregation manufacture power laws, and the Earth sciences supply the most concrete catalogue of it. Eleven mechanisms recur across the eight domains. They fall into four families.</p>
+        </div>
+
+        <h3 class="sub" id="cuts" style="margin-top: 0">Where the pipeline cuts the data</h3>
+        <div class="feats">
+          <div class="feat"><span class="no">1</span><h3>Catalog completeness is the seismological x<sub>min</sub></h3><ul><li>A completeness magnitude M<sub>c</sub> set too low flattens b.</li><li>Short-term incompleteness after large events lowers b in exactly the window that foreshock traffic lights use.</li><li>Method choice moves M<sub>c</sub> by a median 0.5 magnitude units and b by about 0.3 (<a href="https://academic.oup.com/gji/article/242/2/ggaf193/8152189">Lombardi et al. 2025</a>).</li><li>Volcanology has the same problem in time. Recording rates rise from below 20% before AD 1100 to near 100% since 1980, which flattens the apparent magnitude–frequency slope to b = 0.46 (<a href="https://link.springer.com/article/10.1186/2191-5040-3-5">Brown et al. 2014</a>; <a href="https://research-information.bris.ac.uk/ws/portalfiles/portal/90226996/art_3A10.1186_2Fs13617_016_0051_4.pdf">Rougier et al. 2016</a>).</li></ul></div>
+          <div class="feat"><span class="no">2</span><h3>Thresholds define the objects</h3><ul><li>Radar reflectivity above 20 dBZ defines rain clusters (<a href="http://research.atmos.ucla.edu/csi/REF/pdfs/mcs.pdf">Peters et al. 2009</a>).</li><li>A MODIS confidence flag defines clouds (<a href="https://atmos.uw.edu/~robwood/papers/cloudsize/cloudsize_submit_single.pdf">Wood &amp; Field 2011</a>).</li><li>A water-vapour level defines precipitation “islands” whose exponent changes non-monotonically with the level (<a href="https://pog.mit.edu/src/li_precipitation_clusters_water_vapor_islands_2022.pdf">Li et al. 2022</a>).</li><li>A contributing-area threshold defines channel heads, and drainage density scales with it as a power law (<a href="https://hess.copernicus.org/articles/28/3119/2024/hess-28-3119-2024.pdf">Yang, Choi &amp; Paik 2024</a>).</li><li>Zero-rain thresholding alone can halve the estimated multifractal α and triple C₁ (<a href="https://npg.copernicus.org/articles/20/343/2013/npg-20-343-2013.pdf">Gires et al. 2013</a>).</li></ul></div>
+          <div class="feat"><span class="no">3</span><h3>Image edges truncate objects</h3><p>Clouds cut by the domain edge bias exponents by 19–36%, in a direction that depends on whether truncated objects are kept or dropped: removing them overestimates the exponent by 24% with regression and 20% with maximum likelihood, and keeping them underestimates it by 36% and 19% (<a href="https://acp.copernicus.org/articles/24/8457/2024/acp-24-8457-2024.html">DeWitt &amp; Garrett 2024</a>). The sea-ice floe literature documents the same concave-down cumulative curves from finite images (<a href="https://online.ucpress.edu/elementa/article/doi/10.1525/elementa.304/112812/On-reconciling-disparate-studies-of-the-sea-ice">Stern et al. 2018</a>).</p></div>
+          <div class="feat"><span class="no">4</span><h3>Satellite detection floors create roll-overs</h3><p>One MODIS pixel is about 21 ha, and fires under 100 ha are underdetected (<a href="https://essd.copernicus.org/articles/11/529/2019/">Andela et al. 2019</a>). Mapping resolution and the minimum mappable lake produce the same effect for lakes and islands (<a href="https://aslopubs.onlinelibrary.wiley.com/doi/10.4319/lo.2011.56.1.0350">Seekell &amp; Pace 2011</a>).</p></div>
+        </div>
+
+        <h3 class="sub" id="merges">Where the pipeline merges or pools</h3>
+        <div class="feats">
+          <div class="feat"><span class="no">5</span><h3>Amalgamation merges landslide polygons</h3><p>Merged polygons make up 45–58% of the large ones in three inventories, and correction moves the exponent by up to about 50% (<a href="https://nhess.copernicus.org/articles/15/723/2015/nhess-15-723-2015.pdf">Marc &amp; Hovius 2015</a>).</p></div>
+          <div class="feat"><span class="no">6</span><h3>The LiDAR survey interval coalesces rockfalls</h3><p>Sequential rockfalls merge into single events at long intervals, and the exponent is stable only above about 12 hours (<a href="https://api.openalex.org/works/doi:10.1029/2019jf005225">Williams et al. 2019</a> <span class="mk mk--dag">†</span>).</p></div>
+          <div class="feat"><span class="no">7</span><h3>Fire-complex merging windows set the upper tail</h3><p>Windows of 4–10 days (Global Fire Atlas) or 3–14 days (FRY) decide whether adjacent burns become one megafire. Pixel stair-steps inflate perimeter complexity (<a href="https://www.nature.com/articles/sdata2018132">Laurent et al. 2018</a>).</p></div>
+          <div class="feat"><span class="no">8</span><h3>Aggregation across regions, triggers or glaciers broadens the tail</h3><ul><li>Summing Gutenberg–Richter laws with different b gives a concave curve that mimics a taper.</li><li>Pooling landslide inventories with different rollovers broadens the tail.</li><li>Pooling rescaled calving catalogs can manufacture a 12-decade line.</li><li>Pooling flood-generating mechanisms (snowmelt, convective, tropical-cyclone) gives heavy tails from light-tailed components (<a href="https://repositum.tuwien.at/bitstream/20.500.12708/128111/1/Merz-2022-Water%20Resources%20Research-vor.pdf">Merz et al. 2022</a>).</li><li>Pooling cloud regimes whose D ranges from 1.18 to 1.37 gives a mixture-average D (<a href="https://npg.copernicus.org/articles/31/497/2024/">Rees et al. 2024</a>).</li></ul></div>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p class="small"><strong>The superstatistics identity underlies all of the pooling cases.</strong> A gamma mixture of exponentials yields an exact power-law tail; the identity is set out on <a href="ecology.html#mixtures">Ecology and evolution</a>.</p>
+        </div>
+
+        <h3 class="sub" id="filters">Where the pipeline filters the signal</h3>
+        <div class="feats">
+          <div class="feat"><span class="no">9</span><h3>Proxy smoothing reshapes spectra</h3><ul><li>Bioturbation and firn diffusion are low-pass filters. They flatten spectra below the smoothing scale and steepen them just above it.</li><li>Firn diffusion's smoothing time grows down-core, so it can create an apparent change of β with age.</li><li>Interpolating irregular records adds a positive slope bias (<a href="https://npg.copernicus.org/articles/28/311/2021/">Hébert, Rehfeld &amp; Laepple 2021</a>).</li><li>Stitching records with different transfer functions creates spurious breaks.</li></ul></div>
+          <div class="feat"><span class="no">10</span><h3>Superposed AR(1) processes mimic power laws</h3><p>Three relaxation times a decade apart reproduce a spectrum with β ≈ 0.65 over 2–3 decades (<a href="https://journals.ametsoc.org/view/journals/clim/30/18/jcli-d-16-0877.1.xml">Fredriksen &amp; Rypdal 2017</a>). Aggregating AR(1) processes with broadly distributed coefficients yields long memory (Granger 1980 <span class="mk mk--unv">unverified</span>). River networks may do exactly this to rainfall (<a href="https://api.crossref.org/works/10.1029/2006WR005721">Mudelsee 2007</a>).</p></div>
+        </div>
+
+        <h3 class="sub" id="models">Where the model family hides the answer</h3>
+        <div class="feats">
+          <div class="feat"><span class="no">11</span><h3>Nonstationarity mimics Hurst behaviour</h3><p>A weakly dependent series plus a decaying trend c(m + n)<sup>β</sup> has Hurst exponent exactly 1 + β for −½ &lt; β &lt; 0 (<a href="https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/hurst-effect-under-trends/C2AE301B5EDA2EDA7A7FBDC50F232587">Bhattacharya, Gupta &amp; Waymire 1983</a>). Shifting means do the same (<a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/WR014i001p00135">Boes &amp; Salas 1978</a>). Dansgaard–Oeschger steps create a segment with H &gt; 0 in glacial records (<a href="https://esd.copernicus.org/articles/7/419/2016/">Nilsen et al. 2016</a>). Nonstationary noise creates false early-warning signals.</p></div>
+          <div class="feat"><span class="no">Also</span><h3>Log-Pearson III already has a power-law tail</h3><p>With positive log-space skew it is regularly varying, with CCDF index 1/θ <span class="mk mk--ih">derived</span>, so “power law or LP3” for floods is a false dichotomy.</p></div>
+          <div class="feat"><span class="no">Also</span><h3>Logarithmic scales build in power laws</h3><p>The VEI scale and eruption magnitude are logarithmic in volume, so constant frequency ratios per class are power laws by construction.</p></div>
+        </div>
+
+        <h3 class="sub" id="rules">Four rules for any geophysical exponent</h3>
+        <div class="prose">
+          <p><strong>Most of these mechanisms move an exponent; they do not create a power law from nothing.</strong> Amalgamation, coalescence, merging and truncation bend or shift real heavy tails. Aggregation, superposed relaxations and nonstationarity, in contrast, can manufacture apparent scaling where none exists.</p>
+          <ol>
+            <li>Report the pipeline parameter (M<sub>c</sub>, threshold, merging window, survey interval, pixel size, domain-to-pixel ratio) alongside every exponent.</li>
+            <li>Fit per regime before pooling, and treat the pooled distribution as a mixture to be tested.</li>
+            <li>Use maximum likelihood with x<sub>min</sub> selection and likelihood-ratio tests against log-normal and truncated forms (<a href="foundations-fitting.html#checklists">the Foundations checklists</a>). The equivalent for time series is information-criterion comparison among fGn, ARFIMA and sums of AR(1) processes.</li>
+            <li>Count decades <i>after</i> removing the instrument's transfer function.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COINCIDENCES -->
+  <section class="wrap sec" id="coincidences" aria-labelledby="coi-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">4/3 and 187/91</span><p class="note">The same equifinality is set out for physics on <a href="physics.html#equifinal">Physics of scaling</a>, and for coincident dimensions on <a href="fractals-statistical.html#mechanisms">Statistical fractals</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="coi-h">Several theories predict 4/3 and 187/91, so matching either number says almost nothing about mechanism</h2>
+          <p>The same few numbers keep appearing in clouds, coastlines, lakes, rain and fire. The report treats them as striking numerical coincidences, not as evidence of percolation.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <span class="eyebrow">Where the numbers appear</span>
+            <ul class="small" style="margin: var(--s-3) 0 0; padding-left: 1.1em; display: grid; gap: var(--s-2)">
+              <li><b>4/3 for clouds.</b> Cloud and rain perimeters give an area–perimeter D ≈ 1.35 ± 0.05 (<a href="https://npg.copernicus.org/articles/31/497/2024/">Rees et al. 2024</a>).</li>
+              <li><b>4/3 for coastlines.</b> Sapoval's damped-erosion coastlines converge to 4/3 in the gradient-percolation class (<a href="https://pdfs.semanticscholar.org/c776/8b4bf316f8ec6388513690ecca8e068b0d83.pdf">Sapoval et al. 2004</a>).</li>
+              <li><b>The SLE link.</b> 4/3 corresponds to Schramm–Loewner evolution with κ = 8/3 through D = 1 + κ/8, not κ = 4 (<a href="https://www.nature.com/articles/s41598-018-23489-x">de Castro et al. 2018</a>).</li>
+              <li><b>187/91 for clusters.</b> The 2D percolation Fisher exponent τ = 187/91 ≈ 2.055 (PDF; CCDF 96/91 ≈ 1.055) is claimed for rain clusters (<a href="http://research.atmos.ucla.edu/csi/REF/pdfs/mcs.pdf">Peters et al. 2009</a>), lakes (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4937396/">Cael &amp; Seekell 2016</a>) and, conditionally, cloud areas.</li>
+              <li><b>187/91 again, by accident.</b> The maximum-likelihood fire-size exponents (PDF 2.0–2.2) bracket it. The Clauset–Shalizi–Newman interval, 1.9–2.5, is far too wide to discriminate, and no mechanism links them.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="eyebrow">At least three independent theories give 4/3</span>
+            <ul class="small" style="margin: var(--s-3) 0 0; padding-left: 1.1em; display: grid; gap: var(--s-2)">
+              <li>The accessible external perimeter of 2D percolation, or equivalently SLE<sub>8/3</sub>.</li>
+              <li>Kondev–Henley contour loops of a self-affine surface, with D = (3 − H)/2 = 4/3 at H = 1/3. The water-vapour field of Li et al. has H ≈ 0.3, which gives about 1.35 (<a href="https://pog.mit.edu/src/li_precipitation_clusters_water_vapor_islands_2022.pdf">Li et al. 2022</a>).</li>
+              <li>Lovejoy–Schertzer turbulent-isoline arguments.</li>
+            </ul>
+            <p class="small" style="margin-top: var(--s-3)">The accessible-perimeter value is exact in 2D percolation, while the other two depend on an assumed Hurst exponent or turbulence scaling. Similarly, 187/91 is exact only <i>at</i> the percolation threshold, while level sets of self-affine surfaces give H-dependent cluster exponents.</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p><strong>The observed values match within wide errors or do not match at all.</strong> For lakes the PDF exponent is about 2.05–2.14 depending on threshold and dataset, and for rain clusters 1.65–2.05 depending on the sensor. The corrected global lake value, τ = 2.14, exceeds 2.055 by about 0.09, and no confidence interval for it was located. For cloud areas the comparison stays conditional: the source does not state, in the text read, whether its α = 0.95 ± 0.08 is a density or a cumulative exponent. If it is a CCDF exponent, the reported 95% interval of about 0.87–1.03 would just exclude 96/91 ≈ 1.055 <span class="mk mk--ih">derived</span>; if it is a PDF exponent, it is nowhere near 187/91. The same group documents truncation biases of 19–36%, an order of magnitude larger than the gap between 0.95 and 1.055, so consistency with 2D percolation can be neither claimed nor rejected.</p>
+          <p><strong>A number predicted by several theories has almost no power to discriminate among them.</strong> The likelihood ratio between two hypotheses that predict the same value is about 1, however precisely the value is measured. Measurement error makes it worse. Cloud perimeters vary from 1.18 to 1.37 by type, and coastline estimators differ by about 0.1 on the same line. That band covers 4/3 alongside a range of Hurst-dependent predictions. The same equifinality holds for the mesoscale −5/3 spectrum, which several mechanisms produce (<a href="physics-turbulence.html#turbulence2d">Turbulence, noise and growth</a>), and for the landslide PDF exponent of 2.4, which numerically equals a 2D fragmentation exponent with no causal link (<a href="physics-critical.html#fracture">Critical phenomena</a>).</p>
+          <p><strong>What would discriminate is a second, mechanism-specific observable.</strong> The report's candidates:</p>
+          <ul>
+            <li>the hull-versus-accessible-perimeter distinction (7/4 against 4/3);</li>
+            <li>left-passage probabilities, which coastlines fail (<a href="https://arxiv.org/html/2409.20315">Abril et al. 2024, <i>Physica A</i> 653:130066</a> <span class="mk">arXiv</span>);</li>
+            <li>the joint consistency of Korčák K, perimeter–area and volume–area exponents with a single H, which islands fail (<a href="https://arxiv.org/html/2512.16659">Oline et al.</a> <span class="mk">arXiv</span>);</li>
+            <li>cutoff scaling with distance from a threshold;</li>
+            <li>the Kondev–Henley loop-length exponent, (4 − 2H)/(3 − H), which would be about 1.25 at H = 1/3 <span class="mk mk--ih">derived</span>.</li>
+          </ul>
+          <p>Until such tests pass, the report's instruction is to present “4/3” and “187/91” as coincidences. Coastlines: <a href="earth-solid.html#coastlines">Solid Earth and hazards</a>. Lakes: <a href="earth-solid.html#lakes">the percolation match</a>. Clouds and rain clusters: <a href="earth-climate.html#clouds">Fire, water, air and climate</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOC -->
+  <section class="wrap sec" id="soc" aria-labelledby="soc-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Contested work</span><p class="note">Each side in its own words where the report quotes it, and in the report's summary where it does not. What self-organized criticality is, and how it is tested: <a href="foundations-mechanisms.html#soc">Foundations</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="soc-h">Self-organized criticality explains none of the report's geophysical power laws and describes several by analogy</h2>
+          <p>Explicit claims of self-organized criticality (SOC) appear in the reviewed literature for earthquakes, landslides (Hergarten's early models), snow avalanches (Birkeland &amp; Landry), calving (Åström), rain events (Peters et al.) and the precipitation pickup (Peters &amp; Neelin). None has passed the tests the report treats as diagnostic of criticality: scaling relations among independent exponents, shape collapse, finite-size scaling of the cutoff, and a measured drive-to-dissipation ratio.</p>
+        </div>
+        <div class="words">
+          <div class="exch">
+            <h3>Does the earthquake size law come from a critical point?</h3>
+            <div class="side"><span class="who">Criticality readings</span><p>Mean-field depinning models of heterogeneous faults give a moment PDF exponent τ = 3/2. Fisher and colleagues noted that this gives b = 3/4, “intriguingly close to values observed by Wesnousky” (<a href="https://arxiv.org/html/cond-mat/9703029">Fisher et al. 1997</a> <span class="mk">arXiv</span>). Kagan's critical-branching theory also predicts CCDF β = 1/2. He attributes the observed excess to identified biases: moment errors (+1–3%), aftershock clustering (+5–10%), multi-subevent complexity (+3–7%) and a depth-dependent corner (+2–6%). Corrected for these, β falls to 0.52–0.56 (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0040195110001885">Kagan 2010</a>). The video fact-checked <a href="#video">below</a> says quakes are self-organized critical and that “microscopic details don't matter”.</p></div>
+            <div class="side"><span class="who">The data and the tests</span><p>Raw global data give CCDF β of 0.61–0.68. The gap of about 0.1–0.18 is several times the maximum-likelihood standard errors of about ±0.02–0.04 <span class="mk mk--ih">derived</span>. No independent group has confirmed Kagan's corrections in the sources reviewed. After correcting boundary, finite-size and censoring biases, ETAS fits put natural seismicity “distinctly subcritical” (<a href="https://arxiv.org/abs/2404.16374">Li et al. 2025</a> <span class="mk">arXiv</span>). The exponents of the Olami–Feder–Christensen model vary with dissipation, and in its nonconservative regime it is probably not truly critical (<a href="https://arxiv.org/html/cond-mat/0608324">Wissel &amp; Drossel</a> <span class="mk">arXiv</span>). No field test of scaling relations was found.</p></div>
+            <p class="note">The report's fair statement: “mean-field depinning and critical branching predict CCDF β = 1/2; raw data give 0.61–0.68; a bias-corrected estimate of 0.52–0.56 exists but is unreplicated.” Neither “earthquakes are mean-field” nor “mean field is refuted” should be accepted. “Earthquakes are SOC” is graded <span class="grade" data-g="C">C</span> at best. Full account on <a href="earth-solid.html#seismology">Solid Earth and hazards</a>.</p>
+          </div>
+          <div class="exch">
+            <h3>Are wildfire sizes a critical power law?</h3>
+            <div class="side"><span class="who">For a power-law tail</span><p>For 203,785 wildfires on US federal land (1986–1996), Clauset, Shalizi and Newman fitted a PDF exponent α = 2.2(3) above x<sub>min</sub> = 6,324 ± 3,487 acres. A generalized-Pareto fit to Sequoia National Forest fires above 500 acres gives shape ξ ≈ 0.91–1.02, a PDF exponent of about 1.98–2.10 <span class="mk mk--ih">derived</span>, within error of that value (<a href="https://www.srs.fs.usda.gov/pubs/ja/ja_holmes015.pdf">Holmes, Huggett &amp; Westerling 2008</a>). The video lists wildfires among its power laws and calls fires self-organized critical.</p></div>
+            <div class="side"><span class="who">Against a pure power law and against criticality</span><p>The same fit used only about 521 tail fires, roughly 0.26% of records <span class="mk mk--ih">derived</span>. The pure power law had p = 0.05, below the authors' own 0.1 threshold, and lost to a power law with cutoff (LR = −5.02, p = 0.00) (<a href="https://arxiv.org/html/0706.1062v2">Clauset, Shalizi &amp; Newman 2009</a> <span class="mk">arXiv</span>). Newman had plotted these fire sizes among quantities that are <i>not</i> power laws, noting they “could follow a power law but with an exponential cutoff” (<a href="https://arxiv.org/pdf/cond-mat/0412004">Newman 2005</a> <span class="mk">arXiv</span>). The Drossel–Schwabl forest-fire model is not critical at any reachable size (<a href="ecology-landscapes.html#fire">Ecology</a>).</p></div>
+            <p class="note">The report's reading: “wildfire sizes follow a pure power law” is graded <span class="grade" data-g="X">X</span>, and the regionally varying heavy tail <span class="grade" data-g="E">E</span>, with PDF α ≈ 2.0–2.2 where fitted by maximum likelihood. Highly optimized tolerance is <i>consistent with</i> four fire catalogs, not <i>preferred by</i> a test: its fits were visual overlays with no likelihood test (<a href="https://moritzfirelab.org/wp-content/uploads/2019/05/moritz_etal_pnas_2005.pdf">Moritz et al. 2005</a>). Full account on <a href="earth-climate.html#wildfires">Fire, water, air and climate</a>.</p>
+          </div>
+          <div class="exch">
+            <h3>Are snow avalanches self-organized critical?</h3>
+            <div class="side"><span class="who">The original claim</span><p>Birkeland and Landry reported frequency–size power laws in avalanche paths “consistent with self-organized criticality”. The data were ordinal size classes, and the exponents are <span class="mk mk--unv">unverified</span> (<a href="https://api.openalex.org/works/doi:10.1029/2001GL014623">Birkeland &amp; Landry 2002</a> <span class="mk mk--dag">†</span>).</p></div>
+            <div class="side"><span class="who">Later analyses</span><p>A later analysis, with Birkeland among its authors, found crown depths best fitted by a GEV or Fréchet distribution with tail indices (CCDF) “from 2.8 to 4.6 over different avalanche paths”. The most parsimonious explanation “is neither self-organized criticality nor other complex cascades” but the maximum domain of attraction (<a href="https://api.openalex.org/works/doi:10.1029/2008GL035788">Bair, Dozier &amp; Birkeland 2008</a> <span class="mk mk--dag">†</span>). For blast-triggered slab avalanches, Faillettaz, Louchet and Grasso reproduce the range of exponents with a two-threshold cellular automaton operating “in the vicinity of a breakdown point rather than from self organization” (<a href="https://www.arxiv.org/pdf/cond-mat/0410134">2004</a> <span class="mk">arXiv</span>).</p></div>
+            <p class="note">The report grades snow-avalanche sizes <span class="grade" data-g="E">E</span> and the Birkeland–Landry SOC claim <span class="grade" data-g="X">X</span>. Full account on <a href="earth-solid.html#mass-movements">Solid Earth and hazards</a>.</p>
+          </div>
+          <div class="exch">
+            <h3>Is tropical rainfall at a self-organized critical point?</h3>
+            <div class="side"><span class="who">Peters and Neelin</span><p>The precipitation pickup follows P = a(w − w<sub>c</sub>)<sup>β</sup> with β = 0.215 ± 0.02, a critical-type exponent of a conditional mean, across four ocean basins. The authors interpreted the quasi-equilibrium attractor as “the critical point of a continuous phase transition and … an instance of SOC” (<a href="https://sites.santafe.edu/~ole/PetersNeelin2006.pdf">Peters &amp; Neelin 2006</a>).</p></div>
+            <div class="side"><span class="who">Objections and alternatives</span><p>The threshold w<sub>c</sub> is fitted jointly with β, a textbook degeneracy; (w − w<sub>c</sub>) spans at most about 1 decade <span class="mk mk--ih">inferred</span>; the fitted quantity is a conditional mean, so distribution-fitting tools do not apply; and the finite-size exponent γ/ν = 1.54(4) matches no known universality class. A model of passive vortex advection reproduces power-law rain-event sizes, N(s) ∝ s<sup>−0.95</sup> over nearly five decades; its author noted that “there is no obvious reason for the formation or precipitation of one raindrop to provoke similar events nearby” (<a href="https://arxiv.org/html/cond-mat/0210327">Dickman</a> <span class="mk">arXiv</span> <span class="mk mk--unv">venue unverified</span>).</p></div>
+            <p class="note">The report grades the pickup <span class="grade" data-g="R">R</span> as a parametrization, not a critical exponent, and lists SOC and quasi-equilibrium criticality in the atmosphere as asserted, not demonstrated. Full account on <a href="earth-climate.html#rain">Fire, water, air and climate</a>.</p>
+          </div>
+        </div>
+
+        <h3 class="sub" id="soc-table">Sixteen geophysical power laws and the explanation best supported for each</h3>
+        <div class="table-wrap stab">
+          <table>
+            <thead><tr><th>Geophysical power law</th><th>Best-supported explanation</th><th>Category</th><th>SOC status</th></tr></thead>
+            <tbody id="soc-tbody"></tbody>
+          </table>
+        </div>
+        <p class="tcap">Source: <i>Earth and climate scaling laws</i>, “SOC versus alternatives across geophysics”. All 16 rows are shown, in the report's words.</p>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p><strong>On present evidence, SOC <i>explains</i> none of the geophysical power laws in the report. It <i>describes</i> several by analogy.</strong> Its best case, calving, remains at rung C, because the 12-decade line was assembled from rescaled catalogs with no finite-size test.</p>
+          <p>The laboratory systems that do show SOC-like statistics, rice piles with elongated grains and Vycor acoustic emission, have exponents that do not match field values, and round-grain sandpiles are refuted as SOC (<a href="physics-critical.html#crackling">acoustic emission</a> and <a href="physics-critical.html#jamming">sandpiles</a> on Critical phenomena). The report's framing is that SOC is a historically important hypothesis that motivated the search, not the established mechanism.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="wrap sec" id="video" aria-labelledby="vid-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Veritasium fact-check</span><p class="note">The video's fire-model and universality segments are checked on <a href="ecology-landscapes.html#video">Movement, size and landscapes</a>. This table covers the earthquake claims and the remaining fire claims.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="vid-h">Most of the video's earthquake facts are correct, its criticality claim is contested, its wildfire power law is contradicted by its own rigor sources, and the suppression paradox is not a general law</h2>
+          <p>Times are positions in the video. Each verdict is the report's; the chip carries the verdict and is coloured by its least favourable word.</p>
+        </div>
+        <div class="table-wrap vtab">
+          <table>
+            <thead><tr><th>Time</th><th>Claim in the video</th><th>Evidence</th><th>Verdict</th></tr></thead>
+            <tbody>
+              <tr><td>26:30</td><td>Kobe earthquake, 17 Jan 1995</td><td>05:46:53 JST, 17 Jan 1995 (<a href="https://en.wikipedia.org/wiki/1995_Great_Hanshin_earthquake">Wikipedia</a>)</td><td><span class="vd" data-k="ok">Correct</span></td></tr>
+              <tr><td>26:30</td><td>On the Nojima fault</td><td>The Nojima fault on Awaji ruptured the surface; damaging slip continued beneath Kobe on other segments (<a href="https://iugs-geoheritage.org/geoheritage_sites/nojima-fault/">IUGS</a>)</td><td><span class="vd" data-k="part">Correct but incomplete</span></td></tr>
+              <tr><td>26:30</td><td>~40 km rupture</td><td>Nojima surface expression ~9 km; total ~40–50 km widely quoted, source model not opened</td><td><span class="vd" data-k="part">Plausible, [unverified]</span></td></tr>
+              <tr><td>26:30</td><td>Up to ~2 m slip</td><td>Maximum surface offsets 2.1 m horizontal and 1.2 m vertical (<a href="https://iugs-geoheritage.org/geoheritage_sites/nojima-fault/">IUGS</a>)</td><td><span class="vd" data-k="ok">Correct</span></td></tr>
+              <tr><td>26:30</td><td>&gt;6,000 deaths; ~300,000 displaced</td><td>“Over 6,400” deaths; “more than 300,000 residents were displaced” (<a href="https://www.preventionweb.net/news/1995-kobe-earthquake-reflecting-past-lessons-and-assessing-modern-resilience">PreventionWeb</a>)</td><td><span class="vd" data-k="ok">Correct</span> (official 6,434 <span class="mk mk--unv">unverified</span>)</td></tr>
+              <tr><td>—</td><td>Magnitude (not stated in the research notes)</td><td>M<sub>w</sub> 6.9; M<sub>JMA</sub> 7.3</td><td>Any 7.2–7.3 figure is on the JMA scale</td></tr>
+              <tr><td>12:56</td><td>Gutenberg–Richter: frequency falls exponentially with magnitude</td><td>b ≈ 1 regionally; global CCDF β 0.61–0.68 in moment (<a href="http://peterbird.name/publications/2004_global_coupling/Bird_and_Kagan_2004_BSSA.pdf">Bird &amp; Kagan 2004</a>)</td><td><span class="vd" data-k="ok">Correct</span>; omits regional variation and the upper taper</td></tr>
+              <tr><td>12:56</td><td>Energy rising exponentially with magnitude turns Gutenberg–Richter into a power law in energy</td><td>log E = 1.5M + const with b = 1 gives N(≥E) ∝ E<sup>−2/3</sup> <span class="mk mk--ih">derived</span></td><td><span class="vd" data-k="part">Correct mathematics, oversimplified causation</span>: a change of variables, not a mechanism</td></tr>
+              <tr><td>—</td><td>~32× energy per magnitude unit; ~1,000× per two units</td><td>10<sup>1.5</sup> = 31.6; USGS says “32 times” (<a href="https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity">USGS</a>)</td><td><span class="vd" data-k="ok">Correct.</span> The 27.5× figure is estimator-specific <span class="mk mk--unv">unverified</span>; “10× per unit” is amplitude, not energy</td></tr>
+              <tr><td>28:07</td><td>BTW sandpile avalanches resemble the earthquake energy distribution</td><td>BTW exponent does not match; mean-field and branching theories predict CCDF β = 1/2; OFC non-universal (<a href="https://arxiv.org/html/cond-mat/0608324">Wissel &amp; Drossel</a> <span class="mk">arXiv</span>)</td><td><span class="vd" data-k="part">Oversimplified</span></td></tr>
+              <tr><td>33:15</td><td>Quakes and fires are self-organized critical; “microscopic details don't matter”</td><td>ETAS subcritical (<a href="https://arxiv.org/abs/2404.16374">Li et al. 2025</a> <span class="mk">arXiv</span>); fire exponents vary by region; no universality class</td><td><span class="vd" data-k="bad">Contested / not supported</span></td></tr>
+              <tr><td>31:28</td><td>Real sandpiles don't show SOC; rice piles do</td><td>Consistent with the series' report on critical phenomena (rice piles only with elongated grains; <a href="physics-critical.html#jamming">Critical phenomena</a>)</td><td><span class="vd" data-k="ok">Correct</span></td></tr>
+              <tr><td>34:55</td><td>Earthquakes are a power law</td><td>Gutenberg–Richter in moment: maximum likelihood, about 5 decades, likelihood-ratio tested, with a taper</td><td><span class="vd" data-k="ok">Correct</span> (with taper)</td></tr>
+              <tr><td>34:55</td><td>Wildfires are a power law</td><td>Clauset–Shalizi–Newman verdict “with cut-off”, p = 0.05 (<a href="https://arxiv.org/html/0706.1062v2">CSN 2009</a> <span class="mk">arXiv</span>); Newman 2005 uses fires as a <i>non</i>-power-law example (<a href="https://arxiv.org/pdf/cond-mat/0412004">Newman 2005</a> <span class="mk">arXiv</span>)</td><td><span class="vd" data-k="bad">Contradicted by the video's own rigor sources</span></td></tr>
+              <tr><td>34:55</td><td>Floods are a power law</td><td>Heavy GEV tails in many gauges, but ξ varies −0.5 to +0.5; Malamud–Turcotte power laws are six-station regressions (<a href="https://repository.library.noaa.gov/view/noaa/59808/noaa_59808_DS1.pdf">Smith et al. 2018</a>)</td><td><span class="vd" data-k="part">Oversimplified</span>: heavy-tailed in many places, not a universal power law</td></tr>
+              <tr><td>20:03</td><td>Yellowstone 1988 as a suppression-caused megafire</td><td>793,880 acres (36%) of the park; 42 of 51 fires lightning-caused; natural-fire policy since 1972, with fires averaging ~1 acre in 1972–1987 (<a href="https://www.nps.gov/yell/learn/nature/1988-fires.htm">NPS</a>)</td><td><span class="vd" data-k="bad">Misleading</span></td></tr>
+              <tr><td>20:03</td><td>3/4 of fires under 1/4 acre; 1931 record ~18,000 acres; 1.4 million acres</td><td>Not on the NPS page; ~1.3 million acres across the ecosystem is a derived, uncertain reading</td><td><span class="vd" data-k="part">[unverified]</span></td></tr>
+              <tr><td>24:39</td><td>1935 “10 a.m. policy” led to fuel buildup and megafires</td><td>Policy date not verified; initial attack is “97 and 99 percent” successful and suppression drives large-fire extent (<a href="https://link.springer.com/article/10.1186/s40663-015-0033-8">Calkin et al. 2015</a>)</td><td><span class="vd" data-k="part">Partly supported</span> (policy <span class="mk mk--unv">unverified</span>)</td></tr>
+              <tr><td>24:39</td><td>Suppression shifts the distribution toward large fires (the paradox)</td><td>Supporting: Calkin, highly optimized tolerance (<a href="https://moritzfirelab.org/wp-content/uploads/2019/05/moritz_etal_pnas_2005.pdf">Moritz et al. 2005</a>). Complicating: air tankers cut large-fire size ~45% (<a href="https://www.srs.fs.usda.gov/pubs/ja/ja_holmes015.pdf">Holmes et al. 2008</a>); Canada 2023 area 93% from lightning fires (<a href="https://www.nature.com/articles/s41467-024-51154-7">Jain et al. 2024</a>)</td><td><span class="vd" data-k="part">Timescale- and ecosystem-dependent</span>; true in frequent-fire forests over decades, not a general law</td></tr>
+              <tr><td>35:50</td><td>Camp Fire (2018) made Merced Property &amp; Casualty insolvent</td><td>Supported: the California regulator took control on 30 November 2018 after Camp Fire claims “overwhelmed the small insurer to the point of insolvency” (<a href="https://www.insurance.ca.gov/0400-news/0100-press-releases/2018/release141-18.cfm">CDI release 141-18</a>; the report’s correction of 5 Dec 2026)</td><td><span class="vd" data-k="ok">Verified</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Source: <i>Earth and climate scaling laws</i>, “Veritasium fact-check: earthquakes, fires and the suppression paradox”. All 20 rows are shown. Rows without a time have none in the report.</p>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p><strong>One magnitude unit is about 32 times the energy, not 10 times.</strong> The textbook relation log E = 1.5M + const gives 10<sup>1.5</sup> ≈ 31.6× energy per magnitude unit and 10³ = 1,000× per two units. “One magnitude unit is 10× stronger” is 10× in amplitude, not in energy. The research notes also derived about 27.5× per unit (about 760× per two units) from a moment-to-energy conversion with slope 1.44 attributed to USGS; that figure is estimator-specific and is <span class="mk mk--unv">unverified</span> as a USGS headline number.</p>
+          <p><strong>Suppression and climate act on the same tail</strong> <span class="mk mk--ih">writer's inference</span>. A 97–99% initial-attack success rate means the escapes are selected by extreme weather. Climate change acts on that same filter, so suppression and climate effects are multiplicative and cannot be separated from size data alone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIOLOGY -->
+  <section class="wrap sec" id="biology" aria-labelledby="bio-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Bridge to fractal biology</span><p class="note">The report separates what the Earth-science data are <i>consistent with</i> from what they <i>establish</i>. Related pages: <a href="life-morphology.html#protocol">the box-counting protocol</a>, <a href="brain-morphology.html#taylor">the Taylor laboratory's work</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="bio-h">River nulls and coastline estimator gaps translate directly into standards for neurons, vessels and airways</h2>
+          <p>The Earth sciences supply the clearest real-world cases of the mixtures, thresholds and nulls that also govern the fractal analysis of living tissue.</p>
+        </div>
+        <div class="feats">
+          <div class="feat"><span class="no">Optimization</span><h3>River and vascular network models share a logic and a limitation</h3><p>Optimal channel networks reproduce river exponents only as feasible, dynamically reached optima, and their cost exponent γ = 1/2 is imported from the empirical slope–discharge regression (<a href="https://api.openalex.org/works/doi:10.1073/pnas.1322700111">Rinaldo et al. 2014</a> <span class="mk mk--dag">†</span>). The West–Brown–Enquist vascular model gives exactly 3/4 only with infinitely many levels; the finite model gives 0.81, outside empirical intervals, and Banavar's bound makes 3/4 a ceiling from geometry alone (<a href="life-metabolic.html#theory">Metabolic scaling</a>; <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000171">Savage et al. 2008</a>). Optimization and space-filling arguments are constraint-level explanations: strong when the cost exponent is measured independently, circular when it is borrowed from the same data. An analysis of vascular or neuronal trees should state which cost functional is assumed and where its exponent comes from.</p></div>
+          <div class="feat"><span class="no">Branching</span><h3>Horton ratios cannot discriminate among trees</h3><p>Topologically random networks give R<sub>B</sub> ≈ 3.8 ± 0.4 and R<sub>L</sub> ≈ 2.1 ± 0.4 (<a href="https://pdodds.w3.uvm.edu/research/papers/others/1993/kirchner1993a.pdf">Kirchner 1993</a>; the report notes these figures come from a summarizing fetch and should be checked against the printed page), and the Horton ratio dimension of that null is about 1.80 <span class="mk mk--ih">derived</span>. A Horton ratio or ratio-dimension for neurons, airways or vasculature, reported without a random-topology null, says nothing about developmental or functional design. The river literature suggests two remedies: Tokunaga side-branching statistics, for which the random null predicts exactly (a, c) = (1, 2) (<a href="https://link.springer.com/article/10.1007/s10712-021-09682-0">Kovchegov et al. 2022</a>), and sensitivity analyses of the threshold that defines a terminal branch, the analogue of the channel-head threshold (<a href="https://hess.copernicus.org/articles/28/3119/2024/hess-28-3119-2024.pdf">Yang et al. 2024</a>).</p></div>
+          <div class="feat"><span class="no">Measurement</span><h3>Coastline and cloud pitfalls carry straight over to neuron box-counting</h3><ul><li><b>Method.</b> On one coastline, divider D = 1.20 and box-counting D = 1.09 (<a href="https://www.ias.ac.in/public/Volumes/jess/125/08/1615-1621.pdf">Ma et al. 2016</a>).</li><li><b>Range.</b> A 0.37-decade range produced an impossible D = 0.88 (<a href="https://www.mdpi.com/2072-4292/15/9/2344">Yang et al. 2023</a>).</li><li><b>Resolution.</b> Cloud perimeter scales with pixel size as ξ<sup>1−D</sup> (<a href="https://npg.copernicus.org/articles/31/497/2024/">Rees et al. 2024</a>).</li><li><b>Truncation.</b> Image edges bias size exponents by 19–36% (<a href="https://acp.copernicus.org/articles/24/8457/2024/acp-24-8457-2024.html">DeWitt &amp; Garrett 2024</a>).</li></ul></div>
+          <div class="feat"><span class="no">Neurons</span><h3>The neuron literature shows parallel effects</h3><p>The Taylor laboratory's bipolar-cell D falls from 1.53 to 1.44 as arbor radius grows, within a window fixed at 0.25 µm at one end and at one-fifth of arbor size at the other (<a href="brain-morphology.html#dimensions">Neuron and brain shape</a>; <a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025</a>). The geophysical cases reinforce two practices that, in the report's words, the Taylor group already partly follows: report the estimator, the window in decades and the thresholding; and validate on synthetic benchmarks matched in size and resolution.</p></div>
+        </div>
+
+        <div class="words" style="margin-top: var(--s-6)">
+          <div class="exch">
+            <h3>Is limited-range scaling a legitimate basis for a dimension?</h3>
+            <div class="side"><span class="who">Taylor, Micolich and Jonas, in the Pollock exchange</span><p>Dismissing limited-range fractals would eliminate about half of published physical fractal studies (as the report summarises their argument; the exchange is on <a href="brain-morphology.html#t-pollock">Neuron and brain shape</a>).</p></div>
+            <div class="side"><span class="who">What the Earth-science record adds</span><p>It supports that descriptive point: nearly every coastline and cloud D in the report spans 1–3 decades. It also shows why such D values are best reported as method-bound indices and not as universal constants.</p></div>
+          </div>
+          <div class="exch">
+            <h3>Do natural boundaries cluster at the dimensions people prefer?</h3>
+            <div class="side"><span class="who">The fractal-fluency literature</span><p>Preference for statistical fractals peaks at mid-D, about 1.3–1.5 (<a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00060/full">Taylor et al. 2011</a>). The literature motivates this by the prevalence of such D in natural scenes. Its perceptual studies typically use box-counting on images or silhouettes, for example horizon silhouettes spanning D = 1.14–1.70 (<a href="https://journals.sagepub.com/doi/10.1068/p5918">Hagerhall et al. 2008</a>).</p></div>
+            <div class="side"><span class="who">The cloud and coastline data</span><p>Clouds span D ≈ 1.18–1.37 by type, with the canonical area–perimeter value 1.35 ± 0.05 (<a href="https://npg.copernicus.org/articles/31/497/2024/">Rees et al. 2024</a>); the upper part of that range overlaps the low end of 1.3–1.5. Coastlines span about 1.02–1.3 in the classic and modern divider, box and correlation data: the worldwide median is about 1.2, sedimentary shores about 1.0 and rocky coasts about 1.3 (<a href="https://arxiv.org/html/0712.3076">Boffetta et al. 2008</a> <span class="mk">arXiv</span>; <a href="https://users.math.yale.edu/~bbm3/web_pdfs/howLongIsTheCoastOfBritain.pdf">Mandelbrot 1967</a>). The Norwegian box-counting value of 1.52 is a fjord-driven outlier known only from a secondary source.</p></div>
+            <p class="note">Three caveats come first. The D values are different quantities: an ensemble area–perimeter D for clouds; a divider, box-counting or correlation D for coastlines. Mountains, trees and vegetation, which are central to the natural-scene argument, were not assessed. And the measured D of a scene need not equal the D of the geophysical object. The report's conclusion: the cloud and coastline data are <i>consistent with</i> natural boundaries clustering in a broad band of roughly 1.1–1.4, whose upper edge overlaps the preferred range. They do <i>not establish</i> that natural scenes cluster at 1.3–1.5; if anything, these two canonical examples centre slightly below that band. Whether natural <i>scenes</i> as viewed, which composite many objects, cluster at 1.3–1.5 is a separate empirical question that these data cannot settle. The fluency programme is set out in its own words on <a href="brain-morphology.html#t-fluency">Neuron and brain shape</a> and <a href="fractals.html#perception">Fractals</a>.</p>
+          </div>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p class="small"><strong>A direct test is available.</strong> The large, freely available cloud and shoreline datasets (Himawari, MODIS, the 30 m Global Shoreline Vector) would allow the same image-based box-counting D that the perception studies use to be computed, over matched windows, on thousands of real sky and coastline views.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN QUESTIONS -->
+  <section class="wrap sec" id="open" aria-labelledby="open-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Open questions</span><p class="note">The researchers flagged each as having no published study found. The report sets the first five in bold. Several can be approached with image analysis and box counting.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="open-h">For fifteen questions the researchers found no published study</h2>
+          <p>Each would test an existing exponent properly instead of adding a new one.</p>
+        </div>
+        <div class="table-wrap otab">
+          <table>
+            <thead><tr><th>Open question</th><th>What a study would do</th><th>Why it matters</th></tr></thead>
+            <tbody>
+              <tr><td>Do coastlines have a dimension, or only a method-bound index?<br><span class="small muted" style="font-weight: 400">No global coastline D survey to the Clauset–Shalizi–Newman standard</span></td><td>Divider and box-counting over 3–4 decades on the 30 m Global Shoreline Vector or 10 m S2Coast; single against piecewise models by AIC; bootstrap over segments; rocky against sedimentary stratification; joint D, Korčák K and perimeter–area fit (<a href="https://pubs.usgs.gov/publication/70202401">Sayre et al. 2019</a>)</td><td>Would settle whether coastlines have a dimension or only a method-bound index</td></tr>
+              <tr><td>Do Europe's flood trends survive a long-memory null?<br><span class="small muted" style="font-weight: 400">No Hurst–Kolmogorov null test of Blöschl's flood trends</span></td><td>Re-test the 2,370-station European trends (+11% to −23% per decade) under a Hurst–Kolmogorov effective-sample-size correction (<a href="https://www.nature.com/articles/s41586-019-1495-6">Blöschl et al. 2019</a>)</td><td>The Hurst–Kolmogorov and nonstationarity literatures talk past each other</td></tr>
+              <tr><td>Is the wildfire cutoff moving, or the exponent?<br><span class="small muted" style="font-weight: 400">No formal test of a fire tail-exponent change</span></td><td>Generalized Pareto or truncated power law with shape and scale both time- or climate-dependent; likelihood-ratio test; FRY's four merging cut-offs</td><td>Distinguishes a moving cutoff from a changing exponent</td></tr>
+              <tr><td>Do cloud and rain-cluster sizes follow percolation statistics?<br><span class="small muted" style="font-weight: 400">No Clauset–Shalizi–Newman tests of cloud and rain-cluster sizes</span></td><td>Maximum likelihood, x<sub>min</sub>, bootstrap p and likelihood ratio against log-normal, with DeWitt–Garrett truncation corrections</td><td>Would test the percolation reading properly</td></tr>
+              <tr><td>Do rivers have long memory?<br><span class="small muted" style="font-weight: 400">No long-memory analysis of GRDC/Caravan</span></td><td>Out-of-sample likelihood comparison of ARMA, ARFIMA/Hurst–Kolmogorov, regime-switching and trend-plus-ARMA models on near-natural catchments (<a href="https://essd.copernicus.org/articles/17/4613/2025/">GRDC-Caravan</a>)</td><td>The decisive test of Hurst's hypothesis is now feasible</td></tr>
+              <tr><td>Are flood peaks a power law or log-Pearson III?<br><span class="small muted" style="font-weight: 400">No large-sample Clauset–Shalizi–Newman analysis of flood peaks</span></td><td>Partial-duration series with declustering; regional pooling with mixture checks</td><td>Settles the “power law or LP3” question empirically</td></tr>
+              <tr><td>How much of the landslide exponent is mapping?<br><span class="small muted" style="font-weight: 400">No Clauset–Shalizi–Newman analysis across landslide inventories after amalgamation correction</span></td><td>Unified pipeline with automated de-amalgamation</td><td>Separates physics from mapping</td></tr>
+              <tr><td>Do the river scaling relations replicate globally?<br><span class="small muted" style="font-weight: 400">No global Hack or τ replication with fixed threshold</span></td><td>MERIT Hydro or Copernicus DEM; joint prefactor–exponent confidence regions; Rigon-type relations</td><td>Could lift river scaling toward B</td></tr>
+              <tr><td>Does the channel-head threshold move Tokunaga statistics?<br><span class="small muted" style="font-weight: 400">No Tokunaga sensitivity to channel-head threshold</span></td><td>Vary the threshold systematically</td><td>Also informs neuron and airway branch-order analyses</td></tr>
+              <tr><td>Are sea-ice floe sizes a power law or log-normal?<br><span class="small muted" style="font-weight: 400">No likelihood test of power law against log-normal for floes</span></td><td>On the 9.4-million-floe MODIS set</td><td>Resolves a live X challenge</td></tr>
+              <tr><td>Do calving cutoffs show finite-size scaling?<br><span class="small muted" style="font-weight: 400">No finite-size scaling of calving cutoffs</span></td><td>Per-glacier cutoffs against terminus geometry</td><td>Tests the strongest SOC claim</td></tr>
+              <tr><td>Do earthquakes obey crackling-noise scaling relations?<br><span class="small muted" style="font-weight: 400">No field crackling-noise scaling relations for earthquakes</span></td><td>Size, duration and source-time-function shape collapse</td><td>Only route to a class assignment for Gutenberg–Richter</td></tr>
+              <tr><td>Is the climate continuum a power law or a superposition?<br><span class="small muted" style="font-weight: 400">No AIC comparison of fGn against K-box climate models</span></td><td>Same composites; out-of-range prediction</td><td>Decides “power law or superposition”</td></tr>
+              <tr><td>What is the measured exponent of critical slowing down?<br><span class="small muted" style="font-weight: 400">No measured critical-slowing-down exponent</span></td><td>Variance against distance to threshold in any subsystem</td><td>Tests the only exact prediction (<a href="physics-chaos.html#warnings">early-warning signals</a>)</td></tr>
+              <tr><td>Do heatwave sizes follow a power law?<br><span class="small muted" style="font-weight: 400">No verified power-law heatwave size distributions</span></td><td>Clauset–Shalizi–Newman fits on heatwave area and duration</td><td>Currently “heavy-tailed, form undetermined”</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Source: <i>Earth and climate scaling laws</i>, its table of open questions and gaps. All 15 rows are shown. The question in each first cell is this page's wording; the line under it is the gap as the report states it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT CAN SAFELY BE SAID -->
+  <section class="wrap sec" id="say" aria-labelledby="say-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">What can safely be said</span><p class="note">The report's guidance for presenting these laws, in four groups. The chart's third filter uses the same groups.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="say-h">Twelve items are safe to state with their caveat, fourteen need a “what this does not show” line, and sixteen are cautionary examples or not power laws</h2>
+          <p>Lists are the report's. Lakes and clouds appear twice: their size laws are safe to state, and their reading “as percolation” needs a caveat.</p>
+        </div>
+        <div class="say">
+          <div class="card">
+            <span class="cat" data-c="safe" style="justify-self: start">Safe headline</span>
+            <h3>Safe headline examples, each with its stated caveat</h3>
+            <ul>
+              <li>Gutenberg–Richter in seismic moment (CCDF β ≈ 0.61–0.68, tapered at the top)</li>
+              <li>Omori decay, p ≈ 1</li>
+              <li>Lake sizes above ~0.5 km² (PDF τ ≈ 2.05–2.14)</li>
+              <li>Drainage-area scaling with Hack's relation (PDF τ ≈ 1.43)</li>
+              <li>Stream-chemistry 1/f (one Welsh site)</li>
+              <li>Island sizes (Korčák CCDF K ≈ 0.65, 131,063 islands)</li>
+              <li>Cloud perimeter D ≈ 1.35 and cloud sizes over ~5 decades</li>
+              <li>Snowflake aggregates, d<sub>f</sub> ≈ 2 (graded B provisionally: one group's simulation-plus-theory study over about 1–1.5 decades, with the observational check on aspect ratios, not on d<sub>f</sub>)</li>
+              <li>Iceberg sizes near −3/2 (PDF)</li>
+              <li>The Hurst <i>phenomenon</i></li>
+              <li>Heavy flood tails in many gauges</li>
+              <li>The red climate continuum</li>
+            </ul>
+            <p class="how"><b class="ui">How to present.</b> State the exponent convention, the data span in decades, and the fit method. Call them “power laws over the observed range”, not universal laws.</p>
+          </div>
+          <div class="card">
+            <span class="cat" data-c="caveat" style="justify-self: start">Caveat required</span>
+            <h3>Caveat required</h3>
+            <ul>
+              <li>Wildfires (cutoff, regional, pipeline-dependent)</li>
+              <li>Landslides and rockfalls (amalgamation, survey interval)</li>
+              <li>Snow avalanches (path-dependent, not SOC)</li>
+              <li>Eruptions (incompleteness; Poisson timing)</li>
+              <li>Calving (pooled, rescaled)</li>
+              <li>Sea-ice floes (log-normal challenge)</li>
+              <li>Coastline D (method and range)</li>
+              <li>Hack's h (drifts)</li>
+              <li>Tokunaga (varies)</li>
+              <li>Lakes and clouds “as percolation”</li>
+              <li>The precipitation pickup</li>
+              <li>The mesoscale −5/3 (mechanism open)</li>
+              <li>Tropical-cyclone power dissipation</li>
+              <li>AMOC early warnings (qualitative only)</li>
+            </ul>
+            <p class="how"><b class="ui">How to present.</b> Include a “what this does not show” line on each page.</p>
+          </div>
+          <div class="card">
+            <span class="cat" data-c="caution" style="justify-self: start">Cautionary example</span>
+            <h3>Present only as cautionary examples</h3>
+            <ul>
+              <li>Horton ratios (random networks reproduce them)</li>
+              <li>Single-fractal topography (scale breaks)</li>
+              <li>Coastlines as SLE</li>
+              <li>“Earthquakes/fires are SOC”</li>
+              <li>Slow-earthquake M₀ ∝ T</li>
+              <li>The characteristic-earthquake model</li>
+              <li>AMOC tipping dates</li>
+              <li>Climate “universal” exponents</li>
+              <li>The Veritasium list of power laws</li>
+            </ul>
+            <p class="how"><b class="ui">How to present.</b> Use to teach how laws are manufactured.</p>
+          </div>
+          <div class="card">
+            <span class="cat" data-c="excl" style="justify-self: start">Not a power law</span>
+            <h3>Exclude as power laws</h3>
+            <ul>
+              <li>Marshall–Palmer raindrops (exponential)</li>
+              <li>Junge aerosols (mode-sum tail)</li>
+              <li>Dansgaard–Oeschger waiting times (Poisson)</li>
+              <li>Volcanic repose times (Poisson)</li>
+              <li>Heatwave sizes (form undetermined)</li>
+              <li>PyroCb injections (too few events)</li>
+              <li>Hydraulic geometry and meander scaling (regressions or proportionalities)</li>
+            </ul>
+            <p class="how"><b class="ui">How to present.</b> May appear in a “not power laws” box.</p>
+          </div>
+        </div>
+        <p class="tcap">Source: <i>Earth and climate scaling laws</i>, “Website notes: headline-safe, caveat-required, and exclude”. The words in brackets are the report's, except the snowflake caveat, which is added here from the report's grading of that law.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="wrap sec" id="conclusion" aria-labelledby="cnc-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Conclusion</span><p class="note">The report's closing section.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="cnc-h">The first-order uncertainty in geophysical exponents is methodological, not statistical</h2>
+          <p>Earth and climate science contribute a small number of power laws. Their honest content is “scaling over a stated window, by a stated method, for a stated object definition”. They also offer an unusually complete demonstration of how instruments and object definitions produce exponents.</p>
+        </div>
+        <div class="prose">
+          <p>Five findings shift the picture most. Each shows that the first-order uncertainty is in the method.</p>
+          <ol>
+            <li>The method-to-method spread in b-values: nineteen algorithms applied to central Italian seismicity gave b-values differing by about 0.3 on average (<a href="#cuts">completeness</a>; <a href="earth-solid.html#seismology">Seismology</a>).</li>
+            <li>The 19–36% truncation bias in cloud exponents (<a href="#cuts">image edges</a>; <a href="earth-climate.html#clouds">Clouds</a>).</li>
+            <li>The survey-interval dependence of rockfall exponents (<a href="#merges">coalescence</a>; <a href="earth-solid.html#mass-movements">Mass movements</a>).</li>
+            <li>The Bhattacharya theorem, which makes H uninformative on its own (<a href="#models">nonstationarity</a>; <a href="earth-climate.html#hydrology">Hydrology</a>).</li>
+            <li>The three-box reproduction of the climate continuum (<a href="#filters">superposed relaxations</a>; <a href="earth-climate.html#climate">Climate</a>).</li>
+          </ol>
+        </div>
+        <div class="prose" style="margin-top: var(--s-4)">
+          <p><strong>The strongest results are those where a second exponent or a process-based prediction was tested</strong>: Rigon's scaling relations for rivers, the recession-based flood-tail criterion, and the snowflake dimension. Single-exponent matches, even celebrated ones like 4/3 and 187/91, are not.</p>
+          <p><strong>The Earth sciences are most valuable as a teaching bridge.</strong> They supply the clearest real-world cases of mixtures, thresholds and nulls that also govern biological fractal analysis. Kirchner's random-network null for Horton ratios and the coastline estimator gap translate directly into standards for neuron and vascular analysis, and the fractal-fluency claim can be sharpened into a testable prediction using the same cloud and shoreline datasets.</p>
+          <p>The most productive contributions would be properly tested exponents, not new ones: a global coastline survey to the Clauset–Shalizi–Newman standard, a likelihood test of fire-tail change, a Hurst–Kolmogorov re-test of flood trends, and Clauset-style fits to cloud and rain-cluster sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACROSS THE SITE -->
+  <section class="wrap sec" id="across" aria-labelledby="acr-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Across the site</span><p class="note">All twelve sections are live.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="acr-h">Earth and climate borrow the ladder from Physics and return standards to Life and Brain</h2></div>
+        <div class="across" id="across-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Earth and climate facts</span><p class="note">Each fact carries the grade the report gives the claim it belongs to, where there is one, and a source. “Unflagged in report” means the report attaches no marker to the numbers; it does not say they were checked.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Thirteen things worth knowing</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts" data-filter-target="#fact-list" data-attr="part">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="s" aria-pressed="false">Solid Earth and hazards</button>
+            <button type="button" data-value="c" aria-pressed="false">Fire, water, air and climate</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Research report: <i>Earth and climate scaling laws</i>. Every link on this page appears in it. Link text describes a source's content where the report records no title. The chart rows and tables carry further links, and each subpage lists the references for its own domains: <a href="earth-solid.html#sources">solid Earth</a>, <a href="earth-climate.html#sources">fire, water, air and climate</a>.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="http://peterbird.name/publications/2004_global_coupling/Bird_and_Kagan_2004_BSSA.pdf">Bird &amp; Kagan 2004, moment exponents for seven plate-boundary types, <i>BSSA</i> 94(6)</a></li>
+          <li><a href="https://academic.oup.com/gji/article/148/3/520/822773">Kagan 2002, Seismic moment distribution revisited: I. Statistical results</a></li>
+          <li><a href="https://www.nature.com/articles/srep40045">Serra &amp; Corral 2017, Deviation from power law of the global seismic moment distribution</a></li>
+          <li><a href="https://academic.oup.com/gji/article/242/2/ggaf193/8152189">Lombardi et al. 2025, An experiment on earthquake size distribution estimations reveals unexpected large epistemic uncertainty across methods</a></li>
+          <li><a href="https://www.jstage.jst.go.jp/article/jpe1952/43/1/43_1_1/_article">Utsu, Ogata &amp; Matsu'ura 1995, The centenary of the Omori formula for a decay law of aftershock activity</a></li>
+          <li><a href="http://www.its.caltech.edu/~pagem/cValue_stress.pdf">Hainzl, Page &amp; van der Elst 2024, Onset of aftershocks: constraints on the rate-and-state model</a></li>
+          <li><a href="https://arxiv.org/abs/2404.16374">Li et al. 2025, Revisiting seismicity criticality: a new framework for bias correction of statistical seismology model calibrations (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/html/cond-mat/9703029">Fisher, Dahmen, Ramanathan &amp; Ben-Zion 1997, Statistics of earthquakes in simple models of heterogeneous faults (arXiv version)</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0040195110001885">Kagan 2010, Earthquake size distribution: power-law with exponent β ≡ 1/2?</a></li>
+          <li><a href="https://arxiv.org/html/cond-mat/0608324">Wissel &amp; Drossel, the nonconservative Olami–Feder–Christensen model (arXiv; journal version unverified)</a></li>
+          <li><a href="http://www.its.caltech.edu/~pagem/PageFelzer2015.pdf">Page &amp; Felzer 2015, Southern San Andreas fault seismicity is consistent with the Gutenberg–Richter magnitude–frequency distribution</a></li>
+          <li><a href="https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity">USGS, Earthquake magnitude, energy release, and shaking intensity</a></li>
+          <li><a href="https://hydrology.usu.edu/dtarb/96WR02397.pdf">Rigon et al. 1996, scaling relations among river exponents in 21 basins, <i>WRR</i> 32:3367</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/research/papers/others/1993/kirchner1993a.pdf">Kirchner 1993, statistical inevitability of Horton's laws (full title unverified), <i>Geology</i> 21:591</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/2000/dodds2000a.pdf">Dodds &amp; Rothman 2000, review of river-network scaling, <i>Annu. Rev. Earth Planet. Sci.</i> 28:571</a></li>
+          <li><a href="https://api.openalex.org/works/doi:10.1073/pnas.1322700111">Rinaldo et al. 2014, optimal channel networks, <i>PNAS</i> 111:2417 (†)</a></li>
+          <li><a href="https://link.springer.com/article/10.1007/s10712-021-09682-0">Kovchegov, Zaliapin &amp; Foufoula-Georgiou 2022, Tokunaga statistics and the random-tree null, <i>Surv. Geophys.</i></a></li>
+          <li><a href="https://hess.copernicus.org/articles/28/3119/2024/hess-28-3119-2024.pdf">Yang, Choi &amp; Paik 2024, drainage density against the channel-head threshold, <i>HESS</i> 28:3119</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4937396/">Cael &amp; Seekell 2016, The size-distribution of Earth's lakes</a></li>
+          <li><a href="https://www.nature.com/articles/srep42155">Cael &amp; Seekell 2017, corrigendum to the lake-size paper</a></li>
+          <li><a href="https://aslopubs.onlinelibrary.wiley.com/doi/10.4319/lo.2011.56.1.0350">Seekell &amp; Pace 2011, truncation and the Pareto distribution of lake sizes, <i>Limnol. Oceanogr.</i> 56:350</a></li>
+          <li><a href="https://arxiv.org/html/0706.1062v2">Clauset, Shalizi &amp; Newman 2009, Power-law distributions in empirical data (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/pdf/cond-mat/0412004">Newman 2005, Power laws, Pareto distributions and Zipf's law (arXiv version)</a></li>
+          <li><a href="https://www.srs.fs.usda.gov/pubs/ja/ja_holmes015.pdf">Holmes, Huggett &amp; Westerling 2008, extreme-value analysis of Sequoia National Forest fires</a></li>
+          <li><a href="https://moritzfirelab.org/wp-content/uploads/2019/05/moritz_etal_pnas_2005.pdf">Moritz et al. 2005, highly optimized tolerance and fire catalogs, <i>PNAS</i> 102:17912</a></li>
+          <li><a href="https://essd.copernicus.org/articles/11/529/2019/">Andela et al. 2019, the Global Fire Atlas, <i>ESSD</i> 11:529</a></li>
+          <li><a href="https://www.nature.com/articles/sdata2018132">Laurent et al. 2018, the FRY fire-patch dataset, <i>Sci. Data</i> 5:180132</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-024-51154-7">Jain et al. 2024, Canada's 2023 fire season, <i>Nat. Commun.</i> 15:6764</a></li>
+          <li><a href="https://link.springer.com/article/10.1186/s40663-015-0033-8">Calkin, Thompson &amp; Finney 2015, Negative consequences of positive feedbacks in US wildfire management</a></li>
+          <li><a href="https://www.nps.gov/yell/learn/nature/1988-fires.htm">National Park Service, The 1988 fires</a></li>
+          <li><a href="https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/hurst-effect-under-trends/C2AE301B5EDA2EDA7A7FBDC50F232587">Bhattacharya, Gupta &amp; Waymire 1983, The Hurst effect under trends</a></li>
+          <li><a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/WR014i001p00135">Boes &amp; Salas 1978, Nonstationarity of the mean and the Hurst phenomenon</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3725102/">Kirchner &amp; Neal 2013, Universal fractal scaling in stream chemistry and its implications for solute transport and water quality trend detection</a></li>
+          <li><a href="https://repositum.tuwien.at/bitstream/20.500.12708/128111/1/Merz-2022-Water%20Resources%20Research-vor.pdf">Merz et al. 2022, Understanding heavy tails of flood peak distributions</a></li>
+          <li><a href="https://repository.library.noaa.gov/view/noaa/59808/noaa_59808_DS1.pdf">Smith et al. 2018, Strange floods: the upper tail of flood peaks in the United States</a></li>
+          <li><a href="https://npg.copernicus.org/articles/20/343/2013/npg-20-343-2013.pdf">Gires et al. 2013, zero-rain thresholds and multifractal estimates, <i>NPG</i> 20:343–356</a></li>
+          <li><a href="https://api.crossref.org/works/10.1029/2006WR005721">Mudelsee 2007, Long memory of rivers from spatial aggregation</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-019-1495-6">Blöschl et al. 2019, Changing climate both increases and decreases European river floods</a></li>
+          <li><a href="https://essd.copernicus.org/articles/17/4613/2025/">GRDC-Caravan 2025, <i>ESSD</i> 17:4613</a></li>
+          <li><a href="https://npg.copernicus.org/articles/31/497/2024/">Rees et al. 2024, cloud perimeter dimensions and their resolution dependence, <i>NPG</i> 31:497</a></li>
+          <li><a href="https://acp.copernicus.org/articles/24/109/2024/">DeWitt et al. 2024, Climatologically invariant scale invariance seen in distributions of cloud horizontal sizes</a></li>
+          <li><a href="https://acp.copernicus.org/articles/24/8457/2024/acp-24-8457-2024.html">DeWitt &amp; Garrett 2024, Finite domains cause bias in measured and modeled distributions of cloud sizes</a></li>
+          <li><a href="https://atmos.uw.edu/~robwood/papers/cloudsize/cloudsize_submit_single.pdf">Wood &amp; Field 2011, The distribution of cloud horizontal sizes</a></li>
+          <li><a href="http://research.atmos.ucla.edu/csi/REF/pdfs/mcs.pdf">Peters, Neelin &amp; Nesbitt 2009, Mesoscale convective systems and critical clusters</a></li>
+          <li><a href="https://sites.santafe.edu/~ole/PetersNeelin2006.pdf">Peters &amp; Neelin 2006, Critical phenomena in atmospheric precipitation</a></li>
+          <li><a href="https://pog.mit.edu/src/li_precipitation_clusters_water_vapor_islands_2022.pdf">Li, O'Gorman &amp; Rothman 2022, precipitation clusters as water-vapour islands, <i>QJRMS</i></a></li>
+          <li><a href="https://acp.copernicus.org/articles/25/1209/2025/">Stephan &amp; Stevens 2025, precipitation clusters across a model hierarchy, <i>ACP</i> 25:1209–1226</a></li>
+          <li><a href="https://arxiv.org/html/cond-mat/0210327">Dickman, Rain, power laws, and advection (arXiv; venue unverified)</a></li>
+          <li><a href="https://arxiv.org/html/physics/0310164">Westbrook, Ball, Field &amp; Heymsfield, Universality in snowflake aggregation (arXiv; venue unverified)</a></li>
+          <li><a href="https://nhess.copernicus.org/articles/15/723/2015/nhess-15-723-2015.pdf">Marc &amp; Hovius 2015, amalgamation in landslide inventories, <i>NHESS</i> 15:723–733</a></li>
+          <li><a href="https://api.openalex.org/works/doi:10.1029/2019jf005225">Williams, Rosser, Hardy &amp; Brain 2019, rockfall exponents against survey interval, <i>JGR Earth Surf.</i> 124(12) (†)</a></li>
+          <li><a href="https://link.springer.com/article/10.1186/2191-5040-3-5">Brown et al. 2014, the LaMEVE magnitude–frequency b-value, <i>J. Appl. Volcanol.</i> 3:5</a></li>
+          <li><a href="https://research-information.bris.ac.uk/ws/portalfiles/portal/90226996/art_3A10.1186_2Fs13617_016_0051_4.pdf">Rougier, Sparks &amp; Cashman 2016, under-recording of eruptions, <i>J. Appl. Volcanol.</i> 5:11</a></li>
+          <li><a href="https://api.openalex.org/works/doi:10.1029/2009JB006554">Deligne, Coles &amp; Sparks 2010, recording probability of large eruptions, <i>JGR</i> 115:B06203 (†)</a></li>
+          <li><a href="https://nhess.copernicus.org/articles/3/505/2003/">Hergarten 2003, SOC models of mass movements, <i>NHESS</i> 3:505–514</a></li>
+          <li><a href="https://api.openalex.org/works/doi:10.1029/2001GL014623">Birkeland &amp; Landry 2002, avalanche frequency–size power laws, <i>GRL</i> 29(11) (†)</a></li>
+          <li><a href="https://api.openalex.org/works/doi:10.1029/2008GL035788">Bair, Dozier &amp; Birkeland 2008, avalanche crown depths, <i>GRL</i> 35(23) (†)</a></li>
+          <li><a href="https://www.arxiv.org/pdf/cond-mat/0410134">Faillettaz, Louchet &amp; Grasso 2004, two-threshold model of slab avalanches, <i>PRL</i> 93:208001 (arXiv version)</a></li>
+          <li><a href="http://tbartholomaus.org/papers/Astrom_etal_2014_NatGeo.pdf">Åström et al. 2014, calving-event sizes, <i>Nat. Geosci.</i> 7:874–878</a></li>
+          <li><a href="https://online.ucpress.edu/elementa/article/doi/10.1525/elementa.304/112812/On-reconciling-disparate-studies-of-the-sea-ice">Stern et al. 2018, On reconciling disparate studies of the sea-ice floe size distribution</a></li>
+          <li><a href="https://users.math.yale.edu/~bbm3/web_pdfs/howLongIsTheCoastOfBritain.pdf">Mandelbrot 1967, How long is the coast of Britain? Statistical self-similarity and fractional dimension</a></li>
+          <li><a href="https://www.ias.ac.in/public/Volumes/jess/125/08/1615-1621.pdf">Ma, Liu &amp; Chen 2016, Random fractal characters and length uncertainty of the continental coastline of China</a></li>
+          <li><a href="https://www.mdpi.com/2072-4292/15/9/2344">Yang et al. 2023, multi-country coastline box-counting, <i>Remote Sens.</i> 15(9):2344</a></li>
+          <li><a href="https://arxiv.org/html/0712.3076">Boffetta, Celani, Dezzani &amp; Seminara 2008, How winding is the coast of Britain? Conformal invariance of rocky shorelines (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/html/2409.20315">Abril, Oliveira, Moreira, Andrade &amp; Herrmann 2024, Coastlines violate the Schramm–Loewner Evolution, <i>Physica A</i> 653:130066 (arXiv version)</a></li>
+          <li><a href="https://pdfs.semanticscholar.org/c776/8b4bf316f8ec6388513690ecca8e068b0d83.pdf">Sapoval, Baldassarri &amp; Gabrielli 2004, Self-stabilized fractality of seacoasts through damped erosion</a></li>
+          <li><a href="https://www.nature.com/articles/s41598-018-23489-x">de Castro et al. 2018, the SLE correspondence D = 1 + κ/8, <i>Sci. Rep.</i> 8:5286</a></li>
+          <li><a href="https://arxiv.org/html/2512.16659">Oline, Hoskins, Seekell, Silber &amp; Cael, Self-affine scaling of Earth's islands (arXiv version)</a>; <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2025GL121272?af=R"><i>GRL</i> version</a></li>
+          <li><a href="https://link.springer.com/article/10.1140/epjh/e2016-60039-8">Imre &amp; Novotný 2016, Fractals and the Korcak-law: a history and a correction</a></li>
+          <li><a href="https://pubs.usgs.gov/publication/70202401">Sayre et al. 2019, global shoreline data cited for the proposed coastline survey, <i>J. Oper. Oceanogr.</i> 12(sup2)</a></li>
+          <li><a href="https://journals.ametsoc.org/view/journals/clim/30/18/jcli-d-16-0877.1.xml">Fredriksen &amp; Rypdal 2017, a three-box energy-balance model of temperature spectra, <i>J. Climate</i> 30(18)</a></li>
+          <li><a href="https://npg.copernicus.org/articles/28/311/2021/">Hébert, Rehfeld &amp; Laepple 2021, Comparing estimation techniques for temporal scaling in palaeoclimate time series</a></li>
+          <li><a href="https://esd.copernicus.org/articles/7/419/2016/">Nilsen, Rypdal &amp; Fredriksen 2016, Are there multiple scaling regimes in Holocene temperature records?</a></li>
+          <li><a href="https://timcohn.com/Publications/GRL2005Naturallytrendy.pdf">Cohn &amp; Lins 2005, Nature's style: naturally trendy</a></li>
+          <li><a href="https://www.lse.ac.uk/CATS/Assets/PDFs/Imbers-Lopez-et-al-Sensitivity-of-climate-change-October2013.pdf">Imbers, Lopez et al. 2014, Sensitivity of climate change detection and attribution to the characterization of internal climate variability (preprint copy of the <i>J. Climate</i> paper)</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-023-39810-w">Ditlevsen &amp; Ditlevsen 2023, Warning of a forthcoming collapse of the Atlantic meridional overturning circulation</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10368695/">full text (PMC)</a></li>
+          <li><a href="https://science.ku.dk/english/press/news/2023/gloomy-climate-calculation-scientists-predict-a-collapse-of-the-atlantic-ocean-current-to-happen-mid-century/">University of Copenhagen press release, July 2023, the source of “2025–2095”</a></li>
+          <li><a href="https://arxiv.org/abs/2309.08521">Ben-Yami et al. 2024, Uncertainties too large to predict tipping times of major Earth system components from historical data (arXiv version)</a></li>
+          <li><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000171">Savage et al. 2008, finite-size version of the vascular network model, <i>PLoS Comput. Biol.</i></a></li>
+          <li><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00060/full">Taylor et al. 2011, preference for mid-D statistical fractals, <i>Front. Hum. Neurosci.</i></a></li>
+          <li><a href="https://journals.sagepub.com/doi/10.1068/p5918">Hagerhall et al. 2008, horizon silhouettes, <i>Perception</i></a></li>
+          <li><a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025, bipolar-cell dimensions, <i>Fractal Fract.</i> 9(1):9</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SOL = "earth-solid.html", CLI = "earth-climate.html";
+  var PNAME = {}; PNAME[SOL] = "Solid Earth and hazards"; PNAME[CLI] = "Fire, water, air and climate";
+  var DOM = {
+    1: ["1. Seismology", SOL], 2: ["2. River networks, landscapes and lakes", SOL], 3: ["3. Wildfires", CLI], 4: ["4. Hydrology", CLI],
+    5: ["5. Atmosphere and clouds", CLI], 6: ["6. Landslides, avalanches, eruptions and ice", SOL], 7: ["7. Coastlines and islands", SOL], 8: ["8. Climate variability", CLI]
+  };
+  var SEI = SOL + "#seismology", RIV = SOL + "#rivers", TOP = SOL + "#topography", LAK = SOL + "#lakes", MAS = SOL + "#mass-movements",
+    ICE = SOL + "#ice", COA = SOL + "#coastlines", ISL = SOL + "#islands", WIL = CLI + "#wildfires", HYD = CLI + "#hydrology",
+    FLO = CLI + "#floods", CLO = CLI + "#clouds", RAI = CLI + "#rain", SNO = CLI + "#snowflakes", CLM = CLI + "#climate", TIP = CLI + "#tipping",
+    SPE = CLI + "#spectrum", CHE = CLI + "#chemistry"; /* two anchors beyond the guaranteed list; fall back to CLO and HYD if they go */
+
+  function mk(c, t) { return '<span class="mk mk--' + c + '">' + t + '</span>'; }
+  var MK = { u: mk("unv", "unverified"), d: mk("dag", "†"), x: mk("ih", "derived"), i: mk("ih", "inferred"), w: mk("ih", "writer's inference"),
+    p: mk("pre", "preprint, not peer-reviewed"), a: '<span class="mk">arXiv</span>' };
+  /* {u} {d} {x} {i} {w} {p} {a} become markers; {u:text}, {i:text} and {p:text} carry the report's own wording. */
+  function fx(s) {
+    return String(s).replace(/\{([uip]):([^}]+)\}/g, function (m, k, t) { return mk(k === "u" ? "unv" : k === "p" ? "pre" : "ih", t); })
+      .replace(/\{([udxiwpa])\}/g, function (m, k) { return MK[k]; });
+  }
+  function strip(s) { return fx(s).replace(/<span class="mk[^>]*>([^<]*)<\/span>/g, "($1)").replace(/<[^>]+>/g, ""); }
+  /* Grade cells: [C] becomes a .grade chip, {A (model)} a plain label, other words stay as text. */
+  function gfmt(g) {
+    return '<span class="gr">' + g.split(/(\[[A-EXR]\]|\{[^}]+\})/).map(function (p) {
+      if (!p) return "";
+      if (p.charAt(0) === "[") return '<span class="grade" data-g="' + p.charAt(1) + '">' + p.charAt(1) + '</span>';
+      if (p.charAt(0) === "{") return '<span class="glab">' + p.slice(1, -1) + '</span>';
+      return '<span class="gq">' + p + '</span>';
+    }).join("") + '</span>';
+  }
+  function gtxt(g) { return g.replace(/[\[\]{}]/g, ""); }
+
+  /* Sources, as cited in the report's domain sections: [label, url, markers]. */
+  var S = {
+    bk04: ["Bird &amp; Kagan 2004", "http://peterbird.name/publications/2004_global_coupling/Bird_and_Kagan_2004_BSSA.pdf"],
+    sc17: ["Serra &amp; Corral 2017", "https://www.nature.com/articles/srep40045"],
+    k02: ["Kagan 2002", "https://academic.oup.com/gji/article/148/3/520/822773"],
+    lom: ["Lombardi et al. 2025", "https://academic.oup.com/gji/article/242/2/ggaf193/8152189"],
+    tc23: ["Taroni &amp; Carafa 2023", "https://www.nature.com/articles/s43247-023-01059-y"],
+    sch: ["Scholz 2015", "http://www3.geosc.psu.edu/Courses/GeomechanicsSeminar/Fall2015/Scholz-2015-Geophysical_Research_Letters.pdf"],
+    gw: ["Gulia &amp; Wiemer 2019", "https://www.nature.com/articles/s41586-019-1606-4"],
+    dc: ["Dascher-Cousineau et al. 2020", "https://pubs.geoscienceworld.org/ssa/srl/article-pdf/91/5/2843/5142775/srl-2020082.1.pdf"],
+    pf: ["Page &amp; Felzer 2015", "http://www.its.caltech.edu/~pagem/PageFelzer2015.pdf"],
+    utsu: ["Utsu, Ogata &amp; Matsu'ura 1995", "https://www.jstage.jst.go.jp/article/jpe1952/43/1/43_1_1/_article"],
+    hain: ["Hainzl, Page &amp; van der Elst 2024", "http://www.its.caltech.edu/~pagem/cValue_stress.pdf"],
+    tan: ["Tan 2024", "https://link.springer.com/article/10.1007/s11600-024-01419-y"],
+    ssb: ["Saichev &amp; Sornette, theory of Båth's law", "https://arxiv.org/html/physics/0501102", "{a} {u:journal version unverified}"],
+    helm: ["Helmstetter 2003", "https://arxiv.org/pdf/physics/0210056", "{a}"],
+    li25: ["Li et al. 2025", "https://arxiv.org/abs/2404.16374", "{a}"],
+    cor: ["Corral 2004", "https://arxiv.org/html/cond-mat/0310215v1", "{a}"],
+    mol: ["Molchan 2005", "https://link.springer.com/article/10.1007/s00024-004-2664-5"],
+    ss07: ["Saichev &amp; Sornette 2007", "https://arxiv.org/abs/physics/0606001v1", "{a}"],
+    k07: ["Kagan 2007", "https://adsabs.harvard.edu/pdf/2007GeoJI.168.1175K"],
+    as09: ["Allmann &amp; Shearer 2009", "https://central.scec.org/publication/1194"],
+    ide: ["Ide et al. 2007", "https://www.nature.com/articles/nature05780"],
+    gom: ["Gomberg et al. 2016", "https://earthweb.ess.washington.edu/gomberg/Papers/GombergetalGRL16.pdf"],
+    mich: ["Michel, Gualandi &amp; Avouac 2019", "https://authors.library.caltech.edu/records/63etc-deb78"],
+    urb: ["Urban et al. 2016", "https://link.springer.com/article/10.1007/s00024-015-1188-5"],
+    fish: ["Fisher et al. 1997", "https://arxiv.org/html/cond-mat/9703029", "{a}"],
+    wd: ["Wissel &amp; Drossel", "https://arxiv.org/html/cond-mat/0608324", "{a} {u:journal version unverified}"],
+    kir93: ["Kirchner 1993", "https://pdodds.w3.uvm.edu/research/papers/others/1993/kirchner1993a.pdf"],
+    zan: ["Zanardo et al. 2013", "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2012JF002392", "{d}"],
+    li26: ["Li et al. 2026", "https://www.nature.com/articles/s41467-026-70200-0"],
+    rig: ["Rigon et al. 1996", "https://hydrology.usu.edu/dtarb/96WR02397.pdf"],
+    dr: ["Dodds &amp; Rothman 2000", "https://pdodds.w3.uvm.edu/files/papers/others/2000/dodds2000a.pdf"],
+    sas: ["Sassolas-Serrayet et al. 2018", "https://www.nature.com/articles/s41467-018-06210-4"],
+    sing: ["Singer et al. 2024", "https://api.openalex.org/works/doi:10.1029/2024GL111220", "{d}"],
+    mar: ["Maritan et al. 1996", "https://api.openalex.org/works/doi:10.1103/PhysRevE.53.1510"],
+    rin: ["Rinaldo et al. 2014", "https://api.openalex.org/works/doi:10.1073/pnas.1322700111", "{d}"],
+    ycp: ["Yang, Choi &amp; Paik 2024", "https://hess.copernicus.org/articles/28/3119/2024/hess-28-3119-2024.pdf"],
+    ma84: ["Mark &amp; Aronson 1984", "https://link.springer.com/article/10.1007/BF01033029"],
+    per: ["Perron, Kirchner &amp; Dietrich 2008", "https://api.openalex.org/works/doi:10.1029/2007JF000866", "{d}"],
+    ht: ["Huang &amp; Turcotte 1989", "https://api.openalex.org/works/doi:10.1029/JB094iB06p07491", "{d}"],
+    lag: ["Lague 2014", "https://wpg.forestry.oregonstate.edu/sites/default/files/seminars/2014_Lague_ESPL.pdf"],
+    mudd: ["Mudd et al. 2018", "https://esurf.copernicus.org/articles/6/505/2018/"],
+    har: ["Harel, Mudd &amp; Attal 2016", "https://www.research.ed.ac.uk/en/publications/global-analysis-of-the-stream-power-law-parameters-based-on-world/"],
+    gle: ["Gleason 2015", "https://journals.sagepub.com/doi/10.1177/0309133314567584"],
+    mea: ["Wikipedia, citing Leopold &amp; Langbein 1966", "https://en.wikipedia.org/wiki/Meander"],
+    tar: ["Tarboton, Bras &amp; Rodriguez-Iturbe 1988", "https://digitalcommons.usu.edu/cee_facpub/2523"],
+    cs16: ["Cael &amp; Seekell 2016", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4937396/"],
+    cs17: ["2017 corrigendum", "https://www.nature.com/articles/srep42155"],
+    cbs: ["Cael, Biggs &amp; Seekell 2022", "https://www.frontiersin.org/articles/10.3389/fenvs.2022.888735"],
+    csn: ["Clauset, Shalizi &amp; Newman 2009", "https://arxiv.org/html/0706.1062v2", "{a}"],
+    hol: ["Holmes, Huggett &amp; Westerling 2008", "https://www.srs.fs.usda.gov/pubs/ja/ja_holmes015.pdf"],
+    mor: ["Moritz et al. 2005", "https://moritzfirelab.org/wp-content/uploads/2019/05/moritz_etal_pnas_2005.pdf"],
+    am: ["Amaral &amp; Makse, comment", "https://arxiv.org/html/cond-mat/9809419", "{a}"],
+    oc: ["O'Connell et al. 2016", "https://www.itia.ntua.gr/en/getfile/1593/2/documents/2016HSJ_HaroldEdwinHurst_PP-1.pdf"],
+    gra: ["Graves et al. 2017", "https://arxiv.org/pdf/1406.6018", "{a}"],
+    kb: ["Koscielny-Bunde et al.", "https://arxiv.org/html/physics/0305078v1", "{a} {u:journal details unverified}"],
+    dim: ["Dimitriadis et al. 2021", "https://www.mdpi.com/2306-5338/8/2/59"],
+    bgw: ["Bhattacharya, Gupta &amp; Waymire 1983", "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/hurst-effect-under-trends/C2AE301B5EDA2EDA7A7FBDC50F232587"],
+    pk: ["Papalexiou &amp; Koutsoyiannis 2013", "https://www.itia.ntua.gr/en/getfile/1306/1/documents/2012WRR_ExtremeDistributionBattle_PP.pdf"],
+    smi: ["Smith et al. 2018", "https://repository.library.noaa.gov/view/noaa/59808/noaa_59808_DS1.pdf"],
+    merz: ["Merz et al. 2022", "https://repositum.tuwien.at/bitstream/20.500.12708/128111/1/Merz-2022-Water%20Resources%20Research-vor.pdf"],
+    mt: ["Malamud &amp; Turcotte 2006", "https://www.sciencedirect.com/science/article/abs/pii/S0022169405001125", "{d}"],
+    w25: ["Wang, Merz &amp; Basso 2025", "https://hess.copernicus.org/articles/29/1525/2025/"],
+    w23: ["Wang et al. 2023", "https://hess.copernicus.org/articles/27/4369/2023/"],
+    gup10: ["Gupta et al. 2010", "https://api.crossref.org/works/10.1029/2009GL041540"],
+    gup94: ["Gupta, Mesa &amp; Dawdy 1994", "https://pdodds.w3.uvm.edu/files/papers/others/1994/gupta1994a.pdf"],
+    del: ["Deluca, Puig &amp; Corral 2016", "https://link.aps.org/accepted/10.1103/PhysRevE.93.042301"],
+    phc: ["Peters, Hertlein &amp; Christensen 2002", "https://arxiv.org/pdf/cond-mat/0201468", "{a}"],
+    gir: ["Gires et al. 2013", "https://npg.copernicus.org/articles/20/343/2013/npg-20-343-2013.pdf"],
+    kn: ["Kirchner &amp; Neal 2013", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725102/"],
+    kfn: ["Kirchner, Feng &amp; Neal 2000", "https://pdodds.w3.uvm.edu/files/papers/others/2000/kirchner2000a.pdf"],
+    ben: ["Benson et al. 2001", "https://link.springer.com/article/10.1023/A:1006733002131"],
+    berk: ["Berkowitz et al. 2006", "https://scispace.com/papers/modeling-non-fickian-transport-in-geological-formations-as-a-3cf9w0regi"],
+    rees: ["Rees et al. 2024", "https://npg.copernicus.org/articles/31/497/2024/"],
+    lov82: ["Lovejoy 1982", "https://www.science.org/doi/10.1126/science.216.4542.185", "{d}"],
+    cd: ["Christensen &amp; Driver 2021", "https://arxiv.org/abs/2108.08565", "{a}"],
+    wf: ["Wood &amp; Field 2011", "https://atmos.uw.edu/~robwood/papers/cloudsize/cloudsize_submit_single.pdf"],
+    dw: ["DeWitt et al. 2024", "https://acp.copernicus.org/articles/24/109/2024/"],
+    dg: ["DeWitt &amp; Garrett 2024", "https://acp.copernicus.org/articles/24/8457/2024/acp-24-8457-2024.html"],
+    pnn: ["Peters, Neelin &amp; Nesbitt 2009", "http://research.atmos.ucla.edu/csi/REF/pdfs/mcs.pdf"],
+    lor: ["Li, O'Gorman &amp; Rothman 2022", "https://pog.mit.edu/src/li_precipitation_clusters_water_vapor_islands_2022.pdf"],
+    ss25: ["Stephan &amp; Stevens 2025", "https://acp.copernicus.org/articles/25/1209/2025/"],
+    pn: ["Peters &amp; Neelin 2006", "https://sites.santafe.edu/~ole/PetersNeelin2006.pdf"],
+    ng: ["Nastrom &amp; Gage 1985", "https://journals.ametsoc.org/view/journals/atsc/42/9/1520-0469_1985_042_0950_acoaws_2_0_co_2.xml", "{d}"],
+    cal: ["Callies, Ferrari &amp; Bühler 2014", "https://www.pnas.org/doi/10.1073/pnas.1410772111", "{d}"],
+    st22: ["Stephan et al. 2022", "https://tellusjournal.org/articles/10.16993/tellusa.26"],
+    dg25: ["DeWitt &amp; Garrett 2025", "https://arxiv.org/html/2510.23625", "{p}"],
+    col: ["Corral, Ossó &amp; Llebot 2010", "https://arxiv.org/pdf/0910.0054", "{a}"],
+    gam: ["gamma follow-up, arXiv:1210.1260", "https://arxiv.org/abs/1210.1260", "{a}"],
+    wes: ["Westbrook et al.", "https://arxiv.org/html/physics/0310164", "{a} {u:venue unverified}"],
+    san: ["Sañudo et al. 1995", "https://npg.copernicus.org/articles/2/101/1995/"],
+    mal04: ["Malamud et al. 2004", "https://api.openalex.org/works/doi:10.1002/esp.1064", "{d}"],
+    kor: ["Korup, Luna &amp; Ferrer", "https://nhess.copernicus.org/preprints/nhess-2024-55/nhess-2024-55-manuscript-version3.pdf", "{p:discussion-stage preprint; final publication status unverified}"],
+    mh: ["Marc &amp; Hovius 2015", "https://nhess.copernicus.org/articles/15/723/2015/nhess-15-723-2015.pdf"],
+    tany: ["Tanyaş et al. 2018", "https://api.openalex.org/works/doi:10.1002/esp.4359", "{d}"],
+    lar: ["Larsen, Montgomery &amp; Korup 2010", "https://gis.ess.washington.edu/grg/publications/pdfs/Larsen_et_al_2010.pdf"],
+    dus: ["Dussauge, Grasso &amp; Helmstetter 2003", "https://api.openalex.org/works/doi:10.1029/2001JB000650", "{d}"],
+    bru: ["Brunetti, Guzzetti &amp; Rossi 2009", "https://npg.copernicus.org/articles/16/179/2009/"],
+    wil: ["Williams et al. 2019", "https://api.openalex.org/works/doi:10.1029/2019jf005225", "{d}"],
+    bair: ["Bair, Dozier &amp; Birkeland 2008", "https://api.openalex.org/works/doi:10.1029/2008GL035788", "{d}"],
+    fai: ["Faillettaz, Louchet &amp; Grasso 2004", "https://www.arxiv.org/pdf/cond-mat/0410134", "{a}"],
+    pap: ["Papale 2018", "https://www.nature.com/articles/s41598-018-25286-y"],
+    ast: ["Åström et al. 2014", "http://tbartholomaus.org/papers/Astrom_etal_2014_NatGeo.pdf"],
+    tou: ["Tournadre et al. 2016", "https://api.openalex.org/works/doi:10.1002/2015jc011178", "{d}"],
+    buc: ["Buckley et al. 2024", "https://tc.copernicus.org/articles/18/5031/2024/"],
+    ste: ["Stern et al. 2018", "https://online.ucpress.edu/elementa/article/doi/10.1525/elementa.304/112812/On-reconciling-disparate-studies-of-the-sea-ice"],
+    mm: ["Montiel &amp; Mokus 2022", "https://api.openalex.org/works/doi:10.1098/rsta.2021.0257", "{d}"],
+    bt: ["Burroughs &amp; Tebbens 2005", "https://link.springer.com/article/10.1007/s00024-004-2603-5"],
+    man: ["Mandelbrot 1967", "https://users.math.yale.edu/~bbm3/web_pdfs/howLongIsTheCoastOfBritain.pdf"],
+    hus: ["Husain et al. 2021", "https://www.nature.com/articles/s41598-021-85405-0"],
+    mlc: ["Ma, Liu &amp; Chen 2016", "https://www.ias.ac.in/public/Volumes/jess/125/08/1615-1621.pdf"],
+    bof: ["Boffetta et al. 2008", "https://arxiv.org/html/0712.3076", "{a}"],
+    abr: ["Abril et al. 2024, <i>Physica A</i> 653:130066", "https://arxiv.org/html/2409.20315", "{a}"],
+    sap: ["Sapoval et al. 2004", "https://pdfs.semanticscholar.org/c776/8b4bf316f8ec6388513690ecca8e068b0d83.pdf"],
+    khs: ["Kondev, Henley &amp; Salinas", "https://arxiv.org/pdf/cond-mat/9907229", "{a} {u:journal details unverified}"],
+    ik: ["Isichenko &amp; Kalda 1991", "https://link.springer.com/article/10.1007/BF01238814"],
+    oli: ["Oline et al., <i>GRL</i>", "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2025GL121272?af=R"],
+    olia: ["Oline et al., arXiv version", "https://arxiv.org/html/2512.16659", "{a}"],
+    tur: ["Turcotte 1987", "https://ntrs.nasa.gov/citations/19870046803"],
+    nik: ["Nikora &amp; Goring 2004", "https://www.sciencedirect.com/science/article/abs/pii/S0960077903000547"],
+    cai: ["Rosenburg et al. 2011 via Cai et al. 2019", "https://www.hou.usra.edu/meetings/lpsc2019/pdf/2343.pdf"],
+    sha: ["Sharma &amp; Byrne 2010", "https://www.sciencedirect.com/science/article/abs/pii/S0019103510001806"],
+    vdh: ["von der Heydt et al. 2021", "https://www.sciencedirect.com/science/article/pii/S0921818120302903"],
+    hc: ["Huybers &amp; Curry 2006", "https://www.nature.com/articles/nature04745"],
+    zhu: ["Zhu et al. 2019", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6500133/"],
+    lov15: ["Lovejoy 2015", "https://link.springer.com/article/10.1007/s00382-014-2324-0"],
+    lov23: ["Lovejoy 2023", "https://npg.copernicus.org/articles/30/311/2023/"],
+    nil: ["Nilsen, Rypdal &amp; Fredriksen 2016", "https://esd.copernicus.org/articles/7/419/2016/"],
+    rr: ["Rypdal &amp; Rypdal 2014", "https://arxiv.org/html/1305.5080", "{a}"],
+    fr: ["Fredriksen &amp; Rypdal 2017", "https://journals.ametsoc.org/view/journals/clim/30/18/jcli-d-16-0877.1.xml"],
+    bun: ["Bunde et al. 2004, comment", "https://ar5iv.arxiv.org/html/physics/0305080", "{a}"],
+    boe: ["Boers 2021", "https://www.nature.com/articles/s41558-021-01097-4"],
+    by: ["Ben-Yami et al. 2024", "https://arxiv.org/abs/2309.08521", "{a}"],
+    dd: ["Ditlevsen &amp; Ditlevsen 2023", "https://www.nature.com/articles/s41467-023-39810-w"],
+    das: ["Ditlevsen, Andersen &amp; Svensson 2007", "https://cp.copernicus.org/articles/3/129/2007/"]
+  };
+  function src(keys) {
+    if (!keys || !keys.length) return "The report's text cites no source for this row.";
+    return keys.map(function (k) { var s = S[k]; return '<a href="' + s[1] + '">' + s[0] + '</a>' + (s[2] ? " " + fx(s[2]) : ""); }).join("; ");
+  }
+
+  /* The report's audit of self-organized criticality: [law, best-supported explanation, category, SOC status]. */
+  var SOC = [
+    ["Aftershock clustering, Båth, recurrence-time collapse", 'ETAS cascades, distinctly subcritical after bias correction (<a href="https://arxiv.org/abs/2404.16374">Li et al. 2025</a> {a}); collapse follows from GR + Omori + fractal epicentres (<a href="https://arxiv.org/abs/physics/0606001v1">Saichev &amp; Sornette 2007</a> {a})', "Branching (subcritical) and statistics", "Temporal branching criticality, even at n → 1, is not spatial SOC"],
+    ["Omori p ≈ 1", 'Rate-and-state friction (<a href="http://www.its.caltech.edu/~pagem/cValue_stress.pdf">Hainzl et al. 2024</a>)', "Causal friction law", "Not needed"],
+    ["GR size exponent", "Unexplained. Mean-field depinning and critical branching predict CCDF β = 1/2; data give 0.61–0.68", "Depinning (contested)", "BTW and OFC are analogies; OFC is non-universal"],
+    ["Slab-avalanche release", 'Two-threshold breakdown near failure (<a href="https://www.arxiv.org/pdf/cond-mat/0410134">Faillettaz et al. 2004</a> {a})', "Depinning or fibre-bundle-like threshold", "Rejected by the authors"],
+    ["Avalanche crown depths", 'Extreme-value domain of attraction (<a href="https://api.openalex.org/works/doi:10.1029/2008GL035788">Bair et al. 2008</a> {d})', "Statistics alone", "Rejected"],
+    ["Wildfire sizes", "HOT allocation, weather-run lengths, fuel-percolation thresholds; Drossel–Schwabl not critical", "HOT, finite size, percolation", "Not supported"],
+    ["Landslide areas", "Cohesion and friction threshold mechanics plus relief cutoff", "Finite size, threshold mechanics", 'SOC models over-predict large events (<a href="https://nhess.copernicus.org/articles/3/505/2003/">Hergarten 2003</a>)'],
+    ["Rockfalls, icebergs, floes", "Joint-block geometry, brittle fragmentation, wave breakup (log-normal alternative)", "Fragmentation", "Not claimed"],
+    ["Calving", "Near-critical fracture (discrete-element model)", "Contested: SOC or near-critical fracture", "Claimed; the strongest geophysical SOC case, still C"],
+    ["Eruption sizes", "Superposition across volcanoes plus incompleteness; Poisson timing", "Statistics", "Not claimed"],
+    ["TC power dissipation", "Product of lifetime and intensity distributions; SST-limited cutoff", "Finite size", "Not separable from SOC"],
+    ["Rain events, cloud and rain clusters", 'Passive advection (<a href="https://arxiv.org/html/cond-mat/0210327">Dickman</a> {a} {u:venue unverified}); level sets of self-affine fields; large-scale stirring (<a href="https://acp.copernicus.org/articles/25/1209/2025/">Stephan &amp; Stevens 2025</a>)', "Statistics and geometry of turbulent fields", "Undercut"],
+    ["Precipitation pickup", 'Entraining-plume buoyancy, homeostatic quasi-equilibrium (<a href="https://journals.ametsoc.org/view/journals/atsc/69/12/jas-d-12-069.1.xml">Yano et al. 2012</a> {d})', "Constraint", "Contested"],
+    ["Hurst phenomenon, climate spectra", "Spatial aggregation, superposed AR(1), diffusive ocean, nonstationarity", "Statistics", "Not claimed by mainstream"],
+    ["Tsunami run-up", "Inherited from GR plus site response", "Statistics", "No"],
+    ["Lake and island sizes, coastlines", "Level sets of self-affine relief; percolation-like flooding", "Geometry", "Not SOC (static)"]
+  ];
+
+  /* ---------------- The master claim table: 94 rows ----------------
+     Copied from the report's master table. i: row number. t: domain. n: law. f: form. ty: type tag for the exponent. e: the
+     "Exponent (type)" cell. dd: the "Data; decades" cell. rt: the decade figure in that cell, where it gives one.
+     d: [lo, hi] in decades; iv = interval, ub = upper bound, fl = flagged by the cell ("claimed", "total", [unverified]);
+     d2 = a second range in the same cell. m: method. a: alternatives tested. g: grade cell ([C] chip, {..} plain label).
+     gl: letters the grade cell contains (Am = A inside a model, theorem or theory; bl = below ladder or no rung).
+     ra: rationale. s: source keys. h: subpage anchor. c: [group, the report's wording] from "Website notes".
+     x: rows of the SOC audit that name this law. Markers added from the report's domain text are {x} {i} {u}. */
+  var R = [
+    { i: 1, t: 1, n: "Gutenberg–Richter, global moment", f: "N(≥M₀) ∝ M₀<sup>−β</sup>", ty: "CCDF", e: "β 0.61–0.68 CCDF (PDF 1.61–1.68; b ≈ 0.92–1.02 {x})", dd: "Global CMT, 3,942–6,150 events; ~5 dec", rt: "~5 dec {x}", d: [5, 5], m: "MLE", a: "Tapered Pareto, truncated gamma (LR)", g: "[C]", gl: "C", ra: "Quasi-universal; no theory gives 2/3", s: ["bk04", "sc17", "k02"], h: SEI, c: [["safe", "GR in seismic moment (CCDF β ≈ 0.61–0.68, tapered at the top)"]], x: [2] },
+    { i: 2, t: 1, n: "Regional b", f: "N(≥M) ∝ 10<sup>−bM</sup>", ty: "CCDF", e: "b 0.5–1.5 CCDF (physical Δb ~0.1–0.15)", dd: "Regional catalogs; 2–5 magnitude units", rn: "2–5 magnitude units; no decade figure", m: "MLE, M<sub>c</sub>-dependent", a: "Rarely", g: "[E]", gl: "E", ra: "Stress-tunable; epistemic spread ~0.3", s: ["lom", "tc23", "sch"], h: SEI },
+    { i: 3, t: 1, n: "b-drop foreshock precursor", f: "Traffic-light thresholds", ty: "", e: "—", dd: "58 sequences, retrospective", m: "Retrospective classification", a: "Monte Carlo over analyst choices → ambiguous", g: "[R]", gl: "R", ra: "Not validated prospectively", s: ["gw", "dc"], h: SEI },
+    { i: 4, t: 1, n: "Upper corner of GR", f: "Tapered or truncated gamma", ty: "corner magnitude", e: "m<sub>c</sub> 9.15 global; 9.58 ± 0.46 subduction", dd: "Upper ~10–100 events", m: "MLE", a: "Form not identifiable", g: "[R]", gl: "R", ra: "Descriptive", s: ["sc17", "bk04"], h: SEI },
+    { i: 5, t: 1, n: "Characteristic earthquakes", f: "Excess large events on single faults", ty: "", e: "—", dd: "Paleo + instrumental", m: "Rate comparison", a: "GR consistent within factor 1–2.3", g: "[X] as general law", gl: "X", ra: "Capture-region artefact", s: ["pf"], h: SEI, c: [["caution", "The characteristic-earthquake model"]] },
+    { i: 6, t: 1, n: "Omori–Utsu", f: "n(t) = K(t + c)<sup>−p</sup>", ty: "rate exponent", e: "p ≈ 1 (median 1.1; 0.6–2.5), rate exponent", dd: "Many sequences; 4–6 dec in time", rt: "4–6 dec in time", d: [4, 6], iv: 1, m: "MLE", a: "Rarely", g: "[C] ([E] per sequence)", gl: "C E", ra: "Robust central tendency", s: ["utsu"], h: SEI, c: [["safe", "Omori decay p ≈ 1"]], x: [1] },
+    { i: 7, t: 1, n: "Omori c", f: "Onset time", ty: "onset time", e: "0.003–0.3 d", dd: "—", m: "Fits", a: "Incompleteness correction", g: "[X] as constant", gl: "X", ra: "Artefact", s: ["hain"], h: SEI },
+    { i: 8, t: 1, n: "Båth's law", f: "ΔM ≈ 1.2", ty: "", e: "—", dd: "M5–9 mainshocks", m: "Averages", a: "ETAS theory", g: "[R]", gl: "R", ra: "Doublets violate it", s: ["tan", "ssb"], h: SEI, x: [0] },
+    { i: 9, t: 1, n: "Productivity", f: "∝ 10<sup>αM</sup>", ty: "reg", e: "α 0.81 (0.7–0.9) reg", dd: "S. California M3–7", m: "MLE", a: "—", g: "[E]/[R]", gl: "E R", ra: "α &lt; b", s: ["helm"], h: SEI },
+    { i: 10, t: 1, n: "ETAS branching ratio", f: "n", ty: "branching ratio", e: "Subcritical after bias correction", dd: "CA, NZ, China", m: "Model-based", a: "Bias corrections", g: "[R]", gl: "R", ra: "Not directly observable", s: ["li25"], h: SEI, x: [0] },
+    { i: 11, t: 1, n: "Unified recurrence time", f: "Generalized gamma collapse", ty: "PDF shape", e: "γ 0.67 ± 0.05 PDF shape", dd: "M<sub>c</sub> 2–6.5; 0.16°–180°", m: "Collapse", a: "Molchan theorem", g: "[R]/[D]", gl: "R D", ra: "Consequence of GR + Omori", s: ["cor", "mol", "ss07"], h: SEI, x: [0] },
+    { i: 12, t: 1, n: "Hypocentre correlation dimension", f: "C(r) ∝ r<sup>D</sup>", ty: "D, correlation", e: "D 2.20 ± 0.05 (correlation)", dd: "~1–2 dec", rt: "~1–2 dec", d: [1, 2], iv: 1, m: "Correlation integral", a: "—", g: "[D]", gl: "D", ra: "Window- and depth-dependent", s: ["k07"], h: SEI },
+    { i: 13, t: 1, n: "Constant stress drop", f: "M₀ ∝ L³", ty: "stress drop", e: "Median ~4 MPa (0.3–50)", dd: "M<sub>w</sub> 5.2–8.3; ~5 dec M₀", rt: "~5 dec M₀", d: [5, 5], m: "Spectral fits", a: "—", g: "[C]/[R]", gl: "C R", ra: "Two orders of scatter", s: ["as09"], h: SEI },
+    { i: 14, t: 1, n: "Slow earthquakes M₀ ∝ T", f: "Linear", ty: "reg", e: "exponent 1, reg", dd: "Mixed event classes", m: "Compilation", a: "Cubic within Cascadia SSEs", g: "[X]/contested", gl: "X", ra: "Cross-population artefact", s: ["ide", "gom", "mich"], h: SEI, c: [["caution", "Slow-earthquake M₀ ∝ T"]] },
+    { i: 15, t: 1, n: "Anthropogenic MFDs", f: "GR", ty: "", e: "—", dd: "Mines, wells, reservoirs", m: "Kernel", a: "Yes", g: "[E]/[X]", gl: "E X", ra: "Drive-controlled", s: ["urb"], h: SEI },
+    { i: 16, t: 1, n: "“Earthquakes are SOC”", f: "—", ty: "", e: "—", dd: "—", m: "—", a: "ETAS n &lt; 1; β mismatch", g: "[C] at best", gl: "C", ra: "No second-exponent test", s: ["li25", "fish", "wd"], h: SEI, c: [["caution", "“Earthquakes/fires are SOC”"]] },
+
+    { i: 17, t: 2, n: "Horton ratios", f: "R<sub>B</sub>, R<sub>L</sub> constant", ty: "ratios", e: "R<sub>B</sub> 3–5, R<sub>L</sub> 1.5–3", dd: "Orders 1–Ω", m: "Regression", a: "Random-topology null reproduces them", g: "[R], uninformative", gl: "R", ra: "Statistically inevitable", s: ["kir93"], h: RIV, c: [["caution", "Horton ratios (random networks reproduce them)"]] },
+    { i: 18, t: 2, n: "Tokunaga", f: "T<sub>k</sub> = a·c<sup>k−1</sup>", ty: "branching parameters", e: "(a, c) vary", dd: "408 and 16,322 networks", m: "Formal tests; WLS", a: "Null (1, 2)", g: "[C]", gl: "C", ra: "Beats random null; ~27% fail", s: ["zan", "li26"], h: RIV, c: [["caveat", "Tokunaga (varies)"]] },
+    { i: 19, t: 2, n: "Hack's law", f: "L ∝ A<sup>h</sup>", ty: "reg", e: "h 0.50–0.60 reg", dd: "~2 dec in-basin; ~7.5 cross-basin", rt: "~2 dec in-basin; ~7.5 cross-basin", d: [2, 2], d2: 7.5, m: "OLS/MLE, likelihood surface", a: "Crossovers", g: "[D]/[E]", gl: "D E", ra: "Drifts; aridity-dependent?", s: ["rig", "dr", "sas", "sing"], h: RIV, c: [["caveat", "Hack's h (drifts)"]] },
+    { i: 20, t: 2, n: "Drainage area", f: "P(A ≥ a) ∝ a<sup>−(τ−1)</sup>", ty: "PDF", e: "τ ≈ 1.43 PDF (0.40–0.46 CCDF)", dd: "21 basins; ~2–3 dec", rt: "~2–3 dec", d: [2, 3], iv: 1, m: "Regression + collapse; τ = 2 − h verified", a: "Scheidegger null", g: "[C]", gl: "C", ra: "Two relations hold", s: ["rig"], h: RIV, c: [["safe", "Drainage-area scaling with Hack's relation (PDF τ ≈ 1.43)"]] },
+    { i: 21, t: 2, n: "Scheidegger model", f: "Directed random tree", ty: "PDF; reg", e: "τ = 4/3 PDF, h = 2/3", dd: "Exact", m: "Theory", a: "—", g: "{A (model)}/[X] (rivers)", gl: "Am X", ra: "Rivers reject it", s: ["dr", "mar"], h: RIV },
+    { i: 22, t: 2, n: "OCN exponents", f: "Minimum Σ Q<sup>γ</sup> S", ty: "PDF; reg", e: "τ ≈ 1.43 PDF, h ≈ 0.57", dd: "Lattice", m: "Optimization", a: "Ground state differs", g: "[C]/[E]", gl: "C E", ra: "γ = 1/2 imported; search-dependent", s: ["rin"], h: RIV },
+    { i: 23, t: 2, n: "Drainage density vs threshold", f: "ρ ∝ A<sub>p</sub><sup>−η</sup>", ty: "reg", e: "η 0.45 ± 0.04 = CCDF area exponent", dd: "14 US networks", m: "Regression", a: "—", g: "[C]", gl: "C", ra: "Threshold scaling quantified", s: ["ycp"], h: RIV },
+    { i: 24, t: 2, n: "Topography, single fractal", f: "Power spectrum", ty: "D, spectral", e: "2D D 2.09 vs 1D D 1.52 (inconsistent)", dd: "1–2 dec per band", rt: "1–2 dec per band", d: [1, 2], iv: 1, m: "Spectra, variograms", a: "Random-surface null (Perron)", g: "[X] (bands [R])", gl: "X R", ra: "Scale breaks and characteristic wavelength", s: ["ma84", "per", "ht"], h: TOP, c: [["caution", "Single-fractal topography (scale breaks)"]] },
+    { i: 25, t: 2, n: "Flint's law", f: "S ∝ A<sup>−θ</sup>", ty: "reg", e: "θ 0.4–0.6 reg", dd: "~2–4 dec A", rt: "~2–4 dec A", d: [2, 4], iv: 1, m: "Slope–area, χ", a: "χ vs slope–area", g: "[R]", gl: "R", ra: "θ = m/n built into the model", s: ["lag", "mudd"], h: TOP },
+    { i: 26, t: 2, n: "Stream-power n", f: "I = KA<sup>m</sup>S<sup>n</sup>", ty: "model exponent", e: "n 1.33–5.33", dd: "1,457 basins", m: "χ at fixed m/n", a: "Threshold–stochastic", g: "[E]", gl: "E", ra: "Discharge-variability dependent", s: ["har", "lag"], h: TOP },
+    { i: 27, t: 2, n: "Hydraulic geometry", f: "w, d, v ∝ Q<sup>(b, f, m)</sup>", ty: "reg", e: "0.5 / 0.4 / 0.1 reg (b spans 0.03–0.80)", dd: "1–5 dec", rt: "1–5 dec", d: [1, 5], iv: 1, m: "Regression", a: "Wide spread", g: "[R]", gl: "R", ra: "Not derived", s: ["gle"], h: TOP, c: [["excl", "Hydraulic geometry and meander scaling (regressions or proportionalities)"]] },
+    { i: 28, t: 2, n: "Meander wavelength", f: "λ ∝ w", ty: "proportionality", e: "exponent 1 (λ/w ≈ 11)", dd: "Secondary", m: "—", a: "—", g: "[R]", gl: "R", ra: "Proportionality", s: ["mea"], h: TOP, c: [["excl", "Hydraulic geometry and meander scaling (regressions or proportionalities)"]] },
+    { i: 29, t: 2, n: "Network D", f: "Space-filling", ty: "D", e: "D ≈ 2; stream d 1.0–1.2", dd: "—", m: "—", a: "—", g: "[R]", gl: "R", ra: "Trivial constraint", s: ["tar"], h: TOP },
+    { i: 30, t: 2, n: "Lake sizes", f: "Pareto tail", ty: "PDF", e: "τ 2.14 PDF (Sweden 2.13 ± 0.04; UK ponds 2.04 ± 0.09)", dd: "GLOWABO; 5–6 dec above 0.46 km²", rt: "5–6 dec above 0.46 km² {x}", d: [5, 6], iv: 1, m: "CSN MLE, x<sub>min</sub>", a: "Log-normal (ponds only)", g: "[C]", gl: "C", ra: "Near but not equal to 187/91; lower cutoff real", s: ["cs16", "cs17", "cbs"], h: LAK, c: [["safe", "Lake sizes above ~0.5 km² (PDF τ ≈ 2.05–2.14)"], ["caveat", "Lakes and clouds “as percolation”"]], x: [15] },
+
+    { i: 31, t: 3, n: "Wildfire sizes, pure power law", f: "p(x) ∝ x<sup>−α</sup>", ty: "PDF", e: "α 2.2(3) PDF", dd: "US federal, 203,785 fires; tail 521", m: "CSN", a: "LN, exp, stretched exp, cutoff (cutoff wins)", g: "[X]", gl: "X", ra: "p = 0.05; LR −5.02", s: ["csn"], h: WIL, c: [["caveat", "Wildfires (cutoff, regional, pipeline-dependent)"]], x: [5] },
+    { i: 32, t: 3, n: "Wildfire heavy tail", f: "GPD / truncated", ty: "PDF", e: "PDF ≈ 1.98–2.10 (ξ 0.91–1.02) {x}", dd: "Sequoia NF, n = 181", m: "GPD MLE", a: "LN, normal", g: "[E]", gl: "E", ra: "Regional; one forest", s: ["hol"], h: WIL, c: [["caveat", "Wildfires (cutoff, regional, pipeline-dependent)"]], x: [5] },
+    { i: 33, t: 3, n: "HOT fire fits", f: "PLR form", ty: "CCDF", e: "CCDF ~0.5 (PDF ~1.5 {x})", dd: "Four catalogs; ~4 dec", rt: "~4 dec", d: [4, 4], m: "Visual overlay", a: "SOC foil only", g: "[R]", gl: "R", ra: "No likelihood", s: ["mor"], h: WIL },
+    { i: 34, t: 3, n: "Paper-combustion fronts", f: "KPZ", ty: "roughness", e: "χ 1/2 (large), ~0.75 (small), roughness", dd: "Lab", m: "Exponent match", a: "DPD", g: "[C] (field: {below ladder})", gl: "C bl", ra: "No field test", s: ["am"], h: WIL },
+
+    { i: 35, t: 4, n: "Hurst K (R/S)", f: "R/S ∝ n<sup>K</sup>", ty: "H_fGn", e: "0.729 ± 0.092 (H<sub>fGn</sub>)", dd: "~690–900 series", m: "R/S", a: "iid, trend, shifting mean", g: "[D]/[E]", gl: "D E", ra: "Finite-n bias; varies", s: ["oc", "gra"], h: HYD, c: [["safe", "The Hurst <i>phenomenon</i>"]], x: [13] },
+    { i: 36, t: 4, n: "Runoff DFA", f: "F(s) ∝ s<sup>H</sup>", ty: "H_fGn", e: "H 0.55–0.95 (H<sub>fGn</sub>)", dd: "41 rivers, 39–171 yr", m: "DFA, MF-DFA", a: "None formal", g: "[E]", gl: "E", ra: "Non-universal (authors)", s: ["kb"], h: HYD, x: [13] },
+    { i: 37, t: 4, n: "Streamflow and precipitation climacogram", f: "γ(k) ∝ k<sup>2H−2</sup>", ty: "H_fGn", e: "H 0.78 / 0.61 (H<sub>fGn</sub>)", dd: "1,815 / 93,904 series", m: "Bias-corrected climacogram", a: "Implicit Markov", g: "[E]/[R]", gl: "E R", ra: "Long memory not separated from shifts", s: ["dim"], h: HYD, c: [["safe", "The Hurst <i>phenomenon</i>"]], x: [13] },
+    { i: 38, t: 4, n: "Hurst effect under trend", f: "Theorem", ty: "H", e: "H = 1 + β", dd: "—", m: "Proof", a: "—", g: "{A (theorem)}", gl: "Am", ra: "Hurst effect without memory", s: ["bgw"], h: HYD },
+    { i: 39, t: 4, n: "Daily rainfall GEV", f: "Fréchet tail", ty: "GEV shape", e: "ξ 0.114 (CCDF index ~8.8 {x})", dd: "15,137 stations", m: "L-moments", a: "Gumbel, Weibull rejected", g: "[R]", gl: "R", ra: "Precise, no theory", s: ["pk"], h: FLO },
+    { i: 40, t: 4, n: "Flood GEV", f: "Tail", ty: "GEV shape", e: "ξ −0.5 to +0.5 (CCDF index 1/ξ)", dd: "5,546 gauges", m: "MLE", a: "Mixture removal", g: "[E]", gl: "E", ra: "Mechanism-dependent", s: ["smi", "merz"], h: FLO, c: [["safe", "Heavy flood tails in many gauges"]] },
+    { i: 41, t: 4, n: "Malamud–Turcotte floods", f: "Q<sub>T</sub> ∝ T<sup>α</sup>", ty: "convention unverified", e: "α 0.27–0.90 {u:convention unverified}", dd: "6 stations", m: "Regression", a: "LP3 {u}", g: "[E]/[R]", gl: "E R", ra: "No GOF", s: ["mt"], h: FLO },
+    { i: 42, t: 4, n: "Recession-based heavy tails", f: "a &gt; 2 ⇒ power tail", ty: "share of gauges", e: "11–81% heavy by region", dd: "575 gauges", m: "Theory + KS", a: "Empirical b", g: "[C]", gl: "C", ra: "Process-based", s: ["w25", "w23"], h: FLO, c: [["safe", "Heavy flood tails in many gauges"]] },
+    { i: 43, t: 4, n: "Event peak flow ∝ A<sup>θ</sup>", f: "Power law in area", ty: "reg", e: "θ varies by event (reg)", dd: "Iowa 2008; 4 dec", rt: "4 dec", d: [4, 4], m: "Nested-gauge regression", a: "Theory", g: "[C]", gl: "C", ra: "One clean event", s: ["gup10"], h: FLO },
+    { i: 44, t: 4, n: "Quantile multiscaling", f: "θ(p)", ty: "reg", e: "Decreases with rarity", dd: "270 gauges", m: "Regional regression", a: "Simple scaling", g: "[E]", gl: "E", ra: "Region-dependent", s: ["gup94"], h: FLO },
+    { i: 45, t: 4, n: "Rain-event sizes", f: "Truncated power law", ty: "PDF", e: "1.11–1.19 PDF (Zingst 1.36 PDF)", dd: "7 ARM sites; 1.9–3.2 dec", rt: "1.9–3.2 dec", d: [1.9, 3.2], iv: 1, m: "MLE + KS + permutation", a: "Universality rejected", g: "[C]/[E]", gl: "C E", ra: "Similar, not universal", s: ["del", "phc"], h: RAI, x: [11] },
+    { i: 46, t: 4, n: "Dry spells", f: "N(D) ∝ D<sup>−1.42</sup>", ty: "PDF", e: "1.42 PDF", dd: "1 site, 6 months", m: "Log-binned", a: "None", g: "[R]", gl: "R", ra: "Single site", s: ["phc"], h: RAI },
+    { i: 47, t: 4, n: "Universal multifractal rain", f: "K(q)", ty: "multifractal parameters", e: "α 0.5–1.7; C₁ 0.05–0.5", dd: "Many", m: "Double trace moments", a: "Zeros bias", g: "[E]", gl: "E", ra: "Scale- and estimator-dependent", s: ["gir"], h: RAI },
+    { i: 48, t: 4, n: "Stream chemistry", f: "S(f) ∝ f<sup>−β</sup>", ty: "spec", e: "β 0.97–1.06 spec", dd: "45 solutes, Plynlimon; 3–4 dec", rt: "3–4 dec", d: [3, 4], iv: 1, m: "Irregular-sampling spectra", a: "Exponential and ADE rejected", g: "[C]", gl: "C", ra: "One site cluster", s: ["kn", "kfn"], h: CHE, c: [["safe", "Stream-chemistry 1/f (one Welsh site)"]] },
+    { i: 49, t: 4, n: "Gamma travel-time", f: "t<sup>α−1</sup>e<sup>−t/β</sup>", ty: "gamma shape", e: "shape 0.48 ± 0.01 (PDF body t<sup>−0.52</sup>)", dd: "Plynlimon Cl", m: "Deconvolution", a: "—", g: "[R]", gl: "R", ra: "Single-site fit", s: ["kfn"], h: CHE },
+    { i: 50, t: 4, n: "MADE fractional order", f: "fADE", ty: "fractional order", e: "α ≈ 1.1", dd: "One site", m: "Fit", a: "CTRW, MRMT also fit", g: "[E]/[R]", gl: "E R", ra: "Non-unique", s: ["ben", "berk"], h: CHE },
+
+    { i: 51, t: 5, n: "Cloud area–perimeter", f: "P ∝ A<sup>D/2</sup>", ty: "D, area–perimeter", e: "D 1.35 ± 0.05; type range 1.18–1.37", dd: "~3 dec length", rt: "~3 dec length", d: [3, 3], m: "Regression", a: "None", g: "[C]", gl: "C", ra: "Replicated; theory-degenerate", s: ["rees", "lov82", "cd"], h: CLO, c: [["safe", "Cloud perimeter D ≈ 1.35 and cloud sizes over ~5 decades"]] },
+    { i: 52, t: 5, n: "Ensemble perimeter", f: "p ∝ ξ<sup>1−D<sub>e</sub></sup>", ty: "D, ensemble", e: "D<sub>e</sub> ≈ 5/3 theorised; satellites 1.78 ± 0.09, simulation 1.67 ± 0.08", dd: "Fitted over 7 &lt; ξ/ξ<sub>N</sub> &lt; 150 per curve, ~1.3 dec {x}; 5 orders across sensors", rt: "~1.3 dec per curve {x}", d: [1.3, 1.3], m: "Resolution scaling", a: "None", g: "[R]", gl: "R", ra: "Single group", s: ["rees"], h: CLO },
+    { i: 53, t: 5, n: "Cloud chords", f: "n(L) ∝ L<sup>−β</sup>", ty: "PDF", e: "1.66 ± 0.04 PDF (chord)", dd: "0.1–1,500 km; ~4 dec", rt: "~4 dec (0.1–1,500 km)", d: [4, 4], m: "Regression", a: "None", g: "[C]", gl: "C", ra: "Regime mixing; cutoff 2,000 km", s: ["wf"], h: CLO, c: [["safe", "Cloud perimeter D ≈ 1.35 and cloud sizes over ~5 decades"]], x: [11] },
+    { i: 54, t: 5, n: "Cloud areas", f: "∝ a<sup>−α</sup>", ty: "PDF or CCDF", e: "0.95 ± 0.08 (PDF/CCDF unconfirmed)", dd: "3–3 × 10⁵ km²; 5 dec", rt: "5 dec (3–3 × 10⁵ km²)", d: [5, 5], m: "Regression", a: "None", g: "[C]", gl: "C", ra: "Truncation bias 19–36%", s: ["dw", "dg"], h: CLO, c: [["safe", "Cloud perimeter D ≈ 1.35 and cloud sizes over ~5 decades"], ["caveat", "Lakes and clouds “as percolation”"]], x: [11] },
+    { i: 55, t: 5, n: "Rain clusters = percolation", f: "Rank slope −(187/91 − 1)", ty: "PDF", e: "PDF 1.65–2.05 across datasets {i:PDF as interpreted in the research notes}", dd: "TRMM, CMORPH; 2–4 dec", rt: "2–4 dec", d: [2, 4], iv: 1, m: "χ² log–log", a: "None", g: "[E] (class unsupported)", gl: "E", ra: "Sensor- and threshold-dependent", s: ["pnn", "lor", "ss25"], h: RAI, x: [11] },
+    { i: 56, t: 5, n: "Precipitation pickup", f: "P = a(w − w<sub>c</sub>)<sup>β</sup>", ty: "conditional mean", e: "β 0.215 ± 0.02", dd: "TMI 0.25°", m: "Free w<sub>c</sub>", a: "None", g: "[R]", gl: "R", ra: "Degenerate; ≤1 dec {i}", s: ["pn"], h: RAI, c: [["caveat", "The precipitation pickup"]], x: [12] },
+    { i: 57, t: 5, n: "Mesoscale KE spectrum", f: "E(k) ∝ k<sup>−5/3</sup>", ty: "spec", e: "5/3 spec", dd: "Aircraft, ERA5, models; ~1.5–2 dec", rt: "~1.5–2 dec", d: [1.5, 2], iv: 1, m: "Spectra", a: "Flux sign, Helmholtz", g: "[C]", gl: "C", ra: "Mechanism contested", s: ["ng", "cal", "st22"], h: SPE, c: [["caveat", "The mesoscale −5/3 (mechanism open)"]] },
+    { i: 58, t: 5, n: "Synoptic KE spectrum", f: "k<sup>−3</sup>", ty: "spec", e: "3 spec", dd: "&lt;1 dec", rt: "&lt;1 dec", d: [1, 1], ub: 1, m: "Spectra", a: "—", g: "[R]", gl: "R", ra: "Too short", s: ["ng"], h: SPE },
+    { i: 59, t: 5, n: "Sonde scaling (preprint)", f: "⟨Δv²⟩ ∝ r<sup>2H</sup>", ty: "H, structure function", e: "H<sub>h</sub> 0.37, H<sub>v</sub> 0.63", dd: "~3,000 sondes", m: "Structure functions", a: "—", g: "[R]", gl: "R", ra: "Not peer-reviewed", s: ["dg25"], h: SPE },
+    { i: 60, t: 5, n: "TC power dissipation", f: "D(PDI) ∝ PDI<sup>−α</sup>", ty: "PDF", e: "0.98–1.19 ± 0.07 PDF", dd: "4 basins, ~2,400 storms; ~1–1.5 dec", rt: "~1–1.5 dec", d: [1, 1.5], iv: 1, m: "KS", a: "Gamma fits full range", g: "[C]", gl: "C", ra: "Criticality unsupported", s: ["col", "gam"], h: CLI + "#cyclones", c: [["caveat", "Tropical-cyclone PDI"]], x: [10] },
+    { i: 61, t: 5, n: "Snowflake aggregates", f: "m ∝ ℓ<sup>d<sub>f</sub></sup>", ty: "D, mass–size", e: "d<sub>f</sub> 2.05 ± 0.1; τ ≈ 1.6 PDF", dd: "Simulation + aircraft; ~1–1.5 dec", rt: "~1–1.5 dec", d: [1, 1.5], iv: 1, m: "Collapse", a: "Theory (2)", g: "[B] (provisional)", gl: "B", ra: "Parameter-free prediction met; single group, ≤1.5 decades, observation checks aspect ratio not d<sub>f</sub>", s: ["wes"], h: SNO, c: [["safe", "Snowflake aggregates d<sub>f</sub> ≈ 2"]] },
+    { i: 62, t: 5, n: "Lightning channels", f: "Box/ruler D", ty: "D, box or ruler", e: "~1.3–1.4 {u}", dd: "Photographs", m: "DBM tuned by η", a: "—", g: "[E]", gl: "E", ra: "Tunable", s: ["san"], h: SNO },
+    { i: 63, t: 5, n: "Junge aerosol", f: "dN/dr ∝ r<sup>−4</sup>", ty: "PDF", e: "4 PDF", dd: "~1 dec", rt: "~1 dec", d: [1, 1], m: "Descriptive", a: "Log-normal modes", g: "[R]", gl: "R", ra: "Mode-sum tail", s: [], h: CLI + "#excluded", c: [["excl", "Junge aerosols (mode-sum tail)"]] },
+    { i: 64, t: 5, n: "Marshall–Palmer", f: "Exponential", ty: "", e: "—", dd: "Disdrometers", m: "—", a: "—", g: "[X] as power law", gl: "X", ra: "Not a power law", s: [], h: CLI + "#excluded", c: [["excl", "Marshall–Palmer raindrops (exponential)"]] },
+
+    { i: 65, t: 6, n: "Landslide areas", f: "Inverse gamma tail", ty: "PDF", e: "PDF ~2.3–2.9 (Korup CCDF 1.6) {i:PDF conversions inferred}", dd: "37–45 inventories; 1–3 dec", rt: "1–3 dec", d: [1, 3], iv: 1, m: "Regression, Bayesian GPD", a: "Trigger comparison", g: "[E]", gl: "E", ra: "Amalgamation ±50%", s: ["mal04", "kor", "mh", "tany"], h: MAS, c: [["caveat", "Landslides and rockfalls (amalgamation, survey interval)"]], x: [6] },
+    { i: 66, t: 6, n: "Landslide area–volume", f: "V ∝ A<sup>γ</sup>", ty: "reg", e: "γ 1.145 soil, 1.35 bedrock (reg)", dd: "4,231 events", m: "RMA", a: "—", g: "[R]", gl: "R", ra: "Material-dependent", s: ["lar"], h: MAS },
+    { i: 67, t: 6, n: "Rockfall volumes", f: "Power law", ty: "CCDF; PDF", e: "CCDF 0.5 ± 0.2 (PDF ~1.5); PDF 1.1–1.4", dd: "10²–10¹⁰ m³", rn: "10²–10¹⁰ m³; no decade figure", m: "Various", a: "Survey interval", g: "[E]", gl: "E", ra: "Interval-dependent", s: ["dus", "bru", "wil"], h: MAS, c: [["caveat", "Landslides and rockfalls (amalgamation, survey interval)"]], x: [7] },
+    { i: 68, t: 6, n: "Snow avalanches", f: "Fréchet / power law", ty: "CCDF", e: "CCDF tail 2.8–4.6; Faillettaz 2.2 / 1.2 {i:convention inferred}", dd: "Paths; 3,935 events", m: "GEV MLE; MLE", a: "GEV beats SOC", g: "[E]", gl: "E", ra: "Path-dependent", s: ["bair", "fai"], h: MAS, c: [["caveat", "Snow avalanches (path-dependent, not SOC)"]], x: [3, 4] },
+    { i: 69, t: 6, n: "Eruption volumes", f: "F(x) ∝ x<sup>−k</sup>", ty: "PDF", e: "k 1.95 PDF (CCDF ~0.95 {i})", dd: "9,517 eruptions; ~6 dec claimed", rt: "~6 dec claimed", d: [6, 6], fl: 1, m: "KS on VEI bins", a: "±1 VEI", g: "[R]", gl: "R", ra: "Incompleteness, binning", s: ["pap"], h: MAS, c: [["caveat", "Eruptions (incompleteness; Poisson timing)"]], x: [9] },
+    { i: 70, t: 6, n: "Volcanic repose times", f: "Exponential", ty: "", e: "—", dd: "Global", m: "KS", a: "—", g: "{Poisson}", gl: "bl", ra: "Not a power law", s: ["pap"], h: MAS, c: [["excl", "Volcanic repose times (Poisson)"]] },
+    { i: 71, t: 6, n: "Volcano-tectonic b", f: "GR", ty: "CCDF", e: "b &gt; 1.3 at depth anomalies (CCDF)", dd: "2 volcanoes", m: "Mapping", a: "—", g: "[E]", gl: "E", ra: "Heterogeneity-dependent", s: [], h: MAS },
+    { i: 72, t: 6, n: "Calving", f: "n(m) ∝ m<sup>−τ</sup>", ty: "PDF", e: "τ 1.26 ± 0.2 PDF; waiting 1.67 ± 0.3 PDF", dd: "Pooled glaciers; ~12 dec claimed", rt: "~12 dec claimed", d: [12, 12], fl: 1, m: "Rescaled pooling", a: "None", g: "[C]", gl: "C", ra: "Normalization constants", s: ["ast"], h: ICE, c: [["caveat", "Calving (pooled, rescaled)"]], x: [8] },
+    { i: 73, t: 6, n: "Icebergs", f: "Power law", ty: "PDF", e: "1.52 ± 0.32 PDF {i}", dd: "Altimetry; 5 dec", rt: "5 dec", d: [5, 5], m: "Regression", a: "Fragmentation 3/2", g: "[C]", gl: "C", ra: "Large error", s: ["tou"], h: ICE, c: [["safe", "Iceberg sizes near −3/2 (PDF)"]], x: [7] },
+    { i: 74, t: 6, n: "Sea-ice floes", f: "Power law", ty: "PDF", e: "Area PDF 1.85 (1.74–2.0)", dd: "9.4 M floes; ~1.8 dec", rt: "~1.8 dec", d: [1.8, 1.8], m: "CSN MLE", a: "Log-normal untested by LR", g: "[E] ([X] challenge)", gl: "E X", ra: "Seasonal; convention mix", s: ["buc", "ste", "mm"], h: ICE, c: [["caveat", "Sea-ice floes (log-normal challenge)"]], x: [7] },
+    { i: 75, t: 6, n: "Tsunami run-up", f: "Truncated power law", ty: "CCDF", e: "n.r. (CCDF)", dd: "10 sites; ~1 dec each", rt: "~1 dec each", d: [1, 1], m: "Fits", a: "Truncation", g: "[R]", gl: "R", ra: "Inherited from GR", s: ["bt"], h: MAS, x: [14] },
+
+    { i: 76, t: 7, n: "Coastline D (classic)", f: "L ∝ G<sup>1−D</sup>", ty: "D, divider", e: "1.02–1.25 (divider)", dd: "Atlases; ~1–2 dec {u}", rt: "~1–2 dec {u}", d: [1, 2], iv: 1, fl: 1, m: "OLS", a: "None", g: "[R]", gl: "R", ra: "Chosen by eye", s: ["man"], h: COA, c: [["caveat", "Coastline D (method and range)"]], x: [15] },
+    { i: 77, t: 7, n: "Coastline D (modern)", f: "Divider, box, correlation", ty: "D, by estimator", e: "1.09–1.30; median ~1.2; Norway 1.52 (box)", dd: "1.8–3 dec", rt: "1.8–3 dec", d: [1.8, 3], iv: 1, m: "OLS", a: "None", g: "[R]", gl: "R", ra: "Method gap ~0.1", s: ["hus", "mlc", "bof"], h: COA, c: [["caveat", "Coastline D (method and range)"]], x: [15] },
+    { i: 78, t: 7, n: "Coasts as SLE", f: "κ = 8/3", ty: "SLE κ", e: "Inconsistent κ 1.9–7.9", dd: "10 countries", m: "Four estimators", a: "LPP, direct SLE", g: "[X] (study now published)", gl: "X", ra: "Fails stronger tests", s: ["abr", "bof"], h: COA, c: [["caution", "Coastlines as SLE"]] },
+    { i: 79, t: 7, n: "Damped-erosion coast", f: "Gradient percolation", ty: "D, model", e: "D = 4/3", dd: "Lattice", m: "Theory", a: "—", g: "{A (model)}", gl: "Am", ra: "Field link below ladder", s: ["sap"], h: COA },
+    { i: 80, t: 7, n: "Contour formulas", f: "2 − H; (3 − H)/2; (10 − 3H)/7", ty: "D, contour", e: "D", dd: "Theory", m: "Theory + numerics", a: "Exact at H = 0", g: "{A / A–B / inconsistent}", gl: "Am", ra: "Different objects", s: ["khs", "ik"], h: COA },
+    { i: 81, t: 7, n: "Korčák islands", f: "N(A &gt; a) ∝ a<sup>−K</sup>", ty: "CCDF", e: "K 0.65 CCDF (PDF 1.65 {x})", dd: "131,063 islands; 5 dec area", rt: "5 dec area", d: [5, 5], m: "MLE + KS", a: "No LR", g: "[C]", gl: "C", ra: "Curvature below 1 km²", s: ["oli", "olia"], h: ISL, c: [["safe", "Island sizes (Korčák CCDF K ≈ 0.65, 131,063 islands)"]], x: [15] },
+    { i: 82, t: 7, n: "Single-fBm island consistency", f: "K, V–A, P–A, height", ty: "H", e: "H 0.32–0.95", dd: "Same", m: "Mixed", a: "—", g: "[X]", gl: "X", ra: "Inconsistent H", s: ["olia"], h: ISL },
+    { i: 83, t: 7, n: "Planetary spectra", f: "k<sup>−β</sup>", ty: "spec; H", e: "Earth β ≈ 2; Mars 2.2–2.4 / 3.8; Moon H 0.76–0.95", dd: "≤1–1.7 dec per range", rt: "≤1–1.7 dec per range", d: [1, 1.7], ub: 1, m: "Spectra, deviograms", a: "Crossovers", g: "[C] (Earth) / [R]", gl: "C R", ra: "Bimodal hypsometry ignored", s: ["tur", "nik", "cai"], h: COA },
+    { i: 84, t: 7, n: "Titan shorelines", f: "Divider/box", ty: "D, divider and box", e: "D 1.27 / 1.32 ± 0.1", dd: "~1 dec", rt: "~1 dec", d: [1, 1], m: "Both", a: "—", g: "[R]", gl: "R", ra: "One decade", s: ["sha"], h: COA },
+
+    { i: 85, t: 8, n: "Climate red continuum", f: "S ∝ f<sup>−β</sup>", ty: "spec", e: "β &lt; 2", dd: "Composites", m: "Spectra", a: "Lines vs continuum", g: "[C]", gl: "C", ra: "Replicated with mechanism", s: ["vdh"], h: CLM, c: [["safe", "The red climate continuum"]], x: [13] },
+    { i: 86, t: 8, n: "Composite β and breaks", f: "Piecewise", ty: "spec", e: "β 0.6/1.6 {u}; 1/2.5", dd: "≤3 dec per segment; 0.7 dec (2.5)", rt: "≤3 dec per segment; 0.7 dec {x} (2.5)", d: [3, 3], ub: 1, d2: 0.7, m: "Multitaper, stitched", a: "Moved by Zhu", g: "[R] (2.5: {below ladder})", gl: "R bl", ra: "Method-dependent", s: ["hc", "zhu"], h: CLM, x: [13] },
+    { i: 87, t: 8, n: "Lovejoy regimes", f: "Haar fluctuations", ty: "H_Haar", e: "H<sub>Haar</sub> &gt; 0 / &lt; 0 / &gt; 0", dd: "~17 dec total", rt: "~17 dec total", d: [17, 17], fl: 1, m: "Haar", a: "Single-regime Holocene null", g: "[C] (10 d) / [R] (other)", gl: "C R", ra: "Transition scale drifts", s: ["lov15", "lov23", "nil"], h: CLM },
+    { i: 88, t: 8, n: "Global temperature", f: "S ∝ f<sup>−β</sup>", ty: "spec", e: "β 0.75 ± 0.12 spec", dd: "1880–2010; ~1.5–2 dec", rt: "~1.5–2 dec", d: [1.5, 2], iv: 1, m: "MLE fGn vs AR(1)", a: "3-box EBM fits equally", g: "[R]", gl: "R", ra: "Mixture not excluded", s: ["rr", "fr"], h: CLM, x: [13] },
+    { i: 89, t: 8, n: "Station DFA universality", f: "F ∝ s<sup>α</sup>", ty: "DFA exponent", e: "α 0.65 ± 0.04", dd: "20 stations; ~1.5–2 dec", rt: "~1.5–2 dec", d: [1.5, 2], iv: 1, m: "DFA2", a: "Inland 0.5; AR mixtures", g: "[E]", gl: "E", ra: "Contested", s: ["bun"], h: CLM, c: [["caution", "Climate “universal” exponents"]] },
+    { i: 90, t: 8, n: "Hasselmann spectrum", f: "Lorentzian", ty: "spec", e: "0 → 2 spec", dd: "Theory", m: "—", a: "—", g: "{A (model)}/[X]", gl: "Am X", ra: "Observed β ≈ 0.65–1", s: [], h: CLM },
+    { i: 91, t: 8, n: "Critical-slowing-down variance", f: "∝ |λ|<sup>−1/2</sup>", ty: "variance exponent", e: "−1/2 {x}", dd: "Theory", m: "Normal form", a: "Pitchfork −1", g: "{A (model)}; empirical {below ladder}", gl: "Am bl", ra: "Never measured", s: [], h: TIP },
+    { i: 92, t: 8, n: "AMOC indicators", f: "Rising AR(1), variance", ty: "", e: "—", dd: "8 fingerprints, ~1 century", m: "Surrogates", a: "Pitfalls", g: "[C]", gl: "C", ra: "Timing below ladder", s: ["boe", "by", "dd"], h: TIP, c: [["caveat", "AMOC early warnings (qualitative only)"], ["caution", "AMOC tipping dates"]] },
+    { i: 93, t: 8, n: "DO waiting times", f: "Power law claimed", ty: "", e: "—", dd: "~25 events", m: "Recurrence test", a: "Poisson", g: "[X]", gl: "X", ra: "Random occurrence", s: ["das"], h: CLM, c: [["excl", "Dansgaard–Oeschger waiting times (Poisson)"]] },
+    { i: 94, t: 8, n: "Record-breaking null", f: "P = 1/n", ty: "", e: "—", dd: "Theory", m: "Exchangeability", a: "Long-term persistence null", g: "{A (i.i.d.)}", gl: "Am", ra: "Wrong null under memory", s: [], h: CLM }
+  ];
+
+  var CAT = { safe: "Safe headline", caveat: "Caveat required", caution: "Cautionary example", excl: "Not a power law" };
+  var HOW = {
+    safe: "State the exponent convention, the data span in decades, and the fit method. Call it a power law “over the observed range”, not a universal law.",
+    caveat: "Include a “what this does not show” line.",
+    caution: "Use to teach how laws are manufactured.",
+    excl: "May appear in a “not power laws” box."
+  };
+  var MAX = 8;
+  function pct(x) { return Math.max(0, Math.min(MAX, x)) / MAX * 100; }
+  function bar(cls, a, b) { return '<span class="bar' + cls + '" style="left:' + pct(a).toFixed(2) + '%;width:' + (pct(b) - pct(a)).toFixed(2) + '%"></span>'; }
+  function track(r) {
+    if (!r.d) return '<span class="trk trk--none"></span>';
+    var lo = r.d[0], hi = r.d[1], fl = r.fl ? " bar--fl" : "";
+    var h = '<span class="vl" style="left:25%"></span><span class="vg" style="left:50%"></span><span class="vg" style="left:75%"></span>';
+    if (r.ub) h += bar(" bar--iv" + fl, 0, hi);
+    else if (r.iv && hi > lo) h += bar(fl, 0, lo) + bar(" bar--iv" + fl, lo, hi);
+    else h += bar(fl, 0, hi);
+    if (r.d2) h += bar(" bar--2", 0, r.d2);
+    if (hi > MAX) h += '<span class="ov">' + hi + ' →</span>';
+    return '<span class="trk">' + h + '</span>';
+  }
+  function rangeText(r) { return r.d ? fx(r.rt) : (r.rn || "no decade figure"); }
+  function cats(r) { return (r.c || []).map(function (c) { return '<span class="cat" data-c="' + c[0] + '">' + CAT[c[0]] + '</span>'; }).join(" "); }
+  function tyTag(r) { return r.ty ? '<span class="ty">' + r.ty.replace("H_fGn", "H<sub>fGn</sub>").replace("H_Haar", "H<sub>Haar</sub>") + '</span>' : '<span class="ty ty--no">no exponent</span>'; }
+
+  (function buildChart() {
+    var host = document.getElementById("c-rows"), tb = document.getElementById("c-tbody"); if (!host) return;
+    var html = "", rows = "", nd = 0;
+    [1, 2, 3, 4, 5, 6, 7, 8].forEach(function (t) {
+      html += '<div class="cgrp" data-grp="' + t + '">' + DOM[t][0] + '<small>on ' + PNAME[DOM[t][1]] + '</small></div>';
+      rows += '<tr class="grp"><td colspan="9">' + DOM[t][0] + '</td></tr>';
+      R.filter(function (r) { return r.t === t; }).forEach(function (r) {
+        var id = "c-" + r.i, page = r.h.split("#")[0];
+        if (r.d) nd++;
+        var catAttr = r.c ? r.c.map(function (c) { return c[0]; }).join(" ") : "none";
+        var extra = "";
+        (r.c || []).forEach(function (c) {
+          extra += '<div><dt>What can be said: ' + CAT[c[0]].toLowerCase() + '</dt><dd>The report lists “' + c[1] + '”. ' + HOW[c[0]] + ' <a href="#say">All four groups</a>.</dd></div>';
+        });
+        (r.x || []).forEach(function (k) {
+          extra += '<div><dt>Best-supported explanation, from the report\'s SOC audit</dt><dd>“' + SOC[k][0] + '”: ' + fx(SOC[k][1]) + '. Category: ' + SOC[k][2] + '. SOC status: ' + fx(SOC[k][3]) + '.</dd></div>';
+        });
+        html += '<div data-row="1" data-t="' + r.t + '" data-g="' + r.gl + '" data-cat="' + catAttr + '">' +
+          '<button type="button" class="crow" aria-expanded="false" aria-controls="' + id + '" aria-label="' + r.i + '. ' + strip(r.n) + '. Grade: ' + gtxt(r.g) + '. Exponent: ' + strip(r.e) + '. Range: ' + strip(rangeText(r)) + '.">' +
+            '<span class="lab"><span class="no">' + r.i + '</span><span class="ln">' + r.n + '</span>' + gfmt(r.g) + cats(r) + '<span class="tw" aria-hidden="true">›</span>' +
+            '<span class="ex">' + tyTag(r) + fx(r.e) + '</span></span>' +
+            '<span class="cstrip" aria-hidden="true"><span class="rt' + (r.d ? '' : ' rt--no') + '">' + rangeText(r) + '</span>' + track(r) + '</span>' +
+          '</button>' +
+          '<div class="cdet" id="' + id + '" hidden><dl>' +
+            '<div><dt>Form</dt><dd>' + r.f + '</dd></div>' +
+            '<div><dt>Exponent (type)</dt><dd>' + fx(r.e) + '</dd></div>' +
+            '<div><dt>Data; decades</dt><dd>' + fx(r.dd) + '</dd></div>' +
+            '<div><dt>Fit method</dt><dd>' + r.m + '</dd></div>' +
+            '<div><dt>Alternatives tested</dt><dd>' + fx(r.a) + '</dd></div>' +
+            '<div><dt>Grade</dt><dd>' + gfmt(r.g) + '</dd></div>' +
+            '<div><dt>Rationale</dt><dd>' + fx(r.ra) + '</dd></div>' + extra +
+            '<div><dt>Sources, from the report\'s domain section</dt><dd>' + src(r.s) + '</dd></div>' +
+          '</dl><a class="go" href="' + r.h + '">Read the evidence on ' + PNAME[page] + ' <span aria-hidden="true">→</span></a></div>' +
+        '</div>';
+        rows += '<tr><td>' + r.i + '</td><td>' + r.n + '</td><td>' + r.f + '</td><td>' + fx(r.e) + '</td><td>' + fx(r.dd) + '</td><td>' + r.m + '</td><td>' + fx(r.a) + '</td><td>' + gfmt(r.g) + '</td><td>' + fx(r.ra) + '</td></tr>';
+      });
+    });
+    host.innerHTML = html;
+    if (tb) tb.innerHTML = rows;
+    var ndEl = document.getElementById("c-nd"); if (ndEl) ndEl.textContent = nd + " of the " + R.length;
+    host.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      var b = e.target.closest(".crow"); if (!b) return;
+      var open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", String(!open));
+      document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+    });
+    var segs = [document.getElementById("f-dom"), document.getElementById("f-gr"), document.getElementById("f-cat")];
+    function val(seg) { var b = seg.querySelector('[aria-pressed="true"]'); return b ? b.getAttribute("data-value") : "all"; }
+    function apply() {
+      var t = val(segs[0]), g = val(segs[1]), c = val(segs[2]), n = 0, total = 0, seen = {};
+      Array.prototype.forEach.call(host.querySelectorAll("[data-row]"), function (r) {
+        total++;
+        var ok = (t === "all" || r.getAttribute("data-t") === t) &&
+          (g === "all" || r.getAttribute("data-g").split(" ").indexOf(g) !== -1) &&
+          (c === "all" || r.getAttribute("data-cat").split(" ").indexOf(c) !== -1);
+        r.hidden = !ok;
+        if (ok) { n++; seen[r.getAttribute("data-t")] = true; }
+      });
+      Array.prototype.forEach.call(host.querySelectorAll(".cgrp"), function (el) { el.hidden = !seen[el.getAttribute("data-grp")]; });
+      document.getElementById("c-count").textContent = n + " of " + total + " rows shown. Select a row for its form, data, fit method, alternatives tested, rationale and sources.";
+    }
+    segs.forEach(function (seg) {
+      seg.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        apply();
+      });
+    });
+    apply();
+  })();
+
+  /* Tally of grade letters across the table; a row with two letters counts under both. */
+  (function () {
+    var host = document.getElementById("tally"); if (!host) return;
+    var keys = [["B", "[B] (provisional)"], ["C", "[C]"], ["D", "[D]"], ["E", "[E]"], ["R", "[R]"], ["X", "[X]"], ["Am", "{A, inside a model, theorem or theory}"], ["bl", "{Below ladder or no rung}"]];
+    host.innerHTML = '<span>Rows of the master table whose grade cell contains:</span>' + keys.map(function (k) {
+      var n = R.filter(function (r) { return r.gl.split(" ").indexOf(k[0]) !== -1; }).length;
+      return '<span>' + gfmt(k[1]) + '<b>' + n + '</b></span>';
+    }).join("") + '<span>A cell with two letters is counted under both.</span>';
+  })();
+
+  /* SOC audit table */
+  (function () {
+    var tb = document.getElementById("soc-tbody"); if (!tb) return;
+    tb.innerHTML = SOC.map(function (s) { return '<tr><td>' + s[0] + '</td><td>' + fx(s[1]) + '</td><td>' + s[2] + '</td><td>' + fx(s[3]) + '</td></tr>'; }).join("");
+  })();
+
+  /* ---------------- Across the site ---------------- */
+  var ACROSS = [
+    ["foundations", 'Every size distribution on these pages is judged against the <a href="foundations-fitting.html#checklists">Foundations checklists</a>: maximum likelihood with a chosen x<sub>min</sub> and likelihood-ratio tests against log-normal and truncated forms. Seismology adopted maximum-likelihood estimation (Aki 1965) about 45 years before Clauset, Shalizi and Newman. How self-organized criticality is defined and tested is on <a href="foundations-mechanisms.html#soc">Mechanisms</a>.'],
+    ["physics", 'The <a href="physics.html#ladder">benchmark ladder</a> is the Physics section\'s. Vycor acoustic emission sits at rung C there, with an energy PDF exponent of 1.40 ± 0.05 over about 7 decades, near the mean-field 4/3 (<a href="physics-critical.html#crackling">crackling noise</a>); the field earthquake energy PDF exponent of about 1 + β ≈ 1.65 is steeper ' + MK.x + '. The mesoscale −5/3 spectrum and its contested cause are on <a href="physics-turbulence.html#turbulence2d">Turbulence, noise and growth</a>, and early-warning signals on <a href="physics-chaos.html#warnings">Nonlinear dynamics and chaos</a>.'],
+    ["ecology", 'The Ecology pages cover the ecoregion fire exponents of Malamud et al., the global maps of Hantson et al. (log-normal preferred in 6 of 8 regions) and the failure of the Drossel–Schwabl forest-fire model (<a href="ecology-landscapes.html#fire">fire</a>). This section adds the rigorous fits, the satellite-era pipeline and climate. The identity behind the pooling artefacts, a gamma mixture of exponentials giving an exact power-law tail, is on <a href="ecology.html#mixtures">Ecology and evolution</a>.'],
+    ["life", 'Optimal channel networks import their cost exponent from an empirical regression, and the West–Brown–Enquist vascular model gives exactly 3/4 only with infinitely many levels (<a href="life-metabolic.html#theory">Metabolic scaling</a>). Both are constraint-level explanations. The coastline and cloud measurement pitfalls carry over to box-counting of tissue (<a href="life-morphology.html#protocol">the box-counting protocol</a>).'],
+    ["brain", 'A Horton ratio for a neuron says nothing about design without a random-topology null. The bipolar-cell D that falls from 1.53 to 1.44 as arbor radius grows parallels the window effects in coastline data (<a href="brain-morphology.html#dimensions">Neuron and brain shape</a>). The Pollock exchange and fractal fluency are set out, each side in its own words, on <a href="brain-morphology.html#taylor">the same page</a>.'],
+    ["fractals", 'Coastline, cloud, topography and snowflake rows also appear in the catalogue of measured dimensions (<a href="fractals-statistical.html#catalogue">Statistical fractals</a>; <a href="fractals-statistical.html#earth">its Earth section</a>). “Coastlines have infinite length” is true only for an ideal fractal: real coasts have an inner cutoff, set in practice by map or sensor resolution and by the tidal datum, and an outer continental cutoff.'],
+    ["cosmos", 'This report grades planetary surfaces alongside Earth\'s: roughly Brown-noise spectra (spectral β ≈ 2) for Earth, Moon, Venus and Mars, a crossover near 3.3 km on Mars, and Titan shoreline dimensions of 1.27 ± 0.1 (divider) and 1.32 ± 0.1 (box-counting) over about one decade of radar data. They are on <a href="' + COA + '">Solid Earth and hazards</a>.']
+  ];
+  (function () {
+    var host = document.getElementById("across-grid"); if (!host || !window.PL_SITE) return;
+    var byId = {}; window.PL_SITE.sections.forEach(function (s) { byId[s.id] = s; });
+    host.innerHTML = ACROSS.map(function (a) {
+      var s = byId[a[0]]; if (!s) return "";
+      var head = s.status === "live" && s.href ? '<a class="t" href="' + s.href + '">' + s.title + '</a>' : '<span class="t">' + s.title + '<span class="state state--soon">In preparation</span></span>';
+      return '<div class="xsec">' + head + '<p>' + a[1] + '</p></div>';
+    }).join("");
+  })();
+
+  /* ---------------- Facts ----------------
+     [subpage, text, grade the report gives the claim (or ""), source HTML, 1 if the text itself carries a marker or caution] */
+  function a(label, url) { return '<a href="' + url + '">' + label + '</a>'; }
+  var FACTS = [
+    ["s", "An earthquake one magnitude unit larger releases 10<sup>1.5</sup> ≈ 31.6 times more energy, and one two units larger 1,000 times. USGS says “32 times”. The common “10 times stronger” is 10× in amplitude, not in energy.", "", a("USGS", "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"), 0],
+    ["s", "Extrapolating a Pareto law below the mapping limit gave 304 million lakes. The GLOWABO census then measured about 117 million above 0.002 km².", "[X] for “lakes are Pareto at all scales”", a("Downing et al. 2006", "https://api.openalex.org/works/doi:10.4319/lo.2006.51.5.2388") + "; " + a("Verpoorter et al. 2014", "https://api.openalex.org/works/doi:10.1002/2014GL060641"), 0],
+    ["s", "One multi-country study used boxes of only 6–14 km, a range of 0.37 decade, and reported a Slovenian coastline dimension that fell from 1.50 to 0.88. A connected curve cannot have a box-counting D below 1, so that value is itself proof of a range artefact.", "[X]", a("Yang et al. 2023", "https://www.mdpi.com/2072-4292/15/9/2344"), 0],
+    ["s", "World coastline totals differ by a factor of about 4.6 between sources: 356,000 km against 1,634,701 km. The gaps come from source scale, datum and island inclusion. Finer datasets give longer lengths, not truer ones.", "", a("Wikipedia, list of countries by length of coastline", "https://en.wikipedia.org/wiki/List_of_countries_by_length_of_coastline"), 0],
+    ["s", "There is only about a 20% probability that a magnitude-6 eruption before AD 1 is recorded {d}. The LaMEVE magnitude–frequency b-value is 0.46 rather than about 1, because small eruptions are missing.", "[R] for eruption sizes", a("Deligne, Coles &amp; Sparks 2010", "https://api.openalex.org/works/doi:10.1029/2009JB006554") + " {d}; " + a("Brown et al. 2014", "https://link.springer.com/article/10.1186/2191-5040-3-5"), 1],
+    ["s", "Eighteen studies of sea-ice floe sizes give cumulative slopes from −0.6 to −7.6 (CCDF) and non-cumulative slopes from −1 to −3 (PDF). The causes are log-binned regression, truncation, finite images, seasonality and fitting range.", "[E] ([X] challenge)", a("Stern et al. 2018", "https://online.ucpress.edu/elementa/article/doi/10.1525/elementa.304/112812/On-reconciling-disparate-studies-of-the-sea-ice"), 0],
+    ["c", "Canada's 2023 record came through fire size, not ignitions. About 15 Mha burned in about 6,700 fires, fewer than average, and sixty fires larger than 50,000 ha burned 73% of the area, against a historical average of “7 very large fires with 41%”.", "", a("Jain et al. 2024", "https://www.nature.com/articles/s41467-024-51154-7"), 0],
+    ["c", "A slowly decaying trend with β = −0.27 yields a Hurst exponent of 0.73, Hurst's own mean, with zero long memory {x}. An H estimate alone has no power to discriminate.", "{A (theorem)}", a("Bhattacharya, Gupta &amp; Waymire 1983", "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/hurst-effect-under-trends/C2AE301B5EDA2EDA7A7FBDC50F232587"), 1],
+    ["c", "Under the 1/f dynamics of stream chemistry at Plynlimon in Wales, 18% of annual trends were significant at P &lt; 0.001 by chance.", "[C]", a("Kirchner &amp; Neal 2013", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3725102/"), 0],
+    ["c", "The same Northern Hemisphere warming trend has p = 1.8 × 10⁻²⁷ under a white-noise null, 5.2 × 10⁻¹¹ under AR(1) and about 0.07 under long-term persistence with d ≈ 0.39. That study estimated d from the trended series itself, so the forced warming inflates the memory parameter. With noise parameters estimated inside a detection-and-attribution framework, “independently of the representation chosen, the greenhouse gas signal remains statistically significant”.", "[R], biased, for d estimated on trended data", a("Cohn &amp; Lins 2005", "https://timcohn.com/Publications/GRL2005Naturallytrendy.pdf") + "; " + a("Imbers et al. 2014", "https://www.lse.ac.uk/CATS/Assets/PDFs/Imbers-Lopez-et-al-Sensitivity-of-climate-change-October2013.pdf"), 0],
+    ["c", "The paper by Ditlevsen and Ditlevsen gives a 95% confidence interval of 2037–2109 for an AMOC transition, with a maximum-likelihood estimate of 2065 and a separate moment-based estimate of 2057. “2025–2095” does not appear in the paper; it comes from the university's press release. Varying fingerprint and dataset moved the estimated tipping time “from the 2000s to beyond the year 4700”.", "{Below ladder} for any specific tipping date", a("Ditlevsen &amp; Ditlevsen 2023", "https://www.nature.com/articles/s41467-023-39810-w") + "; " + a("press release", "https://science.ku.dk/english/press/news/2023/gloomy-climate-calculation-scientists-predict-a-collapse-of-the-atlantic-ocean-current-to-happen-mid-century/") + "; " + a("Ben-Yami et al. 2024", "https://arxiv.org/abs/2309.08521") + " {a}", 0],
+    ["c", "The Global Fire Atlas holds 13,250,145 fires (2003–2016). A fire in it is a set of burned pixels joined by a persistence rule of 4 to 10 days, depending on how often a cell burned, and the authors flag underdetection below 100 ha.", "", a("Andela et al. 2019", "https://essd.copernicus.org/articles/11/529/2019/"), 0],
+    ["c", "A simulated rain field with multifractal α = 1.9 and C₁ = 0.1 is re-estimated as α = 1.33 and C₁ = 0.11 at small scales, and as α = 0.69 and C₁ = 0.32 at large scales, because of zero-rain thresholding.", "[E]", a("Gires et al. 2013", "https://npg.copernicus.org/articles/20/343/2013/npg-20-343-2013.pdf"), 0]
+  ];
+  (function () {
+    var host = document.getElementById("fact-list"); if (!host) return;
+    var KIND = { s: "Solid Earth", c: "Fire, water, air, climate" };
+    host.innerHTML = FACTS.map(function (f) {
+      var g = f[2] ? gfmt(f[2]) : "";
+      var un = f[4] ? "" : '<span class="chip">Unflagged in report</span>';
+      return '<article class="fact" data-part="' + f[0] + '"><p>' + fx(f[1]) + '</p><div class="meta"><span class="chip">' + KIND[f[0]] + '</span>' + g + un + '<span>' + fx(f[3]) + '</span></div></article>';
+    }).join("");
+  })();
+})();
+</script>
+</body>
+</html>

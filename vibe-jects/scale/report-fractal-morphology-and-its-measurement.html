@@ -1,0 +1,1873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report: Fractal morphology and its measurement · Scale</title>
+<meta name="description" content="Pipelines, not tissues, set most fractal dimensions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .report { padding-block: var(--s-7) var(--s-8); }
+  .report .lead-note { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); border-left: 3px solid var(--rule);
+    padding: var(--s-3) var(--s-4); margin-block: var(--s-4) var(--s-6); max-width: 75ch; }
+  .report h1 { font-size: clamp(2rem, 4.4vw, 3rem); max-width: 26ch; }
+  .report h2 { margin-top: var(--s-7); } .report h3 { margin-top: var(--s-5); }
+  .report p, .report li { max-width: 78ch; overflow-wrap: break-word; }
+  .report h1, .report h2, .report h3 { overflow-wrap: break-word; }
+  .report .scroll { overflow-x: auto; margin-block: var(--s-4); }
+  .report table { border-collapse: collapse; font-family: var(--f-ui); font-size: 0.82rem; min-width: 100%; }
+  .report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+  .report th { position: sticky; top: 0; background: var(--paper); }
+  .report a { overflow-wrap: anywhere; }
+  .report .toc { font-family: var(--f-ui); font-size: var(--t-sm); margin-block: var(--s-4); padding-left: 1.6em; }
+  .report .toc a { color: var(--ink-2); }
+  .report code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header" data-section="life" data-page="Research report"></header>
+<main class="wrap report">
+<p class="eyebrow">Research report</p>
+<h1 id="pipelines-not-tissues-set-most-fractal-dimensions">Pipelines, not tissues, set most fractal dimensions</h1><p class="lead-note">The research report behind the site's pages, written by Claude, an AI model, from the sources it cites; its reference list is at the end. AI can get things wrong: check the original source before relying on a claim. Corrections are dated in the report's own corrections table.</p><nav aria-label="Contents"><ol class="toc"><li><a href="#acquisition-segmentation-and-estimator-choices-move-d-more-than-disease-does">Acquisition, segmentation and estimator choices move D more than disease does</a></li><li><a href="#a-fifteen-step-protocol-that-merges-the-image-pipeline-and-the-foundations-checklist">A fifteen-step protocol that merges the image pipeline and the Foundations checklist</a></li><li><a href="#development-builds-finite-trees-from-three-separable-mechanisms">Development builds finite trees from three separable mechanisms</a></li><li><a href="#plants-recurse-by-rule-for-a-few-orders-and-none-passes-a-two-decade-test">Plants recurse by rule for a few orders, and none passes a two-decade test</a></li><li><a href="#bacteria-match-dla-in-one-regime-and-no-bacterial-front-is-cleanly-kpz">Bacteria match DLA in one regime, and no bacterial front is cleanly KPZ</a></li><li><a href="#only-bone-texture-reached-the-clinic-and-the-best-biology-came-from-the-heart">Only bone texture reached the clinic, and the best biology came from the heart</a></li><li><a href="#tissues-cluster-by-embedding-and-representation-not-by-function">Tissues cluster by embedding and representation, not by function</a></li><li><a href="#where-the-notes-conflict-and-which-citations-were-wrong">Where the notes conflict and which citations were wrong</a></li><li><a href="#open-gaps-that-could-become-dissertation-chapters">Open gaps that could become dissertation chapters</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#verify-before-citing">Verify before citing</a></li></ol></nav>
+<p>As of 2026, fractal dimension (D) works in biology as a within-pipeline complexity index. It does not work as a physical exponent, and most of the numbers in the literature are only as good as the image pipeline that produced them.</p>
+<p><strong>Measurement noise.</strong> In the best-studied system, the human retina:</p>
+<ul>
+<li>Swapping one automated vessel segmenter for another shifts D by <strong>2.9–4.3% on average and up to 9.3%</strong> (<a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang et al. 2016</a>). That is about <strong>0.04–0.07 D units</strong>.</li>
+<li>Pooled disease effects are only <strong>0.005–0.03</strong> (<a href="https://arxiv.org/pdf/2101.08815">Yu &amp; Lakshminarayanan 2021</a>).</li>
+<li>In grey-scale estimators, the choice of 8-bit intensity mapping alone moves D by up to <strong>0.36</strong> while R² stays above 0.999 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13512524/">Jiang et al. 2026</a>).</li>
+</ul>
+<p><strong>Development.</strong> Organs build finite hierarchies, not scale-free fractals. The adult mouse and human airway trees have <strong>23–26 generations</strong>, which at Murray's homothety ratio spans at most about <strong>2.3 decades of diameter</strong> (<a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1.full.pdf">Mederacke et al. 2026</a>). The best airway box-counting fits cover <strong>1.8 decades</strong> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052590/">Glenny et al. 2020</a>). Branching topology and diameter scaling arise from different mechanisms at different times.</p>
+<p><strong>Plants.</strong> Plant self-similarity is rule recursion over two to about seven orders. No plant structure has passed a local-slope test over two decades, and roots failed the one explicit test (<a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.00149/full">Bouda et al. 2016</a>).</p>
+<p><strong>Bacteria.</strong> Only one pattern matches a physical universality class with evidence beyond a single number: <em>Bacillus subtilis</em> on hard, nutrient-poor agar, which resembles diffusion-limited aggregation (DLA).</p>
+<p><strong>Biomarkers.</strong> The only fractal-family measure in routine clinical use is the Trabecular Bone Score, and it is a variogram slope, not a box count (<a href="https://portal.research.lu.se/en/publications/a-meta-analysis-of-trabecular-bone-score-in-fracture-risk-predict/">McCloskey et al. 2016</a>).</p>
+<p><strong>Cross-tissue clustering.</strong> Reported D values cluster in bands set by embedding dimension and image representation, not by function, and no study has passed biological trees, DLA clusters and null trees through one identical image-to-D pipeline.</p>
+<p>For a dissertation, these findings define the opportunity. The most valuable contributions now are calibration, reliability and null-model work on the pipeline itself, followed by within-pipeline contrasts tied to a manipulation.</p>
+<p><em>How to read this report.</em> Claims are graded on the three levels carried over from the Foundations report:</p>
+<ul>
+<li>A <em>descriptive</em> claim says that D, over a stated window, summarises a pattern.</li>
+<li>A <em>constraint</em> claim says that D is what a named constraint forces. The evidence is that D stays invariant while everything except that constraint's inputs varies.</li>
+<li>A <em>causal</em> claim says that a mechanism with independently verified preconditions produces the pattern, and that an intervention moves D, the cutoff or the exponent as predicted.</li>
+</ul>
+<p>The Foundations fractal-dimension checklist is folded into the protocol table in the measurement section. That checklist covers the dimension type, the representation, the scale window with a local-slope plateau, grid handling, a matched-occupancy null, synthetic benchmarking, and uncertainty from replication rather than from regression. Verification flags work as follows:</p>
+<ul>
+<li><strong>[unverified]</strong> marks a number the researchers could not re-read from the primary source because many publishers blocked access.</li>
+<li><strong>[secondary]</strong> marks a number read only through a review that quotes the primary source.</li>
+<li><strong>[title only]</strong> means only the bibliographic record was confirmed.</li>
+</ul>
+<p>Where a flagged number had no retrievable source, it is omitted. Every flagged number that does appear is collected in the table at the end.</p>
+<h2 id="acquisition-segmentation-and-estimator-choices-move-d-more-than-disease-does">Acquisition, segmentation and estimator choices move D more than disease does</h2>
+<h3 id="acquisition-sets-a-floor-of-one-to-five-percent">Acquisition sets a floor of one to five percent</h3>
+<p>The retinal literature quantifies acquisition effects better than any other field.</p>
+<p>Wainwright and colleagues perturbed fundus photographs whose baseline mean D was <strong>1.454</strong>.</p>
+<ul>
+<li>Changing brightness, focus, contrast and colour gave Pearson correlations with the original D of <strong>0.47 to 0.97</strong>.</li>
+<li>"Very dark or blurry images resulted in a substantially lower estimate."</li>
+<li>Monochrome capture consistently lowered D.</li>
+<li>JPEG versus TIFF made no difference.</li>
+</ul>
+<p>Source: <a href="https://pubmed.ncbi.nlm.nih.gov/20554610/">Wainwright et al. 2010</a>.</p>
+<p>Huang and colleagues imaged 12 subjects on five cameras (<a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang et al. 2016</a>):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Mean relative difference in D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3nethra vs Nidek camera</td>
+<td><strong>2.31%</strong></td>
+</tr>
+<tr>
+<td>RGB vs scanning-laser modality</td>
+<td><strong>1.95%</strong></td>
+</tr>
+<tr>
+<td>Same camera, five repeat acquisitions</td>
+<td><strong>1.11%</strong> (Canon 0.69%, Nidek 0.96%)</td>
+</tr>
+<tr>
+<td>Smallest vs largest circular region of interest</td>
+<td>2.4% mean, 3.8% maximum, always lower for the smaller region</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 2026 study with VAMPIRE 3.1.2 went further (<a href="https://www.nature.com/articles/s41598-026-44196-y">Cunnac et al. 2026</a>):</p>
+<ul>
+<li>At identical resolution, Canon images gave significantly lower arteriolar and venular D than Topcon images, with "poor" inter-camera ICC.</li>
+<li>Downsampling lowered D at every resolution tested. In a mixed model, D rose with resolution by a coefficient of <strong>0.0035 (95% CI 0.0029–0.0041)</strong>. The unit of resolution for that coefficient should be checked in the paper.</li>
+<li>Agreement was only moderate at 83.8% of full resolution and poor below that.</li>
+<li>The authors conclude that such measurements are "not, in general, directly comparable."</li>
+</ul>
+<p>These percentages matter because Huang's healthy between-subject relative SD is itself only about <strong>2%</strong>. Acquisition noise is therefore the same size as the biological variation it is supposed to resolve.</p>
+<p>Microscopy has the same problem, with fewer numbers attached.</p>
+<ul>
+<li><strong>Microglia:</strong> box-counting D is significantly lower from a single focal plane than from many. Cultured microglia sit systematically below tissue microglia because their contours are smoother and fewer secondary branches are visible (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien et al. 2013</a>).</li>
+<li><strong>Rat CA1 neurons, 3D box counting on confocal reconstructions:</strong> branch D is about <strong>1.03</strong> and arbor D about <strong>1.4</strong>, but scaling holds over only <strong>one decade (4–40 µm)</strong>. It is cut off by branch width below and arbor size above. Near-Euclidean values are fragile: a branch-D change from 1.02 to 1.01 accompanied roughly a fourfold change in arbor fractality (<a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland et al. 2023</a>).</li>
+<li><strong>Phase-contrast micro-CT of spinal cord:</strong> pre-processing is "critical" (<a href="https://www.mdpi.com/2410-3896/3/4/48">Maugeri et al. 2018</a>).</li>
+</ul>
+<p>The projection theorem explains why three-dimensional structures should be measured in three dimensions. For almost every orthogonal projection of a set in ℝ³, the Hausdorff dimension of the projection is min(dim_H, 2). For box dimension the projection can come out strictly smaller (<a href="https://www.wiley.com/en-us/Fractal+Geometry%3A+Mathematical+Foundations+and+Applications%2C+3rd+Edition-p-9781119942399">Falconer 2014</a>; standard result [unverified this session]).</p>
+<p>Two consequences follow:</p>
+<ul>
+<li>Dense capillary beds, trabecular surfaces and the cortical ribbon (D &gt; 2) lose information in any projection.</li>
+<li>Even sparse arbors with D &lt; 2 lose some, because overlapping processes and blur from the point-spread function merge branches.</li>
+</ul>
+<p>The smallest box should therefore sit above both the pixel size and the lateral full width at half maximum of the point-spread function. Anisotropic stacks should be resampled to isotropic voxels before 3D counting. No study was found that compares D for one specimen across confocal, widefield, two-photon and light-sheet imaging, or that expresses section thickness or staining batch in ΔD units.</p>
+<h3 id="segmentation-is-the-largest-single-lever">Segmentation is the largest single lever</h3>
+<p>Huang et al. measured segmentation error against manual tracing (<a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang et al. 2016</a>).</p>
+<p><strong>Threshold choice.</strong> With Zhang's vessel segmenter, thresholds on either side of the optimum (Matthews correlation coefficient, MCC, 61%) gave <strong>more than 15% relative error</strong> in D. The MCC-optimal threshold (MCC 78%) gave under 5%. D error dropped sharply once MCC exceeded about 0.75.</p>
+<p><strong>Segmenter choice.</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Mean error vs manual tracing</th>
+<th>Maximum error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frangi</td>
+<td>4.29%</td>
+<td>9.32%</td>
+</tr>
+<tr>
+<td>Soares</td>
+<td>2.88%</td>
+<td>8.70%</td>
+</tr>
+<tr>
+<td>Zhang</td>
+<td>3.97%</td>
+<td>7.37%</td>
+</tr>
+<tr>
+<td>Two ophthalmologists, against each other</td>
+<td>1.77–1.97%</td>
+<td>6.2–7.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The inter-grader error is the practical floor.</p>
+<p><strong>Consequence for disease detection.</strong> Across 1,200 MESSIDOR images, the spread within a diabetic-retinopathy grade exceeded the difference between grades. The authors call automated D "a deceptive biomarker" without standardisation.</p>
+<p>Micro-CT gives the more encouraging counterpart. Maugeri et al. swept a normalised threshold from 0 to 1 (<a href="https://www.mdpi.com/2410-3896/3/4/48">Maugeri et al. 2018</a>):</p>
+<ul>
+<li>At Otsu's threshold, uninjured spinal cord gave D = <strong>1.79 ± 0.15</strong> and injured cord about <strong>1.82 ± 0.15</strong>.</li>
+<li>Absolute D moved with threshold, and the largest between-tissue gap was about 6% at threshold 0.63.</li>
+<li>The injured-versus-uninjured ordering was "almost independent of the chosen threshold" across most of the sweep.</li>
+</ul>
+<p>This is the logic of the threshold sweep: an effect that survives a plateau is robust, and one that exists at a single threshold is not.</p>
+<p>Representation matters as much as threshold.</p>
+<ul>
+<li><strong>Microglia:</strong> filled silhouettes give higher D than outlines (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien et al. 2013</a>).</li>
+<li><strong>192 cat retinal ganglion cells:</strong> silhouettes exceeded outlines, which exceeded skeletons. Seven estimators gave "different but consistent" values (<a href="https://www.academia.edu/21002185/Neurons_and_fractals_how_reliable_and_useful_are_calculations_of_fractal_dimensions">Jelinek &amp; Fernandez 1998</a>).</li>
+<li><strong>Simulated microglia:</strong> D fell as process diameter rose relative to soma diameter, and rose with the number of primary branches, while the generator's complexity parameter was held fixed. Tortuous models deviated about 5% from their expected D and straight models about 3% (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien et al. 2013</a>). D therefore responds to thickness and branch number as well as to anything that could be called complexity.</li>
+</ul>
+<p>Deep-learning segmentation is the unmeasured variable. No study was found that quantifies how a U-Net or similar network shifts D relative to manual or classical segmentation. Two findings point to a downward bias:</p>
+<ul>
+<li>Thin, low-contrast terminal branches carry much of the fine-scale signal in D (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien et al. 2013</a>).</li>
+<li>D error tracks segmentation accuracy (<a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang et al. 2016</a>).</li>
+</ul>
+<p>So a network that smooths terminal branches should lower D. This is an inference, not a measurement. A 2022 paper proposing vessel-map D as a fundus image-quality metric implicitly concedes the dependence (<a href="https://www.nature.com/articles/s41598-022-16089-3">Sci Rep 2022</a>, [title only]). The most important 2026 airway study relies on a deep-learning skeletoniser trained on synthetic fractal trees (SkelePlex), and its effect on measured geometry has not been benchmarked independently (<a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1.full.pdf">Mederacke et al. 2026</a>).</p>
+<h3 id="estimators-disagree-by-design-and-grey-level-mapping-is-a-hidden-variable">Estimators disagree by design, and grey-level mapping is a hidden variable</h3>
+<p>The Jiang et al. 2026 benchmark is the most important new methods result for anyone using grey-scale estimators (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13512524/">Jiang et al. 2026</a>). The authors built fractional Brownian surfaces with known D from 2.1 to 2.9 and converted identical matrices to 8-bit images by three linear mappings: direct min–max, 3σ, and an external coefficient. The results:</p>
+<ul>
+<li><strong>Power-spectrum estimator:</strong> the calibration slope of estimated against true D fell from <strong>0.9955</strong> under direct mapping to <strong>0.64</strong> under the external coefficient, and the intercept rose from −0.007 to 0.986.</li>
+<li><strong>Differential box-counting variants:</strong> slopes were compressed to <strong>0.39–0.61</strong>.</li>
+<li><strong>2D Higuchi estimator:</strong> stable across mappings (slope about 0.843, r ≈ 0.9995). It is biased, but consistently so.</li>
+<li><strong>Overall:</strong> signed errors reached <strong>0.36 at high D</strong> while log–log R² stayed above 0.9991. The quantisation residual ratio correlated with D error at up to r = 0.97.</li>
+</ul>
+<p>Raw differential box-counting numbers are therefore ranks, not physical dimensions, unless calibrated with the exact intensity mapping used on the real images. This applies to bone radiographs, chromatin texture and grey-scale biofilm images alike. For self-affine random fields, the earlier benchmark still stands: variogram and madogram estimators beat box counting in bias and variance (<a href="https://arxiv.org/abs/1101.1444">Gneiting et al. 2012</a>).</p>
+<p>Three companion measures each carry a trap.</p>
+<p><strong>Lacunarity.</strong> Gliding-box lacunarity is Λ(r) = σ²_s(r)/s̄²(r) + 1, which equals <strong>1/P at r = 1</strong>, where P is the foreground fraction (<a href="https://link.aps.org/doi/10.1103/PhysRevE.53.5461">Plotnick et al. 1996</a>). A group difference in Λ can therefore be pure stain intensity or threshold. Karperien et al. show that patterns with equal D are often separable by Λ, and the reverse (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien et al. 2013</a>). Halley et al. count at least six lacunarity algorithms with "surprisingly little agreement" (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>).</p>
+<p><strong>Multifractal spectra.</strong> These should use the Chhabra–Jensen direct method, which avoids a Legendre transform of a noisy τ(q) (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.62.1327">Chhabra &amp; Jensen 1989</a>). For grey-scale fields the option is 2D multifractal detrended fluctuation analysis (<a href="https://doi.org/10.1103/PhysRevE.74.061104">Gu &amp; Zhou 2006</a>, [unverified]). The ordering D₀ ≥ D₁ ≥ D₂ is a built-in check. Retinal vessels satisfy it, and all their generalised dimensions fall below the DLA value (<a href="https://ar5iv.labs.arxiv.org/html/physics/0410076">Stošić &amp; Stošić 2006</a>).</p>
+<p><strong>Horton–Strahler ratio dimension.</strong> For trees, D = ln R_B / ln R_L (<a href="https://doi.org/10.1029/WR025i004p00735">La Barbera &amp; Rosso 1989</a>, [unverified]). It is a topological–metric quantity and should never be compared numerically with the box dimension of the pixelated tree.</p>
+<p>Cheeseman and Vrscay show why branching trees defeat box counting. The trunk "remains unchanged during the generation process," so the whole tree is not self-similar. For infinite trees the canopy dimension dominates once it exceeds 1. For finite trees, box-counting and sandbox estimates are driven by "spacing between branches and vessel density rather than true fractal properties" (<a href="https://www.mdpi.com/2227-7390/10/5/839">Cheeseman &amp; Vrscay 2022</a>). Together with Hamburger et al.'s demonstration that randomly placed objects show one to two decades of apparent scaling (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996</a>), this makes a matched null the minimum requirement for any claim that a biological D means something beyond density.</p>
+<h3 id="calibration-and-software-carry-hidden-defaults">Calibration and software carry hidden defaults</h3>
+<p>Karperien et al. require that box-counting software be validated on benchmarks of known D that are "relevant to the images being analyzed", matched in size, resolution, foreground density and feature type. When done properly this works: simulated microglia with theoretical mean D of <strong>1.423</strong> returned <strong>1.425</strong> from their extracted contours (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien et al. 2013</a>). The Foundations error budget sets expectations even with good practice (<a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato et al. 2000</a>):</p>
+<ul>
+<li>grid-origin bias up to <strong>−9%</strong>;</li>
+<li>line-thickness bias averaging <strong>+38%</strong> for lines 1–50 pixels thick;</li>
+<li>a residual bias of about <strong>10%</strong> after every correction.</li>
+</ul>
+<p>Common tools make different hidden choices:</p>
+<ul>
+<li><strong>FracLac</strong> (ImageJ/Fiji) standardly uses 12 grid positions (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien et al. 2013</a>).</li>
+<li><strong>BoneJ2</strong> defaults to translations = 0 (no grid-offset search), a box scale factor of 1.2 and no automatic parameter choice. It requires a binary input, and an inverted lookup table silently swaps foreground and background. Its own documentation says "the biological value of measuring the fractal dimension of trabecular bone is somewhat obscure" (<a href="https://github.com/bonej-org/BoneJ2/wiki/Fractal-dimension">BoneJ2 wiki</a>; <a href="https://bonej.org/fractal">BoneJ docs</a>).</li>
+<li><strong>fractalbrain</strong> picks, per subject, the scale interval with the highest <em>rounded</em> adjusted R², breaks ties toward the widest interval, and requires at least <strong>1.2 decades and five points</strong>. Its median chosen window was 1.5 decades, against 0.9 for an earlier automated rule (<a href="https://www.nature.com/articles/s41598-020-73961-w">Marzi et al. 2020</a>).</li>
+<li><strong>calcFD</strong> computes cortical D from FreeSurfer files with dilation or box counting, on filled or surface representations (<a href="https://cmadan.com/papers/MadaKens2017BI.pdf">Madan &amp; Kensinger 2017</a>).</li>
+<li><strong>Python:</strong> scikit-image has no built-in D function, and the porespy box-count defaults could not be verified.</li>
+<li><strong>R:</strong> fractaldim implements the Gneiting estimators, and fractD handles 2D and 3D stacks (<a href="https://cran.r-project.org/web/packages/fractD/vignettes/Calculates_the_fractal_dimension_of_2D_and_3D_images.html">CRAN vignette</a>).</li>
+</ul>
+<p>For the retina, a direct SIVA-versus-VAMPIRE comparison exists, but its D agreement statistics could not be retrieved (<a href="https://tvst.arvojournals.org/article.aspx?articleid=2676385">McGrory et al. 2018</a>, [unverified]). Together with the camera and segmenter results above, the working rule is that absolute D from different tools is not interchangeable.</p>
+<h3 id="reliability-and-group-statistics-the-animal-is-the-unit">Reliability and group statistics: the animal is the unit</h3>
+<p>MRI of the cerebral cortex is the only domain with published test–retest ICCs for D. Madan and Kensinger report ICCs on the cortical ribbon in two datasets (<a href="https://cmadan.com/papers/MadaKens2017BI.pdf">Madan &amp; Kensinger 2017</a>):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>ICC, dataset 1</th>
+<th>ICC, dataset 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dilation D, filled</td>
+<td>0.842</td>
+<td>0.936</td>
+</tr>
+<tr>
+<td>Box-counting D, filled</td>
+<td>0.799</td>
+<td>0.879</td>
+</tr>
+<tr>
+<td>Box-counting D, surface</td>
+<td>0.769</td>
+<td>0.849</td>
+</tr>
+<tr>
+<td>Cortical thickness (comparison)</td>
+<td>0.816</td>
+<td>0.890</td>
+</tr>
+<tr>
+<td>Spherical-harmonics shape (SPHARM)</td>
+<td>0.977</td>
+<td>0.982</td>
+</tr>
+</tbody>
+</table></div>
+<p>The dilation algorithm was more reliable than box counting, though not significantly so. Marzi et al. showed that the scale-window rule decides what a study finds. Their automated rule gave D–age correlations of <strong>r = −0.83 and −0.70</strong> in 159 subjects aged 6–85, whereas a priori fixed windows gave non-significant age correlations (<a href="https://www.nature.com/articles/s41598-020-73961-w">Marzi et al. 2020</a>). No test–retest ICC for D was found for confocal, immunohistochemical or micro-CT imaging.</p>
+<p>The statistical consequences are concrete.</p>
+<ul>
+<li>The regression standard error of a log–log slope is invalid, because every box size measures the same object (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>). Uncertainty must come from replication across objects, grid placements or synthetic calibration.</li>
+<li>Cells within sections within animals are pseudoreplicates. The animal is the experimental unit (<a href="https://doi.org/10.1186/1471-2202-11-5">Lazic 2010</a>; <a href="https://doi.org/10.1038/nn.3648">Aarts et al. 2014</a>; both [unverified]). A model such as D ~ group + occupancy + (1|animal) + (1|animal:section) follows. Foreground fraction enters as a covariate because D tracks occupancy.</li>
+</ul>
+<p>Weir's relations, SEM = SD·√(1−ICC) and MDC₉₅ = 1.96·√2·SEM (<a href="https://pubmed.ncbi.nlm.nih.gov/?term=Weir+2005+intraclass+correlation+SEM">Weir 2005</a>, [unverified]), make the retinal numbers tangible. Take a healthy between-subject SD of about 0.03 (2% of 1.45):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ICC</th>
+<th>SEM</th>
+<th>Minimal detectable change (MDC₉₅) for one individual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.9</td>
+<td>0.009</td>
+<td><strong>0.026</strong></td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>0.013</td>
+<td><strong>0.037</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Detecting a group difference of 0.01 with that SD, at α = 0.05 and 80% power, needs about <strong>140 subjects per group</strong>. A difference of 0.03 needs about 16.</p>
+<p>These are derived planning figures, not sourced results. They explain why retinal D works in 50,000-person biobanks and fails in 30-person clinical series.</p>
+<h3 id="method-noise-versus-biological-effect-size">Method noise versus biological effect size</h3>
+<p>The table below sets each quantified source of method noise beside the biological effect it competes with. Absolute D changes are converted at the stated baseline D.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Source of variation</th>
+<th>Size</th>
+<th>Biological effect it competes with</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retina, repeat acquisition on one camera</td>
+<td>0.69–1.11% (≈0.010–0.016 at D = 1.45)</td>
+<td>Pooled hypertension effect −0.0054; glaucoma −0.0049</td>
+<td><a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang 2016</a>; <a href="https://arxiv.org/pdf/2101.08815">Yu &amp; Lakshminarayanan 2021</a></td>
+</tr>
+<tr>
+<td>Retina, camera-to-camera</td>
+<td>2.31% (≈0.034)</td>
+<td>Diabetes −0.0118; myopia −0.0176</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Retina, region-of-interest size</td>
+<td>2.4% mean, 3.8% max (≈0.035–0.055)</td>
+<td>Healthy between-subject SD ≈2% (≈0.03)</td>
+<td><a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang 2016</a></td>
+</tr>
+<tr>
+<td>Retina, two expert graders</td>
+<td>1.8–2.0% mean, up to 7%</td>
+<td>Diabetic retinopathy ≈ −0.027 (reported as −0.00267; probable typo)</td>
+<td>same; <a href="https://arxiv.org/pdf/2101.08815">Yu &amp; Lakshminarayanan 2021</a></td>
+</tr>
+<tr>
+<td>Retina, automated segmenter vs manual</td>
+<td>2.9–4.3% mean, 9.3% max (≈0.04–0.06 at 1.45; 0.05–0.07 at 1.6)</td>
+<td>All pooled disease effects (0.005–0.03)</td>
+<td><a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang 2016</a></td>
+</tr>
+<tr>
+<td>Retina, suboptimal threshold</td>
+<td>&gt;15% (&gt;0.2)</td>
+<td>All of the above</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Retina, control means across 28 studies</td>
+<td>1.40–1.81 (spread ≈0.4)</td>
+<td>All of the above</td>
+<td><a href="https://arxiv.org/pdf/2101.08815">Yu &amp; Lakshminarayanan 2021</a></td>
+</tr>
+<tr>
+<td>Retina, camera and resolution</td>
+<td>Poor inter-camera ICC; D rises with resolution</td>
+<td>Mortality HR 0.95–0.96 per SD of complexity</td>
+<td><a href="https://www.nature.com/articles/s41598-026-44196-y">Cunnac 2026</a>; <a href="https://tvst.arvojournals.org/article.aspx?articleid=2793237">Yusufu 2024</a></td>
+</tr>
+<tr>
+<td>Grey-scale estimators, 8-bit mapping</td>
+<td>Calibration slope 0.39–0.9955; error up to 0.36</td>
+<td>Any texture D (bone, chromatin, biofilm)</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13512524/">Jiang 2026</a></td>
+</tr>
+<tr>
+<td>Cortex, estimator family</td>
+<td>2.2–2.6 (surface) vs 2.80 ± 0.05 (volumetric FFT)</td>
+<td>Age and dementia effects</td>
+<td><a href="https://pages.stat.wisc.edu/~mchung/teaching/MIA/reading/fractal.kiselev.NI.2003.pdf">Kiselev et al. 2003</a></td>
+</tr>
+<tr>
+<td>Cortex, scale-window rule</td>
+<td>Fixed windows lose the age effect entirely</td>
+<td>r = −0.83 with age</td>
+<td><a href="https://www.nature.com/articles/s41598-020-73961-w">Marzi 2020</a></td>
+</tr>
+<tr>
+<td>Spinal cord micro-CT, threshold</td>
+<td>Absolute D shifts; group gap up to ≈6% at one threshold</td>
+<td>Injury Δ ≈ 0.03 against SD 0.15</td>
+<td><a href="https://www.mdpi.com/2410-3896/3/4/48">Maugeri 2018</a></td>
+</tr>
+<tr>
+<td>Microglia, process width and branch number</td>
+<td>≈3–5% deviation at fixed generator complexity</td>
+<td>Whole biological range ≈1.0–1.5</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien 2013</a></td>
+</tr>
+<tr>
+<td>Root systems, scale dependence within one plant</td>
+<td>Local slopes vary &gt;25% of mean D in 75% of plants</td>
+<td>Treatment effects typically 0.05–0.1 (inferred)</td>
+<td><a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.00149/full">Bouda 2016</a></td>
+</tr>
+<tr>
+<td>Leaf venation, magnification</td>
+<td>Vein density rises 1.34–1.81-fold</td>
+<td>Species and ecological contrasts</td>
+<td><a href="https://academic.oup.com/plphys/article/164/1/173/6112761">Price et al. 2014</a></td>
+</tr>
+<tr>
+<td>Human airways, one pipeline, n = 8,135</td>
+<td>Within-group SD ≈0.07</td>
+<td>Nonsmoker-to-GOLD-4 gradient of 0.11</td>
+<td><a href="https://www.jci.org/articles/view/120693">Bodduluri et al. 2018</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The retinal rows reproduce the comparison the brief anticipated. Segmenter noise of 0.05–0.07 at D ≈ 1.6 is two to ten times the pooled disease effects of 0.005–0.03. The between-study spread is 15 to 80 times larger.</p>
+<p>The airway row is the instructive exception. There, a disease gradient larger than one within-group SD appears in a very large single-pipeline cohort. That is the design, not the tissue, that makes D informative.</p>
+<p>No formal variance decomposition of method versus biological variance was found for any tissue.</p>
+<h2 id="a-fifteen-step-protocol-that-merges-the-image-pipeline-and-the-foundations-checklist">A fifteen-step protocol that merges the image pipeline and the Foundations checklist</h2>
+<p>The image-methods note proposes a protocol it describes as twelve steps, although it lists fourteen. The Foundations report adds items the note lacks:</p>
+<ul>
+<li>a local-slope plateau test;</li>
+<li>matched-occupancy nulls for D itself, not only for lacunarity;</li>
+<li>at least 20 grid origins;</li>
+<li>line thinning when the claim concerns branching;</li>
+<li>the monofractality check D₀ ≥ D₁ ≥ D₂.</li>
+</ul>
+<p>The table merges the two without repeating items. Where they conflict, the stricter rule is kept.</p>
+<ul>
+<li><strong>Grid origins:</strong> FracLac practice is about 12 offsets; Gonzato's error budget supports at least 20. The table uses 20.</li>
+<li><strong>Scale window:</strong> the Foundations checklist asks for a window fixed a priori, while Marzi's evidence favours an automated per-specimen choice. The table reconciles them by pre-registering the <em>rule</em> rather than the window, and adding a fixed common window as a sensitivity analysis.</li>
+</ul>
+<p>The "Report" column doubles as the reporting checklist.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Do</th>
+<th>Report</th>
+<th>Guards against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>State the claim level (descriptive, constraint, causal) and the dimension type: box, mass–radius, correlation, D_q, Hurst/variogram for grey texture, or Horton–Strahler ratio for tree topology. These are not interchangeable.</td>
+<td>Claim level; dimension type; why that type fits the hypothesis</td>
+<td>Pooling non-comparable dimensions (<a href="https://arxiv.org/abs/1101.1444">Gneiting 2012</a>; <a href="https://doi.org/10.1029/WR025i004p00735">La Barbera &amp; Rosso 1989</a>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fix acquisition: one instrument, objective and numerical aperture, pixel or voxel size, z-step, exposure and bit depth. Set a pre-specified focus and exposure exclusion rule. Fix region-of-interest size and placement.</td>
+<td>Modality, NA, pixel/voxel size, z-step, PSF estimate, bit depth, pre-processing (deconvolution, denoising), exclusion counts, ROI definition</td>
+<td>Blur and darkness lowering D (<a href="https://pubmed.ncbi.nlm.nih.gov/20554610/">Wainwright 2010</a>); camera and resolution bias (<a href="https://www.nature.com/articles/s41598-026-44196-y">Cunnac 2026</a>); ROI bias of 2.4% (<a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang 2016</a>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Acquire and analyse in 3D when the claim is about a 3D structure. Resample to isotropic voxels. Report projected D only as a secondary check.</td>
+<td>2D vs 3D; resampling; projected and 3D D side by side</td>
+<td>Single-plane D too low (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien 2013</a>); projection caps D at 2 (<a href="https://www.wiley.com/en-us/Fractal+Geometry%3A+Mathematical+Foundations+and+Applications%2C+3rd+Edition-p-9781119942399">Falconer</a>); 2D root methods failing to correlate (<a href="https://academic.oup.com/aob/article-abstract/73/3/281/2769219">Berntson 1994</a>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Segment with a method validated against at least two blinded manual annotators on your own stain and modality. Aim for MCC above 0.75. For deep networks, state the training domain and the probability-map threshold.</td>
+<td>Segmenter and version; MCC or Dice against each annotator; inter-annotator D difference as the noise floor</td>
+<td>Segmenter error up to 9% and threshold error over 15% (<a href="https://www.hindawi.com/journals/joph/2016/6259047/">Huang 2016</a>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sweep the threshold, or the probability cut-off for a deep network, around the chosen value (for example Otsu ±10–20% of grey range). Test the group effect across the plateau.</td>
+<td>D(t) curves by group; the range over which the effect holds</td>
+<td>Threshold-contingent effects (<a href="https://www.mdpi.com/2410-3896/3/4/48">Maugeri 2018</a>)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Fix one representation per hypothesis: filled for occupancy, outline for contour roughness, skeleton thinned to 1 px for branching.</td>
+<td>Representation; thinning algorithm</td>
+<td>Silhouette &gt; outline &gt; skeleton (<a href="https://www.academia.edu/21002185/Neurons_and_fractals_how_reliable_and_useful_are_calculations_of_fractal_dimensions">Jelinek &amp; Fernandez 1998</a>); +38% line-thickness bias (<a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato 2000</a>)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Box counting: use at least 20 grid origins with minimum-count aggregation, and a geometric box series fine enough for 15 or more sizes in the fitted window. Keep the smallest box a few pixels wide and larger than the PSF width, and the largest box at most ¼–½ of the object extent. Handle partial border boxes explicitly.</td>
+<td>Software and version; box series (min, max, ratio); number of origins; aggregation rule; border rule; foreground/LUT convention</td>
+<td>Origin bias of −9% (<a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato 2000</a>); BoneJ translations = 0 and LUT inversion (<a href="https://github.com/bonej-org/BoneJ2/wiki/Fractal-dimension">BoneJ2</a>); saturation at both ends (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley 2004</a>)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Choose the window by a pre-registered rule, such as fractalbrain's: highest rounded adjusted R², widest interval, at least 1.2 decades and five points. Plot the local slope d log N/d log ε. Call D a "dimension" only with a plateau of at least one decade, and preferably two. Otherwise call it a complexity index. Re-run with one fixed common window as a sensitivity check.</td>
+<td>Per-specimen window in decades and points; local-slope plot; plateau length; fixed-window result</td>
+<td>Window choice flipping conclusions (<a href="https://www.nature.com/articles/s41598-020-73961-w">Marzi 2020</a>); high R² from any pattern (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley 2004</a>); the ~1.3-decade norm (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir 1998</a>)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>For grey-scale estimators, fix and report the intensity mapping and quantisation. Prefer mapping-robust estimators (2D Higuchi, variogram or madogram), then calibrate.</td>
+<td>Bit depth; mapping; estimator; calibration slope</td>
+<td>Up to 0.36 error from mapping alone (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13512524/">Jiang 2026</a>)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Calibrate on synthetic objects of known D: DLA, Koch curves, fBm surfaces, invasion percolation, and simulated cells or trees with a realistic branch-width distribution. Render them at your pixel size, blur with your PSF, add matched noise, quantise as your camera does, and threshold with your rule.</td>
+<td>Slope, intercept and residual SD of estimated versus true D; this residual SD is the calibration uncertainty</td>
+<td>Unvalidated software; ~10% residual bias (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien 2013</a>; <a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato 2000</a>)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Build nulls: an occupancy-matched random pattern and a phase-randomised surrogate for images. For trees, use null trees that keep branch count, generation number, segment-length distribution and territory but randomise geometry. Test the biological D against its null, not against 1.71.</td>
+<td>Null D distributions; the specimen-minus-null difference</td>
+<td>One to two decades of apparent scaling from randomness (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger 1996</a>); finite trees measuring spacing and density (<a href="https://www.mdpi.com/2227-7390/10/5/839">Cheeseman &amp; Vrscay 2022</a>)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Add companions. Lacunarity: gliding box, algorithm named, with P or normalised Λ and occupancy-matched nulls. Multifractal spectrum: Chhabra–Jensen, modest q range, per-q fit quality, overlapping linearity ranges, Δα compared with surrogates, and a check of D₀ ≥ D₁ ≥ D₂. For trees: minimum-path dimension, Horton–Strahler ratios and radius exponents.</td>
+<td>All companion values with diagnostics</td>
+<td>Λ(1) = 1/P (<a href="https://link.aps.org/doi/10.1103/PhysRevE.53.5461">Plotnick 1996</a>); unstable Legendre spectra (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.62.1327">Chhabra &amp; Jensen 1989</a>); single-exponent universality claims (<a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000</a>)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Run a reliability substudy on a subset: re-image, re-section and re-segment. Compute ICC(2,1), SEM and MDC. Interpret individual ΔD only above the MDC.</td>
+<td>ICC, SEM, MDC for D, Λ and Δα</td>
+<td>Cortical benchmark ICC 0.77–0.94 (<a href="https://cmadan.com/papers/MadaKens2017BI.pdf">Madan &amp; Kensinger 2017</a>)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Analyse at the animal level with a mixed model, with occupancy as a covariate. Bootstrap over animals, objects or grid placements, never over box sizes. Report the effect size with a CI on animal-level means, and base power on animal-level variance.</td>
+<td>Model formula; variance components; effect size and CI</td>
+<td>Pseudoreplication (<a href="https://doi.org/10.1186/1471-2202-11-5">Lazic 2010</a>); invalid regression SE (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley 2004</a>)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Deposit raw box-count tables, per-specimen windows, masks, code and pinned software versions.</td>
+<td>Repository link</td>
+<td>Non-comparable tools across studies (<a href="https://www.nature.com/articles/s41598-026-44196-y">Cunnac 2026</a>; <a href="https://tvst.arvojournals.org/article.aspx?articleid=2676385">McGrory 2018</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>No consensus reporting guideline for fractal analysis of biological images exists, in the way ARRIVE or STARD exist for their domains. This table is a synthesis from the cited pitfalls, and publishing it formally would itself be a contribution.</p>
+<h2 id="development-builds-finite-trees-from-three-separable-mechanisms">Development builds finite trees from three separable mechanisms</h2>
+<h3 id="stereotypy-decays-from-trachea-to-gland-and-from-proximal-to-distal">Stereotypy decays from trachea to gland, and from proximal to distal</h3>
+<p>Metzger and colleagues mapped <strong>5,051 forming buds</strong> in the mouse lung and found three reusable modes: domain branching, planar bifurcation and orthogonal bifurcation. Each lung formed "a remarkably similar branching pattern," built with "minimal genetic information" (<a href="https://www.nature.com/articles/nature07005">Metzger et al. 2008</a>; <a href="https://med.stanford.edu/news/all-news/2008/05/research-reveals-how-lungs-grow-airway-branches.html">Stanford news</a>). The proposed periodicity, bifurcator and rotator generators are [unverified] because the full text was blocked.</p>
+<p>The Iber group's review adds quantitative context (<a href="https://arxiv.org/pdf/2103.00258">Lang, Conrad &amp; Iber 2021</a>, [secondary] for the primary numbers):</p>
+<ul>
+<li><strong>Lung:</strong> "after 13–17 branch generations, the lung tree consists of more than 5000 branches" by the end of the pseudoglandular stage (E10.5–E16.5). "Variations increase peripherally." At E14.5, lateral branches diverge at about 80° and bifurcations at about 115°.</li>
+<li><strong>Kidney:</strong> about <strong>9–12 generations and ~2,600 segments</strong> at E16.5. Bifurcations diverge at about 100°. Successive bifurcations rotate about 60–65° in both organs.</li>
+<li><strong>Glands:</strong> mammary, prostate, salivary and pancreatic trees are non-stereotyped and hormone-sensitive.</li>
+<li><strong>Tissue recombination:</strong> lung mesenchyme reprograms ureteric-bud epithelium into lung-type branching, so the pattern is imposed or guided by the mesenchyme, not purely autonomous.</li>
+</ul>
+<p>Two readings follow. The stereotypy gradient runs from the Drosophila trachea, through the proximal mouse lung and the kidney, to the stochastic glands. And within the lung, stereotypy fades exactly where adult fractal measurements are taken: the distal generations are the least genetically templated.</p>
+<h3 id="four-model-families-produce-branches-but-only-two-produce-length-scales">Four model families produce branches, but only two produce length scales</h3>
+<p>Four model families explain branching, and they are not mutually exclusive.</p>
+<p><strong>Ligand–receptor Turing models.</strong> In the lung this is FGF10–SHH–PTCH, and in the kidney GDNF–RET–WNT11. These produce branch points on a growing epithelium (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1002377">Menshykau et al. 2012</a>; <a href="https://arxiv.org/html/1308.2123v1">Iber &amp; Menshykau 2013</a>). They carry a kinetically set wavelength, which is an intrinsic inner cutoff and the opposite of scale invariance.</p>
+<p><strong>Mechanics.</strong> Raising transmural pressure increases branching, raises <em>Fgf10</em> by about 50% and shortens inter-branch distance (<a href="https://arxiv.org/pdf/2103.00258">Lang et al. 2021</a>, [secondary]). Whether smooth muscle is required is contested:</p>
+<ul>
+<li>Blocking smooth-muscle differentiation prevents bifurcation in explants (<a href="https://pubmed.ncbi.nlm.nih.gov/26387457/">Kim et al. 2015</a>, [title only]).</li>
+<li>Genetic ablation in vivo reportedly leaves branching largely intact (Young et al. 2020, reported via <a href="https://arxiv.org/pdf/2103.00258">Lang et al. 2021</a>, [secondary]).</li>
+</ul>
+<p><strong>Branching–annihilating random walks (BARW).</strong> Tips branch stochastically and terminate near existing ducts (<a href="https://www.cell.com/cell/fulltext/S0092-8674(17)30951-0">Hannezo et al. 2017</a>; parameters [unverified]). Two extensions matter:</p>
+<ul>
+<li><strong>Zebrafish sensory neurons.</strong> Uçar et al. added global guidance and self-avoidance and fitted the arbors quantitatively (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8613190/">Uçar et al. 2021</a>):</li>
+<li>von Mises branch orientations with D/(μf_c) ≈ 0.35;</li>
+<li>opening angles of <strong>96° ± 28°</strong> against a predicted ~110°;</li>
+<li>exponentially distributed branch lengths;</li>
+<li>projected <strong>d_f = 1.55 ± 0.04</strong> against 1.57 simulated.</li>
+<li><strong>Mouse salivary gland.</strong> Bordeu et al. found that the gland does <em>not</em> fit plain BARW. They needed an "inflationary" variant in which inhibited tips resume branching as the mesenchyme expands (<a href="https://www.nature.com/articles/s41467-023-39124-x">Bordeu et al. 2023</a>):</li>
+<li>inhibition radius <strong>45 µm</strong>;</li>
+<li>growth rate about 0.014 h⁻¹;</li>
+<li>some subtrees reach "level 20 or more";</li>
+<li>density fluctuations scale with exponent <strong>≈0.59</strong>, close to the 0.5 of uncorrelated uniform filling.</li>
+</ul>
+<p><strong>Flow and stress homeostasis.</strong> This family sets the diameter hierarchy and is taken up in the next subsection.</p>
+<p>The BARW results carry a lesson for fractal measurers. BARW trees fill their domain statistically uniformly. An intermediate D such as 1.55 therefore reads as a finite-size crossover between line-like (D = 1) and area-filling (D = 2) behaviour. The annihilation radius and the domain size control that crossover; a scale-free exponent does not. This is an inference from the model structure, not a published measurement.</p>
+<p>In vascular networks, adaptation rules grow conductance with flow against a metabolic cost and recover Murray-type optima (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.111.138701">Hu &amp; Cai 2013</a>, [title only]). Local rules get trapped in "low efficiency, local minima" unless tissue growth drives them to "a dramatically improved optimal state" (<a href="https://arxiv.org/abs/1606.00331">Ronellenfitsch &amp; Katifori 2016</a>). A May 2026 preprint shows that channel spacing is selected by a finite-wavelength instability with <strong>λ ∝ ℛ^(−1/4)</strong>, confirmed across two decades of supercriticality (<a href="https://arxiv.org/html/2605.16130">Holden et al. 2026</a>, not peer reviewed). The inner cutoff of a vascular hierarchy is therefore a dynamical length, not a free parameter.</p>
+<p>For dendrites, optimal wiring yields L ∝ V^(1/3)·n^(2/3) (<a href="https://www.pnas.org/doi/10.1073/pnas.1200430109">Cuntz et al. 2012</a>). That is a length–number law any space-filling optimal tree satisfies, and it is not evidence of fractality.</p>
+<h3 id="mederacke-2026-separates-topology-from-diameter-and-the-diameter-half-nears-the-causal-level">Mederacke 2026 separates topology from diameter, and the diameter half nears the causal level</h3>
+<p>Mederacke, Iber and colleagues show that the two halves of the "fractal lung" have different origins and timings (<a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1.full.pdf">Mederacke et al. 2026, bioRxiv</a>; <a href="https://www.cell.com/cell-systems/fulltext/S2405-4712(26)00186-9">Cell Systems</a>; <a href="https://bsse.ethz.ch/news-and-events/d-bsse-news/2026/08/from-the-fractal-structure-of-the-lungs-to-diagnosing-pulmonary-disease.html">ETH news</a>).</p>
+<p><strong>Adult structure.</strong></p>
+<ul>
+<li>Mouse and human bronchial trees have <strong>23–26 dichotomous generations</strong>.</li>
+<li>The first ~8 mouse generations largely follow Hess–Murray.</li>
+<li>In humans, D³ ∝ N_tips with exponent <strong>γ = 0.98 ± 0.03</strong>.</li>
+<li>Asymmetric Murray's law, d_parent³ = d₁³ + d₂³, holds even where individual sister branches deviate.</li>
+</ul>
+<p><strong>Embryonic timing.</strong></p>
+<ul>
+<li>Lumens open proximal-to-distal: the first 5 generations at E14.5, 7 at E15.5, and all at E16.5.</li>
+<li>By E16.5, homothety ratios approach 2^(−1/3) over the first seven generations, D³ ∝ N_tips, and length/diameter ≈ 3.</li>
+<li>Energy-efficient design therefore "emerges after branches formed while lung still growing."</li>
+</ul>
+<p><strong>Proposed mechanism.</strong></p>
+<ul>
+<li>Diameters adjust to equalise wall shear stress.</li>
+<li>Wall thickness adjusts to equalise hoop stress, with epithelial cells switching between squamous and pseudostratified shapes.</li>
+<li>Length ∝ diameter gives a uniform pressure drop.</li>
+</ul>
+<p><strong>Supporting observations.</strong></p>
+<ul>
+<li>After canine pneumonectomy, the regrown tree stays Murray-compliant, with about 20% tracheal dilation.</li>
+<li>COPD scans show elevated stress-relation parameters.</li>
+</ul>
+<p><strong>Cohorts conflict across sources.</strong></p>
+<ul>
+<li>The preprint reports <strong>796 COPD scans plus 42 controls</strong>.</li>
+<li>The ETH release says <strong>"&gt;500" patients and "&gt;40" healthy</strong>.</li>
+<li>The earlier Part 1A notes record <strong>34 embryonic mouse lungs from four strains</strong> imaged by light-sheet microscopy (<a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1">bioRxiv</a>).</li>
+</ul>
+<p>A second <em>Cell Systems</em> item, "Mechanical feedback drives fractal airway organization," appeared alongside it. Its content and authors are unknown (<a href="https://www.cell.com/cell-systems/abstract/S2405-4712(26)00187-0">Cell Systems</a>, [title only]).</p>
+<p>Graded against the three levels:</p>
+<ul>
+<li><strong>Topology:</strong> descriptive for the stereotyped subroutines, how-possibly for Turing and BARW models.</li>
+<li><strong>Diameter scaling:</strong> the closest any biological fractal claim comes to <em>causal</em>. It names a mechanism whose precondition (uniform wall shear) is measurable independently of the exponent. Pneumonectomy acts as a quasi-intervention after which the relation is re-established. Recovery is consistent with homeostasis but does not by itself exclude a genetic template that is re-run. A direct intervention on shear, such as altered luminal flow in explants, would complete the causal case.</li>
+</ul>
+<p>Part 1A reached the same judgement from the metabolic side. The consequence for fractal measurement is sharper: a single D computed from a segmented airway tree mixes a topology set by one process with calibres set by another.</p>
+<h3 id="cutoffs-cap-the-fractal-window-at-about-two-decades">Cutoffs cap the fractal window at about two decades</h3>
+<p>The table below lists generation counts. At h = 2^(−1/3), n generations span log₁₀(2^(n/3)) ≈ <strong>0.1n decades</strong> of diameter (derived).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Generations</th>
+<th>Diameter decades at h = 2^(−1/3)</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adult mouse and human airways</td>
+<td>23–26 (dichotomous)</td>
+<td>≈2.3–2.6</td>
+<td><a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1.full.pdf">Mederacke 2026</a></td>
+</tr>
+<tr>
+<td>Adult mouse airways, four strains</td>
+<td>≈25–26</td>
+<td>≈2.5</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052590/">Glenny et al. 2020</a></td>
+</tr>
+<tr>
+<td>Embryonic mouse lung, end of pseudoglandular stage</td>
+<td>13–17</td>
+<td>≈1.3–1.7</td>
+<td><a href="https://arxiv.org/pdf/2103.00258">Lang et al. 2021</a> [secondary]</td>
+</tr>
+<tr>
+<td>E16.5 mouse kidney</td>
+<td>9–12</td>
+<td>≈0.9–1.2</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Mouse salivary subtrees</td>
+<td>≥20 levels</td>
+<td>not homothetic</td>
+<td><a href="https://www.nature.com/articles/s41467-023-39124-x">Bordeu 2023</a></td>
+</tr>
+<tr>
+<td>Human airway tree resolved by CT for D</td>
+<td>≈6</td>
+<td>≈0.6</td>
+<td><a href="https://www.jci.org/articles/view/120693">Bodduluri 2018</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Excluding the first two or three generations and the terminal units leaves a fittable window of roughly 1–2 decades. The best airway box-counting fit spans box sizes from 32 to 2,048 voxels, a factor of 64 or <strong>1.8 decades</strong> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052590/">Glenny et al. 2020</a>).</p>
+<p><strong>Inner cutoffs</strong> come from several sources:</p>
+<ul>
+<li>the terminal functional unit;</li>
+<li>the Turing wavelength;</li>
+<li>the 45 µm salivary inhibition radius;</li>
+<li>the adaptive-network λ.</li>
+</ul>
+<p><strong>Outer cutoffs</strong> come from:</p>
+<ul>
+<li>thoracic cavity expansion in the lung (<a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1.full.pdf">Mederacke 2026</a>);</li>
+<li>the fat pad or pre-formed stroma in mammary and prostate glands;</li>
+<li>crowding in the kidney, where organ volume stays static from E13.25 to E13.75 while tip density rises (<a href="https://arxiv.org/pdf/2103.00258">Lang et al. 2021</a>, [secondary]).</li>
+</ul>
+<p>By the Foundations standard of at least two decades with a local-slope plateau, developing organs are fractal-like, not fractal.</p>
+<p>The mouse generation count conflicts across sources:</p>
+<ul>
+<li>"About 13" conducting generations is often quoted for mice, but none of the notes traced it to a source.</li>
+<li>Lang et al. report 13–17 generations at the end of branching morphogenesis.</li>
+<li>Glenny et al. and Mederacke et al. report 23–26 in adult micro-CT and CT.</li>
+</ul>
+<p>The likely resolution is convention. The mouse tree is monopodial, with domain branches strung along a stem. The longest-path generation count therefore far exceeds the mean path or Horsfield order, and each source counts differently. The notes do not explain one tension: Mederacke places the end of branching at E16.5, which is hard to square with 13–17 embryonic generations becoming 25–26 in the adult unless the counting conventions differ. Any comparison must state whether generations are counted by longest path, mean path, Horsfield order or Strahler order.</p>
+<p>This connects directly to WBE's assumptions from Part 1A.</p>
+<ul>
+<li>Mouse and human share about the same generation count despite a roughly 3,000-fold mass difference. Airways therefore scale mainly by branch size, not by adding generations with invariant terminal units. This does not support WBE's "larger organisms add levels" picture for lungs.</li>
+<li>Mouse strains differ in D (1.54–1.67) at a fixed generation count, so geometry is heritable independently of depth (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052590/">Glenny et al. 2020</a>).</li>
+<li>Part 1A flagged airway D of "2.7–2.9 in 3D" as unsourced folklore. The primary measurements now retrieved give <strong>1.45–1.56 for 3D human airway trees</strong> (<a href="https://www.jci.org/articles/view/120693">Bodduluri et al. 2018</a>) and <strong>1.54–1.67 for mouse skeletons</strong> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052590/">Glenny et al. 2020</a>). Trees resolved to a handful of generations do not fill space at measured scales, whatever their terminal units do. The 2.7–2.9 figure should not be cited for tree skeletons.</li>
+</ul>
+<p>The researcher's classification, which is a synthesis rather than a source, assigns:</p>
+<ul>
+<li>genetic reiteration to the Drosophila trachea and the proximal lung;</li>
+<li>local stochastic self-organisation to glands and distal trees;</li>
+<li>physical homeostasis to diameter hierarchies.</li>
+</ul>
+<p>It also names diagnostic signatures:</p>
+<ul>
+<li>low embryo-to-embryo variance for programs;</li>
+<li>broad, exponential-like subtree and branch-length distributions for BARW;</li>
+<li>diameter exponents near 3 that re-establish after injury for homeostasis.</li>
+</ul>
+<p>No experiment has tested which process sets D itself.</p>
+<h2 id="plants-recurse-by-rule-for-a-few-orders-and-none-passes-a-two-decade-test">Plants recurse by rule for a few orders, and none passes a two-decade test</h2>
+<h3 id="cauliflower-and-romanesco-are-finite-recursions-with-a-short-measured-window">Cauliflower and Romanesco are finite recursions with a short measured window</h3>
+<p>Azpeitia and colleagues explain the curd as a perturbed floral gene network (<a href="https://www.science.org/doi/10.1126/science.abg5999">Azpeitia et al. 2021</a>; <a href="https://www.biorxiv.org/content/10.1101/2021.02.12.427428v1.full">bioRxiv</a>):</p>
+<ul>
+<li>In <em>ap1 cal</em> mutants, a transient LFY pulse gives meristems partial floral identity.</li>
+<li>The AP1–LFY positive feedback that would lock in flower fate is absent, and TFL1 is not repressed.</li>
+<li>Meristems therefore reiterate as inflorescence meristems for more orders than in the wild type.</li>
+<li>A shift from constant to decreasing plastochron converts cauliflower to Romanesco form in the model. Introducing <em>clv3</em> into <em>Arabidopsis</em> <em>ap1 cal</em> produced conical, Romanesco-like structures.</li>
+</ul>
+<p>The model limits wild-type branching to order 3. Mutants exceed it, and kale produces 2–3 orders (<a href="https://comptes-rendus.academie-sciences.fr/biologies/item/10.5802/crbiol.120.pdf">Azpeitia, Parcy &amp; Godin 2023</a>). No accessible source gives an explicit maximum, and the popular "5–7 orders" is [unverified].</p>
+<p>At the level of form, this reaches the causal level: a genetic intervention moves the architecture as the model predicts. It says nothing about any D value.</p>
+<p>The measured dimensions are weaker than their reputation.</p>
+<ul>
+<li><strong>White cauliflower:</strong> Kim box-counted 2D cross-sections at about 100 µm per pixel over four dyadic box sizes (100–1,600 µm, <strong>about 1.2 decades</strong>). The result was <strong>1.88 ± 0.02</strong>, independent of cutting direction (<a href="https://ar5iv.arxiv.org/html/cond-mat/0409763">Kim, arXiv cond-mat/0409763</a>). His three-branch model with scale factor 0.56 has similarity dimension ln 3/ln(1/0.56) ≈ 1.89, internally consistent with the measurement (derived).</li>
+<li><strong>Broccoli and cauliflower compared:</strong> a companion paper gives cross-sections of <strong>1.78 ± 0.02</strong> for broccoli and <strong>1.88 ± 0.02</strong> for cauliflower, with bulk values <em>inferred</em> as about 2.7 and 2.8 (<a href="https://arxiv.org/abs/cond-mat/0411597v1">Kim 2004, arXiv cond-mat/0411597</a>).</li>
+</ul>
+<p>The bulk inference uses D_bulk = 1.5 × D_section. That rule is non-standard. The usual section rule for isotropic random sets is D_section + 1, which gives 2.78 and 2.88. The widely quoted "2.8" is therefore a model-dependent extrapolation from a 1.2-decade 2D fit, not a 3D measurement.</p>
+<p>It is also misattributed. Grey and Kjems 1989 (<a href="https://orbit.dtu.dk/en/publications/aggregates-broccoli-and-cauliflower">DTU Orbit</a>) "only suggested cauliflower's fractal dimension might exceed broccoli's, without establishing specific values," according to Kim's reading. Citing "Grey &amp; Kjems, D ≈ 2.8" is an error.</p>
+<p>Romanesco's spiral-within-spiral and Fibonacci counts rest on tertiary sources (<a href="https://en.wikipedia.org/wiki/Romanesco_broccoli">Wikipedia</a>). No primary parastichy count was found.</p>
+<h3 id="phyllotaxis-is-scale-invariant-packing-not-a-fractal">Phyllotaxis is scale-invariant packing, not a fractal</h3>
+<p>The golden-angle lattice arises from iterated inhibitory placement.</p>
+<ul>
+<li><strong>Physical model:</strong> Douady and Couder modelled it with repelling ferrofluid drops (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.68.2098">Douady &amp; Couder 1992</a>).</li>
+<li><strong>Biology:</strong> auxin maxima created by PIN1-polarised transport (<a href="https://www.nature.com/articles/nature02081">Reinhardt et al. 2003</a>; <a href="https://www.pnas.org/doi/10.1073/pnas.0510457103">Smith et al. 2006</a>; <a href="https://www.pnas.org/content/103/5/1633.abstract">Jönsson et al. 2006</a>; mechanism details [unverified]).</li>
+</ul>
+<p>The largest dataset is Swinton and colleagues' citizen-science survey of <strong>657 sunflowers and 768 parastichy counts</strong> (<a href="https://royalsocietypublishing.org/rsos/article/3/5/160091/36562/Novel-Fibonacci-and-non-Fibonacci-structure-in-the">Swinton et al. 2016</a>):</p>
+<ul>
+<li>565 counts (<strong>73.6%</strong>) were exact Fibonacci numbers;</li>
+<li>67 more had Fibonacci-type structure, bringing the total to 82.3%;</li>
+<li>about 18% had neither;</li>
+<li>counts one below a Fibonacci number outnumbered counts one above;</li>
+<li>heads with no Fibonacci structure at all were reported for the first time.</li>
+</ul>
+<p>A Vogel-type lattice is invariant under a discrete rotation-dilation. It fills a disc or surface with D = 2 above the primordium spacing and has no non-trivial box dimension. Calling phyllotaxis "fractal" is a category error unless the lattice is nested, as in Romanesco. The non-Fibonacci minority and its downward bias form a quantitative target that auxin models have not all been tested against.</p>
+<h3 id="crowns-leaves-and-roots-complexity-indices-that-fail-or-skip-the-plateau-test">Crowns, leaves and roots: complexity indices that fail or skip the plateau test</h3>
+<p><strong>Tree crowns.</strong> Seidel's box dimension from terrestrial laser scanning (D_b) has become standard.</p>
+<ul>
+<li>Temperate species means are <strong>beech 1.66 (n = 46), ash 1.52 (n = 25) and maple 1.65 (n = 5)</strong>.</li>
+<li>D_b correlates with surface-to-volume ratio (R² = 0.45).</li>
+<li>It predicts growth in some tropical species (R² up to 0.67).</li>
+<li>It falls with competition and shading at two of three sites.</li>
+</ul>
+<p>Source: <a href="https://ncbi.nlm.nih.gov/pmc/articles/PMC6662337">Seidel et al. 2019</a>.</p>
+<p>The fit runs from the bounding box down to a lower cutoff. A 2025 course gives about 1 cm and about 13 scales (<a href="https://earth-observation-network.github.io/EON2025/block2_bas_dob/Box%20dimension.html">EON 2025</a>); Seidel's original cutoff was reportedly 10 cm [unverified]. That difference alone moves the window by a decade.</p>
+<p>Nominally the window spans 2–3.5 decades. Below 1–2 cm, point spacing and occlusion dominate, and the top octaves hold a handful of boxes, so the effective window is probably 1.5–2 decades (inference). No local-slope profile has been published for any tree point cloud. The ~0.14 difference between ash and beech is the same order as plausible cutoff, leaf-on/leaf-off (<a href="https://doi.org/10.3390/rs13142773">Arseniou et al. 2021</a>, [title only]) and scanner effects.</p>
+<p>Zeide and Pfeifer's older mass–volume D exceeded 2 in all ten species studied. It measures foliage mass distribution, not a skeleton, and cannot be pooled with D_b (<a href="https://academic.oup.com/forestscience/article/37/5/1253/4642064">Zeide &amp; Pfeifer 1991</a>).</p>
+<p><strong>Leaves.</strong> Leaf D values serve mainly as classification features (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0020025508000364">Bruno et al. 2008</a>, [title only]). Measured vein density rises <strong>1.34–1.81-fold (mean 1.55×)</strong> with magnification across five species. This is a coastline effect the authors explicitly invoke (<a href="https://academic.oup.com/plphys/article/164/1/173/6112761">Price, Munro &amp; Weitz 2014</a>).</p>
+<p>Venation is also structurally unsuited to a single D:</p>
+<ul>
+<li>It is a loopy network whose nesting is "multiplicative" (self-similar) in some species and "additive" in others (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0037994">Katifori &amp; Magnasco 2012</a>).</li>
+<li>Major and minor veins reportedly scale differently with leaf size (<a href="https://www.nature.com/articles/ncomms1835">Sack et al. 2012</a>, content [unverified]).</li>
+</ul>
+<p>A curved log–log plot is therefore expected. A 2023 paper titled "Determining the limits of traditional box-counting fractal analysis in leaf complexity studies" could not be read (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0367253023000907">Flora 2023</a>, [title only]).</p>
+<p><strong>Roots.</strong> Roots supply the one decisive negative result.</p>
+<ul>
+<li><strong>The classic value:</strong> Tatsumi et al. reported D = <strong>1.48–1.58 over 0.28–21 mm</strong> (about 1.9 decades) in seven crops (<a href="https://academic.oup.com/aob/article-abstract/64/5/499/142805">Tatsumi et al. 1989</a>).</li>
+<li><strong>Methods disagree:</strong> Berntson found that two D methods applied to the same <em>Betula</em> plants were "not significantly correlated," and called current methods "not yet reliable" (<a href="https://academic.oup.com/aob/article-abstract/73/3/281/2769219">Berntson 1994</a>).</li>
+<li><strong>The self-similarity test:</strong> Bouda, Caplan and Saiers optimised grid placement on <strong>36 three-dimensionally digitised coarse root systems of six shrub species</strong>. Mean D was <strong>1.269</strong>, with species means of 1.21–1.33. The systems were "not statistically self-similar": residuals were systematically curved (p &lt; 0.001), local slopes differed by scale, slopes varied more than 25% of mean D in 75% of plants, and slopes converged toward 1 at fine scales. Their conclusion: the digitisations "exhibit detail at too few scales to be well approximated by a fractal model" (<a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.00149/full">Bouda et al. 2016</a>).</li>
+<li><strong>Modelling:</strong> simulations found that root D tracks inter-root competition, and that "lacunarity alone appears to be of little use" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4242372/">Walk et al. 2004</a>).</li>
+</ul>
+<p><strong>L-systems.</strong> L-systems and the Hallé–Oldeman concept of reiteration formalise plant self-similarity as rule recursion. The inflorescence "vegetativeness" model explains why racemes, cymes and panicles occupy a small region of morphospace (<a href="https://www.science.org/doi/10.1126/science.1140429">Prusinkiewicz et al. 2007</a>). An L-system with branching ratio b and scale factor s spans (1/s)^k after k derivations. With s ≈ 0.5–0.7 and k ≈ 4–7, that is 1–2 decades, matching what measurement finds (derived).</p>
+<p>The better descriptors are the recursion parameters themselves:</p>
+<ul>
+<li>branching ratio;</li>
+<li>scale factor per order;</li>
+<li>number of orders;</li>
+<li>the termination rule.</li>
+</ul>
+<p>These are what gene-network and L-system models predict, and termination is itself a measurable phenotype.</p>
+<p>Graded against the Foundations checklist, no plant structure reviewed has been shown self-similar over two or more decades with a local-slope plateau and a matched null. Roots came closest in nominal range and failed the only explicit test. Plant D is descriptive, and useful only within a fixed protocol.</p>
+<h2 id="bacteria-match-dla-in-one-regime-and-no-bacterial-front-is-cleanly-kpz">Bacteria match DLA in one regime, and no bacterial front is cleanly KPZ</h2>
+<h3 id="the-matsushita-diagram-is-the-strongest-mechanism-level-fractal-result-in-biology">The Matsushita diagram is the strongest mechanism-level fractal result in biology</h3>
+<p><em>Bacillus subtilis</em> on hard agar with low peptone forms colonies with <strong>D = 1.73 ± 0.02</strong> (<a href="https://www.sciencedirect.com/science/article/abs/pii/037843719090402E">Matsushita &amp; Fujikawa 1990</a>; value from the abstract, culture conditions and fitting method [unverified]). The accepted 2D DLA value is about 1.71 (<a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000</a>, [secondary]; original model <a href="https://doi.org/10.1103/PhysRevLett.47.1400">Witten &amp; Sander 1981</a>).</p>
+<p>The matching number is the weakest part of the evidence. Colonies a few centimetres across, with branches about a millimetre wide, give at most 1–1.5 decades of fit. The stronger evidence is the colonies' response to a control parameter and their Laplacian signatures:</p>
+<ul>
+<li><strong>Five reproducible regions.</strong> Varying nutrient and agar concentration gives DLA-like, Eden-like compact, concentric-ring, dense-branching and homogeneous-disc patterns (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0378437197005116">Matsushita et al. 1998</a>; axis labels [unverified]).</li>
+<li><strong>Screening.</strong> Colonies grow toward nutrient sources, and neighbouring colonies repel each other across a depleted gap (<a href="https://www.tandfonline.com/doi/abs/10.3109/10408419309113526">Matsushita &amp; Fujikawa 1993 review</a>).</li>
+</ul>
+<p>Nutrient concentration is an intervention that moves the pattern as Laplacian growth predicts. This makes region A the one biological fractal that approaches the <em>constraint</em> level, and arguably the causal one: the mechanism, nutrient diffusion, has an independently measurable precondition.</p>
+<p>Other evidence a committee would expect is still missing: modern re-imaging with local slopes, harmonic-measure multifractal spectra of growth probability, and branch-width scaling with diffusion length.</p>
+<h3 id="where-biology-breaks-the-analogy">Where biology breaks the analogy</h3>
+<p>The Ben-Jacob program showed that nutrient diffusion alone cannot produce the tip-splitting, chiral and vortex morphotypes of <em>Paenibacillus</em>. The communicating-walkers model adds four ingredients (<a href="https://www.nature.com/articles/368046a0">Ben-Jacob et al. 1994</a>; <a href="https://www.annualreviews.org/doi/abs/10.1146/annurev.micro.52.1.779">Ben-Jacob, Cohen &amp; Gutnick 1998</a>; model details [unverified]):</p>
+<ul>
+<li>internal energy;</li>
+<li>sporulation;</li>
+<li>a self-produced lubrication layer;</li>
+<li>chemotactic, including chemorepulsive, signalling.</li>
+</ul>
+<p>Each ingredient introduces a length scale that DLA lacks. These colonies are mostly in the dense-branching (DBM) class: fractal-looking at intermediate scales and compact on large ones. They should not be quoted as DLA fractals.</p>
+<p>Continuum models make the same point analytically. Front growth that consumes a diffusing nutrient is Mullins–Sekerka unstable, and nonlinear, density-dependent motility supplies the short-wavelength cutoff that sets branch width. The same mechanism operates in 3D. Colonies of <em>E. coli</em>, <em>Vibrio cholerae</em>, <em>Pseudomonas aeruginosa</em> and <em>K. sucrofermentans</em> embedded in granular hydrogel all develop a "broccoli-like" self-affine surface (<a href="https://www.biorxiv.org/content/10.1101/2022.05.09.491177v1.full">Martínez-Calvo et al. 2022</a>; <a href="https://www.pnas.org/doi/10.1073/pnas.2208019119">PNAS</a>):</p>
+<ul>
+<li>roughness exponent <strong>α ≈ 0.67–0.7</strong>;</li>
+<li>surface-profile dimension 1.2–1.4;</li>
+<li>scaling over about two decades, from single cells (~1 µm) to florets (~100–200 µm);</li>
+<li>a power spectrum with ν ≈ 7/3.</li>
+</ul>
+<p>The authors note that α ≈ 0.7 "notably differs" from the Edwards–Wilkinson and KPZ value of 1/2. The most recent review stresses that colony form depends on physiological state as well as transport physics (<a href="https://www.nature.com/articles/s42254-025-00849-x">Porter et al. 2025</a>).</p>
+<h3 id="roughening-exponents-bacteria-are-not-kpz-mammalian-monolayers-are">Roughening exponents: bacteria are not KPZ, mammalian monolayers are</h3>
+<p>The standard of evidence for KPZ is set by turbulent liquid crystals. There, KPZ was established by α, β <em>and</em> Tracy–Widom height distributions and universal covariances (<a href="https://www.nature.com/articles/srep00034">Takeuchi et al. 2011</a>). Biological claims can be graded against it.</p>
+<p><strong>Bacterial fronts.</strong> Compact fronts give α ≈ 0.78 (<a href="https://www.semanticscholar.org/paper/Self-affine-growth-of-bacterial-colonies-Vicsek-Cserzo/76f8112d35f0c86939882e75774326de76ad27e0">Vicsek et al. 1990</a>; <a href="https://www.researchgate.net/publication/243565190_Self-Affinity_for_the_Growing_Interface_of_Bacterial_Colonies">Wakita et al. 1997</a>; value and range [unverified]). The value comes from static fronts over roughly one decade, with no reliable β. It is incompatible with 1D KPZ's α = 1/2. Theory offers explanations:</p>
+<ul>
+<li>Simulations find up to four sub-phases, one with effective quenched disorder arising from competition for space and nutrient (<a href="https://link.springer.com/article/10.1007/s10955-011-0179-x">Bonachela et al. 2011</a>).</li>
+<li>Nonlocal, resource-dependent Eden growth makes "the KPZ regime … transient" and yields a qKPZ-like transient under scarcity (<a href="https://ar5iv.labs.arxiv.org/html/1805.11061">Santalla &amp; Ferreira 2018</a>).</li>
+</ul>
+<p><strong>Mammalian monolayers.</strong> Vero and HeLa colonies on flat substrates give α ≈ 1/2 and β ≈ 1/3, "in pretty good agreement with the KPZ class." In gel they give α ≈ 0.63 and β ≈ 0.75, near quenched KPZ (<a href="https://link.aps.org/doi/10.1103/PhysRevE.82.031903">Huergo et al. 2010</a>; <a href="https://link.aps.org/doi/10.1103/PhysRevE.84.021917">2011</a>; <a href="https://link.aps.org/doi/10.1103/PhysRevE.90.022706">2014</a>; exponents [secondary] via Santalla &amp; Ferreira).</p>
+<p><strong>Tumours.</strong> Brú's claim of universal molecular-beam-epitaxy exponents for tumours is contested. Agent-based models found the surface dynamics "corresponds to the Kardar-Parisi-Zhang (KPZ) universality class for all parameters and model variations studied" (<a href="https://arxiv.org/abs/physics/0610146v1">Block, Schöll &amp; Drasdo 2007</a>). A published comment disputed Brú's statistics (<a href="https://www.researchgate.net/publication/8011882_Comments_on_the_Article_The_Universal_Dynamics_of_Tumor_Growth_by_A_Bru_et_al">comment</a>, [title only]).</p>
+<p><strong>Sector boundaries.</strong> The one bacterial place where a KPZ exponent appears is the wandering of genetic sector boundaries at expanding fronts. It is super-diffusive, with transverse displacement growing as L^(2/3), and is attributed to front roughness (<a href="https://www.pnas.org/doi/10.1073/pnas.0710150104">Hallatschek et al. 2007</a>; fitted value [unverified]). This evidence is indirect, because any roughening with a similar dynamic exponent would do the same. No bacterial study was found that reports Tracy–Widom statistics or a measured β.</p>
+<p><strong>Biofilms.</strong> Biofilm research has moved from fractal descriptors to single-cell architecture and elastic instabilities (<a href="https://www.nature.com/articles/s41567-018-0356-9">Hartmann et al. 2019</a>; <a href="https://www.nature.com/articles/s41567-023-02221-1">Nijjer et al. 2023</a>). Wrinkling, verticalization and delamination have wavelengths set by film thickness and modulus ratio, so fractal language fits them poorly. Where D is still used, it is a condition-dependent complexity index:</p>
+<ul>
+<li>Relative differential box counting on confocal projections of <em>E. coli</em> biofilms gives <strong>2.488–2.620</strong>. Complexity rises strongly from 0.02% to 0.2% glucose (P = 2.78 × 10⁻¹¹), and the authors note that 3D binary analysis failed to capture the channels at all (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11649193/">Bottura et al. 2024</a>).</li>
+<li>Thresholding choice changes biofilm D (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0043135400003614">Yang et al. 2000</a>, magnitudes [unverified]).</li>
+<li>No inter-laboratory reproducibility study exists.</li>
+</ul>
+<p><strong>Fungal mycelia.</strong> Mycelial D values are commonly quoted between about 1.3 and 1.9 (<a href="https://journals.asm.org/doi/10.1128/jb.172.3.1180-1185.1990">Obert et al. 1990</a>, values [unverified]). Hyphal tips grow by internal transport and self-avoid, so the DLA analogy is weaker than for immotile bacteria.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Class claimed</th>
+<th>Exponents</th>
+<th>Range</th>
+<th>Evidence beyond one exponent</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>B. subtilis</em>, hard agar, low nutrient</td>
+<td>DLA</td>
+<td>D = 1.73 ± 0.02 vs 1.71</td>
+<td>~1–1.5 decades</td>
+<td>Control-parameter diagram, screening, colony repulsion</td>
+<td>Constraint, approaching causal</td>
+</tr>
+<tr>
+<td><em>Paenibacillus</em> T/C/V morphotypes</td>
+<td>DBM, beyond DLA</td>
+<td>No verified D</td>
+<td>—</td>
+<td>Lubrication, chemotaxis, chirality</td>
+<td>Descriptive; mechanism modelled</td>
+</tr>
+<tr>
+<td>Compact bacterial fronts</td>
+<td>"KPZ"</td>
+<td>α ≈ 0.78 [unverified]; no β</td>
+<td>~1 decade</td>
+<td>None</td>
+<td>Descriptive; not KPZ</td>
+</tr>
+<tr>
+<td>3D bacterial colonies</td>
+<td>Mullins–Sekerka roughening</td>
+<td>α ≈ 0.67–0.7; ν ≈ 7/3</td>
+<td>~2 decades</td>
+<td>Four species; model</td>
+<td>Descriptive plus mechanism; not KPZ or EW</td>
+</tr>
+<tr>
+<td>Vero/HeLa monolayers</td>
+<td>KPZ</td>
+<td>α ≈ 1/2, β ≈ 1/3 [secondary]</td>
+<td>—</td>
+<td>Two exponents</td>
+<td>Constraint (class membership)</td>
+</tr>
+<tr>
+<td>Cells in gel</td>
+<td>qKPZ</td>
+<td>α ≈ 0.63, β ≈ 0.75 [secondary]</td>
+<td>—</td>
+<td>Two exponents</td>
+<td>Constraint, tentative</td>
+</tr>
+<tr>
+<td>Tumour contours</td>
+<td>MBE</td>
+<td>α ≈ 1.5 [unverified]</td>
+<td>—</td>
+<td>Contested by models</td>
+<td>Unresolved</td>
+</tr>
+<tr>
+<td>Sector boundaries</td>
+<td>KPZ wandering</td>
+<td>∝ L^(2/3) [fit unverified]</td>
+<td>—</td>
+<td>Genetic readout</td>
+<td>Indirect</td>
+</tr>
+<tr>
+<td>Biofilm grey-scale D</td>
+<td>None</td>
+<td>2.49–2.62</td>
+<td>Not reported</td>
+<td>Condition dependence</td>
+<td>Descriptive index</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="only-bone-texture-reached-the-clinic-and-the-best-biology-came-from-the-heart">Only bone texture reached the clinic, and the best biology came from the heart</h2>
+<p>TBS sets the benchmark for success. It is the slope of the log–log variogram of lumbar DXA grey levels, a Hurst-type roughness index rather than box counting.</p>
+<p>McCloskey et al. pooled <strong>14 prospective cohorts (n = 17,809, mean follow-up 6.7 years)</strong> (<a href="https://portal.research.lu.se/en/publications/a-meta-analysis-of-trabecular-bone-score-in-fracture-risk-predict/">McCloskey et al. 2016</a>). The hazard ratios per SD decrease in TBS were:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Unadjusted HR</th>
+<th>FRAX-adjusted HR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Major osteoporotic fracture</td>
+<td>1.44 (1.35–1.53)</td>
+<td>1.32 (1.24–1.41)</td>
+</tr>
+<tr>
+<td>Hip fracture</td>
+<td>2.25</td>
+<td>2.22</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regulatory clearance, guideline endorsement and the FRAX adjustment are reported but [unverified] in detail.</p>
+<p>The TBS template is: locked acquisition, locked algorithm, multiple prospective cohorts, individual-level meta-analysis with adjustment for the existing risk score, then regulation. No box-counting D has completed it.</p>
+<p>The strongest biological-validity paper is Meyer et al.'s CMR study of trabeculation D (<a href="https://www.nature.com/articles/s41586-020-2635-8">Meyer et al. 2020</a>):</p>
+<ul>
+<li>18,096 UK Biobank participants for discovery and 6,356 for replication;</li>
+<li>edge-detected trabeculae box-counted across nine slices;</li>
+<li><strong>16 loci</strong>;</li>
+<li>biomechanical simulations linking trabecular morphology to cardiac performance;</li>
+<li>Mendelian randomisation supporting a "causal relationship between trabecular morphology and risk of cardiovascular disease," specifically heart failure and dilated cardiomyopathy.</li>
+</ul>
+<p>The direction of effect was not captured and must be checked. This is causal evidence in the epidemiological sense for <em>trabecular geometry</em>. It is not evidence for any generative mechanism behind the D value, and it establishes no diagnostic utility.</p>
+<p>Retinal D has the largest cohorts and the smallest effects.</p>
+<ul>
+<li><strong>Zekavat et al.</strong> segmented <strong>97,895 images from 54,813</strong> UK Biobank participants. Lower D and vessel density associated with mortality, hypertension, heart failure, renal failure, type 2 diabetes and more, and GWAS found <strong>7 loci for D</strong> (<a href="https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.121.057709">Zekavat et al. 2022</a>; hazard ratios not obtained).</li>
+<li><strong>Yusufu et al.</strong> followed <strong>66,415 participants (2,812 deaths)</strong>. Reduced "complexity" measures carried HRs of <strong>0.95–0.96 per SD</strong> after full adjustment (<a href="https://tvst.arvojournals.org/article.aspx?articleid=2793237">Yusufu et al. 2024</a>).</li>
+<li><strong>Direction is not universal.</strong> Both lower and higher D reportedly predicted coronary mortality in the Blue Mountains cohort (<a href="https://pubmed.ncbi.nlm.nih.gov/21138936/">Liew et al. 2011</a>, [unverified] details). Higher D has been reported with early retinopathy in young type 1 diabetes [unverified].</li>
+<li><strong>Ancestry.</strong> Ethnicity-stratified normative ranges now exist (<a href="https://www.sciencedirect.com/science/article/pii/S2666914526001594">Ophthalmology Science 2026</a>, [title only]).</li>
+<li><strong>Meta-analysis.</strong> A 2025 meta-analysis of D and cardiovascular outcomes could not be read, so its pooled estimates are unknown (<a href="https://link.springer.com/article/10.1186/s12886-025-04492-z">BMC Ophthalmology 2025</a>, [title only]).</li>
+</ul>
+<p>Cortical D is sensitive to ageing.</p>
+<ul>
+<li>In 427 adults, D explained <strong>51.7% of age variance, against 33.5% for thickness and 20.6% for gyrification</strong>, over a 1–16 mm window of 1.2 decades (<a href="https://cmadan.com/papers/MadaKens2016NI.pdf">Madan &amp; Kensinger 2016</a>).</li>
+<li>Reductions in Alzheimer's disease and other disorders are reported (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9313853/">Meregalli et al. 2022</a>, [title only]; <a href="https://doi.org/10.1016/j.neuroimage.2010.06.050">King et al. 2010</a>, [unverified]).</li>
+<li>One 2023 study claims D outperformed other MRI features for predicting MCI-to-dementia transition in a small sample (<a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2023.1231513/full">Front Hum Neurosci 2023</a>, [title only]).</li>
+<li>No pooled diagnostic accuracy exists.</li>
+</ul>
+<p>For airways, 3D D fell from <strong>1.56 ± 0.07 in nonsmokers to 1.45 ± 0.07 in GOLD 3–4</strong> across 8,135 COPDGene participants, and airway D predicted respiratory morbidity and mortality (<a href="https://www.jci.org/articles/view/120693">Bodduluri et al. 2018</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6264725/">PMC6264725</a>). The fit ran from one voxel to image size. That violates the Foundations window rule, and the stated gradient should be read as a within-pipeline index.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Structure and measure</th>
+<th>Cohort</th>
+<th>Effect size</th>
+<th>Validation</th>
+<th>Clinical use</th>
+<th>Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lumbar spine TBS (DXA variogram slope)</td>
+<td>14 cohorts, n = 17,809</td>
+<td>MOF HR 1.32/SD FRAX-adjusted; hip 2.22</td>
+<td>Individual-level meta-analysis; prospective</td>
+<td>Yes; regulatory and guideline details [unverified]</td>
+<td>Validated prognostic</td>
+</tr>
+<tr>
+<td>Cardiac trabeculation D (CMR)</td>
+<td>18,096 + 6,356 replication</td>
+<td>16 loci; MR to heart failure and DCM; direction to verify</td>
+<td>Genetic replication; no diagnostic validation</td>
+<td>No; LV noncompaction niche (<a href="https://doi.org/10.1186/1532-429X-15-36">Captur et al. 2013</a>, [unverified]); MESA norms in 2,547 (<a href="https://doi.org/10.1148/radiol.2015142948">Captur et al. 2015</a>, [unverified])</td>
+<td>Causal (epidemiological) for geometry</td>
+</tr>
+<tr>
+<td>Retinal vessel D (fundus, deep learning)</td>
+<td>54,813; 66,415</td>
+<td>HR ≈0.95–0.96/SD (complexity); pooled ΔD 0.005–0.03 over 28 studies (n = 9,514)</td>
+<td>Large cohorts; software non-interchangeable; no incremental-value test</td>
+<td>No</td>
+<td>Descriptive association</td>
+</tr>
+<tr>
+<td>Airway tree D (CT, 3D)</td>
+<td>8,135</td>
+<td>1.56 → 1.45 across GOLD stages; predicts morbidity and mortality</td>
+<td>Single cohort; external validation not verified</td>
+<td>No</td>
+<td>Descriptive, within-pipeline</td>
+</tr>
+<tr>
+<td>Airway stress parameters (Mederacke)</td>
+<td>796 COPD + 42 controls (preprint)</td>
+<td>Elevated in COPD</td>
+<td>Single study</td>
+<td>No</td>
+<td>Mechanistic, early</td>
+</tr>
+<tr>
+<td>Cortical ribbon D (MRI)</td>
+<td>427; 159</td>
+<td>51.7% of age variance; r = −0.83 with age</td>
+<td>ICC 0.77–0.94; no pooled AUC</td>
+<td>No</td>
+<td>Descriptive</td>
+</tr>
+<tr>
+<td>Emphysema low-attenuation cluster exponent (CT)</td>
+<td>Tens [unverified]</td>
+<td>Lower exponent in COPD at similar LAA% (<a href="https://doi.org/10.1073/pnas.96.16.8829">Mishima et al. 1999</a>, [unverified])</td>
+<td>Replication not verified</td>
+<td>No</td>
+<td>Descriptive</td>
+</tr>
+<tr>
+<td>Tumour vessel D (intravital microscopy)</td>
+<td>Animal models, n not reported</td>
+<td>1.89 ± 0.04 vs 1.70 ± 0.03 normal [secondary]</td>
+<td>None in humans</td>
+<td>No</td>
+<td>Constraint-style two-exponent match</td>
+</tr>
+<tr>
+<td>Oral epithelial–connective interface D (histology)</td>
+<td>Not reported</td>
+<td>1.07 normal → 1.41 carcinoma [secondary]</td>
+<td>None found</td>
+<td>No</td>
+<td>Descriptive</td>
+</tr>
+<tr>
+<td>Mammographic mass contour D</td>
+<td>~100 contours, AUC ≈ 0.8 [unverified] (<a href="https://doi.org/10.1007/s10278-006-0860-9">Rangayyan &amp; Nguyen 2007</a>)</td>
+<td>Benign vs malignant</td>
+<td>Single set; manual contours</td>
+<td>No</td>
+<td>Descriptive; re-encodes spiculation</td>
+</tr>
+<tr>
+<td>Radiographic trabecular texture (Hurst)</td>
+<td>Case–control, few hundred [unverified] (<a href="https://doi.org/10.1359/jbmr.2001.16.4.697">Benhamou et al. 2001</a>)</td>
+<td>Independent of BMD</td>
+<td>Case–control</td>
+<td>No</td>
+<td>Descriptive</td>
+</tr>
+<tr>
+<td>Placental chorionic arteries</td>
+<td>51 placentas</td>
+<td>1.47 normal term; differs in preterm</td>
+<td>None</td>
+<td>No</td>
+<td>Descriptive (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0143400418302145">Shah et al. 2018</a>)</td>
+</tr>
+<tr>
+<td>Spinal cord injury (micro-CT, preclinical)</td>
+<td>Not reported</td>
+<td>≈0.03 against SD 0.15</td>
+<td>Threshold sweep</td>
+<td>No</td>
+<td>Descriptive (<a href="https://www.mdpi.com/2410-3896/3/4/48">Maugeri 2018</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Across domains, three patterns recur:</p>
+<ul>
+<li>consistent direction in large cohorts only for retina, cortex and heart, with small per-SD effects where effects are quantified;</li>
+<li>strong dependence on acquisition and processing;</li>
+<li>almost no testing of incremental value over simpler metrics such as vessel density, cortical thickness, LAA% or BMD.</li>
+</ul>
+<p>Outside the biobanks, the typical fractal biomarker paper is a single-centre retrospective study with n below 200. That profile predicts inflated accuracy. No fractal-specific publication-bias analysis was found.</p>
+<h2 id="tissues-cluster-by-embedding-and-representation-not-by-function">Tissues cluster by embedding and representation, not by function</h2>
+<p>The consolidated table gathers every D value in the notes with its method context. "Status" records verification: V means verified from the primary source's abstract or full text.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>D</th>
+<th>Embedding and estimator</th>
+<th>Modality and resolution</th>
+<th>Scaling range</th>
+<th>n</th>
+<th>Status and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>B. subtilis</em> colony, DLA regime</td>
+<td>1.73 ± 0.02</td>
+<td>2D; method n.r.</td>
+<td>Agar plate</td>
+<td>n.r. (≤1.5 decades inferred)</td>
+<td>n.r.</td>
+<td>V abstract; <a href="https://www.sciencedirect.com/science/article/abs/pii/037843719090402E">Matsushita &amp; Fujikawa 1990</a></td>
+</tr>
+<tr>
+<td>Retinal vessels, whole tree</td>
+<td>≈1.7</td>
+<td>2D; two unnamed methods</td>
+<td>Red-free fundus</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>V abstract; <a href="https://www.sciencedirect.com/science/article/abs/pii/0167278989901784">Family et al. 1989</a></td>
+</tr>
+<tr>
+<td>Retinal arteries / veins</td>
+<td>1.63 ± 0.05 / 1.71</td>
+<td>2D</td>
+<td>Fluorescein angiograms</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>V abstract; <a href="https://www.nature.com/articles/eye199033">Mainster 1990</a></td>
+</tr>
+<tr>
+<td>Retinal vessels, multifractal D₀</td>
+<td>1.54–1.60 normal; 1.43–1.57 pathological</td>
+<td>2D generalised box counting</td>
+<td>700×605 px</td>
+<td>~10–600 px (≈1.8 decades)</td>
+<td>20</td>
+<td>V preprint; <a href="https://ar5iv.labs.arxiv.org/html/physics/0410076">Stošić &amp; Stošić 2006</a></td>
+</tr>
+<tr>
+<td>Retinal vessels, modern fundus baseline</td>
+<td>1.454 mean</td>
+<td>2D box counting</td>
+<td>Colour fundus</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>V; <a href="https://pubmed.ncbi.nlm.nih.gov/20554610/">Wainwright 2010</a></td>
+</tr>
+<tr>
+<td>Retinal controls, 28 studies</td>
+<td>1.40–1.81 across studies</td>
+<td>2D; box counting in 25 of 28</td>
+<td>Fundus, OCTA, FFA</td>
+<td>Mixed</td>
+<td>9,514</td>
+<td>V preprint; <a href="https://arxiv.org/pdf/2101.08815">Yu &amp; Lakshminarayanan 2021</a></td>
+</tr>
+<tr>
+<td>Placental chorionic arteries</td>
+<td>1.47 (normal term)</td>
+<td>2D manual tracing</td>
+<td>Photographs</td>
+<td>n.r.</td>
+<td>51</td>
+<td>V abstract; <a href="https://www.sciencedirect.com/science/article/abs/pii/S0143400418302145">Shah et al. 2018</a></td>
+</tr>
+<tr>
+<td>Normal arteries and veins</td>
+<td>1.70 ± 0.03</td>
+<td>2D box counting</td>
+<td>Intravital microscopy</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>Secondary; <a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000</a></td>
+</tr>
+<tr>
+<td>Normal capillary beds</td>
+<td>≈2</td>
+<td>2D box counting</td>
+<td>Intravital</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>Secondary; same</td>
+</tr>
+<tr>
+<td>Tumour vasculature</td>
+<td>1.89 ± 0.04 (minimum path 1.10)</td>
+<td>2D box counting</td>
+<td>Intravital, mouse models</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>Secondary; same; <a href="https://onlinelibrary.wiley.com/doi/10.3109/10739689709146803">Gazit et al. 1997</a></td>
+</tr>
+<tr>
+<td>Oral epithelial–connective interface</td>
+<td>1.07 → 1.16 → 1.41 (normal, dysplasia, carcinoma)</td>
+<td>2D contour</td>
+<td>Histology</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>Secondary; same</td>
+</tr>
+<tr>
+<td>Human airway tree</td>
+<td>1.56 ± 0.07 → 1.45 ± 0.07</td>
+<td>3D box counting, ~6 generations</td>
+<td>Inspiratory MDCT</td>
+<td>1 voxel to image size</td>
+<td>8,135</td>
+<td>V; <a href="https://www.jci.org/articles/view/120693">Bodduluri 2018</a></td>
+</tr>
+<tr>
+<td>Mouse airway tree, 4 strains</td>
+<td>1.54–1.67</td>
+<td>3D box counting on skeletons</td>
+<td>Micro-CT, 9.4 µm voxels</td>
+<td>32–2,048 voxels (1.8 decades); r² 0.994–0.995</td>
+<td>n.r.</td>
+<td>V; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052590/">Glenny 2020</a></td>
+</tr>
+<tr>
+<td>Zebrafish sensory arbors</td>
+<td>1.55 ± 0.04</td>
+<td>2D projection</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>V; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8613190/">Uçar 2021</a></td>
+</tr>
+<tr>
+<td>Rat CA1 pyramidal (basal / apical)</td>
+<td>Median 1.41 / 1.42</td>
+<td>3D box counting</td>
+<td>Confocal reconstructions</td>
+<td>n.r.</td>
+<td>105 / 113 arbors, 33 rats</td>
+<td>V; <a href="https://www.nature.com/articles/s41598-021-81421-2">Smith et al. 2021</a></td>
+</tr>
+<tr>
+<td>Rat CA1 arbor / single branch</td>
+<td>≈1.4 / ≈1.03</td>
+<td>3D box counting</td>
+<td>Confocal, Neurolucida</td>
+<td>4–40 µm (1 decade)</td>
+<td>n.r.</td>
+<td>V; <a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland 2023</a></td>
+</tr>
+<tr>
+<td>Human Purkinje cells</td>
+<td>≈1.8</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>Secondary; <a href="https://www.nature.com/articles/s41598-021-81421-2">Smith 2021</a></td>
+</tr>
+<tr>
+<td>Retinal ganglion cells</td>
+<td>≈1.68</td>
+<td>2D mass–radius</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>[Unverified], contested; <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.64.95">Caserta 1990</a>; <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.65.3064">comment</a></td>
+</tr>
+<tr>
+<td>Ramified microglia</td>
+<td>1.40–1.50 (peak ≈1.42)</td>
+<td>2D box counting (FracLac)</td>
+<td>Light and fluorescence</td>
+<td>n.r.</td>
+<td>Review</td>
+<td>V; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3558688/">Karperien 2013</a></td>
+</tr>
+<tr>
+<td>Cerebral cortex, volumetric</td>
+<td>2.80 ± 0.05</td>
+<td>3D FFT</td>
+<td>MRI</td>
+<td>Down to ~3 mm</td>
+<td>6</td>
+<td>V; <a href="https://pages.stat.wisc.edu/~mchung/teaching/MIA/reading/fractal.kiselev.NI.2003.pdf">Kiselev 2003</a></td>
+</tr>
+<tr>
+<td>Cerebral cortex, surface methods</td>
+<td>2.2–2.6</td>
+<td>3D areametric</td>
+<td>MRI</td>
+<td>n.r.</td>
+<td>Various</td>
+<td>Secondary; same</td>
+</tr>
+<tr>
+<td>Cortical ribbon</td>
+<td>Absolute n.r.</td>
+<td>3D dilation and box counting</td>
+<td>T1 MRI</td>
+<td>1–16 mm (1.2 decades)</td>
+<td>427</td>
+<td>V (correlations only); <a href="https://cmadan.com/papers/MadaKens2016NI.pdf">Madan 2016</a></td>
+</tr>
+<tr>
+<td>Spinal cord (uninjured / injured)</td>
+<td>1.79 ± 0.15 / ≈1.82</td>
+<td>Box counting at Otsu threshold</td>
+<td>Phase-contrast micro-CT</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>V; <a href="https://www.mdpi.com/2410-3896/3/4/48">Maugeri 2018</a></td>
+</tr>
+<tr>
+<td>Cauliflower / broccoli cross-sections</td>
+<td>1.88 ± 0.02 / 1.78 ± 0.02</td>
+<td>2D box counting</td>
+<td>~100 µm/px photographs</td>
+<td>100–1,600 µm (1.2 decades)</td>
+<td>n.r.</td>
+<td>V; <a href="https://ar5iv.arxiv.org/html/cond-mat/0409763">Kim 0409763</a>; <a href="https://arxiv.org/abs/cond-mat/0411597v1">Kim 0411597</a></td>
+</tr>
+<tr>
+<td>Cauliflower / broccoli "bulk"</td>
+<td>≈2.8 / ≈2.7</td>
+<td>Extrapolated as 1.5 × section D</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>V as extrapolation only; same</td>
+</tr>
+<tr>
+<td>Crop root systems</td>
+<td>1.48–1.58</td>
+<td>2D box counting</td>
+<td>n.r.</td>
+<td>0.28–21 mm (1.9 decades)</td>
+<td>7 species</td>
+<td>V; <a href="https://academic.oup.com/aob/article-abstract/64/5/499/142805">Tatsumi 1989</a></td>
+</tr>
+<tr>
+<td>Shrub coarse roots</td>
+<td>1.269 (species 1.21–1.33)</td>
+<td>3D digitised, optimised grid</td>
+<td>Digitiser, roots &gt;2 mm</td>
+<td>Not self-similar</td>
+<td>36 plants, 6 species</td>
+<td>V; <a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.00149/full">Bouda 2016</a></td>
+</tr>
+<tr>
+<td>Tree crowns (beech / ash / maple)</td>
+<td>1.66 / 1.52 / 1.65</td>
+<td>3D point-cloud D_b</td>
+<td>Terrestrial laser scanning</td>
+<td>Box to 1–10 cm cutoff</td>
+<td>46 / 25 / 5</td>
+<td>V; <a href="https://ncbi.nlm.nih.gov/pmc/articles/PMC6662337">Seidel 2019</a></td>
+</tr>
+<tr>
+<td>Tree crowns, mass–volume</td>
+<td>&gt;2 (10 species)</td>
+<td>Foliage mass vs volume</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>10 species</td>
+<td>V; <a href="https://academic.oup.com/forestscience/article/37/5/1253/4642064">Zeide &amp; Pfeifer 1991</a></td>
+</tr>
+<tr>
+<td>3D bacterial colony surface</td>
+<td>Profile d_f 1.2–1.4 (α ≈ 0.67–0.7)</td>
+<td>Self-affine profile</td>
+<td>Colonies in 3D granular hydrogel</td>
+<td>~1–200 µm (~2 decades)</td>
+<td>4 species</td>
+<td>V; <a href="https://www.biorxiv.org/content/10.1101/2022.05.09.491177v1.full">Martínez-Calvo 2022</a></td>
+</tr>
+<tr>
+<td><em>E. coli</em> biofilm, grey scale</td>
+<td>2.488–2.620</td>
+<td>2D relative differential box counting</td>
+<td>Confocal maximum projection</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td>V; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11649193/">Bottura 2024</a></td>
+</tr>
+<tr>
+<td>Chromatin (Hi-C)</td>
+<td>P(s) ∝ s^(−1.08), read as compact D = 3</td>
+<td>Contact exponent</td>
+<td>Hi-C, 1 Mb bins</td>
+<td>0.5–7 Mb (~1.1 decades)</td>
+<td>2 cell lines</td>
+<td>V; <a href="https://courses.cs.duke.edu/spring13/compsci662/pdf/lieberman-aiden.2009.pdf">Lieberman-Aiden 2009</a></td>
+</tr>
+<tr>
+<td>Mitochondrial and ER membranes</td>
+<td>Values [unverified]</td>
+<td>Stereology vs magnification</td>
+<td>TEM</td>
+<td>n.r.</td>
+<td>n.r.</td>
+<td><a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1365-2818.1981.tb01198.x">Paumgartner et al. 1981</a></td>
+</tr>
+<tr>
+<td>Protein surfaces</td>
+<td>≈2.4 [unverified]</td>
+<td>Surface area vs probe radius</td>
+<td>X-ray structures</td>
+<td>Å-scale</td>
+<td>Small</td>
+<td><a href="https://www.science.org/doi/10.1126/science.4071040">Lewis &amp; Rees 1985</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>No verified D values were found for the kidney ureteric tree, mammary ducts, coronary or cerebral vasculature, trabecular bone micro-CT, leaf venation, fungal mycelia or coral.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Physical benchmark</th>
+<th>Value</th>
+<th>Status and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2D DLA</td>
+<td>≈1.71; minimum-path dimension 1.00</td>
+<td>Secondary; <a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000</a>; <a href="https://doi.org/10.1103/PhysRevLett.47.1400">Witten &amp; Sander 1981</a></td>
+</tr>
+<tr>
+<td>2D invasion percolation</td>
+<td>1.89; minimum-path dimension 1.13</td>
+<td>Secondary; <a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000</a></td>
+</tr>
+<tr>
+<td>2D percolation cluster at p_c</td>
+<td>91/48 ≈ 1.896 (exact)</td>
+<td>Standard theory, not fetched</td>
+</tr>
+<tr>
+<td>2D self-avoiding walk</td>
+<td>4/3 (exact)</td>
+<td>Standard theory, not fetched</td>
+</tr>
+<tr>
+<td>Eden cluster</td>
+<td>Compact (D = d); only the interface is rough</td>
+<td>Textbook (<a href="https://doi.org/10.1017/CBO9780511599798">Barabási &amp; Stanley 1995</a>, [unverified])</td>
+</tr>
+<tr>
+<td>1D KPZ / EW / qKPZ / linear MBE</td>
+<td>α = 1/2, β = 1/3 / α = 1/2, β = 1/4 / α ≈ β ≈ 0.63 / α = 3/2, β = 3/8</td>
+<td>Textbook, same</td>
+</tr>
+<tr>
+<td>Fractal globule</td>
+<td>Compact D = 3; P(s) ∝ s^(−1) (equilibrium globule s^(−3/2))</td>
+<td>V; <a href="https://courses.cs.duke.edu/spring13/compsci662/pdf/lieberman-aiden.2009.pdf">Lieberman-Aiden 2009</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Three-dimensional DLA and percolation values (commonly quoted around 2.5) were not sourced.</p>
+<h3 id="what-the-clustering-means">What the clustering means</h3>
+<p>The values do cluster, but into bands set by geometry rather than around a constant. Two-dimensional trees give 1.4–1.9. Three-dimensional trees measured in 3D still give <strong>1.4–1.7</strong> (airways, CA1 neurons), because a sparse tree resolved over a few generations does not fill its embedding space. Three-dimensional surfaces give 2.2–2.8.</p>
+<p>The "≈1.7 cluster" of 2D vascular and neuronal trees looks tight only in early physics-oriented papers:</p>
+<ul>
+<li>Retinal D near 1.7 was read in 1989–1990 as agreement with DLA (<a href="https://www.sciencedirect.com/science/article/abs/pii/0167278989901784">Family et al. 1989</a>; <a href="https://www.nature.com/articles/eye199033">Mainster 1990</a>).</li>
+<li>Multifractal work then found every generalised dimension "significantly lower than the DLA fractal dimension" (<a href="https://ar5iv.labs.arxiv.org/html/physics/0410076">Stošić &amp; Stošić 2006</a>).</li>
+<li>Control means across clinical pipelines span 1.40–1.81 (<a href="https://arxiv.org/pdf/2101.08815">Yu &amp; Lakshminarayanan 2021</a>).</li>
+</ul>
+<p>That 0.4 spread is as wide as the gap between the self-avoiding walk and percolation. (Part 1A quoted a DLA comparator of 1.68 alongside Mainster. The difference from 1.71 is below retinal pipeline noise either way.)</p>
+<p>The best-supported explanation is estimator and density artifact, with space-filling as a secondary constraint:</p>
+<ul>
+<li>Finite branching trees yield intermediate box-counting slopes whatever their growth rule, because the estimate tracks branch spacing and density (<a href="https://www.mdpi.com/2227-7390/10/5/839">Cheeseman &amp; Vrscay 2022</a>).</li>
+<li>Random arrangements mimic one to two decades of scaling (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996</a>).</li>
+<li>Most reported scaling windows are centred on about 1.3 decades (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998</a>).</li>
+<li>Panico and Sterling's "Retinal neurons and vessels are not fractal but space-filling" makes the anatomical version of the argument (<a href="https://onlinelibrary.wiley.com/doi/10.1002/cne.903610311">Panico &amp; Sterling 1995</a>; content [unverified]).</li>
+</ul>
+<p>The strongest functional reading is Smith et al.'s: neuronal D near 1.4 reflects a trade-off between connection density and building cost, well short of space filling (<a href="https://www.nature.com/articles/s41598-021-81421-2">Smith et al. 2021</a>). That is a constraint-level hypothesis, but it has not been tested against a null of trees with matched length and territory.</p>
+<p>Functional claims tied to a specific D value are weak ("1.7 means DLA-optimal angiogenesis"). Claims tied to a within-pipeline trend are better supported (D falls with age, with GOLD stage, or with trabecular change). The two cases where a mechanism was supported beyond a matching number both used a second signature:</p>
+<ul>
+<li><strong>Bacterial colonies:</strong> Laplacian screening and control-parameter response.</li>
+<li><strong>Tumour vessels:</strong> a two-exponent match of D and minimum-path dimension to invasion percolation (<a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000</a>).</li>
+</ul>
+<p>There is no biologically meaningful universal D. The direct test has never been run: biological trees, DLA clusters and matched null trees passed through one identical imaging-to-D pipeline.</p>
+<h2 id="where-the-notes-conflict-and-which-citations-were-wrong">Where the notes conflict and which citations were wrong</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>What the notes say</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cauliflower D ≈ 2.8 attribution</td>
+<td>Commonly credited to Grey &amp; Kjems 1989</td>
+<td>Grey &amp; Kjems only suggested cauliflower might exceed broccoli (<a href="https://orbit.dtu.dk/en/publications/aggregates-broccoli-and-cauliflower">DTU</a>). The 2.8 is Kim's 2004 extrapolation (1.5 × 1.88) from a 1.2-decade 2D fit (<a href="https://ar5iv.arxiv.org/html/cond-mat/0409763">Kim</a>).</td>
+</tr>
+<tr>
+<td>Kim broccoli and cauliflower bulk values</td>
+<td>Plant note, from memory: 2.66 / 2.88. Cross-tissue note, read from source: ≈2.7 / ≈2.8</td>
+<td>The read values win. The remembered pair looks like a mix of two rules: 1.5 × 1.78 = 2.67 and 1.88 + 1 = 2.88. Kim has two arXiv papers (cond-mat/0409763 and cond-mat/0411597); cite the one used.</td>
+</tr>
+<tr>
+<td>Santalla &amp; Ferreira article number</td>
+<td>Brief: 012417</td>
+<td>The arXiv record gives <strong>Phys Rev E 98:012407</strong> (<a href="https://ar5iv.labs.arxiv.org/html/1805.11061">arXiv 1805.11061</a>).</td>
+</tr>
+<tr>
+<td>Mouse airway generations</td>
+<td>Folklore "~13"; embryonic 13–17 (<a href="https://arxiv.org/pdf/2103.00258">Lang 2021</a>); adult 25–26 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7052590/">Glenny</a>); 23–26 (<a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1.full.pdf">Mederacke</a>)</td>
+<td>Counting convention (longest path in a monopodial tree vs mean path or Horsfield order) plus developmental stage. State the convention. The E16.5 end of branching versus the adult 25–26 remains unexplained.</td>
+</tr>
+<tr>
+<td>Retinal meta-analysis DR effect</td>
+<td>"−0.00267 [−0.0439, −0.0095]"</td>
+<td>The point estimate lies outside its own CI. It is almost certainly −0.0267 (<a href="https://arxiv.org/pdf/2101.08815">Yu &amp; Lakshminarayanan</a>); check the published version (believed to be Appl Sci 2021, 11:2376 [unverified]).</td>
+</tr>
+<tr>
+<td>Mederacke cohorts</td>
+<td>Preprint: 796 COPD scans + 42 controls; ETH release: &gt;500 patients, &gt;40 healthy; Part 1A: 34 embryonic lungs, 4 strains</td>
+<td>Scans are not patients. Check the final <em>Cell Systems</em> text.</td>
+</tr>
+<tr>
+<td>Huang 2016 1.11% figure</td>
+<td>Cross-tissue note calls it camera-to-camera</td>
+<td>The image note, which read the paper closely, gives 1.11% as same-camera repeat variation and 2.31% as cross-camera. The image note wins.</td>
+</tr>
+<tr>
+<td>Glenny 2020 status</td>
+<td>Cross-tissue note: unverified (HTTP 403). Morphogenesis note: verified via PMC</td>
+<td>Verified: D 1.54–1.67, 1.8 decades, 25–26 generations.</td>
+</tr>
+<tr>
+<td>Wainwright, Huang, Madan &amp; Kensinger, Marzi</td>
+<td>Biomarker note tags them unverified</td>
+<td>The image and cross-tissue notes verified them. Their numbers are used here.</td>
+</tr>
+<tr>
+<td>Airway D "2.7–2.9 in 3D" (Part 1A, unsourced)</td>
+<td>Primary 3D values now retrieved: 1.45–1.56 (human), 1.54–1.67 (mouse)</td>
+<td>Drop the 2.7–2.9 figure for tree skeletons.</td>
+</tr>
+<tr>
+<td>Image-methods protocol length</td>
+<td>Described as "twelve steps"; fourteen listed</td>
+<td>Merged into the fifteen steps above.</td>
+</tr>
+<tr>
+<td>Grid origins</td>
+<td>Image note: 10–12 offsets (FracLac practice). Foundations: ≥20</td>
+<td>Use ≥20; it costs little computationally.</td>
+</tr>
+<tr>
+<td>Bodduluri identity</td>
+<td>Cross-tissue cites JCI 128:5374; morphogenesis cites PMC6264725 by title</td>
+<td>Almost certainly the same paper; confirm.</td>
+</tr>
+<tr>
+<td>Huang et al. 2016 MCC 61% (line 82)</td>
+<td>Report: "thresholds on either side of the optimum (Matthews correlation coefficient, MCC, 61%)", which reads as the optimum's MCC</td>
+<td><strong>Corrected 5 Dec 2026:</strong> MCC 61% belongs to the off-optimum thresholds (t = 0.15 and 0.34); the optimum is t = 0.21, MCC 78% (notes, image_measurement_methods.md:59, tagged [V]; the same sentence of this report gives the optimum as 78%). Primary not reopened on 5 Dec 2026 (Hindawi and Wiley returned 403)</td>
+</tr>
+<tr>
+<td>Mederacke et al. 2026 status (lines 291, 348, 569)</td>
+<td>Labelled "bioRxiv" / "(preprint)"</td>
+<td><strong>Corrected 5 Dec 2026:</strong> published, <em>Cell Systems</em> 17(8):101704 (August 2026), doi:10.1016/j.cels.2026.101704 (the bioRxiv record's published DOI, and Crossref, both read 5 Dec 2026). Cohort sizes in the final text still unchecked (cell.com 403); the ETH news release (12 Aug 2026) says "over 500 COPD patients" and "more than 40 healthy individuals"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-gaps-that-could-become-dissertation-chapters">Open gaps that could become dissertation chapters</h2>
+<p>The table lists gaps where the notes found no published work and where a single student with imaging access could produce a first result. They are ordered by proximity to a measurement dissertation.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Evidence it is open</th>
+<th>Feasible design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No same-pipeline comparison of biological trees, DLA clusters and null trees</td>
+<td>No paper found; Cheeseman &amp; Vrscay use synthetic trees only (<a href="https://www.mdpi.com/2227-7390/10/5/839">2022</a>)</td>
+<td>Render DLA, invasion percolation, BARW trees, minimum spanning trees and matched null trees at your microscope's voxel size, PSF and noise. Pass them and the real tissue through one segmentation and D pipeline. Test biology against its null distribution, reporting D, minimum-path dimension and Δα.</td>
+</tr>
+<tr>
+<td>No test–retest ICC for D in confocal, IHC or micro-CT</td>
+<td>Only MRI cortex ICCs exist (<a href="https://cmadan.com/papers/MadaKens2017BI.pdf">Madan &amp; Kensinger 2017</a>)</td>
+<td>Re-image, re-section and re-stain subsets. Estimate ICC(2,1), SEM and MDC, and decompose variance across animal, section, image, segmentation and threshold.</td>
+</tr>
+<tr>
+<td>No study of how U-Net segmentation shifts D</td>
+<td>Searches found only D used as a network feature</td>
+<td>Compare U-Net, classical threshold and multiple annotators on the same images, plus synthetic trees with known D. Map ΔD against Dice, terminal-branch recall and probability threshold.</td>
+</tr>
+<tr>
+<td>No dD/dt threshold-sensitivity data for confocal or IHC</td>
+<td>Retina and micro-CT only (<a href="https://www.mdpi.com/2410-3896/3/4/48">Maugeri 2018</a>)</td>
+<td>Threshold sweeps across stains and objectives; publish D(t) curves as a reference dataset.</td>
+</tr>
+<tr>
+<td>No cross-modality D for one specimen</td>
+<td>Only fundus and SLO comparisons exist</td>
+<td>Image one cleared specimen with widefield, confocal, two-photon and light-sheet; quantify ΔD and its dependence on PSF.</td>
+</tr>
+<tr>
+<td>No section-thickness or staining-batch ΔD</td>
+<td>Not found</td>
+<td>Serial sections at 5–50 µm; batch-matched Iba1 or lectin staining.</td>
+</tr>
+<tr>
+<td>No shared benchmark suite for biological D</td>
+<td>Not found</td>
+<td>Publish simulated neurons, vessels and airways at standard resolutions, with known D, lacunarity and f(α).</td>
+</tr>
+<tr>
+<td>No local-slope profiles for crowns or 3D root CT</td>
+<td>Not found (<a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.00149/full">Bouda 2016</a> is the only plant local-slope test)</td>
+<td>Re-analyse open TLS data (<a href="https://datadryad.org/dataset/doi:10.5061/dryad.b1r6km8">Seidel Dryad</a>) with local slopes and decimation nulls.</td>
+</tr>
+<tr>
+<td>No D measured on embryonic organs, and no measured crossover generation</td>
+<td>Developmental papers report tips, angles and lengths only</td>
+<td>Light-sheet time series of lung, kidney or salivary explants. Track D, local-slope plateau and generation-resolved homothety together, under pressure or FGF perturbation.</td>
+</tr>
+<tr>
+<td>No experiment asks which process sets D itself</td>
+<td>Stated gap in the morphogenesis note</td>
+<td>Perturb the Turing kinetics, the annihilation radius (explant density) or flow independently, and see which one moves D or its window.</td>
+</tr>
+<tr>
+<td>Bacterial DLA colonies never re-measured with modern imaging, local slopes or harmonic-measure spectra; no Tracy–Widom or β for bacterial fronts</td>
+<td>None found for 2020–2026</td>
+<td>Time-lapse imaging of region-A colonies across a nutrient series: D(C_n) crossover, growth-probability f(α), front height distributions.</td>
+</tr>
+<tr>
+<td>No inter-lab reproducibility for biofilm D</td>
+<td>Only single-lab thresholding studies</td>
+<td>Ring trial sharing confocal stacks across laboratories.</td>
+</tr>
+<tr>
+<td>No incremental-value test (ΔC, NRI) for any D biomarker except TBS; no D-specific publication-bias analysis</td>
+<td>Stated gap</td>
+<td>Re-analysis of open biobank data: D against vessel density, calibre and risk scores.</td>
+</tr>
+<tr>
+<td>No multi-species generation counts for kidney or vasculature</td>
+<td>Stated gap</td>
+<td>Micro-CT of homologous trees across species, testing WBE's "add generations" against "scale branches" (links to Part 1A's crossover design).</td>
+</tr>
+<tr>
+<td>No reporting standard for fractal image analysis</td>
+<td>Not found</td>
+<td>Formalise the fifteen-step table as a Delphi-style guideline.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three rows fit together as one coherent thesis chapter: a calibrated, reliability-tested pipeline with a published null and benchmark set. Every later biological chapter could then cite its own measurement-error model.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The research inverts the usual order of a fractal-biology dissertation. The field's bottleneck is no longer finding structures with non-integer D. It is knowing what a measured D is worth. Quantified acquisition and segmentation noise now exceeds most published biological effects. The few results that survive scrutiny share one feature: they pair D with a second signature or a manipulation. Examples are nutrient-controlled colony transitions, two-exponent percolation matches, shear-stress homeostasis re-established after pneumonectomy, and genetic replication with Mendelian randomisation. A committee will accept a descriptive D inside a calibrated pipeline. It will accept a constraint or causal reading only when some other measurable quantity moves with it.</p>
+<p>The developmental and plant results also change what "fractal" should mean for living tissue. Branching organs, curds and crowns are finite recursions whose depth is set by termination rules, organ size and intrinsic patterning lengths. They yield one to two decades of scaling. For such objects the informative quantities are:</p>
+<ul>
+<li>the recursion parameters;</li>
+<li>the cutoffs;</li>
+<li>the generation at which scaling breaks;</li>
+<li>how each of these responds to perturbation.</li>
+</ul>
+<p>These are measurable with current light-sheet and micro-CT pipelines, are largely unmeasured, and connect directly to the transport-network questions of Part 1A. A measurer who reports them, alongside a D that has passed the fifteen-step protocol, is working at the frontier rather than repeating a 1990 analogy.</p>
+<h2 id="verify-before-citing">Verify before citing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Number or claim</th>
+<th>Source as given</th>
+<th>Why it matters</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>B. subtilis</em> D = 1.73 ± 0.02: conditions, estimator, range, error type</td>
+<td>Matsushita &amp; Fujikawa 1990, Physica A 168</td>
+<td>Flagship DLA match</td>
+<td>Value from abstract; details unverified</td>
+</tr>
+<tr>
+<td>Region A–E diagram axes and lettering</td>
+<td>Matsushita et al. 1998; Ohgiwari 1992</td>
+<td>Control-parameter evidence</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Bacterial front α ≈ 0.78 ± 0.07, ~1 decade</td>
+<td>Vicsek 1990; Wakita 1997</td>
+<td>"Not KPZ" claim</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Sector-boundary wandering fit (~0.65 vs 2/3)</td>
+<td>Hallatschek 2007 PNAS</td>
+<td>Indirect KPZ evidence</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Huergo exponents (α ≈ 1/2, β ≈ 1/3; gel 0.63 / 0.75)</td>
+<td>PRE 2010–2014 via Santalla &amp; Ferreira</td>
+<td>Best biological KPZ</td>
+<td>Secondary</td>
+</tr>
+<tr>
+<td>Brú MBE exponents (α ≈ 1.5, β ≈ 0.375, z ≈ 4)</td>
+<td>PRL 1998; Biophys J 2003</td>
+<td>Contested tumour class</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Tumour vessels 1.89 ± 0.04 vs normal 1.70 ± 0.03; minimum-path dimensions</td>
+<td>Gazit 1995 PRL; Baish &amp; Jain 2000</td>
+<td>Two-exponent percolation match</td>
+<td>Secondary</td>
+</tr>
+<tr>
+<td>Oral mucosa border D 1.07–1.41</td>
+<td>Baish &amp; Jain, original believed to be Landini</td>
+<td>Histology grade trend</td>
+<td>Secondary; original attribution unverified</td>
+</tr>
+<tr>
+<td>Broccoli / cauliflower bulk 2.66 / 2.88 (memory) vs ≈2.7 / ≈2.8 (read)</td>
+<td>Kim arXiv 0411597</td>
+<td>Vegetable D folklore</td>
+<td>Use the read values, labelled as extrapolation</td>
+</tr>
+<tr>
+<td>"5–7 orders" in cauliflower or Romanesco; Fibonacci spiral counts</td>
+<td>Popular sources</td>
+<td>Recursion depth</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Seidel 2018 lower cutoff (10 cm) and number of scales</td>
+<td>Ecol Evol 8:128</td>
+<td>Crown D_b window</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Mederacke cohorts (796 + 42 vs &gt;500 + &gt;40; 34 embryonic lungs)</td>
+<td>Cell Systems 2026; ETH release; preprint</td>
+<td>Best mechanistic airway study</td>
+<td>Conflicting</td>
+</tr>
+<tr>
+<td>Content of "Mechanical feedback drives fractal airway organization"</td>
+<td>Cell Systems 2026</td>
+<td>Possible companion evidence</td>
+<td>Unknown</td>
+</tr>
+<tr>
+<td>Metzger periodicity, bifurcator and rotator generators</td>
+<td>Nature 2008</td>
+<td>Genetic-reiteration model</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Kim 2015 explant vs Young 2020 genetic smooth-muscle ablation</td>
+<td>Dev Cell 2015; via Lang 2021</td>
+<td>Mechanics contested</td>
+<td>Title only / secondary</td>
+</tr>
+<tr>
+<td>Hannezo 2017 annihilation radius and subtree statistics</td>
+<td>Cell 171</td>
+<td>BARW parameters</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Lung and kidney angles, generations and segment counts</td>
+<td>Short et al. via Lang 2021</td>
+<td>Development table</td>
+<td>Secondary</td>
+</tr>
+<tr>
+<td>Retinal meta-analysis DR effect (−0.00267 vs −0.0267); published venue</td>
+<td>Yu &amp; Lakshminarayanan 2021</td>
+<td>Effect-size comparison</td>
+<td>Probable typo; venue unverified</td>
+</tr>
+<tr>
+<td>BMC Ophthalmology 2025 pooled HRs, I², bias</td>
+<td>PMID 41299427</td>
+<td>Current retinal evidence</td>
+<td>Unread</td>
+</tr>
+<tr>
+<td>SIVA vs VAMPIRE D agreement</td>
+<td>McGrory 2018 TVST</td>
+<td>Software interchangeability</td>
+<td>Unread</td>
+</tr>
+<tr>
+<td>Cunnac 2026 resolution coefficient 0.0035: units</td>
+<td>Sci Rep 16:14366</td>
+<td>Resolution correction</td>
+<td>Units to confirm</td>
+</tr>
+<tr>
+<td>Zekavat per-SD HRs and C-statistic gain</td>
+<td>Circulation 2022</td>
+<td>Retinal effect size</td>
+<td>Not obtained</td>
+</tr>
+<tr>
+<td>Liew 2011 U-shaped association; Cheung 2009 higher D with DR</td>
+<td>Eur Heart J; Diabetes Care</td>
+<td>Direction of effect</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Meyer 2020 direction of effect (more or less trabeculation harmful)</td>
+<td>Nature 584</td>
+<td>Causal interpretation</td>
+<td>To verify</td>
+</tr>
+<tr>
+<td>Captur 2013 LVNC accuracy; Captur 2015 MESA ethnic differences</td>
+<td>JCMR; Radiology</td>
+<td>Cardiac niche use</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Mishima 1999 LAA exponent, n</td>
+<td>PNAS 96</td>
+<td>Lung power law</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>TBS FDA clearance year, ISCD positions, BMI correction</td>
+<td>Various</td>
+<td>Clinical-status claim</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Benhamou 2001 cohort and effect</td>
+<td>JBMR 16</td>
+<td>Radiographic texture</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>King 2010 AD result; absolute cortical D in Madan 2016 and Marzi 2020</td>
+<td>NeuroImage; Sci Rep</td>
+<td>Cortical values</td>
+<td>Unverified / not reported</td>
+</tr>
+<tr>
+<td>Front Hum Neurosci 2023 MCI cohort size</td>
+<td>PMC10562576</td>
+<td>"D outperforms MRI features" claim</td>
+<td>Title only</td>
+</tr>
+<tr>
+<td>Rangayyan AUC ≈ 0.8, ~100 contours</td>
+<td>J Digit Imaging 2007</td>
+<td>Contour D</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Paumgartner membrane D; Lewis &amp; Rees protein 2.4; Caserta RGC 1.68</td>
+<td>J Microsc 1981; Science 1985; PRL 1990</td>
+<td>Classic cell-level fractals</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Panico &amp; Sterling curved log–log plots</td>
+<td>J Comp Neurol 1995</td>
+<td>Space-filling critique</td>
+<td>Content unverified</td>
+</tr>
+<tr>
+<td>Mycelial D 1.3–1.9</td>
+<td>Obert 1990 and others</td>
+<td>Fungal comparison</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Projection theorem; Falconer–Howroyd box-dimension caveat</td>
+<td>Falconer 2014; Math Proc Camb 1996</td>
+<td>Case for 3D measurement</td>
+<td>Standard; not re-read</td>
+</tr>
+<tr>
+<td>Weir 2005 SEM and MDC formulas; Lazic 2010; Aarts 2014</td>
+<td>J Strength Cond Res; BMC Neurosci; Nat Neurosci</td>
+<td>Reliability and statistics</td>
+<td>Standard; not re-read</td>
+</tr>
+<tr>
+<td>Bodduluri JCI and PMC6264725 are the same paper</td>
+<td>JCI 128:5374</td>
+<td>Airway biomarker</td>
+<td>Likely; confirm</td>
+</tr>
+<tr>
+<td>Porespy box-count defaults; existence of other Python D packages</td>
+<td>Documentation</td>
+<td>Software reproducibility</td>
+<td>Unverified</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

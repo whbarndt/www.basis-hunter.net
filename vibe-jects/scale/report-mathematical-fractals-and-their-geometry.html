@@ -1,0 +1,3077 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report: Mathematical fractals and their geometry · Scale</title>
+<meta name="description" content="Mathematical fractals and their geometry">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .report { padding-block: var(--s-7) var(--s-8); }
+  .report .lead-note { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); border-left: 3px solid var(--rule);
+    padding: var(--s-3) var(--s-4); margin-block: var(--s-4) var(--s-6); max-width: 75ch; }
+  .report h1 { font-size: clamp(2rem, 4.4vw, 3rem); max-width: 26ch; }
+  .report h2 { margin-top: var(--s-7); } .report h3 { margin-top: var(--s-5); }
+  .report p, .report li { max-width: 78ch; overflow-wrap: break-word; }
+  .report h1, .report h2, .report h3 { overflow-wrap: break-word; }
+  .report .scroll { overflow-x: auto; margin-block: var(--s-4); }
+  .report table { border-collapse: collapse; font-family: var(--f-ui); font-size: 0.82rem; min-width: 100%; }
+  .report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+  .report th { position: sticky; top: 0; background: var(--paper); }
+  .report a { overflow-wrap: anywhere; }
+  .report .toc { font-family: var(--f-ui); font-size: var(--t-sm); margin-block: var(--s-4); padding-left: 1.6em; }
+  .report .toc a { color: var(--ink-2); }
+  .report code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header" data-section="fractals" data-page="Research report"></header>
+<main class="wrap report">
+<p class="eyebrow">Research report</p>
+<h1 id="mathematical-fractals-and-their-geometry">Mathematical fractals and their geometry</h1><p class="lead-note">The research report behind the site's pages, written by Claude, an AI model, from the sources it cites; its reference list is at the end. AI can get things wrong: check the original source before relying on a claim. Corrections are dated in the report's own corrections table.</p><nav aria-label="Contents"><ol class="toc"><li><a href="#mathematical-status-replaces-the-empirical-benchmark-ladder-on-this-page">Mathematical status replaces the empirical benchmark ladder on this page</a></li><li><a href="#nine-definitions-share-one-limit-and-they-disagree-exactly-where-fractals-get-interesting">Nine definitions share one limit, and they disagree exactly where fractals get interesting</a></li><li><a href="#a-master-catalogue-of-more-than-100-objects-where-the-fraction-lives-and-how-sure-we-are">A master catalogue of more than 100 objects: where the fraction lives, and how sure we are</a></li><li><a href="#theorems-and-open-problems-what-was-settled-by-30-september-2026">Theorems and open problems: what was settled by 30 September 2026</a></li><li><a href="#from-monsters-to-a-fields-medal-a-timeline-18722026">From monsters to a Fields Medal: a timeline, 1872–2026</a></li><li><a href="#infinite-range-versus-any-rendering-why-no-picture-has-a-fractional-dimension">Infinite range versus any rendering: why no picture has a fractional dimension</a></li><li><a href="#physical-builds-and-random-fractals-as-the-bridge-to-part-12b">Physical builds, and random fractals as the bridge to Part 12B</a></li><li><a href="#computing-and-culture-space-filling-curves-are-established-fractal-compression-is-history-and-fractal-antenna-magic-is-hype">Computing and culture: space-filling curves are established, fractal compression is history, and fractal-antenna magic is hype</a></li><li><a href="#twenty-five-website-fun-facts-each-with-its-status">Twenty-five website fun facts, each with its status</a></li><li><a href="#corrections-to-the-brief-and-conflicts-between-the-notes">Corrections to the brief, and conflicts between the notes</a></li><li><a href="#peer-review-status-of-the-20252026-preprints">Peer-review status of the 2025–2026 preprints</a></li><li><a href="#verify-before-citing">Verify before citing</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+<p><em>Part 12A of the Fractals deep-dive: fractals with an infinite scaling range. Dated 30 September 2026. Companion page: Part 12B, Statistical fractals (finite scaling range).</em></p>
+<p>A mathematical fractal is the δ → 0 limit of an exact rule, and every one of its dimensions is defined by that limit. This is what separates Part 12A from everything measured in nature. The field has converged on a small number of hard facts. "Fractal dimension" names at least nine precisely defined quantities, and they coincide only for well-separated self-similar sets, where Moran's equation Σ r_i^s = 1 gives a closed form. <strong>Only a minority of famous fractals have a proved closed-form dimension</strong>: the Cantor, Koch, Sierpiński and Menger families, the boundary of the Mandelbrot set (exactly 2), the Weierstrass graph (2 + log λ/log b, settled only in 2015–2018), and the two-dimensional random curves (SLE_κ, 1 + κ/8, which yields 4/3, 7/4 and 91/48). Many others are known only through computer-assisted proofs: the Apollonian gasket to 128 digits (1.3056867280…), the continued-fraction set E₂ to 100 digits, and the basilica Julia set to six. Some are known only as rigorous intervals, such as the Feigenbaum attractor, the area of the Mandelbrot set and the Lorenz attractor. The rest are known only numerically, or not at all: the Lorenz and Hénon "2.06" and "1.26", diffusion-limited aggregation (DLA), three-dimensional percolation, and Liouville quantum gravity for γ ≠ √(8/3). The decade 2015–2026 closed several century-scale problems: the Weierstrass graph, Bernoulli convolutions for every transcendental parameter, Furstenberg's intersection conjecture, the falsity of the Apollonian local–global conjecture, and the three-dimensional Kakeya conjecture. The Kakeya proof is still an arXiv preprint, but it was cited in Hong Wang's 2026 Fields Medal. Local connectivity of the Mandelbrot set, the exact-overlaps conjecture, the Hénon attractor, the dimension of DLA and the 2D self-avoiding walk remain open. The conceptual hinge to Part 12B is elementary but absolute. <strong>No finite rendering, print, build or data set has a non-integer dimension.</strong> Each iteration of a rule adds a fixed number of decades of scaling, 0.48 per step for the Koch curve, so every physical realization is a finite-range object. That includes electrons confined to Sierpiński lattices, business-card Menger sponges, fractal antennas, Perlin-noise terrain, and neurons. Random fractals such as Brownian motion, SLE and percolation form the bridge. They are exact in the limit and statistical in every realization, and their exact values serve natural data as null hypotheses, never as identities.</p>
+<h2 id="mathematical-status-replaces-the-empirical-benchmark-ladder-on-this-page">Mathematical status replaces the empirical benchmark ladder on this page</h2>
+<p>The rest of this roadmap grades power laws on the benchmark ladder defined in the <em>Critical phenomena and disordered matter</em> report. Rungs A–E rank empirical evidence: precision universality (A), class-level confirmation (B), established scaling with a contested class (C), pre-asymptotic values (D) and non-universal exponents (E). The Astrophysics report adds R for descriptive regressions and X for refuted claims. <strong>That ladder does not apply to Part 12A.</strong> The objects here are not measured. They are defined, and their dimensions are theorems, computations or open questions, so no scaling window, estimator or null model is involved. The ladder is replaced by the mathematical status of each claim, using the seven labels below throughout, including in every table.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+<th>Example on this page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Proved [P]</strong></td>
+<td>A theorem with a human-checkable proof, in a refereed paper or a standard textbook</td>
+<td>Moran's formula under the open set condition; dim_H ∂M = 2 (Shishikura 1998)</td>
+</tr>
+<tr>
+<td><strong>Computer-assisted proof [CAP]</strong></td>
+<td>A theorem whose proof includes certified computation (interval arithmetic, validated numerics, formal verification)</td>
+<td>Existence of the Lorenz attractor (Tucker 2002); Apollonian dimension to 128 digits</td>
+</tr>
+<tr>
+<td><strong>Rigorous bounds [RB]</strong></td>
+<td>A proved inequality or interval that does not fix the value</td>
+<td>Feigenbaum attractor ∈ (0.5370, 0.5392); area of M ∈ [1.5063, 1.6829]</td>
+</tr>
+<tr>
+<td><strong>Conjectured [C]</strong></td>
+<td>An open statement. "C (physics-exact)" marks exact predictions from Coulomb-gas, conformal-field or KPZ arguments that mathematicians have not proved</td>
+<td>Local connectivity of M (MLC); 2D self-avoiding walk D = 4/3</td>
+</tr>
+<tr>
+<td><strong>Numerical [N]</strong></td>
+<td>A floating-point estimate or simulation without certified error</td>
+<td>Lorenz Kaplan–Yorke dimension 2.06215; DLA D ≈ 1.71</td>
+</tr>
+<tr>
+<td><strong>Preprint, unrefereed [PP]</strong></td>
+<td>A modifier. The result appears on arXiv or an author page, and no journal publication was confirmed by 30 September 2026. It is combined with the claimed status, e.g. "P-claimed [PP]"</td>
+<td>Wang–Zahl, Kakeya in ℝ³</td>
+</tr>
+<tr>
+<td><strong>Folklore [F]</strong></td>
+<td>Widely repeated, but with no traceable source, or contradicted by one</td>
+<td>Julia set c = i "≈ 1.2"; deep-zoom "world records"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three source markers are carried over unchanged from the research notes:</p>
+<ul>
+<li><strong>†</strong> marks a standard primary reference that the researchers cited from bibliographic knowledge without opening it. Its volume, pages and DOI need checking before publication.</li>
+<li><strong>[unverified]</strong> marks a claim that no opened source confirmed.</li>
+<li><strong>(derived)</strong> or <strong>(computed)</strong> marks a value calculated here from a stated closed form. It inherits the status of that formula and is not an independent result.</li>
+</ul>
+<p><strong>Statuses are never upgraded.</strong> Where a preprint is described by <em>Quanta</em> or OEIS as "proved", this page still labels it [PP]. Where a value was computed rigorously but posted only as a preprint, it is labelled "CAP-claimed [PP]". The 2025–2026 preprints are collected in their own table near the end.</p>
+<p>This page extends earlier reports in the roadmap and does not repeat them:</p>
+<ul>
+<li><em>Nonlinear dynamics chaos and fractals</em>: the section "Fractal theorems say which dimension a measurement can reach" covers the Hausdorff/box/packing/Assouad ordering, projection and slicing theorems, the Mandelbrot set and MLC up to Dudko–Lyubich, the multifractal formalism and its failure modes, and the routes to chaos with the Feigenbaum constants.</li>
+<li><em>Fractal morphology and its measurement</em>: L-system depth versus measured range, and box-counting practice.</li>
+<li><em>Critical phenomena and disordered matter</em>: percolation and self-avoiding-walk exponents, and the benchmark ladder.</li>
+<li><em>Earth and climate scaling laws</em>: the 4/3 coincidences and the failure of SLE tests on coastlines.</li>
+<li><em>Turbulence noise transport and growth</em>: DLA simulations (D ≈ 1.71), the dielectric breakdown model (DBM) and Hastings–Levitov growth.</li>
+<li><em>Fractal neurons and brain morphology</em>: Richard Taylor's program (neurons, electrodes, fractal fluency, Pollock).</li>
+</ul>
+<h2 id="nine-definitions-share-one-limit-and-they-disagree-exactly-where-fractals-get-interesting">Nine definitions share one limit, and they disagree exactly where fractals get interesting</h2>
+<p><strong>The family of dimensions.</strong> Let F ⊂ ℝⁿ be bounded:</p>
+<ul>
+<li><strong>Hausdorff dimension</strong> dim_H is the critical exponent of the measure H^s(F) = lim_{δ→0} inf{Σ|U_i|^s : δ-covers}. It was defined by Hausdorff in 1918, building on Carathéodory's 1914 outer measures, and calibrated on the middle-thirds Cantor set (<a href="https://doi.org/10.1007/BF01457179">Hausdorff 1918</a>†; <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/fractals/">MacTutor</a>).</li>
+<li><strong>Box-counting (Minkowski–Bouligand) dimensions</strong> are the liminf and limsup of log N_δ/(−log δ). They trace to Minkowski (1901 †) and Bouligand (1928 †).</li>
+<li><strong>Packing dimension</strong> dim_P was introduced independently by Tricot (1982 †) and Sullivan (1984 †).</li>
+<li><strong>Similarity dimension</strong> s is the solution of Σ r_i^s = 1. It is a property of the generating rule, not of the set.</li>
+<li><strong>Assouad dimension</strong> dim_A is the worst-case local box count at all locations and scales (Assouad 1977/1983 †; <a href="https://arxiv.org/abs/2005.03763">Fraser 2020</a>).</li>
+<li><strong>Topological dimension</strong> dim_T is always an integer (Urysohn 1922 and Menger 1923 †; Hurewicz &amp; Wallman 1941 †).</li>
+<li><strong>Information, correlation and Rényi dimensions</strong> D_q are dimensions of <em>measures</em>, not sets (Rényi 1959 †; Grassberger &amp; Procaccia 1983 †; Hentschel &amp; Procaccia 1983 †).</li>
+</ul>
+<p>For bounded F they obey <strong>dim_T ≤ dim_H ≤ lower box ≤ upper box ≤ dim_A ≤ n</strong> and <strong>dim_H ≤ dim_P ≤ upper box</strong> (Falconer 2014 †; Tricot 1982 †; Szpilrajn 1937 † for dim_T ≤ dim_H) <strong>[P]</strong>. Hausdorff and packing dimensions are countably stable, so every countable set has dimension 0. Box dimension is closure-invariant, so a countable dense set has box dimension n. The <em>Nonlinear dynamics</em> report works through the consequences for sparse biological point sets. A measure is <strong>exact-dimensional</strong> when its local dimension is constant almost everywhere, and then dim_H μ = D₁ (Young 1982 †). Feng &amp; Hu (2009 †) proved that every self-similar measure is exact-dimensional, even with overlaps <strong>[P]</strong>.</p>
+<p>The strict inequalities are best learned from examples, all <strong>[P]</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th>dim_T</th>
+<th>dim_H</th>
+<th>dim_P</th>
+<th>Box</th>
+<th>dim_A</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ℚ ∩ [0, 1]</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>Falconer 2014 †</td>
+</tr>
+<tr>
+<td>{0} ∪ {1/n}</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><strong>1/2</strong></td>
+<td>1</td>
+<td>Falconer 2014 †; <a href="https://arxiv.org/abs/2005.03763">Fraser 2020</a></td>
+</tr>
+<tr>
+<td>{0} ∪ {n^−p}</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1/(1 + p)</td>
+<td>1</td>
+<td>Falconer 2014 †</td>
+</tr>
+<tr>
+<td>Middle-thirds Cantor set</td>
+<td>0</td>
+<td>log 2/log 3</td>
+<td>same</td>
+<td>same</td>
+<td>same</td>
+<td><a href="https://en.wikipedia.org/wiki/Cantor_set">Wikipedia: Cantor set</a></td>
+</tr>
+<tr>
+<td>Bedford–McMullen carpet, non-uniform columns</td>
+<td>0 or 1</td>
+<td>&lt; box</td>
+<td>= box</td>
+<td>= box</td>
+<td>&gt; box</td>
+<td>McMullen 1984 †; Mackay 2011 †</td>
+</tr>
+</tbody>
+</table></div>
+<p>The {1/n} case can be derived in two lines. The gaps 1/n − 1/(n+1) ≈ n^−2 exceed δ for about δ^−1/2 points, and each of those points needs its own box. The remaining points lie in [0, δ^{1/2}], which needs another δ^−1/2 boxes. So N_δ ≈ 2δ^−1/2 (derived). <strong>A countable set can have box dimension 1/2</strong>, which shows that box dimension is not a measure of size.</p>
+<p><strong>What counts as a fractal.</strong> Mandelbrot's 1982 definition read: "A fractal is by definition a set for which the Hausdorff–Besicovitch dimension strictly exceeds the topological dimension". He later proposed "to use fractal without a pedantic definition" (<a href="https://en.wikipedia.org/wiki/Fractal">Wikipedia: Fractal</a>; the page number and the primary location of the retraction are [unverified]). The strict definition fails in both directions:</p>
+<ul>
+<li>The Smith–Volterra–Cantor set has dim_H = 1, an integer, yet dim_T = 0 and length 1/2.</li>
+<li>The planar Brownian path has dim_H = 2, equal to the ambient dimension.</li>
+<li>The Sierpiński tetrahedron, the H-tree and the space-filling curves all have integer dimension.</li>
+<li>The definition uses dim_H, which data can never reach.</li>
+</ul>
+<p>Falconer's modern alternative lists typical properties instead of a single test (Falconer 2014, Introduction †):</p>
+<ul>
+<li>fine structure at arbitrarily small scales;</li>
+<li>irregularity, locally and globally;</li>
+<li>some form of self-similarity, exact, approximate or statistical;</li>
+<li>usually a fractal dimension above the topological dimension;</li>
+<li>in most cases a simple, often recursive, definition.</li>
+</ul>
+<p><strong>The definition this site adopts</strong> follows the researchers' proposal. <em>A mathematical fractal is a set whose defining scaling relation (exact or statistical self-similarity or self-affinity, or a power law N_δ ∝ δ^−D) holds for all δ → 0, with D different from dim_T. A statistical or physical fractal obeys the same law only over a stated finite window [δ_min, δ_max].</em> This is exactly the 12A/12B split.</p>
+<p>Two further lessons recur on this page. First, <strong>D alone does not identify an object</strong>. The totally disconnected planar Cantor dust and the connected Koch curve share D = log 4/log 3 ≈ 1.2619, and the three-dimensional Cantor dust and the Sierpiński carpet share log 8/log 3 ≈ 1.8928 (computed). Second, <strong>"fractal" does not mean "self-similar"</strong>. The Mandelbrot set is only asymptotically self-similar at special points (Tan Lei 1990), and the Brownian map is topologically a sphere whose metric dimension is 4.</p>
+<h2 id="a-master-catalogue-of-more-than-100-objects-where-the-fraction-lives-and-how-sure-we-are">A master catalogue of more than 100 objects: where the fraction lives, and how sure we are</h2>
+<p>The catalogue has seven sub-tables:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Sub-table</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Deterministic self-similar sets whose dimension is non-integer</td>
+</tr>
+<tr>
+<td>B</td>
+<td>"Fractals" whose own dimension is an integer, so the fraction sits on the boundary</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Self-affine sets, fractal graphs and exact multifractal measures</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Complex dynamics</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Attractors and dynamical spectra</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Random fractals</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Number-theoretic and geometric-measure objects</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Column abbreviations.</strong> In the "Dim." column:</p>
+<ul>
+<li>H: Hausdorff</li>
+<li>B: box</li>
+<li>S: similarity</li>
+<li>KY: Kaplan–Yorke (Lyapunov)</li>
+<li>D₂: correlation</li>
+<li>Int: intrinsic-metric Hausdorff</li>
+</ul>
+<p><strong>How the values were checked.</strong> Decimals were recomputed from the closed forms in double or 30-digit precision. They were then cross-checked against <a href="https://en.wikipedia.org/wiki/List_of_fractals_by_Hausdorff_dimension">Wikipedia's list of fractals by Hausdorff dimension</a> and the primary sources named.</p>
+<h3 id="a-self-similar-sets-with-non-integer-dimension">A. Self-similar sets with non-integer dimension</h3>
+<p>Every set in this table satisfies the open set condition (OSC). Hausdorff, box and similarity dimensions therefore coincide, by Moran's formula and Hutchinson's theorem (<a href="https://doi.org/10.1017/S0305004100022684">Moran 1946</a>†; <a href="https://doi.org/10.1512/iumj.1981.30.30055">Hutchinson 1981</a>†).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object (year)</th>
+<th>Construction</th>
+<th>Closed form</th>
+<th>Decimal</th>
+<th>Dim.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Middle-thirds Cantor set (Smith 1874; Cantor 1883)</td>
+<td>2 maps, ratio 1/3</td>
+<td>log 2/log 3</td>
+<td>0.630930</td>
+<td>H = B = P = A</td>
+<td><strong>P</strong>. H^s(C) = 1 (Falconer 2014 †)</td>
+</tr>
+<tr>
+<td>Planar Cantor dust C × C</td>
+<td>4 maps, 1/3</td>
+<td>log 4/log 3</td>
+<td>1.261860</td>
+<td>H = B</td>
+<td><strong>P</strong></td>
+</tr>
+<tr>
+<td>Spatial Cantor dust C³</td>
+<td>8 maps, 1/3</td>
+<td>log 8/log 3</td>
+<td>1.892789</td>
+<td>H = B</td>
+<td><strong>P</strong></td>
+</tr>
+<tr>
+<td>Koch curve (von Koch 1904 †)</td>
+<td>4 maps, 1/3; middle pair rotated ±60°</td>
+<td>log 4/log 3</td>
+<td>1.261860</td>
+<td>H = B</td>
+<td><strong>P</strong>. Length (4/3)^n → ∞</td>
+</tr>
+<tr>
+<td>Koch snowflake (boundary)</td>
+<td>3 Koch curves</td>
+<td>log 4/log 3</td>
+<td>1.261860</td>
+<td>H = B</td>
+<td><strong>P</strong>. Enclosed area → <strong>8/5</strong> of the initial triangle (computed)</td>
+</tr>
+<tr>
+<td>Quadratic Koch, type 1</td>
+<td>5 segments, 1/3</td>
+<td>log 5/log 3</td>
+<td>1.464974</td>
+<td>H = B</td>
+<td><strong>P</strong></td>
+</tr>
+<tr>
+<td>Quadratic Koch, type 2 ("Minkowski sausage")</td>
+<td>8 segments, 1/4</td>
+<td>3/2</td>
+<td>1.500000</td>
+<td>H = B</td>
+<td><strong>P</strong></td>
+</tr>
+<tr>
+<td>Cesàro–Koch curve, apex angle θ</td>
+<td>4 segments, r = 1/(2 + 2 cos θ)</td>
+<td>log 4/log(2 + 2 cos θ)</td>
+<td>1.784824 at θ = 85°</td>
+<td>H = B</td>
+<td><strong>P</strong> for 0 &lt; θ &lt; 90°; D → 2 as θ → 90°</td>
+</tr>
+<tr>
+<td>Sierpiński gasket (1915 †)</td>
+<td>3 maps, 1/2</td>
+<td>log 3/log 2</td>
+<td>1.584963</td>
+<td>H = B</td>
+<td><strong>P</strong>. The exact value of H^s is not known, only bounds</td>
+</tr>
+<tr>
+<td>Pascal's triangle mod 2</td>
+<td>odd entries, rescaled</td>
+<td>log 3/log 2</td>
+<td>1.584963</td>
+<td>H = B</td>
+<td><strong>P</strong>. The first 2^n rows hold 3^n odd entries (Glaisher 1899 †)</td>
+</tr>
+<tr>
+<td>Pascal's triangle mod prime p</td>
+<td>nonzero residues (Lucas's theorem)</td>
+<td>log(p(p+1)/2)/log p</td>
+<td>1.630930 (p = 3); 1.682606 (5); 1.712414 (7); 1.747222 (11)</td>
+<td>H = B</td>
+<td><strong>P</strong> (derived from Lucas's theorem plus OSC). The general-p primary source (von Haeseler–Peitgen–Skordev †) was not checked</td>
+</tr>
+<tr>
+<td>Sierpiński carpet (1916 †)</td>
+<td>8 of 9 squares, 1/3</td>
+<td>log 8/log 3</td>
+<td>1.892789</td>
+<td>H = B</td>
+<td><strong>P</strong>. Universal plane curve</td>
+</tr>
+<tr>
+<td>Menger sponge (1926 †)</td>
+<td>20 of 27 cubes, 1/3</td>
+<td>log 20/log 3</td>
+<td>2.726833</td>
+<td>H = B</td>
+<td><strong>P</strong>. dim_T = 1; universal curve; surface area 2(20/9)^n + 4(8/9)^n → ∞ (computed, voxel-checked for n ≤ 4) (<a href="https://en.wikipedia.org/wiki/Menger_sponge">Wikipedia</a>)</td>
+</tr>
+<tr>
+<td>Jerusalem cube</td>
+<td>8 corner cubes at k = √2 − 1, 12 edge cubes at k²</td>
+<td>ln((√7 − 2)/6)/ln(√2 − 1)</td>
+<td><strong>2.529121</strong></td>
+<td>H = B</td>
+<td><strong>P</strong> (Moran/OSC). dim_T = 1 is [unverified]; the Wikipedia list's "2.5290" is a rounding error</td>
+</tr>
+<tr>
+<td>Vicsek (box) fractal</td>
+<td>5 of 9 squares, 1/3</td>
+<td>log 5/log 3</td>
+<td>1.464974</td>
+<td>H = B</td>
+<td><strong>P</strong>. A dendrite</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b-integer-dimension-fractals-the-fraction-belongs-to-the-boundary">B. Integer-dimension "fractals": the fraction belongs to the boundary</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Construction</th>
+<th>Set dimension</th>
+<th>Boundary dimension</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smith–Volterra–Cantor ("fat Cantor") set</td>
+<td>remove 2^(n−1) middle intervals of length 4^−n</td>
+<td>1 (positive length 1/2)</td>
+<td>—</td>
+<td><strong>P</strong> (computed length). Nowhere dense, d_T = 0</td>
+</tr>
+<tr>
+<td>Sierpiński tetrahedron</td>
+<td>4 maps, ratio 1/2, in ℝ³</td>
+<td>log 4/log 2 = <strong>2</strong></td>
+<td>—</td>
+<td><strong>P</strong>. Surface area stays constant</td>
+</tr>
+<tr>
+<td>H-tree</td>
+<td>H of segments, each level scaled by 1/√2</td>
+<td>similarity 2. The finite-level segment union has D = 1; its closure has D = 2</td>
+<td>—</td>
+<td>Derived</td>
+</tr>
+<tr>
+<td>T-square</td>
+<td>half-size squares added at corners</td>
+<td>2</td>
+<td>log 3/log 2 ≈ 1.584963</td>
+<td>Set: <strong>P</strong>. Boundary: secondary list only</td>
+</tr>
+<tr>
+<td>Pythagoras tree (Bosman 1942, 45°)</td>
+<td>2 maps, ratio 1/√2, ±45°</td>
+<td>2</td>
+<td>—</td>
+<td>Secondary list</td>
+</tr>
+<tr>
+<td>Lévy C curve (Cesàro 1906 [unverified]; Lévy 1938 †)</td>
+<td>(1/√2)R₄₅°, (1/√2)R₋₄₅° + shift</td>
+<td>2 (has interior)</td>
+<td><strong>≈ 1.934007183</strong></td>
+<td>Boundary: computed by Duvall &amp; Keesling 1999. The source opened confirms only that it is <strong>rigorously &gt; 1</strong> (<a href="https://mathworld.wolfram.com/LevyFractal.html">MathWorld</a>; <a href="https://arxiv.org/abs/math/9907145">arXiv:math/9907145</a>). Label <strong>N / RB (&gt;1)</strong></td>
+</tr>
+<tr>
+<td>Heighway dragon</td>
+<td>2 maps, ratio 1/√2 (<a href="https://larryriddle.agnesscott.org/ifs/heighway/heighway.htm">Riddle</a>)</td>
+<td>2; area 1/2; tiles the plane</td>
+<td><strong>2 log₂ λ, λ³ − λ² − 2 = 0: 1.523627086</strong></td>
+<td><strong>P</strong> (Chang &amp; Zhang 1999–2000 †). Both closed forms agree (computed)</td>
+</tr>
+<tr>
+<td>Twindragon (Davis–Knuth)</td>
+<td>rep-2-tile, base −1 + i</td>
+<td>2</td>
+<td>1.523627</td>
+<td><strong>P</strong></td>
+</tr>
+<tr>
+<td>Gosper curve and Gosper island (1973 †)</td>
+<td>7 copies, ratio 1/√7</td>
+<td>curve 2</td>
+<td>2 log 3/log 7 = <strong>1.129150</strong></td>
+<td><strong>P</strong></td>
+</tr>
+<tr>
+<td>Peano (1890), Hilbert (1891), Moore (1900), Sierpiński curve (1912), Lebesgue/Z-order (1904)</td>
+<td>continuous surjections [0, 1] → [0, 1]²</td>
+<td>image 2</td>
+<td>—</td>
+<td><strong>P</strong>. Never injective (Netto 1879 †); Hilbert and Peano curves are ½-Hölder (Sagan 1994 †)</td>
+</tr>
+<tr>
+<td>Osgood curve (1903 †)</td>
+<td>Jordan arc of positive area</td>
+<td>2</td>
+<td>—</td>
+<td><strong>P</strong> †</td>
+</tr>
+<tr>
+<td>Rauzy fractal</td>
+<td>tribonacci substitution 1→12, 2→13, 3→1</td>
+<td>tile 2; tiles the plane</td>
+<td>s solving 2|α|^{3s} + |α|^{4s} = 1: <strong>1.093364</strong></td>
+<td><strong>P</strong> as the root of an explicit equation. Attribution conflicts: Ito &amp; Kimura 1991 † versus Messaoudi 2000 (<a href="https://en.wikipedia.org/wiki/Rauzy_fractal">Wikipedia</a>)</td>
+</tr>
+<tr>
+<td>Penrose, pinwheel (Radin 1994 †) and "hat" tilings (<a href="https://arxiv.org/abs/2303.10798">Smith et al. 2024</a>)</td>
+<td>substitution with inflation</td>
+<td>2</td>
+<td>1 (polygons)</td>
+<td><strong>P</strong>. Hierarchical, but <strong>not fractal</strong></td>
+</tr>
+<tr>
+<td>Barnsley fern</td>
+<td>4 affine maps, 24 numbers (<a href="https://en.wikipedia.org/wiki/Barnsley_fern">Wikipedia</a>)</td>
+<td>self-affine; no closed form</td>
+<td>—</td>
+<td>No rigorous value found</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c-self-affine-sets-fractal-graphs-and-exact-multifractal-measures">C. Self-affine sets, fractal graphs and exact multifractal measures</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Definition</th>
+<th>Closed form</th>
+<th>Decimal</th>
+<th>Dim.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bedford–McMullen carpet</td>
+<td>m columns, n rows (n &gt; m); N rectangles in M columns, N_j per column</td>
+<td>dim_H = log_m Σ N_j^{log m/log n}; dim_B = log M/log m + log(N/M)/log n</td>
+<td>m = 2, n = 3, (2, 1): <strong>1.349684 vs 1.369070</strong></td>
+<td>H &lt; B</td>
+<td><strong>P</strong> (McMullen 1984 †; Bedford 1984 †)</td>
+</tr>
+<tr>
+<td>Generic self-affine set</td>
+<td>affinity dimension d_A from singular values</td>
+<td>min(n, d_A)</td>
+<td>—</td>
+<td>H = B</td>
+<td><strong>P</strong> for almost every translation (Falconer 1988 †; Solomyak)</td>
+</tr>
+<tr>
+<td>Planar self-affine set, strongly irreducible, SOSC</td>
+<td>—</td>
+<td>min(2, d_A)</td>
+<td>—</td>
+<td>H</td>
+<td><strong>P</strong> (<a href="https://doi.org/10.1007/s00222-018-00849-y">Bárány, Hochman &amp; Rapaport 2019</a>)</td>
+</tr>
+<tr>
+<td>Weierstrass graph</td>
+<td>Σ λⁿ cos(2π bⁿ x), λ ∈ (1/b, 1)</td>
+<td><strong>2 + log λ/log b</strong></td>
+<td>λ = 1/2, b = 3: 1.369070; λ = 0.7, b = 3: 1.675340; λ = 1/2, b = 13: 1.729762</td>
+<td>B and H</td>
+<td>Box: <strong>P</strong> (Kaplan, Mallet-Paret &amp; Yorke 1984 †). Hausdorff: <strong>P</strong> for integer b (<a href="https://link.springer.com/article/10.1007/s00209-017-1949-1">Shen 2018</a>)</td>
+</tr>
+<tr>
+<td>Takagi (blancmange) function</td>
+<td>Σ 2⁻ⁿ dist(2ⁿx, ℤ); the λ = 1/b endpoint</td>
+<td>1</td>
+<td>1</td>
+<td>H</td>
+<td><strong>P</strong> (<a href="https://scispace.com/pdf/on-the-hausdorff-dimension-of-some-graphs-592qurcjq2.pdf">Mauldin &amp; Williams 1986, Thm 7</a>). Infinite length; the exact log-corrected gauge is [unverified]</td>
+</tr>
+<tr>
+<td>Riemann's function R(x)</td>
+<td>Σ sin(n²x)/n²</td>
+<td>Hölder spectrum d(H) = 4H − 2 on [1/2, 3/4], plus d(3/2) = 0</td>
+<td>—</td>
+<td>spectrum</td>
+<td><strong>P</strong> (<a href="https://ems.press/journals/rmi/articles/5195">Jaffard 1996</a>; formula †). Differentiable, with derivative −1/2, exactly at π·(odd)/(odd) (Gerver 1970–71 †)</td>
+</tr>
+<tr>
+<td>Generalized Riemann graph</td>
+<td>Σ sin(2πn²x)/n^{1+δ}, 0 &lt; δ &lt; 1</td>
+<td>7/4 − δ/2</td>
+<td>—</td>
+<td>B</td>
+<td><strong>P</strong> (Chamizo–Córdoba †). Extended in <a href="https://arxiv.org/abs/2607.01011">Wu &amp; Zhan 2026</a> <strong>[PP]</strong>. Whether the endpoint δ = 1 (5/4) is covered is [unverified]</td>
+</tr>
+<tr>
+<td>Cantor function (devil's staircase)</td>
+<td>CDF of the Cantor measure</td>
+<td>graph dim 1; arc length 2</td>
+<td>—</td>
+<td>H</td>
+<td><strong>P</strong> †</td>
+</tr>
+<tr>
+<td>Binomial cascade, p = 0.7</td>
+<td>mass p / 1 − p on dyadic halves</td>
+<td>f(α) = Besicovitch–Eggleston entropy</td>
+<td>α ∈ [0.514573, 1.736966]; D₁ = 0.881291; D₂ = 0.785875 (computed)</td>
+<td>f(α), D_q</td>
+<td><strong>P</strong>. The formalism is exact for all q</td>
+</tr>
+<tr>
+<td>Minkowski ?-function, set where ?′ = ∞</td>
+<td>continued fractions → binary</td>
+<td>none</td>
+<td><strong>0.87471630510821114221…</strong> (50 decimals)</td>
+<td>H</td>
+<td><strong>CAP-claimed [PP]</strong> (<a href="https://arxiv.org/abs/2606.12196">Pollicott, arXiv:2606.12196</a>). Earlier <strong>RB</strong>: Lagarias [0.8746, 0.8749]; Paradís–Viader–Bibiloni [0.874716, 0.874719]</td>
+</tr>
+<tr>
+<td>Bernoulli convolution ν_λ</td>
+<td>law of Σ ±λⁿ</td>
+<td>dim = min(1, h/log λ⁻¹) for algebraic λ; <strong>1 for every transcendental λ ∈ (1/2, 1)</strong></td>
+<td>&lt; 1 when 1/λ is Pisot, e.g. λ = 0.618034</td>
+<td>H of the measure</td>
+<td><strong>P</strong> (<a href="https://annals.math.princeton.edu/2019/189-3/p09">Varjú 2019</a>; <a href="https://arxiv.org/abs/1212.1873">Hochman 2014</a>; Erdős 1939 †). Absolute continuity: <strong>open</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="d-complex-dynamics">D. Complex dynamics</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Parameter</th>
+<th>Value</th>
+<th>Dim.</th>
+<th>Status and source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Boundary of the Mandelbrot set ∂M</td>
+<td>—</td>
+<td><strong>2</strong>, including locally at every boundary point</td>
+<td>H</td>
+<td><strong>P</strong> (<a href="https://doi.org/10.2307/120965">Shishikura 1998</a>)</td>
+</tr>
+<tr>
+<td>Area of M</td>
+<td>—</td>
+<td><strong>1.5065918849 ± 0.0000000028</strong> (Förstemann 2012 pixel survey)</td>
+<td>area</td>
+<td><strong>N</strong>. Rigorous: 1.506303622 ≤ area ≤ 1.68288 <strong>[RB]</strong> (<a href="http://www.mrob.com/pub/muency/areahistory.html">mrob</a>; <a href="https://arxiv.org/pdf/1410.1212">Bittner et al. 2017</a>). The method of Hill's lower bound is [unverified]</td>
+</tr>
+<tr>
+<td>Area of ∂M</td>
+<td>—</td>
+<td>believed 0</td>
+<td>area</td>
+<td><strong>C</strong> (<a href="https://arxiv.org/abs/2512.24171">Dudko 2025</a>)</td>
+</tr>
+<tr>
+<td>Multibrot boundary ∂M_d</td>
+<td>z^d + c</td>
+<td>2</td>
+<td>H</td>
+<td>[unverified]; no primary source was located</td>
+</tr>
+<tr>
+<td>J_c for a residual set of c ∈ ∂M</td>
+<td>—</td>
+<td>2</td>
+<td>H</td>
+<td><strong>P</strong> (Shishikura 1998)</td>
+</tr>
+<tr>
+<td>Circle</td>
+<td>c = 0</td>
+<td>1</td>
+<td>H</td>
+<td><strong>P</strong></td>
+</tr>
+<tr>
+<td>Interval [−2, 2]</td>
+<td>c = −2</td>
+<td>1</td>
+<td>H</td>
+<td><strong>P</strong></td>
+</tr>
+<tr>
+<td>Basilica</td>
+<td>c = −1</td>
+<td><strong>1.268352–1.268353</strong></td>
+<td>H</td>
+<td><strong>CAP-claimed [PP]</strong> (<a href="https://warwick.ac.uk/fac/sci/maths/people/staff/mark_pollicott/p3/basilica-revisited-21september.pdf">Warwick preprint, Sept 2025</a>). McMullen's ≈ 1.26835 is <strong>N</strong></td>
+</tr>
+<tr>
+<td>Cauliflower</td>
+<td>c = 1/4</td>
+<td>≈ 1.0812</td>
+<td>H</td>
+<td><strong>N</strong> (<a href="https://people.math.harvard.edu/~ctm/papers/home/text/papers/dimIII/dimIII.pdf">McMullen HD&amp;CD III</a>; "empirical results")</td>
+</tr>
+<tr>
+<td>San Marco</td>
+<td>c = −3/4</td>
+<td>≈ 1.2342</td>
+<td>H</td>
+<td><strong>N</strong> (McMullen, Table 13)</td>
+</tr>
+<tr>
+<td>Douady rabbit</td>
+<td>c ≈ −0.12256 + 0.74486i</td>
+<td>≈ 1.3934</td>
+<td>H</td>
+<td><strong>N</strong> (McMullen)</td>
+</tr>
+<tr>
+<td>Airplane</td>
+<td>c ≈ −1.75488</td>
+<td>not found</td>
+<td>—</td>
+<td>Gap</td>
+</tr>
+<tr>
+<td>Dendrite</td>
+<td>c = i</td>
+<td>"≈ 1.2 (box counting)"</td>
+<td>box of a rendering</td>
+<td><strong>F. Do not publish</strong></td>
+</tr>
+<tr>
+<td>Golden-mean Siegel disk</td>
+<td>c ≈ −0.39054 − 0.58679i</td>
+<td>&lt; 2</td>
+<td>H</td>
+<td><strong>P</strong> (McMullen 1998 †). No numerical value found</td>
+</tr>
+<tr>
+<td>Positive-area quadratic Julia sets</td>
+<td>Cremer, Siegel, infinitely satellite-renormalizable</td>
+<td>2, with positive area</td>
+<td>H, area</td>
+<td><strong>P</strong> (<a href="https://annals.math.princeton.edu/wp-content/uploads/annals-v176-n2-p01-p.pdf">Buff &amp; Chéritat 2012</a>). Feigenbaum examples: <a href="https://arxiv.org/pdf/1504.02986v1">Avila &amp; Lyubich</a> (Annals 2022 reference [unverified])</td>
+</tr>
+<tr>
+<td>dim J_c near c = 0</td>
+<td>—</td>
+<td>1 + |c|²/(4 log 2) + O(|c|³)</td>
+<td>H</td>
+<td><strong>P</strong> (Ruelle 1982 †; quoted by McMullen)</td>
+</tr>
+<tr>
+<td>dim J_c near the tip c = −2</td>
+<td>Misiurewicz sequences, cusp regions</td>
+<td>dim − 1 ~ Ω√|c + 2|, <strong>Ω = √(2/3)/(π log 2) ≈ 0.374955</strong></td>
+<td>H</td>
+<td><strong>P-claimed [PP]</strong> (<a href="https://arxiv.org/abs/2607.29326">Dobbs, Graczyk &amp; Mihalache, arXiv:2607.29326</a>)</td>
+</tr>
+<tr>
+<td>dim J_c at c = 1/4</td>
+<td>parabolic implosion</td>
+<td>jumps from 1.0812 to ≈ 1.3355 at c = 0.26</td>
+<td>H</td>
+<td>Discontinuity <strong>P</strong> (Douady–Sentenac–Zinsmeister 1997 †). Oscillation <strong>N</strong></td>
+</tr>
+<tr>
+<td>λe^z, 0 &lt; λ &lt; 1/e</td>
+<td>Cantor bouquet</td>
+<td>J has dimension 2 but zero area; hairs without endpoints have dimension 1; endpoints have dimension 2</td>
+<td>H</td>
+<td><strong>P</strong> (McMullen 1987 †; Karpińska 1999 †, via <a href="https://arxiv.org/abs/1502.01961">arXiv:1502.01961</a>)</td>
+</tr>
+<tr>
+<td>e^z</td>
+<td>—</td>
+<td>J = ℂ</td>
+<td>—</td>
+<td><strong>P</strong> (Misiurewicz 1981 †)</td>
+</tr>
+<tr>
+<td>Newton map for z³ − 1</td>
+<td>—</td>
+<td>Wada: every boundary point touches all three basins</td>
+<td>topological</td>
+<td><strong>P</strong> (<a href="https://en.wikipedia.org/wiki/Newton_fractal">Wikipedia</a>). No dimension value found</td>
+</tr>
+<tr>
+<td>Tricorn and multicorns</td>
+<td>z̄^d + c</td>
+<td>not path-connected</td>
+<td>topological</td>
+<td><strong>P</strong> (Hubbard &amp; Schleicher 2014 †)</td>
+</tr>
+<tr>
+<td>Burning Ship</td>
+<td>(|Re z| + i|Im z|)² + c</td>
+<td>no theorems</td>
+<td>—</td>
+<td>Definition only</td>
+</tr>
+<tr>
+<td>Quaternion "Mandelbrot set"</td>
+<td>q² + c</td>
+<td>M rotated about the real axis</td>
+<td>—</td>
+<td><strong>P</strong> (elementary; <a href="https://archive.bridgesmathart.org/2010/bridges2010-247.pdf">Barrallo 2010</a>)</td>
+</tr>
+<tr>
+<td>Mandelbulb (White &amp; Nylander 2009)</td>
+<td>spherical "triplex" power, n = 8</td>
+<td>"3 (conjectured)"</td>
+<td>—</td>
+<td><strong>F</strong>. The source is flagged as unreliable (<a href="https://en.wikipedia.org/wiki/Mandelbulb">Wikipedia</a>)</td>
+</tr>
+<tr>
+<td>Mandelbox (Lowe 2010)</td>
+<td>box-fold and sphere-fold</td>
+<td>"solid core of dimension 3"</td>
+<td>—</td>
+<td><strong>F</strong> (informal; <a href="https://en.wikipedia.org/wiki/Mandelbox">Wikipedia</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="e-attractors-and-dynamical-spectra">E. Attractors and dynamical spectra</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Parameters</th>
+<th>Values (type)</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lorenz attractor</td>
+<td>σ = 10, ρ = 28, β = 8/3</td>
+<td>D_KY = <strong>2.06215</strong> from exponents 0.9056, 0, −14.5723 (<a href="https://sprott.physics.wisc.edu/chaos/comchaos.htm">Sprott</a>). D₂ = 2.05 ± 0.01 (Grassberger–Procaccia 1983) and 2.068 ± 0.086 (Sprott)</td>
+<td>Existence: <strong>CAP</strong> (<a href="https://link.springer.com/article/10.1007/s002080010018">Tucker 2002</a>; formally re-verified by Immler 2018 †). Dimension values: <strong>N</strong>. The only rigorous statement is dim_H(global attractor) ≤ <strong>2.401</strong> (<strong>RB</strong>; Leonov 2002; <a href="https://www.sciencedirect.com/science/article/abs/pii/S1007570416301344">Leonov et al. 2016</a>; value derived)</td>
+</tr>
+<tr>
+<td>Hénon attractor</td>
+<td>a = 1.4, b = 0.3</td>
+<td>D₀ = 1.261 ± 0.003; D_KY = 1.25827; D₂ = <strong>1.21 ± 0.01 or 1.25 ± 0.02 (conflict)</strong>; Sprott gives 1.220 ± 0.036</td>
+<td>All <strong>N</strong>. That a strange attractor exists at these parameters is <strong>not proved</strong> (open); <a href="https://www.osti.gov/biblio/22402534">Galias &amp; Tucker 2015</a> found sinks nearby. Topological chaos: <strong>CAP</strong> (Zgliczyński 1997 †)</td>
+</tr>
+<tr>
+<td>Hénon family, small b</td>
+<td>a near 2, positive-measure set</td>
+<td>strange attractor with an SRB measure</td>
+<td><strong>P</strong> (Benedicks–Carleson 1991; Benedicks–Young 1993; <a href="https://cims.nyu.edu/~lsy/publications-by-topic.html">Young list</a>)</td>
+</tr>
+<tr>
+<td>Rössler attractor</td>
+<td>a = b = 0.2, c = 5.7</td>
+<td>D_KY = 2.0132; D₂ = 1.991 ± 0.065</td>
+<td><strong>N</strong> (Sprott)</td>
+</tr>
+<tr>
+<td>Ueda (Duffing-type) attractor</td>
+<td>B = 7.5, k = 0.05</td>
+<td>D_KY = 2.6741; D₂ = 2.675 ± 0.132</td>
+<td><strong>N</strong> (Sprott)</td>
+</tr>
+<tr>
+<td>Feigenbaum attractor (quadratic)</td>
+<td>r_∞ = 3.5699456718…</td>
+<td>dim_H = dim_B ∈ <strong>(0.5370, 0.5392)</strong>; claimed value <strong>0.538045143580549911…</strong> to about 50 decimals</td>
+<td>Interval: <strong>RB</strong> (<a href="https://arxiv.org/abs/2102.11239">Burbanks, Osbaldestin &amp; Thurlby 2021</a>). 50 digits: <strong>[PP]</strong> (<a href="https://arxiv.org/abs/2606.12052">Pollicott, arXiv:2606.12052</a>); whether they are interval-certified is [unverified]. The 27-digit cycle-expansion value is <strong>N</strong></td>
+</tr>
+<tr>
+<td>Feigenbaum attractors, cubic and quartic</td>
+<td>critical order 3, 4</td>
+<td>(0.6040, 0.6091); (0.6395, 0.6474)</td>
+<td><strong>RB</strong> (Burbanks et al. 2021)</td>
+</tr>
+<tr>
+<td>Affine Smale horseshoe</td>
+<td>stretch μ &gt; 2, contraction λ &lt; 1/2</td>
+<td>log 2/log μ + log 2/log(1/λ)</td>
+<td><strong>P</strong> (derived; standard)</td>
+</tr>
+<tr>
+<td>Smale–Williams solenoid</td>
+<td>contraction λ &lt; 1/2</td>
+<td>1 + log 2/log(1/λ)</td>
+<td>Conditions [unverified] (Bothe 1995 †; Simon 1997 †)</td>
+</tr>
+<tr>
+<td>Strange non-chaotic attractor (GOPY 1984)</td>
+<td>quasiperiodic forcing</td>
+<td>capacity 2, information 1 [unverified]</td>
+<td>The attractor is the graph of a function discontinuous almost everywhere: <strong>P</strong> (Keller 1996 †)</td>
+</tr>
+<tr>
+<td>Almost Mathieu spectrum</td>
+<td>any irrational α, λ ≠ 0</td>
+<td>a Cantor set</td>
+<td><strong>P</strong> (Ten Martini; Avila &amp; Jitomirskaya 2009 †; <a href="https://en.wikipedia.org/wiki/Almost_Mathieu_operator">Wikipedia</a>)</td>
+</tr>
+<tr>
+<td>Critical almost Mathieu spectrum</td>
+<td>λ = 1</td>
+<td>measure 0; dim_H ≤ 1/2 for all irrational α</td>
+<td>Measure 0: <strong>P</strong> (Last 1994 †; Avila–Krikorian 2006 †). The dim ≤ 1/2 statement is [unverified] from the abstract (<a href="https://arxiv.org/abs/1909.04429">Jitomirskaya &amp; Krasovsky</a>)</td>
+</tr>
+<tr>
+<td>Fractal basin boundaries</td>
+<td>chaotic systems</td>
+<td>Wada property, three or more basins</td>
+<td><strong>P</strong> as a topological property (Kennedy &amp; Yorke 1991 †)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="f-random-fractals-almost-sure-hausdorff-dimensions">F. Random fractals (almost-sure Hausdorff dimensions)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Closed form</th>
+<th>Decimal</th>
+<th>Status</th>
+<th>Key reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brownian path, d ≥ 2</td>
+<td>2</td>
+<td>2</td>
+<td><strong>P</strong></td>
+<td>Taylor 1953 †; <a href="https://math.bme.hu/~gabor/BMinvit.pdf">Peres notes, Thm 6.1</a></td>
+</tr>
+<tr>
+<td>Graph of 1D Brownian motion</td>
+<td>3/2</td>
+<td>1.5</td>
+<td><strong>P</strong></td>
+<td>Taylor (1955 †, [unverified year]); Peres notes</td>
+</tr>
+<tr>
+<td>Zero set of 1D Brownian motion</td>
+<td>1/2</td>
+<td>0.5</td>
+<td><strong>P</strong></td>
+<td>Peres notes, Thm 11.13</td>
+</tr>
+<tr>
+<td>Planar Brownian frontier</td>
+<td><strong>4/3</strong></td>
+<td>1.3333</td>
+<td><strong>P</strong> (Mandelbrot's conjecture)</td>
+<td><a href="https://arxiv.org/abs/math/0010165">Lawler, Schramm &amp; Werner</a></td>
+</tr>
+<tr>
+<td>Planar Brownian cut points</td>
+<td>3/4</td>
+<td>0.75</td>
+<td><strong>P</strong></td>
+<td><a href="https://arxiv.org/abs/math/0003156">LSW II</a></td>
+</tr>
+<tr>
+<td>Planar Brownian pioneer points</td>
+<td>7/4</td>
+<td>1.75</td>
+<td><strong>P</strong></td>
+<td>LSW II</td>
+</tr>
+<tr>
+<td>Fractional Brownian motion (fBm) graph, d = 1</td>
+<td>2 − H</td>
+<td>e.g. 1.3 at H = 0.7</td>
+<td><strong>P</strong></td>
+<td>Orey 1970 †; Adler 1981 †; Kahane 1985 †</td>
+</tr>
+<tr>
+<td>fBm range in ℝ^d</td>
+<td>min(d, 1/H)</td>
+<td>—</td>
+<td><strong>P</strong></td>
+<td><a href="https://www.stt.msu.edu/~xiaoyimi/dimfbmf.pdf">Wu &amp; Xiao</a></td>
+</tr>
+<tr>
+<td>fBm level sets, d = 1</td>
+<td>1 − H</td>
+<td>—</td>
+<td><strong>P</strong></td>
+<td>Kahane †; Adler †</td>
+</tr>
+<tr>
+<td>α-stable range; graph; zero set</td>
+<td>min(α, d); max(1, 2 − 1/α); 1 − 1/α</td>
+<td>—</td>
+<td><strong>P</strong></td>
+<td>McKean; Blumenthal–Getoor 1962 † (via <a href="https://link.springer.com/article/10.1007/s10959-009-0224-8">Wolf 2010</a>)</td>
+</tr>
+<tr>
+<td>SLE_κ trace</td>
+<td>min(2, 1 + κ/8)</td>
+<td>—</td>
+<td><strong>P</strong></td>
+<td>Rohde–Schramm (upper bound) †; <a href="https://projecteuclid.org/journals/annals-of-probability/volume-36/issue-4/The-dimension-of-the-SLE-curves/10.1214/07-AOP364.pdf">Beffara 2008</a></td>
+</tr>
+<tr>
+<td>SLE_κ outer boundary, κ &gt; 4</td>
+<td>1 + 2/κ</td>
+<td>4/3 at κ = 6</td>
+<td><strong>P</strong></td>
+<td>Duality: Zhan †; Dubédat †; Miller–Sheffield †</td>
+</tr>
+<tr>
+<td>SLE_κ double points; cut points (4 &lt; κ &lt; 8)</td>
+<td>2 − (12 − κ)(4 + κ)/(8κ); 3 − 3κ/8</td>
+<td>both 3/4 at κ = 6</td>
+<td><strong>P</strong></td>
+<td><a href="https://arxiv.org/abs/1303.4725">Miller &amp; Wu</a></td>
+</tr>
+<tr>
+<td>CLE_κ gasket</td>
+<td>2 − (8 − κ)(3κ − 8)/(32κ)</td>
+<td>91/48 (κ = 6); 187/96 (κ = 3); 15/8 (κ = 4)</td>
+<td><strong>P</strong></td>
+<td><a href="https://arxiv.org/abs/1206.0725">Miller, Sun &amp; Wilson 2014</a>; Nacu–Werner †</td>
+</tr>
+<tr>
+<td>2D critical percolation: cluster; hull; accessible perimeter; red bonds</td>
+<td>91/48; 7/4; 4/3; 3/4</td>
+<td>1.895833; 1.75; 1.3333; 0.75</td>
+<td><strong>P</strong> for site percolation on the triangular lattice</td>
+<td><a href="https://www.unige.ch/~smirnov/papers/smw-j.pdf">Smirnov &amp; Werner 2001</a>; Smirnov 2001 †</td>
+</tr>
+<tr>
+<td>2D percolation backbone</td>
+<td>2 − ξ, where √(36ξ + 3)/4 + sin(2π√(12ξ + 1)/3) = 0</td>
+<td><strong>1.6433331633</strong> (ξ = 0.35666683671…), transcendental</td>
+<td><strong>[PP]</strong>. The arXiv abstract calls it a "derivation"; <em>Quanta</em> and OEIS describe it as proved. Companion <em>PRL</em> 134:117101 is published</td>
+<td><a href="https://arxiv.org/abs/2309.05050">Nolin, Qian, Sun &amp; Zhuang</a>; <a href="https://oeis.org/A370088">OEIS A370088</a>; <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.134.117101">PRL 2025</a></td>
+</tr>
+<tr>
+<td>3D percolation cluster</td>
+<td>none known</td>
+<td><strong>2.52295(15)</strong></td>
+<td><strong>N</strong></td>
+<td><a href="https://arxiv.org/abs/1302.0421">Wang et al. 2013</a></td>
+</tr>
+<tr>
+<td>Loop-erased random walk (SLE₂)</td>
+<td>5/4</td>
+<td>1.25</td>
+<td><strong>P</strong></td>
+<td>LSW 2004 †; Kenyon 2000 †</td>
+</tr>
+<tr>
+<td>2D self-avoiding walk (conjecturally SLE_{8/3})</td>
+<td>4/3 (ν = 3/4)</td>
+<td>1.3333</td>
+<td><strong>C (physics-exact)</strong> (Nienhuis 1982 †)</td>
+<td><a href="https://www.unige.ch/~smirnov/papers/saw-j.pdf">Duminil-Copin &amp; Smirnov 2012</a></td>
+</tr>
+<tr>
+<td>3D self-avoiding walk</td>
+<td>1/ν</td>
+<td>≈ 1.70185 (ν = 0.587597(7))</td>
+<td><strong>N</strong></td>
+<td>Clisby 2010 (critical-phenomena report)</td>
+</tr>
+<tr>
+<td>Ising spin interface (SLE₃); FK-Ising interface (SLE_{16/3})</td>
+<td>11/8; 5/3</td>
+<td>1.375; 1.6667</td>
+<td><strong>P</strong></td>
+<td>Chelkak–Smirnov 2012 †; Smirnov 2010 †</td>
+</tr>
+<tr>
+<td>Gaussian free field level line (SLE₄)</td>
+<td>3/2</td>
+<td>1.5</td>
+<td><strong>P</strong></td>
+<td>Schramm &amp; Sheffield 2009 †</td>
+</tr>
+<tr>
+<td>Uniform spanning tree Peano curve (SLE₈)</td>
+<td>2</td>
+<td>2</td>
+<td><strong>P</strong></td>
+<td>LSW 2004 †</td>
+</tr>
+<tr>
+<td>GFF a-thick points</td>
+<td>2 − a (Hu–Miller–Peres normalization)</td>
+<td>—</td>
+<td><strong>P</strong></td>
+<td><a href="https://arxiv.org/abs/0902.3842">Hu, Miller &amp; Peres</a></td>
+</tr>
+<tr>
+<td>Brownian map / Brownian sphere</td>
+<td>4, and homeomorphic to S²</td>
+<td>4</td>
+<td><strong>P</strong></td>
+<td><a href="https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Article-ICM2014.pdf">Le Gall ICM 2014</a></td>
+</tr>
+<tr>
+<td>Brownian sphere, conformal dimension</td>
+<td>2</td>
+<td>2</td>
+<td><strong>P-claimed [PP]</strong></td>
+<td><a href="https://arxiv.org/abs/2603.24473">Miller &amp; Tian, arXiv:2603.24473</a></td>
+</tr>
+<tr>
+<td>√(8/3)-Liouville quantum gravity (LQG) metric</td>
+<td>4</td>
+<td>4</td>
+<td><strong>P</strong></td>
+<td><a href="https://dspace.mit.edu/handle/1721.1/126710">Miller &amp; Sheffield</a></td>
+</tr>
+<tr>
+<td>γ-LQG metric, γ ≠ √(8/3)</td>
+<td>d_γ unknown; strictly increasing in γ. Watabiki's formula is false for small γ</td>
+<td>—</td>
+<td><strong>Open</strong></td>
+<td><a href="https://arxiv.org/abs/1807.01072">Ding &amp; Gwynne</a>; <a href="https://arxiv.org/abs/2510.16431">Holden &amp; Sun 2025</a></td>
+</tr>
+<tr>
+<td>Aldous continuum random tree (CRT)</td>
+<td>2</td>
+<td>2 (Int)</td>
+<td><strong>P</strong></td>
+<td>Duquesne–Le Gall; Haas–Miermont</td>
+</tr>
+<tr>
+<td>α-stable tree, 1 &lt; α ≤ 2</td>
+<td>α/(α − 1)</td>
+<td>3 at α = 3/2 (Int)</td>
+<td><strong>P</strong></td>
+<td><a href="https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Haustable.pdf">Duquesne &amp; Le Gall</a></td>
+</tr>
+<tr>
+<td>Mandelbrot cascade, b-ary, E W = 1</td>
+<td>1 − E[W log_b W]</td>
+<td>—</td>
+<td><strong>P</strong> (Kahane–Peyrière 1976 †)</td>
+<td><a href="https://arxiv.org/abs/1408.6944">Heurteaux</a></td>
+</tr>
+<tr>
+<td>Gaussian multiplicative chaos e^{γX}</td>
+<td>non-degenerate iff γ² &lt; 2d; carried by thick points of dimension d − γ²/2</td>
+<td>—</td>
+<td><strong>P</strong> †</td>
+<td><a href="https://arxiv.org/abs/1305.6221">Rhodes &amp; Vargas</a></td>
+</tr>
+<tr>
+<td>Fractal ("Mandelbrot") percolation</td>
+<td>2 + log p/log M, given non-extinction</td>
+<td>—</td>
+<td><strong>P</strong></td>
+<td><a href="https://www.impan.pl/~rams/HK_proceedings_final.pdf">Rams &amp; Simon</a></td>
+</tr>
+<tr>
+<td>Random recursive constructions</td>
+<td>s solving E Σ R_i^s = 1</td>
+<td>—</td>
+<td><strong>P</strong></td>
+<td>Mauldin–Williams 1986 †; Falconer 1986 †</td>
+</tr>
+<tr>
+<td>DLA (2D)</td>
+<td>none; <strong>Kesten gives D ≥ 3/2</strong></td>
+<td>≈ 1.71</td>
+<td>Bound: <strong>P</strong>. Value: <strong>N</strong>. D &lt; 2 is <strong>open</strong></td>
+<td>Kesten 1987 †, via <a href="https://arxiv.org/abs/2307.14931">Losev &amp; Smirnov 2025</a></td>
+</tr>
+<tr>
+<td>Dielectric breakdown model DBM(η), planar</td>
+<td>D ≥ 2 − η/2</td>
+<td>—</td>
+<td><strong>P</strong></td>
+<td><a href="https://link.springer.com/article/10.1007/s00220-025-05276-8">Losev &amp; Smirnov, CMP 2025</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-number-theoretic-spectral-and-geometric-measure-objects">G. Number-theoretic, spectral and geometric-measure objects</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Value</th>
+<th>Status</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apollonian gasket (residual set)</td>
+<td><strong>δ = 1.3056867280498771846…</strong> (128 decimals, ± 10⁻¹²⁹); no closed form</td>
+<td><strong>CAP</strong></td>
+<td><a href="https://arxiv.org/abs/2406.04922">Vytnova &amp; Wormell, Invent. Math. 2024</a></td>
+</tr>
+<tr>
+<td>Apollonian circle counting</td>
+<td>N(curvature ≤ T) ~ c T^δ</td>
+<td><strong>P</strong></td>
+<td><a href="https://www.ams.org/jams/2011-24-02/S0894-0347-2010-00684-4/">Kontorovich &amp; Oh 2011</a>†</td>
+</tr>
+<tr>
+<td>E₂ (continued fractions with digits 1 and 2)</td>
+<td><strong>0.531280506277205141624468647368…</strong> (100 digits)</td>
+<td><strong>CAP</strong></td>
+<td><a href="https://ar5iv.arxiv.org/html/1611.09276">Jenkinson &amp; Pollicott 2018</a></td>
+</tr>
+<tr>
+<td>E_N, large N</td>
+<td>1 − 6/(π²N) − 72 log N/(π⁴N²) + O(1/N²)</td>
+<td><strong>P</strong> (Hensley 1992 †; formula recalled)</td>
+<td>Asymptotic only: it gives 0.568 at N = 2</td>
+</tr>
+<tr>
+<td>Badly approximable numbers</td>
+<td>dim 1, Lebesgue measure 0</td>
+<td><strong>P</strong> (Jarník 1928)</td>
+<td><a href="https://arxiv.org/abs/2509.05687">Beresnevich &amp; Velani 2025</a></td>
+</tr>
+<tr>
+<td>τ-well-approximable numbers</td>
+<td>2/(τ + 1) for ‖qx‖ &lt; q^−τ; equivalently 2/τ′ for |x − p/q| &lt; q^−τ′; Salem sets</td>
+<td><strong>P</strong> (Jarník 1929; Besicovitch 1934; Kaufman 1981)</td>
+<td>Beresnevich &amp; Velani</td>
+</tr>
+<tr>
+<td>Besicovitch–Eggleston digit-frequency sets</td>
+<td>−Σ p_i log p_i/log b; binary with one-third ones: 0.918296</td>
+<td><strong>P</strong> (Besicovitch 1934 †; Eggleston 1949 †)</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Kakeya sets in ℝ²</td>
+<td>2</td>
+<td><strong>P</strong> (Davies 1971 †)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Kakeya sets in ℝ³</td>
+<td>3 (Hausdorff and Minkowski)</td>
+<td><strong>P-claimed [PP]</strong>; community-accepted</td>
+<td><a href="https://arxiv.org/abs/2502.17655">Wang &amp; Zahl, arXiv:2502.17655</a></td>
+</tr>
+<tr>
+<td>Kakeya sets in ℝⁿ, n ≥ 4</td>
+<td>n</td>
+<td><strong>C</strong></td>
+<td><a href="https://www.quantamagazine.org/once-in-a-century-proof-settles-maths-kakeya-conjecture-20250314/">Quanta 2025</a></td>
+</tr>
+<tr>
+<td>Rauzy gasket (Arnoux–Rauzy parameters)</td>
+<td>dim_H &lt; 2; equals the affinity dimension; published bounds roughly 1.19–1.74 [unverified]</td>
+<td>&lt; 2: <strong>P</strong> (<a href="https://arxiv.org/abs/1311.5361">Avila, Hubert &amp; Skripchenko</a>). Equality: <strong>[PP]</strong>, authors [unverified] (<a href="https://arxiv.org/abs/2312.04999">arXiv:2312.04999</a>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Sierpiński gasket, analysis</td>
+<td>d_w = log 5/log 2 = <strong>2.321928</strong>; d_s = 2 log 3/log 5 = <strong>1.365212</strong> = 2d_f/d_w</td>
+<td><strong>P</strong> (Barlow–Perkins 1988 †; Kigami 2001 †)</td>
+<td>computed</td>
+</tr>
+<tr>
+<td>Sierpiński carpet, analysis</td>
+<td>d_w ≈ 2.097 [unverified]; d_w &gt; 2</td>
+<td>d_w &gt; 2: <strong>P</strong> (<a href="https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/blms.12742">Kajino 2023</a>). Brownian motion unique: <strong>P</strong> (BBKT 2010 †)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Percolation incipient infinite cluster</td>
+<td>spectral dimension 4/3</td>
+<td><strong>P</strong> in high dimensions only (<a href="https://link.springer.com/article/10.1007/s00222-009-0208-4">Kozma &amp; Nachmias 2009</a>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Cantor string</td>
+<td>complex dimensions D + inp, p = 2π/log 3 = 5.719202</td>
+<td><strong>P</strong></td>
+<td><a href="https://preprints.ihes.fr/storage/Maier_.pdf">Lapidus (IHES)</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="three-patterns-in-the-catalogue">Three patterns in the catalogue</h3>
+<p><strong>Where the exact values live.</strong> Deterministic, well-separated self-similar sets always have closed forms. Beyond them, exact values concentrate in two places:</p>
+<ul>
+<li>the planar conformal world, where one κ-formula family generates 5/4, 4/3, 11/8, 3/2, 5/3, 7/4, 91/48 and 187/96;</li>
+<li>the number-theoretic transfer-operator world, where no closed form exists but 50 to 128 certified digits do.</li>
+</ul>
+<p>Every nontrivial critical dimension in three dimensions (percolation, the self-avoiding walk, loop-erased walk) is numerical only (<a href="https://arxiv.org/abs/1302.0421">Wang et al. 2013</a>). DLA inverts the 12A/12B split: it is defined exactly, like a mathematical fractal, but its dimension is known only statistically.</p>
+<p><strong>Most "fractal" pictures are not of fractional-dimension sets.</strong> The dragon, Lévy curve, Gosper curve, H-tree, Pythagoras tree, space-filling curves, Sierpiński tetrahedron and all positive-area Julia sets have integer dimension. The fraction belongs to a boundary, a measure or a spectrum.</p>
+<p><strong>Status and fame are uncorrelated.</strong> The Lorenz and Hénon attractors are among the most reproduced images in science. Their famous dimensions are numerical, and the Hénon picture is not even proved to be a strange attractor.</p>
+<h2 id="theorems-and-open-problems-what-was-settled-by-30-september-2026">Theorems and open problems: what was settled by 30 September 2026</h2>
+<p>The decade 2015–2026 was unusually productive, and the pattern of what fell is informative. Problems yielded when a new structural tool arrived:</p>
+<ul>
+<li>Hochman's inverse theorem for entropy;</li>
+<li>Shen's analysis of Weierstrass graphs;</li>
+<li>the Wang–Zahl volume estimates for tubes;</li>
+<li>thin-group expansion for Apollonian and Zaremba problems;</li>
+<li>rigorous transfer-operator numerics for 100-plus digits.</li>
+</ul>
+<p>Problems about <em>general</em> objects did not yield: arbitrary real overlaps, full MLC, DLA, three-dimensional criticality. The table groups results by subject.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Statement</th>
+<th>Status, 30 Sept 2026</th>
+<th>Key source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Self-similar sets</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hutchinson attractor</td>
+<td>Every finite family of contractions has a unique compact attractor and, for each probability vector, a unique invariant measure</td>
+<td><strong>P</strong></td>
+<td><a href="https://doi.org/10.1512/iumj.1981.30.30055">Hutchinson 1981</a>†</td>
+</tr>
+<tr>
+<td>Moran formula</td>
+<td>Under OSC, dim_H = s with Σ r_i^s = 1, and 0 &lt; H^s &lt; ∞</td>
+<td><strong>P</strong></td>
+<td><a href="https://doi.org/10.1017/S0305004100022684">Moran 1946</a>†</td>
+</tr>
+<tr>
+<td>Schief</td>
+<td>OSC ⇔ strong OSC ⇔ H^s(F) &gt; 0</td>
+<td><strong>P</strong></td>
+<td><a href="https://doi.org/10.1090/S0002-9939-1994-1191872-1">Schief 1994</a>†</td>
+</tr>
+<tr>
+<td>Falconer 1989</td>
+<td>dim_H = dim_B for every self-similar set, with or without overlaps</td>
+<td><strong>P</strong></td>
+<td>Falconer 1989 †</td>
+</tr>
+<tr>
+<td>Exact-overlaps conjecture (Simon)</td>
+<td>On the line, no exact overlaps ⇒ dim = min(1, s)</td>
+<td><strong>Open</strong> in general. <strong>P</strong> for algebraic contractions with arbitrary translations (<a href="https://arxiv.org/abs/2001.01332">Rapaport</a>; journal [unverified]) and all-algebraic parameters (<a href="https://arxiv.org/abs/1212.1873">Hochman 2014</a>). Countably many exceptions in some families (<a href="https://arxiv.org/abs/2503.21923">Wu, arXiv:2503.21923</a> <strong>[PP]</strong>). Hochman's criterion alone cannot settle it (<a href="https://www.sciencedirect.com/science/article/pii/S0001870820305776">Baker 2021</a>)</td>
+<td><a href="https://ems.press/content/book-chapter-files/33263">Varjú ICM 2022 survey</a></td>
+</tr>
+<tr>
+<td>Bernoulli convolution dimension</td>
+<td>dim ν_λ = min(1, h/log λ⁻¹) for all λ</td>
+<td><strong>P</strong> (Hochman for algebraic λ; Varjú 2019 for transcendental λ)</td>
+<td><a href="https://annals.math.princeton.edu/2019/189-3/p09">Varjú 2019</a></td>
+</tr>
+<tr>
+<td>Bernoulli convolution absolute continuity</td>
+<td>Which λ give absolutely continuous ν_λ? Are Pisot reciprocals the only λ with dim &lt; 1?</td>
+<td><strong>Open</strong>. Almost-everywhere absolute continuity: <strong>P</strong> (Solomyak 1995 †). Exceptions have dimension 0 (Shmerkin 2014 †)</td>
+<td><a href="https://projecteuclid.org/journals/annals-of-probability/volume-47/issue-4/On-the-dimension-of-Bernoulli-convolutions/10.1214/18-AOP1324.full">Breuillard &amp; Varjú 2019</a></td>
+</tr>
+<tr>
+<td><strong>Self-affine sets</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Planar self-affine dimension</td>
+<td>dim_H = min(2, d_A) under strong irreducibility and SOSC</td>
+<td><strong>P</strong></td>
+<td><a href="https://doi.org/10.1007/s00222-018-00849-y">BHR 2019</a>; <a href="https://arxiv.org/abs/1904.09812">Hochman &amp; Rapaport</a></td>
+</tr>
+<tr>
+<td>Self-affine measures in ℝ³</td>
+<td>Lyapunov dimension under strong irreducibility, proximality and separation</td>
+<td><strong>P</strong></td>
+<td><a href="https://doi.org/10.1016/j.aim.2024.109734">Rapaport 2024</a></td>
+</tr>
+<tr>
+<td>Self-affine sets in ℝ^d, d ≥ 4, and non-proximal cases</td>
+<td>—</td>
+<td><strong>Open</strong>. Das–Simmons "dimension gap" in ℝ³ (2017 †)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Projections, Kakeya, Furstenberg</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Marstrand–Mattila projections</td>
+<td>dim proj_V F = min(dim_H F, m) for almost every V</td>
+<td><strong>P</strong></td>
+<td><a href="https://doi.org/10.1112/plms/s3-4.1.257">Marstrand 1954</a>†; Mattila 1975 †</td>
+</tr>
+<tr>
+<td>Planar Furstenberg sets</td>
+<td>Sharp dimension bound, with the sharp projection exceptional set as a consequence</td>
+<td><strong>P-claimed</strong>; journal [unverified]</td>
+<td><a href="https://arxiv.org/abs/2308.08819">Ren &amp; Wang, arXiv:2308.08819</a></td>
+</tr>
+<tr>
+<td>Kakeya in ℝ³</td>
+<td>Every Besicovitch set has Hausdorff and Minkowski dimension 3</td>
+<td><strong>P-claimed [PP]</strong>. <em>Quanta</em>: "no error was found … everyone became convinced of its soundness". Cited in the 2026 Fields Medal</td>
+<td><a href="https://arxiv.org/abs/2502.17655">Wang &amp; Zahl</a>; <a href="https://arxiv.org/abs/2604.03416">Guth, Bourbaki</a> <strong>[PP]</strong>; <a href="https://www.quantamagazine.org/hong-wang-wins-2026-fields-medal-the-third-woman-ever-20260723/">Quanta 2026</a></td>
+</tr>
+<tr>
+<td>Kakeya in ℝⁿ, n ≥ 4, and the restriction conjecture</td>
+<td>—</td>
+<td><strong>C</strong></td>
+<td><a href="https://www.quantamagazine.org/once-in-a-century-proof-settles-maths-kakeya-conjecture-20250314/">Quanta 2025</a></td>
+</tr>
+<tr>
+<td>Furstenberg intersection conjecture</td>
+<td>dim_H((uA + v) ∩ B) ≤ max{0, dim A + dim B − 1} for ×p- and ×q-invariant A, B with log p/log q irrational</td>
+<td><strong>P</strong> (independently Shmerkin 2019 and Wu 2019)</td>
+<td><a href="https://annals.math.princeton.edu/2019/189-3/p02">Wu, Annals 2019</a>; <a href="https://annals.math.princeton.edu/wp-content/uploads/annals-v189-n2-p01-s.pdf">Shmerkin</a></td>
+</tr>
+<tr>
+<td>Furstenberg ×2 ×3 measure rigidity</td>
+<td>A ×2- and ×3-invariant ergodic measure is Lebesgue or finitely supported</td>
+<td><strong>Open</strong>. Positive-entropy case: <strong>P</strong> (Rudolph 1990 †)</td>
+<td>Furstenberg 1967 †</td>
+</tr>
+<tr>
+<td>Fractal uncertainty principle</td>
+<td>Porous δ-regular sets with δ &lt; 1 admit no function concentrated in both position and frequency; essential spectral gap for convex co-compact hyperbolic surfaces</td>
+<td><strong>P</strong></td>
+<td><a href="https://annals.math.princeton.edu/2018/187-3/p05">Bourgain &amp; Dyatlov 2018</a></td>
+</tr>
+<tr>
+<td><strong>Fractal graphs</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Weierstrass graph, Hausdorff dimension</td>
+<td>2 + log λ/log b for integer b ≥ 2 and all λ ∈ (1/b, 1)</td>
+<td><strong>P</strong></td>
+<td><a href="https://link.springer.com/article/10.1007/s00209-017-1949-1">Shen 2018</a></td>
+</tr>
+<tr>
+<td>Weierstrass-type dichotomy</td>
+<td>For real-analytic periodic φ, W is either analytic or has full dimension</td>
+<td><strong>P</strong></td>
+<td><a href="https://link.springer.com/article/10.1007/s00222-021-01060-2">Ren &amp; Shen 2021</a></td>
+</tr>
+<tr>
+<td>Weierstrass, non-integer b and general C² φ</td>
+<td>—</td>
+<td><strong>Open</strong> ("still ongoing")</td>
+<td><a href="https://www.mdpi.com/2504-3110/9/3/143">Qiu &amp; Liang 2025</a></td>
+</tr>
+<tr>
+<td><strong>Complex dynamics</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>M is connected</td>
+<td>Conformal isomorphism ℂ \ M → ℂ \ D̄</td>
+<td><strong>P</strong> (Douady &amp; Hubbard 1982 †)</td>
+<td><a href="https://en.wikipedia.org/wiki/Mandelbrot_set">Wikipedia</a></td>
+</tr>
+<tr>
+<td>dim_H ∂M = 2</td>
+<td>—</td>
+<td><strong>P</strong></td>
+<td><a href="https://doi.org/10.2307/120965">Shishikura 1998</a></td>
+</tr>
+<tr>
+<td>Area of ∂M = 0</td>
+<td>—</td>
+<td><strong>C</strong></td>
+<td><a href="https://arxiv.org/abs/2512.24171">Dudko 2025</a> <strong>[PP survey]</strong></td>
+</tr>
+<tr>
+<td>MLC</td>
+<td>M is locally connected</td>
+<td><strong>Open</strong> (conjectured by Douady–Hubbard, 1984–85 Orsay notes). <strong>P</strong> at non-infinitely-renormalizable parameters (Yoccoz †), primitive bounded combinatorics (Kahn–Lyubich †) and some bounded satellite parameters (<a href="https://link.springer.com/article/10.1007/s00039-023-00637-8">Dudko &amp; Lyubich, GAFA 2023</a>). <strong>P-claimed [PP]</strong> at all Feigenbaum (bounded-type) parameters (<a href="https://arxiv.org/abs/2309.02107">arXiv:2309.02107</a>). Remaining: unbounded satellite combinatorics</td>
+<td><a href="https://arxiv.org/abs/2512.24171">Dudko 2025</a>; <a href="https://www.quantamagazine.org/the-quest-to-decode-the-mandelbrot-set-maths-famed-fractal-20240126/">Quanta 2024</a></td>
+</tr>
+<tr>
+<td>Density of hyperbolicity (DH)</td>
+<td>Hyperbolic parameters are dense</td>
+<td><strong>C</strong> in ℂ (MLC ⇒ DH, <strong>P</strong>). <strong>P</strong> on the real line (Lyubich 1997 †; Graczyk–Świątek 1997 †)</td>
+<td>Quanta 2024</td>
+</tr>
+<tr>
+<td>No wandering domains</td>
+<td>Every Fatou component of a rational map is eventually periodic</td>
+<td><strong>P</strong> (Sullivan 1985 †)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Positive-area Julia sets</td>
+<td>They exist</td>
+<td><strong>P</strong></td>
+<td><a href="https://annals.math.princeton.edu/wp-content/uploads/annals-v176-n2-p01-p.pdf">Buff &amp; Chéritat 2012</a></td>
+</tr>
+<tr>
+<td>Tan Lei similarity</td>
+<td>M is asymptotically similar to J_c at Misiurewicz points</td>
+<td><strong>P</strong></td>
+<td><a href="https://link.springer.com/article/10.1007/BF02098448">Tan Lei 1990</a></td>
+</tr>
+<tr>
+<td>Universality of M</td>
+<td>Copies of M are dense in any non-persistent bifurcation locus</td>
+<td><strong>P</strong> (statement from memory of the paper †)</td>
+<td><a href="https://dash.harvard.edu/handle/1/3445974">McMullen 2000</a></td>
+</tr>
+<tr>
+<td>π in M</td>
+<td>ε·N(ε) → π at c = −3/4 + iε, and analogues</td>
+<td><strong>P</strong> at c = 1/4 (Klebanoff 2001; Siewert 2023, venue [unverified]). <strong>P-claimed [PP]</strong> at −3/4, −5/4 and every bifurcation point</td>
+<td><a href="https://arxiv.org/abs/2505.07138">Brockmoeller, Scherz &amp; Srkalovic 2025</a></td>
+</tr>
+<tr>
+<td>Continuity of dim J_c on the real line</td>
+<td>Answers a question of Yoccoz</td>
+<td><strong>P</strong> (the exact scope needs re-reading)</td>
+<td><a href="https://link.springer.com/article/10.1007/s00220-022-04568-7">Dobbs, Graczyk &amp; Mihalache 2023</a></td>
+</tr>
+<tr>
+<td><strong>Chaotic attractors and spectra</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Smale's 14th problem</td>
+<td>The Lorenz equations at classical parameters have a robust singular-hyperbolic attractor with an SRB measure</td>
+<td><strong>CAP</strong> (Tucker 1999/2002). An analytic proof exists only in a related model (<a href="https://ar5iv.arxiv.org/html/1508.07565">Ovsyannikov &amp; Turaev</a>)</td>
+<td><a href="https://link.springer.com/article/10.1007/s002080010018">Tucker 2002</a></td>
+</tr>
+<tr>
+<td>Lorenz Hausdorff dimension</td>
+<td>—</td>
+<td><strong>Open</strong>. No rigorous lower bound above 2 and no upper bound tighter than ≈ 2.401</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S1007570416301344">Leonov et al. 2016</a></td>
+</tr>
+<tr>
+<td>Hénon strange attractor at (1.4, 0.3)</td>
+<td>—</td>
+<td><strong>Open</strong>. No proof found; this is absence of evidence</td>
+<td><a href="https://www.osti.gov/biblio/22402534">Galias &amp; Tucker 2015</a>; <a href="https://link.springer.com/article/10.1007/s40598-024-00252-x">Hénon open problems 2024</a></td>
+</tr>
+<tr>
+<td>Kaplan–Yorke conjecture</td>
+<td>D₁ = D_KY for typical attractors</td>
+<td><strong>P</strong> for SRB measures of C² surface diffeomorphisms (Young 1982 + Ledrappier–Young 1985). <strong>C</strong> in general</td>
+<td><a href="https://cims.nyu.edu/~lsy/publications-by-topic.html">Young publication list</a></td>
+</tr>
+<tr>
+<td>Ten Martini problem</td>
+<td>The almost Mathieu spectrum is a Cantor set for all irrational α and λ ≠ 0</td>
+<td><strong>P</strong></td>
+<td>Avila &amp; Jitomirskaya 2009 †; <a href="https://en.wikipedia.org/wiki/Almost_Mathieu_operator">Wikipedia</a></td>
+</tr>
+<tr>
+<td>Dry Ten Martini problem</td>
+<td>All gaps predicted by gap labelling are open</td>
+<td><strong>Partly P</strong> (non-critical case, critical case per arXiv:2112.06869). Latest: <a href="https://arxiv.org/abs/2609.23467">arXiv:2609.23467</a> <strong>[PP]</strong>, not read. Full coverage [unverified]</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Random fractals</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mandelbrot's 4/3 conjecture</td>
+<td>The planar Brownian frontier has dimension 4/3</td>
+<td><strong>P</strong></td>
+<td><a href="https://arxiv.org/abs/math/0010165">LSW 2001</a></td>
+</tr>
+<tr>
+<td>Conformal invariance of percolation</td>
+<td>Cardy's formula; exploration path → SLE₆</td>
+<td><strong>P</strong> on the triangular lattice (Smirnov 2001 †)</td>
+<td><a href="https://www.unige.ch/~smirnov/papers/smw-j.pdf">Smirnov &amp; Werner</a></td>
+</tr>
+<tr>
+<td>Universality for bond percolation on ℤ²</td>
+<td>Convergence to SLE₆</td>
+<td><strong>Open</strong>. Claimed in a single-author preprint (<a href="https://arxiv.org/abs/2409.03235">arXiv:2409.03235</a> <strong>[PP]</strong>). Rotational invariance for FK models: Duminil-Copin (<a href="https://www.mathunion.org/fileadmin/IMU/Prizes/Fields/2022/IMU_Fields22_Duminil-Copin_citation.pdf">IMU</a>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2D self-avoiding walk</td>
+<td>ν = 3/4 and convergence to SLE_{8/3}</td>
+<td><strong>C (physics-exact)</strong>. Connective constant √(2 + √2): <strong>P</strong></td>
+<td><a href="https://www.unige.ch/~smirnov/papers/saw-j.pdf">Duminil-Copin &amp; Smirnov 2012</a></td>
+</tr>
+<tr>
+<td>LQG dimension d_γ</td>
+<td>Closed form for γ ≠ √(8/3)</td>
+<td><strong>Open</strong>. Watabiki's formula is disproved for small γ</td>
+<td><a href="https://arxiv.org/abs/1807.01072">Ding &amp; Gwynne</a></td>
+</tr>
+<tr>
+<td>DLA</td>
+<td>D &lt; 2, existence of a growth exponent, D ≈ 1.71</td>
+<td><strong>Open</strong>. Only Kesten's bound is proved</td>
+<td><a href="https://arxiv.org/abs/2307.14931">Losev &amp; Smirnov</a></td>
+</tr>
+<tr>
+<td>Alexander–Orbach</td>
+<td>d_s = 4/3 for critical percolation clusters</td>
+<td><strong>P</strong> in high dimensions only. <strong>Believed false</strong> in d = 2, 3 (d = 2 numerics ≈ 1.31, [unverified])</td>
+<td><a href="https://link.springer.com/article/10.1007/s00222-009-0208-4">Kozma &amp; Nachmias 2009</a></td>
+</tr>
+<tr>
+<td><strong>Analysis and number theory</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Weyl–Berry conjecture</td>
+<td>The Hausdorff version is false. The Minkowski ("modified") version holds in 1D, with constant (1 − D)2^{−(1−D)}(−ζ(D)), and fails in dimension ≥ 2</td>
+<td><strong>P</strong> (Brossard–Carmona 1986; Lapidus–Pomerance 1993 †; 1996)</td>
+<td><a href="https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/counterexamples-to-the-modified-weylberry-conjecture-on-fractal-drums/D3862242F59691663B08BEE2C09B51D2">Lapidus &amp; Pomerance 1996</a></td>
+</tr>
+<tr>
+<td>Riemann hypothesis and fractal strings</td>
+<td>RH ⇔ the inverse spectral problem (ISP)_D holds for every D ∈ (0, 1) other than 1/2</td>
+<td><strong>P</strong> (equivalence)</td>
+<td><a href="https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/jlms/52.1.15">Lapidus &amp; Maier 1995</a></td>
+</tr>
+<tr>
+<td>Apollonian local–global conjecture</td>
+<td>Every admissible integer occurs as a curvature</td>
+<td><strong>False</strong> (<strong>P</strong>: disproved by quadratic and quartic reciprocity). Density one: <strong>P</strong> (Bourgain–Kontorovich 2014 †)</td>
+<td><a href="https://arxiv.org/abs/2307.02749">Haag, Kertzer, Rickards &amp; Stange, Annals 2024</a></td>
+</tr>
+<tr>
+<td>Zaremba's conjecture</td>
+<td>Every q has a coprime a with partial quotients of a/q ≤ 5</td>
+<td>Density one with bound 5: <strong>P</strong> (<a href="https://ar5iv.arxiv.org/html/1310.3772">Huang 2015</a>). Full conjecture with an unspecified large constant: <strong>P-claimed [PP]</strong>. Bound 5 in full: <strong>open</strong></td>
+<td><a href="https://arxiv.org/abs/2605.02518">Zhang, arXiv:2605.02518</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="from-monsters-to-a-fields-medal-a-timeline-18722026">From monsters to a Fields Medal: a timeline, 1872–2026</h2>
+<p>The consistent motive from 1872 to 1938 was <strong>logical, not physical</strong>. Each "monster" refuted an intuition of analysis or topology:</p>
+<ul>
+<li>continuous implies differentiable;</li>
+<li>a curve is thin;</li>
+<li>dimension is an integer.</li>
+</ul>
+<p>Mandelbrot's innovation from 1967 onward was to argue that the monsters are the normal case in nature. That argument is the conceptual hinge between Parts 12A and 12B (<a href="https://mathshistory.st-andrews.ac.uk/HistTopics/fractals/">MacTutor</a>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Event</th>
+<th>Status and source note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c. 1500</td>
+<td>Leonardo's branching rule: total branch thickness is preserved at each height, Σd_i² = D²</td>
+<td>A scaling rule, not a dimension claim (Eloy 2011 †)</td>
+</tr>
+<tr>
+<td>Late 11th–13th c.</td>
+<td>Cosmati floors in Rome and Civita Castellana contain Sierpiński-like triangles at 3–4 levels</td>
+<td>Documented (<a href="http://www.formulas.it/formulog/wp-content/uploads/2014/12/sierpinski-aplimat.pdf">Conversano &amp; Tedeschini Lalli 2011</a>). The Anagni floor dates from 1231 (<a href="https://en.wikipedia.org/wiki/Anagni_Cathedral">Wikipedia</a>)</td>
+</tr>
+<tr>
+<td>1453</td>
+<td>Darb-i Imam girih (Isfahan): self-similar subdivision at two scales</td>
+<td>Quasicrystalline, <strong>not fractal</strong> (<a href="https://www.science.org/doi/10.1126/science.1135491">Lu &amp; Steinhardt 2007</a>)</td>
+</tr>
+<tr>
+<td>1733</td>
+<td>Swift: "a Flea / Hath smaller Fleas that on him prey"</td>
+<td>A literary precursor, later echoed by Richardson (1922 †)</td>
+</tr>
+<tr>
+<td>c. 1831</td>
+<td>Bolzano's continuous nowhere-differentiable function</td>
+<td>Unpublished until 1922 (<a href="https://en.wikipedia.org/wiki/Weierstrass_function">Wikipedia</a>). Rychlík's proof and the 1930 edition are [unverified]</td>
+</tr>
+<tr>
+<td>18 July 1872</td>
+<td>Weierstrass presents his function to the Berlin Academy</td>
+<td>First printed by du Bois-Reymond in 1875 † (<a href="https://mathshistory.st-andrews.ac.uk/HistTopics/fractals/">MacTutor</a>)</td>
+</tr>
+<tr>
+<td>1874</td>
+<td>H. J. S. Smith describes Cantor-type sets</td>
+<td><a href="https://en.wikipedia.org/wiki/Cantor_set">Wikipedia: Cantor set</a></td>
+</tr>
+<tr>
+<td>1879</td>
+<td>Netto: no continuous bijection from [0, 1] onto the square. Cayley poses the Newton-basin problem</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1883</td>
+<td>Cantor's ternary set, "a perfect set that is nowhere dense"</td>
+<td>Cantor, <em>Math. Ann.</em> 21 †</td>
+</tr>
+<tr>
+<td>1890 / 1891</td>
+<td>Peano and Hilbert space-filling curves</td>
+<td><em>Math. Ann.</em> 36, 38 †</td>
+</tr>
+<tr>
+<td>1904</td>
+<td>Von Koch curve, an "elementary geometric" curve without tangents</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1915 / 1916</td>
+<td>Sierpiński gasket; Sierpiński carpet (a universal plane curve)</td>
+<td><em>C. R.</em> 160, 162 †</td>
+</tr>
+<tr>
+<td>1916</td>
+<td>Hardy: ab ≥ 1 suffices for nowhere-differentiability</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1917</td>
+<td>Yoneyama's Lakes of Wada; Kakeya's needle problem</td>
+<td><a href="https://en.wikipedia.org/wiki/Lakes_of_Wada">Wikipedia: Lakes of Wada</a></td>
+</tr>
+<tr>
+<td>1918</td>
+<td>Hausdorff dimension; Julia's memoir wins the Grand Prix</td>
+<td><a href="https://doi.org/10.1007/BF01457179">Hausdorff</a>†; MacTutor</td>
+</tr>
+<tr>
+<td>1919–20</td>
+<td>Fatou's parallel theory; Besicovitch's needle construction (Perm 1919; reprinted 1928)</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1926</td>
+<td>Menger sponge (universal curve)</td>
+<td>Venue details [unverified]</td>
+</tr>
+<tr>
+<td>1928–37</td>
+<td>Bouligand's dimension; Besicovitch's "Sets of fractional dimensions"; Besicovitch–Ursell on Weierstrass-type graphs</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1938</td>
+<td>Lévy's systematic treatment of self-similarity; the Lévy C curve</td>
+<td>MacTutor</td>
+</tr>
+<tr>
+<td>1946</td>
+<td>Moran's dimension formula</td>
+<td><a href="https://doi.org/10.1017/S0305004100022684">Moran</a>†</td>
+</tr>
+<tr>
+<td>1954</td>
+<td>Marstrand's projection theorem</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1961</td>
+<td>Richardson's coastline and frontier data, published posthumously</td>
+<td><a href="https://en.wikipedia.org/wiki/How_Long_Is_the_Coast_of_Britain%3F_Statistical_Self-Similarity_and_Fractional_Dimension">Wikipedia</a></td>
+</tr>
+<tr>
+<td>1963</td>
+<td>Lorenz's equations</td>
+<td>†</td>
+</tr>
+<tr>
+<td>5 May 1967</td>
+<td>Mandelbrot, "How long is the coast of Britain?", <em>Science</em> 156:636. <strong>The paper does not use the word "fractal"</strong></td>
+<td>Same source</td>
+</tr>
+<tr>
+<td>1968</td>
+<td>Lindenmayer's L-systems; Mandelbrot–Van Ness fBm</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1974 / 1976</td>
+<td>Mandelbrot's cascades, made rigorous by Kahane–Peyrière</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1975</td>
+<td>"Fractal" coined in <em>Les objets fractals</em></td>
+<td>MacTutor</td>
+</tr>
+<tr>
+<td>1976</td>
+<td>Hénon map; Hofstadter butterfly; Rössler attractor</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1978</td>
+<td>Brooks &amp; Matelski's first picture of the Mandelbrot set, "a couple hundred asterisks"</td>
+<td><a href="https://www.quantamagazine.org/the-quest-to-decode-the-mandelbrot-set-maths-famed-fractal-20240126/">Quanta 2024</a></td>
+</tr>
+<tr>
+<td>1 March 1980</td>
+<td>Mandelbrot's IBM pictures; Carpenter's <em>Vol Libre</em> at SIGGRAPH</td>
+<td><a href="https://en.wikipedia.org/wiki/Mandelbrot_set">Wikipedia</a>; <a href="https://historyofinformation.com/detail.php?id=3239">History of Information</a></td>
+</tr>
+<tr>
+<td>1981</td>
+<td>Hutchinson's IFS theory; Witten–Sander DLA</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1982</td>
+<td><em>The Fractal Geometry of Nature</em>; Douady–Hubbard prove M connected; Genesis sequence in <em>Star Trek II</em>; Alexander–Orbach fractons; Nienhuis's O(n) exponents</td>
+<td>Naming of M after Mandelbrot: <strong>1982–1984</strong>, as sources conflict</td>
+</tr>
+<tr>
+<td>1983</td>
+<td>Grassberger–Procaccia correlation dimension; Hentschel–Procaccia D_q</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1984</td>
+<td>McMullen and Bedford carpets; Douady–Hubbard Orsay notes introduce MLC</td>
+<td><a href="https://www.quantamagazine.org/the-quest-to-decode-the-mandelbrot-set-maths-famed-fractal-20240126/">Quanta 2024</a></td>
+</tr>
+<tr>
+<td>1985</td>
+<td>Sullivan's no-wandering-domains theorem; Dewdney's <em>Scientific American</em> column (August); Barnsley–Demko coin "IFS"; Perlin noise at SIGGRAPH</td>
+<td><a href="http://www.mrob.com/pub/muency/scientificamerican.html">mrob</a></td>
+</tr>
+<tr>
+<td>1986</td>
+<td><em>The Beauty of Fractals</em></td>
+<td><a href="https://en.wikipedia.org/wiki/The_Beauty_of_Fractals">Wikipedia</a></td>
+</tr>
+<tr>
+<td>1987</td>
+<td>Kesten's DLA bound; Barnsley–Sloan compression patent filed</td>
+<td><a href="https://patents.google.com/patent/US4941193A/en">Google Patents</a></td>
+</tr>
+<tr>
+<td>1988</td>
+<td>Fractint; Barlow–Perkins Brownian motion on the gasket; Mauldin–Williams graph-directed constructions</td>
+<td><a href="https://en.wikipedia.org/wiki/Fractint">Wikipedia</a></td>
+</tr>
+<tr>
+<td>1989–93</td>
+<td>Kigami's Laplacian on the gasket</td>
+<td>†</td>
+</tr>
+<tr>
+<td>1990</td>
+<td>Tan Lei similarity; <em>The Algorithmic Beauty of Plants</em></td>
+<td>†</td>
+</tr>
+<tr>
+<td>1991</td>
+<td>Boll finds π in M; Sapoval's fractal drums; Kennedy–Yorke Wada basins; Benedicks–Carleson</td>
+<td><a href="http://www.pi-e.de/PDF/mandel.pdf">Klebanoff</a>; <a href="https://link.aps.org/doi/10.1103/PhysRevLett.67.2974">Sapoval</a></td>
+</tr>
+<tr>
+<td>1992</td>
+<td>Jacquin's automatic fractal coder; Draves's fractal flames</td>
+<td><a href="https://en.wikipedia.org/wiki/Fractal_compression">Wikipedia</a></td>
+</tr>
+<tr>
+<td>1993</td>
+<td>Melinda Green's Buddhabrot</td>
+<td><a href="https://en.wikipedia.org/wiki/Buddhabrot">Wikipedia</a></td>
+</tr>
+<tr>
+<td>1994</td>
+<td>Yoccoz's Fields Medal</td>
+<td>Citation [unverified]</td>
+</tr>
+<tr>
+<td>1995</td>
+<td>Cohen, "Fractal antennas: Part 1"; Lapidus–Maier; Solomyak</td>
+<td><a href="https://en.wikipedia.org/wiki/Fractal_antenna">Wikipedia</a></td>
+</tr>
+<tr>
+<td>1998</td>
+<td>Shishikura: dim ∂M = 2; McMullen's dimension algorithm</td>
+<td><a href="https://doi.org/10.2307/120965">Shishikura</a></td>
+</tr>
+<tr>
+<td>1999</td>
+<td>Tucker announces the Lorenz attractor; Sweet–Ott–Yorke Wada spheres; Eglash's <em>African Fractals</em>; Taylor–Micolich–Jonas on Pollock (see 12B)</td>
+<td><a href="https://www.nature.com/articles/20573">Nature</a></td>
+</tr>
+<tr>
+<td>2000–01</td>
+<td>Schramm's SLE; LSW prove 4/3; Smirnov's conformal invariance</td>
+<td><a href="https://arxiv.org/abs/math/0010165">LSW</a></td>
+</tr>
+<tr>
+<td>2006</td>
+<td>Werner's Fields Medal</td>
+<td><a href="https://en.wikipedia.org/wiki/Fields_Medal">Wikipedia</a></td>
+</tr>
+<tr>
+<td>2007</td>
+<td>Le Gall: the Brownian map has dimension 4</td>
+<td><a href="https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Article-ICM2014.pdf">Le Gall ICM</a></td>
+</tr>
+<tr>
+<td>2008–09</td>
+<td>Beffara's SLE dimension; Ten Martini (Avila–Jitomirskaya); Kozma–Nachmias; the Mandelbulb</td>
+<td>† / as cited</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>Smirnov's and Lindenstrauss's Fields Medals; Mandelbrot dies on 14 October</td>
+<td><a href="https://www.theregister.com/2010/10/18/mandelbrot_obituary/">The Register</a></td>
+</tr>
+<tr>
+<td>2012</td>
+<td>Buff–Chéritat positive-area Julia sets; honeycomb connective constant √(2 + √2); Förstemann's M area</td>
+<td>as cited</td>
+</tr>
+<tr>
+<td>2013</td>
+<td>Hofstadter butterfly in graphene moiré superlattices; SuperFractalThing perturbation zooms</td>
+<td><a href="https://www.nature.com/articles/nature12186">Dean et al.</a>; <a href="https://mathr.co.uk/blog/2021-05-14_deep_zoom_theory_and_practice.html">mathr</a></td>
+</tr>
+<tr>
+<td>2014</td>
+<td>Hochman's inverse theorem; MegaMenger; Fields Medals to Avila and Mirzakhani</td>
+<td>as cited</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>Molecular Sierpiński triangles (Shang); Galias–Tucker Hénon sinks; Shen's Weierstrass arXiv</td>
+<td><a href="https://www.nature.com/articles/nchem.2211">Shang</a></td>
+</tr>
+<tr>
+<td>2018–19</td>
+<td>Bourgain–Dyatlov; E₂ to 100 digits; Kempkes's electrons in a Sierpiński lattice; Varjú; Shmerkin and Wu; BHR</td>
+<td>as cited</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>Rigorous Feigenbaum bounds; Ren–Shen dichotomy; photonic quantum walks on Sierpiński lattices</td>
+<td><a href="https://www.nature.com/articles/s41566-021-00845-4">Xu et al.</a></td>
+</tr>
+<tr>
+<td>2022</td>
+<td>Duminil-Copin's Fields Medal</td>
+<td><a href="https://www.mathunion.org/fileadmin/IMU/Prizes/Fields/2022/IMU_Fields22_Duminil-Copin_citation.pdf">IMU</a></td>
+</tr>
+<tr>
+<td>2023</td>
+<td>Dudko–Lyubich (GAFA) and the Feigenbaum MLC preprint; the backbone preprint; Ren–Wang Furstenberg; Rauzy gasket = affinity dimension (preprint)</td>
+<td>as cited</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Apollonian local–global conjecture disproved; Apollonian δ to 128 digits; the "hat" monotile published</td>
+<td><a href="https://arxiv.org/abs/2307.02749">Haag et al.</a></td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Wang–Zahl Kakeya in ℝ³ (February); "π everywhere" (May); Losev–Smirnov DBM bound; basilica enclosure (September); Dudko MLC survey (December)</td>
+<td>as cited</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Guth's Bourbaki survey (April); Miller–Tian conformal dimension (March); Zhang's Zaremba preprint (May); Pollicott's Feigenbaum and ?-function digits (June); <strong>Hong Wang's Fields Medal, 23 July, with Yu Deng, John Pardon and Jacob Tsimerman</strong>; tip square-root law (July)</td>
+<td><a href="https://www.mathunion.org/fileadmin/documents/2026-07/Hong_Wang_Citations.pdf">IMU</a>; <a href="https://www.simonsfoundation.org/2026/07/23/2026-fields-medals-awarded-to-four-of-worlds-top-mathematicians/">Simons Foundation</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How closely each Fields Medal connects to fractals</strong> (<a href="https://en.wikipedia.org/wiki/Fields_Medal">Wikipedia, Fields Medal</a>; <a href="https://www.mathunion.org/fileadmin/documents/2026-07/Hong_Wang_Citations.pdf">IMU 2026</a>):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Medallist</th>
+<th>Year</th>
+<th>Connection</th>
+<th>Nature of the link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Werner</td>
+<td>2006</td>
+<td>SLE; planar Brownian motion; the 4/3 frontier</td>
+<td>Direct</td>
+</tr>
+<tr>
+<td>Smirnov</td>
+<td>2010</td>
+<td>Conformal invariance of percolation, giving 91/48 and 7/4</td>
+<td>Direct</td>
+</tr>
+<tr>
+<td>Duminil-Copin</td>
+<td>2022</td>
+<td>Critical clusters at phase transitions</td>
+<td>Direct, through criticality</td>
+</tr>
+<tr>
+<td>Hong Wang</td>
+<td>2026</td>
+<td>All four named problems are Hausdorff-dimension problems: Fourier restriction, Falconer distance sets, planar Furstenberg sets and three-dimensional Kakeya. The citation speaks of "directional phenomena in fractal geometry". She is "the third woman ever" to receive the medal (<a href="https://www.quantamagazine.org/hong-wang-wins-2026-fields-medal-the-third-woman-ever-20260723/">Quanta</a>)</td>
+<td>The most direct ever</td>
+</tr>
+<tr>
+<td>Yoccoz</td>
+<td>1994</td>
+<td>Local connectivity of M (citation not retrieved)</td>
+<td>Through dynamics</td>
+</tr>
+<tr>
+<td>McMullen</td>
+<td>1998</td>
+<td>Julia-set and Kleinian dimensions (citation not retrieved)</td>
+<td>Through dynamics</td>
+</tr>
+<tr>
+<td>Avila</td>
+<td>2014</td>
+<td>Ten Martini Cantor spectrum; Feigenbaum Julia sets</td>
+<td>Through dynamics</td>
+</tr>
+<tr>
+<td>Lindenstrauss</td>
+<td>2010</td>
+<td>Measure rigidity near the ×2 ×3 problem</td>
+<td>Indirect</td>
+</tr>
+<tr>
+<td>Mirzakhani</td>
+<td>2014</td>
+<td>Orbit closures are affine manifolds, <strong>not fractal sets</strong></td>
+<td>Indirect: a non-fractality (rigidity) result</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="infinite-range-versus-any-rendering-why-no-picture-has-a-fractional-dimension">Infinite range versus any rendering: why no picture has a fractional dimension</h2>
+<p>This section is the hinge between Parts 12A and 12B, and it rests on the definitions alone. Every dimension in the catalogue is a limit: δ → 0 for Hausdorff, box and packing dimensions, and r/R → 0 for Assouad. H^s(F) = lim H^s_δ(F) is a monotone limit, and box dimensions are the liminf and limsup of log N_δ/(−log δ). <strong>Changing a set outside any finite range of scales cannot change any of its dimensions</strong> (Falconer 2014 †). Four consequences follow, all derived from these definitions.</p>
+<p><strong>Every finite approximation has an integer dimension.</strong> The k-th Koch stage is a union of 4^k segments of length 3^−k, so its Hausdorff, box and topological dimensions are all exactly 1. Its covering function follows N_δ ≈ C δ^{−log 4/log 3} only for 3^−k ≲ δ ≲ 1. Below 3^−k it reverts to N_δ ∝ δ^−1. A raster image on a grid of pixels of side p is a finite union of squares, so it has dimension 2 if any pixel is filled, or 0 if it is read as a set of pixel centres. <strong>Every Koch snowflake ever displayed therefore has dimension exactly 1.</strong> Only the limit has dimension log 4/log 3.</p>
+<p><strong>Each iteration buys a fixed number of decades.</strong> A rule with contraction ratio r displays its exponent over log₁₀(1/r) decades per iteration (computed):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Ratio r</th>
+<th>Decades per iteration</th>
+<th>Iterations for 1.3 decades</th>
+<th>Iterations for 3.3 decades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minkowski sausage</td>
+<td>1/4</td>
+<td>0.602</td>
+<td>2.2</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td>Cantor, Koch, carpet, Menger</td>
+<td>1/3</td>
+<td>0.477</td>
+<td>2.7</td>
+<td>6.9</td>
+</tr>
+<tr>
+<td>Gosper island</td>
+<td>1/√7</td>
+<td>0.423</td>
+<td>3.1</td>
+<td>7.8</td>
+</tr>
+<tr>
+<td>Jerusalem cube (large pieces)</td>
+<td>√2 − 1</td>
+<td>0.383</td>
+<td>3.4</td>
+<td>8.6</td>
+</tr>
+<tr>
+<td>Gasket, Hilbert curve</td>
+<td>1/2</td>
+<td>0.301</td>
+<td>4.3</td>
+<td>11.0</td>
+</tr>
+<tr>
+<td>Dragon, Lévy curve, H-tree</td>
+<td>1/√2</td>
+<td>0.151</td>
+<td>8.6</td>
+<td>21.9</td>
+</tr>
+<tr>
+<td>Typical plant L-system</td>
+<td>≈ 0.7</td>
+<td>0.155</td>
+<td>8.4</td>
+<td>21.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 2,000 × 2,000 image spans at most log₁₀ 2000 ≈ 3.3 decades. So an on-screen snowflake shows about 5–6 iterations, which is roughly 2.5–3 decades of the log 4/log 3 law (derived). The 1.3-decade column matters because published physical fractal claims have a median scaling window of about 1.3 decades (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998</a>). <strong>Three Koch iterations already match the typical physical fractal. A dragon curve needs about nine.</strong> The Yale group's rule, cited by Conversano and Tedeschini Lalli, that an artefact must show "at least three clear scale levels" to count as fractal, amounts at ratio 1/2 to less than one decade (<a href="http://www.formulas.it/formulog/wp-content/uploads/2014/12/sierpinski-aplimat.pdf">Conversano &amp; Tedeschini Lalli 2011</a>).</p>
+<p><strong>No finite data set determines the Hausdorff dimension.</strong> Suppose the covering numbers N_δ(F) are known for every δ in [δ_min, δ_max]. Replace each δ_min-cell of F by a scaled copy of a set of any chosen dimension. The covering numbers inside the window do not change, but the Hausdorff dimension becomes anything in [0, n] (derived; the researchers located no formal theorem citation for this elementary construction). <strong>A dimension estimated from data is therefore a claim about a model extrapolated to δ → 0, not a measurement of dim_H.</strong> The <em>Nonlinear dynamics</em> report draws the same conclusion for every biological estimator.</p>
+<p><strong>Deep zooms dramatize the gap.</strong> Perturbation-theory renderers handle Mandelbrot magnifications of 10^1000 and beyond, and Kalles Fraktaler's floatexp mode is "arbitrarily deep" (<a href="https://mathr.co.uk/kf/manual.html">KF manual</a>; <a href="https://mathr.co.uk/blog/2021-05-14_deep_zoom_theory_and_practice.html">mathr 2021</a>). The observable universe (about 8.8 × 10²⁶ m) spans only about 10^62 Planck lengths (arithmetic). <strong>A 10^1000 zoom is therefore about 10^938 times beyond any physical scale ratio.</strong> An infinite scaling range belongs to mathematics, not to nature.</p>
+<h3 id="rigorous-computation-is-not-image-measurement">Rigorous computation is not image measurement</h3>
+<p>Finite computation can still produce theorems about infinite-range sets, if it is certified.</p>
+<p><strong>Certified methods</strong> get their rigour from the dynamics that generate the set:</p>
+<ul>
+<li>The Apollonian δ to 128 digits (<a href="https://arxiv.org/abs/2406.04922">Vytnova &amp; Wormell</a>) comes from transfer-operator methods.</li>
+<li>E₂ to 100 digits (<a href="https://ar5iv.arxiv.org/html/1611.09276">Jenkinson &amp; Pollicott</a>) uses the same approach.</li>
+<li>The basilica enclosure 1.268352–1.268353 comes from interval arithmetic.</li>
+<li>The Lorenz existence proof is a computer-assisted proof (<a href="https://link.springer.com/article/10.1007/s002080010018">Tucker 2002</a>).</li>
+</ul>
+<p>None of this rigour comes from looking at a picture.</p>
+<p><strong>Uncertified methods produce numerical values</strong>:</p>
+<ul>
+<li>McMullen's eigenvalue algorithm gives the standard table of Julia-set dimensions. McMullen himself says the values "should be regarded as empirical results, at least to the full accuracy given" (<a href="https://people.math.harvard.edu/~ctm/papers/home/text/papers/dimIII/dimIII.pdf">McMullen HD&amp;CD III</a>).</li>
+<li>Pixel box counts of rendered sets are image statistics. They behave exactly like the statistical fractals of Part 12B. The "≈ 1.2" quoted for the dendrite Julia set at c = i is such a box count and <strong>should not be published as a dimension</strong>.</li>
+</ul>
+<p>Two case studies show what happens when rendering and mathematics collide.</p>
+<p><strong>Escape-time images mislead about topology.</strong> With an iteration cap N_max, the filaments of the Mandelbrot set render as disconnected dust, and baby Mandelbrot sets appear as detached islands. Douady and Hubbard proved M is connected, so the islands are artefacts of finite N_max (<a href="https://en.wikipedia.org/wiki/Mandelbrot_set">Wikipedia</a>). Mandelbrot is widely reported to have first conjectured that M is disconnected [unverified].</p>
+<p><strong>Pixel counts and theorems disagree about area.</strong> A 2012 pixel survey on a 2,097,152 × 2,097,152 grid gives an area of 1.5065918849 ± 0.0000000028. The best rigorous upper bound, from 5 million Laurent coefficients, is 1.68288 (<a href="http://www.mrob.com/pub/muency/areahistory.html">mrob</a>; <a href="https://arxiv.org/pdf/1410.1212">Bittner et al. 2017</a>). <strong>Nobody has proved even the second decimal.</strong> The discrepancy is either extremely slow series convergence or a boundary of positive area, and the second possibility is considered unlikely but has not been excluded.</p>
+<h3 id="a-testable-signature-separating-exact-from-statistical-self-similarity">A testable signature separating exact from statistical self-similarity</h3>
+<p>Exact discrete scale invariance leaves a spectral fingerprint that finite, randomized structures should wash out. It appears in three forms, all <strong>P</strong>:</p>
+<ul>
+<li>On the Sierpiński gasket the eigenvalue counting function is N(λ) = λ^{d_s/2} G(log λ) + o(λ^{d_s/2}), with G periodic and <strong>non-constant</strong>, so N(λ)/λ^{d_s/2} has no limit (Kigami &amp; Lapidus 1993 †).</li>
+<li>The Cantor string has complex dimensions D + inp with period p = 2π/log 3 ≈ 5.719, and these nonreal poles generate log-periodic oscillations (<a href="https://preprints.ihes.fr/storage/Maier_.pdf">Lapidus, IHES preprint</a>).</li>
+<li>The gasket's sub-Gaussian heat kernel, with d_w = log 5/log 2, and its localized eigenfunctions have no counterpart in smooth domains.</li>
+</ul>
+<p>The researchers' inference, which this page adopts as a hypothesis: <strong>log-periodic corrections to scaling are a signature of exact self-similarity, and their absence is expected in 12B objects.</strong> A natural structure showing them over several periods would be evidence of a deterministic generative rule, not merely a statistical one.</p>
+<h2 id="physical-builds-and-random-fractals-as-the-bridge-to-part-12b">Physical builds, and random fractals as the bridge to Part 12B</h2>
+<p>Every physical realization of a mathematical fractal is a prefractal of a few generations. What separates Part 12A from Part 12B is therefore not "exact versus finite", since both are finite once built. <strong>A 12A object has a defined rule and limit. A 12B object has only statistical self-similarity over a finite range.</strong> The builds below make the point concrete.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Build</th>
+<th>What was made</th>
+<th>Generations or range</th>
+<th>Source and status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Electrons in a Sierpiński lattice (Kempkes et al. 2019)</td>
+<td>CO molecules placed by STM tip on Cu(111) confine surface-state electrons to a Sierpiński triangle. The wavefunctions "inherited" a non-integer dimension, with self-similarity in real and reciprocal space ("behave as if they live in 1.58 dimensions")</td>
+<td>Generation count [unverified]; recalled as first to third</td>
+<td><a href="https://www.nature.com/articles/s41567-018-0328-0">Nature Physics 15:127</a>; <a href="https://phys.org/news/2018-11-physicists-fractal-electrons.html">phys.org</a></td>
+</tr>
+<tr>
+<td>Molecular Sierpiński triangles (Shang et al. 2015)</td>
+<td>Defect-free self-assembly of halogenated terphenyls on Ag(111) below 80 K, "having more than 100 individual components"</td>
+<td>Highest order [unverified]</td>
+<td><a href="https://www.nature.com/articles/nchem.2211">Nature Chemistry 7:389</a></td>
+</tr>
+<tr>
+<td>Sierpiński hexagonal gasket (Newkome et al. 2006)</td>
+<td>Metal–terpyridine coordination assembly</td>
+<td>First generation [unverified]</td>
+<td><em>Science</em> 312:1782 †</td>
+</tr>
+<tr>
+<td>Business-card Menger sponge (Mosely)</td>
+<td>Level 3, 66,048 cards, begun 1995 and completed 2005 with about 200 volunteers</td>
+<td>3 levels = 1.43 decades (computed)</td>
+<td><a href="https://en.wikipedia.org/wiki/Jeannine_Mosely">Wikipedia</a></td>
+</tr>
+<tr>
+<td>MegaMenger (October 2014)</td>
+<td>Distributed level-4 sponge assembled from level-3 sponges at separate sites; led by Parker, Taalman and Steckles</td>
+<td>4 levels = 1.91 decades (computed), never assembled in one place</td>
+<td><a href="https://megamenger.katiesteckles.co.uk/">MegaMenger</a>. Card and site counts conflict (see Corrections)</td>
+</tr>
+<tr>
+<td>Fractal drums (Sapoval et al. 1991)</td>
+<td>Membrane with a third-generation prefractal rim; localized low-frequency modes; ω₁/ω₀ = 2.100</td>
+<td>3 generations</td>
+<td><a href="https://link.aps.org/doi/10.1103/PhysRevLett.67.2974">PRL 67:2974</a>. Contour dimension in conflict (see Corrections)</td>
+</tr>
+<tr>
+<td>Wada basins in light (Sweet, Ott &amp; Yorke 1999)</td>
+<td>Reflective spheres, lit through the gaps in different colours; every basin boundary point borders all basins</td>
+<td>A few nested reflections</td>
+<td><a href="https://www.nature.com/articles/20573">Nature 399:315</a>. "Four spheres" is [partially unverified]</td>
+</tr>
+<tr>
+<td>Hofstadter butterfly (Dean et al. 2013)</td>
+<td>Bilayer graphene on hexagonal boron nitride, moiré period ~10 nm; fractal quantum Hall gaps</td>
+<td>First few gap generations</td>
+<td><a href="https://www.nature.com/articles/nature12186">Nature 497:598</a></td>
+</tr>
+<tr>
+<td>Photonic quantum walks (Xu et al. 2021)</td>
+<td>Waveguide lattices shaped as Sierpiński gaskets and carpets; transport "governed solely by the fractal dimension"</td>
+<td>Few generations</td>
+<td><a href="https://www.nature.com/articles/s41566-021-00845-4">Nature Photonics 15:703</a></td>
+</tr>
+<tr>
+<td>Fractal antennas</td>
+<td>Sierpiński and Koch prefractals; multiband response at the gasket's factor-2 scaling</td>
+<td>3–5 iterations</td>
+<td><a href="https://fractalcoms.upc.edu/fractals/history.html">UPC history</a>; graded in the next section</td>
+</tr>
+<tr>
+<td>Noise terrain</td>
+<td>Perlin-noise octave sums with amplitude ∝ frequency^−H: <strong>band-limited fBm</strong></td>
+<td>Typically 6–12 octaves, i.e. 1.8–3.6 decades (computed)</td>
+<td><a href="https://en.wikipedia.org/wiki/Perlin_noise">Perlin</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The quantum builds show that finite-generation prefractals already carry the fractal's physics. Electrons, photons and membrane modes respond to the scaling hierarchy that exists, not to the infinite one. Terrain generators show the reverse: an exact recursion (octave summation or midpoint displacement) produces a statistical fractal whose range is set by the number of octaves.</p>
+<h3 id="random-fractals-are-exact-in-the-limit-and-statistical-in-every-sample">Random fractals are exact in the limit and statistical in every sample</h3>
+<p>Brownian motion, percolation, SLE, the continuum random tree and Mandelbrot cascades are mathematical fractals. Their dimensions hold almost surely at every scale, because the proofs control the limits of zero mesh and infinite domain. Their realizations, whether simulated or physical, are statistical fractals between a lower cutoff (lattice, particle, molecule) and an upper cutoff (system size, correlation length), with corrections to scaling in between (<a href="https://www.unige.ch/~smirnov/papers/smw-j.pdf">Smirnov &amp; Werner</a>; <a href="https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Article-ICM2014.pdf">Le Gall ICM</a>). This is why random fractals are the bridge. <strong>Their exact values are the null hypotheses against which 12B data are tested. They are never identities with the data.</strong></p>
+<p>Three lessons from the notes sharpen the rule.</p>
+<p><strong>Coincident values cannot identify a class.</strong> The value 4/3 is at once:</p>
+<ul>
+<li>the Brownian frontier (<strong>P</strong>);</li>
+<li>the percolation accessible perimeter (<strong>P</strong>, triangular lattice);</li>
+<li>the SLE₆ outer boundary and the SLE_{8/3} trace (<strong>P</strong>);</li>
+<li>the 2D self-avoiding walk (<strong>C, physics-exact</strong>).</li>
+</ul>
+<p>It is also close to measured cloud perimeters and some coastlines. Several classes therefore share the number, and self-affine surfaces add (3 − H)/2 as another route to similar values (Kondev–Henley, via the <em>Earth</em> report). "D ≈ 1.33 ± 0.05 over 1.5 decades" is consistent with 4/3 but cannot tell these classes apart. The <em>Earth</em> report found that κ estimators on real coastlines disagree with one another (Norway: 3.40, 2.79, 4.41, 7.89).</p>
+<p><strong>Simulations can mislead for decades.</strong> The 2D percolation backbone was fitted as 17/48 from simulations, and one author said "We misled the field for quite some time" (<a href="https://www.quantamagazine.org/maze-proof-establishes-a-backbone-for-statistical-mechanics-20240207/">Quanta 2024</a>). It now has a transcendental value, 1.6433331633, in a preprint (<a href="https://arxiv.org/abs/2309.05050">Nolin et al.</a> <strong>[PP]</strong>). <strong>A rational number fitted to a measured D is a hypothesis, not a finding.</strong></p>
+<p><strong>DLA inverts the split.</strong> It is defined exactly, but its dimension is known only statistically (<a href="https://arxiv.org/abs/2307.14931">Losev &amp; Smirnov 2025</a>). A biological claim that "D matches DLA" (for bacterial colonies, neurons or vasculature) compares one estimate with another estimate, not with a theorem.</p>
+<p><strong>A practical rule for the fractal-biology audience.</strong> Before invoking an exact random-fractal value, state three things:</p>
+<ul>
+<li>the model and its status (proved, physics-exact or numerical);</li>
+<li>the scaling window in decades;</li>
+<li>at least one discriminating statistic beyond D, such as an arm or crossing probability, a left-passage probability, winding-angle variance, or a multifractal spectrum.</li>
+</ul>
+<h3 id="a-fair-bridge-to-fractal-biology">A fair bridge to fractal biology</h3>
+<p>Fractal biology sits naturally on this bridge, and several of the connections are exact.</p>
+<p><strong>Plant development.</strong> The same L-system grammar defines a mathematical fractal (the n → ∞ limit) and a plant (finite n, set by termination rules). Real inflorescences show about 2–7 orders of rule recursion, and the <em>Arabidopsis</em> model limits wild-type branching to order 3 (<em>Fractal morphology</em> report). In development, the informative quantities are the rule, the angle, the ratio and the depth, not the limiting D.</p>
+<p><strong>Null models for branching.</strong> A random large tree with finite-variance branching has intrinsic dimension exactly 2, and heavier-tailed branching raises it to α/(α − 1) (<a href="https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Haustable.pdf">Duquesne &amp; Le Gall</a>). These intrinsic (path-metric) dimensions are not embedding dimensions in ℝ³.</p>
+<p><strong>Time series.</strong> For heart-rate, gait or EEG signals, D = 2 − H is a theorem only for exactly self-affine Gaussian models, fBm and the Weierstrass function (<a href="https://www.stt.msu.edu/~xiaoyimi/dimfbmf.pdf">Wu &amp; Xiao</a>; <a href="https://link.springer.com/article/10.1007/s00209-017-1949-1">Shen 2018</a>). The spectrum does not determine D in general (Gneiting &amp; Schlather 2004 †, [unverified] here).</p>
+<p><strong>Foraging.</strong> A Lévy-flight trail has dimension min(α, d) only for the idealized process with infinitely many small jumps (<a href="https://link.springer.com/article/10.1007/s10959-009-0224-8">Wolf 2010</a>).</p>
+<p><strong>Richard Taylor's program</strong> at the University of Oregon uses exactly this bridge, and its own framing is consistent with it.</p>
+<p><em>Neurons.</em> The neuron papers describe hippocampal CA1 and retinal bipolar cells as <strong>"limited-range fractals"</strong> with D ≈ 1.4–1.5 over about one decade. This rests on more than 500 cells: roughly 100 confocal-reconstructed CA1 neurons and 453 EM-reconstructed bipolar cells (<a href="https://www.nature.com/articles/s41598-021-81421-2">Smith et al. 2021</a>; <a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland et al. 2023</a>). That framing is accurate by the standard of physics practice, whose median window is about 1.3 decades.</p>
+<p><em>Electrodes.</em> The fractal electrodes are H-trees, one of the exact 12A recipes in sub-table B:</p>
+<ul>
+<li>a three-iteration H-tree in simulation (<a href="https://www.nature.com/articles/s41598-017-06762-3">Watterson, Montgomery &amp; Taylor 2017</a>);</li>
+<li>carbon-nanotube H-trees with four to six repeating levels in vitro (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0265685">Moslehi et al. 2022</a>).</li>
+</ul>
+<p>They are designed multiscale geometries of roughly one to 1.5 decades. A box-counting checklist does not apply to them. The appropriate control is an electrode matched on area, perimeter and gap statistics, as in Park and colleagues' serpentine comparison (<a href="https://www.nature.com/articles/s41598-018-22545-w">Park, Takmakov &amp; Lee 2018</a>). Two points from this page apply directly:</p>
+<ul>
+<li>The H-tree's similarity dimension is 2, so the "D" of such an electrode is a property of the finite construction over its built range, like a Menger sponge build.</li>
+<li>Its multiband or multiscale electrical behaviour is governed by the scales physically present, exactly as for Sierpiński antennas.</li>
+</ul>
+<p><em>Perception.</em> The fractal-fluency work reports that preference for <strong>statistical</strong> fractals peaks at mid-D, while preference for <strong>exact</strong> fractals rises with D (<em>Fractal neurons</em> report). That contrast maps directly onto the 12A/12B distinction drawn here.</p>
+<p><strong>Cross-reference.</strong> Taylor, Micolich and Jonas's analysis of Pollock's poured paintings (<em>Nature</em> 399:422, 1999 †), the debate over it, and fractal fluency concern finite-range statistical fractals. They are treated in Part 12B and in the <em>Fractal neurons and brain morphology</em> report (sections "The Pollock analyses" and "Fractal fluency").</p>
+<h2 id="computing-and-culture-space-filling-curves-are-established-fractal-compression-is-history-and-fractal-antenna-magic-is-hype">Computing and culture: space-filling curves are established, fractal compression is history, and fractal-antenna magic is hype</h2>
+<p>Technology and culture claims use a separate three-level grade, taken from the computing notes:</p>
+<ul>
+<li><strong>Established</strong>: primary technical sources and independent use agree.</li>
+<li><strong>Partly supported</strong>: the effect is real, but its attribution to fractality, or its size, is overstated.</li>
+<li><strong>Hype</strong>: the claim is unsupported or contradicted.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Grade</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hilbert and Z-order curves index multidimensional data (databases, GPU textures, octrees, BVH construction, parallel mesh partitioning)</td>
+<td><strong>Established</strong></td>
+<td><a href="https://en.wikipedia.org/wiki/Z-order_curve">Z-order</a>; <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-8659.2009.01377.x">Lauterbach et al. 2009</a>; <a href="https://research.nvidia.com/sites/default/files/pubs/2012-06_Maximizing-Parallelism-in/karras2012hpg_paper.pdf">Karras 2012</a></td>
+</tr>
+<tr>
+<td>Google S2 is Hilbert-curve-based</td>
+<td><strong>Established</strong>. "The S2 curve is based on the Hilbert curve": six cube faces, levels 0–30, 6 × 4^30 leaf cells about 1 cm across</td>
+<td><a href="https://s2geometry.io/devguide/s2cell_hierarchy.html">S2 docs</a></td>
+</tr>
+<tr>
+<td>Uber H3 is a space-filling curve</td>
+<td><strong>Wrong</strong>. H3 is an aperture-7 hexagonal hierarchy with no SFC</td>
+<td><a href="https://h3geo.org/docs/highlights/indexing/">H3 docs</a></td>
+</tr>
+<tr>
+<td>Fractal (IFS) image compression works</td>
+<td><strong>Established</strong> as a codec. Roughly JPEG quality at about 50:1; encoding is "extremely computationally expensive" and decoding fast</td>
+<td><a href="https://en.wikipedia.org/wiki/Fractal_compression">Wikipedia</a>; US 4,941,193 (filed 1987, expired 2007) (<a href="https://patents.google.com/patent/US4941193A/en">Google Patents</a>)</td>
+</tr>
+<tr>
+<td>Fractal compression achieves ratios in the thousands to one, or "resolution independence"</td>
+<td><strong>Hype</strong>. Decoding at higher resolution synthesizes detail rather than recovering it; commercially this became an upscaler (Genuine Fractals)</td>
+<td>Same; synthesis</td>
+</tr>
+<tr>
+<td>Encarta's images used fractal compression</td>
+<td><strong>Partly supported</strong>. A Microsoft contract is documented; the Encarta use is asserted by Wikipedia without a primary source</td>
+<td><a href="https://maths-people.anu.edu.au/~barnsley/pages/businesshistory.htm">Barnsley business history</a>; <a href="https://en.wikipedia.org/wiki/Encarta">Wikipedia: Encarta</a></td>
+</tr>
+<tr>
+<td>Sierpiński antennas are multiband through self-similarity</td>
+<td><strong>Established</strong>. The physics is the same as log-periodic antennas: N scales give N bands</td>
+<td><a href="https://fractalcoms.upc.edu/fractals/history.html">UPC</a>; Puente et al. 1996, 1998 †</td>
+</tr>
+<tr>
+<td>Fractal antennas miniaturize</td>
+<td><strong>Partly supported</strong>. They work, but no better than non-fractal meanders, helices or loops of equal wire length. "Antenna geometry alone, fractal or otherwise, does not uniquely determine the electromagnetic properties of the small antenna" (Best 2003)</td>
+<td><a href="https://ieeexplore.ieee.org/document/1232160/">Best, AP Magazine 2003</a>; <a href="https://en.wikipedia.org/wiki/Fractal_antenna">Wikipedia</a></td>
+</tr>
+<tr>
+<td>Fractal antennas beat the Chu–Harrington limit</td>
+<td><strong>Hype</strong>. Hansen &amp; Collin (2011) found "no advantage over fat dipoles, loaded dipoles, or simple loops"</td>
+<td><a href="https://en.wikipedia.org/wiki/Fractal_antenna">Wikipedia</a></td>
+</tr>
+<tr>
+<td>Fractal antennas are commercially significant</td>
+<td><strong>Established</strong>, largely as intellectual property. Fractus won a reported $23M verdict against Samsung (2011); a later "$41M" award is [unverified]</td>
+<td><a href="https://www.susmangodfrey.com/wins/susman-godfrey-wins-23-million-verdict-in-patent-infringement-suit-against-samsung/">Susman Godfrey</a></td>
+</tr>
+<tr>
+<td>Fractal terrain in film and games</td>
+<td><strong>Established</strong>, but as a <strong>statistical</strong> fractal: band-limited fBm (Perlin noise, Musgrave multifractals)</td>
+<td><a href="https://cs.nyu.edu/~perlin/doc/oscar.html">Perlin Oscar 1997</a>; <a href="https://historyofinformation.com/detail.php?id=3239">Vol Libre</a></td>
+</tr>
+<tr>
+<td>The Genesis sequence was the first all-CGI film sequence</td>
+<td><strong>Established as "widely credited"</strong>. About 60 s, <em>Star Trek II</em>, 4 June 1982, by the Lucasfilm group that became Pixar</td>
+<td><a href="https://en.wikipedia.org/wiki/Star_Trek_II:_The_Wrath_of_Khan">Wikipedia</a></td>
+</tr>
+<tr>
+<td>No Man's Sky: 1.8 × 10^19 planets from about 1,400 lines of terrain code</td>
+<td><strong>Partly supported</strong> (secondary source)</td>
+<td><a href="https://en.wikipedia.org/wiki/Development_of_No_Man%27s_Sky">Wikipedia</a></td>
+</tr>
+<tr>
+<td>Perturbation deep-zoom algorithms</td>
+<td><strong>Established</strong> (Martin 2013; Pauldelbrot glitch detection; floatexp)</td>
+<td><a href="https://mathr.co.uk/blog/2021-05-14_deep_zoom_theory_and_practice.html">mathr</a>; <a href="https://mathr.co.uk/kf/manual.html">KF manual</a></td>
+</tr>
+<tr>
+<td>Deep-zoom "world records" (10^275, 10^1115, 10^2126, e5008, e20000)</td>
+<td><strong>Unverified folklore</strong>. YouTube titles only; no Guinness record and no registry. "10^10^1000000" is not computationally credible given documented precision caps</td>
+<td><a href="https://boingboing.net/2018/10/15/which-is-the-deepest-hardest.html">Boing Boing 2018</a>; <a href="https://mathr.co.uk/kf/manual.html">KF manual</a></td>
+</tr>
+<tr>
+<td>Mandelbulb and Mandelbox are 3D Mandelbrot sets</td>
+<td><strong>Hype</strong> mathematically. No 3D division algebra exists, so there is no conformal dynamics in 3D. They are computer-art iterations</td>
+<td><a href="https://archive.bridgesmathart.org/2010/bridges2010-247.pdf">Barrallo 2010</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The popular history can be dated from primary anchors.</strong> The popular "big bang" came in the three years 1985–88:</p>
+<ul>
+<li>A. K. Dewdney's August 1985 <em>Scientific American</em> column, with a Mandelbrot cover (<a href="http://www.mrob.com/pub/muency/scientificamerican.html">mrob</a>);</li>
+<li>Peitgen and Richter's Bremen images, 1984–85, with the Goethe-Institut exhibition and <em>The Beauty of Fractals</em> (1986) (<a href="https://en.wikipedia.org/wiki/The_Beauty_of_Fractals">Wikipedia</a>);</li>
+<li>Fractint (1988), whose name ("fractal" + "integer") records that it ran on PCs without floating-point chips (<a href="https://en.wikipedia.org/wiki/Fractint">Wikipedia</a>).</li>
+</ul>
+<p>The culture then diversified:</p>
+<ul>
+<li>Melinda Green's Buddhabrot (1993) is a rendering method, not a new set.</li>
+<li>Scott Draves's fractal flames (1992) are IFS attractors rendered as density histograms, so they are genuine 12A objects despite their organic look. Electric Sheep (1999) grew out of them (<a href="https://en.wikipedia.org/wiki/Fractal_flame">Wikipedia</a>).</li>
+<li>The Mandelbulb followed in 2009.</li>
+</ul>
+<p>Mandelbrot died on 14 October 2010. His memoir, <em>The Fractalist</em>, appeared posthumously in 2012 (<a href="https://www.theregister.com/2010/10/18/mandelbrot_obituary/">The Register</a>; <a href="https://www.publishersweekly.com/9780307377357">Publishers Weekly</a>). Outreach is documented: MegaMenger (2014) and the Fractal Foundation in Albuquerque, founded 2003, whose reach figures are self-reported (<a href="https://fractalfoundation.org/about-us/">Fractal Foundation</a>).</p>
+<p><strong>Pre-modern precursors show recursive design, not fractals.</strong> Only a few cases document intentional multi-level recursion, and every one stops at about four levels:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Levels</th>
+<th>Intent evidence</th>
+<th>Classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cosmati Sierpiński triangles (late 11th–13th c.)</td>
+<td>3–4</td>
+<td><em>Ad triangulum</em> workshop practice, inferred from the artefacts</td>
+<td>Intentional recursion; "fractal" is a modern label (<a href="http://www.formulas.it/formulog/wp-content/uploads/2014/12/sierpinski-aplimat.pdf">Conversano &amp; Tedeschini Lalli</a>)</td>
+</tr>
+<tr>
+<td>Hindu shikharas (e.g. Kandariya Mahadev)</td>
+<td>about 3–4</td>
+<td>Recursive miniature towers are a documented principle; the canonical texts were not opened</td>
+<td>Intentional recursion. The "fractal universe" reading is Trivedi's interpretation (<a href="https://link.springer.com/article/10.1007/BF02153753">Springer</a>)</td>
+</tr>
+<tr>
+<td>African settlements and artefacts (Eglash 1999)</td>
+<td>2–4</td>
+<td>Artisans' explanations reported by Eglash; reviewers ask for "methodological thresholds"</td>
+<td>Mixed (<a href="https://www.sciencedaily.com/releases/1999/07/990727071229.htm">ScienceDaily</a>; <a href="https://link.springer.com/content/pdf/10.1007/s00004-999-0019-3.pdf">Bangura 2000</a>)</td>
+</tr>
+<tr>
+<td>Darb-i Imam girih (1453)</td>
+<td>2</td>
+<td>Inferred tile method; "not strictly self-similar"</td>
+<td>Hierarchical quasicrystal, <strong>not fractal</strong> (<a href="https://www.science.org/doi/10.1126/science.1135491">Lu &amp; Steinhardt</a>)</td>
+</tr>
+<tr>
+<td>Escher, <em>Circle Limit III</em> (1959)</td>
+<td>unbounded toward the rim</td>
+<td>Letters to Coxeter</td>
+<td>Hyperbolic tessellation, <strong>not fractal</strong> (<a href="https://en.wikipedia.org/wiki/Circle_Limit_III">Wikipedia</a>)</td>
+</tr>
+<tr>
+<td>Hokusai, <em>Great Wave</em> (c. 1831)</td>
+<td>2–3 visual curl scales</td>
+<td>None; no measured D found</td>
+<td>Retrospective (<a href="https://users.math.yale.edu/public_html/People/frame/Fractals/Panorama/Art/Hokusai/Hokusai.html">Yale Panorama</a>)</td>
+</tr>
+<tr>
+<td>Gaudí</td>
+<td>—</td>
+<td>The documented mathematics is ruled surfaces and catenaries</td>
+<td>Retrospective label (<a href="https://en.wikipedia.org/wiki/Mathematics_and_architecture">Wikipedia</a>)</td>
+</tr>
+<tr>
+<td>Federation Square, Melbourne (2002 [unverified])</td>
+<td>substitution tiling</td>
+<td>Uses Radin's pinwheel tiling</td>
+<td>Intentional aperiodic design, not fractal (<a href="https://en.wikipedia.org/wiki/Pinwheel_tiling">Wikipedia</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="twenty-five-website-fun-facts-each-with-its-status">Twenty-five website fun facts, each with its status</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Fact</th>
+<th>Status</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Every Koch snowflake ever drawn on a screen has dimension exactly 1. Only the infinite limit has log 4/log 3 ≈ 1.26</td>
+<td><strong>P</strong> (derived)</td>
+<td>Falconer 2014 †; this page</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The Koch snowflake has an infinite perimeter but encloses exactly 8/5 of its starting triangle</td>
+<td><strong>P</strong> (computed: 1 + Σ 3·4^(n−1)/9^n = 1.6)</td>
+<td>this page (sub-table A)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The Menger sponge has zero volume, infinite surface area and topological dimension 1. It contains a copy of every curve</td>
+<td><strong>P</strong></td>
+<td><a href="https://en.wikipedia.org/wiki/Menger_sponge">Wikipedia</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>The sequence 1, 1/2, 1/3, … is countable and has Hausdorff dimension 0, yet its box-counting dimension is 1/2</td>
+<td><strong>P</strong></td>
+<td><a href="https://arxiv.org/abs/2005.03763">Fraser 2020</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>The Koch curve (connected) and the planar Cantor dust (pure dust) have the same dimension, log 4/log 3</td>
+<td><strong>P</strong> (computed)</td>
+<td>this page</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Weierstrass showed his everywhere-continuous, nowhere-smooth curve to the Berlin Academy on 18 July 1872. Bolzano had one around 1831, unpublished until 1922</td>
+<td>Documented</td>
+<td><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/fractals/">MacTutor</a>; <a href="https://en.wikipedia.org/wiki/Weierstrass_function">Wikipedia</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Measuring the Weierstrass graph's Hausdorff dimension took until 2015–2018, about 143 years</td>
+<td><strong>P</strong></td>
+<td><a href="https://arxiv.org/abs/1505.03986">Shen</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Mandelbrot's 1967 coastline paper never uses the word "fractal". Its data came from Richardson's study of whether wars are likelier across longer borders</td>
+<td>Documented</td>
+<td><a href="https://en.wikipedia.org/wiki/How_Long_Is_the_Coast_of_Britain%3F_Statistical_Self-Similarity_and_Fractional_Dimension">Wikipedia</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>The first picture of the Mandelbrot set was "a couple hundred asterisks", drawn by Brooks and Matelski in 1978</td>
+<td>Documented</td>
+<td><a href="https://www.quantamagazine.org/the-quest-to-decode-the-mandelbrot-set-maths-famed-fractal-20240126/">Quanta 2024</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td>The edge of the Mandelbrot set is as rough as a planar set can be: Hausdorff dimension exactly 2</td>
+<td><strong>P</strong></td>
+<td><a href="https://doi.org/10.2307/120965">Shishikura 1998</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Nobody knows the area of the Mandelbrot set. Pixels say 1.50659…; the best proof only says ≤ 1.68288</td>
+<td><strong>N</strong> vs <strong>RB</strong></td>
+<td><a href="http://www.mrob.com/pub/muency/areahistory.html">mrob</a>; <a href="https://arxiv.org/pdf/1410.1212">Bittner et al.</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td>π hides in the Mandelbrot set: at c = −3/4 + iε, the escape count times ε approaches π (ε = 0.00001 gives 314,160). Found in 1991, and proved at every bifurcation point in 2025 by three high-school students</td>
+<td><strong>P</strong> at c = 1/4; <strong>P-claimed [PP]</strong> elsewhere</td>
+<td><a href="http://www.pi-e.de/PDF/mandel.pdf">Klebanoff</a>; <a href="https://arxiv.org/abs/2505.07138">arXiv:2505.07138</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Whether the Mandelbrot set is locally connected is still unknown after 40 years; "more than one mathematician ended up leaving mathematics because of it"</td>
+<td><strong>C</strong></td>
+<td><a href="https://www.quantamagazine.org/the-quest-to-decode-the-mandelbrot-set-maths-famed-fractal-20240126/">Quanta 2024</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td>A needle can be turned around in arbitrarily small area, yet in 3D any set holding a needle in every direction must have full dimension 3. Proved in 2025, and part of Hong Wang's 2026 Fields Medal</td>
+<td><strong>P-claimed [PP]</strong></td>
+<td><a href="https://arxiv.org/abs/2502.17655">Wang &amp; Zahl</a>; <a href="https://www.mathunion.org/fileadmin/documents/2026-07/Hong_Wang_Citations.pdf">IMU</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td>The Apollonian gasket's dimension is known to 128 digits, 1.3056867280…, and the long-quoted 1.305688 was wrong in the sixth decimal</td>
+<td><strong>CAP</strong></td>
+<td><a href="https://arxiv.org/abs/2406.04922">Vytnova &amp; Wormell</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Mandelbrot guessed from pictures that a Brownian path's outer edge has dimension 4/3. Lawler, Schramm and Werner proved it, and Werner won a Fields Medal</td>
+<td><strong>P</strong></td>
+<td><a href="https://arxiv.org/abs/math/0010165">LSW</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Every exact 2D percolation exponent was a fraction, until the backbone turned out to be transcendental: 1.6433331633…</td>
+<td><strong>[PP]</strong></td>
+<td><a href="https://arxiv.org/abs/2309.05050">Nolin et al.</a>; <a href="https://oeis.org/A370088">OEIS</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td>The Brownian map is topologically a sphere but has dimension 4</td>
+<td><strong>P</strong></td>
+<td><a href="https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/Article-ICM2014.pdf">Le Gall</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td>DLA, the textbook model of fractal growth, measures about 1.71 in simulations, but no one can prove its dimension is below 2</td>
+<td><strong>N</strong> / open</td>
+<td><a href="https://arxiv.org/abs/2307.14931">Losev &amp; Smirnov</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td>Existence of the Lorenz attractor took 36 years and a computer-assisted proof. Fifty years on, nobody has proved Hénon's picture is chaotic</td>
+<td><strong>CAP</strong> / open</td>
+<td><a href="https://link.springer.com/article/10.1007/s002080010018">Tucker</a>; <a href="https://www.osti.gov/biblio/22402534">Galias &amp; Tucker</a></td>
+</tr>
+<tr>
+<td>21</td>
+<td>Every smooth one-humped map at the onset of chaos, whether it models a fish population, a dripping tap or a circuit, has an attractor of the same dimension, 0.538…</td>
+<td><strong>RB</strong> (0.5370–0.5392); 50 digits <strong>[PP]</strong></td>
+<td><a href="https://arxiv.org/abs/2102.11239">Burbanks et al.</a>; <a href="https://arxiv.org/abs/2606.12052">Pollicott</a></td>
+</tr>
+<tr>
+<td>22</td>
+<td>Three lakes can share every shoreline point (1917), and Newton's method for z³ − 1 paints exactly such a pattern</td>
+<td><strong>P</strong></td>
+<td><a href="https://en.wikipedia.org/wiki/Lakes_of_Wada">Wikipedia</a></td>
+</tr>
+<tr>
+<td>23</td>
+<td>The Riemann hypothesis is equivalent to being able to "hear" fractal strings of every dimension except 1/2</td>
+<td><strong>P</strong> (equivalence)</td>
+<td><a href="https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/jlms/52.1.15">Lapidus &amp; Maier</a></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Roman masons laid Sierpiński-like triangles, three to four levels deep, into church floors centuries before Sierpiński (1915)</td>
+<td>Documented</td>
+<td><a href="http://www.formulas.it/formulog/wp-content/uploads/2014/12/sierpinski-aplimat.pdf">Conversano &amp; Tedeschini Lalli</a></td>
+</tr>
+<tr>
+<td>25</td>
+<td>Electrons penned into a Sierpiński triangle of CO molecules behave "as if they live in 1.58 dimensions"</td>
+<td>Experiment (finite generations)</td>
+<td><a href="https://www.nature.com/articles/s41567-018-0328-0">Kempkes et al.</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reserve facts, if space allows:</p>
+<ul>
+<li>Google's S2 indexes the Earth with a Hilbert curve (<a href="https://s2geometry.io/devguide/s2cell_hierarchy.html">S2</a>).</li>
+<li>A 10^1000 zoom exceeds the universe's 10^62 Planck-length span by about 10^938 (arithmetic).</li>
+<li>Ten martinis were offered for the Cantor-spectrum proof (<a href="https://en.wikipedia.org/wiki/Almost_Mathieu_operator">Wikipedia</a>).</li>
+<li>Heat on the gasket spreads as t^0.861 (<strong>P</strong>, computed).</li>
+<li>Numbers whose continued-fraction digits are only 1s and 2s form a set of dimension 0.53128…, known to 100 digits (<a href="https://ar5iv.arxiv.org/html/1611.09276">Jenkinson &amp; Pollicott</a>).</li>
+</ul>
+<h2 id="corrections-to-the-brief-and-conflicts-between-the-notes">Corrections to the brief, and conflicts between the notes</h2>
+<p><strong>Corrections.</strong> Each item below states the correct version first.</p>
+<ol>
+<li><strong>Apollonian dimension.</strong> δ = 1.3056867280498771846… is a computer-assisted proof to 128 digits (<a href="https://arxiv.org/abs/2406.04922">Vytnova &amp; Wormell, <em>Invent. Math.</em> 2024</a>). McMullen's 1.305688 (1998) is accurate only to 5 decimals: the error of about 1.3 × 10⁻⁶ shows in the sixth.</li>
+<li><strong>Kesten's DLA bound.</strong> The bound is n^{2/3} in d = 2 and <strong>n^{2/d} in d ≥ 3</strong>, not n^{2/(d+1)}. In 2D this gives D ≥ 3/2 (<a href="https://arxiv.org/abs/2307.14931">Losev &amp; Smirnov</a>).</li>
+<li><strong>3D percolation.</strong> The cluster dimension is <strong>2.52295(15)</strong> (<a href="https://arxiv.org/abs/1302.0421">Wang et al. 2013</a>), not the 2.5230(1) quoted from Wikipedia in the <em>Critical phenomena</em> report.</li>
+<li><strong>Lorenz dimension.</strong> "Hausdorff dimension ≈ 2.06" is a mislabel. The Kaplan–Yorke value 2.06215 and the correlation dimension 2.05 ± 0.01 are numerical. The only rigorous result is Leonov's Lyapunov dimension of the <em>global</em> attractor, ≈ 2.401, which is an upper bound on dim_H (<a href="https://www.sciencedirect.com/science/article/abs/pii/S1007570416301344">Leonov et al.</a>).</li>
+<li><strong>Hénon attractor.</strong> No strange attractor is proved at a = 1.4, b = 0.3. Galias &amp; Tucker (2015) found low-period sinks at parameters "extremely close" to these. Wikipedia's uncited statement that the map is chaotic there should not be repeated.</li>
+<li><strong>Hénon correlation dimension.</strong> Sources conflict: 1.21 ± 0.01 (Wikipedia, attributing Grassberger–Procaccia 1983) versus 1.25 ± 0.02 (<em>Nonlinear dynamics</em> report, same attribution). The two 1983 papers probably report different values [unverified]. Pin the source before quoting either.</li>
+<li><strong>Julia set at c = i.</strong> "≈ 1.2" is a box count of a rendering and should not be published as a dimension.</li>
+<li><strong>Mandelbrot 1967.</strong> The <em>Science</em> paper does not use the word "fractal", which was coined in 1975.</li>
+<li><strong>Naming the Mandelbrot set.</strong> Douady and Hubbard named it between <strong>1982 and 1984</strong>. Sources split between the 1982 <em>C. R.</em> note and the 1984–85 Orsay notes.</li>
+<li><strong>Cosmati floors.</strong> The dated examples run from the <strong>late 11th to the 13th century</strong>, not only the 13th. The Anagni floor is from <strong>1231</strong>; the cathedral was built 1072–1104. Conversano and Tedeschini Lalli document 3–4 levels in Rome (San Clemente and others) and at Civita Castellana, and do not mention Anagni.</li>
+<li><strong>Trivedi 1989</strong> is not in <em>Leonardo</em>. The Springer "BF" DOI 10.1007/BF02153753 points to a Springer journal, probably <em>The Visual Computer</em> 5:243 [unverified].</li>
+<li><strong>Best 2003.</strong> The magazine title is "A discussion on the significance of geometry in determining the resonant behavior of fractal and other non-Euclidean wire antennas" (<em>IEEE AP Magazine</em> 2003). The brief's wording conflates it with Best's 2001 fractal-loop symposium paper.</li>
+<li><strong>Cohen 1995</strong> is "Fractal antennas: Part 1", <em>Communications Quarterly</em> 5:7–22. "Fractal antenna applications in wireless telecommunications" is a separate 1997 paper.</li>
+<li><strong>"Rauzy fractal".</strong> In the brief's list of recent results this probably means the <strong>Rauzy gasket</strong>, whose Hausdorff dimension equals its affinity dimension (<a href="https://arxiv.org/abs/2312.04999">arXiv:2312.04999</a>). The Rauzy fractal is the tribonacci tile, whose boundary has dimension 1.0934.</li>
+<li><strong>Lu &amp; Steinhardt.</strong> The girih pattern is a quasicrystalline two-level hierarchy, <strong>not a fractal</strong>.</li>
+<li><strong>Escher's <em>Circle Limit</em></strong> prints are hyperbolic tessellations, <strong>not fractals</strong>.</li>
+<li><strong>Genesis sequence.</strong> Write "<strong>widely credited as</strong>" the first all-CGI feature-film sequence, not "the first CGI in film".</li>
+<li><strong>Uber H3</strong> is not a space-filling curve.</li>
+<li><strong>Jerusalem cube.</strong> The dimension is <strong>2.529121</strong>; Wikipedia's 2.5290 is a rounding error.</li>
+<li><strong>Deep-zoom "records"</strong> are unverified YouTube claims. No Guinness record or registry exists.</li>
+<li><strong>Two Furstenberg problems</strong> are routinely conflated. The <strong>intersection conjecture</strong> was proved independently by Shmerkin and Wu (2019). The <strong>×2 ×3 measure-rigidity conjecture</strong> (1967) is open.</li>
+<li><strong>Alexander–Orbach.</strong> d_s = 4/3 is proved only in high dimensions (Kozma &amp; Nachmias 2009) and is believed false in 2D and 3D.</li>
+<li><strong>Sapoval's fractal drum.</strong> The fetched summary gives the contour dimension as log 4/log 3 = 1.2619. That value is inconsistent with a square-initiator quadratic Koch contour, usually log 8/log 4 = 1.5. <strong>Needs checking against the PDF.</strong></li>
+<li><strong>MegaMenger card count.</strong> A level-4 sponge needs 160,000 cubes × 6 = 960,000 cards (<a href="https://en.wikipedia.org/wiki/Menger_sponge">Wikipedia</a>), while the project site reports "over a million" cards, including partial and lower-level builds (<a href="https://megamenger.katiesteckles.co.uk/">MegaMenger</a>). The number of completed level-3 sponges also conflicts between the notes: "twenty level-3 sponges" (Wikipedia; the computing notes, citing the MegaMenger, MIT and GVSU pages, give 20 primary sites plus 5 partial) versus "17 completed, plus 5 partially completed" (the self-similar notes' reading of the MegaMenger site). Say "about a million cards" and "about 20 sites".</li>
+<li><strong>Lévy C curve.</strong> Only its boundary is fractional (≈ 1.934). The curve has dimension 2. The same holds for the Heighway dragon (boundary 1.5236), the H-tree and the Pythagoras tree.</li>
+<li><strong>Feigenbaum attractor.</strong> The rigorous interval (0.5370, 0.5392) is Burbanks, Osbaldestin and Thurlby's. Pollicott's 0.538045143580549911… is a 2026 preprint, and whether its 50 digits are interval-certified was not established.</li>
+<li><strong>Backbone exponent.</strong> It is not "numerical only" (≈ 1.6432 from simulations) and not 17/48. Its value is given by a transcendental equation, in a preprint.</li>
+<li><strong>Avnir's scaling window (line 458).</strong> <strong>Corrected 5 Dec 2026:</strong> Avnir et al. 1998 write that the scaling range of 96 reports is "centered around 1.3 orders of magnitude"; no median was published, so "median" should read "centred around" (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998</a>, opened 5 Dec 2026; agrees with <em>Statistical fractals in nature</em>, correction 14).</li>
+</ol>
+<p><strong>Conflicts between the notes.</strong> Each is resolved or flagged here, not silently merged.</p>
+<ul>
+<li><em>Lévy boundary status.</em> The self-similar notes call it "rigorous numerics", but their own source confirms only that it is rigorously &gt; 1. This page labels it N / RB (&gt; 1).</li>
+<li><em>Rauzy fractal boundary attribution.</em> The notes credit either Ito &amp; Kimura 1991 or Messaoudi 2000, and the exact algebraic form is [unverified] in one set of notes. Both are cited.</li>
+<li><em>Pascal mod p formula.</em> One set of notes marks it [unverified]; the other derives it from Lucas's theorem. This page labels it P (derived) and flags the primary source.</li>
+<li><em>Fields Medal citation wording.</em> The dimension notes quote Wikipedia's reproduction of the IMU citations for Werner and Smirnov; the random-fractal notes give the same wording "from memory". The Wikipedia-sourced wording is used.</li>
+<li><em>Stable-tree dimension paper.</em> The fetch attributed it to <em>PTRF</em>; the listing says <em>ALEA</em> 1 (2006). The <em>ALEA</em> attribution is used.</li>
+<li><em>Havard–Zinsmeister infinite left derivative at c = 1/4.</em> It is stated from memory and marked unverified.</li>
+<li><em>Takagi gauge.</em> The fetched gauge y/ln(1/y) is inconsistent with infinite length, so the dimension (1) is kept and the gauge omitted.</li>
+<li><em>Hénon D₂.</em> See correction 6.</li>
+</ul>
+<h2 id="peer-review-status-of-the-20252026-preprints">Peer-review status of the 2025–2026 preprints</h2>
+<p>Unless a journal is shown, each item below was <strong>unrefereed as of 30 September 2026</strong> as far as the notes could determine.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>arXiv</th>
+<th>Result</th>
+<th>Status on this page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.17655">2502.17655</a></td>
+<td>Wang–Zahl: every Kakeya set in ℝ³ has Hausdorff and Minkowski dimension 3</td>
+<td><strong>P-claimed [PP]</strong>. Community-accepted; cited in Hong Wang's Fields Medal (23 July 2026, with Yu Deng, John Pardon and Jacob Tsimerman). No journal acceptance found</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2604.03416">2604.03416</a></td>
+<td>Guth, "The Kakeya conjecture, after Wang and Zahl" (Séminaire Bourbaki)</td>
+<td><strong>[PP]</strong> survey</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2309.05050">2309.05050</a></td>
+<td>Nolin–Qian–Sun–Zhuang: backbone exponent ξ = 0.35666683671…, D_B = 2 − ξ ≈ 1.6433331633, transcendental</td>
+<td><strong>[PP]</strong> (the author page lists it as a preprint). The companion <em>PRL</em> 134:117101 (2025) <strong>is published</strong></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.12052">2606.12052</a></td>
+<td>Pollicott: Feigenbaum attractor dimension 0.538045143580549911… (about 50 decimals)</td>
+<td><strong>[PP]</strong>; certification [unverified]. The rigorous interval (0.5370, 0.5392) is Burbanks–Osbaldestin–Thurlby</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.12196">2606.12196</a></td>
+<td>Pollicott: dim{?′ = ∞} = 0.8747163051… (50 decimals)</td>
+<td><strong>CAP-claimed [PP]</strong></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2605.02518">2605.02518</a></td>
+<td>Xin Zhang: Zaremba's conjecture with an unspecified constant</td>
+<td><strong>P-claimed [PP]</strong></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.29326">2607.29326</a></td>
+<td>Dobbs–Graczyk–Mihalache: square-root law for dim J_c at the tip, Ω ≈ 0.374955</td>
+<td><strong>P-claimed [PP]</strong></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2603.24473">2603.24473</a></td>
+<td>Miller–Tian: the Brownian sphere has conformal dimension 2</td>
+<td><strong>P-claimed [PP]</strong></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2409.03235">2409.03235</a></td>
+<td>Wang Zhou: SLE₆ for critical bond percolation on ℤ²</td>
+<td><strong>Claim [PP]</strong>; single author; not accepted by the community as far as found</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.24171">2512.24171</a></td>
+<td>Dudko: survey of MLC and renormalization</td>
+<td><strong>[PP]</strong> survey</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2309.02107">2309.02107</a></td>
+<td>Dudko–Lyubich: MLC at Feigenbaum parameters; a priori bounds</td>
+<td><strong>P-claimed [PP]</strong> (v3, Dec 2023; journal not confirmed)</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.07138">2505.07138</a></td>
+<td>Brockmoeller–Scherz–Srkalovic: π at every bifurcation point of M</td>
+<td><strong>P-claimed [PP]</strong></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2503.21923">2503.21923</a></td>
+<td>Meng Wu: countably many exceptions in exact-overlaps families</td>
+<td><strong>[PP]</strong></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2312.04999">2312.04999</a></td>
+<td>Rauzy gasket: Hausdorff dimension = affinity dimension</td>
+<td><strong>[PP]</strong>; authors [unverified]</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2308.08819">2308.08819</a></td>
+<td>Ren–Wang: planar Furstenberg sets</td>
+<td>Journal [unverified]</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2607.01011">2607.01011</a></td>
+<td>Wu–Zhan: box dimension 7/4 − δ/2 for generalized Riemann graphs</td>
+<td><strong>[PP]</strong></td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.16431">2510.16431</a></td>
+<td>Holden–Sun: LQG survey</td>
+<td><strong>[PP]</strong> survey</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.23467">2609.23467</a>; <a href="https://arxiv.org/abs/2609.36377">2609.36377</a></td>
+<td>Dry Ten Martini (subcritical type I); quasiregular Mandelbrot sets</td>
+<td><strong>[PP]</strong>; <strong>not read</strong> (rate-limited)</td>
+</tr>
+<tr>
+<td>Warwick PDF (<a href="https://warwick.ac.uk/fac/sci/maths/people/staff/mark_pollicott/p3/basilica-revisited-21september.pdf">basilica</a>)</td>
+<td>Basilica 1.268352–1.268353</td>
+<td><strong>CAP-claimed [PP]</strong>; authorship not shown in the fetch</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="verify-before-citing">Verify before citing</h2>
+<p>The items below carry † (a standard reference not opened) or [unverified] (no opened source confirmed the claim) in the research notes. <strong>They are used on this page with those markers and must be checked before publication.</strong> They are ordered by how prominently the website is likely to use them.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where used</th>
+<th>Problem</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wang–Zahl journal status</td>
+<td>Kakeya rows, fun fact 14</td>
+<td>Preprint only</td>
+<td>Journal acceptance (arXiv:2502.17655)</td>
+</tr>
+<tr>
+<td>Pollicott Feigenbaum 50 digits</td>
+<td>Sub-table E, fun fact 21</td>
+<td>Certification unclear</td>
+<td>Whether Theorem 1.4 is interval-validated</td>
+</tr>
+<tr>
+<td>Backbone preprint status</td>
+<td>Sub-table F, fun fact 17</td>
+<td>Author page says preprint</td>
+<td>Journal status of arXiv:2309.05050</td>
+</tr>
+<tr>
+<td>Apollonian <em>Invent. Math.</em> volume and pages</td>
+<td>Sub-table G</td>
+<td>DOI given only through a Surrey blog</td>
+<td>Record for DOI 10.1007/s00222-024-01311-y</td>
+</tr>
+<tr>
+<td>Mandelbrot 1982 definition page ("p. 15"); retraction wording</td>
+<td>Definitions section</td>
+<td>[unverified]</td>
+<td><em>Fractal Geometry of Nature</em>; <em>Fractals and Chaos</em> (2004)</td>
+</tr>
+<tr>
+<td>Douady–Hubbard naming year</td>
+<td>Timeline; correction 9</td>
+<td>Sources conflict (1982 vs 1984)</td>
+<td><em>C. R.</em> 294 (1982) versus the Orsay notes</td>
+</tr>
+<tr>
+<td>Hill 1997 lower bound 1.506303622 on M's area</td>
+<td>Sub-table D</td>
+<td>Method and rigour [unverified]</td>
+<td>Hill's source via Munafo</td>
+</tr>
+<tr>
+<td>Multibrot dim ∂M_d = 2</td>
+<td>Sub-table D</td>
+<td>No primary citation</td>
+<td>Shishikura 1998; Tan Lei 1998 †</td>
+</tr>
+<tr>
+<td>Galias–Tucker sink periods and distances</td>
+<td>Hénon rows</td>
+<td>Paywalled</td>
+<td><em>Chaos</em> 25:033102 full text</td>
+</tr>
+<tr>
+<td>Hénon D₂ (1.21 vs 1.25)</td>
+<td>Sub-table E</td>
+<td>Conflict</td>
+<td>Grassberger–Procaccia <em>PRL</em> 50:346 vs <em>Physica D</em> 9:189</td>
+</tr>
+<tr>
+<td>Leonov formula and the value 2.401</td>
+<td>Lorenz rows</td>
+<td>Formula recalled †; value derived</td>
+<td>Leonov 2002; Kuznetsov &amp; Reitmann 2021</td>
+</tr>
+<tr>
+<td>Kuznetsov et al. 2020 "2.06 ± 0.01"</td>
+<td>Lorenz correction</td>
+<td>Not opened</td>
+<td>The Wikipedia citation</td>
+</tr>
+<tr>
+<td>Viswanath 2004 "≈ 2.0627"</td>
+<td>Not used</td>
+<td>[unverified]</td>
+<td><em>Physica D</em> 190:115</td>
+</tr>
+<tr>
+<td>Chang &amp; Zhang dragon boundary</td>
+<td>Sub-table B</td>
+<td>†</td>
+<td><em>J. Recreational Math.</em> 30</td>
+</tr>
+<tr>
+<td>Duvall–Keesling Lévy boundary 1.934007183</td>
+<td>Sub-table B</td>
+<td>Rigour of the value</td>
+<td>arXiv:math/9907145</td>
+</tr>
+<tr>
+<td>Jerusalem cube dim_T = 1</td>
+<td>Sub-table A</td>
+<td>Inferred by analogy</td>
+<td>Topology of the construction</td>
+</tr>
+<tr>
+<td>Pascal mod p general formula</td>
+<td>Sub-table A</td>
+<td>Primary source not checked</td>
+<td>von Haeseler–Peitgen–Skordev †</td>
+</tr>
+<tr>
+<td>Rauzy fractal boundary equation and attribution</td>
+<td>Sub-table B</td>
+<td>Garbled fetch; Ito–Kimura vs Messaoudi</td>
+<td>Ito &amp; Kimura 1991; Messaoudi 2000</td>
+</tr>
+<tr>
+<td>Rauzy gasket authors and bounds (1.19–1.74)</td>
+<td>Sub-table G</td>
+<td>[unverified]</td>
+<td>arXiv:2312.04999; Gutiérrez-Romo–Pollicott; Fougeron</td>
+</tr>
+<tr>
+<td>Kempkes, Shang and Newkome generation counts</td>
+<td>Physical builds</td>
+<td>[unverified]</td>
+<td>Full texts</td>
+</tr>
+<tr>
+<td>Sapoval drum contour dimension</td>
+<td>Correction 23</td>
+<td>Conflict</td>
+<td>The PDF of <em>PRL</em> 67:2974</td>
+</tr>
+<tr>
+<td>MegaMenger site and card counts</td>
+<td>Correction 24</td>
+<td>Conflict</td>
+<td>MegaMenger final report</td>
+</tr>
+<tr>
+<td>Sweet–Ott–Yorke "four spheres"</td>
+<td>Physical builds</td>
+<td>Secondary descriptions</td>
+<td><em>Nature</em> 399:315 full text</td>
+</tr>
+<tr>
+<td>Jitomirskaya–Krasovsky dim ≤ 1/2; Last–Shamis dense G_δ</td>
+<td>Sub-table E</td>
+<td>Abstract not extractable</td>
+<td>arXiv:1909.04429; <em>CMP</em> 348:729</td>
+</tr>
+<tr>
+<td>Dry Ten Martini coverage</td>
+<td>Theorems table</td>
+<td>Latest preprint not read</td>
+<td>arXiv:2609.23467</td>
+</tr>
+<tr>
+<td>GOPY capacity 2 / information 1</td>
+<td>Sub-table E</td>
+<td>[unverified]</td>
+<td>Ding, Grebogi &amp; Ott 1989</td>
+</tr>
+<tr>
+<td>Solenoid dimension conditions</td>
+<td>Sub-table E</td>
+<td>[unverified]</td>
+<td>Bothe 1995; Simon 1997</td>
+</tr>
+<tr>
+<td>LSW <em>Math. Res. Lett.</em> 8 issue and page</td>
+<td>Random fractals</td>
+<td>Crossref blocked</td>
+<td>DOI 10.4310/MRL.2001.v8.n1.a3</td>
+</tr>
+<tr>
+<td>Brownian gauge functions (Ray; Taylor; Ciesielski–Taylor)</td>
+<td>Background</td>
+<td>From memory</td>
+<td>Mörters &amp; Peres 2010</td>
+</tr>
+<tr>
+<td>General-k Brownian intersection formula</td>
+<td>Background</td>
+<td>"Verify against LSW III"</td>
+<td><em>Ann. IHP</em> 38 (2002)</td>
+</tr>
+<tr>
+<td>Alberts–Sheffield: dim(SLE_κ ∩ ℝ) = 2 − 8/κ</td>
+<td>Not used in tables</td>
+<td>[unverified]</td>
+<td>Primary paper</td>
+</tr>
+<tr>
+<td>Ding–Gwynne: which expressions are upper vs lower bounds</td>
+<td>LQG row</td>
+<td>Extraction ambiguous</td>
+<td>arXiv:1807.01072</td>
+</tr>
+<tr>
+<td>Alexander–Orbach d = 2 numerics ≈ 1.31</td>
+<td>Theorems table</td>
+<td>No source</td>
+<td>Numerical literature</td>
+</tr>
+<tr>
+<td>Carpet walk dimension ≈ 2.097</td>
+<td>Sub-table G</td>
+<td>No source</td>
+<td>Barlow–Bass-era estimates</td>
+</tr>
+<tr>
+<td>Chamizo–Córdoba endpoint δ = 1 (5/4)</td>
+<td>Sub-table C</td>
+<td>Coverage [unverified]</td>
+<td>Primary paper</td>
+</tr>
+<tr>
+<td>Mauldin–Williams Takagi gauge</td>
+<td>Sub-table C</td>
+<td>Inconsistent fetch</td>
+<td><em>Trans. AMS</em> 298:793</td>
+</tr>
+<tr>
+<td>Kesseböhmer–Stratmann equality of non-differentiability dimensions</td>
+<td>Sub-table C</td>
+<td>Relies on Pollicott's summary</td>
+<td><em>J. Number Theory</em> 128:2663</td>
+</tr>
+<tr>
+<td>Hensley's second-order term</td>
+<td>Sub-table G</td>
+<td>Recalled</td>
+<td><em>J. Number Theory</em> 40 (1992)</td>
+</tr>
+<tr>
+<td>Rapaport journal; Rapaport–Varjú; Ren–Wang journal</td>
+<td>Theorems table</td>
+<td>Venues [unverified]</td>
+<td>Journal records</td>
+</tr>
+<tr>
+<td>Avila–Lyubich <em>Annals</em> 195 (2022)</td>
+<td>Sub-table D</td>
+<td>From memory</td>
+<td>Journal record</td>
+</tr>
+<tr>
+<td>Siewert 2023 (π at 1/4) venue</td>
+<td>Theorems table</td>
+<td>[unverified]</td>
+<td>Bibliographic record</td>
+</tr>
+<tr>
+<td>Havard–Zinsmeister left derivative at 1/4</td>
+<td>Background</td>
+<td>From memory</td>
+<td><em>CMP</em> 210 (2000)</td>
+</tr>
+<tr>
+<td>Trivedi 1989 journal</td>
+<td>Correction 11</td>
+<td>Probably <em>The Visual Computer</em> 5:243</td>
+<td>Springer record for BF02153753</td>
+</tr>
+<tr>
+<td>Best 2003 volumes and pages; Puente 1998 DOI</td>
+<td>Computing table</td>
+<td>[unverified]</td>
+<td>IEEE Xplore</td>
+</tr>
+<tr>
+<td>Fractus $41M award</td>
+<td>Computing table</td>
+<td>Title only</td>
+<td>Court record</td>
+</tr>
+<tr>
+<td>Encarta and fractal compression</td>
+<td>Computing table</td>
+<td>No primary source</td>
+<td>AMS <em>Notices</em> 1996 (Barnsley)</td>
+</tr>
+<tr>
+<td>Mandelbrot's 1982 CACM critique of midpoint displacement</td>
+<td>Not used</td>
+<td>From memory</td>
+<td>CACM 1982</td>
+</tr>
+<tr>
+<td>Fractint 1988 release date; Sierpiński 1915 citation (culture notes)</td>
+<td>Timeline</td>
+<td>Culture notes mark [unverified]; dimension notes give †</td>
+<td><em>C. R.</em> 160:302</td>
+</tr>
+<tr>
+<td>Cesàro 1906 as first study of the Lévy curve</td>
+<td>Sub-table B</td>
+<td>[unverified]</td>
+<td>Primary text</td>
+</tr>
+<tr>
+<td>Hokusai in Mandelbrot 1982; Leonardo folio; "Yale group" identity</td>
+<td>Precursors</td>
+<td>[unverified]</td>
+<td>Primary texts</td>
+</tr>
+<tr>
+<td>Hermite 1893 and Poincaré 1899 "monster" quotations</td>
+<td>Not quoted</td>
+<td>Wording and date [unverified]</td>
+<td>Hermite–Stieltjes correspondence; <em>Acta Math.</em> 22</td>
+</tr>
+<tr>
+<td>Mandelbrot's early conjecture that M is disconnected</td>
+<td>Rendering section</td>
+<td>[unverified]</td>
+<td>Primary account</td>
+</tr>
+<tr>
+<td>Gneiting &amp; Schlather 2004 (D decoupled from H)</td>
+<td>Biology bridge</td>
+<td>[unverified] here</td>
+<td>Primary paper</td>
+</tr>
+<tr>
+<td>Garban–Trujillo Ferreras π/5 Brownian-loop area; "height gap 5/π" (2026)</td>
+<td>Not in tables</td>
+<td>Authors [unverified]</td>
+<td><em>CMP</em> 2006; <em>PTRF</em> 2026</td>
+</tr>
+<tr>
+<td>All † classical primary sources (Weierstrass 1872/1875, von Koch 1904, Sierpiński 1915/16, Menger 1926, Lévy 1938, Julia 1918, Fatou 1919–20, Moran, Hutchinson, Falconer 1988/1989, McMullen 1984/1998, Kigami, Barlow–Perkins, Fukushima–Shima, Alexander–Orbach)</td>
+<td>Throughout</td>
+<td>Not opened</td>
+<td>Edgar, <em>Classics on Fractals</em> (1993) and the journal records</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">Conclusion</h2>
+<p>The central finding of Part 12A is a change of question. On every other page of this roadmap the question is "how well is this power law measured?". Here it is "what kind of knowledge do we have: a theorem, a certified computation, a bound, a belief or a number?". Those states do not track fame. The Mandelbrot set's boundary dimension is exactly 2, but its area is known only to about 10%. The Lorenz butterfly's existence is a computer-assisted theorem, while its "2.06" is a float. The humble Apollonian gasket is pinned to 128 digits. The 2015–2026 record shows how the frontier now moves. Exact values arrive either through deep structure (conformal invariance, thin-group expansion, entropy inverse theorems) or through certified numerics. Plausible-looking values, such as a rational backbone exponent, a six-digit Apollonian constant or a Julia-set box count, are overturned when either tool reaches them. A fractal website that labels each number with its epistemic status will be both more accurate and more interesting than one that lists dimensions.</p>
+<p>For fractal biology the implication is constructive, not deflationary. Because no finite object has a fractional dimension, the defensible claim for any natural or built structure is a <strong>finite-range, model-referenced</strong> statement. It names the exact 12A object used as the reference (an H-tree, an SLE curve, a continuum random tree, fBm), the number of decades actually spanned, and at least one statistic beyond D that could tell the candidate models apart. Framed this way, "limited-range fractal" is not a weaker kind of claim. It is the only kind of fractal claim any experiment can make. Two features of exact scale invariance could help a biological study tell a deterministic generative rule from mere statistical scaling: the log-periodic oscillations it produces, and the separation between Hausdorff and box dimension in anisotropic sets. Both belong on the design checklist that opens Part 12B.</p>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

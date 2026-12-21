@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physics of scaling · Scale</title>
+<meta name="description" content="Physics as the benchmark for scaling laws: critical phenomena, turbulence, growth, noise, transport and chaos on one evidence ladder, with biology placed beside them and the lessons that transfer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: the Physics of scaling hub. Shared tokens and components live in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+  .hub-hero { padding-block: var(--s-7) var(--s-5); display: grid; gap: var(--s-5); }
+  .hub-hero h1 { max-width: 21ch; font-size: clamp(2.2rem, 5vw, 3.5rem); }
+  .hub-hero h1 em { font-style: italic; color: var(--math); }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+  @media (max-width: 860px) { .hero-top { grid-template-columns: minmax(0, 1fr); } }
+
+  /* status markers (same look as the other section pages) */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .legend li .mk { margin: 0; }
+  .legend--wide li { grid-template-columns: 5.2rem minmax(0, 1fr); }
+  .offl { display: inline-grid; place-items: center; min-height: 1.6rem; padding-inline: 0.3rem; font: 700 0.62rem/1.05 var(--f-ui); letter-spacing: 0.03em; text-transform: uppercase; text-align: center; border-radius: 4px; border: 1.5px dotted var(--ink-3); color: var(--ink-3); background: var(--paper-3); vertical-align: middle; }
+  .gtext { font: 500 var(--t-xs)/1.35 var(--f-mono); color: var(--ink-2); }
+  .rep { display: inline-block; font: 700 0.62rem/1 var(--f-ui); letter-spacing: 0.05em; padding: 0.2rem 0.32rem; border-radius: 3px; background: var(--paper-2); color: var(--ink-2); vertical-align: 0.1em; white-space: nowrap; }
+
+  /* ---------- the ladder chart: rungs as bands, range in decades across ---------- */
+  .lad { display: grid; gap: var(--s-3); position: relative; }
+  .lad > .skip:focus { left: 0; top: -2.4rem; }
+  .lad-top { display: grid; gap: var(--s-2); font-family: var(--f-ui); }
+  .frow { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+  .flab { font: 600 var(--t-xs)/1 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); min-width: 2.6rem; }
+  .lad .seg button { padding: 0.42rem 0.62rem; }
+  .lad-top .count { font-size: var(--t-sm); color: var(--ink-2); }
+  .lad-wrap { position: relative; }
+  .lad-chart { --head: 12.5rem; --lh: 18px; border-top: 2px solid var(--ink); }
+  .axis, .band { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); gap: var(--s-2) var(--s-4); }
+  .axis { position: sticky; top: calc(57px + env(safe-area-inset-top, 0px)); z-index: 4; background: var(--paper); border-bottom: 1px solid var(--ink-3); padding-top: var(--s-2); align-items: end; }
+  .axis .axl, .axis .axt { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  .axis .axl { padding-bottom: 0.3rem; }
+  .ticks { padding-inline: 4px; }
+  .ticks > div { position: relative; height: 1.15rem; font: 500 0.68rem/1 var(--f-mono); color: var(--ink-3); }
+  .ticks span { position: absolute; bottom: 3px; transform: translateX(-50%); }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+  .band { border-bottom: 1px solid var(--rule); padding: var(--s-3) 0; align-items: start; }
+  .band[hidden], .plot[hidden], .tray[hidden], .it[hidden], .tc[hidden] { display: none; }
+  .bhead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem 0.55rem; align-items: center; }
+  .bhead b { font: 700 var(--t-sm)/1.25 var(--f-ui); }
+  .bhead small { grid-column: 1 / -1; font: 400 var(--t-xs)/1.4 var(--f-ui); color: var(--ink-2); }
+  .bbody { display: grid; gap: var(--s-2); min-width: 0; }
+  .plot {
+    position: relative; overflow: hidden; padding-inline: 4px; min-height: var(--lh);
+    background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%; background-origin: content-box; background-clip: content-box;
+  }
+  .it {
+    position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 6px; height: var(--lh);
+    appearance: none; -webkit-appearance: none; margin: 0; padding: 0; border: 0; border-radius: 2px; background: transparent;
+    color: var(--ink); cursor: pointer; white-space: nowrap; font: inherit;
+  }
+  .it.left { flex-direction: row-reverse; }
+  .it.bio { color: var(--stat); }
+  .it .bar { display: block; flex: none; height: 7px; min-width: 7px; background: currentColor; border-radius: 1px; }
+  .it.bio .bar { border-radius: 999px; }
+  .it.pt .bar { width: 9px; height: 9px; }
+  .it.unv .bar { background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1px currentColor; }
+  .it.le .bar { background: linear-gradient(to right, transparent, currentColor); box-shadow: none; border-right: 2px solid currentColor; }
+  .it.multi .bar { outline: 1.5px solid currentColor; outline-offset: 2px; }
+  .it .lab { font: 500 0.7rem/1.25 var(--f-ui); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+  .it .alt, .tc .alt { font-weight: 400; color: var(--ink-3); }
+  .it:hover .lab, .it.on .lab { color: var(--ink); text-decoration: underline; }
+  .it.on .bar { box-shadow: 0 0 0 3px color-mix(in srgb, var(--math) 50%, transparent); }
+  .tray { display: flex; flex-wrap: wrap; gap: 0.3rem 0.4rem; align-items: center; }
+  .tray .tl { font: 600 0.64rem/1.2 var(--f-ui); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); margin-right: 0.15rem; }
+  .tc {
+    appearance: none; -webkit-appearance: none; margin: 0; display: inline-flex; gap: 0.38rem; align-items: center; text-align: left;
+    font: 500 0.72rem/1.25 var(--f-ui); color: var(--ink-2); background: var(--paper-3); border: 1px solid var(--rule);
+    border-radius: 999px; padding: 0.24rem 0.55rem; cursor: pointer; min-width: 0;
+  }
+  .tc i { display: block; flex: none; width: 0.5rem; height: 0.5rem; background: var(--ink); border-radius: 1px; color: var(--ink); }
+  .tc.bio i { background: var(--stat); border-radius: 50%; color: var(--stat); }
+  .tc.multi i { outline: 1.5px solid currentColor; outline-offset: 1.5px; }
+  .tc:hover { border-color: var(--ink-3); color: var(--ink); }
+  .tc.on { border-color: var(--ink); color: var(--ink); background: var(--paper-2); box-shadow: 0 0 0 2px color-mix(in srgb, var(--math) 50%, transparent); }
+  .lad-det {
+    position: sticky; bottom: 0; z-index: 5; background: var(--paper-2); border-top: 2px solid var(--ink);
+    padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom, 0px)); display: grid; gap: var(--s-2);
+    max-height: 60vh; overflow-y: auto;
+  }
+  .lad-det.empty { position: static; border-top: 0; background: transparent; padding: var(--s-2) 0 0; font: 500 var(--t-sm)/1.4 var(--f-ui); color: var(--ink-2); }
+  .lad-det .dh { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; }
+  .lad-det .dn { font: 700 var(--t-md)/1.25 var(--f-ui); margin-right: auto; }
+  .lad-det .dx { appearance: none; -webkit-appearance: none; font: 600 var(--t-xs)/1 var(--f-ui); color: var(--ink-2); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 0.35rem 0.6rem; cursor: pointer; }
+  .lad-det dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); }
+  @media (max-width: 640px) { .lad-det dl { grid-template-columns: minmax(0, 1fr); } }
+  .lad-det dt { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .lad-det dd { margin: 0.15rem 0 0; font-size: var(--t-sm); line-height: 1.45; }
+  .lad-det .gos { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font: 600 var(--t-sm)/1.3 var(--f-ui); }
+  .lkey { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font: 500 var(--t-xs)/1.4 var(--f-ui); color: var(--ink-2); align-items: center; }
+  .lkey .k { display: inline-flex; gap: 0.45rem; align-items: center; }
+  .lkey i { display: inline-block; flex: none; width: 1.5rem; height: 7px; background: var(--ink); border-radius: 1px; color: var(--ink); }
+  .lkey i.b { background: var(--stat); border-radius: 999px; color: var(--stat); }
+  .lkey i.p { width: 9px; height: 9px; }
+  .lkey i.u { background: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1px currentColor; }
+  .lkey i.l { background: linear-gradient(to right, transparent, currentColor); border-right: 2px solid currentColor; }
+  .lkey i.m { width: 9px; height: 9px; outline: 1.5px solid currentColor; outline-offset: 2px; margin-inline: 3px; }
+  .lad-table summary { font: 600 var(--t-sm)/1.3 var(--f-ui); cursor: pointer; padding: var(--s-2) 0; }
+  .lad-table td:first-child { font-family: var(--f-ui); font-weight: 600; min-width: 13rem; }
+  .lad-table td { min-width: 7rem; }
+  @media (max-width: 720px) {
+    .lad-chart { --lh: 16px; }
+    .axis, .band { grid-template-columns: minmax(0, 1fr); }
+    .axis .axl { display: none; }
+    .ticks span.odd { display: none; }
+    .it .lab { font-size: 0.66rem; }
+  }
+
+  /* doors */
+  .door-wrap { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+  .door .eyebrow { color: var(--math); }
+  .door h3 { font-size: 1.45rem; }
+
+  /* tables */
+  .ptab td { min-width: 10rem; }
+  .ptab--5 td { min-width: 8.2rem; }
+  .ptab--5 td:first-child { min-width: 8.5rem; }
+  .ptab td:first-child { font-family: var(--f-ui); font-weight: 600; min-width: 11rem; }
+  .ptab .grade, .ptab .offl { margin-right: 0.2rem; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+
+  /* five features, ranking, lessons */
+  .feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+  .feat { display: grid; gap: var(--s-2); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .feat .no { font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .feat h3 { font-family: var(--f-ui); font-size: var(--t-md); font-weight: 700; line-height: 1.3; }
+  .feat p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .rank { list-style: none; margin: 0; padding: 0; counter-reset: rk; display: grid; gap: 0; border-top: 2px solid var(--ink); }
+  .rank li { counter-increment: rk; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: var(--s-2) var(--s-3); align-items: start; padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); }
+  .rank li::before { content: counter(rk, decimal-leading-zero); font: 600 var(--t-sm)/1.5 var(--f-mono); color: var(--ink-3); }
+  .rank h3 { font-family: var(--f-ui); font-size: var(--t-md); font-weight: 700; line-height: 1.3; }
+  .rank p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; margin-top: 0.2rem; }
+  .rank .rg { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; justify-content: flex-end; max-width: 9rem; }
+  @media (max-width: 560px) { .rank li { grid-template-columns: 2.2rem minmax(0, 1fr); } .rank .rg { grid-column: 2; justify-content: flex-start; max-width: none; } }
+  .lesson-list { margin: var(--s-3) 0 0; padding-left: 1.3em; display: grid; gap: var(--s-2); font-size: var(--t-sm); line-height: 1.45; }
+  .lesson-list li::marker { font-family: var(--f-mono); color: var(--ink-3); }
+
+  /* exchanges */
+  .words { display: grid; gap: var(--s-5); }
+  .exch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
+  .exch > h3 { grid-column: 1 / -1; font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .exch .side { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+  .exch .who { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .exch .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .exch .note { grid-column: 1 / -1; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; border-left: 3px solid var(--math); padding-left: var(--s-3); }
+  @media (max-width: 700px) { .exch { grid-template-columns: minmax(0, 1fr); } }
+
+  /* across the site */
+  .across { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+  .xsec { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .xsec .t { font-family: var(--f-ui); font-weight: 700; font-size: var(--t-sm); }
+  .xsec p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+
+  /* open questions */
+  .gaps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-4) var(--s-5); counter-reset: gap; }
+  .gaps li { counter-increment: gap; display: grid; gap: var(--s-2); align-content: start; border-top: 1px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .gaps li::before { content: counter(gap, decimal-leading-zero); font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .gaps h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; line-height: 1.3; }
+  .gaps p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .gaps .meta { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font: 500 var(--t-xs)/1.3 var(--f-ui); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="physics"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hub-hero" id="ladder" aria-labelledby="hub-title">
+    <div class="hero-top">
+      <div class="stack">
+        <span class="eyebrow">Physics of scaling</span>
+        <h1 id="hub-title">Physics trusts a scaling law when something <em>other than a slope</em> has been measured</h1>
+      </div>
+      <p class="lede">Physics is this site's benchmark. Its most secure laws tie an exponent to a second measurement: a relation between exponents, a flux, a full distribution or a tuned parameter, matched to a number fixed in advance. Range in decades is neither necessary nor sufficient. The chart places physics systems and biology claims on one ladder.</p>
+    </div>
+
+    <figure class="fig lad" aria-labelledby="lad-cap">
+      <a class="skip" href="#pages">Skip the chart</a>
+      <div class="lad-top">
+        <div class="frow">
+          <span class="flab" id="f-rung">Rung</span>
+          <div class="seg" role="group" aria-labelledby="f-rung" id="seg-rung">
+            <button type="button" data-value="all" aria-pressed="true">All rungs</button>
+            <button type="button" data-value="A" aria-pressed="false">A</button>
+            <button type="button" data-value="B" aria-pressed="false">B</button>
+            <button type="button" data-value="C" aria-pressed="false">C</button>
+            <button type="button" data-value="D" aria-pressed="false">D</button>
+            <button type="button" data-value="E" aria-pressed="false">E</button>
+            <button type="button" data-value="R" aria-pressed="false">R</button>
+            <button type="button" data-value="X" aria-pressed="false">X</button>
+            <button type="button" data-value="O" aria-pressed="false">Below or off</button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="flab" id="f-field">Field</span>
+          <div class="seg" role="group" aria-labelledby="f-field" id="seg-field">
+            <button type="button" data-value="all" aria-pressed="true">All fields</button>
+            <button type="button" data-value="thermal" aria-pressed="false">Thermal</button>
+            <button type="button" data-value="quantum" aria-pressed="false">Quantum</button>
+            <button type="button" data-value="crackling" aria-pressed="false">Crackling</button>
+            <button type="button" data-value="fracture" aria-pressed="false">Fracture</button>
+            <button type="button" data-value="jamming" aria-pressed="false">Jamming</button>
+            <button type="button" data-value="polymers" aria-pressed="false">Polymers</button>
+            <button type="button" data-value="turbulence" aria-pressed="false">Turbulence</button>
+            <button type="button" data-value="growth" aria-pressed="false">Growth</button>
+            <button type="button" data-value="noise" aria-pressed="false">Noise</button>
+            <button type="button" data-value="diffusion" aria-pressed="false">Diffusion</button>
+            <button type="button" data-value="beyond" aria-pressed="false">Particle and plasma</button>
+            <button type="button" data-value="biology" aria-pressed="false">Biology</button>
+          </div>
+        </div>
+        <span class="count" id="lad-count" aria-live="polite"></span>
+      </div>
+
+      <div class="lad-wrap">
+        <div class="lad-chart" id="lad-chart"></div>
+        <div class="lad-det empty" id="lad-det" aria-live="polite">Select a mark or a name for its rung, range, evidence and source report.</div>
+      </div>
+
+      <div class="lkey" aria-label="Chart key">
+        <span class="k"><i></i>Physics system, range stated as an interval</span>
+        <span class="k"><i class="p"></i>Physics, single value</span>
+        <span class="k"><i class="b"></i><i class="b p"></i>Biology claim</span>
+        <span class="k"><i class="l"></i>Upper bound (“at most”)</span>
+        <span class="k"><i class="u"></i>Range flagged (unverified)</span>
+        <span class="k"><i class="m"></i>Placed on more than one rung</span>
+      </div>
+      <figcaption id="lad-cap"><b>Figure</b>Each mark is one system or claim from two ladder tables: the five rungs of <i>Critical phenomena and disordered matter</i> (Part 4A) and the extended ladder of <i>Turbulence, noise, transport and growth</i> (Part 4B), which adds R and X. Rungs are copied as each report gives them. Horizontal position is the scaling range in linear decades; a range taken from a report's master benchmark table instead of its ladder table says so in the detail. Entries under “No range in decades stated” have no numeric range in either table; where a table gives words instead (“several”, “narrow”), the detail quotes them. Rung C holds the widest ranges on the chart, and rung B holds several of the narrowest. <a href="#grades">What the rungs mean</a>.</figcaption>
+      <details class="lad-table">
+        <summary>Show the same entries as a table</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>System or claim</th><th>Kind and field</th><th>Rung, as the report gives it</th><th>Report</th><th>Range in decades</th></tr></thead>
+            <tbody id="lad-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+
+    <div class="figs" role="list">
+      <div role="listitem"><span class="v">8σ</span><span class="k">Gap between the best critical-exponent measurement ever made, helium's α = −0.0127 ± 0.0003 over about seven decades, and the Monte Carlo and conformal-bootstrap value. 8σ is the bootstrap authors' figure, the gap over the experimental error alone; about 6σ with both error bars combined <span class="mk mk--ih">derived</span>.</span></div>
+      <div role="listitem"><span class="v">0.8 decade</span><span class="k">Window of the capillary-wave spectrum, rung B: its slope matches a prediction and does not depend on forcing. Convection's seven to eleven decades stay at rung C; the eleven-decade helium range is <span class="mk mk--unv">unverified</span>.</span></div>
+      <div role="listitem"><span class="v">6</span><span class="k">Physically different mechanisms, at least, that predict the −5/3 turbulence spectrum. None was identified by its slope.</span></div>
+    </div>
+  </section>
+
+  <!-- SUBPAGES -->
+  <section class="wrap sec" id="pages" aria-labelledby="pages-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Three subpages</span><p class="note">Built from three research reports: <i>Critical phenomena and disordered matter</i> (Physics Part 4A), <i>Turbulence, noise, transport and growth</i> (Part 4B) and <i>Nonlinear dynamics, chaos and fractals</i> (Category 5).</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="pages-h">Three subpages cover critical points, driven systems and the mathematics of chaos</h2>
+          <p>The first two subpages grade the laws of physics topic by topic and end in the two ladder tables charted above. The third covers the estimators that carry chaos and fractal mathematics into data, and what each one can and cannot show.</p>
+        </div>
+        <div class="three">
+          <div class="door-wrap">
+            <a class="door door--math" href="physics-critical.html">
+              <span class="eyebrow">Subpage · Part 4A</span>
+              <h3>Critical phenomena</h3>
+              <p class="small muted">Thermal and quantum critical points, crackling noise, fracture, jamming and polymers.</p>
+              <ul>
+                <li>Thermal critical points are the gold standard. Pure fluids match 3D Ising values to within 1–3% over about three decades of reduced temperature.</li>
+                <li>Barkhausen noise is the one crackling system that meets every criterion.</li>
+                <li>Disordered matter is often non-universal: percolation-conductivity exponents run from 2 to above 5, and gel-point exponents from 0.15 to 0.88.</li>
+                <li>Polymer exponents are known to about 10⁻⁵ in simulation and to ±0.01–0.03 in experiment. The 3.4 viscosity exponent is pre-asymptotic.</li>
+              </ul>
+              <span class="go">Open critical phenomena <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Critical phenomena sections"><a href="physics-critical.html#thermal">Thermal</a><a href="physics-critical.html#quantum">Quantum</a><a href="physics-critical.html#crackling">Crackling</a><a href="physics-critical.html#fracture">Fracture</a><a href="physics-critical.html#jamming">Jamming</a><a href="physics-critical.html#polymers">Polymers</a><a href="physics-critical.html#benchmark">Benchmark table</a><a href="physics-critical.html#ladder">Ladder</a><a href="physics-critical.html#lessons">Lessons</a></nav>
+          </div>
+          <div class="door-wrap">
+            <a class="door door--math" href="physics-turbulence.html">
+              <span class="eyebrow">Subpage · Part 4B</span>
+              <h3>Turbulence, noise and growth</h3>
+              <p class="small muted">Turbulence in two and three dimensions, growing fronts and aggregates, 1/f noise, anomalous diffusion, and particle and plasma physics.</p>
+              <ul>
+                <li>Kolmogorov's 4/5 law is exact. The −5/3 spectrum is robust but not exact, with an intermittency correction of about 0.03–0.05 in the exponent <span class="mk mk--ih">derived</span>.</li>
+                <li>One-dimensional KPZ growth has exact exponents and exact distributions. DLA's D ≈ 1.71 is precise and underived.</li>
+                <li>A century of 1/f noise settled mechanisms only where parameters were swept.</li>
+                <li>At least six mechanisms share one anomalous-diffusion exponent. Distributions and ergodicity tell them apart.</li>
+              </ul>
+              <span class="go">Open turbulence, noise and growth <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Turbulence, noise and growth sections"><a href="physics-turbulence.html#turbulence3d">3D turbulence</a><a href="physics-turbulence.html#turbulence2d">2D and waves</a><a href="physics-turbulence.html#growth">Growth</a><a href="physics-turbulence.html#noise">1/f noise</a><a href="physics-turbulence.html#diffusion">Diffusion</a><a href="physics-turbulence.html#beyond">Particle and plasma</a><a href="physics-turbulence.html#benchmark">Benchmark table</a><a href="physics-turbulence.html#ladder">Ladder</a><a href="physics-turbulence.html#lessons">Lessons</a></nav>
+          </div>
+          <div class="door-wrap">
+            <a class="door door--math" href="physics-chaos.html">
+              <span class="eyebrow">Subpage · Category 5</span>
+              <h3>Nonlinear dynamics and chaos</h3>
+              <p class="small muted">Attractor reconstruction, routes to chaos, predictability, fractal theorems, Hurst exponents, early warnings, causal inference and complexity indices.</p>
+              <ul>
+                <li>The theorems of chaos and fractals are exact under their hypotheses. The estimators that carry them into data are not.</li>
+                <li>Feigenbaum's δ = 4.669201609… is proven. The best experiment gives 4.4 ± 0.1, and experiments resolve only three to five period doublings.</li>
+                <li>Healthy heart rate and resting EEG are nonlinear, multiscale, non-stationary and noise-driven, not low-dimensional chaos.</li>
+                <li>Predictability grows only with the logarithm of initial precision. The two-week weather limit is contested, not overturned.</li>
+              </ul>
+              <span class="go">Open nonlinear dynamics and chaos <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Nonlinear dynamics and chaos sections"><a href="physics-chaos.html#attractors">Attractors</a><a href="physics-chaos.html#routes">Routes to chaos</a><a href="physics-chaos.html#predictability">Predictability</a><a href="physics-chaos.html#theorems">Theorems</a><a href="physics-chaos.html#hurst">Hurst</a><a href="physics-chaos.html#warnings">Early warnings</a><a href="physics-chaos.html#causality">Causality</a><a href="physics-chaos.html#edge">Edge of chaos</a><a href="physics-chaos.html#complexity">Complexity</a><a href="physics-chaos.html#estimators">Estimators</a><a href="physics-chaos.html#checklist">Checklist</a></nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRADES -->
+  <section class="wrap sec" id="grades" aria-labelledby="grades-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Rungs and markers</span><p class="note">Rungs, status words and flags are copied from the reports and never upgraded. <a href="index.html#read">How the site grades evidence</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="grades-h">The ladder ranks a law by how many independent kinds of evidence it combines</h2>
+          <p>Part 4A defined five rungs. Part 4B carried them over unchanged and added two categories, R and X, because particle, plasma and transport physics contain many laws that make no universality claim at all, or that were tested and failed. Rungs D and E are cautionary categories that can sit at any range.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <span class="eyebrow" style="color: var(--math)">The extended benchmark ladder (criteria as Part 4B states them)</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more asymptotic decades or exact theory; two or more independent signatures tied by relations, distributions or amplitude ratios; corrections understood; convergence across microscopically different systems.</span></li>
+              <li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation or parameter-free prediction.</b> Multiple signatures, or a parameter-free number matched; class assignment explained microscopically.</span></li>
+              <li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established, class or mechanism contested.</b> A power law or collapse over one to three decades; one or two exponents; mechanism disputed.</span></li>
+              <li><span><span class="grade" data-g="D">D</span></span><span><b>Effective or pre-asymptotic.</b> Reproducible, but known to differ from the asymptotic value because of crossovers, running couplings or corrections.</span></li>
+              <li><span><span class="grade" data-g="E">E</span></span><span><b>Non-universal or tunable.</b> The exponent varies with material, drive or preparation (unexplained variation), or switches between known classes (explained variation).</span></li>
+              <li><span><span class="grade" data-g="R">R</span></span><span><b>Empirical regression or fit.</b> A multi-parameter log-linear regression or crossover interpolation with no universality claim. New in 4B.</span></li>
+              <li><span><span class="grade" data-g="X">X</span></span><span><b>Violated or overturned.</b> Fails in the tested regime, or withdrawn on reanalysis. It stays on the chart because the failure is instructive. New in 4B.</span></li>
+              <li><span><span class="offl">Off</span></span><span><b>Below or off the ladder.</b> The reports' words for biology claims that do not reach the rungs: “below ladder”, “below ladder (index, not exponent)”, “off-ladder (index)” and “not on the exponent ladder”.</span></li>
+            </ul>
+            <p class="small muted" style="margin-top: var(--s-4)">Within rung E the reports separate two cases. Tunability predicted by theory is strong evidence; exponents that drift for unexplained reasons are non-universal.</p>
+          </div>
+          <div class="stack" style="align-content: start">
+            <div class="card">
+              <span class="eyebrow">Status markers, each report's own convention</span>
+              <ul class="legend legend--wide" style="margin-top: var(--s-4)">
+                <li><span class="gtext">no mark</span><span><b>Parts 4A and 4B:</b> the value was read from the cited source (its abstract, full text, an author or accepted manuscript, or an authoritative review or commentary quoting it) during the research. <b>Category 5:</b> the value was checked against the cited source during the research.</span></li>
+                <li><span><span class="mk mk--dag">†</span></span><span><b>Dagger.</b> A citation given by DOI or publisher record whose content was not re-read. The statement is standard literature, to be spot-checked.</span></li>
+                <li><span><span class="mk mk--unv">unverified</span></span><span><b>Unverified.</b> A number the researchers recalled but could not re-read. Written “(unverified)” in the reports.</span></li>
+                <li><span><span class="mk mk--ih">derived</span></span><span><b>Derived.</b> Arithmetic done for the report from sourced numbers.</span></li>
+                <li><span><span class="mk mk--pre">preprint</span></span><span><b>Preprint.</b> Known to the reports only as a preprint. An arXiv link to published work is tagged <span class="mk">arXiv</span>.</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="eyebrow">Status words in the master benchmark tables</span>
+              <p class="small" style="margin-top: var(--s-3)"><b class="ui">Part 4A, four grades:</b> gold standard, strong, contested, non-universal.</p>
+              <p class="small" style="margin-top: var(--s-2)"><b class="ui">Part 4B, seven grades:</b> exact; gold standard; robust, not exact; anomalous but measured; contested; empirical fit; violated.</p>
+              <p class="small muted" style="margin-top: var(--s-2)">The chart's detail panel quotes these beside each rung. The full tables are on <a href="physics-critical.html#benchmark">Critical phenomena</a> and <a href="physics-turbulence.html#benchmark">Turbulence, noise and growth</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVE FEATURES -->
+  <section class="wrap sec" id="gold" aria-labelledby="gold-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">The synthesis</span><p class="note">From “Physics synthesis across Parts 4A and 4B” in the Part 4B report, which draws the two physics reports together.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="gold-h">Gold-standard laws share five features, and range is not one of them</h2>
+          <p>The synthesis covers critical phenomena, disordered matter, turbulence, noise, transport, growth, and particle, nuclear and plasma physics. Across all of them the most secure laws have the same five properties.</p>
+        </div>
+        <div class="feats">
+          <article class="feat">
+            <span class="no">01</span>
+            <h3>Overdetermination</h3>
+            <p>The exponent is tied to other measured quantities: hyperscaling and amplitude ratios in helium, eight scaling relations among twelve exponents in directed percolation, α + z = 2 plus full distributions in 1D KPZ, the size–duration relation plus shape collapse in Barkhausen noise, a universal amplitude across flows for the Kolmogorov constant.</p>
+          </article>
+          <article class="feat">
+            <span class="no">02</span>
+            <h3>A theory fixed before the measurement, and more precise than the data</h3>
+            <p>Conformal bootstrap and Monte Carlo for the 3D Ising and XY classes; Bethe ansatz and random-matrix theory for KPZ; the kinetic equation for wave-turbulence spectra; NNLO QCD for DGLAP evolution.</p>
+          </article>
+          <article class="feat">
+            <span class="no">03</span>
+            <h3>A second observable that is not a slope</h3>
+            <p>A flux, a distribution, a higher moment, an anisotropy, a geometric statistic or a dwell-time distribution.</p>
+          </article>
+          <article class="feat">
+            <span class="no">04</span>
+            <h3>A control parameter that moves something as predicted</h3>
+            <p>The demagnetizing factor in Barkhausen noise, lattice depth in cold atoms, forcing amplitude in capillary and gravity waves, temperature in the Dutta–Dimon–Horn noise model, Reynolds number for the log-law window, the dissipation scale for the quantum-gas flux.</p>
+          </article>
+          <article class="feat">
+            <span class="no">05</span>
+            <h3>Systematic-error accounting and corrections to scaling</h3>
+            <p>Wegner corrections in fluids, Pitot corrections in the Princeton SuperPipe, bottleneck scaling in spectra, correction-to-scaling analysis in DLA.</p>
+          </article>
+        </div>
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p>The laws that remain contested fail on one of these, usually the second observable or the control of systematics. The laws that failed outright, KNO scaling, self-organized criticality as the source of 1/f noise, T-cell Lévy walks and KPZ in spin chains, were tested precisely because someone measured a second observable.</p>
+        </div>
+        <div class="callout callout--math" style="margin-top: var(--s-5)">
+          <p>Part 4A's conclusion puts the standard in one word: physics establishes a law by making the exponent <strong>overdetermined</strong>. Part 4B's conclusion changes the question from “how long is the straight line?” to “what else was measured?”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANGE -->
+  <section class="wrap sec" id="range" aria-labelledby="range-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Range</span><p class="note">Ranges are in linear decades, with the window in physical units where the reports give one.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="range-h">One decade with a parameter-free prediction outranks seven or more decades without one</h2>
+          <p>Both ladder sections open with the same finding: range matters, but it is neither necessary nor sufficient. The clearest pairs are below.</p>
+        </div>
+        <div class="table-wrap ptab">
+          <table>
+            <thead><tr><th>System</th><th>Rung</th><th>Range and window</th><th>What decided the rung</th></tr></thead>
+            <tbody>
+              <tr><td>Jamming, weak-force exponent θ</td><td><span class="grade" data-g="B">B</span><span class="rep">4A</span></td><td>1.1 decades, forces from 0.05 to 0.6 of the mean force</td><td>θ = 0.44(2) against a target of 0.42311 that had no free parameters</td></tr>
+              <tr><td>Rydberg-chain Kibble–Zurek exponent</td><td><span class="grade" data-g="B">B</span><span class="rep">4A</span></td><td>0.6 decade, inverse sweep rates of 0.07–0.30 μs·MHz⁻¹</td><td>μ = 0.50(3) against the Ising value 0.5</td></tr>
+              <tr><td>Capillary-wave spectrum</td><td><span class="grade" data-g="B">B</span><span class="rep">4B</span></td><td>About 0.8 decade of frequency</td><td>Slope about −2.8 against the predicted −17/6 ≈ −2.83, independent of forcing amplitude and band</td></tr>
+              <tr><td>Quantum-gas energy cascade</td><td><span class="grade" data-g="B">B</span><span class="rep">4B</span></td><td>About 1 decade in wavenumber</td><td>The energy flux was measured directly and stays constant as the dissipation scale moves</td></tr>
+              <tr><td>Acoustic emission from compressed Vycor</td><td><span class="grade" data-g="C">C</span><span class="rep">4A</span></td><td>About 7 decades of event energy</td><td>One exponent, ε = 1.40 ± 0.05, which cannot identify a class</td></tr>
+              <tr><td>Convective heat transport, Nu–Ra</td><td><span class="grade" data-g="C">C</span><span class="rep">4B</span></td><td>7 decades in simulation (Ra 10⁸–10¹⁵); 11 in cryogenic helium (Ra 10⁶–10¹⁷ <span class="mk mk--unv">unverified</span>)</td><td>Exponents of 0.309 <span class="mk mk--unv">unverified</span>, 0.331 ± 0.002 and about 0.38 <span class="mk mk--unv">unverified</span> still disagree</td></tr>
+              <tr><td>Superfluid helium λ transition</td><td><span class="grade" data-g="A">A</span><span class="rep">4A</span></td><td>About 7 decades below T<sub>λ</sub>, reduced temperature 10⁻² to 10⁻⁹ <span class="mk mk--ih">derived</span></td><td>A hyperscaling check and an amplitude ratio, and still about 8σ from theory (the bootstrap authors' figure, the gap over the experimental error alone; about 6σ with both error bars combined <span class="mk mk--ih">derived</span>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>Convection shows the limit of range most plainly. The gap between exponents of 0.309 and 0.331 compounds to a factor of about 1.75 in heat transport across eleven decades <span class="mk mk--ih">derived</span>, far outside statistical error. The report's reading is that systematic effects shift exponents by 0.02–0.07 even over eleven decades. Details are on <a href="physics-turbulence.html#turbulence3d">Turbulence, noise and growth</a> and <a href="physics-critical.html#jamming">Critical phenomena</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANKED LIST -->
+  <section class="wrap sec" id="ranked" aria-labelledby="ranked-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Ranked list</span><p class="note">The order is the Part 4B report's “short ranked list”. Rung chips show where the two ladder tables place the named systems.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="ranked-h">One-dimensional KPZ growth heads the reports' ranking of physics' scaling laws</h2>
+          <p>The ranking joins both physics reports. The first four entries sit on rung A and the next five on rung B. The tenth entry is a pair of numbers known to three decimals that no theory derives.</p>
+        </div>
+        <ol class="rank">
+          <li><div><h3>One-dimensional KPZ growth</h3><p>Exact exponents, exact one-point and two-point distributions, a rigorously constructed fixed point, and distribution-level experiments on two independent platforms. <a href="physics-turbulence.html#growth">Growth</a></p></div><div class="rg"><span class="grade" data-g="A">A</span><span class="rep">4B</span></div></li>
+          <li><div><h3>Thermal critical points in the 3D Ising and XY classes</h3><p>Three to seven decades, hyperscaling, amplitude ratios and theory to four or more decimals. The helium 8σ tension (the bootstrap authors' figure, the gap over the experimental error alone; about 6σ with both error bars combined <span class="mk mk--ih">derived</span>) is the reminder that even the best experiment carries unresolved systematics. <a href="physics-critical.html#thermal">Thermal</a></p></div><div class="rg"><span class="grade" data-g="A">A</span><span class="rep">4A</span></div></li>
+          <li><div><h3>DGLAP-evolved structure functions at HERA</h3><p>Six decades in two variables with precision QCD. It is the gold standard for a log-corrected law, which the report calls the correct model for many biological “power laws”. <a href="physics-turbulence.html#beyond">Particle and plasma</a></p></div><div class="rg"><span class="grade" data-g="A">A</span><span class="rep">4B</span></div></li>
+          <li><div><h3>Directed percolation in liquid-crystal turbulence</h3><p>Twelve exponents and eight relations. The evidence is set out in <a href="foundations-mechanisms.html#criticality">Foundations: mechanisms</a>.</p></div><div class="rg"><span class="grade" data-g="A">A</span><span class="rep">4A</span></div></li>
+          <li><div><h3>Barkhausen noise</h3><p>The only crackling system meeting every criterion. <a href="physics-critical.html#crackling">Crackling</a></p></div><div class="rg"><span class="grade" data-g="B">B</span><span class="rep">4A</span></div></li>
+          <li><div><h3>The exact and universal core of 3D turbulence</h3><p>The 4/5 law, the Kolmogorov constant across more than 100 flows, and reproducible low-order anomalous exponents that still lack a derivation. <a href="physics-turbulence.html#turbulence3d">3D turbulence</a></p></div><div class="rg"><span class="grade" data-g="B">B</span><span class="rep">4B</span></div></li>
+          <li><div><h3>Polymer self-avoiding-walk exponents</h3><p>Simulation to about 10⁻⁵; experiment to ±0.01–0.03. <a href="physics-critical.html#polymers">Polymers</a></p></div><div class="rg"><span class="grade" data-g="B">B</span><span class="rep">4A</span></div></li>
+          <li><div><h3>Parameter-free confirmations in narrow windows</h3><p>Jamming θ, the capillary-wave spectrum, the quantum-gas constant energy flux and the Rydberg Kibble–Zurek exponent, each within one decade. <a href="#range">Why they outrank wider fits</a></p></div><div class="rg"><span class="grade" data-g="B">B</span><span class="rep">4A</span><span class="rep">4B</span></div></li>
+          <li><div><h3>Mechanism-identified transport and noise</h3><p>Quantum-dot ergodicity breaking, cold-atom Lévy walks, and the McWhorter and Dutta–Dimon–Horn accounts of 1/f noise. <a href="physics-turbulence.html#noise">1/f noise</a> · <a href="physics-turbulence.html#diffusion">Diffusion</a></p></div><div class="rg"><span class="grade" data-g="B">B</span><span class="rep">4B</span></div></li>
+          <li><div><h3>Precise numerics without theory</h3><p>DLA's D ≈ 1.71 and the 2+1D KPZ exponents: numbers known to three decimals, underived. The ranking gives this entry no single rung. The ladder files DLA's D at finite size and in the lab under D, and 2+1D KPZ experiments under C. <a href="physics-turbulence.html#growth">Growth</a></p></div><div class="rg"><span class="gtext">no single rung</span></div></li>
+        </ol>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>Below this list the report places five groups. The <strong>contested laws</strong> are convection, the MHD inertial range, the atmospheric mesoscale spectrum, fusion-edge avalanches, nuclear fragmentation, the QCD critical point and strange metals. The <strong>effective exponents</strong> are −5/3 as an exponent, the reptation 3.4 and the pomeron s<sup>0.08</sup>. The <strong>non-universal families</strong> are percolation conductivity, gel rheology, Hooge's α<sub>H</sub> and gravity waves in tanks. The <strong>empirical regressions</strong> are the IPB98 confinement law, the Greenwald limit and Tsallis fits. The <strong>violated claims</strong> are KNO scaling, self-organized criticality as the source of 1/f noise, round-grain sandpiles and T-cell Lévy walks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIFINALITY -->
+  <section class="wrap sec" id="equifinal" aria-labelledby="equi-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Shared exponents</span><p class="note">From “The −5/3 lesson applied to biology's equifinal exponents” in the Part 4B report.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="equi-h">No mechanism behind a shared exponent was ever identified by its slope</h2>
+          <p>Several mechanisms often predict the same exponent. Physics has three well-studied families of this kind, and in each one a second observable did the identifying.</p>
+        </div>
+        <div class="table-wrap ptab">
+          <table>
+            <thead><tr><th>Exponent</th><th>Mechanisms that give it</th><th>What told them apart</th><th>Detail</th></tr></thead>
+            <tbody>
+              <tr><td>The −5/3 spectrum</td><td>At least six: the 3D energy cascade, the 2D inverse cascade, a passive scalar, strongly stratified turbulence, Goldreich–Sridhar magnetohydrodynamics and quasi-classical superfluid helium. Wave and surface-quasigeostrophic dynamics also compete in the atmosphere.</td><td>The sign of a flux, anisotropy, intermittency, geometry, or a decomposition into physically distinct components</td><td><a href="physics-turbulence.html#turbulence2d">2D and waves</a></td></tr>
+              <tr><td>The 1/f spectrum</td><td>Five or more: Lorentzian superposition, activated defects, avalanche variants, intermittency and fractal renewal processes</td><td>A temperature relation, parameter sweeps, second spectra and single fluctuators</td><td><a href="physics-turbulence.html#noise">1/f noise</a></td></tr>
+              <tr><td>A mean-squared-displacement exponent of 0.7</td><td>At least six stochastic mechanisms, among them continuous-time random walks, fractional Brownian motion and diffusion on fractals</td><td>A measured waiting-time distribution, ergodicity and aging tests, and the shape of the propagator</td><td><a href="physics-turbulence.html#diffusion">Diffusion</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>Biology's signature exponents are in the same position. Metabolic exponents near 3/4 have several proposed derivations. Heart-rate and EEG 1/f spectra have the physics list plus physiological feedback models. A colony with D ≈ 1.7 could be diffusion-limited aggregation, a noisy dendrite or fractal seaweed. The report's recommendation follows: a claim that names a mechanism for an exponent should also name the second observable that separates it from the other members of its family.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIOLOGY ON THE LADDER -->
+  <section class="wrap sec" id="biology" aria-labelledby="bio-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Biology on the ladder</span><p class="note">Rungs are the judgements of the two Physics reports. Values carry the flags of the earlier Biology reports. The full tables are on the subpages: <a href="physics-critical.html#ladder">4A</a>, <a href="physics-turbulence.html#ladder">4B</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="bio-h">No biology claim on either ladder rises above rung B, and most sit at C or below</h2>
+          <p>Part 4A compared the strongest and most-cited biological scaling claims with their nearest physical analogue. Part 4B did the same for claims about noise, transport and growth. The table shows a selection, with both placements where the two reports rank the same claim.</p>
+        </div>
+        <div class="table-wrap ptab ptab--5">
+          <table>
+            <thead><tr><th>Biology claim</th><th>Rung, by report</th><th>Value and window</th><th>Nearest physics benchmark</th><th>What it lacks against that benchmark</th></tr></thead>
+            <tbody>
+              <tr><td>Denatured-protein Flory exponent</td><td><span class="rep">4A</span> <span class="gtext">B (lower edge)</span></td><td>ν = 0.598 ± 0.028 (95% CI), 8–549 residues, 1.8 decades</td><td>Good-solvent polystyrene, ±0.01–0.03 over about 3 decades</td><td>The interval spans 0.570–0.626 <span class="mk mk--ih">derived</span>, so it cannot separate 0.588 from 0.600</td></tr>
+              <tr><td>Chromosomal-locus subdiffusion</td><td><span class="rep">4B</span> <span class="gtext">B (lower edge)</span></td><td>α ≈ 0.39 against a medium value of about 0.7 <span class="mk mk--unv">unverified</span> <span class="mk mk--dag">†</span>; about 2 decades <span class="mk mk--unv">unverified</span></td><td>Rouse polymer theory in a viscoelastic medium; consistency between two measured exponents</td><td>The values are unverified</td></tr>
+              <tr><td>Neuronal avalanches</td><td><span class="rep">4A</span> <span class="gtext">C</span><br><span class="rep">4B</span> <span class="gtext">C, carried from 4A</span></td><td>τ = 1.6 ± 0.2, α = 1.7 ± 0.2, 1/σνz = 1.3 ± 0.05; sizes truncated at the electrode count, 27–91</td><td>Barkhausen noise</td><td>Wide errors, state-dependent exponents, and a cutoff set by the electrode count</td></tr>
+              <tr><td><i>B. subtilis</i> colonies in the DLA regime</td><td><span class="rep">4A</span> <span class="gtext">C (best growth result in biology)</span><br><span class="rep">4B</span> <span class="gtext">C (best growth result in biology)</span></td><td>D = 1.73 ± 0.02 against 1.71; at most 1.5 decades (4A marks the window as inferred)</td><td>Aggregate classes with kinetic control (4A); fingering and electrodeposition morphology diagrams (4B)</td><td>No local-slope re-imaging and no harmonic-measure spectrum; D alone cannot separate DLA from a noisy dendrite</td></tr>
+              <tr><td>Heart-rate 1/f over 24 hours</td><td><span class="rep">4B</span> <span class="gtext">C as description; below ladder as mechanism</span></td><td>DFA α₂ ≈ 1.0 <span class="mk mk--unv">unverified</span>; about 2 decades <span class="mk mk--unv">unverified</span></td><td>A three-month device-noise record (6.3 decades, no mechanism) is the ceiling of a spectrum-only claim</td><td>No second spectrum or non-Gaussianity test found in the reports; no parameter sweep compared with a prediction</td></tr>
+              <tr><td>Cell-monolayer fronts (Vero, HeLa)</td><td><span class="rep">4B</span> <span class="gtext">C</span></td><td>α ≈ 1/2, β ≈ 1/3 on flat substrates (secondary source)</td><td>Exponent-level KPZ in paper combustion and colloids; the spin-chain case as a caution</td><td>No Tracy–Widom distribution and no covariance</td></tr>
+              <tr><td>Mammalian metabolic scaling</td><td><span class="rep">4A</span> <span class="gtext">D</span><br><span class="rep">4B</span> <span class="gtext">R, with D character (running local exponent)</span></td><td>Local exponent 0.57 → 0.87 across 637 mammals, about 5–6 decades of mass</td><td>Effective exponents that drift with the window (4A); tokamak confinement regressions (4B)</td><td>Curvature, no asymptotic regime, collinear covariates</td></tr>
+              <tr><td>EEG and ECoG aperiodic exponent</td><td><span class="rep">4B</span> <span class="gtext">D (effective slope of a crossover)</span></td><td>A knee plus a tail</td><td>A superposition of Lorentzian relaxations</td><td>The knee makes it a Lorentzian plus tail, and two readings of the slope compete</td></tr>
+              <tr><td>Tissue fractal dimension</td><td><span class="rep">4A</span> <span class="gtext">Below ladder (index, not exponent)</span></td><td>Windows centred on about 1.3 decades</td><td>Colloidal-aggregate dimensions, reproducible across chemistries to ±0.05–0.1</td><td>Segmenter swaps move D by 0.04–0.07 against disease effects of 0.005–0.03; no matched null</td></tr>
+              <tr><td>T-cell Lévy walks</td><td><span class="rep">4B</span> <span class="grade" data-g="X">X</span></td><td>After reanalysis: MSD exponent ≈ 1.54, tail parameter ≈ 5.34</td><td>Rotating-flow Lévy walks, where flight distributions were measured directly</td><td>Frame gaps and a duplicated track ID created the heavy tail</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Sources: Part 4A, “Where Parts 1A–1C sit on the same ladder”; Part 4B, “Where the biology claims of Parts 1A–1C and Category 5 sit”. The chart at the top of the page carries every row of both tables. The 4A rows also appear on <a href="life.html#ladder">Life and physiology</a>.</p>
+
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p>Part 4A's verdict is that the strongest biology reaches the level of polymer experiments. Its examples are the denatured-protein exponent and cohesin-depleted chromatin, where the contact probability falls as s⁻¹ over two decades (rung B–C, <span class="mk mk--pre">preprint</span>). Both succeed as far as they do because they borrow polymer theory's predictions. Tissue fractal dimensions and chromatin density dimensions fall below every physics benchmark in range and in cross-checks, and tissue “jamming” has no measured critical exponents at all.</p>
+          <p>Part 4B adds that cell subdiffusion reaches physics grade only where a perturbation and several statistics were combined, that bacterial DLA and monolayer KPZ reach the middle of the ladder, and that allometric regressions belong in the same category as tokamak confinement laws: useful empirical fits whose exponents are not universality-class numbers.</p>
+          <p>The reason given is not short windows. By the physics standard the best biological results are <strong>underdetermined</strong>: one exponent, one observable, no tuned parameter, and no prediction fixed before the fit.</p>
+        </div>
+
+        <h3 style="margin-top: var(--s-7); margin-bottom: var(--s-3)">Neuronal avalanches against Barkhausen noise</h3>
+        <div class="prose">
+          <p>Part 4A gives this comparison its own treatment because it is the one most often drawn. In their best form, neuronal avalanches report three exponents, the scaling relation and a shape collapse, which is the package that makes Barkhausen noise convincing. The report then lists four measured differences: wider error bars and weaker internal consistency, a nearest analogue of a control parameter (cortical state) along which the exponents vary continuously, a cutoff that reflects the electrode count instead of the physical system, and no derivation of a universality class from cortical connectivity.</p>
+          <p>Its verdict places neuronal avalanches at rung C, alongside nanopillars and granular shear, and reads cortical data as near-critical dynamics tuned by state. The criticality debate itself, with each side's position, is on <a href="brain-dynamics.html#avalanches">Brain dynamics and criticality</a>. The ladder's rungs map onto the <a href="foundations-mechanisms.html#ladder">criticality evidence ladder</a> in Foundations: A and B correspond to its rungs 5–7, and C to rungs 2–4.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTESTED -->
+  <section class="wrap sec" id="contested" aria-labelledby="con-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Open disputes</span><p class="note">Claims and replies are given as the reports record them, in each side's words where the reports quote them. Status as of September 2026.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="con-h">Three of physics' own scaling disputes remain open in 2026</h2>
+          <p>The benchmark fields are not free of disagreement. Three current cases show what a dispute between well-measured results looks like.</p>
+        </div>
+        <div class="words">
+          <div class="exch">
+            <h3>Helium's λ transition: experiment against theory</h3>
+            <div class="side"><span class="who">The orbital experiment (Lipa et al. 2003)</span><p>α = −0.0127 ± 0.0003, which corresponds to ν = 0.6709(1). The experiment's own hyperscaling check, 3ζ + α − 2 = −0.0012 ± 0.0027, is described as in “excellent agreement” with the exact value 0.</p></div>
+            <div class="side"><span class="who">Monte Carlo and conformal bootstrap</span><p>ν = 0.67169(7) from Monte Carlo and 0.67175(10) from the bootstrap. Campostrini and colleagues wrote that their α “disagrees with the most recent experimental estimate”. Rychkov's 2020 commentary names the likely cause as “a mundane experimental error”.</p></div>
+            <p class="note">The gap is about 8σ, the bootstrap authors' figure for the gap over the experimental error alone. With both error bars combined it is about 6σ <span class="mk mk--ih">derived</span>. The report notes that the experiment's own 2003 reanalysis had moved its central value by 5.8 times the 1996 error bar <span class="mk mk--ih">derived</span>. Proposed reinterpretations exist and none is established. The researchers found no new space experiment and no published resolution, and state that this absence rests on limited searching. <a href="physics-critical.html#thermal">Thermal critical points</a></p>
+          </div>
+          <div class="exch">
+            <h3>Turbulent convection: which exponent links heat transport to driving?</h3>
+            <div class="side"><span class="who">Cryogenic helium and pressurized SF₆</span><p>Niemela and colleagues reported Nu = 0.124 Ra<sup>0.309</sup> over eleven decades with no transition to an ultimate regime <span class="mk mk--unv">unverified</span> <span class="mk mk--dag">†</span>. He and colleagues reported an exponent rising from about 0.31 to about 0.38 above a threshold Rayleigh number <span class="mk mk--unv">unverified</span> <span class="mk mk--dag">†</span>.</p></div>
+            <div class="side"><span class="who">Direct numerical simulation (Iyer et al. 2020)</span><p>Nu = (0.0525 ± 0.006) Ra<sup>0.331 ± 0.002</sup> over seven decades in a slender cylinder, with no abrupt transition.</p></div>
+            <p class="note">An exchange in PNAS left the aspect-ratio question explicitly open. An independent assessment by Skrbek and Urban found “a conflicting picture in the high-Rayleigh-number regime”. Work from 2024–2025 is known to the report by title only <span class="mk mk--dag">†</span>, and no resolution was found by September 2026. <a href="physics-turbulence.html#turbulence3d">3D turbulence</a></p>
+          </div>
+          <div class="exch">
+            <h3>Two-dimensional KPZ scaling in polariton lattices (2026)</h3>
+            <div class="side"><span class="who">Widmann et al. 2026</span><p>Correlation dynamics and scaling exponents in 2D polariton condensates are reported “in excellent agreement with 2D KPZ predictions”.</p></div>
+            <div class="side"><span class="who">Comment by Minguzzi et al., July 2026 <span class="mk mk--pre">preprint</span></span><p>The data collapse is “an artifact stemming from incorrect data normalization”. The Comment finds an exponential decay in time and a Gaussian in space, with effective exponents β = 0.5 and χ = 1.</p></div>
+            <p class="note">The Comment has not been refereed, and no reply from the original authors was found by September 2026. Both sides have deposited or re-analysed data, so the dispute is testable. The report's wording for the claim is “reported, disputed”. <a href="physics-turbulence.html#growth">Growth</a></p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p>Two earlier cases show how such questions close. Wall turbulence settled the choice between a logarithmic and a power-law velocity profile by rescaling the fitting window with Reynolds number, by checking whether the fitted exponent drifts, and by closing instrument error budgets, with no comparison of goodness of fit. A 46-qubit measurement of spin transport matched the KPZ dynamic exponent, and its third and fourth moments then ruled the KPZ class out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section class="wrap sec" id="lessons" aria-labelledby="les-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">What transfers</span><p class="note">Part 4A states seven lessons for biology and Part 4B ten. Each subpage sets its own out in full.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="les-h">What transfers to biology is a second observable, a tuned parameter and a number fixed before the fit</h2>
+          <p>The synthesis compresses both lists into one practice with seven parts.</p>
+        </div>
+        <div class="feats">
+          <article class="feat"><span class="no">01</span><h3>A number derived before it is fitted</h3><p>As jamming, wave-turbulence and polymer theory did.</p></article>
+          <article class="feat"><span class="no">02</span><h3>A second observable that is not a slope</h3><p>A flux, a distribution, a higher moment, a dwell-time histogram or a geometric statistic.</p></article>
+          <article class="feat"><span class="no">03</span><h3>A control parameter with a predicted effect</h3><p>Biology's counterpart of the demagnetizing factor might be nutrient concentration, drug dose, temperature in ectotherms or tissue size.</p></article>
+          <article class="feat"><span class="no">04</span><h3>The local slope and the window in decades</h3><p>With the crossover model fitted explicitly, and corrections of 0.03–0.05 treated as undetectable below two decades.</p></article>
+          <article class="feat"><span class="no">05</span><h3>Regression coefficients kept apart from class exponents</h3><p>Allometric and physiological regressions handled with the Bayesian, parsimonious and dimensionally constrained tools that fusion research adopted.</p></article>
+          <article class="feat"><span class="no">06</span><h3>Data cleaned before tails are fitted</h3><p>And compared against the simplest null: a correlated random walk, ARMA, Markov states or a log-normal.</p></article>
+          <article class="feat"><span class="no">07</span><h3>“Consistent with” until a discriminating test is passed</h3><p>The phrasing physics itself uses for convection, the solar wind, fusion-edge avalanches and the QCD critical point.</p></article>
+        </div>
+
+        <div class="two" style="margin-top: var(--s-7)">
+          <div class="card">
+            <span class="eyebrow" style="color: var(--math)">Seven lessons from critical phenomena (4A)</span>
+            <ol class="lesson-list">
+              <li>Systematic corrections to scaling exceed statistical error bars, even in the best experiments.</li>
+              <li>Non-universality is common in disordered systems.</li>
+              <li>A single clean power law never establishes a universality class.</li>
+              <li>A parameter-free prediction outweighs dynamic range.</li>
+              <li>Crossover lengths carry the physics.</li>
+              <li>Criticality can exist only at finite size.</li>
+              <li>Definitions and symbols create false agreement.</li>
+            </ol>
+            <p class="small" style="margin-top: var(--s-4)"><a href="physics-critical.html#lessons">The seven lessons in full</a></p>
+          </div>
+          <div class="card">
+            <span class="eyebrow" style="color: var(--math)">Ten lessons from turbulence, noise and growth (4B)</span>
+            <ol class="lesson-list">
+              <li>Functional form is settled by rescaling the window with a control parameter, not by goodness of fit.</li>
+              <li>Fits over one to two decades cannot detect corrections of 0.03–0.05.</li>
+              <li>Spectra never identify mechanisms without parameter dependence, second spectra or non-Gaussianity.</li>
+              <li>Matching an exponent, or even a two-point scaling function, does not establish a universality class.</li>
+              <li>Many particle-physics “power laws” are log-corrected approximations.</li>
+              <li>Empirical multi-parameter power-law regressions carry exponent uncertainties that can exceed 200%.</li>
+              <li>The generating distribution or the flux is the thing to measure, not only the moment.</li>
+              <li>Data are cleaned before the tail is fitted.</li>
+              <li>Rank transforms and collapses are not independent evidence.</li>
+              <li>Finite size can hide real criticality, and heterogeneity can fake it.</li>
+            </ol>
+            <p class="small" style="margin-top: var(--s-4)"><a href="physics-turbulence.html#lessons">The ten lessons in full</a></p>
+          </div>
+        </div>
+
+        <div class="callout callout--math" style="margin-top: var(--s-6)">
+          <p>For biology the report redefines progress. Refining a fractal dimension or a DFA exponent to another decimal adds little. Progress is adding the missing second observable: a second spectrum for heart-rate 1/f, a dwell-time distribution for subdiffusion, a height distribution for a KPZ front, a nutrient-flux map for a DLA colony, a Bayesian extrapolation test for an allometric law.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAOS AND ESTIMATORS -->
+  <section class="wrap sec" id="chaos" aria-labelledby="chaos-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Chaos and estimators</span><p class="note">From <i>Nonlinear dynamics, chaos and fractals</i> (Category 5). Its claims are tested against null models, so they carry no ladder rungs.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="chaos-h">In nonlinear dynamics the theorems are exact, and null models decide what data can claim</h2>
+          <p>The mathematics holds under its stated hypotheses: attractor reconstruction for noise-free data, Feigenbaum's proven constant, projection theorems that fix the dimension of almost every projection at min(D, 2). The estimators that carry these results into data fail in predictable ways, and surrogate or null-model testing is the only thing that connects the two.</p>
+        </div>
+        <div class="table-wrap ptab">
+          <table>
+            <thead><tr><th>Method family</th><th>What produces a false positive</th><th>Subpage section</th></tr></thead>
+            <tbody>
+              <tr><td>Correlation dimension</td><td>Coloured 1/f noise yields a finite, saturating value</td><td><a href="physics-chaos.html#attractors">Attractors</a></td></tr>
+              <tr><td>Lyapunov exponents</td><td>Filtered noise yields positive slopes</td><td><a href="physics-chaos.html#attractors">Attractors</a></td></tr>
+              <tr><td>DFA and Hurst exponents</td><td>Short-memory processes yield DFA slopes above 0.5</td><td><a href="physics-chaos.html#hurst">Hurst</a></td></tr>
+              <tr><td>Multifractal width</td><td>Monofractal series of a few hundred points yield widths of about 0.2 <span class="mk mk--ih">derived</span></td><td><a href="physics-chaos.html#hurst">Hurst</a></td></tr>
+              <tr><td>Early-warning indicators</td><td>Univariate indicators score at or below chance on real lake data</td><td><a href="physics-chaos.html#warnings">Early warnings</a></td></tr>
+              <tr><td>Convergent cross mapping</td><td>Infers the wrong causal direction at intermediate coupling</td><td><a href="physics-chaos.html#causality">Causality</a></td></tr>
+              <tr><td>Entropy and complexity indices</td><td>Spectral differences drive differences in multiscale entropy, Lempel–Ziv complexity and Higuchi dimension</td><td><a href="physics-chaos.html#complexity">Complexity</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>In almost every case the impostor is the same: a linear stochastic process with a power-law spectrum, or a short-memory process with a trend or regime shift, observed for too short a time. The report draws the consequence in one sentence: the defining signature of fractal physiology, a 1/f-type spectrum over a finite window, is the signal that fools every nonlinear method at once. Spectrum-matched surrogates and same-length short-memory simulations are therefore the most important control.</p>
+          <p>The verdict on physiological chaos follows. Healthy heart rate and resting EEG are nonlinear, multiscale, non-stationary and noise-driven, not low-dimensional chaos. Correlation dimension, Lyapunov exponents, DFA α and entropies are complexity indices to be reported against surrogates, not attractor invariants. Ecology has moved the other way, with evidence of chaos in more than 30% of 172 field population series.</p>
+          <p>The report's second lesson is that the best-validated results all involve a perturbation: the response to a TMS pulse for the perturbational complexity index, a directly measured recovery rate for critical slowing down, drug blockade for heart-rate multifractality.</p>
+        </div>
+
+        <h3 style="margin-top: var(--s-7); margin-bottom: var(--s-3)">One master checklist of 17 shared items</h3>
+        <div class="prose">
+          <p>The report merges its method protocols and the Foundations reporting checklists into one. Part A holds the shared items; Part B adds items specific to each of six method families.</p>
+        </div>
+        <div class="row" style="margin-top: var(--s-3)" aria-label="Shared checklist items A1 to A17">
+          <span class="chip">A1 Target</span><span class="chip">A2 Provenance and preprocessing</span><span class="chip">A3 Stationarity and regimes</span><span class="chip">A4 Length adequacy</span><span class="chip">A5 Sampling versus characteristic time</span><span class="chip">A6 Scaling window by local slopes</span><span class="chip">A7 Parameters and sensitivity</span><span class="chip chip--math">A8 Matched null</span><span class="chip">A9 Uncertainty</span><span class="chip">A10 Convergent estimators</span><span class="chip">A11 Synthetic benchmark</span><span class="chip">A12 Simplest alternative</span><span class="chip">A13 Discrimination</span><span class="chip">A14 Design and selection</span><span class="chip">A15 Software</span><span class="chip">A16 Graded wording</span><span class="chip">A17 Mechanism and intervention</span>
+        </div>
+        <p class="tcap">The full checklist, with what each item asks for, is on <a href="physics-chaos.html#checklist">Nonlinear dynamics and chaos</a>. The Foundations checklists it absorbs are on <a href="foundations-fitting.html#checklists">Fitting and testing</a>.</p>
+
+        <h3 style="margin-top: var(--s-7); margin-bottom: var(--s-3)">What the report changes in earlier reports</h3>
+        <div class="table-wrap ptab">
+          <table>
+            <thead><tr><th>Earlier finding</th><th>What Category 5 adds</th><th>Where</th></tr></thead>
+            <tbody>
+              <tr><td>Foundations: critical slowing as a rung of the criticality ladder</td><td>Slowing at a fold bifurcation has exponent −1/2 and no diverging correlation length, so rising autocorrelation alone does not climb the ladder</td><td><a href="physics-chaos.html#warnings">Early warnings</a> · <a href="foundations-mechanisms.html#ladder">Foundations ladder</a></td></tr>
+              <tr><td>Overview: “biology hosts genuine chaos”</td><td>The physiological counterpart: heart-rate variability classified as predominantly stochastic, and low-dimensional EEG an artefact</td><td><a href="physics-chaos.html#attractors">Attractors</a></td></tr>
+              <tr><td>Overview: the weather horizon as an intrinsic limit</td><td>A 2026 caveat from machine-learning hindcasts, and power-law error growth at finite error size</td><td><a href="physics-chaos.html#predictability">Predictability</a></td></tr>
+              <tr><td>Foundations: shuffled surrogates for multifractal analysis</td><td>Two more nulls, IAAFT surrogates and same-length fractional Gaussian noise, and a quantified finite-size width</td><td><a href="physics-chaos.html#hurst">Hurst</a></td></tr>
+              <tr><td>Biology Part 1B: 2D against 3D fractal dimension</td><td>Projection and slicing theorems stated with their hypotheses; D + 1 from a section is an upper bound that assumes isotropy</td><td><a href="physics-chaos.html#theorems">Theorems</a></td></tr>
+              <tr><td>Biology Part 1B: DLA-like bacterial colonies</td><td>A rigorous check: the information dimension of harmonic measure is exactly 1 (Makarov's theorem)</td><td><a href="physics-chaos.html#theorems">Theorems</a> · <a href="life-morphology.html#bacteria">Bacteria</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACROSS THE SITE -->
+  <section class="wrap sec" id="across" aria-labelledby="acr-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Across the site</span><p class="note">All twelve sections are live.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="acr-h">Physics supplies the benchmarks the other sections are graded against</h2></div>
+        <div class="across" id="across-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Physics facts</span><p class="note">Each fact carries the rung or status its report gives and a source. More are on each subpage.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Twenty things worth knowing</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts by subpage" data-filter-target="#fact-list" data-attr="part">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="crit" aria-pressed="false">Critical phenomena</button>
+            <button type="button" data-value="turb" aria-pressed="false">Turbulence, noise, growth</button>
+            <button type="button" data-value="chaos" aria-pressed="false">Chaos</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN QUESTIONS -->
+  <section class="wrap sec" id="open" aria-labelledby="open-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Open gaps</span><p class="note">Each gap is stated in the reports. “Not found” means not found in the reports' searches, which they describe as limited.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="open-h">Nine gaps the reports leave open, four of them missing second observables</h2>
+          <p>Part 4B calls the first four opportunities for a dissertation on fractals in biology. Each is achievable with existing data or instruments.</p>
+        </div>
+        <ol class="gaps" id="gap-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Full research reports: <i>Critical phenomena and disordered matter</i> (Physics Part 4A), <i>Turbulence, noise, transport and growth</i> (Part 4B) and <i>Nonlinear dynamics, chaos and fractals</i> (Category 5), September 2026. Each subpage lists its complete references.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://ar5iv.labs.arxiv.org/html/cond-mat/0310163">Lipa et al. 2003, heat capacity at the helium λ point measured in orbit</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://www.condmatjclub.org/uploads/2020/01/JCCM_January_2020_02.pdf">Rychkov 2020, commentary on the helium exponent discrepancy, JCCM</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0605083">Campostrini, Hasenbusch, Pelissetto and Vicari 2006, Monte Carlo exponents for the XY class</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=925167">Hocken &amp; Moldover 1976, interferometry of fluids near the critical point</a></li>
+          <li><a href="https://ar5iv.arxiv.org/html/0907.4297">Takeuchi et al. 2009, directed percolation in liquid crystals</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.84.4705">Durin &amp; Zapperi 2000, two classes of Barkhausen noise</a></li>
+          <li><a href="https://link.aps.org/accepted/10.1103/PhysRevLett.110.088702">Baró et al. 2013, acoustic emission from compressed Vycor (accepted manuscript)</a></li>
+          <li><a href="https://www.nature.com/articles/ncomms10641">Denisov et al. 2016, “Universality of slip avalanches in flowing granular matter”, <i>Nat. Commun.</i> 7:10641</a></li>
+          <li><a href="https://www.pnas.org/doi/10.1073/pnas.2204879119">Wang et al. 2022, weak-force exponents in jammed photoelastic disks</a></li>
+          <li><a href="https://iopscience.iop.org/article/10.1088/1742-5468/ae7bd7">Parisi &amp; Zamponi 2026, proof of an identity among jamming exponents, <i>J. Stat. Mech.</i></a></li>
+          <li><a href="https://www.nature.com/articles/s41586-019-1070-1">Keesling et al. 2019, quantum Kibble–Zurek scaling in a 51-atom Rydberg chain</a></li>
+          <li><a href="https://arxiv.org/abs/1002.0494">Clisby 2010, Monte Carlo value of the self-avoiding-walk exponent</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://doi.org/10.1103/PhysRevLett.83.3218">Lodge 1999, viscosity and diffusion exponents in polymer melts</a></li>
+          <li><a href="https://arxiv.org/pdf/1911.07136">Suman &amp; Joshi, critical-gel rheology across many gels</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/abs/1210.0989">Shekhawat, Zapperi &amp; Sethna 2013, failure as a finite-size crossover in fuse models</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC515087/">Kohn et al. 2004, Flory exponent of 28 denatured proteins</a></li>
+          <li><a href="https://www.biorxiv.org/content/10.1101/2022.02.01.478588v3.full">Polovnikov et al. 2023, contact scaling in cohesin-depleted chromatin</a> <span class="mk mk--pre">preprint</span></li>
+          <li><a href="https://link.aps.org/accepted/10.1103/PhysRevLett.108.208102">Friedman et al. 2012, neuronal avalanche exponents and shape collapse, <i>PRL</i> 108:208102 (accepted manuscript)</a></li>
+          <li><a href="https://arxiv.org/abs/2002.11900">Iyer, Sreenivasan &amp; Yeung 2020, turbulence simulations at R<sub>λ</sub> ≈ 1,300</a> <span class="mk">arXiv</span></li>
+          <li><a href="http://users.ictp.it/~krs/pdf/1995_003.pdf">Sreenivasan 1995, the Kolmogorov constant across more than 100 spectra (author PDF)</a></li>
+          <li><a href="https://link.springer.com/article/10.1007/s10955-019-02251-1">Küchler, Bewley &amp; Bodenschatz 2019, spectra in the Göttingen variable-density tunnel</a></li>
+          <li><a href="https://www.osti.gov/pages/biblio/1606457-classical-scaling-convection-holds-up-ra">Iyer, Scheel, Schumacher &amp; Sreenivasan 2020, convection simulations over seven decades of Rayleigh number</a></li>
+          <li><a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/has-the-ultimate-state-of-turbulent-thermal-convection-been-observed/39AE57B85C2D0E48E439A7FB3FE6F43D">Skrbek &amp; Urban 2015, assessment of the high-Rayleigh-number experiments</a></li>
+          <li><a href="https://arxiv.org/html/cond-mat/0610297v2">Falcon, Laroche &amp; Fauve 2007, capillary and gravity wave turbulence on mercury, <i>PRL</i> 98:094503</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/abs/1807.07564">Navon et al. 2019, energy and particle fluxes in a driven quantum gas, <i>Science</i> 366:382</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/abs/nlin/0602017">Bernard, Boffetta, Celani &amp; Falkovich 2006, vorticity clusters and percolation in the 2D inverse cascade</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/abs/1912.02348">Chen et al. 2020, solar-wind spectral index against distance from the Sun</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/html/cond-mat/0210637">Somfai et al. 2003, correction-to-scaling analysis of DLA</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://www.nature.com/articles/s41586-022-05001-8">Fontaine et al. 2022, KPZ scaling in a 1D polariton condensate</a></li>
+          <li><a href="https://www.science.org/doi/10.1126/science.aeb4154">Widmann et al. 2026, 2D KPZ scaling reported in polariton lattices, <i>Science</i> 392:221</a></li>
+          <li><a href="https://arxiv.org/html/2607.24152">Minguzzi et al. 2026, Comment disputing the 2D polariton KPZ collapse</a> <span class="mk mk--pre">preprint</span></li>
+          <li><a href="https://arxiv.org/abs/2306.09333">Rosenberg et al. 2024, counting statistics of spin transport on a 46-qubit processor, <i>Science</i> 384:48</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/pdf/physics/0204033">Milotti 2002, 1/f noise: long records, sandpile spectra and stationarity</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/pdf/1307.4797">Balandin 2013, the McWhorter model and 1/f noise in devices</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/html/1604.00877">Kumar et al. 2016, adsorbed oxygen and flux noise</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/abs/1109.1503">Sagi et al. 2012, anomalous diffusion of cold atoms in a 1D lattice</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://www.nature.com/articles/nphys3911">Kindermann et al. 2017, diffusion of a single atom in a periodic potential</a></li>
+          <li><a href="https://inadilic.fr/wp-content/uploads/data-files/golding-cox-2015-10-05/GC_source.pdf">Golding &amp; Cox 2006, subdiffusion in the bacterial cytoplasm (author PDF)</a></li>
+          <li><a href="https://f1000research.com/articles/12-87/v2">Patel, Lin, Majumder &amp; Ganusov 2023, reanalysis of T-cell walks, <i>F1000Research</i> 12:87 v2</a></li>
+          <li><a href="https://arxiv.org/html/physics/0011017v1">La Porta et al. 2001, fluid-particle accelerations in turbulence</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/abs/1506.06042">H1 &amp; ZEUS 2015, combined deep-inelastic scattering data from HERA</a> <span class="mk">arXiv</span></li>
+          <li><a href="https://arxiv.org/html/2604.22728">Butt, Verdoolaege, Kaye &amp; Kolemen 2026, Bayesian reanalysis of tokamak confinement scaling</a> <span class="mk mk--pre">preprint</span></li>
+          <li><a href="https://www.sciencedirect.com/science/article/abs/pii/037843719090402E">Matsushita &amp; Fujikawa 1990, DLA-like growth of <i>B. subtilis</i> colonies</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones 2010, curvature in mammalian metabolic scaling</a></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevE.82.031903">Huergo 2010, roughness of cell-monolayer fronts</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/11538314/">Peng et al. 1995, DFA of 24-hour heart-rate records</a></li>
+          <li><a href="https://www.nature.com/articles/s42003-019-0715-9">Toker et al. 2020, the Chaos Decision Tree applied to heart-rate recordings</a></li>
+          <li><a href="https://sprott.physics.wisc.edu/phys505/feigen.htm">Broadhurst's computation of the Feigenbaum constants, via Sprott</a></li>
+          <li><a href="https://maths-people.anu.edu.au/~briand/NL2754_Davies_art.pdf">Davies, teaching note with a compiled table of measured Feigenbaum constants</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-023-43744-8">O'Brien et al. 2023, early-warning indicators on lake data</a></li>
+          <li><a href="https://arxiv.org/html/1603.01155">Mønster et al. 2017, convergent cross mapping under noise and coupling, <i>Future Generation Computer Systems</i></a> <span class="mk">arXiv</span></li>
+          <li><a href="https://przyrbwn.icm.edu.pl/APP/PDF/121/a121z2bp07.pdf">Grech &amp; Pamuła, finite-size multifractal width of monofractal series</a></li>
+          <li><a href="https://journals.ametsoc.org/view/journals/atsc/76/4/jas-d-18-0269.1.xml">Zhang et al. 2019, practical and intrinsic limits of weather predictability</a></li>
+          <li><a href="https://arxiv.org/html/2504.20238">Vonich &amp; Hakim 2026, GraphCast hindcasts with optimized initial conditions</a> <span class="mk">arXiv</span> (ahead of print in <i>Artificial Intelligence for the Earth Systems</i>)</li>
+          <li><a href="https://www.nature.com/articles/s41559-022-01787-y">Rogers, Johnson &amp; Munch 2022, chaos in 172 field population series</a></li>
+          <li><a href="https://perso.imcce.fr/jacques-laskar/obs-press-colli/colli.en.shtml">Laskar &amp; Gastineau 2009, 2,500 integrations of the solar system</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CRIT = "physics-critical.html", TURB = "physics-turbulence.html", CHAOS = "physics-chaos.html";
+  var MK = {
+    unv: '<span class="mk mk--unv">unverified</span>',
+    dag: '<span class="mk mk--dag">†</span>',
+    der: '<span class="mk mk--ih">derived</span>',
+    pre: '<span class="mk mk--pre">preprint</span>',
+    arx: '<span class="mk">arXiv</span>'
+  };
+
+  /* ---------------- Ladder data ----------------
+     Every entry is a member of one of two ladder tables:
+       4A = "The benchmark ladder, with biology placed on it" (Critical phenomena and disordered matter)
+       4B = "The extended benchmark ladder, with biology placed on it" (Turbulence, noise, transport and growth)
+     b: rung(s) exactly as the table places the entry (O = below or off the ladder).
+     r: [low, high, flags] in linear decades; flags "le" = upper bound, "unv" = flagged unverified in the report.
+     rt: the range as the report words it. "(master table)" marks a range read from the report's master
+         benchmark table because the ladder table gives none. */
+  var BANDS = [
+    { k: "A", t: "Precision universality" },
+    { k: "B", t: "Class-level confirmation or parameter-free prediction" },
+    { k: "C", t: "Scaling established, class or mechanism contested" },
+    { k: "D", t: "Effective or pre-asymptotic" },
+    { k: "E", t: "Non-universal or tunable" },
+    { k: "R", t: "Empirical regression or fit" },
+    { k: "X", t: "Violated or overturned" },
+    { k: "O", t: "Below or off the ladder" }
+  ];
+  var BAND = {}; BANDS.forEach(function (b) { BAND[b.k] = b; });
+  var FIELD = {
+    thermal: ["Thermal and classical critical points", CRIT, "thermal"],
+    quantum: ["Quantum criticality", CRIT, "quantum"],
+    crackling: ["Crackling noise", CRIT, "crackling"],
+    fracture: ["Fracture", CRIT, "fracture"],
+    jamming: ["Jamming and granular matter", CRIT, "jamming"],
+    polymers: ["Polymers and aggregates", CRIT, "polymers"],
+    turbulence: ["Turbulence", TURB, "turbulence3d"],
+    growth: ["Growth", TURB, "growth"],
+    noise: ["1/f noise", TURB, "noise"],
+    diffusion: ["Anomalous diffusion", TURB, "diffusion"],
+    beyond: ["Particle, nuclear and plasma physics", TURB, "beyond"],
+    biology: ["Biology", "", ""]
+  };
+  var PAGE = {}; PAGE[CRIT] = "Critical phenomena"; PAGE[TURB] = "Turbulence, noise and growth";
+
+  var ITEMS = [];
+  // physics system: name, field, report, rung(s), range, range text, evidence, options {a: anchor, g: rung wording, w: window, x: cross-link}
+  function P(n, f, rep, b, r, rt, d, o) {
+    var it = { k: "p", n: n, f: [f], rep: rep, b: b.split(" "), r: r, rt: rt, d: d };
+    if (o) for (var key in o) it[key] = o[key];
+    ITEMS.push(it);
+  }
+  // biology claim: name, report, rung wording, rung(s), range, range text, value and window, has, lacks, analogue, options
+  function B(n, rep, g, b, r, rt, v, has, lacks, an, o) {
+    var it = { k: "b", n: n, f: ["biology"], rep: rep, g: g, b: b.split(" "), r: r, rt: rt, v: v, has: has, lacks: lacks, an: an };
+    if (o) for (var key in o) it[key] = o[key];
+    ITEMS.push(it);
+  }
+  var NR = "No range in decades stated";
+
+  /* --- Part 4A, physics members --- */
+  P("⁴He λ transition", "thermal", "4A", "A", [7, 7], "~7 decades",
+    "α = −0.0127 ± 0.0003, with a hyperscaling check, 3ζ + α − 2 = −0.0012 ± 0.0027, and an amplitude ratio A⁺/A⁻ = 1.053 ± 0.002. Master table: gold standard, 8σ tension.",
+    { w: "About seven decades below T<sub>λ</sub> in reduced temperature (10⁻² to 10⁻⁹) and about three above " + MK.der + "; data run from 22 mK below to 4 μK above T<sub>λ</sub>" });
+  P("Pure fluids (3D Ising)", "thermal", "4A", "A", [3, 4], "~3–4 decades",
+    "Xenon gives β 0.329 and γ 1.23 against 0.3264 and 1.2371. Two exponents, amplitude ratios and three fluids, with Wegner corrections fitted. Master table: gold standard.",
+    { w: "Reduced temperature; the master table gives ~3 decades, down to 1.5×10⁻⁵" });
+  P("Directed percolation in liquid crystals", "thermal", "4A", "A", null, NR,
+    "2+1D directed percolation in turbulent liquid crystals: 12 exponents and 8 relations. A non-equilibrium transition, carried into the 4A ladder from the Foundations report and filed here with the classical critical points.",
+    { a: "ladder", x: ["foundations-mechanisms.html#criticality", "The evidence in Foundations: mechanisms"] });
+  P("FeF₂ antiferromagnet", "thermal", "4A", "A", [2, 3, "unv"], "2–3 decades (unverified)",
+    "ν 0.64(1) and γ 1.25(2) (unverified) against 0.630 and 1.237, from neutron scattering; the citation is marked †. Master table: strong.");
+  P("Barkhausen noise", "crackling", "4A", "B", [2, 4, "unv"], "2–4 decades of avalanche size; the master table and text flag this figure (unverified)",
+    "The only crackling system meeting every criterion: independent size, duration and size–duration exponents that satisfy the scaling relation, average-shape collapse, cutoffs that scale with a tuned demagnetizing factor, and two classes set by the range of the elastic interaction. Dipolar class: τ 1.50 ± 0.05, α 2.0 ± 0.2. Master table: gold standard (crackling).");
+  P("Insulating quantum magnets", "quantum", "4A", "B", [0, 1, "le"], "≤1 decade",
+    "The E₈ spectrum, KCuF₃ and DTN: universal numbers matched where the Hamiltonian is known.");
+  P("Good-solvent polymers", "polymers", "4A", "B", [3, 3, "unv"], "~3 decades in molar mass, ±0.01–0.03; the text flags “about three decades at best” (unverified)",
+    "Self-avoiding-walk exponent: 0.587597(7) in Monte Carlo; 0.58–0.60 in experiment (unverified), which cannot distinguish 0.588 from 0.600. Master table: gold standard (theory); strong (experiment).");
+  P("DLCA and RLCA aggregates", "polymers", "4A", "B", [1, 2], "1–2 decades in scattering vector",
+    "Colloidal aggregates give d<sub>f</sub> 1.75–1.8 and 2.1–2.2 against about 1.8 and 2.1 in simulation, with growth kinetics and agreement across chemistries. Master table: strong.",
+    { x: ["fractals-statistical.html#physics", "Aggregates on Statistical fractals"] });
+  P("Long-range crack-line class", "fracture", "4A", "B", [1, 1.5], "1–1.5 decades per regime",
+    "Interfacial crack front in PMMA: ζ 0.35 ± 0.05 at large scales against a predicted 0.388 ± 0.002 (unverified). Master table: strong (large scale).");
+  P("Jamming θ and γ", "jamming", "4A", "B", [1, 1], "~1 decade",
+    "Weak-force exponents θ = 0.44(2) and γ = 0.43(3) in photoelastic disks, against exact infinite-dimension values of 0.42311 and 0.41269 that have no free parameters. Master table: strong (parameter-free), narrow.",
+    { w: "θ fitted from 0.05 to 0.6 of the mean force, 1.1 decades; γ over 0.6 decade" });
+  P("Rydberg Kibble–Zurek exponent", "quantum", "4A", "B", [0.6, 0.6], "0.6 decade",
+    "μ = 0.50(3) against the Ising value 0.5 in a 51-atom chain. Master table: strong (Z₂), narrow.",
+    { w: "Inverse sweep rates of 0.07–0.30 μs·MHz⁻¹, a factor of about four" });
+  P("Heavy-fermion ω/T scaling", "quantum", "4A", "C", [2, 2, "unv"], "~2 decades (unverified in the master table)",
+    "CeCu₅.₉Au₀.₁: α ≈ 0.75 at all wavevectors, with an energy-over-temperature collapse. Master table: contested interpretation.");
+  P("YbRh₂Si₂", "quantum", "4A", "C", [2.5, 2.5, "unv"], "~2.5 decades (unverified in the master table)",
+    "Linear-in-temperature resistivity, Hall-width scaling and ω/T scaling at a field-tuned quantum critical point. Master table: robust data, contested mechanism.");
+  P("Granular shear", "crackling", "4A", "C", [2.5, 2.5], "2.5 decades",
+    "Slip avalanches in a sheared granular cell: τ 1.5 and (τ − 2)/σ = −1.02 against −1, with a force-cutoff collapse. Master table: strong (mean field).");
+  P("Nanopillars and metallic glasses", "crackling", "4A", "C", null, NR + " (master table: “several”, small n)",
+    "Slip-size exponents of 1.8–2.1 in nanopillars, with no durations. Master table: contested.");
+  P("Vycor acoustic emission", "crackling", "4A", "C", [7, 7], "7 decades, one exponent",
+    "Energy exponent ε = 1.40 ± 0.05 over about seven decades, from about 28,000 events. Seven decades do not identify a class, because it is one exponent. Master table: strong for statistics; class open.");
+  P("PMMA crack avalanches", "crackling", "4A", "C", null, NR + " (about 1,500 events)",
+    "Planar crack front: 1/σνz of 1.67 ± 0.15 against 1.79 ± 0.01, with a shape collapse whose asymmetry is unresolved. Master table: strong (partial).");
+  P("Fracture roughness below the process zone", "fracture", "4A", "C", [2, 2], "~2 decades (master table)",
+    "ζ ≈ 0.75–0.8 with no derived theory. Master table: strong phenomenology; no theory.");
+  P("Cuprate p* and the 2026 RIXS collapse", "quantum", "4A", "C", [0, 1.5, "le"], "≤1.5 decades",
+    "The 2026 collapse of charge-fluctuation correlation lengths gives ν 0.74 ± 0.08 over about half a decade in temperature, with the scaling form assumed. Master table: new, unreplicated.");
+  P("Yielding", "jamming", "4A", "C", null, NR + " (master table: narrow)",
+    "Yield restores marginal stability at a strain of 0.030 ± 0.005. Master table: strong (new); nature of yielding contested.");
+  P("Reptation: 3.4 against 3", "polymers", "4A", "D", [2, 2], "~2 decades",
+    "Melt viscosity exponent 3.4 ± 0.2 (unverified) against the asymptotic 3. Master table: effective, explained.");
+  P("DNA diffusion: −0.571 against −0.588", "polymers", "4A", "D", [1.7, 1.7], "~1.7 decades",
+    "−0.571 ± 0.014 (unverified) against the predicted −0.588. Master table: effective exponent.",
+    { w: "DNA of 6–290 kbp" });
+  P("Early TlCuCl₃ exponent: 2 against 3/2", "quantum", "4A", "D", null, NR,
+    "Early fits of the magnon-condensation exponent gave 2.0–2.3 (unverified); the value depends on the fitting window.");
+  P("Effective fluid β far from T_c", "thermal", "4A", "D", null, NR,
+    "Listed in the 4A ladder as a reproducible number known to differ from the asymptotic value.");
+  P("SF₆ asymptotic-region reanalysis", "thermal", "4A", "D", null, NR,
+    "The same data yield an asymptotic region that starts at 10⁻⁴ or at 10⁻², depending on the analysis.");
+  P("Percolation conductivity", "thermal", "4A", "E", [1, 2], "~1–2 decades (master table)",
+    "t from 2 to above 5 across composites (values unverified). Master table: non-universal.");
+  P("Gel-point rheology", "polymers", "4A", "E", [2, 3], "2–3 decades in frequency (master table)",
+    "n from 0.15 to 0.88 across gels. Master table: non-universal.");
+  P("Martensite acoustic emission", "crackling", "4A", "E", null, "Range not reported",
+    "Energy exponents of 1.6–2.2 across alloys. Master table: non-universal.");
+  P("Superconductor–insulator zν and Griffiths films", "quantum", "4A", "E", [1, 1], "~1 decade (master table, superconductor–insulator films)",
+    "zν from 0.7 to 1.4; in quantum Griffiths films the effective zν diverges. Master table: non-universal.");
+  P("Clogging", "jamming", "4A", "E", null, NR + " (master table: system-dependent)",
+    "The time-lapse exponent varies continuously across silos, colloids and sheep. Master table: tunable.");
+  P("Fragmentation classes", "fracture", "4A", "E", [1, 4], "1–4 decades (master table)",
+    "Fragment-mass exponents depend on dimension and material. Master table: non-universal classes.");
+  P("Planckian coefficient α_P", "quantum", "4A", "E", [1, 3], "1–3 decades (master table)",
+    "About 1 (±30–40%, unverified) or a median of about 3, depending on normalization; not an exponent. Master table: robust phenomenology; value method-dependent.");
+  P("Round-grain sandpiles", "jamming", "4A + 4B", "E X", null, NR + " (master table: small piles only)",
+    "Real round-grain piles become quasi-periodic at large size, the opposite of critical. Part 4A lists them in rung E as refuted; Part 4B's extended ladder files round-grain sandpile SOC under X. Master table (4A): refuted.",
+    { g: "4A: E (refuted). 4B: X" });
+
+  /* --- Part 4B, members added --- */
+  P("1D KPZ growth", "growth", "4B", "A", [2, 3, "unv"], "2–3 decades in time (unverified; master table)",
+    "Exact exponents α = 1/2, β = 1/3, z = 3/2; Tracy–Widom distributions and Airy covariances in liquid crystals; collapse in 1D polaritons; a rigorously constructed fixed point. Master table: exact + gold standard.");
+  P("DGLAP scaling violations at HERA", "beyond", "4B", "A", [6, 6], "~6 decades in two variables",
+    "A precision QCD fit of logarithmic scaling violations. The rung ranks the log-corrected law, not Bjorken scaling itself. Master table: violated logarithmically; log-corrected law gold standard.",
+    { w: "Six orders of magnitude in both Q² and x" });
+  P("4/5 law", "turbulence", "4B", "B", [0, 1, "le"], "≲1 decade in separation, exact",
+    "S₃(r) = −(4/5)εr follows from the Navier–Stokes equations and holds over an intermediate range in simulations at R<sub>λ</sub> ≈ 1,300. Master table: exact.");
+  P("Kolmogorov constant", "turbulence", "4B", "B", null, "An amplitude; no range in decades",
+    "C₁ = 0.53 ± 0.055 across more than 100 spectra, with no trend in Reynolds number above R<sub>λ</sub> ≈ 50. Master table: gold standard (amplitude).");
+  P("Low-order structure-function exponents", "turbulence", "4B", "B", [1, 1], "~1 decade (master table)",
+    "Reproducible anomalous exponents without a theory: ζ₂ ≈ 0.72 in simulation; μ = 0.25 ± 0.05 (unverified). Master table: anomalous but measured.");
+  P("2D inverse cascade", "turbulence", "4B", "B", [1, 1, "unv"], "~1 decade; a notes estimate, and the report lists the measured slopes and ranges as (unverified)",
+    "A positive flux sign, non-intermittent exponents and percolation-like isolines in simulation. Master table: robust (clean benchmark).", { a: "turbulence2d" });
+  P("Capillary-wave spectrum", "turbulence", "4B", "B", [0.8, 0.8], "0.8 decade of frequency",
+    "Slope about −2.8 against the predicted −17/6 ≈ −2.83, independent of forcing amplitude and band. Master table: exact theory; robust match (narrow).", { a: "turbulence2d" });
+  P("Quantum-gas constant energy flux", "turbulence", "4B", "B", [1, 1], "~1 decade in wavenumber",
+    "In a box-trapped ⁸⁷Rb condensate the energy flux is independent of the dissipation scale, while the particle flux falls as its inverse square. Master table: gold standard (flux level), narrow.", { a: "turbulence2d" });
+  P("Dendrite tip selection", "growth", "4B", "B", null, NR,
+    "ρ²V = constant, with σ* ≈ 0.0195 (unverified). Master table: robust (absolute σ* fair).");
+  P("Quantum-dot blinking", "diffusion", "4B", "B", [4, 5, "unv"], "4–5 decades (unverified)",
+    "Power-law dwell times with exponent near 1.5 (unverified), aging and non-ergodic averages: ergodicity breaking with the generating distribution observed. Master table: robust.");
+  P("Cold-atom Lévy walks", "diffusion", "4B", "B", [1, 1], "~1 decade",
+    "The spreading exponent moves from 1 toward 2 as lattice depth falls, as predicted. Master table: gold standard (tunable as predicted).");
+  P("Scher–Montroll photocurrent transients", "diffusion", "4B", "B", null, "Several decades (unverified)",
+    "The slopes before and after the transit time must sum to −2. Master table: robust (details unverified).");
+  P("McWhorter and DDH 1/f noise", "noise", "4B", "B", null, "Several decades (master table)",
+    "Parameter sweeps confirm the mechanism: oxide thickness, bias, temperature, telegraph signals and second spectra. Master table: robust mechanism (exceptions exist).");
+  P("Wall log law (form)", "turbulence", "4B", "B", [1, 1.6, "unv"], "1–1.6 decades at Re<sub>τ</sub> 10⁵–6×10⁵ " + MK.der + "; the log-region bounds it is derived from are flagged (unverified)",
+    "The logarithmic form is robust; the von Kármán constant is contested, with κ = 0.40 ± 0.02 (unverified). Master table: robust form; κ contested.");
+  P("Convection Nu–Ra", "turbulence", "4B", "C", [7, 11, "unv"], "7–11 decades in Rayleigh number; the 11-decade helium range is flagged (unverified)",
+    "Exponents of 0.331 ± 0.002 in simulation, 0.309 (unverified) in cryogenic helium and about 0.38 after a transition (unverified). Master table: contested.",
+    { w: "Simulation over Ra 10⁸–10¹⁵, 7 decades; cryogenic helium over 10⁶–10¹⁷, 11 decades (unverified)" });
+  P("Solar-wind inertial index", "turbulence", "4B", "C", [2, 3], "2–3 decades",
+    "The magnetic spectral index steepens from about −3/2 at 0.17 au to about −5/3 by 0.6 au. Master table: contested.", { a: "turbulence2d" });
+  P("Atmospheric mesoscale −5/3", "turbulence", "4B", "C", [2, 2, "unv"], "~2 decades; the report lists the fit ranges as (unverified)",
+    "An accepted observation (values unverified) with at least four candidate causes. Master table: robust observation; mechanism contested.", { a: "turbulence2d" });
+  P("High-order exponent saturation", "turbulence", "4B", "C", null, NR,
+    "Transverse exponents saturate near 2.1 for orders of 10 and above in simulations at R<sub>λ</sub> ≤ 1,300. Master table: contested (provisional).");
+  P("Sub-ion spectrum, −2.8", "turbulence", "4B", "C", [1, 1], "~1 decade",
+    "The solar-wind magnetic spectrum below ion scales. Master table: robust (sub-ion); contested (electron).", { a: "turbulence2d" });
+  P("Fusion-edge avalanches", "turbulence", "4B", "C", [1, 1], "~1 decade",
+    "Hurst exponents of 0.62–0.72 and an f⁻¹ range across six devices, with no discriminating test. Master table: contested (“consistent with”).", { a: "turbulence2d" });
+  P("Laboratory Laplacian patterns", "growth", "4B", "C", [1, 2, "unv"], "1–2 decades; the report marks every value in its table of these experiments, ranges included, (unverified)",
+    "Fingering, electrodeposition and discharges give D of 1.62–1.70 (unverified) against DLA's 1.71. Master table: contested (consistent within ~5%).");
+  P("2+1D KPZ experiments", "growth", "4B", "C", [1, 1.5], "~1–1.5 decades in experiment (master table)",
+    "Includes the 2026 polariton-lattice claim, which a Comment " + MK.pre + " disputes as a normalization artifact. Master table: robust numerics; experiments contested.");
+  P("SQUID flux noise", "noise", "4B", "C", null, "Several decades (master table)",
+    "A robust spectrum with a partial mechanism. Master table: robust spectrum; mechanism contested.");
+  P("Nuclear fragment yields and Zipf", "beyond", "4B", "C", [1, 1.5], "1–1.5 decades",
+    "τ ≈ 2.1–2.6 (unverified), with percolation and spinodal rivals; the Zipf rank law is not independent evidence. Master table: contested.");
+  P("QCD critical-point bump", "beyond", "4B", "C", null, NR,
+    "A non-monotonic cumulant ratio at 2–5σ near 20 GeV; no critical exponent has been extracted. Master table: contested.");
+  P("Richardson t³ dispersion", "turbulence", "4B", "C", [0, 1, "le"], "<1 decade in time",
+    "Laboratory tracking shows the ballistic t² regime and no clean t³ range. Master table: contested (weakly verified).");
+  P("The −5/3 exponent itself", "turbulence", "4B", "D", [2, 3], "2–3 decades (master table)",
+    "Carries an intermittency correction of 0.03–0.05 " + MK.der + " plus a bottleneck at the dissipative end. Master table: robust, not exact.");
+  P("DLA D at finite size and in the lab", "growth", "4B", "D", null, NR,
+    "Simulations converge on D ≈ 1.71 slowly, with strong corrections to scaling.");
+  P("4/5 law at laboratory Reynolds number", "turbulence", "4B", "D", null, NR,
+    "At R<sub>λ</sub> of a few hundred the compensated third-order structure function peaks below 0.8 (unverified).");
+  P("Nu–Ra effective exponents", "turbulence", "4B", "D", null, NR,
+    "Under Grossmann–Lohse theory, logarithmic corrections make the effective exponent at accessible Rayleigh number differ from the asymptotic 1/2.");
+  P("Small-x structure function", "beyond", "4B", "D", null, NR,
+    "F₂ rises roughly as x<sup>−λ</sup> with λ growing with ln Q²: a power law whose exponent runs (values unverified).");
+  P("Hadron effective p_T exponent", "beyond", "4B", "D", null, NR,
+    "An effective power index above the leading-twist value of 4 (typical values unverified).");
+  P("Pomeron s^0.08", "beyond", "4B", "D", [3, 3], "~3 decades in √s (master table)",
+    "Over the available range s<sup>0.08</sup> and the ln²s bound are practically indistinguishable. Master table: empirical fit (effective); bound exact.");
+  P("Bjorken scaling as an approximation", "beyond", "4B", "D", null, NR,
+    "Exact only for free partons; violated logarithmically.");
+  P("Drag-steepened 2D enstrophy slope", "turbulence", "4B", "D", [0, 1, "le unv"], "<1 decade (master table); a notes estimate, and the report lists the measured slopes and ranges as (unverified)",
+    "Linear friction steepens the forward range beyond k⁻³ (unverified). Master table: robust, not exact.", { a: "turbulence2d" });
+  P("Laboratory gravity-wave slopes", "turbulence", "4B", "E", [0, 1, "le"], "<1 decade (master table)",
+    "Slopes from −3.2 to −4.3 that change with forcing. Master table: violated except at strongest forcing.", { a: "turbulence2d" });
+  P("Elastic plates", "turbulence", "4B", "E", [1, 1], "~1 decade (master table)",
+    "Wave-turbulence predictions for the spectrum are not confirmed by experiment. Master table: violated.", { a: "turbulence2d" });
+  P("Non-equilibrium dissipation coefficient", "turbulence", "4B", "E", null, NR,
+    "Out of equilibrium the coefficient varies with Reynolds number while the −5/3 spectrum persists. Master table: robust (stationary); violated (non-equilibrium).");
+  P("Hooge's α_H", "noise", "4B", "E", null, NR,
+    "Hooge's 1969 value was about 2×10⁻³, but the parameter varies by orders of magnitude. Master table: empirical figure of merit; violated as a constant.");
+  P("Flux-noise exponent against temperature", "noise", "4B", "E", null, "Several decades (master table)",
+    "The exponent runs from 0.6 to 1.2, rising as temperature falls.");
+  P("General 1/f noise, β 0.5–1.5", "noise", "4B", "E", [3, 6], "3–6 decades (master table)",
+    "Master table: robust phenomenology; no universal mechanism.");
+  P("Geological CTRW exponent", "diffusion", "4B", "E", null, NR,
+    "Fits of breakthrough curves in heterogeneous media.");
+  P("Colloid-deposition class switching", "growth", "4B", "E", null, NR,
+    "Particle shape switches the growth class between known classes (values unverified). The ladder marks this variation as explained.",
+    { g: "E (explained)" });
+  P("IPB98 and ITPA20 confinement laws", "beyond", "4B", "R", [2, 2], "~2 decades in confinement time (master table, from the notes)",
+    "Multi-machine regressions, with Bayesian uncertainties above 200% for some ITPA20 exponents " + MK.pre + ". Master table: empirical fit.");
+  P("Greenwald density limit", "beyond", "4B", "R", null, NR,
+    "Holds across machines (unverified) without a complete derivation. Master table: empirical fit.");
+  P("Tsallis p_T fits", "beyond", "4B", "R", null, NR,
+    "A flexible interpolator between exponential and power-law spectra, with n ≈ 4.5–6.0.");
+  P("Negative-binomial multiplicity fits", "beyond", "4B", "R", null, NR,
+    "Negative binomial distributions fitted to multiplicities, with a parameter k that drifted with energy (details unverified).");
+  P("KNO scaling beyond ISR energies", "beyond", "4B", "X", [2, 2], "~2 decades in √s (master table)",
+    "Holds for |η| < 0.5 and is violated for |η| < 2.4. Master table: violated.");
+  P("Quark-number scaling outside RHIC energies", "beyond", "4B", "X", null, NR,
+    "Holds to about ±20% at the LHC and fails at 3 GeV (unverified). Master table: violated outside window.");
+  P("BTW sandpiles as the source of 1/f", "noise", "4B", "X", null, NR,
+    "Sandpile models and experiments give 1/f², not 1/f. Master table: violated.");
+  P("KPZ class for Heisenberg-chain transport", "growth", "4B", "X", null, NR + " (master table: short chains and times)",
+    "The dynamic exponent z ≈ 3/2 matched; the third and fourth moments of the counting statistics rule KPZ out. Master table: violated as a KPZ class; z robust.");
+  P("She–Lévêque and log-normal forms at high order", "turbulence", "4B", "X", null, NR,
+    "Contradicted by the saturation of high-order exponents in simulation.", { g: "X (provisional)" });
+  P("Mandelbrot's infinite drift for DLA", "growth", "4B", "X", null, NR,
+    "Later simulations found DLA consistent with simple scaling with strong corrections.", { g: "X (disfavoured)" });
+  P("Voss–Clarke temperature fluctuations", "noise", "4B", "X", null, NR,
+    "Proposed as a general source of 1/f noise and largely abandoned after spatial-correlation tests; the refuting papers were not verified.", { g: "X (unverified)" });
+
+  /* --- Biology claims: Part 4A table, Part 4B table; three claims appear in both --- */
+  B("Denatured-protein Flory exponent", "4A", "B (lower edge)", "B", [1.8, 1.8], "1.8 decades",
+    "ν = 0.598 ± 0.028 (95% CI), 8–549 residues, 28 proteins", "A theory anchor; matches the class within 0.01",
+    "The interval spans 0.570–0.626 " + MK.der + ", so it cannot separate 0.588 from 0.600; about 2–3 times wider than good polystyrene data",
+    "Good-solvent polystyrene (±0.01–0.03, ~3 decades)", { x: ["life-physiology.html#proteins", "Proteins on Life: physiology"] });
+  B("Cohesin-depleted chromatin contacts", "4A", "B–C", "B C", [2, 2], "2 decades",
+    "P(s) ∝ s⁻¹: γ ≈ 1.0 over 50–5,000 kb " + MK.pre, "Two decades; polymer models predict ≈ 1–1.1",
+    "One exponent; γ ≠ 3/d<sub>f</sub> exactly; no second observable", "Semidilute polymers (~1.5 decades, collapse, ±0.05)",
+    { x: ["life-physiology.html#chromatin", "Chromatin on Life: physiology"] });
+  B("Wild-type chromatin contacts", "4A", "D", "D", [1.1, 1.1], "1.1 decades",
+    "P(s) ∝ s<sup>−1.08</sup> over 0.5–7 Mb", "Reproducible", "A loop-extrusion shoulder and dip make the slope window-dependent",
+    "Reptation 3.4: a mechanism-induced intermediate regime");
+  B("Chromatin mass-density D", "4A", "Below ladder", "O", [0.5, 0.6], "0.5–0.6 decade",
+    "2.75–2.80 over 40–120 nm; nanodomains 2.4–2.7", "Consistent across methods only qualitatively",
+    "Under one decade; every value lies between random coil (2) and compact (3)", "Colloid aggregates, which have 1–2 decades plus kinetics");
+  B("Folded-protein d_f ≈ 2.5", "4A", "D", "D", [1.5, 1.5], "~1.5 decades",
+    "R<sub>g</sub> ∝ N<sup>0.4</sup> across 200 proteins", "Reproducible cross-protein scaling",
+    "A cross-object relation; its closeness to 3D percolation (2.52) is coincidence, not class", "Near-theta effective exponents in polymers");
+  B("Disordered-protein exponent continuum", "4A", "D", "D", null, NR,
+    "ν ≈ 0.35–0.6 (unverified)", "Proteome-scale simulation", "Intrachain apparent exponents; method-dependent", "The solvent-quality crossover in polymers");
+  B("Neuronal avalanches", "4A + 4B", "C (4A; carried into 4B)", "C", null, NR,
+    "τ = 1.6 ± 0.2, α = 1.7 ± 0.2, 1/σνz = 1.3 ± 0.05; sizes truncated at the electrode count, 27–91", "Three exponents, the relation, shape collapse, a state variable",
+    "Wide errors; state-dependent exponents; a cutoff set by the electrode count", "Nanopillars and granular shear; Barkhausen noise is the benchmark",
+    { x: ["brain-dynamics.html#avalanches", "Avalanches on Brain dynamics"] });
+  B("Tissue fractal dimension", "4A", "Below ladder (index, not exponent)", "O", [1.3, 1.3], "Windows centred on ≈ 1.3 decades",
+    "2D trees 1.4–1.9; 3D-measured trees 1.4–1.7; surfaces 2.2–2.8", "Within-pipeline trends",
+    "Segmenter swaps move D by 0.04–0.07 against disease effects of 0.005–0.03; no matched null", "Aggregate d<sub>f</sub>, reproducible across chemistries to ±0.05–0.1",
+    { x: ["life-morphology.html", "Life: fractal morphology"] });
+  B("B. subtilis DLA regime", "4A + 4B", "4A and 4B: C (best growth result in biology)", "C", [0, 1.5, "le"], "≤1.5 decades (4A marks the window as inferred)",
+    "D = 1.73 ± 0.02 against 1.71", "A morphology diagram under nutrient and agar control; a Laplacian mechanism",
+    "No local-slope re-imaging; no harmonic-measure spectrum; D alone cannot separate DLA from a noisy dendrite or fractal seaweed",
+    "Aggregate universality with kinetic control (4A); Hele-Shaw and electrodeposition morphology diagrams (4B)",
+    { x: ["life-morphology.html#bacteria", "Bacteria on Life: fractal morphology"] });
+  B("Tumour vessels", "4A", "C (if verified)", "C", null, NR,
+    "D 1.89 ± 0.04 with a minimum-path dimension, against invasion percolation 1.89 (secondary source)", "A two-exponent match",
+    "Secondary source; no finite-size scaling", "Percolation fractal films (1–2 decades)");
+  B("Tissue “jamming”", "4A", "Not on the exponent ladder", "O", null, NR,
+    "Threshold p₀* ≈ 3.81 " + MK.dag + " " + MK.unv, "A threshold matching a model",
+    "No exponent for the contact number, the weak forces or a diverging length; a different control parameter from packing fraction", "Granular θ = 0.44(2)");
+  B("Mammalian metabolic scaling", "4A + 4B", "4A: D. 4B: R, with D character (running local exponent)", "D R", [5, 6], "~5–6 decades of body mass (4B)",
+    "Local exponent 0.57 → 0.87 across 637 mammals; true basal rate 0.686 ± 0.014", "Large n; phylogenetic methods",
+    "Curvature; no asymptotic regime defined; collinear covariates", "Effective exponents that drift with the window (4A); tokamak confinement regressions (4B)",
+    { x: ["life-metabolic.html#mammals", "Mammals on Life: metabolic scaling"] });
+  B("Airway and vascular trees", "4A", "C–D", "C D", [1, 1.6], "≈ 1–1.6 decades (10–16 generations); box counting over 1.8 decades",
+    "10–16 generations", "Radius rules that hold within regimes", "A finite hierarchy, with a regime change at the acinus", "Crossover lengths in fracture");
+  B("Motor-activity scaling", "4A", "C", "C", [1.9, 1.9], "1.9 decades",
+    "α1 0.92 over 1.25–90 min; a lesion of the suprachiasmatic nucleus abolishes the long regime", "An intervention moves a regime",
+    "Single lab; the intervention moves a crossover, not an exponent", "Demagnetizing-factor control in Barkhausen noise (in spirit only)");
+  B("Heart-rate 1/f over 24 hours", "4B", "C as description; below ladder as mechanism", "C O", [2, 2, "unv"], "~2 decades (unverified)",
+    "DFA α₂ ≈ 1.0 (unverified)", "A reproducible description across PhysioNet records",
+    "No exponent with uncertainty from a fit with white and Lorentzian terms; no second spectrum or non-Gaussianity test found in this series; no parameter sweep compared with a model prediction",
+    "A three-month device-noise record (6.3 decades, no mechanism) is the ceiling of a spectrum-only claim; the McWhorter and DDH accounts are the target",
+    { x: ["life-physiology.html#heart", "Heart rate on Life: physiology"] });
+  B("Heart-rate α₁", "4B", "Off-ladder (index)", "O", [0.6, 0.6], "0.6 decade",
+    "4–16 beats; healthy supine 0.77–0.85", "Autonomic manipulations move it; post-infarction prognosis in one group",
+    "A window inside the short-scale bias zone of DFA; a crossover index, not an exponent", "Hooge's α<sub>H</sub>: a useful figure of merit, not a mechanism",
+    { x: ["life-physiology.html#heart", "Heart rate on Life: physiology"] });
+  B("Heart-rate multifractal width", "4B", "C–E", "C D E", [1.5, 1.5], "1.5 decades",
+    "32–1,024 beats; atropine takes the width from 0.16 to 0.03; the effect reverses at 9–120 s", "A pharmacological intervention",
+    "Phase randomization only; no variance control; a sign that depends on scale", "Turbulence exponents, where multifractal models are indistinguishable at low order");
+  B("EEG and ECoG aperiodic exponent", "4B", "D (effective slope of a crossover)", "D", null, NR,
+    "A knee plus a tail; exponent ≈ 4 at 80–500 Hz (unverified)", "A parameterization (offset, knee, exponent)",
+    "The knee makes it a Lorentzian plus tail; the excitation–inhibition reading competes with extracellular filtering", "A superposition of Lorentzian relaxations; flux-noise knees",
+    { x: ["brain-dynamics.html#aperiodic", "The aperiodic exponent on Brain dynamics"] });
+  B("Cognitive and behavioural 1/f", "4B", "E / below ladder", "E O", null, NR,
+    "Spectral exponent ≈ 0.5–1 (unverified)", "Long records", "A short-memory ARMA(1,1) model often fits as well as a long-memory one", "Device noise before its mechanism was tested");
+  B("Fractal ion-channel gating", "4B", "X", "X", [0, 2, "le"], "≤1–2 decades",
+    "Power-law dwell times", "A proposed mechanism", "Discrete Markov models win by likelihood",
+    "Quantum-dot blinking, where power-law dwell times survive over 4–5 decades and aging is observed");
+  B("E. coli cytoplasmic subdiffusion", "4B", "C", "C", [2, 2], "~2 decades",
+    "α = 0.70 ± 0.07 from the MSD and 0.77 ± 0.03 from the power spectrum", "Two estimators; robust across mutants and drugs",
+    "Mechanism only from a post hoc analysis; no perturbation that separates the candidate mechanisms", "Single-atom diffusion (where the MSD misleads); cold atoms (exponent tuned by a measured parameter)");
+  B("Chromosomal-locus subdiffusion", "4B", "B (lower edge)", "B", [2, 2, "unv"], "~2 decades (unverified in the master table)",
+    "α ≈ 0.39 against a medium value ≈ 0.7 (unverified) " + MK.dag, "The shape of the velocity autocorrelation, consistency between two exponents, ATP depletion",
+    "Values unverified; ~2 decades", "Rouse polymer theory in a viscoelastic medium");
+  B("Membrane channels and insulin granules", "4B", "B–C", "B C", null, NR,
+    "Values not retrieved " + MK.dag, "Ergodicity tests plus drugs that separate components",
+    "Exponents and time ranges unverified; a 2025 question about spurious non-ergodicity applies", "Quantum-dot blinking");
+  B("Brownian yet non-Gaussian diffusion", "4B", "B (phenomenon); C (mechanism)", "B C", null, NR,
+    "Linear MSD with exponential displacement tails " + MK.dag, "The shape of the propagator", "The model class is debated", "Diffusion of a single caesium atom");
+  B("T-cell Lévy walks", "4B", "X", "X", null, NR,
+    "After reanalysis: MSD exponent ≈ 1.54, tail parameter ≈ 5.34", "Nothing listed", "Frame gaps and a duplicated track ID created the heavy tail",
+    "Rotating-flow Lévy walks, where flight distributions were measured directly", { f: ["biology", "diffusion"] });
+  B("3D bacterial colony roughness", "4B", "C", "C", [2, 2], "~2 decades",
+    "Roughness exponent ≈ 0.67–0.7", "Four species; a Mullins–Sekerka model", "No growth exponent, no distribution; explicitly not EW or KPZ",
+    "Quenched-disorder fronts or Laplacian roughening");
+  B("Compact bacterial fronts", "4B", "Below ladder", "O", [1, 1], "~1 decade",
+    "Roughness exponent ≈ 0.78 (unverified)", "Nothing listed", "No growth exponent; no distribution; incompatible with 1D KPZ", "Anomalous-scaling traps");
+  B("Cell-monolayer fronts (Vero, HeLa)", "4B", "C", "C", null, NR,
+    "α ≈ 1/2, β ≈ 1/3 on flat substrates; α ≈ 0.63, β ≈ 0.75 in gel (secondary source)", "Two exponents; the substrate switches the class",
+    "No Tracy–Widom distribution, no covariance; EW and KPZ widths differ by only ~21% per decade of time " + MK.der, "Exponent-level KPZ in paper combustion and colloids; the spin-chain case as a caution");
+  B("Sector-boundary wandering", "4B", "C (indirect)", "C", null, NR,
+    "Transverse displacement ∝ L<sup>2/3</sup> (fit unverified)", "A genetic readout of front roughness", "Indirect; any roughening with a similar dynamic exponent gives the same",
+    "Heisenberg chains: the exponent matched and the class failed on higher moments");
+
+  /* ---------------- Ladder chart ---------------- */
+  var chart = document.getElementById("lad-chart"), det = document.getElementById("lad-det"),
+      cnt = document.getElementById("lad-count"), tbody = document.getElementById("lad-tbody");
+  var state = { rung: "all", field: "all" }, sel = -1;
+  var MAXD = 12, PAD = 4;
+  function strip(s) { return String(s).replace(/<[^>]+>/g, ""); }
+  function bandChip(k) { return k === "O" ? '<span class="offl">Off</span>' : '<span class="grade" data-g="' + k + '">' + k + '</span>'; }
+  function bandWord(k) { return k === "O" ? "below" : k; }
+  function rungText(it) { return it.g || it.b.map(bandWord).join(", "); }
+  function rungHTML(it) { return it.b.map(bandChip).join(" ") + " " + (it.g ? '<span class="gtext">' + it.g + '</span>' : (it.b.length === 1 ? BAND[it.b[0]].t : "")); }
+  function kindText(it) {
+    var f = it.f.map(function (x) { return FIELD[x][0]; });
+    return it.k === "b" ? f.join("; ") : "Physics · " + f.join("; ");
+  }
+
+  (function build() {
+    if (!chart) return;
+    var ticks = "";
+    for (var t = 0; t <= MAXD; t++) ticks += '<span class="' + (t % 2 ? "odd" : "") + '" style="left:' + (t / MAXD * 100).toFixed(3) + '%">' + t + '</span>';
+    var html = '<div class="axis" aria-hidden="true"><span class="axl">Rung</span><div><div class="axt">Scaling range in linear decades</div><div class="ticks"><div>' + ticks + '</div></div></div></div>';
+    BANDS.forEach(function (bd) {
+      var marks = "", chips = "";
+      ITEMS.forEach(function (it, i) {
+        if (it.b.indexOf(bd.k) === -1) return;
+        var multi = it.b.length > 1;
+        var cls = (it.k === "b" ? " bio" : "") + (multi ? " multi" : "");
+        var also = multi ? ' <span class="alt">also ' + it.b.filter(function (x) { return x !== bd.k; }).map(bandWord).join(", ") + '</span>' : "";
+        var label = strip(it.n) + ". " + (it.k === "b" ? "Biology claim" : "Physics system") + ". Rung: " + strip(rungText(it)) + ". Range: " + strip(it.rt) + ".";
+        if (it.r) {
+          var fl = it.r[2] || "";
+          marks += '<button type="button" class="it' + cls + (fl.indexOf("le") > -1 ? " le" : "") + (fl.indexOf("unv") > -1 ? " unv" : "") + (it.r[0] === it.r[1] ? " pt" : "") +
+            '" data-i="' + i + '" aria-pressed="false" aria-label="' + label.replace(/"/g, "&quot;") + '"><span class="bar"></span><span class="lab">' + it.n + also + '</span></button>';
+        } else {
+          chips += '<button type="button" class="tc' + cls + '" data-i="' + i + '" aria-pressed="false" aria-label="' + label.replace(/"/g, "&quot;") + '"><i></i><span>' + it.n + also + '</span></button>';
+        }
+      });
+      html += '<div class="band" data-b="' + bd.k + '"><div class="bhead">' + bandChip(bd.k) + '<b>' + bd.t + '</b></div>' +
+        '<div class="bbody"><div class="plot">' + marks + '</div><div class="tray"><span class="tl">' + NR + '</span>' + chips + '</div></div></div>';
+    });
+    chart.innerHTML = html;
+
+    tbody.innerHTML = ITEMS.map(function (it, i) {
+      return '<tr data-i="' + i + '"><td>' + it.n + '</td><td>' + kindText(it) + '</td><td>' + rungHTML(it) + '</td><td><span class="rep">' + it.rep + '</span></td><td>' + it.rt + '</td></tr>';
+    }).join("");
+  })();
+
+  function layout() {
+    if (!chart) return;
+    var lh = parseFloat(getComputedStyle(chart).getPropertyValue("--lh")) || 18;
+    Array.prototype.forEach.call(chart.querySelectorAll(".plot"), function (plot) {
+      if (plot.hidden || plot.parentNode.parentNode.hidden) return;
+      var W = plot.clientWidth - 2 * PAD; if (W <= 0) return;
+      var px = W / MAXD, boxes = [];
+      Array.prototype.forEach.call(plot.children, function (el) {
+        if (el.hidden) return;
+        var it = ITEMS[+el.getAttribute("data-i")], bar = el.firstChild, lab = el.lastChild;
+        var x0 = it.r[0] * px, bw = (it.r[1] - it.r[0]) * px;
+        if (it.r[0] === it.r[1]) { bw = 9; x0 = Math.max(0, Math.min(W - bw, x0 - bw / 2)); }
+        else { bw = Math.max(bw, 7); }
+        bar.style.width = bw.toFixed(1) + "px";
+        lab.style.maxWidth = "";
+        var lw = lab.offsetWidth + 6, roomR = W - (x0 + bw), roomL = x0, side = "r";
+        if (lw > roomR) {
+          if (lw <= roomL || roomL > roomR) side = "l";
+          if (lw > Math.max(roomL, roomR)) { lw = Math.max(roomL, roomR); lab.style.maxWidth = Math.max(0, lw - 6).toFixed(0) + "px"; }
+        }
+        var left = side === "l" ? x0 - lw : x0, right = side === "l" ? x0 + bw : x0 + bw + lw;
+        el.classList.toggle("left", side === "l");
+        boxes.push({ el: el, left: left, right: right, span: it.r[1] - it.r[0] });
+      });
+      boxes.sort(function (a, b) { return a.left - b.left || b.span - a.span; });
+      var ends = [];
+      boxes.forEach(function (bx) {
+        var lane = 0;
+        while (lane < ends.length && ends[lane] > bx.left - 10) lane++;
+        ends[lane] = bx.right;
+        bx.el.style.left = (PAD + bx.left).toFixed(1) + "px";
+        bx.el.style.top = (2 + lane * lh) + "px";
+      });
+      plot.style.height = (ends.length * lh + 4) + "px";
+    });
+  }
+
+  function apply() {
+    if (!chart) return;
+    var shown = {};
+    Array.prototype.forEach.call(chart.querySelectorAll(".band"), function (band) {
+      var k = band.getAttribute("data-b"), rungOK = state.rung === "all" || state.rung === k;
+      var plot = band.querySelector(".plot"), tray = band.querySelector(".tray"), nm = 0, nc = 0;
+      Array.prototype.forEach.call(band.querySelectorAll("[data-i]"), function (el) {
+        var i = +el.getAttribute("data-i"), it = ITEMS[i];
+        var ok = rungOK && (state.field === "all" || it.f.indexOf(state.field) !== -1);
+        el.hidden = !ok;
+        if (ok) { shown[i] = 1; if (el.classList.contains("it")) nm++; else nc++; }
+      });
+      plot.hidden = nm === 0; tray.hidden = nc === 0; band.hidden = nm + nc === 0;
+    });
+    var n = 0;
+    Array.prototype.forEach.call(tbody.children, function (tr) {
+      var on = !!shown[+tr.getAttribute("data-i")]; tr.hidden = !on; if (on) n++;
+    });
+    cnt.textContent = n + " of " + ITEMS.length + " entries shown" + (n === 0 ? ". No entry matches both filters." : ".");
+    if (sel > -1 && !shown[sel]) select(-1);
+    layout();
+  }
+
+  function detailHTML(it) {
+    var links = [];
+    if (it.k === "p") {
+      var fd = FIELD[it.f[0]], a = it.a || fd[2];
+      links.push('<a href="' + fd[1] + "#" + a + '">Read more on ' + PAGE[fd[1]] + ' <span aria-hidden="true">→</span></a>');
+    } else {
+      if (it.rep.indexOf("4A") > -1) links.push('<a href="' + CRIT + '#ladder">The 4A biology table <span aria-hidden="true">→</span></a>');
+      if (it.rep.indexOf("4B") > -1) links.push('<a href="' + TURB + '#ladder">The 4B biology table <span aria-hidden="true">→</span></a>');
+    }
+    if (it.x) links.push('<a href="' + it.x[0] + '">' + it.x[1] + ' <span aria-hidden="true">→</span></a>');
+    var rows = '<div><dt>Rung, as the report gives it</dt><dd>' + rungHTML(it) + '</dd></div>' +
+      '<div><dt>Range in decades</dt><dd>' + it.rt + (it.w ? ". " + it.w : "") + '</dd></div>';
+    if (it.k === "p") rows += '<div style="grid-column:1/-1"><dt>Evidence, from the ladder and master tables</dt><dd>' + it.d + '</dd></div>';
+    else rows += '<div><dt>Value and window</dt><dd>' + it.v + '</dd></div><div><dt>What it has</dt><dd>' + it.has + '</dd></div>' +
+      '<div><dt>What it lacks against physics</dt><dd>' + it.lacks + '</dd></div><div><dt>Nearest physics analogue</dt><dd>' + it.an + '</dd></div>';
+    return '<div class="dh"><span class="dn">' + it.n + '</span><span class="chip">' + kindText(it) + '</span><span class="rep">' + it.rep + '</span>' +
+      '<button type="button" class="dx" id="lad-close">Close</button></div><dl>' + rows + '</dl><div class="gos">' + links.join("") + '</div>';
+  }
+
+  function select(i) {
+    sel = i;
+    Array.prototype.forEach.call(chart.querySelectorAll("[data-i]"), function (el) {
+      var on = +el.getAttribute("data-i") === i;
+      el.classList.toggle("on", on); el.setAttribute("aria-pressed", String(on));
+    });
+    if (i < 0) { det.className = "lad-det empty"; det.textContent = "Select a mark or a name for its rung, range, evidence and source report."; return; }
+    det.className = "lad-det"; det.innerHTML = detailHTML(ITEMS[i]);
+  }
+
+  if (chart) {
+    chart.addEventListener("click", function (e) {
+      var el = e.target.closest("[data-i]"); if (!el) return;
+      var i = +el.getAttribute("data-i"); select(i === sel ? -1 : i);
+    });
+    det.addEventListener("click", function (e) { if (e.target.closest("#lad-close")) select(-1); });
+    [["seg-rung", "rung"], ["seg-field", "field"]].forEach(function (pair) {
+      var seg = document.getElementById(pair[0]); if (!seg) return;
+      seg.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        state[pair[1]] = b.getAttribute("data-value"); apply();
+      });
+    });
+    apply();
+    var raf = 0;
+    function relayout() { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); }
+    if (window.ResizeObserver) new ResizeObserver(relayout).observe(chart); else window.addEventListener("resize", relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  }
+
+  /* ---------------- Across the site ---------------- */
+  var ACROSS = [
+    ["foundations", 'The ladder\'s rungs map onto the Foundations <a href="foundations-mechanisms.html#ladder">criticality evidence ladder</a>: A and B correspond to its rungs 5–7, and C to rungs 2–4. The chaos subpage\'s master checklist absorbs the Foundations <a href="foundations-fitting.html#checklists">reporting checklists</a>.'],
+    ["life", 'Part 4A ranks the strongest biology findings against their physics analogues. The <a href="life.html#ladder">Life section shows that table</a>: the denatured-protein exponent reaches the lower edge of rung B, and tissue fractal dimensions fall below the ladder.'],
+    ["brain", 'Neuronal avalanches are compared with Barkhausen noise and placed at rung C, below it. The debate is on <a href="brain-dynamics.html#avalanches">Brain dynamics and criticality</a>.'],
+    ["fractals", 'Colloidal aggregates show what a trustworthy fractal dimension looks like: values independent of chemistry to ±0.05–0.1, a known kinetic regime, and windows of one to two decades. See <a href="fractals-statistical.html#physics">Statistical fractals</a>.'],
+    ["ecology", "Low-dimensional chaos is found in field populations more often than in physiology: more than 30% of 172 population series show evidence of it. Univariate early-warning indicators score at or below chance on real lake data."],
+    ["earth", "Acoustic emission from compressed Vycor is the laboratory benchmark for earthquake-like statistics, over about seven decades of energy. The two-week weather limit and the atmosphere's mesoscale −5/3 spectrum are treated on this section's subpages."]
+  ];
+  (function () {
+    var host = document.getElementById("across-grid"); if (!host || !window.PL_SITE) return;
+    var byId = {}; window.PL_SITE.sections.forEach(function (s) { byId[s.id] = s; });
+    host.innerHTML = ACROSS.map(function (a) {
+      var s = byId[a[0]]; if (!s) return "";
+      var head = s.status === "live" && s.href ? '<a class="t" href="' + s.href + '">' + s.title + '</a>' : '<span class="t">' + s.title + '<span class="state state--soon">In preparation</span></span>';
+      return '<div class="xsec">' + head + '<p>' + a[1] + '</p></div>';
+    }).join("");
+  })();
+
+  /* ---------------- Facts ----------------
+     [part, text, rung letter or null, status as the report gives it, source label, url, extra marker] */
+  var FACTS = [
+    ["crit", "The most precise critical-exponent measurement ever made flew in orbit. Helium's λ transition gives α = −0.0127 ± 0.0003 over about seven decades, and it still sits about 8σ from the Monte Carlo and conformal-bootstrap value (the bootstrap authors' figure, the gap over the experimental error alone; about 6σ with both error bars combined " + MK.der + ").", "A", "Gold standard, 8σ tension", "Lipa et al. 2003", "https://ar5iv.labs.arxiv.org/html/cond-mat/0310163", "arx"],
+    ["crit", "Barkhausen noise is the one crackling system that meets every criterion: three exponents that satisfy the scaling relation, a shape collapse, and cutoffs that scale with a tuned demagnetizing factor. Its dipolar class gives τ = 1.50 ± 0.05 against 3/2.", "B", "Gold standard (crackling)", "Durin & Zapperi 2000", "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.84.4705"],
+    ["crit", "Jamming's weak-force exponent was predicted with no free parameters: 0.42311, exact in infinite dimension. Photoelastic disks give 0.44(2) over 1.1 decades, which the report ranks above many seven-decade fits.", "B", "Strong (parameter-free), narrow", "Wang et al. 2022", "https://www.pnas.org/doi/10.1073/pnas.2204879119"],
+    ["crit", "A 2026 paper proves an identity among jamming exponents that the 2014 solution had only observed numerically. The proof was developed with an LLM assistant and then revised by the authors, and the conversation record is deposited publicly.", null, "A proof for the mean-field theory; nothing new on finite dimensions or experiment", "Parisi & Zamponi 2026", "https://iopscience.iop.org/article/10.1088/1742-5468/ae7bd7"],
+    ["crit", "Compressed Vycor, a porous silica, gives an energy power law over about seven decades from about 28,000 events. It stays at rung C because seven decades of one exponent do not identify a class.", "C", "Strong for statistics; class open", "Baró et al. 2013", "https://link.aps.org/accepted/10.1103/PhysRevLett.110.088702"],
+    ["crit", "The celebrated 3.4 viscosity exponent of polymer melts is pre-asymptotic. Theory gives 3, and the measured 3.4 ± 0.2 " + MK.unv + " is an effective value that persisted through decades of research.", "D", "Effective, explained", "Lodge 1999", "https://doi.org/10.1103/PhysRevLett.83.3218"],
+    ["turb", "The most famous power law in physics, the −5/3 turbulence spectrum, is robust but not exact. Its intermittency correction is about 0.03–0.05 in the exponent " + MK.der + ", smaller than one to two decades of fit can resolve.", "D", "Robust, not exact", "Iyer, Sreenivasan & Yeung 2020", "https://arxiv.org/abs/2002.11900", "arx"],
+    ["turb", "On a mercury surface the capillary-wave spectrum has a slope of about −2.8 against a predicted −17/6, whatever the forcing. In the same tank the gravity-wave slope runs from −3.2 to −4.3 as the forcing changes.", "B", "Capillary: B. Gravity waves: E", "Falcon, Laroche & Fauve 2007", "https://arxiv.org/html/cond-mat/0610297v2", "arx"],
+    ["turb", "Eleven decades do not settle an exponent. Convection in cryogenic helium gives 0.309 over Rayleigh numbers from 10⁶ to 10¹⁷ " + MK.unv + "; simulations over seven decades give 0.331 ± 0.002. Across eleven decades the difference compounds to a factor of about 1.75 in heat transport " + MK.der + ".", "C", "Contested", "Iyer, Scheel, Schumacher & Sreenivasan 2020", "https://www.osti.gov/pages/biblio/1606457-classical-scaling-convection-holds-up-ra"],
+    ["turb", "Fluid particles in a laboratory water flow reached accelerations of 1,500 g, with single events near 30 standard deviations.", null, "Robust, intermittent", "La Porta et al. 2001", "https://arxiv.org/html/physics/0011017v1", "arx"],
+    ["turb", "A 46-qubit processor measured spin transport along a Heisenberg chain. The first two moments were superdiffusive, as the KPZ class predicts, and the third and fourth moments ruled that class out.", "X", "Violated as a KPZ class; z robust", "Rosenberg et al. 2024", "https://arxiv.org/abs/2306.09333", "arx"],
+    ["turb", "The longest 1/f record without a low-frequency cutoff dates from 1974: three months of device voltage fluctuations, about 6.3 decades down to 10⁻⁶·³ Hz, with a spectrum of 1/f¹·²³ and no flattening.", null, "Robust (descriptive)", "Milotti 2002", "https://arxiv.org/pdf/physics/0204033", "arx"],
+    ["turb", "The sandpile model was announced in 1987 as an explanation of 1/f noise. Computed carefully it gives 1/f², and real sandpiles gave a white plateau followed by a 1/f² tail.", "X", "Violated", "Milotti 2002", "https://arxiv.org/pdf/physics/0204033", "arx"],
+    ["turb", "The T-cell “Lévy walk” came from 217 missing time frames and a duplicated track ID, which produced a spurious 80.4 µm jump in a single frame. After cleaning, the data fit correlated random walks.", "X", "Violated (overturned)", "Patel, Lin, Majumder & Ganusov 2023", "https://f1000research.com/articles/12-87/v2"],
+    ["turb", "Tokamak confinement laws are multi-machine power-law regressions, structurally identical to multiple-regression allometry. A 2026 Bayesian reanalysis found uncertainties above 200% for some exponents.", "R", "Empirical fit", "Butt, Verdoolaege, Kaye & Kolemen 2026", "https://arxiv.org/html/2604.22728", "pre"],
+    ["chaos", "Feigenbaum's constant δ = 4.669201609… is proven for maps with a quadratic maximum. The best experimental value is 4.4 ± 0.1 in mercury convection, and the experiments of 1980–82 measured δ from three to five resolvable period doublings.", null, "Agreement within finite-cascade corrections, not a precision test", "Davies, compiled table", "https://maths-people.anu.edu.au/~briand/NL2754_Davies_art.pdf"],
+    ["chaos", "A pipeline of surrogate tests, denoising and a chaos test classified heart-rate recordings from healthy, heart-failure and atrial-fibrillation subjects as predominantly stochastic, not chaotic.", null, "Predominantly stochastic", "Toker et al. 2020", "https://www.nature.com/articles/s42003-019-0715-9"],
+    ["chaos", "The two-week weather limit is contested, not overturned. GraphCast hindcasts with optimized initial conditions kept significant skill to about 33 days, under a non-traditional definition of predictability.", null, "Contested, not refuted", "Vonich & Hakim 2026", "https://arxiv.org/html/2504.20238", "arx"],
+    ["chaos", "Among 172 field population series, more than 30% showed evidence of chaos, against under 10% with one-dimensional models. Among the chaotic series, Lyapunov exponents scaled as the −1/6 power of body mass.", null, "To be graded as a scaling claim before it is treated as a law", "Rogers, Johnson & Munch 2022", "https://www.nature.com/articles/s41559-022-01787-y"],
+    ["chaos", "In 2,500 integrations of the solar system, planetary collisions or collisions with the Sun occurred within 5 billion years in about 1% of cases.", null, "Numerical integrations", "Laskar & Gastineau 2009", "https://perso.imcce.fr/jacques-laskar/obs-press-colli/colli.en.shtml"]
+  ];
+  var PART = { crit: "Critical phenomena", turb: "Turbulence, noise, growth", chaos: "Chaos" };
+  (function () {
+    var host = document.getElementById("fact-list"); if (!host) return;
+    host.innerHTML = FACTS.map(function (f) {
+      var badge = f[2] ? '<span class="grade" data-g="' + f[2] + '">' + f[2] + '</span>' : "";
+      var flag = f[6] ? " " + MK[f[6]] : "";
+      return '<article class="fact" data-part="' + f[0] + '"><p>' + f[1] + '</p><div class="meta"><span class="chip">' + PART[f[0]] + '</span>' + badge + '<span>' + f[3] + '</span><span>· <a href="' + f[5] + '">' + f[4].replace(/&/g, "&amp;") + '</a>' + flag + '</span></div></article>';
+    }).join("");
+  })();
+
+  /* ---------------- Open gaps ---------------- */
+  var GAPS = [
+    ["turb", "A second spectrum for heart-rate or EEG 1/f", "No second-spectrum or octave-variance analysis of heart-rate or EEG 1/f was found in this series of reports. These are the tests that settled device noise.", TURB + "#noise"],
+    ["turb", "A height distribution for a biological KPZ front", "No biological KPZ claim reports a Tracy–Widom-type distribution or a measured two-point covariance.", TURB + "#growth"],
+    ["turb", "A harmonic-measure spectrum for a bacterial colony", "No bacterial colony study reports a harmonic-measure multifractal spectrum. The ladder lists it among the evidence the colony result lacks.", TURB + "#growth"],
+    ["turb", "A Bayesian extrapolation test for an allometric law", "No allometric analysis was found that applies the Bayesian extrapolation and parsimony criteria now used for tokamak scalings.", TURB + "#beyond"],
+    ["crit", "Jamming exponents in three dimensions and in tissue", "The reports list a 3D experimental measurement of the weak-force exponent, and any tissue study reporting jamming exponents, as open gaps that bear directly on biological “jamming”.", CRIT + "#jamming"],
+    ["crit", "The helium exponent tension", "No new space experiment and no published resolution of the 8σ gap was found by September 2026, a statement the report says rests on limited searching.", CRIT + "#thermal"],
+    ["chaos", "Formal model selection for “fractal” physiology", "No physiological paper with formal Bayesian selection between long-memory and short-memory models was found. The report calls applying it to public heart-rate and gait data a possible thesis contribution.", CHAOS + "#hurst"],
+    ["chaos", "A causal-inference benchmark on 1/f signals", "No benchmark of causal methods on long-memory, 1/f or multifractal signals was found, although heart rate, gait and EEG are exactly this class.", CHAOS + "#causality"],
+    ["chaos", "A test of the section rule on real specimens", "No empirical validation of the D + 1 section rule or of projection loss on biological specimens was found. Serial sections against micro-CT of the same specimen would supply it.", CHAOS + "#theorems"]
+  ];
+  (function () {
+    var host = document.getElementById("gap-list"); if (!host) return;
+    host.innerHTML = GAPS.map(function (g) {
+      return '<li><h3>' + g[1] + '</h3><p>' + g[2] + '</p><div class="meta"><span class="chip">' + PART[g[0]] + '</span><a href="' + g[3] + '">Where it comes from</a></div></li>';
+    }).join("");
+  })();
+})();
+</script>
+</body>
+</html>

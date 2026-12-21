@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report: Power laws, fractals and chaos · Scale</title>
+<meta name="description" content="Power laws signal marginal stability, not mere nonlinearity">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .report { padding-block: var(--s-7) var(--s-8); }
+  .report .lead-note { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); border-left: 3px solid var(--rule);
+    padding: var(--s-3) var(--s-4); margin-block: var(--s-4) var(--s-6); max-width: 75ch; }
+  .report h1 { font-size: clamp(2rem, 4.4vw, 3rem); max-width: 26ch; }
+  .report h2 { margin-top: var(--s-7); } .report h3 { margin-top: var(--s-5); }
+  .report p, .report li { max-width: 78ch; overflow-wrap: break-word; }
+  .report h1, .report h2, .report h3 { overflow-wrap: break-word; }
+  .report .scroll { overflow-x: auto; margin-block: var(--s-4); }
+  .report table { border-collapse: collapse; font-family: var(--f-ui); font-size: 0.82rem; min-width: 100%; }
+  .report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+  .report th { position: sticky; top: 0; background: var(--paper); }
+  .report a { overflow-wrap: anywhere; }
+  .report .toc { font-family: var(--f-ui); font-size: var(--t-sm); margin-block: var(--s-4); padding-left: 1.6em; }
+  .report .toc a { color: var(--ink-2); }
+  .report code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header" data-section="foundations" data-page="Research report"></header>
+<main class="wrap report">
+<p class="eyebrow">Research report</p>
+<h1 id="power-laws-signal-marginal-stability-not-mere-nonlinearity">Power laws signal marginal stability, not mere nonlinearity</h1><p class="lead-note">The research report behind the site's pages, written by Claude, an AI model, from the sources it cites; its reference list is at the end. AI can get things wrong: check the original source before relying on a claim. Corrections are dated in the report's own corrections table.</p><nav aria-label="Contents"><ol class="toc"><li><a href="#a-power-law-is-one-functional-form-wearing-four-different-hats">A power law is one functional form wearing four different hats</a></li><li><a href="#rigorous-tests-demote-most-celebrated-power-laws-to-plausible-tails">Rigorous tests demote most celebrated power laws to "plausible tails"</a></li><li><a href="#four-evidential-tiers-sort-the-empirical-catalog">Four evidential tiers sort the empirical catalog</a></li><li><a href="#a-short-list-of-mathematical-routes-generates-nearly-every-power-law">A short list of mathematical routes generates nearly every power law</a></li><li><a href="#fractals-are-power-laws-in-geometry-with-the-same-finite-windows">Fractals are power laws in geometry, with the same finite windows</a></li><li><a href="#chaos-is-exponential-and-meets-scaling-only-at-its-borders">Chaos is exponential, and meets scaling only at its borders</a></li><li><a href="#verdict-on-the-hunch-right-about-nonlinearity-wrong-about-sufficiency">Verdict on the hunch: right about nonlinearity, wrong about sufficiency</a></li><li><a href="#where-the-follow-up-deep-dives-should-dig">Where the follow-up deep-dives should dig</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#corrections-dated">Corrections (dated)</a></li></ol></nav>
+<p>A power law is the one functional form with no built-in scale. It is real and important in nature, but it is much rarer, more finite and less diagnostic than its reputation. When published "power laws" are re-tested with maximum-likelihood fitting and compared against alternatives, the textbook cases split into four groups. Only a small core rests on both theory and multi-decade measurement: critical exponents, turbulence spectra, crackling noise and the cosmic-ray spectrum. Geophysical and astrophysical event sizes are robust but truncated. Social tails cannot be told apart from log-normals. Many network and biological claims fail outright or are contested. Fractals are the same scale invariance written in geometry. They inherit the same problems: natural scaling windows are usually only 1–2 decades, and a log–log straight line proves little. Chaos is a different animal. Its hallmark is <em>exponential</em> error growth at a characteristic rate, and it meets power laws only at its borders: the period-doubling accumulation point, intermittency thresholds, and the fractal geometry of strange attractors. Your hunch that scaling laws reflect "nonlinear causal mechanisms" is right in spirit and imprecise in letter. Nonlinearity gives disproportionate effects, but most nonlinear systems still have characteristic scales. A power law needs something more specific: the removal of every characteristic scale over a window. This usually happens through feedback held at marginal stability (branching ratio 1, a linear attachment kernel, T = T_c, a tangent bifurcation), constant-flux cascades across scales, or multiplicative growth repelled from zero. It can also happen through purely kinematic routes (exponential transformations, mixtures, sampling) that involve no feedback at all. The corrected version of the hypothesis, developed below, is the one to defend in front of a committee.</p>
+<p><em>How to read the numbers.</em> The underlying research notes marked each value by how it was checked. Values in this report without a mark were checked against the cited source during the research. A dagger (†) marks a standard value that was cited from the primary literature but not re-read during the research; spot-check it before quoting. "(unverified)" marks a figure the notes recalled from memory or could not pin down. Exponents follow the probability-density convention p(x) ∝ x^−α unless stated otherwise. The complementary cumulative (CCDF) exponent is α−1, and a Zipf rank exponent of about 1 corresponds to α ≈ 2. Many published "disagreements" about exponents are really mismatches between these conventions.</p>
+<h2 id="a-power-law-is-one-functional-form-wearing-four-different-hats">A power law is one functional form wearing four different hats</h2>
+<p>"Power law" names at least four distinct mathematical objects. Their only common feature is a straight line on log–log axes:</p>
+<ol>
+<li><strong>A probability distribution</strong> with a power-law tail, p(x) ∝ x^−α for x ≥ x_min (<a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005</a>).</li>
+<li><strong>A deterministic scaling relation</strong> between two measured variables, y ≈ c·x^β, as in allometry (<a href="https://onlinelibrary.wiley.com/doi/10.1017/S1464793106007007">Warton et al. 2006</a>).</li>
+<li><strong>A power-law spectrum</strong>, S(f) ∝ f^−β (1/f-type noise).</li>
+<li><strong>A power-law decay of correlations or response functions</strong>, C(τ) ∝ τ^−γ.</li>
+</ol>
+<p>The four need different estimators and different null models. Evidence for one says nothing about another. A power-law distribution of object sizes does not imply power-law spatial correlations, and a mass–metabolism scaling relation says nothing about how body masses are distributed. Fractal dimensions sit across hats 2 and 4. A box count N(ε) ∝ ε^−D is a scaling relation, and mass–radius or correlation-integral scaling is a power-law correlation. So a claim of "fractal structure" must meet the evidentiary standards of both. The spectral and correlation versions are tied together by the Wiener–Khinchin theorem. For fractional Gaussian noise with Hurst exponent H, the spectral exponent is β = 2H−1. For its integral, fractional Brownian motion, it is β = 2H+1, and the graph has dimension D = 2−H (<a href="https://doi.org/10.1137/1010093">Mandelbrot &amp; Van Ness 1968</a>†). The four-way classification is a synthesis. No single source in the notes sets it out side by side.</p>
+<p>The deep reason power laws matter is a uniqueness theorem. Scale invariance means f(λx) = g(λ)·f(x) for every λ &gt; 0: rescaling the argument only rescales the function. The only continuous nontrivial solutions are power laws, f(x) = C·x^k (<a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005</a>). <strong>So "no characteristic scale" and "power law" are the same statement.</strong> This is why any mechanism that removes all characteristic scales must output a power law. Real data are at best <em>asymptotically</em> scale-free. The rigorous generalization is <strong>regular variation</strong>: P(X &gt; x) = x^−(α−1)·ℓ(x), where ℓ varies slowly. This allows arbitrary deviations at finite x while the tail exponent stays identifiable. Voitalov and colleagues argue it should be the working definition of "power-law distribution" (<a href="https://arxiv.org/abs/1811.02071">Voitalov et al. 2019</a>). For finite-range biological scaling, Barenblatt's notion of <em>intermediate asymptotics</em> is the right frame. A power law describes behavior between an inner cutoff (molecule, cell) and an outer cutoff (organism, system). It is not a law at all scales (<a href="https://doi.org/10.1017/CBO9781107050242">Barenblatt 1996</a>†).</p>
+<p>Heavy tails have practical consequences that make the exponent matter more than whether the fit is "exact". For p(x) ∝ x^−α, the m-th moment exists only when m &lt; α−1. <strong>The mean diverges for α ≤ 2 and the variance for α ≤ 3.</strong> The largest of n observations grows roughly as n^{1/(α−1)}, so sample means never settle (<a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005</a>). Sums of such variables escape the Gaussian central limit theorem. Under the generalized CLT they converge to Lévy-stable laws, which themselves have power-law tails (<a href="https://doi.org/10.1016/S0370-1573(00)00070-3">Metzler &amp; Klafter 2000</a>†). Stumpf and Porter draw the sobering corollary: because power laws "emerge naturally" when heavy-tailed variables are summed, finding one is "less remarkable" than it looks. They advise asking first whether a distribution is heavy-tailed at all, before trying to confirm a power-law fit (<a href="https://people.maths.ox.ac.uk/porterm/papers/critical.pdf">Stumpf &amp; Porter 2012</a>). Taleb's treatment of "preasymptotics" makes the same point for applied statistics: under fat tails, sample variances, correlations and R² become unreliable (<a href="https://arxiv.org/abs/2001.10488">Taleb 2020</a>; arXiv ID flagged as unverified in the notes).</p>
+<h2 id="rigorous-tests-demote-most-celebrated-power-laws-to-plausible-tails">Rigorous tests demote most celebrated power laws to "plausible tails"</h2>
+<p>The modern standard is the recipe of Clauset, Shalizi and Newman (<a href="https://arxiv.org/abs/0706.1062">CSN 2009</a>):</p>
+<ol>
+<li>Estimate α by maximum likelihood. For continuous data, α̂ = 1 + n[Σ ln(x_i/x_min)]^−1, with standard error (α̂−1)/√n.</li>
+<li>Choose x_min by minimizing the Kolmogorov–Smirnov distance between the data above x_min and the fitted model.</li>
+<li>Test plausibility with a semi-parametric bootstrap. About 2,500 synthetic datasets give two-decimal accuracy, and <strong>the power law is rejected if p ≤ 0.1</strong>.</li>
+<li>Compare against alternatives (log-normal, exponential, stretched exponential, power law with cutoff) using Vuong's likelihood-ratio test.</li>
+</ol>
+<p>CSN give three reasons why least squares on log–log histograms fails. Its errors are not Gaussian. It gives high R² for data that are not power laws. And the fitted line generally violates normalization (<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>). A large p-value does not prove a power law; it only fails to rule one out. Open implementations exist in Python (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085777">Alstott et al. 2014</a>) and R (<a href="https://www.jstatsoft.org/article/view/v064i02">Gillespie 2015</a>). The Python <code>powerlaw</code> package deliberately favors relative likelihood comparisons over the bootstrap goodness-of-fit test.</p>
+<p>Applied to 24 classic heavy-tailed datasets, the recipe was humbling. <strong>The pure power law was ruled out for 7:</strong> HTTP transfer sizes, earthquakes, web links, forest fires, Forbes-400 wealth, web hits and metabolic-network degree. The other 17 were merely "consistent". Only word frequencies in <em>Moby Dick</em> earned "good" support (α̂ = 1.95, p = 0.49). "For almost a dozen data sets" a power law with exponential cutoff was clearly favored (<a href="https://wiki.santafe.edu/images/6/66/CSN_07_PowerlawDistributionsInEmpiricalData_arxiv.pdf">CSN 2009</a>). One of the two sets of notes reconstructed the per-dataset labels with less confidence than the other, so check the "only one good" claim against CSN's Table 6 before quoting it. The most important sentence in the paper concerns the log-normal. It "is not ruled out for any of our data sets, save the HTTP connections. In every case it is a plausible alternative" (<a href="https://wiki.santafe.edu/images/6/66/CSN_07_PowerlawDistributionsInEmpiricalData_arxiv.pdf">CSN 2009</a>). The reason is structural. A log-normal's log-density is a parabola in ln x, and with large σ it is nearly straight over any realistic window. CSN conclude that no test is likely to separate the two "unless we have an extremely large data set" (<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>). Small changes to a generative model flip one into the other. Multiplicative growth gives a log-normal, and the same growth with a reflecting floor or random stopping gives a power law (<a href="https://projecteuclid.org/journals/internet-mathematics/volume-1/issue-2/A-Brief-History-of-Generative-Models-for-Power-Law-and/im/1089229510.full">Mitzenmacher 2004</a>).</p>
+<p>Network science became the main battleground. Broido and Clauset applied the machinery to 928 network datasets. They found that <strong>only about 4% showed the strongest evidence of scale-free degree distributions</strong>, that social networks are "at best weakly scale free", and that a handful of technological and biological networks qualify as strongly scale-free (<a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019</a>). The log-normal fit as well or better in most comparisons. The notes record inconsistent tier percentages across the arXiv abstract, the published version and Holme's commentary (e.g., "52% weakest evidence" versus other splits), so treat any number beyond the 4% as unverified. The rebuttals are substantive. Voitalov et al. use the regularly-varying definition and consistent extreme-value estimators, and conclude that scale-free networks are "substantially more prevalent than previously believed". They argue that the strict test demands "power laws of pristine purity" (<a href="https://arxiv.org/abs/1811.02071">Voitalov et al. 2019</a>). Artico et al. build a modified KS test that handles dependence and tail sensitivity, and find about 64% of networks power-law (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/">Artico et al. 2020</a>). Barabási's reply was a blog post, not peer-reviewed. It argues that theory predicts power laws with cutoffs and corrections, and that the five-tier scheme is arbitrary (<a href="https://uploads-ssl.webflow.com/58bcae2c9d6c401e73a26fed/5aa01d3e24eebb000199a0a2_loveisallyouneed.pdf">Barabási 2018</a>). Holme reframes the dispute as "statistical" versus "emergent" scale-freeness, and gives both a legitimate role (<a href="https://www.nature.com/articles/s41467-019-09038-8">Holme 2019</a>). <strong>The honest verdict is that the answer depends on definitions:</strong> a pure power law above x_min, or a regularly varying tail; a plausibility test, or likelihood preference. A rigorous review should report the debate rather than pick a winner.</p>
+<p>Two further critiques apply directly to biology. The first concerns scaling relations. Ordinary least squares on log–log data estimates a prediction slope that is biased toward zero when x carries error. Major-axis and standardized-major-axis fits estimate the "law-like" line. Species are not independent data points either, so phylogenetic correction (independent contrasts, PGLS) is needed (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2006/warton2006a.pdf">Warton et al. 2006</a>). More fundamentally, mammalian basal metabolic rate against mass shows <strong>convex curvature on log–log axes</strong>. It is "not a pure power law", which explains why datasets weighted toward small species give exponents near 2/3 and those weighted toward large species give about 3/4 (<a href="https://www.nature.com/articles/nature08920">Kolokotrones et al. 2010</a>). Much of the long 2/3-versus-3/4 argument dissolves once you see there is no single exponent to estimate.</p>
+<p>The second critique concerns fractals. Avnir, Biham, Lidar and Malcai surveyed 96 experimental fractal claims in <em>Physical Review</em> journals from 1990 to 1996. <strong>The scaling ranges centered on about 1.3 decades, mostly between 0.5 and 2.0.</strong> The linear range usually ended on both sides at data limits or crossover bends, and "the ability to fit data to [a power law] does not imply fractality" (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998</a>). In ecology, Halley et al. show that random, non-fractal point patterns can look fractal over about two decades. They also show that box-counting estimates curve artifactually at both scale extremes, and that regression p-values on log–log points are invalid because the points are not independent. They recommend at least three decades, Monte Carlo confidence bounds and local-slope plots (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>).</p>
+<p>None of the "decades" rules is a formal statistical criterion. Stumpf and Porter's two decades on both axes and Halley's three are heuristics. The notes found no sourced power analysis showing how many decades are needed to tell a power law from a log-normal at a given n. That gap matters for anyone designing a dissertation study.</p>
+<p>The following minimum reporting standard for any claimed power law is a synthesis of these sources.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Claim type</th>
+<th>Estimator</th>
+<th>Must report</th>
+<th>Null / alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distribution (tail)</td>
+<td>MLE with KS-selected x_min; discrete vs continuous likelihood stated</td>
+<td>α̂ ± s.e., x_min, n_tail, decades above x_min, bootstrap p</td>
+<td>Log-normal, stretched exponential, power law with cutoff (likelihood ratios with p)</td>
+</tr>
+<tr>
+<td>Scaling relation y ∝ x^β</td>
+<td>SMA/MA or measurement-error-corrected fit; phylogenetic control for species</td>
+<td>Range of x in decades, CI from bootstrap, test for curvature (quadratic term or local slopes)</td>
+<td>Curved (quadratic-in-log) model; within- vs across-group fits</td>
+</tr>
+<tr>
+<td>Fractal dimension</td>
+<td>Box / mass / correlation dimension; D_q or f(α) for heterogeneous measures</td>
+<td>Scale window, local-slope plot showing a plateau, CI</td>
+<td>Randomized or non-fractal patterns with matched density and cutoffs</td>
+</tr>
+<tr>
+<td>Spectrum / correlations</td>
+<td>Spectral, wavelet, DFA, Hurst estimators</td>
+<td>Frequency range, crossovers</td>
+<td>Superposed Lorentzians, non-stationarity, short-memory models</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="four-evidential-tiers-sort-the-empirical-catalog">Four evidential tiers sort the empirical catalog</h2>
+<p>Sorting the major empirical claims by theory backing, measurement control and decades spanned gives a clear hierarchy. <strong>The number of decades strongly tracks evidential strength.</strong> Phenomena spanning four or more decades are almost all in the top two tiers. Those at two decades or fewer cluster among the contested. The tiers below are the notes' synthesis, not a published classification.</p>
+<h3 id="tier-1-theory-anchored-lab-verified-scaling">Tier 1: theory-anchored, lab-verified scaling</h3>
+<p>The most secure power laws in all of science are the critical exponents of continuous phase transitions. In 1945 Guggenheim showed that the coexistence curves of eight different fluids collapse onto one curve with an exponent near 1/3. That value matches the 3D Ising β, not the mean-field value of 1/2 (<a href="https://doi.org/10.1063/1.1724033">Guggenheim 1945</a>†). Modern values (3D Ising β ≈ 0.3265, ν ≈ 0.62997†) agree between theory and experiment to three or four significant figures (<a href="https://doi.org/10.1016/S0370-1573(02)00219-3">Pelissetto &amp; Vicari 2002</a>†). This is the one domain where "same exponent ⇒ same universality class" is rigorously underwritten by the renormalization group (RG).</p>
+<p>Kolmogorov's k^−5/3 turbulence spectrum follows from dimensional analysis of a constant energy flux, with small, measured intermittency corrections (<a href="https://doi.org/10.1098/rspa.1991.0075">Kolmogorov 1941</a>†; <a href="https://doi.org/10.1103/PhysRevLett.72.336">She &amp; Lévêque 1994</a>†). The same Kolmogorov spectrum appears in interstellar electron-density fluctuations, over about 2×10^6–10^13 m (≈7 decades) in the composite structure function; "10 or more decades" holds only when lower-resolution constraints are spliced in (corrected 1 Oct 2026 from the abstract; see <em>Statistical fractals in nature</em>) (<a href="https://doi.org/10.1086/175515">Armstrong et al. 1995</a>).</p>
+<p>The cosmic-ray all-particle spectrum is the textbook broken power law over <strong>about 10 decades in energy</strong>. Its index is about 2.7 below the "knee" at a few PeV, steepens to about 3 above it, and flattens again at the "ankle" at a few EeV before suppression near 50 EeV (<a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-cosmic-rays.pdf">PDG 2025</a>).</p>
+<p>Crackling noise in driven disordered systems belongs here too. Barkhausen noise shows two universality classes, τ ≈ 1.5 and τ ≈ 1.27†, and scaling relations are tested directly in the lab (<a href="https://doi.org/10.1038/35065675">Sethna, Dahmen &amp; Myers 2001</a>†; <a href="https://doi.org/10.1103/PhysRevLett.84.4705">Durin &amp; Zapperi 2000</a>†).</p>
+<h3 id="tier-2-robust-geophysical-and-astrophysical-event-laws-almost-always-truncated">Tier 2: robust geophysical and astrophysical event laws, almost always truncated</h3>
+<p>Gutenberg–Richter states that log₁₀N(≥M) = a − bM with b ≈ 1. Because energy is exponential in magnitude, this becomes a power law in seismic moment (<a href="https://doi.org/10.1785/BSSA0340040185">Gutenberg &amp; Richter 1944</a>†; <a href="https://doi.org/10.1029/JB082i020p02981">Kanamori 1977</a>†). CSN nonetheless rejected a pure power law for California earthquakes and preferred a cutoff. Kagan argues that the commonly measured moment exponent β ≈ 0.63 is inflated by biases, and that the true value, <strong>β ≈ 0.52–0.56, sits "near the universal constant value (1/2)"</strong> expected from critical branching (<a href="https://arxiv.org/abs/0908.1207">Kagan 2010</a>). Omori–Utsu aftershock decay, n(t) ∝ (c+t)^−p with p ≈ 1.1†, holds over roughly 4–6 decades in time† (<a href="https://doi.org/10.4294/jpe1952.43.1">Utsu et al. 1995</a>†).</p>
+<p>Solar flare energies give α̂ = 1.79 in CSN's analysis (p = 1.00, but with a cutoff preferred). Whether nanoflares extend the law is contested, because coronal heating would need α &gt; 2 (<a href="https://arxiv.org/abs/0706.1062">CSN 2009</a>; <a href="https://doi.org/10.1007/BF00149894">Hudson 1991</a>†).</p>
+<p>The stellar initial mass function has a Salpeter tail with α ≈ 2.35† over about 1.5–2 decades of mass, but its full shape is a log-normal body plus a power-law tail (<a href="https://doi.org/10.1086/145971">Salpeter 1955</a>†; <a href="https://doi.org/10.1146/annurev-astro-082708-101642">Bastian, Covey &amp; Meyer 2010</a>†).</p>
+<p>Lovejoy's cloud and rain area–perimeter relation gives D ≈ 1.35 over roughly six decades of area. That is among the widest natural fractal windows, although the exact area bounds were flagged as unverified (<a href="https://www.science.org/doi/10.1126/science.216.4542.185">Lovejoy 1982</a>). Rain event sizes, N ∝ M^−1.36†, span about three decades (<a href="https://doi.org/10.1103/PhysRevLett.88.018701">Peters et al. 2002</a>†).</p>
+<p>The galaxy two-point correlation function, ξ ∝ r^−1.8†, is an instructive near-miss. It holds over about two decades, shows an inflection explained by the halo model, and is "approximate, not fundamental" (<a href="https://doi.org/10.1086/386535">Zehavi et al. 2004</a>†).</p>
+<h3 id="tier-3-social-and-economic-tails-that-pass-only-in-the-tail">Tier 3: social and economic tails that pass only in the tail</h3>
+<p>Zipf's law for words is the best-supported social power law, spanning about 4–5 decades of rank†. Even here, systematic deviations exist (<a href="https://doi.org/10.3758/s13423-014-0585-6">Piantadosi 2014</a>†).</p>
+<p>City sizes pass CSN in the tail (α̂ = 2.37, p = 0.76). But using all US places, the full distribution is log-normal, as pure Gibrat growth predicts, and the Pareto regime is confined to the upper end (<a href="https://arxiv.org/abs/0706.1062">CSN 2009</a>; <a href="https://doi.org/10.1257/0002828043052303">Eeckhout 2004</a>†).</p>
+<p>Top-income Pareto coefficients change substantially over the twentieth century, so the exponent is not a constant of nature (<a href="https://doi.org/10.1257/jel.49.1.3">Atkinson, Piketty &amp; Saez 2011</a>†). Forbes-400 wealth fails CSN outright.</p>
+<p>War sizes (α̂ = 1.7), terrorism severity (α̂ = 2.4) and blackout sizes (α̂ = 2.3) are all "moderate" in CSN, over about 1.5–3 decades above x_min (<a href="https://wiki.santafe.edu/images/6/66/CSN_07_PowerlawDistributionsInEmpiricalData_arxiv.pdf">CSN 2009</a>). A heavy tail has consequences that are easy to miss. Clauset's analysis implies that the post-1945 "long peace" is not statistically unusual, and would need to last "at least another 100–140 years" to become significant (<a href="https://www.santafe.edu/news-center/news/paper-nothing-unusual-about-long-peace-wwii">SFI summary of Clauset 2018</a>).</p>
+<p>Citations fit α̂ ≈ 3.16 in CSN, but become a universal log-normal after field rescaling (<a href="https://doi.org/10.1073/pnas.0806977105">Radicchi, Fortunato &amp; Castellano 2008</a>†).</p>
+<h3 id="tier-4-contested-or-failed">Tier 4: contested or failed</h3>
+<p>This tier covers network degree distributions (above) and metabolic-network degree (p = 0.00 in CSN). It also includes urban "superlinear" scaling: with likelihood-based noise models, many exponents cannot be distinguished from β = 1, and exponents shift with how city boundaries are drawn (<a href="https://royalsocietypublishing.org/doi/10.1098/rsos.150649">Leitão et al. 2016</a>; <a href="https://royalsocietypublishing.org/doi/abs/10.1098/rsif.2014.0745">Arcaute et al. 2015</a>). Wildfire sizes are regionally variable, with log-normals competitive. Pandemic death tolls rest on 72 events with very uncertain historical figures; the estimated tail index ξ ≈ 1.62 implies an apparently infinite mean (<a href="https://arxiv.org/abs/2004.08658">Cirillo &amp; Taleb 2020</a>).</p>
+<h3 id="biology-at-overview-level">Biology at overview level</h3>
+<p>Biology deserves its own treatment, but its overall pattern is clear: <strong>strong descriptions, weak universality, and short windows.</strong></p>
+<p><strong>Metabolic scaling</strong> spans about 20 orders of magnitude of mass across eukaryotes. Yet Hatton et al. (22,761 measurements) find exponents "near 3/4 within some major groups" and 0.96 across all eukaryotes. Growth scales at 0.74 both within and across groups, which leads the authors to argue that "metabolism adjusts to growth rather than exerting fundamental control" (<a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019</a>). This is a Simpson's-paradox-like warning: many decades of aggregate scaling can hide different within-group exponents.</p>
+<p><strong>Taylor's law</strong> (variance ∝ mean^b) is empirically strong but mechanistically weak, because it arises from random sampling of skewed distributions alone (<a href="https://doi.org/10.1073/pnas.1503824112">Cohen &amp; Xu 2015</a>†).</p>
+<p><strong>The species–area power law</strong> is the best description in most island datasets, but z varies widely (<a href="https://doi.org/10.1111/j.1365-2699.2011.02652.x">Triantis et al. 2012</a>†). <strong>Species abundance distributions</strong> are generally not power laws (<a href="https://doi.org/10.1111/j.1461-0248.2007.01094.x">McGill et al. 2007</a>†).</p>
+<p><strong>Lévy-flight foraging</strong> lost its flagship result when the albatross data were re-analyzed (<a href="https://www.nature.com/articles/nature06199">Edwards et al. 2007</a>). <strong>Fossil-extinction 1/f statistics</strong> were shown to be an interpolation artifact (<a href="https://doi.org/10.1038/26457">Kirchner &amp; Weil 1998</a>†).</p>
+<p><strong>Neuronal avalanches</strong> show the mean-field exponents 3/2 (size) and 2 (duration) over about 1–3 decades, limited by electrode count. Non-critical stochastic models reproduce them (<a href="https://doi.org/10.1523/JNEUROSCI.23-35-11167.2003">Beggs &amp; Plenz 2003</a>†; <a href="https://doi.org/10.1103/PhysRevE.95.012413">Touboul &amp; Destexhe 2017</a>†).</p>
+<p><strong>Chromatin contact probability</strong> in Hi-C scales as s^−1.08 between about 0.5 and 7 Mb. That matches the fractal-globule prediction of s^−1 over only about 1.1 decades, and later loop-extrusion work complicates the interpretation (<a href="https://www.mit.edu/people/leonid/publications/Science2009.pdf">Lieberman-Aiden et al. 2009</a>; <a href="https://doi.org/10.1073/pnas.1518552112">Sanborn et al. 2015</a>†).</p>
+<h3 id="recurring-exponents-are-suggestive-not-diagnostic">Recurring exponents are suggestive, not diagnostic</h3>
+<p>Tail exponents cluster in three places:</p>
+<ul>
+<li><strong>Near 3/2</strong>: neuronal avalanches, mean-field Barkhausen noise, Kagan-corrected earthquake moments, and possibly rain and fires.</li>
+<li><strong>Near 2</strong>: Zipf-type rank-size laws for words, cities and firms.</li>
+<li><strong>Near 3</strong>: citations, protein-interaction degree, and the Barabási–Albert prediction.</li>
+</ul>
+<p>The most parsimonious reading of the 3/2 cluster is "cascade near a branching ratio of 1", a mean-field class. The 2 cluster is the signature of proportional growth with a floor (see the mechanisms section). Two cautions apply. First, the finance "inverse cubic law" is a CCDF exponent, which puts its density exponent near 4, so it does not belong to the citation cluster. Second, the notes found no meta-analysis testing whether this clustering is statistically non-random across disciplines.</p>
+<h2 id="a-short-list-of-mathematical-routes-generates-nearly-every-power-law">A short list of mathematical routes generates nearly every power law</h2>
+<p>Roughly a dozen named mechanisms have been proposed. Many are re-inventions: Yule's 1925 model reappears as Simon's, Price's and Barabási–Albert's (<a href="https://arxiv.org/pdf/physics/0601192">Simkin &amp; Roychowdhury 2011</a>). Stripped of their names, they reduce to about four mathematically distinct routes:</p>
+<ol>
+<li><strong>An exponential of an exponential.</strong> This family includes multiplicative growth with a boundary.</li>
+<li><strong>Random-walk first passage and absorption.</strong></li>
+<li><strong>Fixed points of coarse-graining</strong>: criticality, and cascades at constant flux.</li>
+<li><strong>Constrained optimization, or maximum entropy in logarithmic variables.</strong></li>
+</ol>
+<p>This reduction is the notes' own synthesis, but it follows directly from the derivations below.</p>
+<h3 id="route-1-exponentials-composed-with-exponentials">Route 1: exponentials composed with exponentials</h3>
+<p>Let X = e^{μT}, where the "age" T is exponentially distributed with rate ν. Then P(X &gt; x) = x^−ν/μ. <strong>The exponent is a ratio of rates, so it is tunable, not universal.</strong> Reed and Hughes argue that this explains power laws in gene-family sizes, genera, incomes and file sizes. Geometric Brownian motion observed at an exponential time gives a double-Pareto distribution (<a href="https://link.aps.org/doi/10.1103/PhysRevE.66.067103">Reed &amp; Hughes 2002</a>).</p>
+<p>Several classic results turn out to be special cases of this route:</p>
+<ul>
+<li><strong>Yule's genera.</strong> Species multiply within a genus at rate s and new genera appear at rate g, which gives α = 1 + g/s (<a href="https://doi.org/10.1098/rstb.1925.0002">Yule 1925</a>†).</li>
+<li><strong>Miller's "monkeys at typewriters".</strong> There are exponentially many words of each length, and each has exponentially small probability. The random texts this produces fail quantitative tests against real language (<a href="https://doi.org/10.1371/journal.pone.0009411">Ferrer-i-Cancho &amp; Elvevåg 2010</a>†).</li>
+<li><strong>Gutenberg–Richter in energy.</strong> Magnitudes are exponentially distributed and energy is exponential in magnitude.</li>
+<li><strong>1/f noise from activated relaxations.</strong> Relaxation times τ = τ₀e^{E/kT} with roughly uniform activation energies give p(τ) ∝ 1/τ (<a href="https://doi.org/10.1103/RevModPhys.53.497">Dutta &amp; Horn 1981</a>†).</li>
+</ul>
+<p>The simplest case needs no dynamics at all. If y has a nonzero density at 0, then x = 1/y has a tail ∝ x^−2 (<a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005</a>).</p>
+<h3 id="route-1-continued-multiplicative-growth-needs-a-boundary">Route 1, continued: multiplicative growth needs a boundary</h3>
+<p>Pure Gibrat growth, x_{t+1} = λ_t·x_t, gives a log-normal by the CLT applied in log space (<a href="https://projecteuclid.org/journals/internet-mathematics/volume-1/issue-2/A-Brief-History-of-Generative-Models-for-Power-Law-and/im/1089229510.full">Mitzenmacher 2004</a>; <a href="https://doi.org/10.1641/0006-3568(2001)051[0341:LNDATS]2.0.CO;2">Limpert, Stahel &amp; Abbt 2001</a>†). A power law appears only when the process is <em>repelled from zero</em>: a reflecting floor, an additive term, or resetting. In the Kesten process x_{t+1} = a_t·x_t + b_t with E[ln a] &lt; 0 but P(a &gt; 1) &gt; 0, the tail is P(X &gt; x) ∝ x^−μ, where μ solves <strong>E[a^μ] = 1</strong> (<a href="https://doi.org/10.1007/BF02392040">Kesten 1973</a>†; <a href="https://arxiv.org/abs/cond-mat/9609074">Sornette &amp; Cont 1997</a>). Levy and Solomon's phrase captures it: power laws are "logarithmic Boltzmann laws", because the stationary density is exponential in ln x (<a href="https://doi.org/10.1142/S0129183196000491">Levy &amp; Solomon 1996</a>†).</p>
+<p>Gabaix's explanation of Zipf's law for cities is the rare case where a tunable mechanism is pinned to one exponent. Normalized city sizes must have a stationary mean, which forces E[γ] = 1, and the root of E[γ^μ] = 1 is then exactly μ = 1 (<a href="https://pages.stern.nyu.edu/~xgabaix/papers/zipf.pdf">Gabaix 1999</a>). The critiques are empirical. The full city distribution is log-normal (<a href="https://doi.org/10.1257/0002828043052303">Eeckhout 2004</a>†). Firm growth violates Gibrat's law, with volatility falling as size^−0.15 (<a href="https://doi.org/10.1038/379804a0">Stanley et al. 1996</a>†).</p>
+<h3 id="route-1-continued-rich-get-richer-sits-on-a-knife-edge">Route 1, continued: rich-get-richer sits on a knife-edge</h3>
+<p>Simon's model adds a new class with probability a, and otherwise grows an existing class in proportion to its size. It gives α = 1 + 1/(1−a) (<a href="https://doi.org/10.1093/biomet/42.3-4.425">Simon 1955</a>†). Barabási–Albert growth with linear preferential attachment gives P(k) ∝ k^−3 (<a href="https://doi.org/10.1126/science.286.5439.509">Barabási &amp; Albert 1999</a>†).</p>
+<p>The crucial result for your hypothesis is Krapivsky, Redner and Leyvraz's. With an attachment kernel Π(k) ∝ k^β:</p>
+<ul>
+<li><strong>sublinear feedback (β &lt; 1)</strong> gives a stretched exponential;</li>
+<li><strong>superlinear feedback (β &gt; 1)</strong> gives winner-take-all condensation;</li>
+<li><strong>only exactly linear feedback gives a power law</strong> (<a href="https://doi.org/10.1103/PhysRevLett.85.4629">Krapivsky, Redner &amp; Leyvraz 2000</a>†).</li>
+</ul>
+<p>The right empirical test is to measure the kernel directly from time-stamped growth, not to fit the degree distribution (<a href="https://doi.org/10.1209/epl/i2003-00166-9">Jeong, Néda &amp; Barabási 2003</a>†).</p>
+<h3 id="route-2-random-walks-first-passage-and-critical-branching">Route 2: random walks, first passage and critical branching</h3>
+<p>An unbiased one-dimensional walk returns to its origin with first-passage density ∝ T^−3/2 (<a href="https://doi.org/10.1017/CBO9780511606014">Redner 2001</a>†). A Galton–Watson branching process with mean offspring exactly 1 and finite variance has total progeny ∝ s^−3/2 and duration density ∝ t^−2, whatever the offspring law (<a href="https://doi.org/10.1214/aoms/1177730031">Otter 1949</a>†). Below criticality an exponential cutoff appears, and above it the process explodes. The two 3/2 exponents are the same exponent: a standard bijection maps a branching tree onto a random-walk excursion (the notes sketch this derivation rather than source it). That shared core is why 3/2 recurs across neural avalanches, epidemic outbreaks near R₀ = 1, mean-field self-organized criticality (<a href="https://doi.org/10.1103/PhysRevLett.75.4071">Zapperi, Lauritsen &amp; Stanley 1995</a>†) and on–off intermittency in chaotic systems (<a href="https://doi.org/10.1103/PhysRevLett.70.279">Platt, Spiegel &amp; Tresser 1993</a>†).</p>
+<h3 id="route-3-criticality-and-the-renormalization-group">Route 3: criticality and the renormalization group</h3>
+<p>At a continuous phase transition the correlation length diverges as ξ ∝ |t|^−ν. <strong>A power law replaces the exponential e^{−r/ξ} because no scale is left</strong> (<a href="https://doi.org/10.1103/RevModPhys.71.S358">Stanley 1999</a>†). Wilson's RG explains <em>why</em> exponents are universal. Critical points are fixed points of coarse-graining. Only a few "relevant" directions, typically temperature and field, grow under the flow. <strong>All microscopic details are "irrelevant" and shrink</strong>, so exponents depend only on dimension, symmetry and interaction range (<a href="https://doi.org/10.1103/RevModPhys.55.583">Wilson 1983</a>†).</p>
+<p>At criticality the CLT itself fails. Global fluctuations are sums of strongly dependent terms, and they follow a universal non-Gaussian distribution that turbulence also shares (<a href="https://doi.org/10.1038/25160">Bramwell, Holdsworth &amp; Pinton 1998</a>†). Percolation gives the same logic with no Hamiltonian. At p_c, clusters are fractal and cluster sizes are power-law distributed (τ = 187/91 in 2D) (<a href="https://en.wikipedia.org/wiki/Percolation_critical_exponents">Percolation critical exponents</a>). The catch is that ordinary criticality must be <em>tuned</em>: T = T_c, p = p_c. Disorder-driven "crackling" systems show roughly two decades of power-law scaling even well away from the critical point, <strong>so a power law does not certify exact criticality</strong> (<a href="https://doi.org/10.1038/35065675">Sethna, Dahmen &amp; Myers 2001</a>†).</p>
+<h3 id="self-organized-criticality-and-its-hidden-tuning">Self-organized criticality, and its hidden tuning</h3>
+<p>Bak, Tang and Wiesenfeld proposed that slowly driven threshold systems self-organize to criticality without tuning. They offered this as the common origin of 1/f noise and fractals (<a href="https://doi.org/10.1103/PhysRevLett.59.381">BTW 1987</a>†). A quarter-century review concludes that SOC as practiced "has sometimes differed significantly from the definition originally given by its creators" (<a href="https://arxiv.org/abs/1504.04991">Watkins et al. 2016</a>). The specific problems are these:</p>
+<ul>
+<li><strong>The BTW sandpile's activity spectrum is 1/f², not 1/f</strong> (<a href="https://doi.org/10.1103/PhysRevB.40.7425">Jensen, Christensen &amp; Fogedby 1989</a>†).</li>
+<li><strong>Real sand</strong> produces quasi-periodic, system-spanning avalanches (<a href="https://doi.org/10.1103/PhysRevLett.62.40">Jaeger, Liu &amp; Nagel 1989</a>†).</li>
+<li><strong>Rice piles</strong> show SOC only for elongated grains. The authors conclude that SOC "is not as 'universal' and insensitive to the details of a system as was initially supposed" (<a href="https://www.nature.com/articles/379049a0">Frette et al. 1996</a>).</li>
+<li><strong>The most important critique</strong> shows that SOC sandpiles are ordinary absorbing-state phase transitions. The slow-drive, boundary-dissipation limit <em>is</em> the fine-tuning, achieved by a feedback loop from activity (the order parameter) back to density (the control parameter) (<a href="https://arxiv.org/abs/cond-mat/9910454">Dickman, Muñoz, Vespignani &amp; Zapperi 2000</a>).</li>
+<li><strong>Non-conservative earthquake models</strong> (Olami–Feder–Christensen) give non-universal exponents, and it has been debated for decades whether they are truly critical (<a href="https://doi.org/10.1088/1742-5468/2009/09/P09009">Bonachela &amp; Muñoz 2009</a>†).</li>
+</ul>
+<h3 id="route-4-optimization-maximum-entropy-and-design">Route 4: optimization, maximum entropy and design</h3>
+<p>Highly Optimized Tolerance (HOT) derives power laws from designs that allocate limited resources against <em>common</em> perturbations. The result is structured, non-fractal configurations that are "robust yet fragile", with exponents set by constraint geometry (<a href="https://link.aps.org/doi/10.1103/PhysRevE.60.1412">Carlson &amp; Doyle 1999</a>). HOT's power laws disappear under risk-averse cost functions (<a href="https://doi.org/10.1103/PhysRevLett.89.028301">Newman, Girvan &amp; Farmer 2002</a>†).</p>
+<p>Maximizing entropy subject to a fixed ⟨ln x⟩ gives a power law, just as a fixed ⟨x⟩ gives an exponential and a fixed ⟨x²⟩ a Gaussian (<a href="https://doi.org/10.1088/1367-2630/15/4/043021">Visser 2013</a>†). MaxEnt is descriptive, not causal, unless something explains why ⟨ln x⟩ is the constrained quantity. Multiplicative dynamics supplies that reason.</p>
+<p>Dimensional analysis is a geometric cousin of this route. When only a few dimensional parameters matter, Buckingham's π theorem forces a monomial law. Barenblatt distinguishes <strong>complete similarity</strong>, where dimensions fix the exponent (surface/volume 2/3, K41's −5/3), from <strong>incomplete similarity</strong>, where anomalous exponents appear that only a full solution or RG can find (<a href="https://doi.org/10.1017/CBO9781107050242">Barenblatt 1996</a>†). This is the clean conceptual bridge between "geometric" and "critical" explanations.</p>
+<h3 id="newer-and-hybrid-routes">Newer and hybrid routes</h3>
+<p><strong>Superstatistics</strong> is an exponential whose rate is itself gamma-distributed. It integrates to a Pareto tail whose exponent is a heterogeneity parameter (<a href="https://doi.org/10.1016/S0378-4371(03)00019-0">Beck &amp; Cohen 2003</a>†).</p>
+<p><strong>Sample-space-reducing processes</strong> are histories that can only move to "lower" states. They reportedly give Zipf's p(i) ∝ i^−1 exactly, with no preferential attachment and no criticality, but these formulas were recalled rather than read from the paper (<a href="https://www.pnas.org/doi/abs/10.1073/pnas.1420946112">Corominas-Murtra, Hanel &amp; Thurner 2015</a>).</p>
+<p><strong>Pomeau–Manneville type-I intermittency</strong> near a tangent bifurcation gives power-law laminar phases, and 1/f spectra for maps x → x + x^z (<a href="https://doi.org/10.1051/jphys:0198000410110123500">Manneville 1980</a>†; <a href="https://doi.org/10.1103/PhysRevA.28.1210">Procaccia &amp; Schuster 1983</a>†).</p>
+<h3 id="universal-versus-tunable-exponents-is-itself-a-test">Universal versus tunable exponents is itself a test</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>What sets the exponent</th>
+<th>Universal or tunable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RG critical point, percolation</td>
+<td>Dimension, symmetry, interaction range</td>
+<td>Universal</td>
+</tr>
+<tr>
+<td>Critical branching / first passage</td>
+<td>Finite offspring variance; d = 1 walk</td>
+<td>Universal (3/2, 2)</td>
+</tr>
+<tr>
+<td>Inverse of a quantity</td>
+<td>Density nonzero at 0</td>
+<td>Universal (2)</td>
+</tr>
+<tr>
+<td>K41 turbulence</td>
+<td>Dimensional analysis of constant flux</td>
+<td>Near-universal (−5/3, small intermittency corrections)</td>
+</tr>
+<tr>
+<td>Gabaix city growth</td>
+<td>Normalization constraint</td>
+<td>Pinned (Zipf exponent 1)</td>
+</tr>
+<tr>
+<td>Type-I intermittency</td>
+<td>Order of tangency z</td>
+<td>Universal within class</td>
+</tr>
+<tr>
+<td>Exponential growth × exponential age</td>
+<td>Ratio of rates ν/μ</td>
+<td>Tunable</td>
+</tr>
+<tr>
+<td>Yule / Simon / Price</td>
+<td>Innovation rate, offset</td>
+<td>Tunable</td>
+</tr>
+<tr>
+<td>Kesten / Champernowne</td>
+<td>Root of E[a^μ] = 1</td>
+<td>Tunable</td>
+</tr>
+<tr>
+<td>HOT</td>
+<td>Constraint geometry, cost function</td>
+<td>Tunable</td>
+</tr>
+<tr>
+<td>Superstatistics, MaxEnt</td>
+<td>Heterogeneity shape; Lagrange multiplier</td>
+<td>Tunable</td>
+</tr>
+<tr>
+<td>OFC earthquake model</td>
+<td>Dissipation fraction</td>
+<td>Tunable</td>
+</tr>
+</tbody>
+</table></div>
+<p>If an exponent drifts with a measurable rate ratio across similar systems, an RG-critical explanation is unlikely. If it stays pinned across very different micro-realizations and obeys scaling relations, a fixed-point explanation gains weight.</p>
+<h3 id="equifinality-the-same-law-can-have-many-causes">Equifinality: the same law can have many causes</h3>
+<p>A power law by itself carries very little information about its cause. Ecological sampling and mixing produce power laws "without complexity" (<a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1461-0248.2005.00738.x">Solow 2005</a>). Truncated log-normals masquerade as power laws (<a href="https://doi.org/10.1214/088342304000000215">Perline 2005</a>†). Horton's river laws appear in random networks (<a href="https://doi.org/10.1130/0091-7613(1993)021%3C0591:SIOHSL%3E2.3.CO;2">Kirchner 1993</a>†). Non-critical neural models reproduce avalanche exponents <em>and</em> their scaling relations (<a href="https://doi.org/10.1103/PhysRevE.95.012413">Touboul &amp; Destexhe 2017</a>†).</p>
+<p>The practical evidence hierarchy, strongest first:</p>
+<ol>
+<li><strong>Direct measurement of the micro-dynamics the mechanism posits</strong>: the attachment kernel, the growth-rate distribution, the branching ratio.</li>
+<li><strong>Co-varying predictions</strong>: finite-size scaling with cutoffs that move as L^D, exponent relations between size, duration and their joint scaling, and collapse of average avalanche shapes (<a href="https://doi.org/10.1103/PhysRevLett.108.208102">Friedman et al. 2012</a>†; <a href="https://doi.org/10.1038/nphys1884">Papanikolaou et al. 2011</a>†).</li>
+<li><strong>Response to perturbation or tuning.</strong></li>
+<li><strong>The distributional form alone</strong>, which is weakest.</li>
+</ol>
+<p>Deviations are informative too. "Dragon-king" outliers above the tail signal extra amplifying feedback beyond the mechanism that generates the bulk (<a href="https://arxiv.org/abs/0907.4290">Sornette 2009</a>).</p>
+<h2 id="fractals-are-power-laws-in-geometry-with-the-same-finite-windows">Fractals are power laws in geometry, with the same finite windows</h2>
+<p><strong>A fractal dimension is by definition a power-law exponent.</strong> Richardson's coastline data follow L(G) = F·G^{1−D}, where G is the ruler length. From them Mandelbrot extracted D ≈ 1.25 for the west coast of Britain, 1.13 for Australia and 1.02 for nearly smooth South Africa, and he framed coastlines as statistically self-similar (<a href="https://users.math.yale.edu/~bbm3/web_pdfs/howLongIsTheCoastOfBritain.pdf">Mandelbrot 1967</a>). Box counts N(ε) ∝ ε^−D, mass–radius M(R) ∝ R^D, area–perimeter P ∝ A^{D/2} and the correlation integral C(r) ∝ r^{D₂} are all power laws. Every estimation problem from the previous sections therefore carries straight over: short windows, curvature, window chosen after seeing the data, and finite-size cutoffs.</p>
+<h3 id="different-dimensions-agree-only-under-conditions">Different dimensions agree only under conditions</h3>
+<p>The various "dimensions" coincide only under conditions. Hausdorff, box-counting and similarity dimensions agree for self-similar sets satisfying the open-set condition, but can differ otherwise (<a href="https://doi.org/10.1512/iumj.1981.30.30055">Hutchinson 1981</a>†; Falconer's <em>Fractal Geometry</em>†). Heterogeneous <em>measures</em> need a full spectrum rather than one number. Examples are blood-flow distribution and the growth probability on a cluster. The spectrum is written either as generalized dimensions D_q or as the singularity spectrum f(α), and the two are linked by a Legendre transform (<a href="https://link.aps.org/doi/10.1103/PhysRevA.33.1141">Halsey et al. 1986</a>). <strong>Self-affine objects scale differently along different axes</strong>, and so have no single scale-free dimension. Examples are topography, fracture surfaces and physiological time series. Their roughness is set by a Hurst exponent H (graph dimension 2−H), and the estimate depends on the method and on scale relative to a crossover length (<a href="https://doi.org/10.1088/0031-8949/32/4/001">Mandelbrot 1985</a>†). Box-counting a self-affine signal without rescaling the axes is a classic error, and one directly relevant to heart-rate or EEG analysis.</p>
+<h3 id="six-mechanism-classes-generate-most-natural-fractals">Six mechanism classes generate most natural fractals</h3>
+<ol>
+<li><strong>Laplacian growth with tip screening.</strong> Diffusion-limited aggregation (DLA) was framed as a "kinetic critical phenomenon" that needs no tuning, and has D ≈ 1.71 in 2D (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.47.1400">Witten &amp; Sander 1981</a>; <a href="https://en.wikipedia.org/wiki/Diffusion-limited_aggregation">DLA overview</a>). The same Laplace equation governs dielectric breakdown and lightning (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.52.1033">Niemeyer, Pietronero &amp; Wiesmann 1984</a>), viscous fingering, electrodeposition, and nutrient-limited bacterial colonies (<a href="https://doi.org/10.1038/368046a0">Ben-Jacob et al. 1994</a>†). That shared harmonic field is why their reported dimensions cluster near 1.6–1.75 in 2D. The individual experimental values in the notes are textbook figures that were not re-verified.</li>
+<li><strong>Criticality.</strong> Percolation clusters at threshold have D = 91/48 in 2D (<a href="https://en.wikipedia.org/wiki/Percolation_critical_exponents">Percolation critical exponents</a>).</li>
+<li><strong>Recursive developmental rules.</strong> These are formalized as L-systems and iterated function systems (<a href="https://doi.org/10.1016/0022-5193(68)90079-9">Lindenmayer 1968</a>†).</li>
+<li><strong>Optimization of transport networks.</strong> Optimal channel networks minimize dissipation and reproduce Hack and Horton scaling in rivers (<a href="https://doi.org/10.1073/pnas.1322700111">Rinaldo et al. 2014</a>†).</li>
+<li><strong>Multiplicative cascades.</strong> Examples are turbulence and rain (<a href="https://doi.org/10.1103/PhysRevLett.59.1424">Meneveau &amp; Sreenivasan 1987</a>†).</li>
+<li><strong>Chaotic dynamics.</strong> Strange attractors are fractal.</li>
+</ol>
+<p>Classes 1 and 2 produce statistically self-similar fractals with universal exponents. Class 3 produces near-deterministic self-similarity. Class 4 yields scaling laws whose universality is still debated.</p>
+<h3 id="laplacian-growth-is-a-clean-biological-model-of-nonlinear-causation">Laplacian growth is a clean biological model of nonlinear causation</h3>
+<p>In Mullins–Sekerka and Saffman–Taylor instabilities, a bump on a growing interface sits in a steeper gradient, so it grows faster. Surface tension stabilizes short wavelengths (<a href="https://doi.org/10.1063/1.1713333">Mullins &amp; Sekerka 1964</a>†; <a href="https://link.aps.org/doi/10.1103/RevModPhys.52.1">Langer 1980</a>). Protruding tips intercept incoming flux and <strong>screen</strong> the fjords, which then almost never grow. The dielectric-breakdown model makes the nonlinearity explicit: growth probability ∝ |∇φ|^η, and tuning η moves the pattern from compact to nearly linear. The outcome combines <strong>statistical determinism of the exponent with individual unpredictability of form</strong>. Two runs with identical rules give the same D and entirely different branches. This is a close structural analogue of chaos, even though the mechanism is not chaotic. Capillarity sets the lower cutoff and depletion the upper one, which gives a mechanistic reason for Avnir's finite windows. Romanesco broccoli offers a developmental parallel. Perturbing floral gene networks causes meristems to reiterate, which builds self-similar spirals (<a href="https://www.science.org/doi/10.1126/science.abg5999">Azpeitia et al. 2021</a>). The notes flag this mechanistic summary as partly from memory.</p>
+<h3 id="empirical-fractal-windows">Empirical fractal windows</h3>
+<p>The strongest natural fractals are atmospheric and geophysical, where the gap between microscale and system size is enormous:</p>
+<ul>
+<li><strong>Clouds</strong>: roughly six decades of area.</li>
+<li><strong>Brittle fracture surfaces</strong>: an apparently universal large-scale roughness exponent ζ ≈ 0.8, crossing over to ζ ≈ 0.5 at small scales. A single fit across the crossover yields a meaningless intermediate value (<a href="https://arxiv.org/html/cond-mat/0207360">Bouchaud et al., cond-mat/0207360</a>).</li>
+<li><strong>Galaxy clustering</strong>: the textbook <em>finite</em> fractal. It is fractal-like at small separations, but WiggleZ measured the scale where the correlation dimension reaches within 1% of 3 at about 70–81 h⁻¹ Mpc, and excluded D₂ &lt; 2.97 from about 80 to 300 h⁻¹ Mpc (<a href="https://ui.adsabs.harvard.edu/abs/2012MNRAS.425..116S/abstract">Scrimgeour et al. 2012</a>).</li>
+</ul>
+<p>Biological fractals typically have few generations: about 23 airway generations†, and fewer than ten branching orders in many trees. So their windows sit around 1–2 decades. Random structures with matched cutoffs can mimic non-trivial "dimensions" over that range (<a href="https://doi.org/10.1103/PhysRevE.56.2817">Malcai et al. 1997</a>†).</p>
+<h3 id="geometry-and-distributions-are-linked-only-by-a-shared-scale-free-process">Geometry and distributions are linked only by a shared scale-free process</h3>
+<p>Fractal geometry and power-law <em>size distributions</em> are related, but only when a common scale-free process generates both. In percolation the hyperscaling relation τ = 1 + d/d_f ties cluster-size statistics to cluster geometry (standard result, not re-fetched). Korčák's island-size law shows how easily the link is over-claimed. Mandelbrot interpreted its exponent through the coastline dimension; the notes recall the relation as B = D/2 but flag it as unverified. Imre and Novotný argue that "the Korcak-exponent is not directly related to fractal dimension" (<a href="https://link.springer.com/article/10.1140/epjh/e2016-60039-8">Imre &amp; Novotný 2016</a>).</p>
+<h2 id="chaos-is-exponential-and-meets-scaling-only-at-its-borders">Chaos is exponential, and meets scaling only at its borders</h2>
+<p>Chaos is bounded, aperiodic, deterministic dynamics with sensitive dependence on initial conditions: a positive largest Lyapunov exponent λ. Errors grow as δ(t) ≈ δ₀e^{λt}, so the forecast horizon grows only logarithmically with better initial precision, T ≈ (1/λ)·ln(Δ/δ₀). <strong>This is exponential, not power-law, and it carries a characteristic time 1/λ, the opposite of scale-free.</strong> Most nonlinear systems are not chaotic. The Poincaré–Bendixson theorem rules out chaos in autonomous flows of fewer than three dimensions, although a one-dimensional non-invertible map such as the logistic map can be chaotic (<a href="https://doi.org/10.1201/9780429492563">Strogatz 2015</a>†; <a href="https://doi.org/10.1017/CBO9780511803260">Ott 2002</a>†).</p>
+<p>Lorenz added a stronger result for flows with many interacting scales. Small-scale errors saturate quickly and cascade upscale, which imposes a <em>finite</em> predictability limit that no improvement in initial data can remove, now called the "real butterfly effect" (<a href="https://doi.org/10.1111/j.2153-3490.1969.tb00444.x">Lorenz 1969</a>†; <a href="https://doi.org/10.1088/0951-7715/27/9/R123">Palmer, Döring &amp; Seregin 2014</a>†). Zhang et al. put numbers on it for mid-latitude weather. Practical predictability is about 10 days, and <strong>the intrinsic limit is about 14–15 days</strong>. Cutting initial-condition error tenfold would add only 3–5 days. Errors saturate within 3 days below 200 km and propagate upscale from convective regions, "consistent with Lorenz 1969" (<a href="https://journals.ametsoc.org/view/journals/atsc/76/4/jas-d-18-0269.1.xml">Zhang et al. 2019</a>). The notes flag an open debate over how "intrinsic" that limit is.</p>
+<h3 id="chaos-and-scaling-meet-at-three-kinds-of-boundary">Chaos and scaling meet at three kinds of boundary</h3>
+<p><strong>The geometry of strange attractors is fractal.</strong> Grassberger and Procaccia's correlation integral scales as C(l) ∝ l^ν. They proved ν ≤ information dimension ≤ Hausdorff dimension, with tight inequalities in practice (<a href="https://www.sciencedirect.com/science/article/abs/pii/0167278983902981">Grassberger &amp; Procaccia 1983</a>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Correlation exponent ν</th>
+<th>Dimension D (literature)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lorenz attractor</td>
+<td>2.05 ± 0.01</td>
+<td>≈ 2.06</td>
+</tr>
+<tr>
+<td>Hénon map</td>
+<td>1.25 ± 0.02</td>
+<td>1.261</td>
+</tr>
+<tr>
+<td>Logistic map at Feigenbaum point</td>
+<td>0.500 ± 0.005</td>
+<td>0.538</td>
+</tr>
+<tr>
+<td>Kaplan–Yorke map</td>
+<td>1.42 ± 0.02</td>
+<td>1.431</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Transitions into chaos are dynamical critical points.</strong> For unimodal maps with a quadratic maximum, period-doubling bifurcations accumulate geometrically. The ratio δ = 4.6692016… and the rescaling α = 2.5029078… are universal, because they come from a fixed point of a functional renormalization operator (<a href="https://doi.org/10.1007/BF01020332">Feigenbaum 1978</a>†). The RG picture was made rigorous with a computer-assisted proof (<a href="https://doi.org/10.1007/BF01212834">Collet, Eckmann &amp; Lanford 1980</a>†; <a href="https://doi.org/10.1090/S0273-0979-1982-15008-X">Lanford 1982</a>†). Just past the accumulation point, <strong>the Lyapunov exponent itself grows as a power law, λ ∝ (r − r∞)^τ with τ = ln2/lnδ ≈ 0.4498</strong> (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.45.154">Huberman &amp; Rudnick 1980</a>). At r∞ itself λ = 0, the attractor is a Cantor set, and sensitivity grows as a power of time rather than exponentially. This "weak chaos" is the precise dynamical meaning of "edge of chaos" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7512731/">generalized Pesin identity, PMC7512731</a>). Experiments confirmed the universality. Libchaber and colleagues measured period-doubling in mercury convection with δ near Feigenbaum's value; the notes recall about 4.4 but flag it as unverified (<a href="https://doi.org/10.1051/jphyslet:01982004307021100">Libchaber, Laroche &amp; Fauve 1982</a>†).</p>
+<p><strong>Intermittency thresholds</strong> give power-law laminar phases and 1/f spectra, as described in the mechanisms section.</p>
+<h3 id="1f-noise-is-a-common-form-not-a-common-cause">1/f noise is a common form, not a common cause</h3>
+<p>Ward and Greenwood's review documents 1/f spectra across physics, biology, geophysics, economics and music. It states plainly that "no generally recognized physical explanation of 1/f noise has been proposed", and that multiple mechanisms produce identical spectra (<a href="http://www.scholarpedia.org/article/1/f_noise">Ward &amp; Greenwood 2007</a>). A sum of a few Lorentzian relaxations with spread-out time constants gives approximate 1/f over a few decades, with no criticality or chaos at all. For a biologist, 1/f spectra in heart rate, gait or neural activity are <em>consistent with</em> criticality or chaos, but they do not <em>diagnose</em> either.</p>
+<h3 id="contested-and-adjacent-ideas">Contested and adjacent ideas</h3>
+<p>The "edge of chaos" as a general principle of adaptive computation is contested. When Mitchell, Hraber and Crutchfield re-ran Packard's evolving-cellular-automaton experiment, it "produced very different results" (<a href="https://arxiv.org/abs/adap-org/9303003v1">Mitchell, Hraber &amp; Crutchfield 1993</a>).</p>
+<p>Critical slowing down before tipping points is often conflated with chaos but is not chaos. A dominant eigenvalue approaching zero at a fold bifurcation raises autocorrelation and variance, and this is analyzed with <em>linearized</em> dynamics (<a href="https://www.nature.com/articles/nature08227">Scheffer et al. 2009</a>). Noise-induced transitions give no warning, and false positives are common (<a href="https://doi.org/10.1029/2010GL044486">Ditlevsen &amp; Johnsen 2010</a>†).</p>
+<h3 id="biology-hosts-genuine-chaos">Biology hosts genuine chaos</h3>
+<p>May showed that the logistic map produces chaos at biologically plausible growth rates (<a href="https://doi.org/10.1038/261459a0">May 1976</a>†). Flour-beetle cultures were driven through predicted bifurcations into chaos (<a href="https://doi.org/10.1126/science.275.5298.389">Costantino et al. 1997</a>†). A plankton mesocosm maintained for more than eight years showed positive Lyapunov exponents (<a href="https://doi.org/10.1038/nature06512">Benincà et al. 2008</a>†).</p>
+<p>Most strikingly, Rogers, Johnson and Munch analyzed 172 natural population time series and estimated that <strong>more than 30% are chaotic</strong>, compared with under 10% under earlier model-based methods. Chaos was most common in plankton and insects. <strong>Among chaotic populations, Lyapunov exponents scaled as body mass^−1/6</strong> (<a href="https://www.nature.com/articles/s41559-022-01787-y">Rogers, Johnson &amp; Munch 2022</a>). That is a power law governing the <em>rate</em> of chaos. It is a direct, if unexpected, bridge between biological allometry and nonlinear dynamics. Whether it reflects generation-time scaling should not be overclaimed.</p>
+<h2 id="verdict-on-the-hunch-right-about-nonlinearity-wrong-about-sufficiency">Verdict on the hunch: right about nonlinearity, wrong about sufficiency</h2>
+<h3 id="what-the-hypothesis-gets-right">What the hypothesis gets right</h3>
+<p>Several parts of your intuition hold up under scrutiny. First, <strong>additive, independent, finite-variance causation cannot create a power law.</strong> It gives a Gaussian with a characteristic scale. The generalized CLT preserves heavy tails once they exist, but addition cannot generate them from thin-tailed inputs (<a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005</a>).</p>
+<p>Second, <strong>every <em>dynamical</em> route catalogued above contains an element that breaks simple proportional, separable causation.</strong> The candidates are exponentiation, state-dependent (multiplicative) gain, thresholds and absorbing boundaries, cooperative interactions that span the system, and nonlinear transfer across scales. The quadratic advective term in Navier–Stokes drives the turbulent cascade. The BTW toppling rule is a hard threshold. At a critical point, the whole interaction structure fixes the exponents independently of the parts (<a href="https://doi.org/10.1103/RevModPhys.55.583">Wilson 1983</a>†).</p>
+<p>Third, <strong>in critical and cascade systems, trigger size is decoupled from event size.</strong> The same single grain or spike can trigger an avalanche of any size up to the system size (<a href="https://doi.org/10.1103/PhysRevLett.75.4071">Zapperi et al. 1995</a>†). The "cause" of a large event therefore lies in the system's state and correlation structure, not in the proximate trigger.</p>
+<p>Fourth, <strong>non-additivity makes "how much of Y is due to X" ill-posed.</strong> Strogatz frames the whole field around superposition: nonlinear systems "can't be broken into parts" (<a href="https://doi.org/10.1201/9780429492563">Strogatz 2015</a>†). The consequences for inference are concrete. In coupled nonlinear systems, correlations appear, vanish and change sign ("mirage correlations"). Granger causality's separability assumption fails because information about a cause is embedded in the effect's own history. Convergent cross mapping exploits Takens embedding for exactly this reason (<a href="https://cdanfort.w3.uvm.edu/csc-reading-group/sugihara-causality-science-2012.pdf">Sugihara et al. 2012</a>). It has its own failure modes under strong forcing and with short, noisy data (<a href="https://doi.org/10.1103/PhysRevE.90.062903">McCracken &amp; Weigel 2014</a>†; <a href="https://doi.org/10.1371/journal.pone.0169050">Cobey &amp; Baskerville 2016</a>†).</p>
+<h3 id="where-the-hypothesis-is-imprecise-or-wrong">Where the hypothesis is imprecise or wrong</h3>
+<p>The following five points need correction before the idea goes in front of a committee.</p>
+<p><strong>1. Nonlinearity is nearly universal; power laws are not.</strong> Most nonlinear systems settle onto fixed points, limit cycles or chaotic attractors that carry characteristic scales: relaxation times, periods, 1/λ. Nonlinearity alone explains disproportionate effects. It does not explain the absence of a scale.</p>
+<p><strong>2. Chaos yields exponential, not power-law, error growth.</strong> Power laws appear in chaotic systems only at their borders: the accumulation point, intermittency thresholds, weak chaos at λ = 0. The one exception is the fractal geometry of attractors.</p>
+<p><strong>3. A pure power-law scaling relation is, in one sense, the <em>least</em> nonlinear thing possible.</strong> y = c·x^β becomes exactly linear and additive after taking logs. It expresses multiplicative homogeneity across scales, and a change of coordinates removes its "nonlinearity". Genuine dynamical nonlinearity (feedback, thresholds, mode coupling) cannot be removed that way. The informative content of an allometric law is its exponent, its window and its curvature, not the bare fact that it is nonlinear. Some scaling laws come from geometry or dimensional analysis with no causal feedback at all. The surface-to-volume 2/3 is an example, as is Banavar et al.'s derivation of M^{d/(d+1)} for <em>any</em> efficient directed transport network (<a href="https://www.nature.com/articles/20144">Banavar, Maritan &amp; Rinaldo 1999</a>).</p>
+<p><strong>4. Several routes to power laws are kinematic or statistical, not dynamical.</strong> Examples include the inverse of a quantity, mixtures of exponentials, random typing, sampling of skewed distributions (Taylor's law), MaxEnt under a log constraint, and summing already heavy-tailed variables. Each yields a power law through a change of variables or through heterogeneity, with no feedback.</p>
+<p><strong>5. Several of the canonical generators are linear in the state variable</strong> (this is a synthesis, not a quoted claim). A random walk with an absorbing boundary is linear diffusion, yet it gives T^−3/2. The expected population in a Galton–Watson process evolves linearly, and the power law comes from sitting at eigenvalue 1 with an absorbing state at zero. A Kesten recursion, x_{t+1} = a_t·x_t + b_t, is affine in x; its heavy tail comes from <em>random multiplicative coefficients</em> plus repulsion from zero. A superposition of linear Lorentzian relaxations with broad heterogeneity gives 1/f. Whether an absorbing boundary or a random coefficient counts as "nonlinear" is partly a matter of vocabulary. But the precise common ingredient is not nonlinearity of the equations of motion.</p>
+<h3 id="the-corrected-hypothesis">The corrected hypothesis</h3>
+<p>The corrected, defensible version reads:</p>
+<blockquote>
+<p><em>A statistically established, multi-decade power law indicates that the processes producing the observable lack any characteristic scale within that window. In dynamical systems this most often arises from feedback held at <strong>marginal stability</strong>, the knife-edge between damping and amplification: branching ratio 1, a linear attachment kernel, E[a^μ] = 1 for multiplicative growth repelled from zero, T = T_c, a tangent bifurcation. It also arises from <strong>constant-flux cascades</strong> across scales, or from <strong>dimensional and geometric constraints</strong> that admit no intrinsic scale. It can arise kinematically from exponential transformations, mixtures or sampling, with no feedback at all. Disproportionate, non-separable causation is characteristic of the dynamical routes, but it is neither sufficient for a power law nor strictly necessary. The observation of a power law, even a rigorous one, underdetermines which route is operating.</em></p>
+</blockquote>
+<p>This reframing turns a vague claim about nonlinearity into a testable "marginality hypothesis". It asks what holds the system at the knife-edge: design (HOT), a feedback loop (SOC's hidden tuning), a conservation or normalization constraint (Gabaix), evolution, or simply an observation window that happens to catch a near-marginal regime. It also says which deviations to expect. A slightly subcritical system shows an exponential cutoff, with s_c ∝ (1−m)^−2 for branching (a derivation sketched in the notes rather than sourced). A supercritical system shows runaway growth and dragon-kings.</p>
+<h3 id="two-different-ways-small-causes-produce-large-effects">Two different ways small causes produce large effects</h3>
+<p>The two canonical routes are critical systems and chaotic systems. They are often conflated, so the difference is worth stating precisely.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Critical system</th>
+<th>Chaotic system</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is amplified</td>
+<td>Response to a field; spatial fluctuations</td>
+<td>Differences between individual trajectories</td>
+</tr>
+<tr>
+<td>Amplification law</td>
+<td>Power law in distance from criticality: χ ∝ ε^−γ</td>
+<td>Exponential in time: e^{λt}</td>
+</tr>
+<tr>
+<td>Requires tuning?</td>
+<td>Yes (or self-organized, contested)</td>
+<td>No; generic across parameter regions</td>
+</tr>
+<tr>
+<td>Characteristic scale</td>
+<td>Diverging ξ and τ; scale-free, fractal clusters</td>
+<td>Finite 1/λ</td>
+</tr>
+<tr>
+<td>Proportional response?</td>
+<td>Yes for small enough fields, but the coefficient diverges</td>
+<td>No for trajectories; often yes for averaged statistics (<a href="https://doi.org/10.1088/0951-7715/22/4/009">Ruelle 2009</a>†)</td>
+</tr>
+<tr>
+<td>Data signature</td>
+<td>Power-law distributions, critical slowing down</td>
+<td>Positive λ, fractal attractor, exponentially decaying correlations</td>
+</tr>
+</tbody>
+</table></div>
+<p>A third route runs through threshold, excitable or cascade dynamics: action potentials, epidemics near R₀ = 1, failure cascades. A small trigger releases stored potential, and the size distribution sits at the critical-branching exponent 3/2. This is the regime closest to what "power laws from nonlinear causation" usually intends.</p>
+<p>Causal emergence is a live and contested extension of these ideas. Hoel and colleagues show that coarse-grained macro-descriptions can carry <em>more</em> effective information than micro-descriptions (<a href="https://www.pnas.org/doi/10.1073/pnas.1314922110">Hoel, Albantakis &amp; Tononi 2013</a>). Critics argue the measure depends on arbitrary intervention distributions and is "neither causal nor emergent" (<a href="https://onlinelibrary.wiley.com/doi/full/10.1002/tht3.489">Dewhurst 2021</a>).</p>
+<h2 id="where-the-follow-up-deep-dives-should-dig">Where the follow-up deep-dives should dig</h2>
+<p>The biology deep-dive should treat each of the threads below as its own question. Each is ordered by relevance to a dissertation on biological fractals, and each is anchored in the sources above.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Sub-topic</th>
+<th>Core question for the deep-dive</th>
+<th>Starting anchors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fractal measurement in biological images</td>
+<td>Which estimators (box, mass, correlation, D_q, lacunarity) are valid for which structures, and what null models and local-slope criteria should a thesis adopt?</td>
+<td>Halley et al. 2004; Avnir et al. 1998; Malcai et al. 1997; Halsey et al. 1986</td>
+</tr>
+<tr>
+<td>Branching transport networks</td>
+<td>Do lungs, vasculature and plant architecture meet a multi-decade standard, and what do Murray's law, da Vinci's rule and optimization predict for their exponents?</td>
+<td>WBE 1997; Banavar et al. 1999; Eloy 2011; Murray 1926</td>
+</tr>
+<tr>
+<td>Metabolic and life-history allometry</td>
+<td>Is there any universal exponent once curvature, phylogeny and within- versus across-clade structure are handled?</td>
+<td>Kolokotrones et al. 2010; Hatton et al. 2019; White &amp; Seymour 2003; Warton et al. 2006</td>
+</tr>
+<tr>
+<td>Morphogenesis as Laplacian or recursive growth</td>
+<td>When do bacterial colonies, dendritic cells or meristems produce fractals by screening instabilities, and when by genetic reiteration?</td>
+<td>Ben-Jacob et al. 1994; Mullins &amp; Sekerka 1964; Azpeitia et al. 2021</td>
+</tr>
+<tr>
+<td>Neural criticality</td>
+<td>Do exponent relations, shape collapse and subsampling corrections survive non-critical null models?</td>
+<td>Beggs &amp; Plenz 2003; Friedman et al. 2012; Touboul &amp; Destexhe 2017; Muñoz 2018</td>
+</tr>
+<tr>
+<td>Physiological fractal time series</td>
+<td>What do DFA exponents and multifractal loss in heart failure actually measure, and which mechanisms could produce them?</td>
+<td>Ivanov et al. 1999; Goldberger et al. 2002; Ward &amp; Greenwood 2007</td>
+</tr>
+<tr>
+<td>Chromatin geometry</td>
+<td>Fractal globule versus loop extrusion: what sets the s^−1 regime and its roughly one-decade window?</td>
+<td>Lieberman-Aiden et al. 2009; Mirny 2011; Sanborn et al. 2015</td>
+</tr>
+<tr>
+<td>Chaos and nonlinear forecasting in ecology</td>
+<td>How robust is the &gt;30% chaos estimate, and what does λ ∝ M^−1/6 imply for scaling theory?</td>
+<td>Rogers et al. 2022; Sugihara et al. 2012; Benincà et al. 2008</td>
+</tr>
+<tr>
+<td>Ecological scaling laws</td>
+<td>Which of Taylor's law, species–area, abundance distributions and movement statistics carry mechanistic information beyond sampling?</td>
+<td>Cohen &amp; Xu 2015; Triantis et al. 2012; Edwards et al. 2007; Solow 2005</td>
+</tr>
+<tr>
+<td>Biological networks</td>
+<td>Under which definition (pure versus regularly varying) are protein and metabolic networks scale-free, and does it matter biologically?</td>
+<td>Broido &amp; Clauset 2019; Voitalov et al. 2019; Khanin &amp; Wit 2006</td>
+</tr>
+<tr>
+<td>Statistics of finite scaling</td>
+<td>Power analyses for power law versus log-normal, finite-size scaling across organism sizes, and regular-variation estimators</td>
+<td>CSN 2009; Artico et al. 2020; Voitalov et al. 2019 (gap: no sourced power analysis found)</td>
+</tr>
+<tr>
+<td>Philosophy of causation in scale-free systems</td>
+<td>Universality as multiple realizability; causal emergence; what "explains" an exponent</td>
+<td>Hoel et al. 2013; Dewhurst 2021; Frigg 2003 on SOC (not yet retrieved)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">Conclusion</h2>
+<p>The most useful shift is to stop treating power laws as signatures and start treating them as attractors, in the way the Gaussian is an attractor. Aggregation, multiplicative growth with a floor, coarse-graining toward a fixed point, and optimization in log variables all flow toward the scale-free form. That is exactly why its presence reveals so little about which flow produced it. The information lives in what surrounds the power law. It is in where the cutoffs sit and how they move with system size, whether the exponent is pinned or drifts with a rate ratio, whether independent exponents obey scaling relations, and whether the largest events overshoot the tail. For a biologist, this turns "is this structure fractal?" into sharper questions: what sets the inner and outer cutoffs, and what, if anything, holds the generating process at marginality?</p>
+<p>Your intuition survives in a sharper and more testable form. Nonlinear, non-separable causation is the natural <em>habitat</em> of many power laws, but the defining signature is marginal stability together with the absence of a scale, not nonlinearity itself. That distinction is what a committee will press on. It also points to research designs that go beyond curve-fitting: measure the kernel or branching ratio directly, perturb the system to see whether the exponent moves, and compare scaling windows across organisms of different size. Biology's short windows are not a reason to abandon scaling descriptions. They are a reason to pair every fitted exponent with a generative model that predicts it, as DLA predicts 1.71 and the fractal globule predicts s^−1.</p>
+<h2 id="corrections-dated">Corrections (dated)</h2>
+<p>Added 5 Dec 2026 (task #3, reconciling this report with the later deep-dive reports; see <code>docs/conflicts-2026-12.md</code>). The text above is left as written; each row says what was wrong and what the source opened shows.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Claim as written (line N)</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Broido and Clauset applied the machinery to 928 network datasets … treat any number beyond the 4% as unverified" (line 35)</td>
+<td><strong>Corrected 5 Dec 2026:</strong> the published tiers are verbatim in the full text (PMC6399239): Not Scale Free 49%, Weakest 29%, Weak 19%, Strong 10%, Strongest 4%; log-normal favoured in 48%. The "52% weakest" figure belongs to arXiv v1 (see the Networks report, correction 1)</td>
+</tr>
+<tr>
+<td>"find about 64% of networks power-law" (Artico et al. 2020; line 35)</td>
+<td><strong>Corrected 5 Dec 2026:</strong> the abstract says "almost 65% of the tested networks", i.e. those where the test reached at least 80% power (abstract via Europe PMC, DOI 10.1098/rspa.2019.0742; "64%" is the body figure, [unverified] on 5 Dec). Failing to reject a power law is not confirmation (Networks report)</td>
+</tr>
+<tr>
+<td>"Halley's three" decades (line 41)</td>
+<td><strong>Corrected 5 Dec 2026:</strong> Halley et al. 2004 recommend no three-decade minimum. They call power laws spanning "less than two orders of magnitude" "clearly problematic" and note that relationships spanning "more than three orders of magnitude are very rare, in any branch of science" (PDF read 5 Dec 2026). Two decades is the rule this paper supports, as the Foundations report says</td>
+</tr>
+<tr>
+<td>Cosmic-ray spectrum: "about 10 decades in energy … (PDG 2025)", listed in the Tier 1 core (lines 3, 62)</td>
+<td><strong>Corrected 5 Dec 2026:</strong> PDG 2025 gives no decade count. It says charged-CR energies "extend from tens of MeV to close to 1 ZeV", lists knee, second knee, ankle and a suppression from ~50 EeV, and plots the flux "over 5 orders of magnitude" × E³ to show deviations from a pure power law (PDF read 5 Dec 2026). <em>Astrophysics and cosmology</em> finds ≥ 10 significant breaks over 10¹¹–10²⁰ eV, no single-experiment segment longer than ~1.7 decades; it grades segments R, knee indices D and "one power law over 11 decades" X</td>
+</tr>
+<tr>
+<td>"Zipf's law for words is the best-supported social power law" (line 80)</td>
+<td><strong>Corrected 5 Dec 2026:</strong> true only within CSN's 24 datasets (the one "good" fit, <em>Moby Dick</em>, α̂ = 1.95(2), p = 0.49; log-normal not excluded, LR 0.395, p 0.69; CSN arXiv Table 6.3, read 5 Dec 2026). Across 31,075 Gutenberg texts a ccdf power law passes ~40% and the exponent drifts with length; the Networks report grades whole-text Zipf C → E</td>
+</tr>
+<tr>
+<td>Pandemics: "ξ ≈ 1.62 implies an apparently infinite mean" (line 92)</td>
+<td><strong>Corrected 5 Dec 2026:</strong> ξ = 1.62 has standard error 0.52 on ~25 exceedances (CI [0.60, 2.64] derived in the Economics report; grade R; the Society report grades the infinite mean Unestablished). "Apparently infinite" is the authors' wording for the dual (unbounded) tail; they state that the finite bound H makes the actual mean finite, with a shadow mean of 20.1 million deaths (arXiv:2004.08658, read 5 Dec 2026). The SE is in the arXiv text too, so this is not an arXiv-vs-<em>Nature Physics</em> difference</td>
+</tr>
+<tr>
+<td>"volatility falling as size^−0.15 (Stanley et al. 1996†)" (line 148)</td>
+<td><strong>Corrected 5 Dec 2026:</strong> 0.15 is untraceable (Economics report, correction 10). The same group's Compustat 1974–93 analysis gives β = 0.20 ± 0.03 for sales and 0.18 ± 0.03 for four other size measures (Amaral et al. 1997, arXiv:cond-mat/9702082 abstract, read 5 Dec 2026). The 1996 abstract could not be opened (publisher login)</td>
+</tr>
+<tr>
+<td>"Galaxy clustering: the textbook <em>finite</em> fractal" (line 259)</td>
+<td><strong>Corrected 5 Dec 2026:</strong> fractal-like only as the local slope of a crossover. ξ(r) ∝ r^−1.8 is disfavoured against the halo model (χ²/dof 6.12 vs 0.93; Zehavi et al. 2004, arXiv:astro-ph/0301280 abstract) and is graded D/E in <em>Astrophysics and cosmology</em> (row 70). WiggleZ excludes D₂ &lt; 2.97 from ~80 to ~300 h⁻¹ Mpc (Scrimgeour et al. 2012, arXiv:1205.6812 abstract). The small-scale D ≈ 2 is grade D (effective local slope) in <em>Statistical fractals in nature</em>. This report's line 76 ("instructive near-miss") already agrees; its Tier 2 placement is a tier, not an A–E grade</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

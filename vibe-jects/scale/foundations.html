@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foundations · Scale</title>
+<meta name="description" content="What a power law is, how strong the evidence for the famous ones really is, how fractals and chaos relate to power laws, and whether nonlinearity explains them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: the Foundations hub. Shared tokens and components live in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+  .hub-hero { padding-block: var(--s-7) var(--s-5); display: grid; gap: var(--s-5); }
+  .hub-hero h1 { max-width: 22ch; font-size: clamp(2.2rem, 5vw, 3.5rem); }
+  .hub-hero h1 em { font-style: italic; color: var(--math); }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+  @media (max-width: 860px) { .hero-top { grid-template-columns: minmax(0, 1fr); } }
+
+  /* status markers (same look as the other section pages) */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .mk--blog { border-color: color-mix(in srgb, var(--bad) 45%, transparent); color: var(--bad); background: transparent; }
+  .legend li .mk { margin: 0; }
+
+  /* ---------- the tier chart ---------- */
+  .tchart { display: grid; gap: var(--s-3); }
+  .ttop { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; justify-content: space-between; font-family: var(--f-ui); }
+  .ttop .count { font-size: var(--t-sm); color: var(--ink-2); }
+  .ttop .controls { margin: 0; }
+  .ttop .flab { font: 600 var(--t-xs)/1 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  .tgrid { --strip: minmax(0, 27rem); }
+  .thead, .trow { display: grid; grid-template-columns: minmax(0, 1fr) var(--strip); gap: var(--s-2) var(--s-5); align-items: center; }
+  .thead { padding-bottom: var(--s-2); border-bottom: 2px solid var(--ink); }
+  .thead .lbl { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  .ticks { position: relative; height: 1rem; font: 500 0.66rem/1 var(--f-mono); color: var(--ink-3); }
+  .ticks span { position: absolute; top: 0.15rem; transform: translateX(-50%); }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+  .tunit { font: 600 0.64rem/1.2 var(--f-ui); color: var(--ink-2); margin-bottom: 4px; }
+  .tgrp { font: 700 var(--t-xs)/1.35 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink); padding: var(--s-4) 0 var(--s-2); border-bottom: 1px solid var(--rule); display: grid; gap: 0.2rem; }
+  .tgrp small { font: 500 var(--t-xs)/1.4 var(--f-ui); text-transform: none; letter-spacing: 0; color: var(--ink-2); }
+  .tgrp[hidden] { display: none; }
+  .trows > div[data-row] { border-bottom: 1px solid var(--rule); }
+  .trow {
+    appearance: none; -webkit-appearance: none; background: transparent; border: 0; margin: 0; width: 100%;
+    text-align: left; font: inherit; color: inherit; padding: 0.42rem 0; cursor: pointer; border-radius: 0;
+  }
+  .trow:hover { background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+  .trow[aria-expanded="true"] { background: var(--paper-2); }
+  .trow .lab { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; align-items: baseline; min-width: 0; padding-left: 0.2rem; }
+  .trow .ln { font: 600 var(--t-sm)/1.3 var(--f-ui); color: var(--ink); }
+  .trow .pt { font: 600 0.62rem/1 var(--f-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .trow .dec { font: 500 var(--t-xs)/1.3 var(--f-mono); color: var(--ink-2); }
+  .trow .vs { font: 400 var(--t-xs)/1.35 var(--f-ui); color: var(--ink-2); flex-basis: 100%; }
+  .trow .tw { font: 600 0.72rem/1 var(--f-ui); color: var(--ink-3); margin-left: auto; padding-right: 0.3rem; }
+  .trow[aria-expanded="true"] .tw { transform: rotate(90deg); }
+  .tstrip {
+    display: block; position: relative; height: 1.7rem; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+    background: linear-gradient(to right, color-mix(in srgb, var(--warn-soft) 75%, transparent) 0 10%, color-mix(in srgb, var(--stat-soft) 60%, transparent) 10% 20%, transparent 20% 100%);
+  }
+  .tstrip .vl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--ink-3); }
+  .tstrip .bar { position: absolute; left: 0; top: 50%; height: 6px; transform: translateY(-50%); border-radius: 0 3px 3px 0; background: color-mix(in srgb, var(--ink) 40%, transparent); }
+  .tstrip .bar--iv { background: color-mix(in srgb, var(--ink) 14%, transparent); border: 1px dashed color-mix(in srgb, var(--ink) 45%, transparent); height: 8px; }
+  .tstrip .bar--fl { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 70%, transparent) 0 6px, transparent 6px 9px); }
+  .tstrip .bar--iv.bar--fl { border-color: color-mix(in srgb, var(--warn) 60%, transparent); background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 30%, transparent) 0 6px, transparent 6px 9px); }
+  .tstrip .bar--sp { background: transparent; border: 1px dotted var(--ink-3); height: 8px; border-radius: 0 3px 3px 0; }
+  .tstrip .ov { position: absolute; right: 1.3rem; top: 50%; transform: translateY(-50%); font: 600 0.66rem/1 var(--f-mono); color: var(--ink); background: var(--paper-3); padding: 0.1rem 0.25rem; border-radius: 3px; }
+  .tstrip .nw { position: absolute; left: 1.4rem; top: 50%; transform: translateY(-50%); font: italic 400 var(--t-xs)/1 var(--f-body); color: var(--ink-3); white-space: nowrap; background: var(--paper); padding: 0.15rem 0.3rem; border-radius: 3px; }
+  .hm { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; transform: translate(-50%, -50%); border: 2px solid var(--ink); background: var(--ink); }
+  .hm--R { border-radius: 50%; }
+  .hm--S { width: 0.68rem; height: 0.68rem; transform: translate(-50%, -50%) rotate(45deg); }
+  .hm--C { border-radius: 50%; background: var(--paper-3); }
+  .hm--none { border-color: var(--ink-3); background: var(--paper-3); }
+  .tdet { padding: var(--s-3) var(--s-3) var(--s-4); background: var(--paper-2); display: grid; gap: var(--s-3); }
+  .tdet[hidden] { display: none; }
+  .tdet dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); }
+  @media (max-width: 640px) { .tdet dl { grid-template-columns: minmax(0, 1fr); } }
+  .tdet dt { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .tdet dd { margin: 0.2rem 0 0; font-size: var(--t-sm); line-height: 1.45; }
+  .tdet dd a { word-break: break-word; }
+  .tkey { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font: 500 var(--t-xs)/1.4 var(--f-ui); color: var(--ink-2); align-items: center; }
+  .tkey .k { display: inline-flex; gap: 0.45rem; align-items: center; }
+  .tkey i { display: inline-block; flex: none; width: 0.72rem; height: 0.72rem; border: 2px solid var(--ink); background: var(--ink); }
+  .tkey i.R { border-radius: 50%; }
+  .tkey i.S { width: 0.6rem; height: 0.6rem; transform: rotate(45deg); }
+  .tkey i.C { border-radius: 50%; background: var(--paper-3); }
+  .tkey i.b { width: 1.6rem; height: 6px; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--ink) 40%, transparent); }
+  .tkey i.bi { width: 1.6rem; height: 8px; border: 1px dashed color-mix(in srgb, var(--ink) 45%, transparent); border-radius: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .tkey i.bf { width: 1.6rem; height: 6px; border: 0; border-radius: 3px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--warn) 70%, transparent) 0 6px, transparent 6px 9px); }
+  .tkey i.bs { width: 1.6rem; height: 8px; border: 1px dotted var(--ink-3); border-radius: 3px; background: transparent; }
+  .tkey i.z1 { width: 1.1rem; height: 0.8rem; border: 0; background: var(--warn-soft); }
+  .tkey i.z2 { width: 1.1rem; height: 0.8rem; border: 0; background: var(--stat-soft); }
+  @media (max-width: 720px) {
+    .thead, .trow { grid-template-columns: minmax(0, 1fr); }
+    .thead .lbl { display: none; }
+    .trow { padding: 0.45rem 0 0.4rem; }
+  }
+
+  /* doors */
+  .door-wrap { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+  .door .eyebrow { color: var(--math); }
+
+  /* four hats */
+  .hats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  @media (max-width: 1000px) { .hats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .hats { grid-template-columns: minmax(0, 1fr); } }
+  .hat { display: grid; gap: var(--s-2); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .hat .no { font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .hat .law { font-family: var(--f-display); font-style: italic; font-size: var(--t-xl); line-height: 1.1; }
+  .hat h3 { font-family: var(--f-ui); font-size: var(--t-sm); font-weight: 700; }
+  .hat p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .hat p b { color: var(--ink); font-family: var(--f-ui); font-weight: 600; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.25rem; }
+
+  /* cards, tables, exchanges */
+  .routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  @media (max-width: 760px) { .routes { grid-template-columns: minmax(0, 1fr); } }
+  .route { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4); background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); min-width: 0; }
+  .route .no { font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .route h3 { font-size: var(--t-lg); }
+  .route p { font-size: var(--t-sm); line-height: 1.5; color: var(--ink-2); }
+  .route .row .chip { white-space: normal; line-height: 1.25; }
+  .ttab td { min-width: 11rem; }
+  .ttab td:first-child { font-family: var(--f-ui); font-weight: 600; min-width: 9rem; }
+  .gptab td:first-child { font-family: var(--f-ui); font-weight: 600; }
+  .words { display: grid; gap: var(--s-5); }
+  .exch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
+  .exch > h3 { grid-column: 1 / -1; font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .exch .side { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+  .exch .who { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .exch .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .exch .note { grid-column: 1 / -1; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; border-left: 3px solid var(--math); padding-left: var(--s-3); }
+  @media (max-width: 700px) { .exch { grid-template-columns: minmax(0, 1fr); } }
+  .clusters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  @media (max-width: 760px) { .clusters { grid-template-columns: minmax(0, 1fr); } }
+  .cluster { display: grid; gap: var(--s-2); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .cluster .v { font-family: var(--f-display); font-size: var(--t-2xl); line-height: 1; }
+  .cluster p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .verdicts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); counter-reset: v; }
+  .verdicts li { counter-increment: v; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-3); align-items: start; border-top: 1px solid var(--rule); padding-top: var(--s-3); }
+  .verdicts li::before { content: counter(v); font: 600 var(--t-sm)/1.4 var(--f-mono); color: var(--ink-3); }
+  .verdicts p { font-size: 1rem; line-height: 1.55; max-width: var(--measure); }
+  .corrected { margin: 0; padding: var(--s-5); background: var(--math-soft); border-left: 4px solid var(--math); border-radius: 0 var(--radius) var(--radius) 0; max-width: 52rem; }
+  .corrected p { font-size: var(--t-lg); line-height: 1.5; font-style: italic; }
+  .corrected footer { margin-top: var(--s-3); font: 500 var(--t-xs)/1.4 var(--f-ui); color: var(--ink-2); }
+  .ladder4 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  .ladder4 li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-3); font-size: var(--t-sm); line-height: 1.45; }
+  .ladder4 li span:first-child { font: 700 var(--t-sm)/1.4 var(--f-mono); color: var(--math); }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+
+  /* across, open questions, sources */
+  .across { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+  .xsec { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .xsec .t { font-family: var(--f-ui); font-weight: 700; font-size: var(--t-sm); }
+  .xsec p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .gaps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-4) var(--s-5); counter-reset: gap; }
+  .gaps li { counter-increment: gap; display: grid; gap: var(--s-2); align-content: start; border-top: 1px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .gaps li::before { content: counter(gap, decimal-leading-zero); font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .gaps h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; line-height: 1.3; }
+  .gaps p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .gaps .meta { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font: 500 var(--t-xs)/1.3 var(--f-ui); color: var(--ink-2); }
+  .sources a { word-break: break-word; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="foundations"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hub-hero" aria-labelledby="hub-title">
+    <div class="hero-top">
+      <div class="stack">
+        <span class="eyebrow">Foundations</span>
+        <h1 id="hub-title">A power law is the one form with <em>no built-in scale</em>, and it is rarer, more finite and less diagnostic than its reputation</h1>
+      </div>
+      <p class="lede">Re-tested by maximum likelihood against alternatives, the textbook power laws split into four groups. A small core rests on both theory and multi-decade measurement. Geophysical and astrophysical event laws are robust but truncated. Social tails cannot be told apart from log-normals. Many network and biological claims fail or are contested. The chart places each named case in its group, with the decades it spans where the report gives them.</p>
+    </div>
+
+    <figure class="fig tchart" id="tiers" aria-labelledby="t-cap">
+      <div class="ttop">
+        <div class="controls">
+          <span class="flab" id="f-tier-l">Tier</span>
+          <div class="seg" role="group" aria-labelledby="f-tier-l" id="f-tier">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="1" aria-pressed="false">1</button>
+            <button type="button" data-value="2" aria-pressed="false">2</button>
+            <button type="button" data-value="3" aria-pressed="false">3</button>
+            <button type="button" data-value="4" aria-pressed="false">4</button>
+            <button type="button" data-value="b" aria-pressed="false">Biology</button>
+          </div>
+          <span class="flab" id="f-hat-l">Hat</span>
+          <div class="seg" role="group" aria-labelledby="f-hat-l" id="f-hat">
+            <button type="button" data-value="all" aria-pressed="true">Any</button>
+            <button type="button" data-value="D" aria-pressed="false">Distribution</button>
+            <button type="button" data-value="R" aria-pressed="false">Scaling relation</button>
+            <button type="button" data-value="S" aria-pressed="false">Spectrum</button>
+            <button type="button" data-value="C" aria-pressed="false">Correlation or response</button>
+          </div>
+        </div>
+        <span class="count" id="t-count" aria-live="polite"></span>
+      </div>
+      <div class="tgrid">
+        <div class="thead" aria-hidden="true">
+          <span class="lbl">Case · hat · range as the report states it</span>
+          <div>
+            <div class="tunit">Decades of the measured variable (energy, length, mass, rank, time or event size)</div>
+            <div class="ticks"><span style="left:0">0</span><span style="left:20%">2</span><span style="left:40%">4</span><span style="left:60%">6</span><span style="left:80%">8</span><span style="left:100%">10</span></div>
+          </div>
+        </div>
+        <div class="trows" id="t-rows"></div>
+      </div>
+      <div class="tkey" aria-label="Chart key">
+        <span class="k"><i></i>Distribution</span>
+        <span class="k"><i class="R"></i>Scaling relation</span>
+        <span class="k"><i class="S"></i>Spectrum</span>
+        <span class="k"><i class="C"></i>Correlation or response</span>
+        <span class="k"><i class="b"></i>Range as stated</span>
+        <span class="k"><i class="bi"></i>Stated as an interval</span>
+        <span class="k"><i class="bf"></i>Range carries † or is derived</span>
+        <span class="k"><i class="bs"></i>Reached only by splicing other data</span>
+        <span class="k"><i class="z1"></i>Under 1 decade</span>
+        <span class="k"><i class="z2"></i>1–2 decades</span>
+      </div>
+      <figcaption id="t-cap"><b>Figure</b>Each row is a case the overview report <i>Power laws, fractals and chaos</i> names in its four evidential tiers, plus the cases in its separate biology overview, which it does not place in a tier. The tiers are the report's own synthesis, not a published classification. Bars show the range the report states, in decades of the variable named in the row; decades of different variables are not interchangeable, and decades of area are converted to length. A row with no bar has no range in the report, which is not the same as a short range. The report finds that the number of decades “strongly tracks evidential strength”. The hat is this page's reading of each case's mathematical form; the report sorts by tier, not by hat. Select a row for its value, the exponent convention, the test result and the sources. <a href="#conventions">How to read the marks</a>.</figcaption>
+    </figure>
+
+    <div class="figs" role="list">
+      <div role="listitem"><span class="v">7 of 24</span><span class="k">Classic heavy-tailed datasets for which Clauset, Shalizi and Newman (CSN) ruled out a pure power law. The other 17 were merely consistent, and the log-normal was not ruled out for any of the 24 except HTTP connections.</span></div>
+      <div role="listitem"><span class="v">≈ 4%</span><span class="k">Of 928 network datasets showed the strongest evidence of scale-free degree distributions (Broido &amp; Clauset 2019). Rebuttals using other definitions find far more.</span></div>
+      <div role="listitem"><span class="v">≈ 9 decades</span><span class="k">Of energy in the cosmic-ray all-particle spectrum, 10¹¹–10²⁰ eV <span class="mk mk--ih">derived</span>: at least ten breaks, and no single measured segment longer than about 1.7 decades.</span></div>
+    </div>
+  </section>
+
+  <!-- SUBPAGES -->
+  <section class="wrap sec" id="pages" aria-labelledby="pages-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Three subpages</span><p class="note">The first two are built from the research report <i>Power law foundations and mechanisms</i>, which builds on the overview report <i>Power laws, fractals and chaos</i> and goes deeper on each front. The third is plain mathematics, with a few marked examples from the reports.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="pages-h">Exponents alone never identify a mechanism</h2>
+          <p>A fitted exponent is the weakest piece of evidence in any scaling claim. One subpage covers the statistics that surround it: how many points and decades a claim needs, and what to report. The other covers the mechanisms that produce power laws and the tests that tell them apart. A third, shorter page shows why the exponent read off a log–log plot is the same whatever base the logs are in.</p>
+        </div>
+        <div class="two">
+          <div class="door-wrap">
+            <a class="door door--math" href="foundations-fitting.html">
+              <span class="eyebrow">Subpage · statistics</span>
+              <h3>Fitting and testing</h3>
+              <ul>
+                <li>Roughly 50 tail points give a usable exponent, roughly 1,000 a reliable lower cutoff, and at least two decades of range are needed. The precision of a log–log slope is governed by sample size and range together.</li>
+                <li>Below those thresholds a power law, a log-normal and an exponential are indistinguishable by goodness-of-fit. Above about 10⁵ points every real dataset is rejected, because no natural tail is pure.</li>
+                <li>Reporting checklists for distributions, scaling relations and fractal dimensions.</li>
+                <li>Dragon-king outliers are a third tail outcome beside “regularly varying” and “truncated”, but every dragon-king test is only as good as its power-law null.</li>
+              </ul>
+              <span class="go">Open fitting and testing <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Fitting and testing sections"><a href="foundations-fitting.html#distributions">Distributions</a><a href="foundations-fitting.html#relations">Scaling relations</a><a href="foundations-fitting.html#dimensions">Fractal dimensions</a><a href="foundations-fitting.html#dragon-kings">Dragon-kings</a><a href="foundations-fitting.html#checklists">Checklists</a><a href="foundations-fitting.html#facts">Facts</a></nav>
+          </div>
+          <div class="door-wrap">
+            <a class="door door--math" href="foundations-mechanisms.html">
+              <span class="eyebrow">Subpage · mechanisms</span>
+              <h3>Mechanisms</h3>
+              <ul>
+                <li>The mean-field avalanche exponents 3/2 and 2 come from critical branching, subcritical branching with a drifting rate, Griffiths phases, thresholded non-critical noise and latent-variable mixtures, so the value alone discriminates nothing.</li>
+                <li>Finite-size collapse, exponent relations, shape collapse and their response to a controlled change separate criticality from its imitators.</li>
+                <li>Growth-process exponents are ratios of rates and tunable. Barabási–Albert's 3 and Gabaix's 1 are special constraints, not universality.</li>
+                <li>A scaling law describes, then constrains. It becomes causal only when a mechanism's preconditions are independently verified and an intervention moves the exponent or cutoff as predicted.</li>
+              </ul>
+              <span class="go">Open mechanisms <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Mechanisms sections"><a href="foundations-mechanisms.html#routes">Routes</a><a href="foundations-mechanisms.html#criticality">Criticality</a><a href="foundations-mechanisms.html#ladder">Ladder</a><a href="foundations-mechanisms.html#soc">SOC</a><a href="foundations-mechanisms.html#optimization">Optimization</a><a href="foundations-mechanisms.html#growth">Growth</a><a href="foundations-mechanisms.html#mechanism-table">Mechanism table</a><a href="foundations-mechanisms.html#causation">Causation</a></nav>
+          </div>
+        </div>
+        <div class="door-wrap" style="margin-top: var(--s-5)">
+          <a class="door door--math" href="foundations-log-bases.html">
+            <span class="eyebrow">Subpage · reading log–log plots</span>
+            <h3>Log bases and slopes</h3>
+            <ul>
+              <li>log<sub>10</sub>, log<sub>2</sub> and ln differ only by a fixed factor, like centimetres and inches. One power law drawn in all three bases has the same slope.</li>
+              <li>The base does matter for intercepts, for plots with only one log axis, and for formulas with a single log, such as the maximum-likelihood exponent.</li>
+            </ul>
+            <span class="go">Open log bases and slopes <span aria-hidden="true">→</span></span>
+          </a>
+          <nav class="toc" aria-label="Log bases sections"><a href="foundations-log-bases.html#rulers">One ruler</a><a href="foundations-log-bases.html#stretch">Stretching a log</a><a href="foundations-log-bases.html#why">Why the slope survives</a><a href="foundations-log-bases.html#matters">Where the base matters</a><a href="foundations-log-bases.html#units">Decades and doublings</a></nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVENTIONS AND MARKS -->
+  <section class="wrap sec" id="conventions" aria-labelledby="conv-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Marks and conventions</span><p class="note">This section does not grade on the A–E ladder; it uses the overview report's four tiers. <a href="index.html#read">How the site grades evidence</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="conv-h">Many published disagreements about exponents are mismatches of convention</h2>
+          <p>The same tail can be quoted as a density exponent, a cumulative exponent, a Zipf rank exponent or an extreme-value index. Every exponent on this page says which one it is when it matters, and every number keeps the mark its report gave it.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <span class="eyebrow">Marks, as the overview report defines them</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="mk">none</span></span><span><b>Unmarked.</b> “Checked against the cited source during the research.”</span></li>
+              <li><span><span class="mk mk--dag">†</span></span><span><b>Dagger.</b> A standard value cited from the primary literature but not re-read during the research. Spot-check before quoting.</span></li>
+              <li><span><span class="mk mk--unv">unverified</span></span><span><b>Unverified.</b> A figure the notes recalled from memory or could not pin down.</span></li>
+              <li><span><span class="mk mk--ih">derived</span></span><span><b>Derived.</b> Arithmetic or a derivation sketched in the notes rather than sourced. It inherits the status of its inputs.</span></li>
+              <li><span><span class="mk mk--pre">arXiv</span></span><span><b>arXiv.</b> Read on the arXiv preprint server. The report does not say whether or where it was later published.</span></li>
+              <li><span><span class="mk mk--blog">blog</span></span><span><b>Blog post.</b> Not peer-reviewed.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="eyebrow">One tail, four ways to write it</span>
+            <div class="table-wrap" style="margin-top: var(--s-4)">
+              <table>
+                <thead><tr><th>Convention</th><th>Exponent</th><th>Example</th></tr></thead>
+                <tbody>
+                  <tr><td>Density (default here)</td><td class="num">p(x) ∝ x<sup>−α</sup></td><td class="num">α = 2</td></tr>
+                  <tr><td>Cumulative (CCDF)</td><td class="num">α − 1</td><td class="num">1</td></tr>
+                  <tr><td>Zipf rank–size</td><td class="num">1/(α − 1)</td><td class="num">1</td></tr>
+                  <tr><td>Extreme-value index</td><td class="num">ξ = 1/(α − 1)</td><td class="num">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tcap">Also α = 3 ↔ ξ = ½, the finite-variance boundary; and the avalanche τ ≈ 1.5 ↔ ξ = 2, an infinite mean. The table and both examples are from <i>Power law foundations and mechanisms</i>; the overview report adds that many published “disagreements” about exponents are really mismatches between these conventions.</p>
+          </div>
+        </div>
+        <div class="callout callout--math" style="margin-top: var(--s-5)">
+          <p class="small"><strong>Wording tiers for scaling ranges.</strong> Under one decade, a measurement is at most a <b>complexity index</b>. Over 1–2 decades with a matched null and a benchmark, it is a <b>limited-range fractal</b>. Only two or more decades with a passed null earn <b>fractal</b>. The standard is set out on the <a href="fractals.html#standard">Fractals page</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR HATS -->
+  <section class="wrap sec" id="hats" aria-labelledby="hats-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Four hats</span><p class="note">The four-way classification is the overview report's synthesis. No single source in its notes sets it out side by side. The home page gives the <a href="index.html#read">short version</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="hats-h">A power law is one functional form wearing four different hats</h2>
+          <p>“Power law” names at least four distinct mathematical objects whose only common feature is a straight line on log–log axes. They need different estimators and different null models, and evidence for one says nothing about another.</p>
+        </div>
+        <div class="hats">
+          <div class="hat"><span class="no">1</span><span class="law">p(x) ∝ x<sup>−α</sup></span><h3>A probability distribution with a power-law tail, for x ≥ x<sub>min</sub></h3><p><b>Fit</b>Maximum likelihood with x<sub>min</sub> chosen by Kolmogorov–Smirnov distance, stating discrete or continuous likelihood.</p><p><b>Beat</b>Log-normal, stretched exponential and power law with cutoff, by likelihood ratio with a p-value.</p></div>
+          <div class="hat"><span class="no">2</span><span class="law">y ≈ c·x<sup>β</sup></span><h3>A deterministic scaling relation between two measured variables, as in allometry</h3><p><b>Fit</b>Standardized or major-axis regression, or a measurement-error-corrected fit, with phylogenetic control for species.</p><p><b>Beat</b>A curved, quadratic-in-log model, and within-group against across-group fits.</p></div>
+          <div class="hat"><span class="no">3</span><span class="law">S(f) ∝ f<sup>−β</sup></span><h3>A power-law spectrum: 1/f-type noise</h3><p><b>Fit</b>Spectral, wavelet, DFA or Hurst estimators, reporting the frequency range and crossovers.</p><p><b>Beat</b>Superposed Lorentzians, non-stationarity and short-memory models.</p></div>
+          <div class="hat"><span class="no">4</span><span class="law">C(τ) ∝ τ<sup>−γ</sup></span><h3>A power-law decay of correlations or response functions</h3><p><b>Fit</b>The same family of estimators as spectra, to which correlations are tied by the Wiener–Khinchin theorem.</p><p><b>Beat</b>The same nulls as spectra: Lorentzian sums, non-stationarity, short memory.</p></div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p>A power-law distribution of object sizes does not imply power-law spatial correlations, and a mass–metabolism scaling relation says nothing about how body masses are distributed. <strong>Fractal dimensions sit across hats 2 and 4.</strong> A box count N(ε) ∝ ε<sup>−D</sup> is a scaling relation, while mass–radius or correlation-integral scaling is a power-law correlation, so a claim of “fractal structure” must meet the standards of both: a scale window, a local-slope plot showing a plateau, and a randomized or non-fractal pattern with matched density and cutoffs as the null.</p>
+          <p>Hats 3 and 4 are tied together. For fractional Gaussian noise with Hurst exponent H, the spectral exponent is β = 2H − 1; for its integral, fractional Brownian motion, β = 2H + 1, and the graph has dimension D = 2 − H (Mandelbrot &amp; Van Ness 1968 <span class="mk mk--dag">†</span>).</p>
+          <p>The overview report condenses these into a minimum reporting standard for any claimed power law. The fuller checklists, one per hat, are on <a href="foundations-fitting.html#checklists">Fitting and testing</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCALE-FREE -->
+  <section class="wrap sec" id="scale-free" aria-labelledby="sf-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Why they matter</span><p class="note">Real data are at best asymptotically scale-free. The definitions below say what that means.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="sf-h">“No characteristic scale” and “power law” are the same statement</h2>
+        </div>
+        <div class="prose">
+          <p>Scale invariance means f(λx) = g(λ)·f(x) for every λ &gt; 0: rescaling the argument only rescales the function. The only continuous nontrivial solutions are power laws, f(x) = C·x<sup>k</sup> (<a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005</a>). This uniqueness theorem is why any mechanism that removes all characteristic scales must output a power law.</p>
+          <p>Because real data are at best <em>asymptotically</em> scale-free, the rigorous generalization is <strong>regular variation</strong>: P(X &gt; x) = x<sup>−(α−1)</sup>·ℓ(x), where ℓ varies slowly. It allows arbitrary deviations at finite x while the tail exponent stays identifiable, and Voitalov and colleagues argue it should be the working definition of a power-law distribution (<a href="https://arxiv.org/abs/1811.02071">Voitalov et al. 2019</a>). For finite-range biological scaling, Barenblatt's <em>intermediate asymptotics</em> is the right frame: a power law describes behaviour between an inner cutoff (molecule, cell) and an outer cutoff (organism, system), not a law at all scales (Barenblatt 1996 <span class="mk mk--dag">†</span>).</p>
+          <h3>Heavy tails make the exponent matter more than the fit</h3>
+          <p>For p(x) ∝ x<sup>−α</sup>, the m-th moment exists only when m &lt; α − 1. <strong>The mean diverges for α ≤ 2 and the variance for α ≤ 3.</strong> The largest of n observations grows roughly as n<sup>1/(α−1)</sup>, so sample means never settle (Newman 2005). Sums of such variables escape the Gaussian central limit theorem and converge, under the generalized theorem, to Lévy-stable laws, which themselves have power-law tails (Metzler &amp; Klafter 2000 <span class="mk mk--dag">†</span>).</p>
+          <p>Stumpf and Porter draw the sobering corollary: because power laws “emerge naturally” when heavy-tailed variables are summed, finding one is “less remarkable” than it looks. They advise asking first whether a distribution is heavy-tailed at all, before trying to confirm a power-law fit (<a href="https://people.maths.ox.ac.uk/porterm/papers/critical.pdf">Stumpf &amp; Porter 2012</a>). Taleb's treatment of “preasymptotics” makes the same point for applied statistics: under fat tails, sample variances, correlations and R² become unreliable (<a href="https://arxiv.org/abs/2001.10488">Taleb 2020</a> <span class="mk mk--unv">arXiv ID unverified</span>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGOROUS TESTS -->
+  <section class="wrap sec" id="tests" aria-labelledby="tests-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Rigorous tests</span><p class="note">The fitting recipe, its sample-size limits and the checklists are on <a href="foundations-fitting.html#distributions">Fitting and testing</a>. This section gives what the tests found.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="tests-h">Rigorous tests demote most celebrated power laws to “plausible tails”</h2>
+          <p>The modern standard, from Clauset, Shalizi and Newman (CSN), fits the tail by maximum likelihood, picks its lower cutoff by minimizing the Kolmogorov–Smirnov distance, tests plausibility by bootstrap (the power law is rejected if p ≤ 0.1), and compares alternatives by likelihood ratio. A large p-value does not prove a power law; it only fails to rule one out.</p>
+        </div>
+        <div class="prose">
+          <p>Applied to 24 classic heavy-tailed datasets, the recipe was humbling. <strong>The pure power law was ruled out for 7:</strong> HTTP transfer sizes, earthquakes, web links, forest fires, Forbes-400 wealth, web hits and metabolic-network degree. The other 17 were merely “consistent”. Only word frequencies in <i>Moby Dick</i> earned “good” support (α̂ = 1.95, p = 0.49), a per-dataset label confirmed in CSN's Tables 6.1–6.3 (arXiv version, read 5 Dec 2026). Even there the log-normal is not excluded (likelihood ratio 0.395, p = 0.69). “For almost a dozen data sets” a power law with exponential cutoff was clearly favoured (<a href="https://wiki.santafe.edu/images/6/66/CSN_07_PowerlawDistributionsInEmpiricalData_arxiv.pdf">CSN 2009</a>).</p>
+          <p>The most important sentence in the paper concerns the log-normal: it “is not ruled out for any of our data sets, save the HTTP connections. In every case it is a plausible alternative.” The reason is structural. A log-normal's log-density is a parabola in ln x, and with a large spread it is nearly straight over any realistic window. CSN conclude that no test is likely to separate the two “unless we have an extremely large data set”. Small changes to a generative model flip one into the other: multiplicative growth gives a log-normal, and the same growth with a reflecting floor or random stopping gives a power law (<a href="https://projecteuclid.org/journals/internet-mathematics/volume-1/issue-2/A-Brief-History-of-Generative-Models-for-Power-Law-and/im/1089229510.full">Mitzenmacher 2004</a>). The home page's <a href="index.html">power law or log-normal</a> demonstration shows the same thing over a chosen number of decades.</p>
+        </div>
+
+        <h3 class="sub">Network science became the main battleground</h3>
+        <div class="words">
+          <div class="exch">
+            <h3>Are real networks scale-free?</h3>
+            <div class="side">
+              <span class="who">Broido &amp; Clauset 2019 · 928 networks</span>
+              <p>Only about 4% showed the strongest evidence of scale-free degree distributions; social networks are “at best weakly scale free”; a handful of technological and biological networks qualify as strongly scale-free; the log-normal fit as well or better in most comparisons.</p>
+            </div>
+            <div class="side">
+              <span class="who">Voitalov et al. 2019 · reply</span>
+              <p>Using the regularly varying definition and consistent extreme-value estimators, scale-free networks are “substantially more prevalent than previously believed”. The strict test demands “power laws of pristine purity”.</p>
+            </div>
+            <div class="side">
+              <span class="who">Artico et al. 2020 · reply</span>
+              <p>A modified Kolmogorov–Smirnov test that handles dependence and tail sensitivity classifies almost 65% of the tested networks (those where the test has at least 80% power) as power-law. Failing to reject a power law is not confirmation.</p>
+            </div>
+            <div class="side">
+              <span class="who">Barabási 2018 · reply <span class="mk mk--blog">blog</span></span>
+              <p>Theory predicts power laws with cutoffs and corrections, and the five-tier scheme is arbitrary. This reply was a blog post, not peer-reviewed.</p>
+            </div>
+            <div class="side">
+              <span class="who">Holme 2019 · commentary</span>
+              <p>Reframes the dispute as “statistical” versus “emergent” scale-freeness, and gives both a legitimate role.</p>
+            </div>
+            <p class="note">The report's verdict: <strong>the answer depends on definitions</strong>, a pure power law above x<sub>min</sub> or a regularly varying tail, a plausibility test or a likelihood preference, and a rigorous review should report the debate rather than pick a winner. The notes record inconsistent tier percentages across the arXiv abstract, the published version and Holme's commentary, so any number beyond the 4% is <span class="mk mk--unv">unverified</span>.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Scaling relations and fractal dimensions fail in their own ways</h3>
+        <div class="prose">
+          <p><strong>Scaling relations.</strong> Ordinary least squares on log–log data estimates a prediction slope that is biased toward zero when x carries error; major-axis and standardized-major-axis fits estimate the “law-like” line, and species need phylogenetic correction because they are not independent data points (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2006/warton2006a.pdf">Warton et al. 2006</a>). More fundamentally, mammalian basal metabolic rate against mass shows <strong>convex curvature on log–log axes</strong>: it is “not a pure power law”, which is why datasets weighted toward small species give exponents near 2/3 and those weighted toward large species about 3/4 (<a href="https://www.nature.com/articles/nature08920">Kolokotrones et al. 2010</a>). Much of the long 2/3-versus-3/4 argument dissolves once there is no single exponent to estimate. The full analysis is on <a href="life-metabolic.html#mammals">Metabolic scaling and networks</a>.</p>
+          <p><strong>Fractal dimensions.</strong> Avnir, Biham, Lidar and Malcai surveyed 96 experimental fractal claims in <i>Physical Review</i> journals from 1990 to 1996. <strong>The scaling ranges centred on about 1.3 decades, mostly between 0.5 and 2.0</strong>, usually ending at data limits or crossover bends, and “the ability to fit data to [a power law] does not imply fractality” (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998</a>). In ecology, Halley et al. show that random, non-fractal point patterns can look fractal over about two decades, that box-counting estimates curve artifactually at both scale extremes, and that regression p-values on log–log points are invalid because the points are not independent (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>).</p>
+        </div>
+        <div class="callout callout--warn" style="margin-top: var(--s-5)">
+          <p class="small"><strong>A correction between the two reports.</strong> Halley et al. treat fewer than two decades as “clearly problematic” and note that relationships over more than three are “very rare, in any branch of science”; they set no three-decade minimum. The overview report's “at least three decades” was a misreading of that sentence, corrected on 5 Dec 2026 after the paper was re-read; the later report, <i>Power law foundations and mechanisms</i>, had it right. Either way, none of the “decades” rules is a formal statistical criterion. The overview found no sourced power analysis showing how many decades are needed to tell a power law from a log-normal at a given n.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURRING EXPONENTS -->
+  <section class="wrap sec" id="exponents" aria-labelledby="exp-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Recurring exponents</span><p class="note">All values are density exponents unless stated. Why 3/2 and 2 recur is set out on <a href="foundations-mechanisms.html#criticality">Mechanisms</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="exp-h">Recurring exponents are suggestive, not diagnostic</h2>
+          <p>Tail exponents cluster in three places. The overview report reads two of the clusters as signatures of a mechanism class, and adds two cautions.</p>
+        </div>
+        <div class="clusters">
+          <div class="cluster"><span class="v">≈ 3/2</span><p>Neuronal avalanches, mean-field Barkhausen noise, Kagan-corrected earthquake moments, and possibly rain and fires. Most parsimoniously read as “cascade near a branching ratio of 1”, a mean-field class.</p></div>
+          <div class="cluster"><span class="v">≈ 2</span><p>Zipf-type rank-size laws for words, cities and firms. The signature of proportional growth with a floor.</p></div>
+          <div class="cluster"><span class="v">≈ 3</span><p>Citations, protein-interaction degree, and the Barabási–Albert prediction.</p></div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>First caution: the finance “inverse cubic law” is a <em>cumulative</em> exponent, which puts its density exponent near 4, so it does not belong to the citation cluster. Second: the notes found no meta-analysis testing whether this clustering is statistically non-random across disciplines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTES -->
+  <section class="wrap sec" id="routes" aria-labelledby="routes-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Mechanisms in brief</span><p class="note">The derivations, the mechanism table and the evidence ladder for criticality are on <a href="foundations-mechanisms.html#routes">Mechanisms</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="routes-h">About four mathematical routes generate nearly every power law</h2>
+          <p>Roughly a dozen named mechanisms have been proposed, and many are re-inventions: Yule's 1925 model reappears as Simon's, Price's and Barabási–Albert's (<a href="https://arxiv.org/pdf/physics/0601192">Simkin &amp; Roychowdhury 2011</a>). Stripped of their names, they reduce to about four distinct routes. The reduction is the overview report's own synthesis.</p>
+        </div>
+        <div class="routes">
+          <div class="route"><span class="no">Route 1</span><h3>An exponential of an exponential</h3><p>If X = e<sup>μT</sup> and the “age” T is exponential with rate ν, then P(X &gt; x) = x<sup>−ν/μ</sup>. The exponent is a ratio of rates. Multiplicative growth belongs here, but needs a boundary: pure Gibrat growth gives a log-normal, and only growth repelled from zero gives a power law, with the Kesten exponent μ solving E[a<sup>μ</sup>] = 1. Rich-get-richer sits on a knife-edge: only exactly linear attachment gives a power law (Krapivsky, Redner &amp; Leyvraz 2000 <span class="mk mk--dag">†</span>).</p><div class="row"><span class="chip chip--warn">Tunable</span><a class="small" href="foundations-mechanisms.html#growth">Growth processes</a></div></div>
+          <div class="route"><span class="no">Route 2</span><h3>Random-walk first passage and absorption</h3><p>An unbiased one-dimensional walk returns to its origin with first-passage density ∝ T<sup>−3/2</sup>. A branching process with mean offspring exactly 1 and finite variance has total progeny ∝ s<sup>−3/2</sup> and duration ∝ t<sup>−2</sup>, whatever the offspring law (Otter 1949 <span class="mk mk--dag">†</span>). Below criticality an exponential cutoff appears; above it the process explodes.</p><div class="row"><span class="chip chip--math">Universal (3/2, 2)</span><a class="small" href="foundations-mechanisms.html#criticality">Criticality</a></div></div>
+          <div class="route"><span class="no">Route 3</span><h3>Fixed points of coarse-graining</h3><p>At a continuous phase transition the correlation length diverges, and a power law replaces the exponential because no scale is left. The renormalization group explains why exponents are universal: microscopic details are “irrelevant” and shrink. The catch is that ordinary criticality must be tuned, and self-organized criticality's sandpiles turn out to be ordinary absorbing-state transitions with the tuning hidden in the slow drive (<a href="https://arxiv.org/abs/cond-mat/9910454">Dickman et al. 2000</a> <span class="mk mk--pre">arXiv</span>). Constant-flux cascades such as K41 turbulence sit alongside.</p><div class="row"><span class="chip chip--math">Universal; K41 near-universal</span><a class="small" href="foundations-mechanisms.html#soc">Self-organized criticality</a></div></div>
+          <div class="route"><span class="no">Route 4</span><h3>Constrained optimization, or maximum entropy in log variables</h3><p>Highly Optimized Tolerance derives power laws from designs that allocate limited resources against common perturbations: “robust yet fragile”, with exponents set by constraint geometry (<a href="https://link.aps.org/doi/10.1103/PhysRevE.60.1412">Carlson &amp; Doyle 1999</a>). Maximizing entropy with a fixed ⟨ln x⟩ gives a power law, but this is descriptive, not causal, unless something explains why ⟨ln x⟩ is the constrained quantity.</p><div class="row"><span class="chip chip--warn">Tunable</span><a class="small" href="foundations-mechanisms.html#optimization">Optimization</a></div></div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p>Some routes need no dynamics at all. If y has a nonzero density at 0, then x = 1/y has a tail ∝ x<sup>−2</sup> (Newman 2005). Mixtures, sampling and superstatistics give Pareto tails through heterogeneity alone.</p>
+          <p><strong>Universal versus tunable is itself a test.</strong> If an exponent drifts with a measurable rate ratio across similar systems, an explanation from a renormalization-group critical point is unlikely. If it stays pinned across very different micro-realizations and obeys scaling relations, a fixed-point explanation gains weight. The full table of what sets each exponent is on <a href="foundations-mechanisms.html#mechanism-table">Mechanisms</a>.</p>
+          <h3>The same law can have many causes</h3>
+          <p>A power law by itself carries very little information about its cause. Ecological sampling and mixing produce power laws “without complexity” (<a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1461-0248.2005.00738.x">Solow 2005</a>), and non-critical neural models reproduce avalanche exponents <em>and</em> their scaling relations (Touboul &amp; Destexhe 2017 <span class="mk mk--dag">†</span>). The report's evidence hierarchy, strongest first:</p>
+        </div>
+        <ol class="ladder4" style="margin-top: var(--s-4); max-width: var(--measure)">
+          <li><span>1</span><span><b>Direct measurement of the micro-dynamics the mechanism posits:</b> the attachment kernel, the growth-rate distribution, the branching ratio.</span></li>
+          <li><span>2</span><span><b>Co-varying predictions:</b> finite-size scaling with cutoffs that move as L<sup>D</sup>, exponent relations between size, duration and their joint scaling, and collapse of average avalanche shapes.</span></li>
+          <li><span>3</span><span><b>Response to perturbation or tuning.</b></span></li>
+          <li><span>4</span><span><b>The distributional form alone</b>, which is weakest.</span></li>
+        </ol>
+        <p class="tcap" style="margin-top: var(--s-4)">Deviations are informative too: “dragon-king” outliers above the tail signal extra amplifying feedback beyond the mechanism that generates the bulk (<a href="https://arxiv.org/abs/0907.4290">Sornette 2009</a>). How to test for them is on <a href="foundations-fitting.html#dragon-kings">Fitting and testing</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRACTALS -->
+  <section class="wrap sec" id="fractals" aria-labelledby="frac-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Fractals</span><p class="note">The <a href="fractals.html">Fractals section</a> treats mathematical and natural fractals in depth. This section shows why they inherit every problem of power laws.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="frac-h">Fractals are power laws in geometry, with the same finite windows</h2>
+          <p><strong>A fractal dimension is by definition a power-law exponent.</strong> Box counts N(ε) ∝ ε<sup>−D</sup>, mass–radius M(R) ∝ R<sup>D</sup>, area–perimeter P ∝ A<sup>D/2</sup> and the correlation integral C(r) ∝ r<sup>D₂</sup> are all power laws, so short windows, curvature, windows chosen after seeing the data and finite-size cutoffs carry straight over.</p>
+        </div>
+        <div class="prose">
+          <p>Richardson's coastline data follow L(G) = F·G<sup>1−D</sup> for ruler length G. From them Mandelbrot extracted D ≈ 1.25 for the west coast of Britain, 1.13 for Australia and 1.02 for nearly smooth South Africa (<a href="https://users.math.yale.edu/~bbm3/web_pdfs/howLongIsTheCoastOfBritain.pdf">Mandelbrot 1967</a>).</p>
+          <h3>Different dimensions agree only under conditions</h3>
+          <p>Hausdorff, box-counting and similarity dimensions agree for self-similar sets satisfying the open-set condition, but can differ otherwise (Hutchinson 1981 <span class="mk mk--dag">†</span>). Heterogeneous <em>measures</em>, such as blood-flow distribution, need a full spectrum, written as generalized dimensions D<sub>q</sub> or as the singularity spectrum f(α) (<a href="https://link.aps.org/doi/10.1103/PhysRevA.33.1141">Halsey et al. 1986</a>). <strong>Self-affine objects scale differently along different axes</strong> and have no single scale-free dimension: topography, fracture surfaces and physiological time series are set by a Hurst exponent H, with graph dimension 2 − H. Box-counting a self-affine signal without rescaling the axes is a classic error, and one directly relevant to heart-rate or EEG analysis.</p>
+          <h3>Six mechanism classes generate most natural fractals</h3>
+        </div>
+        <div class="table-wrap ttab" style="margin-top: var(--s-3)">
+          <table>
+            <thead><tr><th>Class</th><th>Example and value</th><th>Kind of self-similarity</th></tr></thead>
+            <tbody>
+              <tr><td>1. Laplacian growth with tip screening</td><td>Diffusion-limited aggregation, D ≈ 1.71 in 2D; dielectric breakdown, viscous fingering, electrodeposition and bacterial colonies share the harmonic field, so their reported dimensions cluster near 1.6–1.75 in 2D. The individual experimental values are textbook figures that were not re-verified.</td><td>Statistical, universal exponents</td></tr>
+              <tr><td>2. Criticality</td><td>Percolation clusters at threshold, D = 91/48 in 2D</td><td>Statistical, universal exponents</td></tr>
+              <tr><td>3. Recursive developmental rules</td><td>L-systems and iterated function systems (Lindenmayer 1968 <span class="mk mk--dag">†</span>)</td><td>Near-deterministic</td></tr>
+              <tr><td>4. Optimization of transport networks</td><td>Optimal channel networks reproduce Hack and Horton scaling in rivers (Rinaldo et al. 2014 <span class="mk mk--dag">†</span>)</td><td>Universality still debated</td></tr>
+              <tr><td>5. Multiplicative cascades</td><td>Turbulence and rain (Meneveau &amp; Sreenivasan 1987 <span class="mk mk--dag">†</span>)</td><td>Not characterized by the report</td></tr>
+              <tr><td>6. Chaotic dynamics</td><td>Strange attractors are fractal (see <a href="#chaos">below</a>)</td><td>Not characterized by the report</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <h3>Laplacian growth is a clean model of nonlinear causation</h3>
+          <p>A bump on a growing interface sits in a steeper gradient, so it grows faster, while surface tension stabilizes short wavelengths. Protruding tips intercept incoming flux and <strong>screen</strong> the fjords, which then almost never grow. In the dielectric-breakdown model growth probability goes as |∇φ|<sup>η</sup>, and tuning η moves the pattern from compact to nearly linear. The outcome combines <strong>statistical determinism of the exponent with individual unpredictability of form</strong>: two runs with identical rules give the same D and entirely different branches, a close structural analogue of chaos although the mechanism is not chaotic. Capillarity sets the lower cutoff and depletion the upper one, which gives a mechanistic reason for Avnir's finite windows. Romanesco broccoli offers a developmental parallel, in which perturbed floral gene networks make meristems reiterate (<a href="https://www.science.org/doi/10.1126/science.abg5999">Azpeitia et al. 2021</a>); the notes flag this mechanistic summary as partly from memory <span class="mk mk--unv">partly unverified</span>.</p>
+          <h3>The widest natural windows are atmospheric and geophysical</h3>
+          <p>Cloud and rain area–perimeter scaling holds over roughly six decades of area, about three of length <span class="mk mk--ih">derived</span>. Brittle fracture surfaces show an apparently universal large-scale roughness exponent ζ ≈ 0.8 crossing over to ζ ≈ 0.5 at small scales, and a single fit across the crossover yields a meaningless intermediate value (<a href="https://arxiv.org/html/cond-mat/0207360">Bouchaud et al.</a> <span class="mk mk--pre">arXiv</span>). Galaxy clustering is fractal-like only at small separations, as the local slope of a crossover: the correlation function ξ(r) ∝ r<sup>−1.8</sup> is graded D/E by the Astrophysics report (<a href="cosmos-structure.html#fractal-universe">Structure, galaxies and black holes</a>). WiggleZ found the correlation dimension within 1% of 3 at about 70–81 h⁻¹ Mpc and excluded D₂ &lt; 2.97 from about 80 to 300 h⁻¹ Mpc (<a href="https://ui.adsabs.harvard.edu/abs/2012MNRAS.425..116S/abstract">Scrimgeour et al. 2012</a>). Biological fractals have few generations, about 23 airway generations <span class="mk mk--dag">†</span> and fewer than ten branching orders in many trees, so their windows sit around 1–2 decades, where random structures with matched cutoffs can mimic non-trivial “dimensions” (Malcai et al. 1997 <span class="mk mk--dag">†</span>). Records of the widest windows are on the <a href="fractals.html#records">Fractals page</a>, and the mechanisms of natural fractals on <a href="fractals-statistical.html#mechanisms">Statistical fractals</a>.</p>
+          <h3>Geometry and size distributions are linked only by a shared scale-free process</h3>
+          <p>In percolation the hyperscaling relation τ = 1 + d/d<sub>f</sub> ties cluster-size statistics to cluster geometry (a standard result the report did not re-fetch). Korčák's island-size law shows how easily the link is over-claimed. Mandelbrot interpreted its exponent through the coastline dimension; the notes recall the relation as B = D/2 <span class="mk mk--unv">unverified</span>. Imre and Novotný argue that “the Korcak-exponent is not directly related to fractal dimension” (<a href="https://link.springer.com/article/10.1140/epjh/e2016-60039-8">Imre &amp; Novotný 2016</a>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAOS -->
+  <section class="wrap sec" id="chaos" aria-labelledby="chaos-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Chaos</span><p class="note">Chaos and power laws are often mentioned together. They are different animals that meet at a few precise places.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="chaos-h">Chaos is exponential, and meets scaling only at its borders</h2>
+          <p>Chaos is bounded, aperiodic, deterministic dynamics with a positive largest Lyapunov exponent λ. Errors grow as δ(t) ≈ δ₀e<sup>λt</sup>, so the forecast horizon grows only logarithmically with better initial precision, T ≈ (1/λ)·ln(Δ/δ₀). <strong>This is exponential, not power-law, and it carries a characteristic time 1/λ, the opposite of scale-free.</strong></p>
+        </div>
+        <div class="prose">
+          <p>Most nonlinear systems are not chaotic. The Poincaré–Bendixson theorem rules out chaos in autonomous flows of fewer than three dimensions, although a one-dimensional non-invertible map such as the logistic map can be chaotic (Strogatz 2015 <span class="mk mk--dag">†</span>; Ott 2002 <span class="mk mk--dag">†</span>). For flows with many interacting scales, Lorenz found a stronger result: small-scale errors saturate quickly and cascade upscale, imposing a <em>finite</em> predictability limit, the “real butterfly effect” (Lorenz 1969 <span class="mk mk--dag">†</span>). For mid-latitude weather, practical predictability is about 10 days and <strong>the intrinsic limit is about 14–15 days</strong>; cutting initial-condition error tenfold would add only 3–5 days (<a href="https://journals.ametsoc.org/view/journals/atsc/76/4/jas-d-18-0269.1.xml">Zhang et al. 2019</a>). The notes flag an open debate over how “intrinsic” that limit is.</p>
+          <h3>Three borders where chaos and scaling meet</h3>
+          <p><strong>1. The geometry of strange attractors is fractal.</strong> Grassberger and Procaccia's correlation integral scales as C(l) ∝ l<sup>ν</sup>, and they proved ν ≤ information dimension ≤ Hausdorff dimension, with tight inequalities in practice (<a href="https://www.sciencedirect.com/science/article/abs/pii/0167278983902981">Grassberger &amp; Procaccia 1983</a>).</p>
+        </div>
+        <div class="table-wrap gptab" style="margin-top: var(--s-4); max-width: 46rem">
+          <table>
+            <thead><tr><th>System</th><th>Correlation exponent ν</th><th>Dimension D (literature)</th></tr></thead>
+            <tbody>
+              <tr><td>Lorenz attractor</td><td class="num">2.05 ± 0.01</td><td class="num">≈ 2.06</td></tr>
+              <tr><td>Hénon map</td><td class="num">1.25 ± 0.02</td><td class="num">1.261</td></tr>
+              <tr><td>Logistic map at Feigenbaum point</td><td class="num">0.500 ± 0.005</td><td class="num">0.538</td></tr>
+              <tr><td>Kaplan–Yorke map</td><td class="num">1.42 ± 0.02</td><td class="num">1.431</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p><strong>2. Transitions into chaos are dynamical critical points.</strong> For unimodal maps with a quadratic maximum, period-doubling bifurcations accumulate geometrically with the universal ratio δ = 4.6692016… and rescaling α = 2.5029078…, because both come from a fixed point of a functional renormalization operator (Feigenbaum 1978 <span class="mk mk--dag">†</span>), made rigorous with a computer-assisted proof (Collet, Eckmann &amp; Lanford 1980 <span class="mk mk--dag">†</span>; Lanford 1982 <span class="mk mk--dag">†</span>). Just past the accumulation point, <strong>the Lyapunov exponent itself grows as a power law, λ ∝ (r − r<sub>∞</sub>)<sup>τ</sup> with τ = ln 2/ln δ ≈ 0.4498</strong> (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.45.154">Huberman &amp; Rudnick 1980</a>). At r<sub>∞</sub> itself λ = 0, the attractor is a Cantor set, and sensitivity grows as a power of time rather than exponentially. This “weak chaos” is the precise dynamical meaning of “edge of chaos” (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7512731/">generalized Pesin identity</a>). Mercury-convection experiments measured δ near Feigenbaum's value; the notes recall about 4.4 <span class="mk mk--unv">unverified</span> (Libchaber, Laroche &amp; Fauve 1982 <span class="mk mk--dag">†</span>).</p>
+          <p><strong>3. Intermittency thresholds</strong> near a tangent bifurcation give power-law laminar phases, and 1/f spectra for maps x → x + x<sup>z</sup> (Manneville 1980 <span class="mk mk--dag">†</span>; Procaccia &amp; Schuster 1983 <span class="mk mk--dag">†</span>).</p>
+          <h3>1/f noise is a common form, not a common cause</h3>
+          <p>Ward and Greenwood's review documents 1/f spectra across physics, biology, geophysics, economics and music, and states that “no generally recognized physical explanation of 1/f noise has been proposed” (<a href="http://www.scholarpedia.org/article/1/f_noise">Ward &amp; Greenwood 2007</a>). A sum of a few Lorentzian relaxations with spread-out time constants gives approximate 1/f over a few decades with no criticality or chaos at all. So 1/f spectra in heart rate, gait or neural activity are <em>consistent with</em> criticality or chaos, but do not <em>diagnose</em> either.</p>
+          <h3>Contested and adjacent ideas</h3>
+          <p>The “edge of chaos” as a general principle of adaptive computation is contested. When Mitchell, Hraber and Crutchfield re-ran Packard's evolving-cellular-automaton experiment, it “produced very different results” (<a href="https://arxiv.org/abs/adap-org/9303003v1">Mitchell, Hraber &amp; Crutchfield 1993</a> <span class="mk mk--pre">arXiv</span>). The report quotes only the replication's side. Critical slowing down before tipping points is often conflated with chaos but is not chaos: a dominant eigenvalue approaching zero at a fold bifurcation raises autocorrelation and variance, analysed with <em>linearized</em> dynamics (<a href="https://www.nature.com/articles/nature08227">Scheffer et al. 2009</a>). Noise-induced transitions give no warning, and false positives are common (Ditlevsen &amp; Johnsen 2010 <span class="mk mk--dag">†</span>).</p>
+          <h3>Biology hosts genuine chaos</h3>
+          <p>May showed that the logistic map produces chaos at biologically plausible growth rates (May 1976 <span class="mk mk--dag">†</span>). Flour-beetle cultures were driven through predicted bifurcations into chaos (Costantino et al. 1997 <span class="mk mk--dag">†</span>), and a plankton mesocosm kept for more than eight years showed positive Lyapunov exponents (Benincà et al. 2008 <span class="mk mk--dag">†</span>). Rogers, Johnson and Munch analysed 172 natural population time series and estimated that <strong>more than 30% are chaotic</strong>, against under 10% by earlier model-based methods, with chaos most common in plankton and insects. <strong>Among chaotic populations, Lyapunov exponents scaled as body mass<sup>−1/6</sup></strong>: a power law governing the <em>rate</em> of chaos, and a direct if unexpected bridge between allometry and nonlinear dynamics (<a href="https://www.nature.com/articles/s41559-022-01787-y">Rogers, Johnson &amp; Munch 2022</a>). Whether it reflects generation-time scaling should not be overclaimed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NONLINEARITY -->
+  <section class="wrap sec" id="nonlinearity" aria-labelledby="nl-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Does nonlinearity explain power laws?</span><p class="note">The overview report tests the idea that scaling laws reflect “nonlinear causal mechanisms”. Its verdict, evidence and corrected statement are given here as it states them. The philosophy of explanation is on <a href="foundations-mechanisms.html#causation">Mechanisms</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="nl-h">Nonlinearity is the habitat of many power laws, but neither sufficient nor strictly necessary</h2>
+          <p>The idea is right in spirit and imprecise in letter. Nonlinearity gives disproportionate effects, but most nonlinear systems still have characteristic scales. A power law needs something more specific: the removal of every characteristic scale over a window.</p>
+        </div>
+
+        <h3 class="sub" style="margin-top: 0">What holds up</h3>
+        <ol class="verdicts">
+          <li><p><strong>Additive, independent, finite-variance causation cannot create a power law.</strong> It gives a Gaussian with a characteristic scale. The generalized central limit theorem preserves heavy tails once they exist, but addition cannot generate them from thin-tailed inputs (Newman 2005).</p></li>
+          <li><p><strong>Every <em>dynamical</em> route contains an element that breaks simple proportional, separable causation:</strong> exponentiation, state-dependent (multiplicative) gain, thresholds and absorbing boundaries, cooperative interactions that span the system, and nonlinear transfer across scales. The quadratic advective term in Navier–Stokes drives the turbulent cascade; the sandpile toppling rule is a hard threshold; at a critical point the whole interaction structure fixes the exponents independently of the parts (Wilson 1983 <span class="mk mk--dag">†</span>).</p></li>
+          <li><p><strong>In critical and cascade systems, trigger size is decoupled from event size.</strong> The same single grain or spike can trigger an avalanche of any size up to the system size (Zapperi et al. 1995 <span class="mk mk--dag">†</span>), so the “cause” of a large event lies in the system's state and correlation structure, not in the proximate trigger.</p></li>
+          <li><p><strong>Non-additivity makes “how much of Y is due to X” ill-posed.</strong> In Strogatz's framing, nonlinear systems “can't be broken into parts” (Strogatz 2015 <span class="mk mk--dag">†</span>). In coupled nonlinear systems correlations appear, vanish and change sign (“mirage correlations”), and Granger causality's separability assumption fails. Convergent cross mapping exploits Takens embedding for this reason (<a href="https://cdanfort.w3.uvm.edu/csc-reading-group/sugihara-causality-science-2012.pdf">Sugihara et al. 2012</a>), and has its own failure modes under strong forcing and with short, noisy data (McCracken &amp; Weigel 2014 <span class="mk mk--dag">†</span>; Cobey &amp; Baskerville 2016 <span class="mk mk--dag">†</span>).</p></li>
+        </ol>
+
+        <h3 class="sub">Where the idea is imprecise or wrong</h3>
+        <ol class="verdicts">
+          <li><p><strong>Nonlinearity is nearly universal; power laws are not.</strong> Most nonlinear systems settle onto fixed points, limit cycles or chaotic attractors that carry characteristic scales: relaxation times, periods, 1/λ. Nonlinearity alone explains disproportionate effects. It does not explain the absence of a scale.</p></li>
+          <li><p><strong>Chaos yields exponential, not power-law, error growth.</strong> Power laws appear in chaotic systems only at their borders: the accumulation point, intermittency thresholds, weak chaos at λ = 0. The one exception is the fractal geometry of attractors.</p></li>
+          <li><p><strong>A pure power-law scaling relation is, in one sense, the <em>least</em> nonlinear thing possible.</strong> y = c·x<sup>β</sup> becomes exactly linear and additive after taking logs; a change of coordinates removes its “nonlinearity”. Genuine dynamical nonlinearity (feedback, thresholds, mode coupling) cannot be removed that way. The informative content of an allometric law is its exponent, its window and its curvature. Some scaling laws come from geometry or dimensional analysis with no causal feedback at all: the surface-to-volume 2/3, or Banavar et al.'s M<sup>d/(d+1)</sup> for <em>any</em> efficient directed transport network (<a href="https://www.nature.com/articles/20144">Banavar, Maritan &amp; Rinaldo 1999</a>).</p></li>
+          <li><p><strong>Several routes to power laws are kinematic or statistical, not dynamical:</strong> the inverse of a quantity, mixtures of exponentials, random typing, sampling of skewed distributions (Taylor's law), maximum entropy under a log constraint, and summing already heavy-tailed variables. Each yields a power law through a change of variables or through heterogeneity, with no feedback.</p></li>
+          <li><p><strong>Several of the canonical generators are linear in the state variable</strong> (the report's synthesis, not a quoted claim). A random walk with an absorbing boundary is linear diffusion, yet gives T<sup>−3/2</sup>. The expected population of a branching process evolves linearly, and the power law comes from sitting at eigenvalue 1 with an absorbing state at zero. A Kesten recursion x<sub>t+1</sub> = a<sub>t</sub>·x<sub>t</sub> + b<sub>t</sub> is affine in x; its heavy tail comes from random multiplicative coefficients plus repulsion from zero. A superposition of linear Lorentzian relaxations gives 1/f. Whether an absorbing boundary or a random coefficient counts as “nonlinear” is partly vocabulary, but the precise common ingredient is not nonlinearity of the equations of motion.</p></li>
+        </ol>
+
+        <h3 class="sub">The corrected statement</h3>
+        <blockquote class="corrected">
+          <p>A statistically established, multi-decade power law indicates that the processes producing the observable lack any characteristic scale within that window. In dynamical systems this most often arises from feedback held at <strong>marginal stability</strong>, the knife-edge between damping and amplification: branching ratio 1, a linear attachment kernel, E[a<sup>μ</sup>] = 1 for multiplicative growth repelled from zero, T = T<sub>c</sub>, a tangent bifurcation. It also arises from <strong>constant-flux cascades</strong> across scales, or from <strong>dimensional and geometric constraints</strong> that admit no intrinsic scale. It can arise kinematically from exponential transformations, mixtures or sampling, with no feedback at all. Disproportionate, non-separable causation is characteristic of the dynamical routes, but it is neither sufficient for a power law nor strictly necessary. The observation of a power law, even a rigorous one, underdetermines which route is operating.</p>
+          <footer>Quoted from the overview report <i>Power laws, fractals and chaos</i>.</footer>
+        </blockquote>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>The reframing turns a vague claim about nonlinearity into a testable <strong>“marginality hypothesis”</strong>. It asks what holds the system at the knife-edge: design (Highly Optimized Tolerance), a feedback loop (self-organized criticality's hidden tuning), a conservation or normalization constraint (Gabaix), evolution, or simply an observation window that happens to catch a near-marginal regime. It also says which deviations to expect. A slightly subcritical system shows an exponential cutoff, with s<sub>c</sub> ∝ (1 − m)<sup>−2</sup> for branching <span class="mk mk--ih">derived</span>, a derivation sketched in the notes rather than sourced. A supercritical system shows runaway growth and dragon-kings.</p>
+        </div>
+
+        <h3 class="sub">Two different ways small causes produce large effects</h3>
+        <div class="table-wrap ttab">
+          <table>
+            <thead><tr><th></th><th>Critical system</th><th>Chaotic system</th></tr></thead>
+            <tbody>
+              <tr><td>What is amplified</td><td>Response to a field; spatial fluctuations</td><td>Differences between individual trajectories</td></tr>
+              <tr><td>Amplification law</td><td>Power law in distance from criticality: χ ∝ ε<sup>−γ</sup></td><td>Exponential in time: e<sup>λt</sup></td></tr>
+              <tr><td>Requires tuning?</td><td>Yes (or self-organized, contested)</td><td>No; generic across parameter regions</td></tr>
+              <tr><td>Characteristic scale</td><td>Diverging ξ and τ; scale-free, fractal clusters</td><td>Finite 1/λ</td></tr>
+              <tr><td>Proportional response?</td><td>Yes for small enough fields, but the coefficient diverges</td><td>No for trajectories; often yes for averaged statistics (Ruelle 2009 <span class="mk mk--dag">†</span>)</td></tr>
+              <tr><td>Data signature</td><td>Power-law distributions, critical slowing down</td><td>Positive λ, fractal attractor, exponentially decaying correlations</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>A third route runs through threshold, excitable or cascade dynamics: action potentials, epidemics near R₀ = 1, failure cascades. A small trigger releases stored potential, and the size distribution sits at the critical-branching exponent 3/2. The report calls this the regime closest to what “power laws from nonlinear causation” usually intends. How the Brain section grades the neural case is on <a href="brain-dynamics.html#avalanches">Brain dynamics and criticality</a>.</p>
+        </div>
+
+        <div class="words" style="margin-top: var(--s-6)">
+          <div class="exch">
+            <h3>Can a coarse-grained description be causally better than a fine one?</h3>
+            <div class="side">
+              <span class="who">Hoel, Albantakis &amp; Tononi 2013</span>
+              <p>Coarse-grained macro-descriptions can carry <em>more</em> effective information than micro-descriptions (<a href="https://www.pnas.org/doi/10.1073/pnas.1314922110">PNAS</a>).</p>
+            </div>
+            <div class="side">
+              <span class="who">Dewhurst 2021 · critique</span>
+              <p>The measure depends on arbitrary intervention distributions and is “neither causal nor emergent” (<a href="https://onlinelibrary.wiley.com/doi/full/10.1002/tht3.489">Dewhurst 2021</a>).</p>
+            </div>
+            <p class="note">The overview report calls causal emergence “a live and contested extension” of these ideas. The later report's fuller treatment, with replies on both sides, is on <a href="foundations-mechanisms.html#causation">Mechanisms</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYNTHESIS -->
+  <section class="wrap sec" id="attractors" aria-labelledby="att-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Synthesis</span><p class="note">The conclusions of both Foundations reports, which arrive at the same point from statistics and from mechanism.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="att-h">Power laws are attractors, so the information lives in what surrounds them</h2>
+        </div>
+        <div class="prose">
+          <p>The overview report's most useful shift is to stop treating power laws as signatures and start treating them as attractors, in the way the Gaussian is an attractor. Aggregation, multiplicative growth with a floor, coarse-graining toward a fixed point, and optimization in log variables all flow toward the scale-free form. That is exactly why its presence reveals so little about which flow produced it.</p>
+          <p>The information lives in what surrounds the power law: where the cutoffs sit and how they move with system size, whether the exponent is pinned or drifts with a rate ratio, whether independent exponents obey scaling relations, and whether the largest events overshoot the tail. <i>Power law foundations and mechanisms</i> reaches the same structure across all five of its fronts: for distributions the cutoffs, range, effective sample size and collapse across system sizes; for scaling relations the error model, nesting structure and curvature; for fractal dimensions the plateau in the local slope, the null pattern with matched occupancy and the calibration bias; for mechanisms whether the exponent is pinned and the cutoffs move as a fixed point requires; for extreme events whether the top of the sample overshoots, matches or falls short of the tail under a validated null.</p>
+          <p>For biology, this turns “is this structure fractal?” into sharper questions: what sets the inner and outer cutoffs, and what, if anything, holds the generating process at marginality? It points to designs beyond curve-fitting: measure the kernel or branching ratio directly, perturb the system to see whether the exponent moves, and compare scaling windows across organisms of different size. Biology's short windows are not a reason to abandon scaling descriptions, but a reason to pair every fitted exponent with a generative model that predicts it, as DLA predicts 1.71 and the fractal globule predicts s<sup>−1</sup>.</p>
+          <p>The later report adds two shifts in framing. The honest default for a living system is not “critical” or “not critical” but <em>near-critical within a scaling region</em>, hovering by homeostatic feedback and broadened by heterogeneity. And a scaling law “explains” only relative to a stated explanatory type, <strong>descriptive, constraint or mechanism</strong>, each with its own evidential burden.</p>
+        </div>
+        <div class="callout callout--math" style="margin-top: var(--s-5)">
+          <p>Nonlinear, non-separable causation is the natural <em>habitat</em> of many power laws, but the defining signature is <strong>marginal stability together with the absence of a scale</strong>, not nonlinearity itself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACROSS THE SITE -->
+  <section class="wrap sec" id="across" aria-labelledby="acr-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Across the site</span><p class="note">All twelve sections are live. Every case in the chart above belongs to one of them.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="acr-h">Every section applies these foundations to its own data</h2></div>
+        <div class="across" id="across-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Foundations facts</span><p class="note">Each fact keeps the mark its report gives it and links its source. Unmarked values were checked against the cited source during the research.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Sixteen things worth knowing</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts" data-filter-target="#fact-list" data-attr="kind">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="pl" aria-pressed="false">Power laws</button>
+            <button type="button" data-value="test" aria-pressed="false">Tests</button>
+            <button type="button" data-value="mech" aria-pressed="false">Mechanisms</button>
+            <button type="button" data-value="frac" aria-pressed="false">Fractals</button>
+            <button type="button" data-value="chaos" aria-pressed="false">Chaos</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN QUESTIONS -->
+  <section class="wrap sec" id="open" aria-labelledby="open-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Open questions</span><p class="note">From the overview report's list of follow-up questions, with two gaps it names in its own reading of the literature. The starting references are the report's.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="open-h">Thirteen questions the foundations leave open</h2>
+          <p>Most are biological. Each needs a generative model and a null, not another fitted slope.</p>
+        </div>
+        <ol class="gaps" id="gap-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Research reports: <i>Power laws, fractals and chaos</i> (the overview) and <i>Power law foundations and mechanisms</i>. References marked † in the text are standard results the research cited but did not re-read; they are not repeated here, and the chart's row details link their DOIs. Each subpage lists its complete references.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005, the uniqueness of scale invariance and heavy-tail moments</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/10.1017/S1464793106007007">Warton et al. 2006, line fitting for allometry</a>; <a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2006/warton2006a.pdf">PDF</a></li>
+          <li><a href="https://arxiv.org/abs/1811.02071">Voitalov et al. 2019, regularly varying tails and scale-free networks</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://people.maths.ox.ac.uk/porterm/papers/critical.pdf">Stumpf &amp; Porter 2012, ask first whether a tail is heavy</a></li>
+          <li><a href="https://arxiv.org/abs/2001.10488">Taleb 2020, preasymptotics under fat tails</a> <span class="mk mk--pre">arXiv</span> <span class="mk mk--unv">ID unverified</span></li>
+          <li><a href="https://arxiv.org/abs/0706.1062">Clauset, Shalizi &amp; Newman 2009, power-law distributions in empirical data</a> <span class="mk mk--pre">arXiv</span>; <a href="https://wiki.santafe.edu/images/6/66/CSN_07_PowerlawDistributionsInEmpiricalData_arxiv.pdf">PDF copy</a></li>
+          <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085777">Alstott et al. 2014, the Python <code>powerlaw</code> package</a></li>
+          <li><a href="https://www.jstatsoft.org/article/view/v064i02">Gillespie 2015, power-law fitting in R</a></li>
+          <li><a href="https://projecteuclid.org/journals/internet-mathematics/volume-1/issue-2/A-Brief-History-of-Generative-Models-for-Power-Law-and/im/1089229510.full">Mitzenmacher 2004, generative models for power-law and log-normal distributions</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019, 928 network datasets</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/">Artico et al. 2020, a modified KS test for network degree</a></li>
+          <li><a href="https://uploads-ssl.webflow.com/58bcae2c9d6c401e73a26fed/5aa01d3e24eebb000199a0a2_loveisallyouneed.pdf">Barabási 2018, reply to the scale-free test</a> <span class="mk mk--blog">blog, not peer-reviewed</span></li>
+          <li><a href="https://www.nature.com/articles/s41467-019-09038-8">Holme 2019, statistical versus emergent scale-freeness</a></li>
+          <li><a href="https://www.nature.com/articles/nature08920">Kolokotrones et al. 2010, curvature in mammalian metabolic scaling</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998, survey of 96 experimental fractal claims</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004, fractal analysis in ecology</a></li>
+          <li><a href="https://doi.org/10.1086/175515">Armstrong et al. 1995, interstellar electron-density spectrum</a></li>
+          <li><a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-cosmic-rays.pdf">Particle Data Group 2025, cosmic-ray review</a></li>
+          <li><a href="https://arxiv.org/abs/0908.1207">Kagan 2010, the earthquake moment exponent</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://www.science.org/doi/10.1126/science.216.4542.185">Lovejoy 1982, cloud and rain area–perimeter relation</a></li>
+          <li><a href="https://www.santafe.edu/news-center/news/paper-nothing-unusual-about-long-peace-wwii">Santa Fe Institute summary of Clauset 2018, the “long peace”</a></li>
+          <li><a href="https://royalsocietypublishing.org/doi/10.1098/rsos.150649">Leitão et al. 2016, noise models for urban scaling</a></li>
+          <li><a href="https://royalsocietypublishing.org/doi/abs/10.1098/rsif.2014.0745">Arcaute et al. 2015, city boundaries and urban scaling</a></li>
+          <li><a href="https://arxiv.org/abs/2004.08658">Cirillo &amp; Taleb 2020, tail risk of contagious diseases, <i>Nature Physics</i> 16:606–613 (arXiv version)</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019, metabolism and growth across eukaryotes</a></li>
+          <li><a href="https://www.nature.com/articles/nature06199">Edwards et al. 2007, re-analysis of albatross Lévy flights</a></li>
+          <li><a href="https://www.mit.edu/people/leonid/publications/Science2009.pdf">Lieberman-Aiden et al. 2009, Hi-C contact scaling</a></li>
+          <li><a href="https://arxiv.org/pdf/physics/0601192">Simkin &amp; Roychowdhury 2011, re-inventions of the Yule process</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevE.66.067103">Reed &amp; Hughes 2002, exponentials of exponentials</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/9609074">Sornette &amp; Cont 1997, Kesten processes</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://pages.stern.nyu.edu/~xgabaix/papers/zipf.pdf">Gabaix 1999, Zipf's law for cities</a></li>
+          <li><a href="https://arxiv.org/abs/1504.04991">Watkins et al. 2016, twenty-five years of self-organized criticality</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://www.nature.com/articles/379049a0">Frette et al. 1996, rice-pile avalanches</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/9910454">Dickman, Muñoz, Vespignani &amp; Zapperi 2000, sandpiles as absorbing-state transitions</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevE.60.1412">Carlson &amp; Doyle 1999, Highly Optimized Tolerance</a></li>
+          <li><a href="https://www.pnas.org/doi/abs/10.1073/pnas.1420946112">Corominas-Murtra, Hanel &amp; Thurner 2015, sample-space-reducing processes</a></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1461-0248.2005.00738.x">Solow 2005, power laws without complexity</a></li>
+          <li><a href="https://arxiv.org/abs/0907.4290">Sornette 2009, dragon-kings</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://users.math.yale.edu/~bbm3/web_pdfs/howLongIsTheCoastOfBritain.pdf">Mandelbrot 1967, the coast of Britain</a></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevA.33.1141">Halsey et al. 1986, multifractal spectra</a></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevLett.47.1400">Witten &amp; Sander 1981, diffusion-limited aggregation</a>; <a href="https://en.wikipedia.org/wiki/Diffusion-limited_aggregation">DLA overview</a></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevLett.52.1033">Niemeyer, Pietronero &amp; Wiesmann 1984, dielectric breakdown</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Percolation_critical_exponents">Percolation critical exponents (overview)</a></li>
+          <li><a href="https://link.aps.org/doi/10.1103/RevModPhys.52.1">Langer 1980, growth instabilities of interfaces</a></li>
+          <li><a href="https://www.science.org/doi/10.1126/science.abg5999">Azpeitia et al. 2021, meristem reiteration in Romanesco</a></li>
+          <li><a href="https://arxiv.org/html/cond-mat/0207360">Bouchaud et al., fracture-surface roughness</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://ui.adsabs.harvard.edu/abs/2012MNRAS.425..116S/abstract">Scrimgeour et al. 2012, WiggleZ homogeneity scale</a></li>
+          <li><a href="https://link.springer.com/article/10.1140/epjh/e2016-60039-8">Imre &amp; Novotný 2016, the Korčák exponent</a></li>
+          <li><a href="https://journals.ametsoc.org/view/journals/atsc/76/4/jas-d-18-0269.1.xml">Zhang et al. 2019, the intrinsic limit of weather predictability</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/abs/pii/0167278983902981">Grassberger &amp; Procaccia 1983, the correlation integral</a></li>
+          <li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.45.154">Huberman &amp; Rudnick 1980, Lyapunov exponent at the onset of chaos</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7512731/">Generalized Pesin identity and weak chaos</a></li>
+          <li><a href="http://www.scholarpedia.org/article/1/f_noise">Ward &amp; Greenwood 2007, 1/f noise</a></li>
+          <li><a href="https://arxiv.org/abs/adap-org/9303003v1">Mitchell, Hraber &amp; Crutchfield 1993, re-running the edge-of-chaos experiment</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://www.nature.com/articles/nature08227">Scheffer et al. 2009, critical slowing down before tipping points</a></li>
+          <li><a href="https://www.nature.com/articles/s41559-022-01787-y">Rogers, Johnson &amp; Munch 2022, chaos in 172 population time series</a></li>
+          <li><a href="https://cdanfort.w3.uvm.edu/csc-reading-group/sugihara-causality-science-2012.pdf">Sugihara et al. 2012, convergent cross mapping</a></li>
+          <li><a href="https://www.nature.com/articles/20144">Banavar, Maritan &amp; Rinaldo 1999, efficient transport networks</a></li>
+          <li><a href="https://www.pnas.org/doi/10.1073/pnas.1314922110">Hoel, Albantakis &amp; Tononi 2013, causal emergence</a></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/tht3.489">Dewhurst 2021, critique of causal emergence</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FIT = "foundations-fitting.html", MEC = "foundations-mechanisms.html";
+  var M = {
+    dag: '<span class="mk mk--dag" title="Standard value cited from the primary literature but not re-read">†</span>',
+    unv: '<span class="mk mk--unv">unverified</span>',
+    der: '<span class="mk mk--ih">derived</span>',
+    arx: '<span class="mk mk--pre">arXiv</span>',
+    blog: '<span class="mk mk--blog">blog</span>'
+  };
+  var HAT = { D: "Distribution", R: "Scaling relation", S: "Spectrum", C: "Correlation or response" };
+  var GROUP = {
+    "1": ["Tier 1", "Theory-anchored, lab-verified scaling"],
+    "2": ["Tier 2", "Robust geophysical and astrophysical event laws, almost always truncated"],
+    "3": ["Tier 3", "Social and economic tails that pass only in the tail"],
+    "4": ["Tier 4", "Contested or failed"],
+    "b": ["Biology at overview level", "Not placed in a tier by the report: strong descriptions, weak universality, and short windows"]
+  };
+  function a(label, url, flag) { return '<a href="' + url + '">' + label + '</a>' + (flag ? " " + M[flag] : ""); }
+  var CSNw = "https://wiki.santafe.edu/images/6/66/CSN_07_PowerlawDistributionsInEmpiricalData_arxiv.pdf";
+  var CSNa = "https://arxiv.org/abs/0706.1062";
+
+  /* ---------------- Tier chart data ----------------
+     t: tier ("1"-"4", or "b" for the biology overview). h: hats (D, R, S, C), this page's reading.
+     d: [lo, hi] decades as the report states them, or null. iv: stated as an interval.
+     fl: the range carries a dagger or is derived. sp: decades reached only by splicing.
+     u: variable the decades are counted in. v: value and convention. s: one-line status for the row.
+     r: what the tests or the report found. src: source links. mk: marks for the row label. */
+  var R = [
+    { t: "1", n: "Critical exponents of fluid coexistence curves", h: ["R"], d: null, mk: M.dag,
+      v: "Eight fluids collapse onto one curve with an exponent near 1/3, the 3D Ising β, not the mean-field 1/2 (Guggenheim 1945 " + M.dag + "). Modern 3D Ising values: β ≈ 0.3265, ν ≈ 0.62997 " + M.dag + ".",
+      s: "Theory and experiment agree to three or four significant figures",
+      r: "The one domain where “same exponent ⇒ same universality class” is rigorously underwritten by the renormalization group (Pelissetto &amp; Vicari 2002 " + M.dag + ").",
+      w: "Not stated in the report.", src: a("Guggenheim 1945", "https://doi.org/10.1063/1.1724033", "dag") + "; " + a("Pelissetto &amp; Vicari 2002", "https://doi.org/10.1016/S0370-1573(02)00219-3", "dag") },
+    { t: "1", n: "Kolmogorov k<sup>−5/3</sup> turbulence spectrum", h: ["S"], d: null, mk: M.dag,
+      v: "Spectral exponent −5/3, from dimensional analysis of a constant energy flux (Kolmogorov 1941 " + M.dag + ").",
+      s: "Small, measured intermittency corrections",
+      r: "Near-universal: the corrections are small and measured (She &amp; Lévêque 1994 " + M.dag + ").",
+      w: "Not stated for laboratory turbulence in the report; see the interstellar row.", src: a("Kolmogorov 1941", "https://doi.org/10.1098/rspa.1991.0075", "dag") + "; " + a("She &amp; Lévêque 1994", "https://doi.org/10.1103/PhysRevLett.72.336", "dag") },
+    { t: "1", n: "Kolmogorov spectrum in interstellar electron density", h: ["S", "C"], d: [7, 7], sp: 10, u: "length",
+      v: "The same Kolmogorov spectrum, seen in a composite structure function.",
+      s: "≈ 7 decades; “10 or more” only with spliced constraints",
+      r: "Corrected on 1 October 2026 from the paper's abstract: about 7 decades in the composite structure function. “10 or more decades” holds only when lower-resolution constraints are spliced in.",
+      w: "About 2×10<sup>6</sup>–10<sup>13</sup> m (≈ 7 decades of length).", src: a("Armstrong et al. 1995", "https://doi.org/10.1086/175515") },
+    { t: "1", n: "Cosmic-ray all-particle energy spectrum", h: ["D"], d: [9, 9], fl: true, u: "energy", mk: M.der,
+      v: "Index about 2.7 below the “knee” at a few PeV, steepening to about 3 above it, flattening again at the “ankle” at a few EeV, with suppression near 50 EeV.",
+      s: "The textbook broken power law",
+      r: "Not one exponent but several regimes joined at named energies: at least ten significant breaks from 10¹¹ to 10²⁰ eV, with no single-experiment segment longer than about 1.7 decades. The Astrophysics report grades the individual segments R, the all-particle indices near the knee D, and “one power law over 11 decades” X (<a href=\"cosmos-distributions.html#cr-grades\">Cosmic rays</a>). PDG 2025 gives no decade count; the overview report's “about 10 decades (PDG 2025)” was corrected on 5 Dec 2026.",
+      w: "10¹¹–10²⁰ eV, about 9 decades of energy " + M.der + ", ending in suppression from about 50 EeV.", src: a("Particle Data Group 2025", "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-cosmic-rays.pdf") },
+    { t: "1", n: "Crackling noise: Barkhausen avalanches", h: ["D"], d: null, mk: M.dag,
+      v: "Two universality classes, τ ≈ 1.5 and τ ≈ 1.27 " + M.dag + " (avalanche-size density exponents).",
+      s: "Scaling relations tested directly in the lab",
+      r: "Scaling relations are tested directly in the lab (Sethna, Dahmen &amp; Myers 2001 " + M.dag + "; Durin &amp; Zapperi 2000 " + M.dag + "). The report adds that disorder-driven crackling systems show roughly two decades of scaling even well away from the critical point, so a power law does not certify exact criticality.",
+      w: "Not stated for Barkhausen noise in the report.", src: a("Sethna, Dahmen &amp; Myers 2001", "https://doi.org/10.1038/35065675", "dag") + "; " + a("Durin &amp; Zapperi 2000", "https://doi.org/10.1103/PhysRevLett.84.4705", "dag") },
+
+    { t: "2", n: "Gutenberg–Richter earthquake sizes", h: ["D"], d: null, mk: M.dag,
+      v: "log₁₀N(≥M) = a − bM with b ≈ 1 " + M.dag + ", a power law in seismic moment because energy is exponential in magnitude (Kanamori 1977 " + M.dag + "). Kagan: the commonly measured moment exponent β ≈ 0.63 is inflated by biases, and the true value, β ≈ 0.52–0.56, sits “near the universal constant value (1/2)” expected from critical branching.",
+      s: "CSN: pure power law ruled out; cutoff preferred",
+      r: "CSN rejected a pure power law for California earthquakes and preferred a cutoff. Kagan's β is a cumulative (CCDF) exponent; the density exponent is 1 + β, which is why the report places the corrected value in the cluster near 3/2 (convention confirmed from the report's notes).",
+      w: "Not stated in the report.", src: a("Gutenberg &amp; Richter 1944", "https://doi.org/10.1785/BSSA0340040185", "dag") + "; " + a("Kanamori 1977", "https://doi.org/10.1029/JB082i020p02981", "dag") + "; " + a("Kagan 2010", "https://arxiv.org/abs/0908.1207", "arx") + "; " + a("CSN 2009", CSNa, "arx") },
+    { t: "2", n: "Omori–Utsu aftershock decay", h: ["C"], d: [4, 6], iv: true, fl: true, u: "time", mk: M.dag,
+      v: "n(t) ∝ (c + t)<sup>−p</sup> with p ≈ 1.1 " + M.dag + ": the decay of aftershock rate after a mainshock, read here as a response function.",
+      s: "Roughly 4–6 decades in time †",
+      r: "Listed among the robust event laws of Tier 2 (Utsu et al. 1995 " + M.dag + ").",
+      w: "Roughly 4–6 decades in time " + M.dag + ".", src: a("Utsu et al. 1995", "https://doi.org/10.4294/jpe1952.43.1", "dag") },
+    { t: "2", n: "Solar flare energies", h: ["D"], d: null,
+      v: "CSN: α̂ = 1.79 (density exponent), p = 1.00.",
+      s: "Plausible, but a power law with cutoff is preferred",
+      r: "A cutoff is preferred. Whether nanoflares extend the law is contested, because coronal heating would need α &gt; 2 (Hudson 1991 " + M.dag + ").",
+      w: "Not stated in the report.", src: a("CSN 2009", CSNa, "arx") },
+    { t: "2", n: "Stellar initial mass function (Salpeter tail)", h: ["D"], d: [1.5, 2], iv: true, fl: true, u: "mass", mk: M.dag,
+      v: "Salpeter tail with α ≈ 2.35 " + M.dag + " (density exponent in mass).",
+      s: "A log-normal body plus a power-law tail",
+      r: "The full shape is a log-normal body plus a power-law tail (Salpeter 1955 " + M.dag + "; Bastian, Covey &amp; Meyer 2010 " + M.dag + ").",
+      w: "About 1.5–2 decades of mass.", src: a("Salpeter 1955", "https://doi.org/10.1086/145971", "dag") + "; " + a("Bastian, Covey &amp; Meyer 2010", "https://doi.org/10.1146/annurev-astro-082708-101642", "dag") },
+    { t: "2", n: "Cloud and rain area–perimeter relation", h: ["R"], d: [3, 3], fl: true, u: "length", mk: M.der,
+      v: "P ∝ A<sup>D/2</sup> with D ≈ 1.35.",
+      s: "Among the widest natural fractal windows",
+      r: "Among the widest natural fractal windows, although the exact area bounds were flagged as " + M.unv + ".",
+      w: "Roughly six decades of area. That is about three decades of length, since area scales as length squared " + M.der + "; the report's notes give the same three.", src: a("Lovejoy 1982", "https://www.science.org/doi/10.1126/science.216.4542.185") },
+    { t: "2", n: "Rain event sizes", h: ["D"], d: [3, 3], fl: true, u: "event size", mk: M.dag,
+      v: "N ∝ M<sup>−1.36</sup> " + M.dag + ", as the report writes it.",
+      s: "About three decades †",
+      r: "Listed among the robust Tier 2 event laws, and possibly part of the cluster near 3/2 (Peters et al. 2002 " + M.dag + ").",
+      w: "About three decades of event size " + M.dag + ".", src: a("Peters et al. 2002", "https://doi.org/10.1103/PhysRevLett.88.018701", "dag") },
+    { t: "2", n: "Galaxy two-point correlation function", h: ["C"], d: [2, 2], fl: true, u: "length", mk: M.dag,
+      v: "ξ ∝ r<sup>−1.8</sup> " + M.dag + " (exponent of the correlation function).",
+      s: "An instructive near-miss: “approximate, not fundamental”",
+      r: "Holds over about two decades and shows an inflection explained by the halo model (Zehavi et al. 2004). Graded D/E by the Astrophysics report: the halo model fits far better (χ²/dof 0.93 against 6.12 for the power law). At larger scales clustering becomes homogeneous; see <a href=\"#fractals\">the fractals section</a> of this page.",
+      w: "About two decades of separation " + M.dag + ".", src: a("Zehavi et al. 2004", "https://doi.org/10.1086/386535") + "; " + a("arXiv abstract", "https://arxiv.org/abs/astro-ph/0301280", "arx") },
+
+    { t: "3", n: "Zipf's law for words", h: ["D"], d: [4, 5], iv: true, fl: true, u: "rank", mk: M.dag,
+      v: "Zipf rank exponent about 1, which corresponds to a density exponent α ≈ 2. In CSN, word frequencies in <i>Moby Dick</i> gave α̂ = 1.95, p = 0.49.",
+      s: "CSN's one “good” fit of 24, but graded C → E across whole texts",
+      r: "Systematic deviations exist (Piantadosi 2014). <i>Moby Dick</i> was the only CSN dataset with “good” support, confirmed in CSN's Tables 6.1–6.3 (arXiv version), and even there the log-normal is not excluded. Across 31,075 Gutenberg texts a whole-text power law passes in about 40%, and the Networks report grades whole-text Zipf C → E (<a href=\"networks-language.html#books\">Zipf's law in books</a>). The overview's “best-supported social power law” holds only within CSN's 24 datasets (corrected 5 Dec 2026).",
+      w: "About 4–5 decades of rank " + M.dag + ".", src: a("CSN 2009", CSNw) },
+    { t: "3", n: "City sizes", h: ["D"], d: null,
+      v: "CSN: α̂ = 2.37 (density exponent), p = 0.76.",
+      s: "Passes in the tail; the full distribution is log-normal",
+      r: "Using all US places, the full distribution is log-normal, as pure Gibrat growth predicts, and the Pareto regime is confined to the upper end (Eeckhout 2004 " + M.dag + ").",
+      w: "Not stated in the report.", src: a("CSN 2009", CSNa, "arx") },
+    { t: "3", n: "Top incomes", h: ["D"], d: null, mk: M.dag,
+      v: "Pareto coefficients of top incomes.",
+      s: "The exponent is not a constant of nature",
+      r: "Top-income Pareto coefficients change substantially over the twentieth century (Atkinson, Piketty &amp; Saez 2011 " + M.dag + ").",
+      w: "Not stated in the report.", src: a("Atkinson, Piketty &amp; Saez 2011", "https://doi.org/10.1257/jel.49.1.3", "dag") },
+    { t: "3", n: "Forbes-400 wealth", h: ["D"], d: null,
+      v: "One of CSN's 24 datasets.",
+      s: "Fails CSN outright",
+      r: "One of the seven datasets for which CSN ruled out a pure power law.",
+      w: "Not stated in the report.", src: a("CSN 2009", CSNw) },
+    { t: "3", n: "War sizes, terrorism severity and blackout sizes", h: ["D"], d: [1.5, 3], iv: true, u: "size above x<sub>min</sub>",
+      v: "CSN density exponents: α̂ = 1.7 (wars), 2.4 (terrorism), 2.3 (blackouts).",
+      s: "All three “moderate” in CSN",
+      r: "A heavy tail has consequences that are easy to miss: Clauset's analysis implies that the post-1945 “long peace” is not statistically unusual, and would need to last “at least another 100–140 years” to become significant.",
+      w: "About 1.5–3 decades above x<sub>min</sub>, stated for the three together.", src: a("CSN 2009", CSNw) + "; " + a("SFI summary of Clauset 2018", "https://www.santafe.edu/news-center/news/paper-nothing-unusual-about-long-peace-wwii") },
+    { t: "3", n: "Citations", h: ["D"], d: null, mk: M.dag,
+      v: "CSN: α̂ ≈ 3.16 (density exponent).",
+      s: "A universal log-normal after field rescaling",
+      r: "After field rescaling, citation counts become a universal log-normal (Radicchi, Fortunato &amp; Castellano 2008 " + M.dag + ").",
+      w: "Not stated in the report.", src: a("CSN 2009", CSNa, "arx") },
+
+    { t: "4", n: "Network degree distributions", h: ["D"], d: null,
+      v: "Of 928 network datasets, only about 4% showed the strongest evidence of scale-free degree distributions.",
+      s: "Contested: the answer depends on definitions",
+      r: "Social networks are “at best weakly scale free”; the log-normal fit as well or better in most comparisons. Rebuttals find scale-free networks “substantially more prevalent than previously believed” (Voitalov et al.) and almost 65% of the networks they could test power-law (Artico et al.; not rejecting is not confirming). Of the 928 datasets, 49% are Not Scale Free; 29%, 19%, 10% and 4% reach Weakest, Weak, Strong and Strongest (nested categories). <a href=\"#tests\">The exchange</a>.",
+      w: "Not stated in the report.", src: a("Broido &amp; Clauset 2019", "https://www.nature.com/articles/s41467-019-08746-5") + "; " + a("Voitalov et al. 2019", "https://arxiv.org/abs/1811.02071", "arx") + "; " + a("Artico et al. 2020", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/") + "; " + a("Holme 2019", "https://www.nature.com/articles/s41467-019-09038-8") },
+    { t: "4", n: "Metabolic-network degree", h: ["D"], d: null,
+      v: "CSN: p = 0.00.",
+      s: "Pure power law ruled out",
+      r: "One of the seven CSN datasets for which a pure power law was ruled out.",
+      w: "Not stated in the report.", src: a("CSN 2009", CSNw) },
+    { t: "4", n: "Urban “superlinear” scaling", h: ["R"], d: null,
+      v: "Scaling-relation exponents β of city outputs against population.",
+      s: "Many exponents indistinguishable from β = 1",
+      r: "With likelihood-based noise models, many exponents cannot be distinguished from β = 1, and exponents shift with how city boundaries are drawn.",
+      w: "Not stated in the report.", src: a("Leitão et al. 2016", "https://royalsocietypublishing.org/doi/10.1098/rsos.150649") + "; " + a("Arcaute et al. 2015", "https://royalsocietypublishing.org/doi/abs/10.1098/rsif.2014.0745") },
+    { t: "4", n: "Wildfire sizes", h: ["D"], d: null,
+      v: "No single exponent: sizes are regionally variable.",
+      s: "Log-normals competitive; CSN ruled out a pure power law",
+      r: "Regionally variable, with log-normals competitive. Forest fires are one of the seven CSN datasets for which a pure power law was ruled out.",
+      w: "Not stated in the report.", src: a("CSN 2009", CSNw) },
+    { t: "4", n: "Pandemic death tolls", h: ["D"], d: null,
+      v: "Tail index ξ ≈ 1.62, in the extreme-value convention ξ = 1/(α − 1), not a density exponent. ξ &gt; 1 corresponds to α &lt; 2 " + M.der + ".",
+      s: "72 events with very uncertain historical figures",
+      r: "ξ = 1.62 has a standard error of 0.52 (95% interval 0.60–2.64, derived in the Economics report), so an infinite mean is not established: “apparently infinite” is the authors' wording for the unbounded dual tail. Because deaths are bounded, they give a finite shadow mean of 20.1 million. Graded R by the Economics report; the Society report grades the infinite mean “Unestablished”.",
+      w: "Not stated in the report; 72 events.", src: a("Cirillo &amp; Taleb 2020", "https://arxiv.org/abs/2004.08658", "arx") },
+
+    { t: "b", n: "Metabolic scaling across eukaryotes", h: ["R"], d: [20, 20], u: "mass",
+      v: "Exponents “near 3/4 within some major groups” and 0.96 across all eukaryotes (22,761 measurements); growth scales at 0.74 within and across groups.",
+      s: "Many decades of aggregate scaling hide different within-group exponents",
+      r: "The authors argue that “metabolism adjusts to growth rather than exerting fundamental control”. The report calls this a Simpson's-paradox-like warning. Separately, mammalian basal metabolic rate is convex on log–log axes, “not a pure power law” (Kolokotrones et al. 2010). More on <a href=\"life-metabolic.html#across-life\">Metabolic scaling and networks</a>.",
+      w: "About 20 orders of magnitude of mass, across groups that do not share one exponent.", src: a("Hatton et al. 2019", "https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf") + "; " + a("Kolokotrones et al. 2010", "https://www.nature.com/articles/nature08920") },
+    { t: "b", n: "Taylor's law, variance ∝ mean<sup>b</sup>", h: ["R"], d: null, mk: M.dag,
+      v: "A scaling relation between the variance and the mean of population counts.",
+      s: "Empirically strong, mechanistically weak",
+      r: "It arises from random sampling of skewed distributions alone (Cohen &amp; Xu 2015 " + M.dag + ").",
+      w: "Not stated in the report.", src: a("Cohen &amp; Xu 2015", "https://doi.org/10.1073/pnas.1503824112", "dag") },
+    { t: "b", n: "Species–area power law", h: ["R"], d: null, mk: M.dag,
+      v: "Exponent z.",
+      s: "The best description in most island datasets",
+      r: "But z varies widely (Triantis et al. 2012 " + M.dag + ").",
+      w: "Not stated in the report.", src: a("Triantis et al. 2012", "https://doi.org/10.1111/j.1365-2699.2011.02652.x", "dag") },
+    { t: "b", n: "Species abundance distributions", h: ["D"], d: null, mk: M.dag,
+      v: "Distributions of abundance across species.",
+      s: "Generally not power laws",
+      r: "McGill et al. 2007 " + M.dag + ".",
+      w: "Not stated in the report.", src: a("McGill et al. 2007", "https://doi.org/10.1111/j.1461-0248.2007.01094.x", "dag") },
+    { t: "b", n: "Lévy-flight foraging", h: ["D"], d: null,
+      v: "The albatross data were the flagship result.",
+      s: "Lost its flagship result on re-analysis",
+      r: "The flagship result fell when the albatross data were re-analysed.",
+      w: "Not stated in the report.", src: a("Edwards et al. 2007", "https://www.nature.com/articles/nature06199") },
+    { t: "b", n: "Fossil-extinction 1/f statistics", h: ["S"], d: null, mk: M.dag,
+      v: "A 1/f spectrum of extinction rates in the fossil record.",
+      s: "An interpolation artifact",
+      r: "Shown to be an interpolation artifact (Kirchner &amp; Weil 1998 " + M.dag + ").",
+      w: "Not stated in the report.", src: a("Kirchner &amp; Weil 1998", "https://doi.org/10.1038/26457", "dag") },
+    { t: "b", n: "Neuronal avalanches", h: ["D"], d: [1, 3], iv: true, fl: true, u: "avalanche size", mk: M.dag,
+      v: "Mean-field density exponents 3/2 (size) and 2 (duration).",
+      s: "Reproduced by non-critical stochastic models",
+      r: "The window is limited by electrode count, and non-critical stochastic models reproduce the exponents (Beggs &amp; Plenz 2003 " + M.dag + "; Touboul &amp; Destexhe 2017 " + M.dag + "). Graded on <a href=\"brain-dynamics.html#avalanches\">Brain dynamics and criticality</a>.",
+      w: "About 1–3 decades " + M.dag + ", limited by electrode count.", src: a("Beggs &amp; Plenz 2003", "https://doi.org/10.1523/JNEUROSCI.23-35-11167.2003", "dag") + "; " + a("Touboul &amp; Destexhe 2017", "https://doi.org/10.1103/PhysRevE.95.012413", "dag") },
+    { t: "b", n: "Chromatin contact probability (Hi-C)", h: ["C"], d: [1.1, 1.1], u: "genomic distance",
+      v: "Contact probability ∝ s<sup>−1.08</sup>, matching the fractal-globule prediction of s<sup>−1</sup>.",
+      s: "Matches a prediction over only about 1.1 decades",
+      r: "Later loop-extrusion work complicates the interpretation (Sanborn et al. 2015 " + M.dag + "). More on <a href=\"life-physiology.html#chromatin\">Physiological rhythms and molecules</a>.",
+      w: "About 0.5–7 Mb of genomic distance (≈ 1.1 decades).", src: a("Lieberman-Aiden et al. 2009", "https://www.mit.edu/people/leonid/publications/Science2009.pdf") }
+  ];
+
+  var MAX = 10;
+  function pct(x) { return Math.max(0, Math.min(MAX, x)) / MAX * 100; }
+  function strip(s) { return String(s).replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"); }
+
+  function stripHTML(r) {
+    var h = '<span class="vl" style="left:10%"></span><span class="vl" style="left:20%"></span>';
+    var hat = r.h[0];
+    if (!r.d) return h + '<span class="nw">No range given in the report</span><span class="hm hm--' + hat + ' hm--none" style="left:0.6rem"></span>';
+    var lo = r.d[0], hi = r.d[1], fl = r.fl ? " bar--fl" : "";
+    if (r.iv && hi > lo) {
+      h += '<span class="bar' + fl + '" style="width:' + pct(lo).toFixed(2) + '%"></span>';
+      h += '<span class="bar bar--iv' + fl + '" style="left:' + pct(lo).toFixed(2) + '%;width:' + (pct(hi) - pct(lo)).toFixed(2) + '%"></span>';
+    } else {
+      h += '<span class="bar' + fl + '" style="width:' + pct(hi).toFixed(2) + '%"></span>';
+    }
+    if (r.sp && r.sp > hi) h += '<span class="bar bar--sp" style="left:' + pct(hi).toFixed(2) + '%;width:' + (pct(r.sp) - pct(hi)).toFixed(2) + '%"></span>';
+    if (hi > MAX) h += '<span class="ov">' + hi + ' →</span>';
+    var pos = hi >= MAX ? "calc(100% - 0.5rem)" : pct(hi).toFixed(2) + "%";
+    return h + '<span class="hm hm--' + hat + '" style="left:' + pos + '"></span>';
+  }
+
+  function decLabel(r) {
+    if (!r.d) return "";
+    var x = r.d[0] === r.d[1] ? "≈ " + r.d[1] : r.d[0] + "–" + r.d[1];
+    if (r.sp) x += " (" + r.sp + "+ spliced)";
+    return x + " dec. of " + r.u;
+  }
+
+  (function buildChart() {
+    var host = document.getElementById("t-rows"); if (!host) return;
+    var html = "";
+    ["1", "2", "3", "4", "b"].forEach(function (g) {
+      var rows = R.filter(function (r) { return r.t === g; });
+      rows.sort(function (x, y) { return (y.d ? y.d[1] : -1) - (x.d ? x.d[1] : -1); });
+      html += '<div class="tgrp" data-grp="' + g + '"><span>' + GROUP[g][0] + '</span><small>' + GROUP[g][1] + '</small></div>';
+      rows.forEach(function (r) {
+        var id = "t-" + R.indexOf(r);
+        var hats = r.h.map(function (k) { return HAT[k]; }).join(" · ");
+        html += '<div data-row="1" data-tier="' + r.t + '" data-hat="' + r.h.join(" ") + '" data-grp="' + g + '">' +
+          '<button type="button" class="trow" aria-expanded="false" aria-controls="' + id + '" aria-label="' + strip(r.n) + '. ' + GROUP[g][0] + '. ' + hats + '. Range: ' + (r.d ? strip(decLabel(r)) : "not given in the report") + '. ' + strip(r.s) + '.">' +
+            '<span class="lab"><span class="ln">' + r.n + '</span>' + (r.mk ? r.mk : "") + '<span class="pt">' + hats + '</span>' + (r.d ? '<span class="dec">' + decLabel(r) + '</span>' : '') + '<span class="tw" aria-hidden="true">›</span><span class="vs">' + r.s + '</span></span>' +
+            '<span class="tstrip" aria-hidden="true">' + stripHTML(r) + '</span>' +
+          '</button>' +
+          '<div class="tdet" id="' + id + '" hidden><dl>' +
+            '<div><dt>Value and convention</dt><dd>' + r.v + '</dd></div>' +
+            '<div><dt>Range in the report</dt><dd>' + r.w + '</dd></div>' +
+            '<div><dt>What the tests or the report found</dt><dd>' + r.r + '</dd></div>' +
+            '<div><dt>Source</dt><dd>' + r.src + '</dd></div>' +
+          '</dl></div>' +
+        '</div>';
+      });
+    });
+    host.innerHTML = html;
+    host.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      var b = e.target.closest(".trow"); if (!b) return;
+      var open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", String(!open));
+      document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+    });
+    var ft = document.getElementById("f-tier"), fh = document.getElementById("f-hat");
+    function val(seg) { var b = seg.querySelector('[aria-pressed="true"]'); return b ? b.getAttribute("data-value") : "all"; }
+    function apply() {
+      var t = val(ft), hv = val(fh), n = 0, total = 0, seen = {};
+      Array.prototype.forEach.call(host.querySelectorAll("[data-row]"), function (r) {
+        total++;
+        var ok = (t === "all" || r.getAttribute("data-tier") === t) && (hv === "all" || r.getAttribute("data-hat").split(" ").indexOf(hv) !== -1);
+        r.hidden = !ok;
+        if (ok) { n++; seen[r.getAttribute("data-grp")] = true; }
+      });
+      Array.prototype.forEach.call(host.querySelectorAll(".tgrp"), function (g) { g.hidden = !seen[g.getAttribute("data-grp")]; });
+      document.getElementById("t-count").textContent = n + " of " + total + " cases shown. Select a row for its value, convention and sources.";
+    }
+    [ft, fh].forEach(function (seg) {
+      seg.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        apply();
+      });
+    });
+    apply();
+  })();
+
+  /* ---------------- Across the site ---------------- */
+  var ACROSS = [
+    ["fractals", 'Every fractal dimension is a power-law exponent, so the Fractals section\'s <a href="fractals.html#standard">measurement standard</a> is this page\'s tests applied to geometry. Its <a href="fractals.html#records">records</a> chart the widest windows, and <a href="fractals-statistical.html#mechanisms">Statistical fractals</a> sets out the mechanisms of natural ones.'],
+    ["life", 'Metabolic curvature and the 0.96 slope across eukaryotes are worked through on <a href="life-metabolic.html#mammals">Metabolic scaling and networks</a>. The chromatin s<sup>−1</sup> regime and its short window are on <a href="life-physiology.html#chromatin">Physiological rhythms and molecules</a>.'],
+    ["brain", 'Neuronal avalanches, their 3/2 and 2 exponents and the non-critical models that reproduce them are graded on <a href="brain-dynamics.html#avalanches">Brain dynamics and criticality</a>.'],
+    ["physics", "Tier 1 lives here: critical exponents, crackling noise and turbulence, along with the period-doubling route to chaos and the universal Feigenbaum constants."],
+    ["networks", "The dispute over scale-free networks, and Zipf's law for words: CSN's one “good” fit of 24, but graded C → E across 31,075 whole texts."],
+    ["earth", "Gutenberg–Richter, Omori–Utsu, cloud and rain scaling and wildfire sizes: robust event laws, almost always truncated."],
+    ["cosmos", "The cosmic-ray spectrum, the Salpeter tail of stellar masses, solar flares, interstellar turbulence and the galaxy correlation function."],
+    ["society", "City sizes, urban scaling, and the sizes of wars and pandemics."],
+    ["economics", "Top incomes, Forbes-400 wealth and the inverse cubic law of returns, a cumulative exponent whose density exponent is near 4."],
+    ["ecology", "Taylor's law, species–area curves, Lévy flights, fossil extinctions and chaos in natural populations."],
+    ["technology", "Blackout sizes, one of CSN's “moderate” tails."]
+  ];
+  (function () {
+    var host = document.getElementById("across-grid"); if (!host || !window.PL_SITE) return;
+    var byId = {}; window.PL_SITE.sections.forEach(function (s) { byId[s.id] = s; });
+    host.innerHTML = ACROSS.map(function (x) {
+      var s = byId[x[0]]; if (!s) return "";
+      var live = s.status === "live" && s.href;
+      var head = live ? '<a class="t" href="' + s.href + '">' + s.title + '</a>' : '<span class="t">' + s.title + '<span class="state state--soon">In preparation</span></span>';
+      var body = live ? x[1] : x[1].replace(/<a [^>]*>|<\/a>/g, "");
+      return '<div class="xsec">' + head + '<p>' + body + '</p></div>';
+    }).join("");
+  })();
+
+  /* ---------------- Facts ----------------
+     [kind, text, status, source label, url, mark] */
+  var FACTS = [
+    ["pl", "The only continuous nontrivial functions with f(λx) = g(λ)·f(x) for every λ are power laws, so “no characteristic scale” and “power law” are the same statement.", "Uniqueness theorem", "Newman 2005", "https://arxiv.org/abs/cond-mat/0412004", "arx"],
+    ["pl", "For a density exponent α, the mean diverges for α ≤ 2 and the variance for α ≤ 3. The largest of n observations grows roughly as n<sup>1/(α−1)</sup>, so sample means never settle.", "Heavy-tail moments", "Newman 2005", "https://arxiv.org/abs/cond-mat/0412004", "arx"],
+    ["pl", "If y has a nonzero density at 0, then x = 1/y has a tail ∝ x<sup>−2</sup>. No dynamics are needed.", "Kinematic route", "Newman 2005", "https://arxiv.org/abs/cond-mat/0412004", "arx"],
+    ["test", "In CSN's re-test of 24 classic datasets, the log-normal “is not ruled out for any of our data sets, save the HTTP connections”.", "Log-normal plausible in 23 of 24", "CSN 2009", "https://wiki.santafe.edu/images/6/66/CSN_07_PowerlawDistributionsInEmpiricalData_arxiv.pdf", ""],
+    ["test", "Clauset's analysis implies the post-1945 “long peace” is not statistically unusual; it would need to last “at least another 100–140 years” to become significant.", "Consequence of a heavy tail", "SFI summary of Clauset 2018", "https://www.santafe.edu/news-center/news/paper-nothing-unusual-about-long-peace-wwii", ""],
+    ["test", "Pandemic death tolls rest on 72 events with very uncertain figures. The estimated tail index ξ = 1.62 (extreme-value convention) has a standard error of 0.52, so an infinite mean is not established; because deaths are bounded, the authors give a finite shadow mean of 20.1 million.", "Tier 4", "Cirillo &amp; Taleb 2020", "https://arxiv.org/abs/2004.08658", "arx"],
+    ["mech", "With an attachment kernel Π(k) ∝ k<sup>β</sup>, sublinear feedback gives a stretched exponential, superlinear feedback gives winner-take-all condensation, and only exactly linear feedback gives a power law.", "Knife-edge", "Krapivsky, Redner &amp; Leyvraz 2000", "https://doi.org/10.1103/PhysRevLett.85.4629", "dag"],
+    ["mech", "The Bak–Tang–Wiesenfeld sandpile, proposed as the common origin of 1/f noise, has an activity spectrum of 1/f², not 1/f.", "SOC critique", "Jensen, Christensen &amp; Fogedby 1989", "https://doi.org/10.1103/PhysRevB.40.7425", "dag"],
+    ["mech", "Gabaix's account of Zipf's law for cities pins a tunable mechanism to one exponent: a stationary mean of normalized sizes forces E[γ] = 1, and the root of E[γ<sup>μ</sup>] = 1 is then exactly μ = 1.", "Pinned exponent", "Gabaix 1999", "https://pages.stern.nyu.edu/~xgabaix/papers/zipf.pdf", ""],
+    ["mech", "Rice piles show self-organized criticality only for elongated grains; the authors conclude SOC “is not as ‘universal’ and insensitive to the details of a system as was initially supposed”.", "SOC critique", "Frette et al. 1996", "https://www.nature.com/articles/379049a0", ""],
+    ["frac", "From Richardson's coastline data Mandelbrot extracted D ≈ 1.25 for the west coast of Britain, 1.13 for Australia and 1.02 for nearly smooth South Africa.", "Coastlines", "Mandelbrot 1967", "https://users.math.yale.edu/~bbm3/web_pdfs/howLongIsTheCoastOfBritain.pdf", ""],
+    ["frac", "Of 96 experimental fractal claims in <i>Physical Review</i> journals from 1990 to 1996, the scaling ranges centred on about 1.3 decades, mostly between 0.5 and 2.0.", "Typical window", "Avnir et al. 1998", "https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf", ""],
+    ["frac", "Galaxy clustering is fractal-like only as the local slope of a crossover: its correlation dimension comes within 1% of 3 at about 70–81 h⁻¹ Mpc, and D₂ &lt; 2.97 is excluded from about 80 to 300 h⁻¹ Mpc.", "Crossover to homogeneity", "Scrimgeour et al. 2012", "https://ui.adsabs.harvard.edu/abs/2012MNRAS.425..116S/abstract", ""],
+    ["chaos", "Just past the period-doubling accumulation point, the Lyapunov exponent grows as a power law, λ ∝ (r − r<sub>∞</sub>)<sup>τ</sup> with τ = ln 2/ln δ ≈ 0.4498.", "Power law at a border of chaos", "Huberman &amp; Rudnick 1980", "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.45.154", ""],
+    ["chaos", "Mid-latitude weather has an intrinsic predictability limit of about 14–15 days. Cutting initial-condition error tenfold would add only 3–5 days.", "Limit debated in the notes", "Zhang et al. 2019", "https://journals.ametsoc.org/view/journals/atsc/76/4/jas-d-18-0269.1.xml", ""],
+    ["chaos", "Of 172 natural population time series, more than 30% are estimated to be chaotic, and among chaotic populations Lyapunov exponents scale as body mass<sup>−1/6</sup>.", "Chaos in biology", "Rogers, Johnson &amp; Munch 2022", "https://www.nature.com/articles/s41559-022-01787-y", ""]
+  ];
+  (function () {
+    var host = document.getElementById("fact-list"); if (!host) return;
+    var KIND = { pl: "Power laws", test: "Tests", mech: "Mechanisms", frac: "Fractals", chaos: "Chaos" };
+    host.innerHTML = FACTS.map(function (f) {
+      var mark = f[5] ? " " + M[f[5]] : "";
+      var src = f[4] ? '<a href="' + f[4] + '">' + f[3] + '</a>' : f[3] + ' (cited by DOI)';
+      return '<article class="fact" data-kind="' + f[0] + '"><p>' + f[1] + '</p><div class="meta"><span class="chip">' + KIND[f[0]] + '</span><span>' + f[2] + '</span><span>· ' + src + mark + '</span></div></article>';
+    }).join("");
+  })();
+
+  /* ---------------- Open questions ----------------
+     [title, text, starting references from the report, link or section id] */
+  var GAPS = [
+    ["How many decades separate a power law from a log-normal?", "The overview found no sourced power analysis showing how many decades are needed at a given sample size. Its later companion adds sample-size and range rules.", "CSN 2009; Artico et al. 2020; Voitalov et al. 2019", { href: FIT + "#distributions", label: "Fitting and testing" }],
+    ["Is the clustering of exponents near 3/2, 2 and 3 real?", "The notes found no meta-analysis testing whether the clustering is statistically non-random across disciplines.", "Overview report, recurring exponents", { href: "#exponents", label: "Recurring exponents" }],
+    ["Which fractal estimators are valid for biological images?", "Box, mass, correlation, D<sub>q</sub> or lacunarity: which suits which structure, and which null models and local-slope criteria should a study adopt?", "Halley et al. 2004; Avnir et al. 1998; Malcai et al. 1997; Halsey et al. 1986", { href: "life-morphology.html#protocol", label: "Fractal morphology" }],
+    ["Do branching transport networks meet a multi-decade standard?", "Lungs, vasculature and plant architecture, and what Murray's law, da Vinci's rule and optimization predict for their exponents.", "WBE 1997; Banavar et al. 1999; Eloy 2011; Murray 1926", { href: "life-metabolic.html#networks", label: "Metabolic scaling and networks" }],
+    ["Is there any universal metabolic exponent?", "Once curvature, phylogeny and within- versus across-clade structure are handled.", "Kolokotrones et al. 2010; Hatton et al. 2019; White &amp; Seymour 2003; Warton et al. 2006", { href: "life-metabolic.html#mammals", label: "Metabolic scaling and networks" }],
+    ["Screening instability or genetic reiteration?", "When do bacterial colonies, dendritic cells or meristems produce fractals by Laplacian screening, and when by repeated developmental rules?", "Ben-Jacob et al. 1994; Mullins &amp; Sekerka 1964; Azpeitia et al. 2021", { href: "life-morphology.html#bacteria", label: "Fractal morphology" }],
+    ["Does neural criticality survive non-critical nulls?", "Do exponent relations, shape collapse and subsampling corrections hold up against non-critical models?", "Beggs &amp; Plenz 2003; Friedman et al. 2012; Touboul &amp; Destexhe 2017; Muñoz 2018", { href: "brain-dynamics.html#theory", label: "Brain dynamics and criticality" }],
+    ["What do physiological DFA exponents measure?", "What do DFA exponents and the loss of multifractality in heart failure actually measure, and which mechanisms could produce them?", "Ivanov et al. 1999; Goldberger et al. 2002; Ward &amp; Greenwood 2007", { href: "life-physiology.html#heart", label: "Physiological rhythms and molecules" }],
+    ["What sets chromatin's s<sup>−1</sup> regime?", "Fractal globule versus loop extrusion: what sets the regime and its roughly one-decade window?", "Lieberman-Aiden et al. 2009; Mirny 2011; Sanborn et al. 2015", { href: "life-physiology.html#chromatin", label: "Physiological rhythms and molecules" }],
+    ["How robust is the estimate that over 30% of populations are chaotic?", "And what does λ ∝ M<sup>−1/6</sup> imply for scaling theory?", "Rogers et al. 2022; Sugihara et al. 2012; Benincà et al. 2008", { sec: "ecology" }],
+    ["Which ecological scaling laws carry information beyond sampling?", "Taylor's law, species–area, abundance distributions and movement statistics.", "Cohen &amp; Xu 2015; Triantis et al. 2012; Edwards et al. 2007; Solow 2005", { sec: "ecology" }],
+    ["Under which definition are biological networks scale-free?", "Pure versus regularly varying tails for protein and metabolic networks, and whether the answer matters biologically.", "Broido &amp; Clauset 2019; Voitalov et al. 2019; Khanin &amp; Wit 2006", { sec: "networks" }],
+    ["What explains an exponent?", "Universality as multiple realizability, causal emergence, and what it means to explain an exponent in a scale-free system.", "Hoel et al. 2013; Dewhurst 2021; Frigg 2003 on SOC (not yet retrieved in the overview)", { href: MEC + "#causation", label: "Mechanisms" }]
+  ];
+  (function () {
+    var host = document.getElementById("gap-list"); if (!host || !window.PL_SITE) return;
+    var byId = {}; window.PL_SITE.sections.forEach(function (s) { byId[s.id] = s; });
+    host.innerHTML = GAPS.map(function (g) {
+      var where = g[3], link;
+      if (where.href) link = '<a href="' + where.href + '">' + where.label + '</a>';
+      else {
+        var s = byId[where.sec];
+        link = s && s.status === "live" && s.href ? '<a href="' + s.href + '">' + s.title + '</a>' : '<span>' + (s ? s.title : "") + '<span class="state state--soon">In preparation</span></span>';
+      }
+      return '<li><h3>' + g[0] + '</h3><p>' + g[1] + '</p><div class="meta"><span>Start from: ' + g[2] + '</span></div><div class="meta">' + link + '</div></li>';
+    }).join("");
+  })();
+})();
+</script>
+</body>
+</html>

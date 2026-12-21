@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scale</title>
+<meta name="description" content="Scale collects the power laws and fractals reported across the sciences and grades each one by the strength of its evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Home page. Shared tokens and components live in assets/site.css. */
+  .home-hero { padding-block: var(--s-7) var(--s-6); display: grid; gap: var(--s-6); }
+  .home-hero h1 { font-size: clamp(2.3rem, 5.6vw, 4.1rem); max-width: 17ch; }
+  .home-hero h1 em { font-style: italic; color: var(--stat); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero-copy { display: grid; gap: var(--s-5); align-content: start; }
+
+  /* power law vs log-normal demo */
+  .duel { display: grid; gap: var(--s-3); min-width: 0; }
+  .duel .plot { background: var(--paper-3); border: 1px solid var(--rule); border-top: 3px solid var(--ink); border-radius: var(--radius); padding: var(--s-3) var(--s-3) var(--s-2); }
+  .duel svg { display: block; width: 100%; height: auto; }
+  .duel .q { font-family: var(--f-ui); font-weight: 700; font-size: var(--t-sm); }
+  .duel-read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); font-family: var(--f-ui); font-size: var(--t-sm); }
+  .duel-read > div { display: grid; gap: 2px; padding-top: var(--s-2); border-top: 2px solid var(--rule); min-width: 0; }
+  .duel-read .pl { border-color: var(--math); }
+  .duel-read .ln { border-color: var(--warn); }
+  .duel-read b { font-family: var(--f-mono); font-size: 1rem; color: var(--ink); }
+  .duel-read span { color: var(--ink-2); }
+  .verdict { font-family: var(--f-ui); font-size: var(--t-sm); line-height: 1.45; color: var(--ink-2); min-height: 4.4em; }
+  .verdict b { color: var(--ink); }
+  .slider-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .slider-row label { font-weight: 600; white-space: nowrap; }
+  .slider-row output { font-family: var(--f-mono); min-width: 9ch; text-align: right; white-space: nowrap; }
+  @media (max-width: 480px) { .slider-row { grid-template-columns: minmax(0, 1fr) auto; } .slider-row label { grid-column: 1 / -1; } }
+
+  /* sections grid */
+  .sections { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: var(--s-4); }
+  .sec-card { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-4) var(--s-4) var(--s-5); border-radius: var(--radius); border: 1px solid var(--rule); background: var(--paper-3); color: var(--ink); text-decoration: none; min-width: 0; }
+  a.sec-card:hover { border-color: var(--ink-3); }
+  .sec-card.live { border-top: 3px solid var(--stat); }
+  .sec-card.soon { background: transparent; }
+  .sec-card .top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-2); flex-wrap: wrap; }
+  .sec-card h3 { font-size: var(--t-lg); font-weight: 600; }
+  .sec-card .finding { font-size: 0.98rem; line-height: 1.5; }
+  .sec-card .covers { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.45; }
+  .sec-card .go { font: 600 var(--t-sm)/1 var(--f-ui); color: var(--stat); }
+
+  /* four kinds */
+  .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+  @media (max-width: 1000px) { .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kinds { grid-template-columns: minmax(0, 1fr); } }
+  .kind { display: grid; gap: var(--s-2); align-content: start; border-top: 2px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .kind .law { font-family: var(--f-display); font-style: italic; font-size: var(--t-xl); line-height: 1.1; }
+  .kind h3 { font-family: var(--f-ui); font-size: var(--t-sm); font-weight: 700; }
+  .kind p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+
+  /* lessons */
+  .lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--s-5) var(--s-6); }
+  .lesson { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+  .lesson h3 { font-size: var(--t-lg); }
+  .lesson p { font-size: 0.98rem; color: var(--ink-2); line-height: 1.55; }
+  .strong td:nth-child(3) { white-space: nowrap; }
+  .closing { font-family: var(--f-display); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.3; max-width: 34ch; }
+:root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header"></header>
+
+<main id="main">
+  <section class="wrap home-hero" aria-labelledby="home-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Scale · power laws and fractals across the sciences</span>
+        <h1 id="home-title">Nature is full of straight lines on log–log paper. <em>Few</em> of them explain anything.</h1>
+        <p class="lede">Scale collects the power laws and fractals reported in physics, biology, Earth science, astronomy, economics and society. Every entry states how many decades of scale it spans, how it was fitted, and how strong the evidence is.</p>
+        <div class="row">
+          <a class="btn" href="#sections">Browse the sections</a>
+          <a class="btn btn--ghost" href="#read">How claims are graded</a>
+        </div>
+      </div>
+
+      <div class="duel" aria-label="Interactive comparison of a power law and a log-normal distribution">
+        <span class="q">Power law or log-normal? Choose how much range your data cover.</span>
+        <div class="plot"><svg id="duel-svg" role="img" aria-label="Two survival curves on log–log axes over the chosen number of decades"></svg></div>
+        <div class="slider-row">
+          <label for="decades">Range of the data</label>
+          <input type="range" id="decades" min="0.5" max="6" step="0.05" value="1.3">
+          <output id="decades-out" for="decades">1.3 decades</output>
+        </div>
+        <div class="duel-read" aria-live="polite">
+          <div class="pl"><span>Power law, straight-line fit</span><b id="pl-fit">–</b></div>
+          <div class="ln"><span>Log-normal, straight-line fit</span><b id="ln-fit">–</b></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+        <p class="small muted ui">Both curves show the share of values larger than x. The log-normal's spread is set so that its slope matches the power law's in the middle of the window, which is how a heavy log-normal passes for a power law in real data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIONS -->
+  <section class="wrap sec" id="sections" aria-labelledby="sec-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sections</span><p class="note">Twelve sections, each built from full research reports. All twelve are live.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="sec-h">Where the power laws are, and what each section found</h2></div>
+        <div class="sections" id="section-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO READ -->
+  <section class="wrap sec" id="read" aria-labelledby="read-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">How to read this site</span><p class="note">A decade is a factor of ten. Ranges are always given in decades of a length, a frequency, an energy or a count.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="read-h">Four kinds of power law, and the question to ask of each</h2>
+          <p>“Power law” covers four different claims. Each entry on this site says which kind it is, because each kind is tested differently and fails differently.</p>
+        </div>
+        <div class="kinds">
+          <div class="kind"><span class="law">p(x) ∝ x<sup>−α</sup></span><h3>A size distribution</h3><p>Earthquake energies, city sizes, word frequencies. Is the tail fitted by maximum likelihood with a chosen lower cutoff, and does it beat a log-normal and a truncated power law?</p></div>
+          <div class="kind"><span class="law">Y ∝ X<sup>b</sup></span><h3>A scaling relation</h3><p>Metabolic rate against body mass, brain size against body size. Is the log–log line straight or curved, and does the slope survive a change of fitting method?</p></div>
+          <div class="kind"><span class="law">S(f) ∝ f<sup>−β</sup></span><h3>A spectrum</h3><p>1/f noise, turbulence, heart-rate fluctuations. Over which band, with which estimator, and does a short-memory model fit as well?</p></div>
+          <div class="kind"><span class="law">N(ε) ∝ ε<sup>−D</sup></span><h3>A fractal dimension</h3><p>Coastlines, clouds, neurons. Is there a plateau in the local slope, and does a non-fractal shape of the same density give a different answer?</p></div>
+        </div>
+
+        <div class="two" style="margin-top: var(--s-7)">
+          <div class="stack">
+            <h3>Evidence grades for measured claims</h3>
+            <ul class="legend">
+              <li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more decades, exponents tied by relations, agreement across different systems.</span></li>
+              <li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation.</b> Something besides a single slope was measured and matched.</span></li>
+              <li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established</b> over 1–3 decades; the mechanism is contested.</span></li>
+              <li><span><span class="grade" data-g="D">D</span></span><span><b>Effective.</b> Reproducible, but known to differ from the limiting value.</span></li>
+              <li><span><span class="grade" data-g="E">E</span></span><span><b>Tunable.</b> The exponent changes with material, policy or preparation.</span></li>
+              <li><span><span class="grade" data-g="R">R</span></span><span><b>Regression descriptor.</b> A short-range slope; useful as an index.</span></li>
+              <li><span><span class="grade" data-g="X">X</span></span><span><b>Violated</b> or overturned as stated.</span></li>
+            </ul>
+          </div>
+          <div class="stack">
+            <h3>What a claim needs</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Range or sample</th><th>What it supports</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">&lt; 1 decade</td><td>A descriptive index, not a law. The window must be stated.</td></tr>
+                  <tr><td class="num">1–2 decades</td><td>A limited-range claim, with a matched null model and a benchmark.</td></tr>
+                  <tr><td class="num">≥ 2 decades</td><td>A power law or fractal, if it beats the alternatives.</td></tr>
+                  <tr><td class="num">≈ 50 tail points</td><td>The minimum for a usable exponent.</td></tr>
+                  <tr><td class="num">≈ 1,000 tail points</td><td>Enough to place the lower cutoff reliably.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small muted">Mathematical results on the Fractals pages carry proof status instead: proved, computer-assisted, rigorous bounds, conjectured, numerical, preprint or folklore. See <a href="fractals.html#standard">the Fractals standard</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRONGEST -->
+  <section class="wrap sec" id="strongest" aria-labelledby="str-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">The strongest results</span><p class="note">Selected from several hundred graded claims across the research reports.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="str-h">Precision universality is rare, and it lives mostly in condensed matter</h2>
+          <p>Outside condensed-matter physics and a few derived links, no empirical exponent reaches grade A. The grade-B results elsewhere share one feature: something other than a single log–log slope was measured and matched.</p>
+        </div>
+        <div class="table-wrap strong">
+          <table>
+            <thead><tr><th>Result</th><th>Section</th><th>Grade</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Superfluid helium λ point: heat-capacity exponent α = −0.0127 ± 0.0003 over about 7 decades</td><td>Physics</td><td><span class="grade" data-g="A">A</span></td><td>Hyperscaling and amplitude-ratio checks; still about 8σ from the theoretical value</td></tr>
+              <tr><td>Pure fluids agree with 3D Ising exponents to within 1–3% over about 3 decades</td><td>Physics</td><td><span class="grade" data-g="A">A</span></td><td>Convergence across microscopically different fluids</td></tr>
+              <tr><td>1D growing fronts (KPZ class): exponents plus Tracy–Widom distributions</td><td>Physics</td><td><span class="grade" data-g="A">A</span></td><td>Whole distributions match, not just slopes</td></tr>
+              <tr><td>Barkhausen noise in magnets</td><td>Physics</td><td><span class="grade" data-g="B">B</span></td><td>The only crackling system meeting every criterion</td></tr>
+              <tr><td>Galaxy clustering crosses over to uniformity, D₂ → 3</td><td>Astrophysics</td><td><span class="grade" data-g="B">B</span> <span class="small muted ui">analogue</span></td><td>A crossover to a trivial dimension, confirmed with several tracers; the widest test spans under 1.3 decades</td></tr>
+              <tr><td>Internet traffic: H = (3 − α)/2 predicted 0.905 ± 0.025, observed 0.92 ± 0.03</td><td>Networks</td><td><span class="grade" data-g="B">B</span></td><td>Two measurements linked within 1σ; one archive</td></tr>
+              <tr><td>Order-sign memory γ = α<sub>m</sub> − 1, with α<sub>m</sub> the tail of metaorder sizes, stock by stock</td><td>Economics</td><td><span class="grade" data-g="B">B</span></td><td>Co-variation confirmed across stocks on Tokyo trader data, for stocks with 1 &lt; α<sub>m</sub> &lt; 2; fit window chosen where the decay looks like a power law</td></tr>
+              <tr><td>Denatured proteins: Flory exponent ν = 0.598 ± 0.028</td><td>Life and physiology</td><td><span class="grade" data-g="B">B</span> <span class="small muted ui">lower edge</span></td><td>Theory anchor over 1.8 decades of chain length</td></tr>
+              <tr><td>Global forest patches: α = 1.967 (95% CI 1.964–1.970) over more than 4 decades of area; a separate map of about 130 million tropical fragments also follows power laws</td><td>Ecology</td><td><span class="grade" data-g="C">C</span> <span class="small muted ui">upper edge; possibly D</span></td><td>Alternatives tested in the global study; its exponent excludes the random-percolation value</td></tr>
+              <tr><td>Gutenberg–Richter law in seismic moment, global catalogues, over about 5 decades</td><td>Earth and climate</td><td><span class="grade" data-g="C">C</span></td><td>Maximum likelihood, tested against tapered alternatives; no theory gives the value, and regional b-values are grade E</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section class="wrap sec" id="lessons" aria-labelledby="les-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">What the series found</span><p class="note">Patterns that repeat in every section.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="les-h">Heavy tails are everywhere; universal exponents are almost nowhere</h2></div>
+        <div class="lessons">
+          <div class="lesson"><h3>Heavy tails are common, universality is rare</h3><p>Every section found heavy-tailed quantities almost everywhere and near-universal exponents almost nowhere.</p></div>
+          <div class="lesson"><h3>Data handling manufactures exponents</h3><p>Sampling, pooling, reporting thresholds, administrative boundaries and image pipelines all set exponents. A log-normal with a large spread mimics a power law over the observed window, and adding up log-normal units produces Zipf's law.</p></div>
+          <div class="lesson"><h3>The strongest results link two measurements</h3><p>A single exponent can be matched by many mechanisms. Results that tie one measured quantity to another, such as the memory of Internet traffic to the tail of flow sizes, earn the higher grades.</p></div>
+          <div class="lesson"><h3>Self-organized criticality is claimed more than shown</h3><p>No geophysical, astrophysical, social or engineered claim of self-organized criticality passed the diagnostic tests. Where branching ratios were measured directly (bias-corrected earthquake models, power-line outages), they were below critical; near-critical estimates in records of violence appear where the background rate is most nonstationary.</p></div>
+          <div class="lesson"><h3>An exponent rarely identifies its mechanism</h3><p>The numbers 3/2, 2 and 5/2 recur in brains, epidemics, insurgencies, traffic and power grids because they are generic. Mechanisms were identified only by time-resolved tests or a second observable.</p></div>
+          <div class="lesson"><h3>Human systems should expect tunable exponents</h3><p>In economies, cities and technology, exponents move with taxes, market design, reporting law, safety regulation and training protocols. An exponent that shifts as predicted after a policy change would be a causal result. Before-and-after comparisons in finance, cities and nuclear power are the start of that literature; in economics tax changes come closest, but no study has yet made a clean interventional estimate of an exponent.</p></div>
+        </div>
+        <p class="closing" style="margin-top: var(--s-7)">The power law is the most common description in nature, and one of the rarest explanations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="wrap sec" id="about" aria-labelledby="about-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">About</span><p class="note">Last updated 26 October 2026.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="about-h">How the site is made</h2></div>
+        <div class="prose">
+          <p>Each section is built from research reports written between 26 September and 1 October 2026. Each report surveyed the primary literature in its field, re-checked key numbers against the original papers where they could be opened, and graded every claim on the scale above. Every page links its main sources.</p>
+          <p>Three markers appear throughout. A dagger (†) marks a standard reference cited from bibliographic knowledge and not re-read during the research. “Unverified” marks a figure that no opened source confirmed. “Preprint” marks a result not yet peer-reviewed. None of these is upgraded until the source has been checked.</p>
+          <p>Statements about economics, conflict and health describe the statistics of recorded events. They are not advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Power law or log-normal ---------- */
+  // erfc via the Numerical Recipes Chebyshev-style approximation (fractional error < 1.2e-7)
+  function erfc(x) {
+    var z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    var r = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 +
+      t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? r : 2 - r;
+  }
+  var SIG = 2.2, ALPHA = 2;              // log-normal spread in natural-log units; power-law density exponent (survival slope -1)
+  function lnSurv(lx, mu) { return 0.5 * erfc((lx * Math.LN10 - mu) / (SIG * Math.SQRT2)); }
+  function lnLocalSlope(lx, mu) { var h = 1e-3; return (Math.log10(lnSurv(lx + h, mu)) - Math.log10(lnSurv(lx - h, mu))) / (2 * h); }
+  // choose mu so the log-normal's survival slope at the window's centre matches the power law's
+  function muFor(lxc) {
+    var lo = -60, hi = 60;
+    for (var k = 0; k < 80; k++) { var m = (lo + hi) / 2; if (lnLocalSlope(lxc, m) < -(ALPHA - 1)) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+  function linfit(xs, ys) {
+    var n = xs.length, mx = 0, my = 0, i;
+    for (i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; } mx /= n; my /= n;
+    var sxx = 0, sxy = 0, syy = 0;
+    for (i = 0; i < n; i++) { sxx += (xs[i] - mx) * (xs[i] - mx); sxy += (xs[i] - mx) * (ys[i] - my); syy += (ys[i] - my) * (ys[i] - my); }
+    return { b: sxy / sxx, r2: syy > 0 ? sxy * sxy / (sxx * syy) : 1 };
+  }
+  function pow10Label(v) { // "1" or "10" with a superscript exponent
+    if (Math.abs(v) < 1e-9) return "1";
+    var e = Math.round(v * 100) / 100;
+    return '10<tspan dy="-5" font-size="9">' + String(e).replace("-", "−") + '</tspan>';
+  }
+  var slider = document.getElementById("decades");
+  function drawDuel() {
+    var W = parseFloat(slider.value);
+    document.getElementById("decades-out").textContent = W.toFixed(1) + " decades";
+    var mu = muFor(W / 2);
+    var n = 120, xs = [], plY = [], lnY = [], i;
+    var lnRef = Math.log10(lnSurv(0, mu));
+    for (i = 0; i <= n; i++) {
+      var lx = W * i / n; xs.push(lx);
+      plY.push(-(ALPHA - 1) * lx);
+      lnY.push(Math.log10(lnSurv(lx, mu)) - lnRef);   // both curves start at 1 at the left edge
+    }
+    var fp = linfit(xs, plY), fl = linfit(xs, lnY);
+    var svg = document.getElementById("duel-svg"), Wd = 560, H = 330, l = 50, r = 14, t = 16, b = 40;
+    var ymin = Math.min(lnY[n], plY[n]) - 0.08 * W - 0.05, ymax = 0.06 * W + 0.05;
+    function X(v) { return l + v / W * (Wd - l - r); }
+    function Y(v) { return t + (ymax - v) / (ymax - ymin) * (H - t - b); }
+    var s = "", gx, gy;
+    var stepX = W <= 1.5 ? 0.25 : W <= 3 ? 0.5 : 1;
+    for (gx = 0; gx <= W + 1e-9; gx += stepX) s += '<line x1="' + X(gx) + '" x2="' + X(gx) + '" y1="' + t + '" y2="' + (H - b) + '" style="stroke: var(--rule)" stroke-width="0.7"/><text x="' + X(gx) + '" y="' + (H - b + 17) + '" font-size="11" text-anchor="middle" style="fill: var(--ink-2)">' + pow10Label(gx) + '</text>';
+    var span = ymax - ymin, stepY = span > 6 ? 2 : span > 3 ? 1 : span > 1.5 ? 0.5 : 0.25;
+    for (gy = 0; gy >= ymin; gy -= stepY) s += '<line x1="' + l + '" x2="' + (Wd - r) + '" y1="' + Y(gy) + '" y2="' + Y(gy) + '" style="stroke: var(--rule)" stroke-width="0.7"/><text x="' + (l - 6) + '" y="' + (Y(gy) + 4) + '" font-size="11" text-anchor="end" style="fill: var(--ink-2)">' + pow10Label(gy) + '</text>';
+    s += '<text x="' + ((l + Wd - r) / 2) + '" y="' + (H - 4) + '" font-size="12" text-anchor="middle" style="fill: var(--ink-2)">size x, relative to the smallest value</text>';
+    s += '<text x="12" y="' + ((t + H - b) / 2) + '" font-size="12" text-anchor="middle" transform="rotate(-90 12 ' + ((t + H - b) / 2) + ')" style="fill: var(--ink-2)">share larger than x</text>';
+    function path(ys) { return ys.map(function (y, k) { return (k ? "L" : "M") + X(xs[k]).toFixed(1) + " " + Y(y).toFixed(1); }).join(""); }
+    s += '<path d="' + path(plY) + '" fill="none" style="stroke: var(--math)" stroke-width="2.4"/>';
+    s += '<path d="' + path(lnY) + '" fill="none" style="stroke: var(--warn)" stroke-width="2.4" stroke-dasharray="7 4"/>';
+    var k1 = Math.round(n * 0.18), k2 = Math.round(n * 0.82);
+    s += '<text x="' + (X(xs[k1]) + 8) + '" y="' + (Y(Math.max(plY[k1], lnY[k1])) - 10) + '" font-size="12" font-weight="600" style="fill: var(--math)">power law</text>';
+    s += '<text x="' + (X(xs[k2]) - 8) + '" y="' + (Y(Math.min(plY[k2], lnY[k2])) + 20) + '" font-size="12" font-weight="600" text-anchor="end" style="fill: var(--warn)">log-normal</text>';
+    svg.setAttribute("viewBox", "0 0 " + Wd + " " + H);
+    svg.innerHTML = s;
+    var gap = 0; for (i = 0; i <= n; i++) gap = Math.max(gap, Math.abs(lnY[i] - plY[i]));
+    document.getElementById("pl-fit").textContent = "slope " + fp.b.toFixed(2) + ", R² " + fp.r2.toFixed(3);
+    document.getElementById("ln-fit").textContent = "slope " + fl.b.toFixed(2) + ", R² " + fl.r2.toFixed(3);
+    var ratio = Math.pow(10, gap), v = document.getElementById("verdict");
+    if (ratio < 1.25) v.innerHTML = "<b>Indistinguishable.</b> Over " + W.toFixed(1) + " decades the two curves never differ by more than " + Math.max(1, Math.round((ratio - 1) * 100)) + "%, inside the scatter of real data, and both fit a straight line almost perfectly.";
+    else if (ratio < 3) v.innerHTML = "<b>Starting to separate.</b> The log-normal now bends away by up to a factor of " + ratio.toFixed(1) + ". A likelihood-ratio test on a large sample may tell them apart, but a straight-line fit still looks convincing.";
+    else v.innerHTML = "<b>Clearly different.</b> Over " + W.toFixed(1) + " decades the log-normal falls below the power law by up to a factor of " + (ratio < 1e4 ? Math.round(ratio).toLocaleString("en-US") : "10^" + gap.toFixed(1)) + ". Ranges this wide are rare in nature; a typical published fractal spans about 1.3 decades.";
+  }
+  slider.addEventListener("input", drawDuel);
+  drawDuel();
+
+  /* ---------- Section cards ---------- */
+  var FIND = {
+    foundations: ["Re-tested rigorously, most celebrated power laws are only plausible tails. A power law needs every characteristic scale removed over a window, which nonlinearity alone does not supply.", "Fitting, mechanisms, criticality, the evidence ladder"],
+    life: ["Biological scaling windows span one to two decades almost without exception, and no claim rests securely on a log–log slope alone: what survives is anchored by theory or intervention.", "Metabolic scaling, transport networks, tissue morphology, heart rate and gait"],
+    brain: ["Neuron fractal dimension is a reproducible complexity index over about one decade. Scale-free brain activity is real, but no dataset meets the physics standard for criticality.", "Neuron and glia shape, wiring laws, brain allometry, avalanches, 1/f activity"],
+    physics: ["Physics trusts a scaling law when something other than a log–log slope was measured: capillary waves over 0.8 decade outrank convection over seven decades or more.", "Critical points, crackling noise, turbulence, growth fronts, chaos"],
+    ecology: ["Judged by likelihood tests, almost none of ecology's celebrated power laws survives as a scale-free law. Global forest-patch sizes pass, with α = 1.967, and still reach only rung C.", "Taylor's law, species–area, body sizes, population chaos"],
+    earth: ["Of about ninety Earth and climate scaling claims, only one reaches rung B, and only provisionally: snowflake aggregates, from one group's study over about 1–1.5 decades.", "Earthquakes, rivers, wildfires, clouds, coastlines, climate"],
+    cosmos: ["Astrophysics derives power laws that data then bend: of 132 claims, only the primordial spectrum and, as an analogue, the galaxy distribution's approach to homogeneity reach rung B.", "Cosmic rays, stellar masses, flares, interstellar turbulence, large-scale structure"],
+    networks: ["A fair six-sided die produces a Zipf-like law (α ≈ 1.11). Of 31,075 English books, about 40% pass a whole-text power-law test in cumulative form and about 15% in probability-mass form.", "Scale-free networks, Zipf's law, the Internet, language"],
+    economics: ["Heavy tails are robust, but their exponents move with taxes, markets and estimators; the best results are derived links, like order-flow memory confirmed on Tokyo trader data (rung B).", "Income and wealth, returns, market microstructure, firms, insurance"],
+    society: ["The best empirical social exponents sit at rung C: how units are defined, what counts are divided by and which events are sampled set the exponent more than the dynamics do.", "Urban scaling, city sizes, war, terrorism and pandemic sizes"],
+    technology: ["US blackout sizes match US city sizes (CCDF exponents 1.31 and 1.37), as a power-flow theorem predicts: rung C, in one country, and in tension with a 17σ day–night shift.", "Blackouts, accidents, software, cyber incidents, learning curves, machine-learning scaling"],
+    fractals: ["No measured fractal spans more than about 6–7 decades without joining instruments. A typical one spans 1.3.", "Mathematical fractals, statistical fractals, records, the measurement standard"]
+  };
+  (function () {
+    var host = document.getElementById("section-cards"); if (!host || !window.PL_SITE) return;
+    var order = window.PL_SITE.sections.slice().sort(function (a, b) { return (b.status === "live") - (a.status === "live"); });
+    host.innerHTML = order.map(function (s) {
+      var f = FIND[s.id] || ["", ""], live = s.status === "live" && s.href;
+      var state = live ? '<span class="state state--live" style="margin:0">Live</span>' : '<span class="state state--soon" style="margin:0">In preparation</span>';
+      var inner = '<div class="top"><h3>' + s.title + '</h3>' + state + '</div><p class="finding">' + f[0] + '</p><p class="covers">' + f[1] + '</p>' + (live ? '<span class="go">Open ' + s.title + ' →</span>' : "");
+      return live ? '<a class="sec-card live" href="' + s.href + '">' + inner + '</a>' : '<div class="sec-card soon">' + inner + '</div>';
+    }).join("");
+  })();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report: Turbulence, noise, transport and growth · Scale</title>
+<meta name="description" content="Fluxes and distributions, not slopes, certify scaling">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .report { padding-block: var(--s-7) var(--s-8); }
+  .report .lead-note { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); border-left: 3px solid var(--rule);
+    padding: var(--s-3) var(--s-4); margin-block: var(--s-4) var(--s-6); max-width: 75ch; }
+  .report h1 { font-size: clamp(2rem, 4.4vw, 3rem); max-width: 26ch; }
+  .report h2 { margin-top: var(--s-7); } .report h3 { margin-top: var(--s-5); }
+  .report p, .report li { max-width: 78ch; overflow-wrap: break-word; }
+  .report h1, .report h2, .report h3 { overflow-wrap: break-word; }
+  .report .scroll { overflow-x: auto; margin-block: var(--s-4); }
+  .report table { border-collapse: collapse; font-family: var(--f-ui); font-size: 0.82rem; min-width: 100%; }
+  .report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+  .report th { position: sticky; top: 0; background: var(--paper); }
+  .report a { overflow-wrap: anywhere; }
+  .report .toc { font-family: var(--f-ui); font-size: var(--t-sm); margin-block: var(--s-4); padding-left: 1.6em; }
+  .report .toc a { color: var(--ink-2); }
+  .report code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header" data-section="physics" data-page="Research report"></header>
+<main class="wrap report">
+<p class="eyebrow">Research report</p>
+<h1 id="fluxes-and-distributions-not-slopes-certify-scaling">Fluxes and distributions, not slopes, certify scaling</h1><p class="lead-note">The research report behind the site's pages, written by Claude, an AI model, from the sources it cites; its reference list is at the end. AI can get things wrong: check the original source before relying on a claim. Corrections are dated in the report's own corrections table.</p><nav aria-label="Contents"><ol class="toc"><li><a href="#three-dimensional-turbulence-has-one-exact-law-and-a-famous-slope-that-is-not">Three-dimensional turbulence has one exact law and a famous slope that is not</a></li><li><a href="#two-dimensional-wave-and-quantum-gas-turbulence-supply-the-cleanest-non-intermittent-benchmarks-plasmas-supply-the-contested-ones">Two-dimensional, wave and quantum-gas turbulence supply the cleanest non-intermittent benchmarks; plasmas supply the contested ones</a></li><li><a href="#growth-physics-separates-a-solved-class-one-dimensional-kpz-from-a-precisely-measured-model-without-a-theory-dla">Growth physics separates a solved class, one-dimensional KPZ, from a precisely measured model without a theory, DLA</a></li><li><a href="#a-century-of-1f-noise-settled-mechanisms-only-where-parameters-were-swept">A century of 1/f noise settled mechanisms only where parameters were swept</a></li><li><a href="#anomalous-diffusion-is-identified-by-distributions-and-ergodicity-not-by-the-msd-exponent">Anomalous diffusion is identified by distributions and ergodicity, not by the MSD exponent</a></li><li><a href="#beyond-condensed-matter-most-power-laws-are-log-corrected-limits-broken-collapses-or-regressions">Beyond condensed matter, most "power laws" are log-corrected limits, broken collapses or regressions</a></li><li><a href="#master-table-across-the-six-topics">Master table across the six topics</a></li><li><a href="#the-extended-benchmark-ladder-with-biology-placed-on-it">The extended benchmark ladder, with biology placed on it</a></li><li><a href="#ten-lessons-that-transfer-to-biology">Ten lessons that transfer to biology</a></li><li><a href="#physics-synthesis-across-parts-4a-and-4b">Physics synthesis across Parts 4A and 4B</a></li><li><a href="#developments-of-20242026-with-caveats">Developments of 2024–2026, with caveats</a></li><li><a href="#corrections-the-researchers-found-and-conflicts-between-the-notes">Corrections the researchers found, and conflicts between the notes</a></li><li><a href="#open-gaps">Open gaps</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#verify-before-citing">Verify before citing</a></li></ol></nav>
+<p>As of 2026, the scaling laws of turbulence, noise, transport, growth and high-energy physics are established very unevenly, and the dividing line is the same one Physics 4A found for critical phenomena: <strong>a law is secure when something other than a log–log slope has been measured and matched to a theory fixed in advance.</strong> Exact results are few. They are the Kolmogorov <strong>4/5 law</strong> for the third-order structure function, the <strong>one-dimensional KPZ</strong> exponents together with their Tracy–Widom distributions and a rigorously constructed fixed point, the linear Edwards–Wilkinson class, the Kolmogorov–Zakharov spectra as exact solutions of the wave kinetic equation, and a handful of bounds (Froissart ln²s, Kesten's D ≥ 3/2 for DLA, the Ra^1/2 ceiling on convective heat transport). The most famous power law in physics, the <strong>−5/3 spectrum, is robust but not exact</strong>: its intermittency correction is about 0.03–0.05 in the exponent (derived), smaller than what one to two decades of fit can resolve, and the same slope is predicted by at least six physically different mechanisms. What certifies a law in these fields is a second observable: a <strong>flux</strong> (the sign of the third-order structure function; a quantum-gas energy flux that stays constant as the dissipation scale moves), a <strong>full distribution</strong> (Tracy–Widom heights; the counting statistics that rejected KPZ in a 46-qubit spin chain in 2024), a <strong>control-parameter response</strong> (capillary-wave spectra independent of forcing; Lévy-walk exponents tuned by lattice depth; 1/f slopes tied to temperature), or an <strong>independently measured generating distribution</strong> (quantum-dot dwell times). Where that second observable is missing, the record is poor. KNO scaling was violated. The sandpile model announced as the explanation of 1/f noise produces 1/f². T-cell "Lévy walks" became correlated random walks after data cleaning. A 2026 claim of two-dimensional KPZ scaling in polariton lattices is disputed as a normalization artifact. The Nusselt–Rayleigh exponent in convection is still contested at 0.31, 0.33 or 0.38 despite seven to eleven decades of data, and tokamak confinement regressions carry Bayesian exponent uncertainties above 200% for some parameters. Particle-physics "power laws" turn out to be mostly log-corrected or running-exponent approximations. For a fractals-in-biology dissertation the consequences are direct. Heart-rate and EEG 1/f claims lack the tests that settled device 1/f noise (parameter sweeps, second spectra, single-fluctuator resolution). Cell subdiffusion reaches physics grade only where a perturbation and several statistics were combined. Bacterial DLA and monolayer KPZ reach the middle of the ladder. Allometric regressions belong in the same category as tokamak confinement laws: useful empirical fits whose exponents are not universality-class numbers.</p>
+<p><em>How to read the numbers.</em> This report follows the convention of Physics 4A:</p>
+<ul>
+<li><strong>Unmarked values</strong> were read from the cited source (abstract, full text, author PDF or an authoritative review quoting it) during the research.</li>
+<li><strong>A dagger (†)</strong> marks a citation given by DOI or publisher record whose content was not re-read. Treat the qualitative statement as standard literature and spot-check it.</li>
+<li><strong>"(unverified)"</strong> marks a number the researchers recalled but could not re-read, mostly because APS, AIP, PNAS, Science and PubMed blocked automated access. Such numbers appear only with the flag, and all are collected in the final table. A few standard results that had no fetchable link are kept only where the argument needs them, marked "no link", and listed in the final table.</li>
+<li><strong>"(derived)"</strong> marks arithmetic done for this report from sourced numbers.</li>
+</ul>
+<p><strong>Notation clash.</strong> The six literatures reuse symbols. In this report:</p>
+<ul>
+<li><strong>α</strong> is the MSD exponent in anomalous diffusion, the roughness exponent in kinetic roughening, the 1/f spectral exponent in flux-noise papers, and Hooge's α_H in device noise.</li>
+<li><strong>β</strong> is the growth exponent in kinetic roughening, the spectral exponent S(f) ∝ f^−β in 1/f noise, and a critical exponent in nuclear multifragmentation.</li>
+<li><strong>μ</strong> is the intermittency exponent in turbulence and a Lévy or waiting-time index in transport.</li>
+<li><strong>τ</strong> is the fragment-size exponent in nuclear physics, a relaxation time in noise, and the energy confinement time τ_E in tokamaks.</li>
+<li><strong>κ</strong> is the von Kármán constant in wall turbulence, the SLE parameter in 2D turbulence, and a cumulant (κ4) in the QCD critical-point search.</li>
+<li><strong>ζ_p</strong> is the structure-function exponent of order p in turbulence.</li>
+</ul>
+<h2 id="three-dimensional-turbulence-has-one-exact-law-and-a-famous-slope-that-is-not">Three-dimensional turbulence has one exact law and a famous slope that is not</h2>
+<h3 id="the-45-law-is-exact-the-53-spectrum-is-dimensional-analysis-with-a-small-persistent-error">The 4/5 law is exact; the −5/3 spectrum is dimensional analysis with a small, persistent error</h3>
+<p>Kolmogorov's 1941 theory produced two different kinds of result, and a committee should hear them separately. The <strong>4/5 law</strong>, S₃(r) = −(4/5)εr for the third-order longitudinal structure function, follows from the Navier–Stokes equations through the Kármán–Howarth equation, given homogeneity, isotropy and a dissipation rate ε that stays finite as viscosity goes to zero. It is "one of the very few exact and nontrivial results" in turbulence (<a href="https://doi.org/10.1017/CBO9781139170666">Frisch 1995</a>†; <a href="https://doi.org/10.1098/rspa.1991.0076">Kolmogorov 1941 translation</a>†). The largest isotropic direct numerical simulations (DNS), at Taylor-scale Reynolds number R_λ ≈ 1,300, confirm that "the 4/5-ths law holds in an intermediate range of scales" (<a href="https://arxiv.org/abs/2002.11900">Iyer, Sreenivasan &amp; Yeung 2020</a>). The approach is slow: at laboratory R_λ of a few hundred, the compensated −S₃/(εr) peaks below 0.8 (unverified) (<a href="https://doi.org/10.1017/S0022112005008438">Antonia &amp; Burattini 2006</a>†). The exact law is therefore verified over at most about one decade in r, and only at the highest Reynolds numbers.</p>
+<p>The <strong>−5/3 spectrum</strong>, E(k) = C_K ε^2/3 k^−5/3, is a dimensional-analysis prediction (Obukhov 1941), not a theorem. Its first convincing measurement came from hot-film probes in a British Columbia tidal channel, over a range usually quoted as two to three decades (unverified) (<a href="https://doi.org/10.1017/S002211206200018X">Grant, Stewart &amp; Moilliet 1962</a>†). The inertial range grows only as L/η ~ Re^3/4 ~ R_λ^3/2, so even R_λ of 10³–10⁴ gives two to three decades (<a href="https://doi.org/10.1017/CBO9780511840531">Pope 2000</a>†). The highest-Reynolds-number laboratory data, from the pressurized-SF₆ Göttingen Variable Density Turbulence Tunnel at <strong>R_λ ≈ 200 to above 5,000</strong>, show that the bottleneck pile-up at the dissipative end of the −5/3 range weakens with R_λ as a power law consistent with DNS predictions of about R_λ^−0.04 (<a href="https://link.springer.com/article/10.1007/s10955-019-02251-1">Küchler, Bewley &amp; Bodenschatz 2019</a>). The bottleneck is therefore a slowly decaying correction that contaminates the high-k end of every spectral fit.</p>
+<p>The spectral exponent carries an intermittency correction. In Kolmogorov's 1962 log-normal refinement, ζ_p = p/3 − μp(p − 3)/18, so ζ₂ = 2/3 + μ/9 and the spectral slope −(1 + ζ₂) is about <strong>−1.694 for μ = 0.25</strong>, a correction of 0.028 (derived; <a href="https://doi.org/10.1017/S0022112062000518">K62</a>†). The record DNS value ζ₂ ≈ 0.72 (<a href="https://arxiv.org/abs/2002.11900">Iyer et al. 2020</a>) implies a slope near −1.72, a correction of about 0.05 (derived). Either way, distinguishing −1.667 from −1.69 or −1.72 needs slope precision of 1–3% over a window that rarely exceeds 1.5 clean decades. <strong>This is why turbulence researchers stopped using the spectral exponent to measure intermittency</strong> and moved to high-order structure functions. It is also the single most transferable caution in this report: the canonical physics power law has a real, measured deviation from its "universal" value that is below the resolution of a one-to-two-decade fit.</p>
+<h3 id="the-kolmogorov-constant-is-universal-once-1d-and-3d-conventions-are-reconciled">The Kolmogorov constant is universal once 1D and 3D conventions are reconciled</h3>
+<p>Sreenivasan compiled more than 100 spectra from grid, pipe, channel, boundary-layer, jet, wake, mixing-layer and atmospheric flows spanning R_λ ≈ 28 to about 13,000. For "high enough" R_λ the one-dimensional longitudinal constant is <strong>C₁ = 0.53 ± 0.055 (s.d.)</strong>, with "no trend" in Reynolds number above R_λ ≈ 50 (<a href="http://users.ictp.it/~krs/pdf/1995_003.pdf">Sreenivasan 1995, author PDF</a>). The three-dimensional constant follows from the isotropy relation C_K = (55/18)C₁, which gives <strong>C_K ≈ 1.62 ± 0.17</strong> (derived). Pope's textbook adopts C_K ≈ 1.5 with C₁ ≈ 0.49, which is the same relation with a slightly lower C₁ (derived: 55/18 × 0.49 = 1.50) (<a href="https://doi.org/10.1017/CBO9780511840531">Pope 2000</a>†). DNS estimates cluster near 1.6, and about 1.58 once the bottleneck is accounted for (unverified) (<a href="https://link.aps.org/doi/10.1103/PhysRevE.56.1746">Yeung &amp; Zhou 1997</a>†; <a href="https://doi.org/10.1017/S0022112010001400">Donzis &amp; Sreenivasan 2010</a>†). An automated summary of the 1995 paper returned "C ≈ 0.38" for the 3D constant. That value is inconsistent with the 55/18 relation and should be disregarded. <strong>The universality of this amplitude across microscopically different flows is one of the strongest empirical results in turbulence</strong>, and it is an amplitude, not an exponent. No consensus 3D value with uncertainty at the ±0.05 level exists; values between 1.5 and 1.7 appear depending on bottleneck treatment and on whether 1D or 3D spectra are fitted.</p>
+<h3 id="anomalous-exponents-are-measured-to-about-002-at-low-order-and-all-models-fit-them">Anomalous exponents are measured to about ±0.02 at low order, and all models fit them</h3>
+<p>Structure-function exponents ζ_p depart from K41's p/3 increasingly with order. The consensus low-order values are ζ₂ ≈ 0.70–0.72 and ζ₆ ≈ 1.75–1.80, and the intermittency exponent is <strong>μ = 0.25 ± 0.05</strong> from several methods on laboratory and atmospheric surface-layer data (unverified) (<a href="https://doi.org/10.1063/1.858877">Sreenivasan &amp; Kailasnath 1993</a>†). The first systematic measurement to order 18 used jets and ducts at R_λ ~ 500–850 (unverified) (<a href="https://doi.org/10.1017/S0022112084000513">Anselmet et al. 1984</a>†). Extended self-similarity, plotting S_p against |S₃|, extends the apparent scaling range and sharpens relative exponents ζ_p/ζ₃ at moderate Re (<a href="https://doi.org/10.1103/PhysRevE.48.R29">Benzi et al. 1993</a>†). These are among the best-established anomalous exponents in physics, <strong>yet no first-principles derivation from Navier–Stokes exists as of 2026.</strong></p>
+<p>The model landscape illustrates the biologist's equifinality problem in miniature. The log-normal K62 model, the Parisi–Frisch multifractal formalism, the p-model of Meneveau and Sreenivasan, and She–Lévêque's parameter-free ζ_p = p/9 + 2[1 − (2/3)^p/3] all fit orders up to six to eight within the ±0.01–0.03 scatter (<a href="https://doi.org/10.1103/PhysRevLett.72.336">She &amp; Lévêque 1994</a>†; <a href="https://doi.org/10.1103/PhysRevLett.59.1424">Meneveau &amp; Sreenivasan 1987</a>†). She–Lévêque gives ζ₂ = 0.696 and ζ₆ = 1.778 (derived). Low orders cannot discriminate. Discrimination requires orders above about ten, where the record DNS finds <strong>saturation</strong>:</p>
+<ul>
+<li>transverse Eulerian exponents saturate at about 2 for large order (<a href="https://arxiv.org/abs/2002.11900">Iyer, Sreenivasan &amp; Yeung 2020</a>);</li>
+<li>more precisely, transverse ζ_p saturate at <strong>≈2.1 for p ≥ 10</strong>, Lagrangian exponents at <strong>≈2 for p ≥ 8</strong>, and longitudinal exponents are predicted to saturate only near 7.3 at much higher order (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.131.204001">Buaria &amp; Sreenivasan 2023</a>; <a href="https://arxiv.org/html/2307.04846v2">arXiv</a>).</li>
+</ul>
+<p>Saturation contradicts She–Lévêque's unbounded growth (p/9 + 2) and the log-normal model's eventual decrease. It is attributed to large localized jumps, interpreted as vortex-sheet-like structures, and the authors state that the "scaling is more intricate than multifractal theory alone can explain." Two caveats keep this provisional: it rests on DNS at R_λ ≤ 1,300, and moments of order ten or more are dominated by rare events whose statistical convergence is hard to demonstrate. A claimed 32,768³ DNS could not be verified; the documented record is 18,432³ at R_λ ≈ 1,300 (unverified) (<a href="https://doi.org/10.1103/PhysRevFluids.5.110517">Yeung &amp; Ravikumar 2020</a>†).</p>
+<p>Lagrangian measurements provide the most vivid intermittency evidence. In a von Kármán water flow imaged with silicon-strip detectors at 70,000 frames per second, fluid particles reached <strong>accelerations of 1,500 g</strong> at R_λ up to 970, with rms about 40 g and single events near 30 standard deviations. The acceleration distribution has stretched-exponential tails, and the Heisenberg–Yaglom constant becomes roughly independent of R_λ above about 500 (<a href="https://arxiv.org/html/physics/0011017v1">La Porta et al. 2001</a>). Exact anomalous exponents exist only for Kraichnan's passive scalar advected by a white-in-time Gaussian velocity, where "zero modes" of the closed moment equations give them perturbatively (<a href="https://doi.org/10.1103/PhysRevLett.75.3834">Gawędzki &amp; Kupiainen 1995</a>†; <a href="https://doi.org/10.1103/PhysRevE.52.4924">Chertkov et al. 1995</a>†; <a href="https://doi.org/10.1103/RevModPhys.73.913">Falkovich, Gawędzki &amp; Vergassola 2001</a>†). That result does not transfer to the Navier–Stokes velocity, and newer theoretical proposals remain unaccepted as derivations (<a href="https://doi.org/10.1017/jfm.2019.98">Dubrulle 2019</a>†; <a href="https://doi.org/10.1103/PhysRevFluids.6.104604">Sreenivasan &amp; Yakhot 2021</a>†).</p>
+<h3 id="finite-dissipation-holds-in-stationary-flows-and-fails-in-decaying-ones-while-53-persists">Finite dissipation holds in stationary flows and fails in decaying ones while −5/3 persists</h3>
+<p>The "zeroth law" of turbulence says the normalized dissipation C_ε = εL/u′³ becomes independent of Reynolds number. In forced DNS it settles near 0.4–0.5 for R_λ above about 100–200 (<a href="https://doi.org/10.1063/1.869575">Sreenivasan 1998</a>†, as reported in <a href="https://www.imperial.ac.uk/media/imperial-college/research-centres-and-groups/turbulence-mixing-and-flow-control-group/jcv_2015.pdf">Vassilicos 2015</a>). Vassilicos and co-workers then documented a "significant nonequilibrium region" behind fractal and regular grids, in axisymmetric wakes and in decaying grid turbulence, where <strong>C_ε ~ Re_I^m/Re_L^n with m ≈ 1 ≈ n</strong>, extending roughly from the turbulence-intensity peak to five times that distance downstream, <strong>while the −5/3 spectrum persists</strong> (<a href="https://www.annualreviews.org/doi/abs/10.1146/annurev-fluid-010814-014637">Vassilicos 2015</a>). The mathematical counterpart of the dissipation anomaly is Onsager's conjecture that finite dissipation requires velocity Hölder regularity at most 1/3, whose flexible half was proved in 2018 (<a href="https://doi.org/10.4007/annals.2018.188.3.4">Isett 2018</a>†). The lesson for mechanism inference is exact: <strong>the spectral power law survived while the dissipation law it is supposed to rest on changed form.</strong> A matching spectrum did not certify the mechanism.</p>
+<h3 id="passive-scalars-are-more-intermittent-than-the-velocity-that-carries-them">Passive scalars are more intermittent than the velocity that carries them</h3>
+<p>Scalar spectra follow Obukhov–Corrsin k^−5/3 in the inertial-convective range (<a href="https://doi.org/10.1063/1.1699986">Corrsin 1951</a>†) and Batchelor's k^−1 in the viscous-convective range for Schmidt number much greater than one (<a href="https://doi.org/10.1017/S002211205900009X">Batchelor 1959</a>†), with a one-dimensional Obukhov–Corrsin constant of about 0.4 across flows (unverified) (<a href="https://doi.org/10.1063/1.868826">Sreenivasan 1996</a>†). Scalar intermittency is stronger than velocity intermittency. Ramp–cliff fronts give a scalar-derivative skewness of order one that does not decay with Reynolds number, a violation of local isotropy (<a href="https://doi.org/10.1146/annurev.fluid.32.1.203">Warhaft 2000</a>†; <a href="https://doi.org/10.1038/35014617">Shraiman &amp; Siggia 2000</a>†), and scalar exponents saturate at high order because of those cliffs (<a href="https://www.osti.gov/pages/biblio/1565776-steep-cliffs-saturated-exponents-three-dimensional-scalar-turbulence">Iyer et al. 2018</a>, saturation value unverified). The Kraichnan model shows that intermittency can arise from the geometry of Lagrangian trajectories alone. <strong>A scalar spectrum that matches −5/3 therefore says nothing about whether the scalar field is Gaussian</strong>, which is directly relevant to any biological tracer or concentration field.</p>
+<h3 id="wall-turbulence-settled-log-versus-power-law-by-rescaling-the-window-not-by-goodness-of-fit">Wall turbulence settled log versus power law by rescaling the window, not by goodness of fit</h3>
+<p>The log-law versus power-law dispute in wall-bounded flow is the best physics precedent for biology's power-law-versus-alternative problem. The von Kármán–Prandtl log law U⁺ = (1/κ) ln y⁺ + B was challenged by Barenblatt and Chorin's incomplete-similarity power law, U⁺ ∝ (y⁺)^(3/(2 ln Re)), whose exponent falls to zero as Re → ∞ (<a href="https://doi.org/10.1073/pnas.94.3.773">Barenblatt, Chorin &amp; Prostokishin 1997</a>†). Over the Princeton SuperPipe's range, Re_D ≈ 3×10⁴ to 3.5×10⁷, that exponent would drift from about 0.15 to 0.09 (derived). Over one decade of y⁺, a log and a power law with exponent near 0.1 are nearly indistinguishable.</p>
+<p>The resolution came from three physics moves, none of them R²:</p>
+<ul>
+<li><strong>Re-scaled fitting windows.</strong> The log region was identified as starting at y⁺ ≈ 3Re_τ^1/2 and ending at about 0.15Re_τ (unverified) (<a href="https://fluids.princeton.edu/pubs/Marusic_et_al_2013.pdf">Marusic et al. 2013</a>†). The ratio of those bounds is 0.05Re_τ^1/2, so <strong>one decade of log region needs Re_τ ≈ 4×10⁴</strong>, and the Re_τ ≈ 10⁵ pipe data give only about 1.2 decades (derived; bounds unverified).</li>
+<li><strong>Exponent drift with the control parameter.</strong> Whether the fitted power-law exponent drifts toward zero with Re is the discriminating test between the two forms.</li>
+<li><strong>Instrument error budgets.</strong> Pitot-tube corrections moved the SuperPipe von Kármán constant from 0.436 to 0.421 (unverified) (<a href="https://doi.org/10.1017/S0022112098002419">Zagarola &amp; Smits 1998</a>†; <a href="https://doi.org/10.1017/S0022112003007304">McKeon et al. 2004</a>†), and a later estimate is κ = 0.40 ± 0.02, with the uncertainty dominated by wall-shear measurement (unverified) (<a href="https://fluids.princeton.edu/pubs/Bailey_et_al_2014.pdf">Bailey et al. 2014</a>†).</li>
+</ul>
+<p>The outcome favours log laws for the mean velocity and for the streamwise variance, which follows the Townsend–Perry attached-eddy form with slope A₁ ≈ 1.26 across boundary layers, pipes and the atmospheric surface layer up to Re_τ ~ 6×10⁵ (unverified) (<a href="https://fluids.princeton.edu/pubs/Marusic_et_al_2013.pdf">Marusic et al. 2013</a>†; <a href="https://fluids.princeton.edu/pubs/Hultmark_et_al_2013.pdf">Hultmark et al. 2012</a>†). The McKeon analysis also found that a power law fits the region below y⁺ ≈ 500 (unverified), which is consistent with both forms being locally adequate. <strong>The universality of κ is still unresolved</strong>: flow-dependent values of 0.37 (channel), 0.38 (boundary layer) and 0.41 (pipe) have been proposed (unverified) (<a href="https://doi.org/10.1063/1.3006423">Nagib &amp; Chauhan 2008</a>†), and no 2024–2026 consensus value was found.</p>
+<h3 id="richardsons-t3-is-dimensionally-robust-but-experimentally-elusive">Richardson's t³ is dimensionally robust but experimentally elusive</h3>
+<p>Richardson's 1926 law, K(r) ∝ r^4/3 and hence ⟨r²⟩ = gεt³ for pair separation (<a href="https://doi.org/10.1098/rspa.1926.0043">Richardson 1926</a>†), is secure as dimensional analysis but hard to observe. Three-dimensional particle tracking at R_λ up to about 815 (unverified) found the ballistic Batchelor regime, ⟨(Δr)²⟩ ∝ t² for times shorter than t₀ = (r₀²/ε)^1/3, and did not reach a clean t³ range (<a href="https://doi.org/10.1126/science.1121726">Bourgoin et al. 2006</a>†). Estimates of the Richardson constant g have scattered from about 0.1 to 1, with DNS converging near 0.5–0.6 (unverified) (<a href="https://doi.org/10.1146/annurev.fluid.40.111406.102224">Salazar &amp; Collins 2009</a>†). The t³ law is also the classic physical example of a Lévy walk with scale-dependent velocity (<a href="https://doi.org/10.1103/PhysRevLett.58.1100">Shlesinger, West &amp; Klafter 1987</a>†), which is why the anomalous-diffusion literature cites it as established even though laboratory data cover less than a decade in time.</p>
+<h3 id="convection-shows-that-eleven-decades-do-not-settle-an-exponent">Convection shows that eleven decades do not settle an exponent</h3>
+<p>Rayleigh–Bénard convection's Nusselt–Rayleigh exponent is the most contested turbulence power law in 2026. Theory offers 1/3 (marginally stable boundary layers), 2/7 (Castaing et al.), and an "ultimate" Nu ~ Ra^1/2 with logarithmic corrections that make the effective exponent at accessible Ra near 0.38 (<a href="https://doi.org/10.1017/S0022112099007545">Grossmann &amp; Lohse 2000</a>†; <a href="https://doi.org/10.1063/1.3582362">2011</a>†). The rigorous upper bound Nu ≤ c Ra^1/2 (Howard 1963; Doering &amp; Constantin 1996) guarantees that the ultimate law is never a pure power law at finite Ra. The data disagree:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Study</th>
+<th>System</th>
+<th>Ra range</th>
+<th>Result</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1038/35009036">Niemela et al. 2000</a>†</td>
+<td>Cryogenic helium, aspect ratio Γ = 1/2</td>
+<td>10⁶–10¹⁷ (11 decades)</td>
+<td>Nu = 0.124 Ra^0.309; no ultimate transition</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.108.024502">He et al. 2012</a>†</td>
+<td>Pressurized SF₆, Göttingen, Γ = 0.5, Pr ≈ 0.8</td>
+<td>up to ~10¹⁵</td>
+<td>Exponent rises from ≈0.31 to ≈0.38 above Ra* ≈ 10¹³–5×10¹⁴</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td><a href="https://www.osti.gov/pages/biblio/1606457-classical-scaling-convection-holds-up-ra">Iyer, Scheel, Schumacher &amp; Sreenivasan 2020</a></td>
+<td>DNS, slender cylinder Γ = 1/10, Pr = 1</td>
+<td>10⁸–10¹⁵ (7 decades)</td>
+<td><strong>Nu = (0.0525 ± 0.006) Ra^(0.331 ± 0.002)</strong>; no abrupt transition</td>
+<td>verified</td>
+</tr>
+</tbody>
+</table></div>
+<p>The difference between exponents 0.309 and 0.331 compounds to a factor of about 1.75 in Nu across eleven decades (derived), far outside statistical error. The disagreement is attributed to systematic effects: Prandtl-number variation along the cryogenic Ra range, non-Oberbeck–Boussinesq effects, sidewalls and aspect ratio. The exchange in PNAS left the aspect-ratio question explicitly open (<a href="https://www.pnas.org/doi/full/10.1073/pnas.2007913117">Iyer et al. reply</a>; <a href="https://www.pnas.org/doi/pdf/10.1073/pnas.2007399117">He, Bodenschatz &amp; Ahlers 2020</a>†; <a href="https://pubmed.ncbi.nlm.nih.gov/32345714/">Doering 2020</a>†). An independent assessment concluded that "the totality of existing experimental results presents a conflicting picture in the high-Rayleigh-number regime" (<a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/abs/has-the-ultimate-state-of-turbulent-thermal-convection-been-observed/39AE57B85C2D0E48E439A7FB3FE6F43D">Skrbek &amp; Urban 2015</a>). Work from 2024–2025 subdivides the ultimate regime, reports Nu ~ Ra^1/2 with multiscale wall roughness, and reports early ultimate onset under supergravity (titles verified, content not read) (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.133.144001">Shishkina &amp; Lohse 2024</a>†; <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/nusim-ra12-scaling-enabled-by-multiscale-wall-roughness-in-rayleighbenard-turbulence/115F3B409B43FF8A8BB0E99B49DC9A40">roughness, JFM</a>†; <a href="https://www.pnas.org/doi/10.1073/pnas.2418468122">PNAS 2025</a>†; <a href="https://journals.aps.org/prl/abstract/10.1103/36c8-2jy3">centrifugal PRL</a>†). No resolution was found by September 2026. <strong>Range in decades is necessary but not sufficient: systematic effects shift exponents by 0.02–0.07 even over eleven decades.</strong></p>
+<h2 id="two-dimensional-wave-and-quantum-gas-turbulence-supply-the-cleanest-non-intermittent-benchmarks-plasmas-supply-the-contested-ones">Two-dimensional, wave and quantum-gas turbulence supply the cleanest non-intermittent benchmarks; plasmas supply the contested ones</h2>
+<h3 id="the-2d-inverse-cascade-is-exact-in-sign-non-intermittent-and-percolation-like-in-geometry">The 2D inverse cascade is exact in sign, non-intermittent, and percolation-like in geometry</h3>
+<p>In two dimensions, energy and enstrophy are both conserved, and "a constant forward flux of energy is incompatible with a constant flux of enstrophy." Energy therefore cascades to large scales with E(k) ∝ k^−5/3 and enstrophy to small scales with E(k) ∝ k^−3 (the Kraichnan–Leith–Batchelor dual cascade) (<a href="https://arxiv.org/pdf/2411.08633">Alexakis review, arXiv:2411.08633</a>; <a href="https://www.annualreviews.org/content/journals/10.1146/annurev-fluid-120710-101240">Boffetta &amp; Ecke 2012</a>†). The inverse cascade has an exact third-order law with a positive sign, S₃ = +(3/2)εr, the counterpart of the 3D 4/5 law (standard result, unverified citation). Laboratory confirmation came from an electromagnetically forced, stratified electrolyte layer (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.79.4162">Paret &amp; Tabeling 1997</a>†) and from a vertical soap film that showed both cascades at once (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.81.2244">Rutgers 1998</a>†). The measured slopes and fit ranges in these papers could not be retrieved; the notes estimate about one decade for the inverse range and less for the forward range. The inverse cascade is <strong>not intermittent</strong>: high-resolution DNS gives ζ_p = p/3 despite small non-Gaussian tails, while the forward enstrophy cascade develops non-Gaussian statistics (reported in the <a href="https://arxiv.org/pdf/2411.08633">Alexakis review</a>; the original DNS paper by Boffetta, Celani and Vergassola 2000 was not fetched).</p>
+<p>The geometric result is the bridge to fractal biology. In the inverse cascade "the statistics of vorticity clusters is remarkably close to that of critical percolation, one of the simplest universality classes of critical phenomena" (<a href="https://arxiv.org/abs/nlin/0602017">Bernard, Boffetta, Celani &amp; Falkovich 2006</a>; <a href="https://www.nature.com/articles/nphys217">Nature Physics</a>). Zero-vorticity isolines behave as Schramm–Loewner evolution curves with κ = 6, the class of percolation hulls, whose fractal dimension is 1 + κ/8 = 7/4 (κ and D unverified in the fetched text; they are the widely quoted values). The evidence is DNS-based; no experimental SLE confirmation was found. A 2025 <em>Nature Physics</em> paper reports "universal conformal invariance in living biological matter" (title only) (<a href="https://www.nature.com/articles/s41567-025-02791-2">Nat. Phys. 2025</a>†), which makes this the most direct citable link from turbulence to biological fractal interfaces.</p>
+<p>Real quasi-2D systems add three caveats. With weak large-scale drag, energy piles into a domain-scale vortex pair (the condensate), and near a critical layer thickness the flow shows hysteresis, bistability and random jumps between attractors (<a href="https://arxiv.org/pdf/2411.08633">Alexakis review</a>). The coherent-vortex profile inside a condensate produces an approximate k^−3 spectrum that can be mistaken for an enstrophy-cascade slope (unverified). Linear friction steepens the forward range to k^−(3+δ), with δ proportional to the drag. And layers thicker than a threshold that scales with forcing length over Rossby number revert to split or 3D cascades. Laboratory slopes should therefore be phrased as "consistent with −5/3" rather than "measured to ±0.05".</p>
+<h3 id="the-atmospheres-mesoscale-53-is-an-accepted-observation-with-a-contested-cause">The atmosphere's mesoscale −5/3 is an accepted observation with a contested cause</h3>
+<p>Commercial-aircraft wind and temperature spectra near the tropopause show about k^−3 at synoptic wavelengths of roughly 1,000–3,000 km and about k^−5/3 below a transition near 400–500 km (numbers unverified; the PDF could not be fetched) (<a href="https://journals.ametsoc.org/view/journals/atsc/42/9/1520-0469_1985_042_0950_acoaws_2_0_co_2.xml">Nastrom &amp; Gage 1985</a>†; <a href="https://ui.adsabs.harvard.edu/abs/1985JAtS...42..950N">ADS</a>†). Pacific aircraft campaigns reproduce the shape (<a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/98JD01825">Cho et al. 1999</a>†). The synoptic k^−3 matches Charney's geostrophic enstrophy cascade. The mesoscale −5/3 has at least four candidate explanations:</p>
+<ul>
+<li>a 2D inverse energy cascade, now largely ruled out because aircraft third-order structure functions indicate a downscale energy flux (Lindborg 1999; citation unverified, no link);</li>
+<li>strongly stratified forward-cascade turbulence (Lindborg 2006; unverified, no link);</li>
+<li>surface-quasigeostrophic dynamics of tropopause temperature anomalies (<a href="https://www.pnas.org/content/103/40/14690">Tulloch &amp; Smith 2006</a>†);</li>
+<li>a field of linear inertia–gravity waves, supported by a Helmholtz decomposition showing divergent energy comparable to rotational energy at mesoscales (<a href="https://www.pnas.org/doi/10.1073/pnas.1410772111">Callies, Ferrari &amp; Bühler 2014</a>†; <a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6E457095294FD671C3914019BA11441E/S0022112019004658a.pdf/geophysical-turbulence-dominated-by-inertiagravity-waves.pdf">JFM 2019</a>†; <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/inertiagravity-waves-and-geostrophic-turbulence/DF08A67338F0506C35DE2C8FD557813E">JFM 2021</a>†).</li>
+</ul>
+<p>The working consensus is roughly "waves plus stratified turbulence, depending on altitude and region." <strong>What eliminated the 2D inverse cascade was the sign of a flux, not the slope.</strong> The notes report analogous wave contamination in ocean submesoscale spectra from SWOT altimetry, but none of that was verified.</p>
+<h3 id="weak-wave-turbulence-passes-where-forcing-independence-holds-and-fails-where-it-does-not">Weak-wave turbulence passes where forcing independence holds and fails where it does not</h3>
+<p>Weak-wave-turbulence theory produces exact stationary Kolmogorov–Zakharov (KZ) spectra as solutions of the wave kinetic equation, which makes it the most "theory-exact" branch of turbulence. Its experimental record is mixed, and forcing dependence is the diagnostic that separates success from failure.</p>
+<p>In mercury, randomly driven at low frequency, the <strong>capillary</strong> regime gives a slope of about −2.8 against the KZ prediction of −17/6 ≈ −2.83, and the slope "does not depend on the amplitude and the frequency band," over roughly 0.8 decade of frequency. The <strong>gravity</strong> regime gives slopes from −3.2 to −4.3 that change with forcing intensity and bandwidth, and "the predicted f^−4 scaling … is only observed for the largest forcing intensities" (<a href="https://arxiv.org/html/cond-mat/0610297v2">Falcon, Laroche &amp; Fauve 2007</a>; <a href="https://link.aps.org/doi/10.1103/PhysRevLett.98.094503">PRL</a>). The same group showed wave turbulence can be intermittent, contrary to the Gaussian assumption (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.98.154501">Falcon, Fauve &amp; Laroche 2007</a>†). DNS of capillary turbulence reportedly recovers ω^−17/6 and the predicted scaling with energy flux (unverified; not fetched). Ocean wind waves show an equilibrium ω^−4 range near the spectral peak and a Phillips ω^−5 saturation range above it, now largely reconciled as two regimes (unverified; no source fetched).</p>
+<p><strong>Elastic plates are a documented failure.</strong> In a vibrator-driven steel plate, several weak-turbulence hypotheses hold, but "the theoretical predictions for the wave spectrum are not verified experimentally" (<a href="https://arxiv.org/abs/0805.2886">Mordant 2008</a>); the specific mismatch in how the spectrum scales with injected power is unverified. Later work attributes the deviation to damping at all scales and finite-size discrete modes, and reports a transition to "dynamical crumpling" (<a href="https://ar5iv.arxiv.org/html/1306.0313">ar5iv 1306.0313</a>†).</p>
+<p><strong>Quantum gases give the cleanest controlled cascade.</strong> A box-trapped ⁸⁷Rb Bose–Einstein condensate driven by a uniform oscillating force developed "a cascade characterised by an isotropic power-law distribution in momentum space" (<a href="https://arxiv.org/abs/1609.01271">Navon et al. 2016, <em>Nature</em> 539:72</a>); the steady-state n(k) ∝ k^−3.5 is unverified. The decisive follow-up engineered a tunable dissipation scale k_D and measured the fluxes directly: the particle flux vanished as k_D^−2 while <strong>"the energy flux is independent of k_D"</strong>, a direct test of the zeroth law and of a constant-flux cascade (<a href="https://arxiv.org/abs/1807.07564">Navon et al. 2019, <em>Science</em> 366:382</a>; <a href="https://www.science.org/doi/10.1126/science.aau6103">Science</a>). An inverse wave cascade was reported in 2024 (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.133.243402">PRL 133:243402</a>†). Superfluid ⁴He shows quasi-classical k^−5/3 at scales much larger than the vortex spacing, while the Kelvin-wave cascade below that spacing has competing predictions of −5/3 and −7/5 (unverified) (<a href="https://www.pnas.org/doi/10.1073/pnas.1400033111">Barenghi, Skrbek &amp; Sreenivasan 2014</a>†; <a href="https://www.pnas.org/doi/abs/10.1073/pnas.1312548111">Barenghi, L'vov &amp; Roche 2014</a>†; <a href="https://www.pnas.org/doi/abs/10.1073/pnas.2018406118">Skrbek &amp; Sreenivasan 2021</a>†).</p>
+<h3 id="the-solar-wind-shows-two-inertial-exponents-that-change-with-distance-from-the-sun">The solar wind shows two inertial exponents that change with distance from the Sun</h3>
+<p>Magnetohydrodynamic (MHD) turbulence has three competing inertial-range predictions: isotropic k^−3/2 (Iroshnikov–Kraichnan), anisotropic k_⊥^−5/3 with k_∥ ∝ k_⊥^2/3 (Goldreich–Sridhar critical balance), and k_⊥^−3/2 from scale-dependent dynamic alignment (Boldyrev). The theory citations were not re-fetched and are standard. The solar wind is the benchmark. At 1 au the magnetic spectral index is about −5/3 and the velocity index about −3/2 (values unverified) (<a href="https://iopscience.iop.org/article/10.1086/519211">Podesta, Roberts &amp; Goldstein 2007</a>†). Parker Solar Probe found the magnetic index <strong>steepens from about −3/2 at 0.17 au to about −5/3 by 0.6 au</strong> (<a href="https://arxiv.org/abs/1912.02348">Chen et al. 2020</a>). Follow-up studies of the index variation exist (titles verified) (<a href="https://www.aanda.org/articles/aa/full_html/2023/10/aa46678-23/aa46678-23.html">A&amp;A 2023</a>†; <a href="https://iopscience.iop.org/article/10.3847/1538-4357/acf3dd">ApJ 2023</a>†; <a href="https://iopscience.iop.org/article/10.3847/1538-4357/aca903">ApJ 2023b</a>†; <a href="https://www.aanda.org/articles/aa/full_html/2022/12/aa43989-22/aa43989-22.html">A&amp;A 2022</a>†). The difference between −3/2 and −5/3 compounds to about a factor of 2.6 in power over 2.5 decades (derived), so the change is real, but "the" MHD exponent is not universal in practice. It depends on turbulence age, cross-helicity and residual energy. The evidential tilt favours critical-balance anisotropy with an alignment correction whose asymptotic −3/2 is debated; no 2025–2026 consensus paper was found.</p>
+<p>Below ion scales the magnetic spectrum steepens to about <strong>k^−2.8</strong>, and near electron scales it becomes exponential, exp(−(kρ_e)^1/2), which was "the first observation of an exponential magnetic spectrum in space plasmas" (<a href="https://arxiv.org/abs/0906.3236">Alexandrova et al. 2009</a>). A competing Cluster analysis reported an electron-scale power law near −4 (value unverified) and drew a published Comment and Reply about instrument noise (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.102.231102">Sahraoui et al. 2009</a>†; <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.111.149001">Comment</a>†). In the laboratory, the elementary MHD cascade step, the nonlinear interaction of counter-propagating Alfvén waves, was measured for the first time on the LAPD (<a href="https://arxiv.org/abs/1210.4568">Howes et al. 2012</a>). That verifies the mechanism's building block, not an inertial range.</p>
+<h3 id="fusion-edge-avalanches-are-consistent-with-soc-over-one-decade-with-rival-explanations">Fusion-edge avalanches are "consistent with SOC" over one decade, with rival explanations</h3>
+<p>Edge fluctuations across six magnetic-confinement devices (stellarators, tokamaks including JET, and a reversed-field pinch) give averaged Hurst exponents of <strong>0.62–0.72</strong> inside the last closed flux surface and ion-saturation-current spectra with three regions whose decay indices are "consistent with 0, −1, and −4," which the authors read as "consistent with SOC behavior and plasma transport mechanisms based on avalanches" (<a href="https://courses.physics.ucsd.edu/2019/Spring/physics235/BAC%20EXP.pdf">Carreras et al. 1998</a>; <a href="https://pubs.aip.org/aip/pop/article-abstract/5/10/3632/263851/Self-similarity-of-the-plasma-edge-fluctuations?redirectedFrom=fulltext">AIP</a>). Avalanche-like electron-temperature pulses were observed on DIII-D (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.84.1192">Politzer 2000</a>†), and the paradigm remains active (<a href="https://www.nature.com/articles/s41598-022-10499-z">Sci. Rep. 2022</a>†; <a href="https://www.nature.com/articles/s41598-023-46978-0">Sci. Rep. 2023</a>†). The f^−1 range spans about one decade. Edge "blobs" are often modelled as a filtered Poisson process with exponential waiting times, which yields Lorentzian rather than power-law spectra (unverified). This is a "consistent with" claim, and the 1/f section below explains why a 1/f range alone cannot carry an SOC interpretation.</p>
+<h3 id="six-mechanisms-predict-53-which-is-biologys-equifinality-problem-in-physics">Six mechanisms predict −5/3, which is biology's equifinality problem in physics</h3>
+<p>The −5/3 exponent is the single most over-determined slope in physics, and that makes it a precise parallel to biological exponents (3/4, 1/f, D ≈ 1.7) that several mechanisms can produce.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mechanism predicting −5/3</th>
+<th>Conserved quantity and flux direction</th>
+<th>Test that distinguishes it</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D K41 energy cascade</td>
+<td>Energy, downscale</td>
+<td>S₃ negative (4/5 law); intermittent ζ_p</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>2D inverse energy cascade</td>
+<td>Energy, upscale</td>
+<td>S₃ positive; non-intermittent; SLE₆ isolines</td>
+<td>Verified (lab slope, DNS geometry)</td>
+</tr>
+<tr>
+<td>Obukhov–Corrsin passive scalar</td>
+<td>Scalar variance, downscale</td>
+<td>Strong scalar intermittency; ramp–cliffs</td>
+<td>Verified</td>
+</tr>
+<tr>
+<td>Strongly stratified turbulence</td>
+<td>Energy, downscale, anisotropic</td>
+<td>Horizontal vs vertical spectra; S₃ sign</td>
+<td>Candidate for the atmosphere</td>
+</tr>
+<tr>
+<td>Goldreich–Sridhar MHD</td>
+<td>Energy, downscale, anisotropic</td>
+<td>k_∥ ∝ k_⊥^2/3 anisotropy; velocity vs magnetic spectra</td>
+<td>Contested against −3/2</td>
+</tr>
+<tr>
+<td>Quasi-classical He-II</td>
+<td>Energy, downscale</td>
+<td>Scale relative to vortex spacing</td>
+<td>Accepted (unverified details)</td>
+</tr>
+<tr>
+<td>SQG or linear inertia–gravity waves (atmosphere)</td>
+<td>Different dynamics</td>
+<td>Rotational/divergent decomposition; flux sign</td>
+<td>Contested</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In every row, the slope was the weakest evidence.</strong> The discriminating observables were the sign of a flux, anisotropy, intermittency, geometry (SLE) or a decomposition into physically distinct components. Where a flux was measured directly (the BEC energy flux, the atmospheric S₃ sign, the 2D S₃ sign), the interpretation firmed up far beyond what slope fitting allows.</p>
+<h2 id="growth-physics-separates-a-solved-class-one-dimensional-kpz-from-a-precisely-measured-model-without-a-theory-dla">Growth physics separates a solved class, one-dimensional KPZ, from a precisely measured model without a theory, DLA</h2>
+<h3 id="dlas-d-171-is-precise-slowly-converging-and-underived">DLA's D ≈ 1.71 is precise, slowly converging and underived</h3>
+<p>Large simulations of two-dimensional off-lattice diffusion-limited aggregation (DLA) converge on <strong>D ≈ 1.71</strong>, with best estimates clustered at 1.710–1.715 and quoted errors of order ±0.002–0.004. The individual values are mostly unverified: 1.715 ± 0.004 and 2.495 ± 0.005 in 3D from Tolman and Meakin (<a href="https://doi.org/10.1103/PhysRevA.40.428">1989</a>†), 1.713 ± 0.003 from iterated conformal maps (<a href="https://doi.org/10.1103/PhysRevE.59.1368">Davidovitch et al. 1999</a>†), about 1.71 from very large clusters (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.108.015501">Menshutin 2012</a>†). A 2019 review confirms D₂ ≈ 1.70–1.71 and D₃ ≈ 2.51 citing these benchmarks (<a href="https://www.nature.com/articles/s41598-018-38084-3">Nicolás-Carlock &amp; Carrillo-Estrada 2019</a>).</p>
+<p>The long dispute over whether DLA is asymptotically self-similar has largely settled in favour of simple scaling with strong corrections. Mandelbrot and colleagues had argued for an "infinite drift" of lacunarity with cluster size (<a href="https://doi.org/10.1209/0295-5075/29/8/004">Mandelbrot et al. 1995</a>†), and others for "multiscaling," a local D that depends on r/R_g. Noise-reduced off-lattice simulations found clusters "consistent with a simple fractal fixed point" and concluded that "earlier claims of anomalous scaling in DLA were misled by the slow approach to this small fixed point value" (<a href="https://arxiv.org/abs/cond-mat/0108252">Ball et al. 2002</a>). A correction-to-scaling analysis found DLA "consistent with simple scaling" but with "strong subdominant terms," and "the observed 'multiscaling' is a small size transient," with D ≈ 1.711 (<a href="https://arxiv.org/html/cond-mat/0210637">Somfai et al. 2003</a>). Lattice DLA is a different problem: at very large sizes lattice anisotropy produces dendrite-like, axis-aligned clusters, which is why careful estimates use off-lattice algorithms.</p>
+<p>The theoretical situation is unusual for a quantity known to three decimals. Kesten's bound D ≥ (d + 1)/2, which gives D ≥ 3/2 in 2D, is essentially the only rigorous result on D. Makarov's theorem fixes the information dimension of harmonic measure on any simply connected planar boundary at exactly 1, a constraint any multifractal fit must respect (<a href="https://doi.org/10.1063/1.1333284">Halsey 2000</a>† reviews both; <a href="https://doi.org/10.1103/PhysRevLett.56.854">Halsey, Meakin &amp; Procaccia 1986</a>† gave the first f(α) spectrum). Mean-field, Flory-type, fixed-scale-transformation, branched-growth, noise-renormalization and conformal-map approaches each give D near 1.66–1.73, and none is exact or accepted. The 2019 "universal dimensionality function" that interpolates D across the dielectric-breakdown family is explicitly an empirical fit to simulation benchmarks (<a href="https://www.nature.com/articles/s41598-018-38084-3">Nicolás-Carlock &amp; Carrillo-Estrada 2019</a>). <strong>DLA is a well-measured model, not a solved universality class.</strong> A single-author 2026 preprint reporting D = 1.712 ± 0.015 for on-lattice clusters of up to 10⁶ particles confirms only that 1.71 remains the standard number, and carries low weight (<a href="https://arxiv.org/pdf/2601.02417">arXiv:2601.02417</a>).</p>
+<p>The dielectric-breakdown model makes growth probability proportional to |∇φ|^η, so η = 0 gives compact Eden growth, η = 1 gives DLA, and large η gives lines (<a href="https://doi.org/10.1103/PhysRevLett.52.1033">Niemeyer, Pietronero &amp; Wiesmann 1984</a>†). The Hastings–Levitov conformal-map family interpolates similarly and underlies rigorous work on aggregate Loewner evolution (<a href="https://doi.org/10.1016/S0167-2789(97)00244-3">Hastings &amp; Levitov 1998</a>†). A proposed transition to D = 1 near η ≈ 4 remains debated.</p>
+<h3 id="laboratory-laplacian-patterns-match-dla-within-about-five-percent-over-at-most-two-decades">Laboratory Laplacian patterns match DLA within about five percent over at most two decades</h3>
+<p>Experimental quasi-2D Laplacian fractals give D between about 1.6 and 1.8, with ranges of one to two decades. All values below are unverified and should be checked before citation:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>D (± where given)</th>
+<th>Range</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Air displacing liquid in a 2D bead monolayer (porous viscous fingering)</td>
+<td>1.62 ± 0.04</td>
+<td>~1–1.5 decades</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.55.2688">Måløy, Feder &amp; Jøssang 1985</a>†</td>
+</tr>
+<tr>
+<td>Water into polymer solution, radial Hele-Shaw</td>
+<td>≈1.70 ± 0.05</td>
+<td>~1.5 decades</td>
+<td><a href="https://doi.org/10.1038/314141a0">Nittmann, Daccord &amp; Stanley 1985</a>†</td>
+</tr>
+<tr>
+<td>Radial Hele-Shaw at very large radii</td>
+<td>1.70 ± 0.02 (high priority to verify)</td>
+<td>~1.5–2 decades</td>
+<td>Praud &amp; Swinney 2005 (no link)</td>
+</tr>
+<tr>
+<td>Zinc electrodeposition at a liquid interface</td>
+<td>1.66 ± 0.03</td>
+<td>~1–1.5 decades</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.53.286">Matsushita et al. 1984</a>†</td>
+</tr>
+<tr>
+<td>3D copper electrodeposits (compare 3D DLA ≈ 2.50)</td>
+<td>≈2.43 ± 0.03</td>
+<td>~1 decade</td>
+<td><a href="https://doi.org/10.1038/309225a0">Brady &amp; Ball 1984</a>†</td>
+</tr>
+<tr>
+<td>Surface electrical discharges on glass (DBM, η = 1)</td>
+<td>≈1.7</td>
+<td>~1 decade</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.52.1033">Niemeyer et al. 1984</a>†</td>
+</tr>
+</tbody>
+</table></div>
+<p>The porous-medium value falls below 1.71, a gap attributed to quenched disorder, anisotropy and finite size. More important than any single number is the <strong>morphology diagram</strong>. In zinc electrodeposition, cell voltage and concentration move the pattern between DLA-like fractal, dendritic and dense-branching regimes (<a href="https://doi.org/10.1103/PhysRevLett.56.1260">Sawada, Dougherty &amp; Gollub 1986</a>†; <a href="https://doi.org/10.1103/PhysRevLett.56.1264">Grier et al. 1986</a>†; <a href="https://doi.org/10.1038/343523a0">Ben-Jacob &amp; Garik 1990</a>†). An engraved lattice or a tip bubble converts Hele-Shaw fingering into dendrites (Ben-Jacob et al. 1985, <em>PRL</em> 55:1315; citation unverified, no link). Thin-gap electrodeposition is also governed partly by electroconvection and space-charge layers, not pure Laplacian diffusion (unverified). <strong>"DLA-like" is one regime of a control-parameter diagram, not a generic outcome</strong>, and no verified peer-reviewed fractal dimension for lightning was found.</p>
+<h3 id="dendrites-are-the-ordered-twin-of-dla-characterized-by-a-selection-constant-rather-than-a-dimension">Dendrites are the ordered twin of DLA, characterized by a selection constant rather than a dimension</h3>
+<p>The Mullins–Sekerka instability destabilizes any diffusion-limited front (<a href="https://doi.org/10.1063/1.1713333">Mullins &amp; Sekerka 1964</a>†). Ivantsov's paraboloid fixes only the Péclet number, so a second condition is needed. Microscopic solvability theory supplied it in the mid-1980s: with isotropic surface tension there is no steady needle solution, and anisotropy strength ε selects a discrete solution with σ* = 2Dd₀/(ρ²V) ∝ ε^7/4 for small ε (<a href="https://doi.org/10.1080/00018738800101379">Kessler, Koplik &amp; Levine 1988</a>†; <a href="https://doi.org/10.1103/RevModPhys.52.1">Langer 1980</a>†; <a href="https://doi.org/10.1126/science.243.4895.1150">Langer 1989</a>†). Succinonitrile experiments confirm ρ²V ≈ constant, with σ* ≈ 0.0195 against the earlier marginal-stability value of 0.025 (unverified). Microgravity experiments on the Space Shuttle removed convection; σ* stayed roughly constant, but V(Δ) deviated from diffusion-only predictions at low undercooling (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.73.573">Glicksman, Koss &amp; Winsa 1994</a>†). Phase-field models in the thin-interface limit give quantitative agreement with solvability (<a href="https://doi.org/10.1103/PhysRevE.57.4323">Karma &amp; Rappel 1998</a>†). Sidebranching is selectively amplified noise, and snow crystals need anisotropic, temperature-dependent attachment kinetics beyond capillary anisotropy (<a href="https://doi.org/10.1088/0034-4885/68/4/R03">Libbrecht 2005</a>†). A single noise-reduction or anisotropy parameter interpolates from DLA-like to snowflake-like patterns (Nittmann &amp; Stanley 1986, <em>Nature</em> 321:663; citation unverified, no link).</p>
+<p>The dendrite–DLA pair carries a specific lesson for biological branching. <em><em>The same Laplacian field produces either a deterministic, selected tip characterized by σ</em> and ρ²V = constant, or a statistically self-similar fractal characterized by D.</em>* Anisotropy and noise decide which. A finite pattern with D between 1.6 and 1.8 cannot be assigned to DLA rather than a noisy dendrite or fractal seaweed on the basis of D alone.</p>
+<h3 id="one-dimensional-kpz-is-the-best-established-non-equilibrium-class-in-physics">One-dimensional KPZ is the best-established non-equilibrium class in physics</h3>
+<p>Kinetic roughening is organized by the Family–Vicsek form w(L, t) = L^α f(t/L^z), with z = α/β (<a href="https://doi.org/10.1088/0305-4470/18/2/005">Family &amp; Vicsek 1985</a>†). The linear Edwards–Wilkinson (EW) equation gives exact exponents α = (2 − d)/2, β = (2 − d)/4 and z = 2, so 1+1D EW has β = 1/4 and 2+1D EW is logarithmic (<a href="https://doi.org/10.1098/rspa.1982.0056">Edwards &amp; Wilkinson 1982</a>†). The Kardar–Parisi–Zhang (KPZ) equation adds a (λ/2)(∇h)² term. Galilean invariance gives <strong>α + z = 2 exactly in all dimensions</strong>, and in 1+1D the Brownian stationary measure gives <strong>α = 1/2, β = 1/3, z = 3/2 exactly</strong> (<a href="https://doi.org/10.1103/PhysRevLett.56.889">Kardar, Parisi &amp; Zhang 1986</a>†). Over one decade in time, EW and KPZ widths differ by only about 21% (derived), which is why exponent-only experiments struggle to separate them.</p>
+<p>The 1D theory now has four independent layers, which no other non-equilibrium class matches:</p>
+<ul>
+<li><strong>Exact exponents</strong> from symmetry.</li>
+<li><strong>Exact distributions.</strong> One-point height fluctuations follow Tracy–Widom GUE for curved geometry, GOE for flat and Baik–Rains for stationary (Prähofer &amp; Spohn 2000, <em>PRL</em> 84:4882, and Johansson 2000, <em>Commun. Math. Phys.</em> 209:437; citations unverified, no link). The KPZ equation's own finite-time distribution was solved exactly, crossing from Gaussian at short time to GUE at long time (<a href="https://doi.org/10.1103/PhysRevLett.104.230602">Sasamoto &amp; Spohn 2010</a>†; <a href="https://doi.org/10.1002/cpa.20347">Amir, Corwin &amp; Quastel 2011</a>†; review <a href="https://doi.org/10.1142/S2010326311300014">Corwin 2012</a>†).</li>
+<li><strong>Rigorous mathematics.</strong> Hairer gave the equation meaning through rough paths and regularity structures, work cited for his 2014 Fields Medal (<a href="https://doi.org/10.4007/annals.2013.178.2.4">Hairer 2013</a>†). The universal scaling limit, the "KPZ fixed point," was constructed in 2021 (<a href="https://doi.org/10.4310/ACTA.2021.v227.n1.a3">Matetski, Quastel &amp; Remenik 2021</a>†), with later convergence results for the KPZ equation itself (unverified).</li>
+<li><strong>Experiments at the distribution level.</strong> Turbulent liquid-crystal fronts reproduced the exponents, the GUE and GOE distributions and the Airy₂ and Airy₁ covariances (<a href="https://doi.org/10.1103/PhysRevLett.104.230601">Takeuchi &amp; Sano 2010</a>†; <a href="https://doi.org/10.1038/srep00034">Takeuchi et al. 2011</a>†; review <a href="https://doi.org/10.1016/j.physa.2018.03.009">Takeuchi 2018</a>†). In a 1D exciton-polariton condensate, the phase maps onto KPZ height and the first-order coherence collapsed onto the KPZ scaling function with z = 3/2, the first KPZ observation in a quantum fluid (<a href="https://www.nature.com/articles/s41586-022-05001-8">Fontaine et al. 2022</a>; collapse details unverified).</li>
+</ul>
+<p>Other experiments reach the exponent level only. Slow combustion of paper gave β ≈ 0.32 ± 0.04 and α ≈ 0.50 at large scales, with an effective α ≈ 0.6–0.7 at short scales from quenched noise (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.79.1515">Maunuksela et al. 1997</a>†; <a href="https://doi.org/10.1103/PhysRevE.64.036101">Myllys et al. 2001</a>†). Colloids deposited at the edge of drying drops switched class with particle shape: spheres gave Poisson-like β ≈ 0.5, slightly anisotropic ellipsoids gave KPZ β ≈ 0.37 ± 0.04, and highly anisotropic ellipsoids gave β ≈ 0.68, KPZ with quenched disorder (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.110.035501">Yunker et al. 2013</a>†). One control parameter switching the universality class is exactly what a biological growth claim should look for.</p>
+<h3 id="two-dimensional-kpz-is-numerically-precise-experimentally-sparse-and-disputed-in-2026">Two-dimensional KPZ is numerically precise, experimentally sparse, and disputed in 2026</h3>
+<p>There is no exact 2+1D solution. High-precision simulations give <strong>α ≈ 0.387–0.393, β ≈ 0.241–0.244 and z ≈ 1.61</strong>, consistent with α + z = 2 and ruling out the conjectured rational α = 2/5 (digits unverified) (<a href="https://pubmed.ncbi.nlm.nih.gov/26274100">Pagnani &amp; Parisi 2015</a>†; <a href="https://doi.org/10.1103/PhysRevE.84.061150">Kelling &amp; Ódor 2011</a>†; <a href="https://ar5iv.labs.arxiv.org/html/1605.02620">Kelling, Ódor &amp; Gemming 2016</a>†; <a href="https://arxiv.org/html/cond-mat/0005105v2">Marinari, Pagnani &amp; Parisi 2000</a>†). With α = 0.387 and z = 1.613, β = α/z = 0.240 (derived), which closes the relation. Universal 2D one-point distributions are known numerically, with skewness near 0.42–0.43 for flat geometry (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.109.170602">Halpin-Healy 2012</a>†). Experimental claims are few: CdTe thin films matched the 2D KPZ distribution and exponents (unverified) (<a href="https://doi.org/10.1103/PhysRevB.89.045309">Almeida et al. 2014</a>†). Whether KPZ has a finite upper critical dimension remains open.</p>
+<p><strong>The 2026 polariton claim, presented neutrally.</strong> Widmann and colleagues studied 2D polariton condensates in square and triangular coupled-resonator lattices and reported "correlation dynamics and scaling exponents in excellent agreement with 2D KPZ predictions," using reference values β ≈ 0.24, χ ≈ 0.39 and z ≈ 1.62 (<a href="https://www.science.org/doi/10.1126/science.aeb4154">Widmann et al. 2026, <em>Science</em> 392:221</a>; <a href="https://arxiv.org/abs/2506.15521">arXiv:2506.15521</a>; <a href="https://wuedata.uni-wuerzburg.de/radar/en/dataset/1jsddwqrz6pqs27w">data</a>). In July 2026 a Comment, whose authors include members of the group that made the 1D polariton observation, argued that "the data collapse onto the KPZ scaling function presented in the paper is an artifact stemming from incorrect data normalization." They found the coherence decays as a simple exponential in time (Schawlow–Townes) and a Gaussian in space, with effective exponents β = 0.5 and χ = 1, and weighted least-squares residuals favouring those forms at all pump powers in both geometries (<a href="https://arxiv.org/html/2607.24152">Minguzzi et al., arXiv:2607.24152</a>). No reply from the original authors was found by September 2026. Both sides have deposited or re-analysed data, so the dispute is testable. Until it is resolved, the claim should be cited as "reported, disputed."</p>
+<h3 id="the-2024-spin-chain-test-matched-kpzs-exponent-and-scaling-function-then-failed-on-higher-moments">The 2024 spin-chain test matched KPZ's exponent and scaling function, then failed on higher moments</h3>
+<p>Spin transport in the isotropic Heisenberg chain at infinite temperature is superdiffusive with z = 3/2, and the spin structure factor was conjectured to follow the KPZ scaling function. Inelastic neutron scattering on KCuF₃ found scaling consistent with z = 3/2 and the KPZ function (unverified) (<a href="https://doi.org/10.1038/s41567-021-01191-6">Scheie et al. 2021</a>†). Quantum-gas microscopy of ⁸⁷Rb chains found z ≈ 3/2 and showed that superdiffusion needs both integrability and SU(2) symmetry, since breaking either restores diffusion (unverified) (<a href="https://doi.org/10.1126/science.abk2397">Wei et al. 2022</a>†). Then a 46-qubit superconducting processor measured the full distribution of transferred magnetization. The first two moments were superdiffusive, "a hallmark of KPZ universality," but <strong>"the third and fourth moments rule out the KPZ conjecture"</strong> (<a href="https://arxiv.org/abs/2306.09333">Rosenberg et al. 2024, <em>Science</em> 384:48</a>; <a href="https://www.science.org/doi/10.1126/science.adi7877">Science</a>). Theory had predicted non-Gaussian, non-KPZ counting statistics for integrable SU(2) magnets (unverified) (Krajnik, Ilievski &amp; Prosen 2022, <em>PRL</em> 128:090604; citation unverified, no link). <strong>Matching z and even the two-point function did not establish the class; higher moments decided it.</strong> The 2026 polariton dispute rehearses the same lesson with normalization instead of moments.</p>
+<h3 id="most-real-surfaces-are-not-kpz-for-identifiable-reasons">Most real surfaces are not KPZ, for identifiable reasons</h3>
+<p>Real interfaces often show non-KPZ exponents because of quenched pinning disorder (imbibition and fluid fronts near depinning give α ≈ 0.63–0.75, unverified), nonlocal shadowing or Laplacian instability, surface diffusion (conserved molecular-beam-epitaxy classes), long EW-to-KPZ transients, and scaling ranges of 1.5–2 decades at most in AFM thin-film work (<a href="https://doi.org/10.1080/00018739700101498">Krug 1997</a>†; <a href="https://doi.org/10.1017/CBO9780511599798">Barabási &amp; Stanley 1995</a>†). Anomalous scaling adds a trap: the generic structure-factor ansatz separates global, local and spectral roughness exponents, so a single local roughness exponent can be meaningless (<a href="https://doi.org/10.1103/PhysRevLett.84.2199">Ramasco, López &amp; Rodríguez 2000</a>†). Any biological roughening claim should run that structure-factor diagnostic before naming a class.</p>
+<h2 id="a-century-of-1f-noise-settled-mechanisms-only-where-parameters-were-swept">A century of 1/f noise settled mechanisms only where parameters were swept</h2>
+<h3 id="ubiquity-is-real-the-lowest-frequencies-date-from-1974-and-no-cutoff-is-a-weak-statement">Ubiquity is real, the lowest frequencies date from 1974, and "no cutoff" is a weak statement</h3>
+<p>Flicker noise was found in 1925, when Johnson tested Schottky's shot-noise theory in vacuum tubes; Schottky modelled it as exponential relaxation with a Lorentzian spectrum, and Bernamont suggested in 1937 that a superposition of relaxations with a spread of rates gives 1/f over an intermediate band (<a href="http://www.scholarpedia.org/article/1/f_noise">Scholarpedia: 1/f noise</a>; <a href="https://arxiv.org/pdf/physics/0204033">Milotti 2002</a>). Across natural systems the measured exponent typically lies in <strong>0.5 ≲ β ≲ 1.5</strong> (same sources). The classic reviews are Dutta and Horn (<a href="https://doi.org/10.1103/RevModPhys.53.497">1981</a>†), Weissman (<a href="https://doi.org/10.1103/RevModPhys.60.537">1988</a>†) and Hooge, Kleinpenning and Vandamme (<a href="https://doi.org/10.1088/0034-4885/44/5/001">1981</a>†).</p>
+<p>The longest cutoff-free records are old. Caloyannides recorded semiconductor-device voltage fluctuations for three months and measured "from around 1 Hz to 10^−6.3 Hz," about <strong>6.3 decades</strong>, with a spectrum reported as 1/f^1.23 "with no flattening at low frequency" (<a href="http://www.scholarpedia.org/article/1/f_noise">Scholarpedia</a>; <a href="https://arxiv.org/pdf/physics/0204033">Milotti 2002</a>; <a href="https://pubs.aip.org/aip/jap/article-abstract/45/1/307/171242/Microcycle-spectral-estimates-of-1-f-noise-in">Caloyannides 1974</a>). Thick-film resistors showed 1/f behaviour over "more than 6 frequency decades" with "still no noise power flattening" (<a href="https://arxiv.org/pdf/physics/0204033">Milotti 2002</a>, quoting Pellegrini et al. 1983). No controlled post-2000 laboratory measurement going clearly lower was found.</p>
+<p>Three facts defuse the apparent paradox of a spectrum without a floor. First, for β = 1 the integrated power diverges only logarithmically at both ends. Flinn's argument shows that between 10⁻¹⁷ Hz (roughly the inverse age of the universe) and 10²¹ Hz, total 1/f power is <strong>at most 38 times</strong> the power in the 1–10 Hz decade (<a href="https://arxiv.org/pdf/physics/0204033">Milotti 2002</a>). Second, "no cutoff observed" only bounds the slowest relaxation time: τ_max ≳ 1/(2πf_min), or months. A distribution-of-τ model with τ_max just beyond the record fits equally well. Third, stationarity is empirically contested: some experiments found traces of non-stationarity, others found properties "fully consistent with the assumption of stationarity" (same source). The practical problem is the estimator. In frequency metrology, flicker frequency noise makes the ordinary variance fail to converge, which is why Allan introduced the two-sample variance; flicker FM then gives a flat Allan-deviation floor, white FM falls as τ^−1/2 and random-walk FM rises as τ^+1/2 (<a href="https://en.wikipedia.org/wiki/Allan_variance">Allan variance</a>; <a href="https://tf.nist.gov/general/pdf/7.pdf">Allan 1966</a>; <a href="https://tf.nist.gov/general/pdf/2220.pdf">NIST handbook</a>). β ≈ 1 is also the boundary between stationary fractional Gaussian noise and non-stationary fractional Brownian motion, which is why estimator problems concentrate there.</p>
+<h3 id="mechanisms-superposition-is-an-identity-and-physics-made-it-testable">Mechanisms: superposition is an identity, and physics made it testable</h3>
+<p>The workhorse explanation is a superposition of Lorentzians with relaxation times distributed as P(τ) ∝ 1/τ, which arises whenever τ ∝ exp(x) with x uniformly distributed. By itself this is close to a mathematical identity. Physics gave it content by tying x to identifiable defects with testable parameter dependence:</p>
+<ul>
+<li><strong>McWhorter's number-fluctuation model</strong> for MOS devices: carriers tunnel into oxide traps with τ ∝ exp(λz) and λ ≈ 2×10⁸ cm⁻¹, so a uniform trap density in depth gives 1/f. It is "used successfully for Si CMOS devices" and testable through oxide thickness, gate bias and random-telegraph signals in small devices (<a href="https://arxiv.org/pdf/1307.4797">Balandin 2013</a>).</li>
+<li><strong>The Dutta–Dimon–Horn (DDH) thermally activated model</strong>: τ = τ₀exp(E/kT) with a broad activation-energy distribution predicts a quantitative relation between the local spectral slope and the temperature dependence of the noise magnitude, α(ω, T) = 1 − [1/ln(ωτ₀)][∂ln S/∂ln T − 1] (formula unverified in the original) (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.43.646">Dutta, Dimon &amp; Horn 1979</a>†). This is <strong>the only mechanism family whose quantitative prediction linking β to temperature has been confirmed</strong>, in many metal films (<a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.34.723">PRB 34:723</a>†).</li>
+<li><strong>Hooge's empirical relation</strong>, S_R/R² = α_H/(N_c f), is a figure of merit, not a mechanism. Hooge's 1969 value was α_H ≈ 2×10⁻³, but the parameter "varies by orders of magnitude" (<a href="http://www.scholarpedia.org/article/1/f_noise">Scholarpedia</a>; <a href="https://www.sciencedirect.com/science/article/abs/pii/0375960169900760">Hooge 1969</a>; <a href="https://arxiv.org/pdf/1307.4797">Balandin 2013</a>).</li>
+<li><strong>Number versus mobility fluctuation</strong>: trap-number fluctuation is favoured for silicon MOSFETs, scattering-cross-section fluctuation for metals and graphene. In few-layer graphene, noise is surface-dominated for thin samples and "becomes dominated by the volume noise when the thickness exceeds n_A ~ 7 (~2.5 nm)" (<a href="https://www.nature.com/articles/nnano.2013.144">Balandin 2013, <em>Nat. Nanotechnol.</em></a>). That thickness crossover is itself a discriminating test.</li>
+<li><strong>Voss and Clarke's equilibrium temperature fluctuations</strong> (<a href="https://doi.org/10.1103/PhysRevB.13.556">1976</a>†) were largely abandoned as a general mechanism for metals after spatial-correlation tests (the refuting papers were not verified).</li>
+</ul>
+<p>Self-organized criticality is the cautionary case. Bak, Tang and Wiesenfeld's 1987 paper was titled as "an explanation of 1/f noise" (<a href="https://doi.org/10.1103/PhysRevLett.59.381">BTW 1987</a>†). Real sandpile experiments "did not observe a 1/f^α spectrum, but rather a white noise plateau … followed by a 1/f² tail," and BTW sandpile spectra were shown to be 1/f² (<a href="https://arxiv.org/pdf/physics/0204033">Milotti 2002</a>). <strong>A model announced as the explanation of 1/f produced a different spectrum when computed carefully and when built physically.</strong> Type-I intermittency at tangency, fractal renewal processes and point-process models can all produce 1/f as well (for example Lowen &amp; Teich 1993, <em>PRE</em> 47:992; citations unverified, no link), but none has discriminating solid-state evidence. Scholarpedia's verdict stands: no single generally recognized explanation exists, because many mechanisms give the same spectrum.</p>
+<h3 id="superconducting-qubits-are-now-the-most-precise-1f-spectrometers-and-flux-noise-is-only-partly-solved">Superconducting qubits are now the most precise 1/f spectrometers, and flux noise is only partly solved</h3>
+<p>Flux noise in SQUIDs and qubits, of order 1 µΦ₀/√Hz at 1 Hz, is the best-instrumented 1/f problem of the past two decades.</p>
+<ul>
+<li><strong>The surface-spin model.</strong> Randomly reorienting surface spins at about <strong>5×10¹⁷ m⁻²</strong>, roughly one per 2 nm², reproduce the observed magnitude, a density later corroborated by magnetization measurements (<a href="https://escholarship.org/uc/item/5146t75k">Anton thesis</a>; Koch, DiVincenzo &amp; Clarke 2007, <em>PRL</em> 98:267003, title unverified).</li>
+<li><strong>Temperature, pivot and geometry.</strong> Across ten dc SQUIDs, noise power rose as temperature fell, spectra "pivot about a nearly constant frequency," and mean-square flux noise was "approximately independent of the outer dimension" of the washer (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.110.147002">Anton et al. 2013</a>). The exponent ran from 0.6 to 1.2, rising as T fell between about 0.1 and 4 K (<a href="https://escholarship.org/uc/item/5146t75k">Anton thesis</a>). Geometry independence contradicts independent-spin predictions and points to interacting spins.</li>
+<li><strong>Adsorbed oxygen.</strong> X-ray magnetic circular dichroism identified adsorbed O₂ as "the dominant contributor to magnetism in superconducting thin films." Vacuum bakeout plus NH₃ passivation suppressed spin susceptibility more than tenfold and flux-noise power <strong>2.8-fold on average and up to 5.1-fold</strong>, with exponents <strong>0.95 ± 0.17 before and 0.83 ± 0.18 after</strong> treatment (<a href="https://arxiv.org/html/1604.00877">Kumar et al. 2016</a>; <a href="https://link.aps.org/doi/10.1103/PhysRevApplied.6.041001">APS</a>; <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.115.077002">Wang et al. 2015</a>†). Oxygen is a major source, not the only one.</li>
+<li><strong>Weak fields.</strong> Fields up to 100 G produced "a transition from 1/f noise to approximately Lorentzian behavior at frequencies below 10 Hz," interpreted as "an increase of spin cluster sizes with magnetic field" (<a href="https://arxiv.org/abs/2301.07804">Rower et al. 2023</a>).</li>
+<li><strong>The pivot is unexplained.</strong> 2D surface-spin Monte Carlo finds that "only spin glasses produce α ∼ 1 at low temperature," and that aliasing near a low-frequency knee can create an artificial pivot that nonetheless does not reproduce the experimental one (<a href="https://arxiv.org/html/2403.09078">arXiv:2403.09078</a>).</li>
+</ul>
+<p>Charge noise in Si/SiGe quantum dots "increases with aluminum oxide thickness," and its magnitude and spectral shape vary strongly from dot to dot with temperature, attributed to "a non-uniform distribution of two-level systems near the surface" (<a href="https://arxiv.org/abs/1907.07549">Connors et al. 2019</a>). That is effectively a DDH analysis done dot by dot. Two-level-system ensembles are the standard framework (<a href="https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.86.361">Paladino et al. 2014</a>; <a href="https://iopscience.iop.org/article/10.1088/1361-6633/ab3a7e">Müller, Cole &amp; Lisenfeld 2019</a>†; <a href="https://www.nature.com/articles/ncomms7182">Lisenfeld et al. 2015</a>†). <strong>Even with atomic-scale probes, controlled surface chemistry, fields and temperatures, a forty-year-old 1/f problem is only partly solved.</strong> A committee should not expect a biological 1/f mechanism to be settled from spectra alone.</p>
+<h3 id="the-discriminating-tests-are-parameter-sweeps-second-spectra-and-single-fluctuators">The discriminating tests are parameter sweeps, second spectra and single fluctuators</h3>
+<p>In physics, the spectrum is descriptive. Mechanisms were identified by three kinds of test:</p>
+<ul>
+<li><strong>Parameter dependence checked against a model's prediction:</strong> DDH's slope–temperature relation in metals; the graphene surface-to-volume crossover at about seven layers; oxide-thickness dependence of dot charge noise; surface-treatment and field dependence of flux noise; geometry independence across SQUIDs.</li>
+<li><strong>Higher-order statistics.</strong> Linear superpositions of many independent sources are Gaussian by the central limit theorem, so non-Gaussianity signals few or interacting fluctuators (<a href="https://arxiv.org/pdf/physics/0204033">Milotti 2002</a>). The <strong>second spectrum</strong>, the spectrum of fluctuations in the noise power within an octave band, is white at a known level for a Gaussian process and becomes coloured for interacting or hierarchical kinetics (Weissman 1988, above; <a href="https://journals.aps.org/prb/abstract/10.1103/PhysRevB.53.9753">Seidler &amp; Solin 1996</a>†; recent graphene example <a href="https://pubs.aip.org/aip/apl/article-abstract/122/25/253102/2897709/Second-spectrum-of-charge-carrier-density">APL 2023</a>†).</li>
+<li><strong>Single-fluctuator resolution:</strong> random telegraph signals in small MOSFETs show directly that macroscopic 1/f is a sum of Lorentzians.</li>
+</ul>
+<p>Reporting practice follows. Kumar et al. fit S(f) = A/f^α + B, a power law plus a white floor, and report α with uncertainty across devices (<a href="https://arxiv.org/html/1604.00877">Kumar et al. 2016</a>). A defensible device result gives β ± σ from a fit that includes white and Lorentzian terms over three or more decades, plus at least one parameter sweep compared against a prediction. Welch averaging, window leakage, detrending and the lowest bins all bias β, and log-binning or Whittle maximum-likelihood estimators are preferred to unweighted log-periodogram regression (standard practice; unverified as a citation).</p>
+<h2 id="anomalous-diffusion-is-identified-by-distributions-and-ergodicity-not-by-the-msd-exponent">Anomalous diffusion is identified by distributions and ergodicity, not by the MSD exponent</h2>
+<h3 id="six-mechanisms-share-one-msd-exponent-and-occupy-different-corners-of-a-cube">Six mechanisms share one MSD exponent and occupy different corners of a cube</h3>
+<p>Anomalous diffusion means ⟨x²(t)⟩ ∝ t^α with α ≠ 1. At least six stochastic mechanisms produce the same α:</p>
+<ul>
+<li>the continuous-time random walk (CTRW) with heavy-tailed waiting times (<a href="https://doi.org/10.1063/1.1704269">Montroll &amp; Weiss 1965</a>†; <a href="https://doi.org/10.1103/PhysRevB.12.2455">Scher &amp; Montroll 1975</a>†; <a href="https://doi.org/10.1016/S0370-1573(00)00070-3">Metzler &amp; Klafter 2000</a>†);</li>
+<li>fractional Brownian motion, the Gaussian, stationary-increment process that arises from a generalized Langevin equation in a viscoelastic medium;</li>
+<li>diffusion on fractals, with ⟨r²⟩ ∝ t^(2/d_w) (<a href="https://doi.org/10.1080/00018738700101072">Havlin &amp; ben-Avraham 1987</a>†);</li>
+<li>Lévy flights and Lévy walks (<a href="https://doi.org/10.1038/363031a0">Shlesinger, Zaslavsky &amp; Klafter 1993</a>†; <a href="https://doi.org/10.1103/RevModPhys.87.483">Zaburdaev, Denisov &amp; Klafter 2015</a>†);</li>
+<li>scaled Brownian motion with D(t) ∝ t^(α−1) (<a href="https://doi.org/10.1039/C4CP02019G">Jeon, Chechkin &amp; Metzler 2014</a>†);</li>
+<li>heterogeneous or "diffusing diffusivity" processes (<a href="https://doi.org/10.1088/1367-2630/15/8/083039">Cherstvy, Chechkin &amp; Metzler 2013</a>†).</li>
+</ul>
+<p>Three binary properties separate them (<a href="https://doi.org/10.1039/C4CP03465A">Metzler et al. 2014</a>†; <a href="https://doi.org/10.1016/j.physrep.2015.01.002">Meroz &amp; Sokolov 2015</a>†):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Stationary increments?</th>
+<th>Ergodic (time-averaged = ensemble MSD)?</th>
+<th>Gaussian propagator?</th>
+<th>Increment correlations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fBm / viscoelastic GLE</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Anti-correlated for α &lt; 1; C_v = 2^(α−1) − 1</td>
+</tr>
+<tr>
+<td>Obstructed diffusion on fractals</td>
+<td>Yes</td>
+<td>Yes, on one cluster</td>
+<td>No</td>
+<td>Different curve from fBm</td>
+</tr>
+<tr>
+<td>Subdiffusive CTRW (infinite mean wait)</td>
+<td>No</td>
+<td><strong>No</strong> (weak ergodicity breaking, aging)</td>
+<td>No (cusped)</td>
+<td>Renewal structure</td>
+</tr>
+<tr>
+<td>Scaled Brownian motion</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Markovian</td>
+</tr>
+<tr>
+<td>Heterogeneous / diffusing diffusivity</td>
+<td>Varies</td>
+<td>Often no</td>
+<td>No (exponential tails)</td>
+<td>Memory in D, not direction</td>
+</tr>
+<tr>
+<td>Lévy walk</td>
+<td>Yes (stationary regime)</td>
+<td>Depends on γ</td>
+<td>No (Lévy centre, ballistic fronts)</td>
+<td>Persistent</td>
+</tr>
+</tbody>
+</table></div>
+<p>For fBm with α = 0.7, the normalized one-step velocity autocorrelation is −0.19, and for α = 0.39 it is −0.34 (derived). The same α ≈ 0.70 arises from obstructed diffusion on a 2D percolation cluster (2/d_w with d_w ≈ 2.87, unverified, gives 0.697 (derived)), from a CTRW with waiting-time index 0.7, and from fBm with H = 0.35. For superdiffusion in biology the physically correct model is almost always a Lévy <strong>walk</strong> (finite speed), because a Lévy flight's divergent MSD is incompatible with any measured finite MSD.</p>
+<h3 id="physics-experiments-earned-their-exponents-by-measuring-the-generating-distribution">Physics experiments earned their exponents by measuring the generating distribution</h3>
+<p>The cleanest physics confirmations tie the exponent to an independently measured distribution:</p>
+<ul>
+<li><strong>Dispersive photocurrents.</strong> Scher and Montroll's CTRW predicts a transit photocurrent with slopes −(1 − α) before and −(1 + α) after the transit time, which must sum to −2, a "universality" test performed over several decades in amorphous photoconductors (material exponents unverified) (<a href="https://doi.org/10.1103/PhysRevB.12.2455">Scher &amp; Montroll 1975</a>†).</li>
+<li><strong>A rotating 2D flow.</strong> Tracers alternate between sticking in vortices and flights in a zonal jet, with flight- and sticking-time distributions measured directly; the reported exponents (flight ≈ 2.3 ± 0.2, sticking ≈ 1.6 ± 0.3, variance growth ≈ 1.65 ± 0.15) are unverified, and the scaling relation connecting them depends on whether sticking times have a finite mean (<a href="https://doi.org/10.1103/PhysRevLett.71.3975">Solomon, Weeks &amp; Swinney 1993</a>†; <a href="https://pascal-francis.inist.fr/vibad/index.php?action=getRecordDetail&amp;idt=3867065">record</a>; <a href="https://pubs.aip.org/aip/cha/article/10/1/153/509812/Phase-space-structure-and-anomalous-diffusion-in-a">Chaos 2000</a>†).</li>
+<li><strong>"Lévy glass."</strong> Photons in TiO₂-loaded glass with non-scattering microspheres of broad size distribution perform a truncated Lévy walk whose step exponent is set by the engineered sphere-size distribution; evidence came from total transmission falling more slowly than the diffusive 1/L law (<a href="https://www.nature.com/articles/nature06948">Barthelemy, Bertolotti &amp; Wiersma 2008</a>). The numerical exponents could not be extracted.</li>
+<li><strong>Cold atoms.</strong> In a 1D Sisyphus-cooling lattice the cloud width grows with an exponent that moves from normal (1) toward ballistic (2) as the lattice depth is lowered, with a Lévy-type self-similar collapse (<a href="https://arxiv.org/abs/1109.1503">Sagi et al. 2012</a>; <a href="https://phsites.technion.ac.il/sagi/system/anomalous-diffusion-atoms-1d-damped-lattic/">lab page</a>), as predicted from the power-law velocity distribution that Sisyphus friction produces (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.108.230602">Kessler &amp; Barkai 2012</a>†). <strong>This is tunability predicted by theory, which is the opposite of non-universality.</strong></li>
+<li><strong>A single atom.</strong> Stroboscopic imaging of one Cs atom in a periodic potential gave an MSD and two-time correlation that look <strong>Brownian at all times</strong>, yet higher-order correlations were strongly non-Brownian, the displacement distribution converged slowly from exponential to Gaussian, and ergodicity was approached slowly, as CTRW theory predicts (<a href="https://www.nature.com/articles/nphys3911">Kindermann et al. 2017</a>). <strong>A linear MSD does not imply Brownian motion.</strong></li>
+<li><strong>Blinking quantum dots.</strong> On- and off-time distributions follow power laws with exponent near 1.5 over roughly four to five decades (unverified) (<a href="https://doi.org/10.1063/1.480896">Kuno et al. 2000</a>†). Because the mean dwell time diverges, dots show statistical aging and non-ergodic intensity time averages whose distribution across dots stays broad (Lamperti statistics) (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.90.120601">Brokmann et al. 2003</a>†; theory <a href="https://link.springer.com/article/10.1007/s10955-005-8076-9">Margolin &amp; Barkai 2005</a>†). This is the canonical experimental case of weak ergodicity breaking with the generating distribution directly observed.</li>
+</ul>
+<p>Geological CTRW fits of breakthrough curves are widely used but remain fits to heterogeneous media (<a href="https://doi.org/10.1029/2005RG000178">Berkowitz et al. 2006</a>†).</p>
+<h3 id="weak-ergodicity-breaking-is-the-most-discriminating-single-test-and-it-can-be-faked">Weak ergodicity breaking is the most discriminating single test, and it can be faked</h3>
+<p>For a subdiffusive CTRW, the time-averaged MSD of one trajectory is <strong>linear in lag</strong> even when the ensemble MSD grows as t^α, its amplitude decreases with total measurement time T as T^(α−1) (aging), and the single-trajectory diffusion coefficient is a random variable. The ergodicity-breaking parameter tends to EB = 2Γ(1 + α)²/Γ(1 + 2α) − 1, which is zero for Brownian motion and fBm but stays finite for CTRW (<a href="https://doi.org/10.1103/PhysRevLett.101.058101">He, Burov, Metzler &amp; Barkai 2008</a>†; <a href="https://doi.org/10.1051/jp1:1992238">Bouchaud 1992</a>†; <a href="https://doi.org/10.1039/C0CP01879A">Burov et al. 2011</a>†). For α = 0.7, EB ≈ 0.33; for α = 0.5, EB ≈ 0.57 (derived). A heterogeneous population can mimic a finite EB without any infinite-mean trapping, so the dependence of the time-averaged MSD on T is the more specific CTRW test. Receptor non-ergodicity in living cells has been traced to random diffusivity rather than CTRW (<a href="https://journals.aps.org/prx/abstract/10.1103/PhysRevX.5.011021">Manzo et al. 2015</a>†), and a 2025 <em>PRX</em> paper addresses "genuine and spurious (non-)ergodicity in single particle tracking" (title and DOI only) (<a href="https://journals.aps.org/prx/abstract/10.1103/m3jj-6sqz">PRX 2025</a>†). The field is re-examining earlier biological ergodicity-breaking claims.</p>
+<h3 id="cell-subdiffusion-is-ubiquitous-and-several-mechanisms-coexist">Cell subdiffusion is ubiquitous, and several mechanisms coexist</h3>
+<p>In live <em>E. coli</em>, fluorescently labelled mRNA–protein particles subdiffuse with <strong>α = 0.70 ± 0.07 from the MSD and 0.77 ± 0.03 from power-spectrum analysis</strong>, over seconds to minutes, robust across cytoskeletal mutants, growth rates, antibiotics and RNA length; the authors attribute it to crowding (<a href="https://inadilic.fr/wp-content/uploads/data-files/golding-cox-2015-10-05/GC_source.pdf">Golding &amp; Cox 2006, author PDF</a>; <a href="https://link.aps.org/doi/10.1103/PhysRevLett.96.098102">PRL</a>). A p-variation reanalysis favoured fBm over CTRW (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.103.180602">Magdziarz et al. 2009</a>†), and later work found the bacterial cytoplasm glass-like and fluidized by metabolism (<a href="https://doi.org/10.1016/j.cell.2013.11.028">Parry et al. 2014</a>†), which bears on whether crowding subdiffusion is equilibrium or active. The coincidence of 0.70 with the 2D percolation value (derived above) is a warning, not evidence: the cytoplasm is three-dimensional, where obstruction on a percolation cluster would give about 0.53 (derived from d_w ≈ 3.8, unverified).</p>
+<p>The mechanism-level results all combine a perturbation with at least two statistics:</p>
+<ul>
+<li><strong>Chromosomal loci</strong> in <em>E. coli</em> and <em>Caulobacter</em> give α ≈ 0.39, while cytoplasmic particles give about 0.7; the velocity autocorrelation matches the viscoelastic fBm form rather than CTRW, and the locus exponent matches a Rouse polymer in a viscoelastic medium, α_locus = α_medium/2 (values unverified) (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.104.238102">Weber, Spakowitz &amp; Theriot 2010</a>†). ATP depletion lowers the apparent diffusion coefficient but leaves α roughly unchanged (<a href="https://www.pnas.org/content/109/19/7338">Weber et al. 2012</a>†). <strong>The cross-consistency between two independently measured exponents is stronger evidence than either exponent.</strong></li>
+<li><strong>Kv2.1 channels</strong> in the plasma membrane combine a non-ergodic CTRW attributed to transient binding at clathrin-coated structures with ergodic obstructed diffusion attributed to the actin cytoskeleton, and drugs separate the two (<a href="https://www.pnas.org/doi/10.1073/pnas.1016325108">Weigel et al. 2011</a>†; α values not retrieved).</li>
+<li><strong>Lipid granules</strong> in fission yeast show CTRW-type ergodicity breaking at short times crossing over to fBm-like ergodic subdiffusion at longer times (<a href="https://arxiv.org/abs/1010.0347">Jeon et al. 2011</a>).</li>
+<li><strong>Insulin granules</strong> move by fBm subordinated to a CTRW, and nocodazole removes the CTRW component by disrupting microtubules (<a href="https://www.pnas.org/doi/10.1073/pnas.1221962110">Tabei et al. 2013</a>†).</li>
+<li><strong>"Brownian yet non-Gaussian" diffusion</strong>: beads on lipid tubes and in entangled actin show a linear MSD with exponential displacement tails (<a href="https://www.pnas.org/doi/10.1073/pnas.0903554106">Wang et al. 2009</a>†), reproduced by a model in which the diffusivity itself diffuses (<a href="https://arxiv.org/abs/1404.3573">Chubynsky &amp; Slater 2014</a>).</li>
+</ul>
+<p>Active transport gives short-time superdiffusion near t^3/2 (unverified) (<a href="https://doi.org/10.1103/PhysRevLett.85.5655">Caspi, Granek &amp; Elbaum 2000</a>†), and swarming <em>B. subtilis</em> was reported to perform Lévy walks (<a href="https://www.nature.com/articles/ncomms9396">Ariel et al. 2015</a>†; exponents not retrieved, not independently checked here).</p>
+<h3 id="the-t-cell-levy-walk-did-not-survive-data-cleaning">The T-cell Lévy walk did not survive data cleaning</h3>
+<p>CD8⁺ T cells in <em>Toxoplasma</em>-infected mouse brain were reported to perform "generalized Lévy walks," pauses combined with heavy-tailed runs, that find rare targets more efficiently than Brownian walks (<a href="https://www.nature.com/articles/nature11098?page=1">Harris et al. 2012</a>†). A 2023 reanalysis found <strong>217 missing time frames and a duplicated track ID</strong> that produced a spurious 80.4 µm single-frame jump. After cleaning, the MSD exponent was about 1.54 (transient superdiffusion) and the displacement-tail shape parameter about 5.34, well above 3, so the variance is finite. The data are consistent with <strong>correlated random walks, not Lévy walks</strong>, for both CD4 and CD8 T cells in <em>Plasmodium</em>- and <em>Toxoplasma</em>-infected brains (<a href="https://f1000research.com/articles/12-87/v2">Patel, Lin, Majumder &amp; Ganusov 2023, F1000Research 12:87 v2</a>). The sequence parallels the albatross reversal covered in the Foundations report: heavy tails from data artifacts, finite-variance walks after cleaning.</p>
+<h3 id="mechanism-identification-now-runs-on-toolkits-benchmarks-and-short-segment-warnings">Mechanism identification now runs on toolkits, benchmarks and short-segment warnings</h3>
+<p>No single statistic identifies the mechanism. The standard toolbox combines ergodicity and aging tests, p-variation, increment correlations, propagator shape, first-passage and mean-maximal-excursion statistics, and Bayesian model selection (<a href="https://doi.org/10.1016/j.physrep.2015.01.002">Meroz &amp; Sokolov 2015</a>†; <a href="https://doi.org/10.1016/j.bpj.2009.12.4282">Tejedor et al. 2010</a>†; <a href="https://doi.org/10.1073/pnas.0712158105">Condamin et al. 2008</a>†; <a href="https://doi.org/10.1039/C8CP04043E">Thapa et al. 2018</a>†).</p>
+<p>The <strong>first AnDi challenge</strong> asked teams to infer α, classify the model among five classes (annealed transient time motion, CTRW, fBm, Lévy walk and scaled Brownian motion) and segment trajectories with one change, in one to three dimensions. Machine-learning methods outperformed classical MSD-based estimators, especially for short trajectories, and some model pairs remained confused (<a href="https://www.nature.com/articles/s41467-021-26320-w">Muñoz-Gil et al. 2021</a>; <a href="https://arxiv.org/html/2105.06766v2">arXiv</a>). Headline error scores are unverified.</p>
+<p>The <strong>second AnDi challenge</strong> (2023–2024, published 2025) simulated fBm under five interaction models, including dimerization, transient confinement and quenched traps, with parameters inspired by receptor biology. It drew 1,343 submissions from 18 teams. A UNet3+-based method won the single-trajectory task. <strong>α estimation degraded markedly as changepoints increased and segments shortened</strong>, while diffusion-coefficient estimation stayed robust. The trajectory track beat the video track, so <strong>trajectory extraction was "a more significant bottleneck than the downstream analysis,"</strong> and transient confinement versus quenched trapping remained hard to separate (<a href="https://www.nature.com/articles/s41467-025-61949-x">Muñoz-Gil et al. 2025</a>; <a href="https://activematterlab.org/2025/07/23/the-results-of-the-2nd-andi-challenge-finally-out-in-nature-communications/">summary</a>). Software for generating benchmark trajectories is public (<a href="https://github.com/AnDiChallenge/ANDI_datasets">andi_datasets</a>).</p>
+<p>Precision limits bias α downward. Static localization error adds a constant offset to the MSD and flattens its short-lag end, producing spurious subdiffusion for normally diffusing particles (<a href="https://doi.org/10.1103/PhysRevE.82.041914">Michalet 2010</a>†). Fitting guidelines from fBm simulations give the optimal maximum fitting lag as about 10 points for small error, 10–20% of trajectory length for short tracks with medium error, and advise against analysis for large error with fewer than about 300 points; if the error is known it should be subtracted, and in some conditions "the time averaged MSD should not be used as an estimator" (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0117722">Kepten et al. 2015</a>). Cellular SPT typically spans one to two decades, over which a log–log slope carries roughly ±0.05–0.1 uncertainty before model misspecification (inference from the notes, not a meta-analysis).</p>
+<h2 id="beyond-condensed-matter-most-power-laws-are-log-corrected-limits-broken-collapses-or-regressions">Beyond condensed matter, most "power laws" are log-corrected limits, broken collapses or regressions</h2>
+<h3 id="bjorken-scaling-is-exact-only-for-free-partons-and-hera-measured-its-logarithmic-violation-over-six-decades">Bjorken scaling is exact only for free partons, and HERA measured its logarithmic violation over six decades</h3>
+<p>Bjorken predicted that deep-inelastic structure functions depend on x alone in the limit of large momentum transfer (<a href="https://doi.org/10.1103/PhysRev.179.1547">Bjorken 1969</a>†), and SLAC–MIT found weak Q² dependence at fixed x (<a href="https://doi.org/10.1103/PhysRevLett.23.930">Bloom et al. 1969</a>†; <a href="https://doi.org/10.1103/PhysRevLett.23.935">Breidenbach et al. 1969</a>†), work recognized by the 1990 Nobel Prize (<a href="https://www.nobelprize.org/prizes/physics/1990/summary/">nobelprize.org</a>†). Feynman's parton model reads scaling as scattering off point-like constituents with no intrinsic length (<a href="https://doi.org/10.1103/PhysRevLett.23.1415">Feynman 1969</a>†). Asymptotic freedom explains why scaling is only approximate: the coupling falls as 1/ln(Q²/Λ²), so violations are <strong>logarithmic</strong> (<a href="https://doi.org/10.1103/PhysRevLett.30.1343">Gross &amp; Wilczek 1973</a>†; <a href="https://doi.org/10.1103/PhysRevLett.30.1346">Politzer 1973</a>†), with DGLAP evolution giving their x-dependent sign (<a href="https://doi.org/10.1016/0550-3213(77)90384-4">Altarelli &amp; Parisi 1977</a>†). The final H1+ZEUS combination spans <strong>"six orders of magnitude"</strong> in both Q² and x and yields α_s(M_Z) = 0.1183 from its jets variant (<a href="https://arxiv.org/abs/1506.06042">H1 &amp; ZEUS 2015</a>; <a href="https://link.springer.com/article/10.1140/epjc/s10052-015-3710-4">EPJC</a>; <a href="https://www.hepdata.net/record/ins1377206">HEPData</a>). At small x, F₂ rises roughly as x^−λ with λ growing with ln Q², a power law whose exponent runs (values unverified).</p>
+<p>The structure is the renormalization-group one that Physics 4A met at the upper critical dimension: <strong>exact scale invariance at a fixed point, approached only logarithmically.</strong> Over any one-to-two-decade window, the Q² dependence at fixed x looks like a weak power law. Only multi-decade data plus a theory reveal it as logarithmic. The biological counterpart is the drifting local slope of mass–metabolism curves.</p>
+<h3 id="kno-scaling-held-at-isr-energies-broke-at-the-spps-and-re-emerges-only-in-high-p_t-jets">KNO scaling held at ISR energies, broke at the SppS, and re-emerges only in high-p_T jets</h3>
+<p>Koba–Nielsen–Olesen (KNO) scaling proposes that multiplicity distributions collapse as ⟨n⟩P(n) = ψ(n/⟨n⟩), independent of energy, so that all normalized moments C_q are energy-independent (<a href="https://doi.org/10.1016/0550-3213(72)90551-2">KNO 1972</a>†). It is a data-collapse hypothesis rather than a power law. UA5 found the shape broadening at √s = 540 GeV and fitted negative binomial distributions whose parameter k drifted with energy, which KNO forbids (unverified details). At the LHC, KNO holds only in the narrowest central window, |η| &lt; 0.5, and is violated for |η| &lt; 2.4 at 0.9–7 TeV, while ALICE and ATLAS moments grow with √s (<a href="https://cds.cern.ch/record/1279343/files/QCD-10-004-pas.pdf">CMS PAS</a>, as summarized in <a href="https://arxiv.org/html/2406.04856">arXiv:2406.04856</a>; <a href="https://arxiv.org/html/2304.12047">ATLAS moments, arXiv:2304.12047</a>†). Inside jets, low-p_T jets show "no sign of KNO scaling," while higher-p_T jets approach it and distributions become geometric-like and KNO-satisfying above about 500 GeV (<a href="https://arxiv.org/html/2406.04856">arXiv:2406.04856</a>). <strong>KNO was replaced not by a new law but by a two-parameter descriptive family with a drifting parameter, plus Monte Carlo generators with multiple parton interactions.</strong> A collapse fails when a second scale enters, here a semi-hard component, which is exactly how biological data collapses fail.</p>
+<h3 id="hadron-p_t-spectra-are-an-exponential-to-power-crossover-and-the-tsallis-fit-is-a-flexible-interpolator">Hadron p_T spectra are an exponential-to-power crossover, and the Tsallis fit is a flexible interpolator</h3>
+<p>Low-p_T hadron spectra are near-exponential (Hagedorn's limiting temperature, near 160 MeV; unverified citation), and high-p_T spectra follow a hard-scattering power law. Dimensional counting predicts E d³σ/dp³ ∝ p_T^−n f(x_T) with n = 4 at leading twist and n = 6, 8 for higher-twist processes (Brodsky &amp; Farrar 1973; citation unverified, no link). Measured hadron effective exponents exceed NLO QCD at large x_T, whereas photons and jets agree, and the excess is attributed to higher-twist processes "where the hadron is produced directly in the hard subprocess" (<a href="https://arxiv.org/abs/1006.4045">Arleo, Brodsky, Hwang &amp; Sickles 2010</a>); typical values (hadrons 6–7 versus NLO about 5) are unverified.</p>
+<p>The Tsallis form, A[1 + (m_T − m)/(nT)]^−n, fits CMS, ALICE, ATLAS and D0 spectra for p_T ≈ 0.5–181 GeV with <strong>n ≈ 4.5–5.4 for jets and 5.5–6.0 for hadrons</strong>, and Wong and Wilk derive the power index from the parton-level α_s²/p_T⁴ cross section dressed by running coupling, parton distributions and fragmentation (<a href="https://journals.aps.org/prd/abstract/10.1103/PhysRevD.87.114007">Wong &amp; Wilk 2013</a>; <a href="https://arxiv.org/html/1309.7330">companion</a>; <a href="https://journals.aps.org/prd/abstract/10.1103/PhysRevD.91.114027">Wong et al. 2015</a>†). The corresponding q = 1 + 1/n is about 1.17–1.22 (derived). A q-exponential arises exactly as a Gamma-distributed superposition of Boltzmann exponentials, so a good Tsallis fit <strong>does not imply non-extensive thermodynamics</strong> (Wilk &amp; Włodarczyk 2000; Beck 2001; citations unverified, no link). The frequently quoted fit over "about 14 decades" of cross section with a single q ≈ 1.1 is unverified. It also implies n ≈ 10 (derived), which differs from the fitted n above and presumably reflects a different fit convention; that inconsistency should be resolved before either number is quoted. <strong>Heavy tails from heterogeneity (superstatistics) are a generic mechanism</strong>, relevant to cell-size, dwell-time and tree-size distributions in biology.</p>
+<h3 id="regge-power-laws-are-effective-fits-that-must-yield-to-the-froissart-bound">Regge power laws are effective fits that must yield to the Froissart bound</h3>
+<p>Regge theory gives linear spin–mass trajectories, J = α(0) + α′M², explained by rotating QCD strings, and high-energy cross sections σ_tot ∝ s^(α(0)−1) (standard; unverified citations). The Donnachie–Landshoff fit σ_tot = X s^0.0808 + Y s^−0.4525 describes all hadronic total cross sections with one soft-pomeron power (<a href="https://doi.org/10.1016/0370-2693(92)90832-O">Donnachie &amp; Landshoff 1992</a>†). The Froissart bound σ_tot ≤ C ln²s is a theorem from unitarity and analyticity, so any pure power s^ε must eventually fail; over the roughly three decades of √s available, s^0.08 and ln²s are practically indistinguishable. TOTEM measured the 13 TeV cross sections (<a href="https://link.springer.com/article/10.1140/epjc/s10052-019-6567-0">TOTEM 2019</a>; <a href="https://arxiv.org/abs/1712.06153">arXiv</a>), with σ_tot = 110.6 ± 3.4 mb (unverified), and its low ρ parameter pointed toward odderon exchange (<a href="https://link.springer.com/article/10.1140/epjc/s10052-019-7346-7">TOTEM ρ</a>†). ATLAS-ALFA's 104.7 ± 1.1 mb (unverified) sits about 1.7σ lower on those numbers (derived). <strong>A rigorous bound and an effective power law coexist over the whole measured range</strong>, which is the power-law-versus-log-normal identifiability problem in particle-physics form.</p>
+<h3 id="nuclear-multifragmentation-shows-power-law-yields-from-a-system-of-two-hundred-particles-with-rival-mechanisms">Nuclear multifragmentation shows power-law yields from a system of two hundred particles, with rival mechanisms</h3>
+<p>Fragment yields in hot-nucleus break-up fall as A^−τ, and the first such observation, τ ≈ 2.6 (unverified), was read as evidence for a liquid–gas critical point via Fisher's droplet model (<a href="https://doi.org/10.1103/PhysRevLett.49.1321">Finn et al. 1982</a>†). Fisher's theory requires 2 &lt; τ &lt; 2.5 (unverified), so the early value already sat outside the allowed range. Later EOS data gave τ = 2.14 ± 0.06, β = 0.29 ± 0.02 and γ = 1.4 ± 0.1, close to liquid–gas values (all unverified) (Gilkes et al. 1994, <em>PRL</em> 73:1590; no link), but percolation gives similar values without thermodynamics. Caloric curves show a temperature plateau near 5 MeV (<a href="https://doi.org/10.1103/PhysRevLett.75.1040">Pochodzalla et al. 1995</a>†). A combined Fisher-scaling analysis of six reactions from three experiments inferred the bulk coexistence curve and critical point (<a href="https://link.aps.org/doi/10.1103/PhysRevC.87.054622">Elliott et al. 2013, <em>PRC</em> 87:054622</a>; <a href="https://www.osti.gov/pages/biblio/1102770">OSTI</a>), with T_c = 17.9 ± 0.4 MeV, ρ_c = 0.06 ± 0.01 fm⁻³ and p_c = 0.31 ± 0.07 MeV fm⁻³ (all unverified). The same school asked whether "nucleonic matter at the critical point" had been produced at all (<a href="https://arxiv.org/html/nucl-ex/0206010">arXiv:nucl-ex/0206010</a>†).</p>
+<p>Zipf's law was proposed as a criticality signature: in an isospin-dependent lattice-gas model of ¹²⁹Xe, the rank-n fragment charge falls as n^−λ with <strong>λ ≈ 1 at the transition temperature near 5.5 MeV</strong>, coinciding with other signatures, though with "no direct experimental confirmation" at the time (<a href="https://arxiv.org/html/nucl-th/0010073">Ma 1999</a>; <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.83.3617">Ma 1999 PRL</a>). Rank and size exponents are algebraically linked by λ = 1/(τ − 1), so λ ≈ 1 is the same statement as τ ≈ 2 (derived from standard rank–frequency algebra); τ = 2.14 gives λ ≈ 0.88 and τ = 2.6 gives 0.63 (derived). <strong>Zipf at criticality is not independent evidence.</strong> Spinodal instability, bimodality, negative microcanonical heat capacity and percolation all compete (Chomaz, Colonna &amp; Randrup 2004; citation unverified, no link). The consensus is that a liquid–gas-type phase transition, first order in finite systems, is well supported, while whether the power laws reflect a true critical point is not settled.</p>
+<h3 id="the-qcd-critical-point-search-finds-a-non-monotonic-bump-not-a-power-law">The QCD critical-point search finds a non-monotonic bump, not a power law</h3>
+<p>At zero baryon chemical potential, lattice QCD establishes a smooth crossover near <strong>T_pc = 156.5 ± 1.5 MeV</strong> (HotQCD) and 158.0 ± 0.6 MeV (Wuppertal–Budapest), with O(4)-type chiral scaling only in the massless-quark limit, T_c⁰ ≈ 132 MeV (numbers unverified) (<a href="https://www.sciencedirect.com/science/article/pii/S0370269319303223">HotQCD 2019</a>†; <a href="https://link.aps.org/doi/10.1103/PhysRevLett.123.062002">Ding et al. 2019</a>†). The chiral-limit universality class is itself still debated (<a href="https://journals.aps.org/prl/abstract/10.1103/nvtc-jw59">PRL 2025</a>†). A critical end point at finite μ_B would be 3D Ising, with net-proton cumulants scaling as steep powers of the correlation length (κ₄ ∝ ξ⁷) and a sign change of the kurtosis predicting a non-monotonic energy dependence (Stephanov 2009, 2011; unverified, no link).</p>
+<p>STAR's first beam-energy scan found a non-monotonic net-proton kurtosis at about 3.1σ (significance unverified). The high-statistics second scan, at √s_NN = 7.7–27 GeV, shows C₄/C₂ deviating from non-critical baselines with "maximum deviation … at around 20 GeV … with significance levels of 2 to 5σ," and the UrQMD, hadron-resonance-gas and hydrodynamic baselines fail at low energy (STAR BES-II, <em>PRL</em> 135:142301 (2025), as summarized in the <a href="https://arxiv.org/html/2602.08356v1">2026 status report</a>). The 2026 status report states that "while these observations are consistent with theoretical expectations for proximity to a QCD critical point, alternative explanations related to dynamical baryon transport, finite-size effects, and acceptance dependencies cannot be ruled out," and that theoretical estimates "have converged on a critical point located in the high μ_B region" (<a href="https://arxiv.org/html/2602.08356v1">Luo, Xu et al. 2026</a>; <a href="https://link.springer.com/article/10.1140/epjs/s11734-026-02226-w">EPJ ST</a>). <strong>No critical exponent has been extracted from heavy-ion data.</strong> The correlation length is limited to a few femtometres by finite size and lifetime, so what is measured is a bump or dip, not a power law.</p>
+<h3 id="qgp-scaling-relations-are-consequences-of-near-ideal-hydrodynamics-that-fail-outside-their-window">QGP scaling relations are consequences of near-ideal hydrodynamics that fail outside their window</h3>
+<p>Quark–gluon-plasma phenomenology offers approximate relations rather than power laws. Identified-hadron elliptic flow collapses under constituent-quark-number scaling at RHIC (PHENIX 2007; unverified, no link) but holds only to about ±20% at the LHC and disappears at √s_NN = 3 GeV (unverified). Flow harmonics respond linearly to initial eccentricity for n = 2, 3 (unverified). The Kovtun–Son–Starinets value η/s = 1/(4π) is a universal ratio from holography, not a strict bound, since higher-derivative gravity duals violate it (<a href="https://doi.org/10.1103/PhysRevLett.94.111601">KSS 2005</a>†); Bayesian extractions place QGP η/s at roughly one to one and a half times that value near T_c (unverified). Radiative energy loss scales as L² (BDMPS) versus L for collisional loss and L³ at strong coupling (unverified), and data over a factor of two to three in path length cannot cleanly separate them. That is the same problem as separating allometric exponents 2/3 and 3/4 over a narrow mass range. <strong>Universality of a dimensionless ratio (η/s) is a different kind of claim from universality of an exponent</strong>, a distinction biologists also need for invariants such as beats per breath.</p>
+<h3 id="tokamak-confinement-laws-are-allometry-in-another-guise-with-exponent-uncertainties-above-200">Tokamak confinement laws are allometry in another guise, with exponent uncertainties above 200%</h3>
+<p>Tokamak energy confinement time is predicted by purely empirical multi-machine log-linear regressions. The canonical ELMy H-mode law is IPB98(y,2), <strong>τ_E = 0.0562 I_p^0.93 B_T^0.15 P^−0.69 n̄_e^0.41 M^0.19 R^1.97 ε^0.58 κ_a^0.78</strong> (<a href="https://doi.org/10.1088/0029-5515/39/12/302">ITER Physics Basis 1999</a>†; used as the benchmark in <a href="https://www.arxiv.org/pdf/2509.04279">arXiv:2509.04279</a>). The 2021 update of the ITPA global H-mode database (<a href="https://iopscience.iop.org/article/10.1088/1741-4326/abdb91">Verdoolaege et al. 2021</a>†) produced a law with notably weaker size scaling, R^1.71 overall and R^1.19 for an ITER-like subset (exponents unverified) (<a href="https://conferences.iaea.org/event/251/contributions/20700/attachments/11086/16430/Energy_Confinement_Scaling_IAEA_21_11_30.pdf">IAEA 2021 slides</a>†). For a doubling of major radius, R^1.97, R^1.71 and R^1.19 predict factors of 3.9, 3.3 and 2.3 (derived), which is why the exponent choice changes ITER projections by tens of percent. An April 2026 reanalysis optimized for extrapolation found Bayesian uncertainties "substantial … exceeding 200%" for some ITPA20 exponents, found that added model complexity fits noise, preferred a three-to-four-parameter model on bias–variance grounds, and found the fusion triple product scaling roughly as I_p² (<a href="https://arxiv.org/html/2604.22728">Butt, Verdoolaege, Kaye &amp; Kolemen 2026</a>). Collinearity, sampling bias and Bayesian treatment had already been raised (<a href="https://www.arxiv.org/pdf/2509.04279">arXiv:2509.04279</a>; <a href="https://nucleus.iaea.org/sites/fusionportal/Shared%20Documents/FEC%202016/fec2016-preprints/preprint0759.pdf">IAEA FEC 2016 robust regression</a>†). Physics constraints require τ_E to be expressible in dimensionless variables (Connor–Taylor invariance), and dedicated β scans find weak or no β degradation, contrary to what IPB98 implies when transformed (unverified) (<a href="https://www.osti.gov/etdeweb/biblio/20552863">ETDEWEB 20552863</a>†). Spherical tokamaks show different I_p and B_T dependence (<a href="https://scientific-publications.ukaea.uk/wp-content/uploads/Published/NFVOL49p075016.pdf">MAST 2009</a>†). The Greenwald density limit, n_G = I_p/(πa²), is a one-parameter empirical law still lacking a complete derivation, and operation above it is being explored (<a href="https://iopscience.iop.org/article/10.1088/1741-4326/ae2af4">Nucl. Fusion 2025/26</a>†).</p>
+<p><strong>IPB98(y,2) is structurally identical to multiple-regression allometry</strong>, log Y = Σ bᵢ log Xᵢ, and inherits its pathologies: collinear predictors (R, I, B co-vary across machines as mass and temperature co-vary across taxa), errors-in-variables attenuation, dependence on which machines dominate the database, and extrapolation to the edge of the data hull (ITER in R, a whale in a mammal regression). Fusion's response, Bayesian and robust estimation, parsimony and dimensionless constraints, is the template that phylogenetic and errors-in-variables regression already offers comparative biology.</p>
+<h2 id="master-table-across-the-six-topics">Master table across the six topics</h2>
+<p>"Decades" is the log₁₀ span of the scaling variable in the cited fit, where the notes give one. "Discriminating tests" asks whether anything beyond a slope was checked: a flux, a distribution, a second exponent tied by a relation, a control-parameter response, or an independently measured generating distribution. Status uses seven grades:</p>
+<ul>
+<li><strong>Exact:</strong> a theorem or exact solution, confirmed where testable.</li>
+<li><strong>Gold standard:</strong> multiple independent signatures, a precise theory, and cross-system convergence.</li>
+<li><strong>Robust, not exact:</strong> reproducible across systems, with known corrections or no exact theory.</li>
+<li><strong>Anomalous but measured:</strong> reproducible exponents that depart from the naive theory, without a derivation.</li>
+<li><strong>Contested:</strong> the scaling is observed but its value, class or mechanism is disputed.</li>
+<li><strong>Empirical fit:</strong> a descriptive regression or interpolating function with no universality claim.</li>
+<li><strong>Violated:</strong> the law fails in the tested regime or the claim was overturned.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Law</th>
+<th>Prediction</th>
+<th>Best measured ± unc.</th>
+<th>System / method (source)</th>
+<th>Decades</th>
+<th>Discriminating tests?</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3D</td>
+<td>4/5 law</td>
+<td>S₃ = −(4/5)εr, exact</td>
+<td>Holds over an intermediate range; compensated peak &lt; 0.8 at low R_λ (unverified)</td>
+<td>DNS, R_λ ≈ 1,300 (<a href="https://arxiv.org/abs/2002.11900">Iyer 2020</a>)</td>
+<td>≲1 in r</td>
+<td>Flux sign and magnitude</td>
+<td><strong>Exact</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Energy spectrum</td>
+<td>−5/3 (K41); ≈ −1.69 to −1.72 with intermittency (derived)</td>
+<td>≈ −5/3 within a few %; bottleneck ∝ R_λ^−0.04</td>
+<td>VDTT, R_λ 200 to &gt;5,000 (<a href="https://link.springer.com/article/10.1007/s10955-019-02251-1">Küchler 2019</a>)</td>
+<td>2–3</td>
+<td>Bottleneck scaling with R_λ</td>
+<td><strong>Robust, not exact</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Kolmogorov constant</td>
+<td>Universal</td>
+<td>C₁ = 0.53 ± 0.055; C_K ≈ 1.62 ± 0.17 (derived)</td>
+<td>&gt;100 spectra, R_λ 28–13,000 (<a href="http://users.ictp.it/~krs/pdf/1995_003.pdf">Sreenivasan 1995</a>)</td>
+<td>—</td>
+<td>Flow-independence, Re-independence above R_λ 50</td>
+<td><strong>Gold standard (amplitude)</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Low-order ζ_p</td>
+<td>p/3</td>
+<td>ζ₂ ≈ 0.72 (DNS); μ = 0.25 ± 0.05 (unverified)</td>
+<td>DNS; lab and atmospheric surface layer</td>
+<td>~1</td>
+<td>Many orders, many flows; models indistinguishable</td>
+<td><strong>Anomalous but measured</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>High-order ζ_p</td>
+<td>She–Lévêque: unbounded</td>
+<td>Transverse ≈2.1 (p ≥ 10); Lagrangian ≈2 (p ≥ 8)</td>
+<td>DNS, R_λ ≤ 1,300 (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.131.204001">Buaria &amp; Sreenivasan 2023</a>)</td>
+<td>—</td>
+<td>Eulerian–Lagrangian consistency</td>
+<td><strong>Contested (provisional)</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Particle acceleration</td>
+<td>K41 scaling of variance</td>
+<td>Constant a₀ above R_λ ≈ 500; 1,500 g events; stretched-exponential tails</td>
+<td>von Kármán flow, R_λ ≤ 970 (<a href="https://arxiv.org/html/physics/0011017v1">La Porta 2001</a>)</td>
+<td>—</td>
+<td>Full PDF</td>
+<td><strong>Robust, intermittent</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Dissipation anomaly</td>
+<td>C_ε constant</td>
+<td>0.4–0.5 in forced DNS; C_ε ~ Re_I/Re_L out of equilibrium</td>
+<td>DNS, grids, wakes (<a href="https://www.annualreviews.org/doi/abs/10.1146/annurev-fluid-010814-014637">Vassilicos 2015</a>)</td>
+<td>—</td>
+<td>Stationary vs decaying comparison</td>
+<td><strong>Robust (stationary); violated (non-equilibrium)</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Passive scalar</td>
+<td>−5/3 and k^−1</td>
+<td>C_OC ≈ 0.4 (unverified); high-order exponents saturate</td>
+<td>Lab, DNS (<a href="https://www.osti.gov/pages/biblio/1565776-steep-cliffs-saturated-exponents-three-dimensional-scalar-turbulence">Iyer 2018</a>)</td>
+<td>—</td>
+<td>Derivative skewness, ramp–cliffs</td>
+<td><strong>Robust spectrum; strongly intermittent</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Kraichnan scalar</td>
+<td>Anomalous ζ_p from zero modes</td>
+<td>Analytic</td>
+<td>Model (<a href="https://doi.org/10.1103/RevModPhys.73.913">Falkovich et al. 2001</a>†)</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Exact (model only)</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Wall log law</td>
+<td>U⁺ = (1/κ)ln y⁺ + B</td>
+<td>κ = 0.40 ± 0.02 (unverified); 0.37–0.42 by flow (unverified)</td>
+<td>SuperPipe, boundary layers, ASL (<a href="https://fluids.princeton.edu/pubs/Marusic_et_al_2013.pdf">Marusic 2013</a>†)</td>
+<td>~1–1.6 at Re_τ 10⁵–6×10⁵ (derived)</td>
+<td>Re-scaled windows; exponent drift; Pitot error budget</td>
+<td><strong>Robust form; κ contested</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Richardson dispersion</td>
+<td>⟨r²⟩ = gεt³</td>
+<td>g ≈ 0.5–0.6 in DNS (unverified); lab shows t²</td>
+<td>PTV, DNS (<a href="https://doi.org/10.1126/science.1121726">Bourgoin 2006</a>†)</td>
+<td>&lt;1 in t</td>
+<td>—</td>
+<td><strong>Contested (weakly verified)</strong></td>
+</tr>
+<tr>
+<td>3D</td>
+<td>Convective heat transport</td>
+<td>1/3, 2/7, or 1/2 with logs</td>
+<td><strong>0.331 ± 0.002</strong> (DNS); 0.309 (unverified); ≈0.38 post-transition (unverified)</td>
+<td>DNS Γ = 0.1 (<a href="https://www.osti.gov/pages/biblio/1606457-classical-scaling-convection-holds-up-ra">Iyer 2020</a>); cryogenic He; SF₆</td>
+<td>7 (DNS); 11 (He)</td>
+<td>Aspect-ratio and Pr controls disputed</td>
+<td><strong>Contested</strong></td>
+</tr>
+<tr>
+<td>2D/geo</td>
+<td>2D inverse cascade</td>
+<td>−5/3; S₃ = +(3/2)εr</td>
+<td>≈ −5/3 (values not retrieved); ζ_p = p/3 in DNS</td>
+<td>Thin layers, soap films; DNS</td>
+<td>~1</td>
+<td>Flux sign, Gaussianity</td>
+<td><strong>Robust (clean benchmark)</strong></td>
+</tr>
+<tr>
+<td>2D/geo</td>
+<td>2D enstrophy cascade</td>
+<td>k^−3 with log correction</td>
+<td>Steeper than −3 with drag (unverified)</td>
+<td>Soap films</td>
+<td>&lt;1</td>
+<td>—</td>
+<td><strong>Robust, not exact</strong></td>
+</tr>
+<tr>
+<td>2D/geo</td>
+<td>Vorticity isolines</td>
+<td>Conformal invariance</td>
+<td>Percolation-like; SLE κ = 6, D = 7/4 (unverified)</td>
+<td>DNS (<a href="https://arxiv.org/abs/nlin/0602017">Bernard 2006</a>)</td>
+<td>—</td>
+<td>Geometric statistics</td>
+<td><strong>Robust in DNS; no experiment</strong></td>
+</tr>
+<tr>
+<td>2D/geo</td>
+<td>Atmosphere</td>
+<td>k^−3 synoptic; −5/3 mesoscale</td>
+<td>≈ −3 and ≈ −5/3 (unverified)</td>
+<td>Aircraft (<a href="https://journals.ametsoc.org/view/journals/atsc/42/9/1520-0469_1985_042_0950_acoaws_2_0_co_2.xml">Nastrom &amp; Gage 1985</a>†)</td>
+<td>~0.5 and ~2</td>
+<td>S₃ sign; Helmholtz decomposition</td>
+<td><strong>Robust observation; mechanism contested</strong></td>
+</tr>
+<tr>
+<td>Wave</td>
+<td>Capillary waves</td>
+<td>ω^−17/6 (KZ, exact solution)</td>
+<td>≈ −2.8, forcing-independent</td>
+<td>Mercury surface (<a href="https://arxiv.org/html/cond-mat/0610297v2">Falcon 2007</a>)</td>
+<td>~0.8</td>
+<td>Forcing and bandwidth independence</td>
+<td><strong>Exact theory; robust match (narrow)</strong></td>
+</tr>
+<tr>
+<td>Wave</td>
+<td>Gravity waves, lab</td>
+<td>ω^−4</td>
+<td>−3.2 to −4.3, forcing-dependent</td>
+<td>Mercury tank (same)</td>
+<td>&lt;1</td>
+<td>Forcing test fails</td>
+<td><strong>Violated except at strongest forcing</strong></td>
+</tr>
+<tr>
+<td>Wave</td>
+<td>Elastic plates</td>
+<td>E ∝ P^1/3 ln^1/3(k*/k)</td>
+<td>Spectrum and power scaling disagree</td>
+<td>Steel plate (<a href="https://arxiv.org/abs/0805.2886">Mordant 2008</a>)</td>
+<td>~1</td>
+<td>Power-scaling test fails</td>
+<td><strong>Violated</strong></td>
+</tr>
+<tr>
+<td>Wave</td>
+<td>BEC cascade</td>
+<td>Constant energy flux</td>
+<td>Energy flux independent of k_D; particle flux ∝ k_D^−2; n(k) ∝ k^−3.5 (unverified)</td>
+<td>Box-trapped ⁸⁷Rb (<a href="https://arxiv.org/abs/1807.07564">Navon 2019</a>)</td>
+<td>~1 in k</td>
+<td>Direct flux measurement</td>
+<td><strong>Gold standard (flux level), narrow</strong></td>
+</tr>
+<tr>
+<td>MHD</td>
+<td>Solar-wind inertial range</td>
+<td>−3/2 (IK, Boldyrev) vs −5/3 (GS95)</td>
+<td>−3/2 at 0.17 au → −5/3 at ≥0.6 au</td>
+<td>Parker Solar Probe (<a href="https://arxiv.org/abs/1912.02348">Chen 2020</a>)</td>
+<td>2–3</td>
+<td>Radial evolution; B vs v spectra</td>
+<td><strong>Contested</strong></td>
+</tr>
+<tr>
+<td>MHD</td>
+<td>Sub-ion and electron range</td>
+<td>Kinetic-Alfvén cascade, dissipation</td>
+<td>≈ −2.8; exp(−(kρ_e)^1/2) vs ≈ −4 (unverified)</td>
+<td>Cluster (<a href="https://arxiv.org/abs/0906.3236">Alexandrova 2009</a>)</td>
+<td>~1; &lt;1</td>
+<td>Instrument-noise dispute</td>
+<td><strong>Robust (sub-ion); contested (electron)</strong></td>
+</tr>
+<tr>
+<td>Plasma</td>
+<td>Fusion-edge avalanches</td>
+<td>SOC: 1/f range, H &gt; 0.5</td>
+<td>H = 0.62–0.72; slopes 0, −1, −4</td>
+<td>Six devices (<a href="https://courses.physics.ucsd.edu/2019/Spring/physics235/BAC%20EXP.pdf">Carreras 1998</a>)</td>
+<td>~1</td>
+<td>None discriminating</td>
+<td><strong>Contested ("consistent with")</strong></td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>2D off-lattice DLA</td>
+<td>No theory; Kesten D ≥ 3/2</td>
+<td>D ≈ 1.711 (Somfai); 1.710–1.715 ± 0.002–0.004 (unverified)</td>
+<td>Simulation (<a href="https://arxiv.org/html/cond-mat/0210637">Somfai 2003</a>)</td>
+<td>Clusters to ~10⁸–10⁹ (unverified)</td>
+<td>Correction-to-scaling analysis</td>
+<td><strong>Robust numerically; no derivation</strong></td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Laboratory Laplacian patterns</td>
+<td>D ≈ 1.71</td>
+<td>1.62–1.70 (unverified)</td>
+<td>Fingering, electrodeposition, discharges</td>
+<td>1–2</td>
+<td>Morphology diagrams</td>
+<td><strong>Contested (consistent within ~5%)</strong></td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Dendrite tip selection</td>
+<td>σ* ∝ ε^7/4; ρ²V constant</td>
+<td>σ* ≈ 0.0195 (unverified)</td>
+<td>Succinonitrile, xenon, microgravity</td>
+<td>—</td>
+<td>Microgravity; phase-field</td>
+<td><em><em>Robust (absolute σ</em> fair)</em>*</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>EW</td>
+<td>α = (2 − d)/2, β = (2 − d)/4, z = 2</td>
+<td>Exact</td>
+<td>Theory</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Exact</strong></td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>1D KPZ</td>
+<td>α = 1/2, β = 1/3, z = 3/2; Tracy–Widom</td>
+<td>Exponents, GUE/GOE, Airy covariances in liquid crystals; z = 3/2 collapse in polaritons</td>
+<td>Liquid crystals; polaritons (<a href="https://www.nature.com/articles/s41586-022-05001-8">Fontaine 2022</a>)</td>
+<td>2–3 in t (unverified)</td>
+<td>Distributions, covariances, rigorous fixed point</td>
+<td><strong>Exact + gold standard</strong></td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>2+1D KPZ</td>
+<td>α + z = 2; no exact solution</td>
+<td>α ≈ 0.387–0.393, β ≈ 0.241–0.244, z ≈ 1.61 (unverified digits)</td>
+<td>Simulation; CdTe films (unverified)</td>
+<td>Many (sim); ~1–1.5 (expt)</td>
+<td>α + z = 2 closes (derived)</td>
+<td><strong>Robust numerics; experiments contested</strong></td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>2D polariton KPZ (2026)</td>
+<td>2D KPZ</td>
+<td>Reported agreement; Comment: exponential/Gaussian with β = 0.5, χ = 1</td>
+<td>Polariton lattices (<a href="https://arxiv.org/abs/2506.15521">Widmann 2026</a>; <a href="https://arxiv.org/html/2607.24152">Comment</a>)</td>
+<td>n.r.</td>
+<td>Normalization disputed</td>
+<td><strong>Contested</strong></td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Heisenberg-chain spin transport</td>
+<td>KPZ conjecture</td>
+<td>z ≈ 3/2; third and fourth moments rule out KPZ</td>
+<td>46-qubit chain (<a href="https://arxiv.org/abs/2306.09333">Rosenberg 2024</a>)</td>
+<td>Short chains and times</td>
+<td>Full counting statistics</td>
+<td><strong>Violated as a KPZ class; z robust</strong></td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Quenched-disorder fronts</td>
+<td>Quenched KPZ / DP depinning</td>
+<td>α ≈ 0.63–0.75 (unverified)</td>
+<td>Imbibition, paper combustion</td>
+<td>1–2</td>
+<td>Structure-factor diagnostics</td>
+<td><strong>Robust (not KPZ)</strong></td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>1/f ubiquity</td>
+<td>β ≈ 1</td>
+<td>β 0.5–1.5</td>
+<td>Many systems (<a href="http://www.scholarpedia.org/article/1/f_noise">Scholarpedia</a>)</td>
+<td>3–6</td>
+<td>Rarely</td>
+<td><strong>Robust phenomenology; no universal mechanism</strong></td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>Lowest-frequency record</td>
+<td>No cutoff</td>
+<td>β = 1.23, no flattening</td>
+<td>Op-amps, 3 months (<a href="https://arxiv.org/pdf/physics/0204033">Milotti 2002</a>)</td>
+<td>6.3</td>
+<td>None</td>
+<td><strong>Robust (descriptive)</strong></td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>MOSFET and metal-film 1/f</td>
+<td>McWhorter tunnelling; DDH slope–T relation</td>
+<td>Confirmed in Si CMOS and many metals (formula unverified)</td>
+<td>Devices (<a href="https://arxiv.org/pdf/1307.4797">Balandin 2013</a>; <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.43.646">DDH 1979</a>†)</td>
+<td>Several</td>
+<td>Thickness, bias, T, RTS, second spectra</td>
+<td><strong>Robust mechanism (exceptions exist)</strong></td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>Hooge relation</td>
+<td>α_H ≈ 2×10⁻³</td>
+<td>Varies by orders of magnitude</td>
+<td>Many materials</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Empirical figure of merit; violated as a constant</strong></td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>SQUID and qubit flux noise</td>
+<td>1/f from surface spins</td>
+<td>α 0.6–1.2 vs T; 0.95 ± 0.17 → 0.83 ± 0.18 after treatment</td>
+<td>SQUIDs, qubits (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.110.147002">Anton 2013</a>; <a href="https://arxiv.org/html/1604.00877">Kumar 2016</a>)</td>
+<td>Several</td>
+<td>T, geometry, chemistry, field</td>
+<td><strong>Robust spectrum; mechanism contested</strong></td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>SOC as the source of 1/f</td>
+<td>1/f</td>
+<td>1/f²</td>
+<td>Sandpiles, simulation (<a href="https://arxiv.org/pdf/physics/0204033">Milotti 2002</a>)</td>
+<td>—</td>
+<td>Model and experiment</td>
+<td><strong>Violated</strong></td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>CTRW photocurrent</td>
+<td>Slopes sum to −2</td>
+<td>α ≈ 0.45–0.8 by material (unverified)</td>
+<td>Amorphous photoconductors (<a href="https://doi.org/10.1103/PhysRevB.12.2455">Scher &amp; Montroll 1975</a>†)</td>
+<td>Several</td>
+<td>Two-slope sum</td>
+<td><strong>Robust (details unverified)</strong></td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Lévy walks, rotating flow</td>
+<td>Lévy-walk relation</td>
+<td>Variance exponent ≈1.65 ± 0.15 (unverified)</td>
+<td>Tank PTV (<a href="https://doi.org/10.1103/PhysRevLett.71.3975">Solomon 1993</a>†)</td>
+<td>1–2</td>
+<td>Flight and sticking PDFs measured</td>
+<td><strong>Robust</strong></td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Cold-atom Lévy walks</td>
+<td>Exponent set by lattice depth</td>
+<td>1 → 2 as depth falls</td>
+<td>Sisyphus lattice (<a href="https://arxiv.org/abs/1109.1503">Sagi 2012</a>)</td>
+<td>~1</td>
+<td>Depth tuning vs theory</td>
+<td><strong>Gold standard (tunable as predicted)</strong></td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Quantum-dot blinking</td>
+<td>Infinite-mean dwell times</td>
+<td>Exponent ≈1.5 (unverified); aging; Lamperti averages</td>
+<td>CdSe dots (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.90.120601">Brokmann 2003</a>†)</td>
+<td>4–5 (unverified)</td>
+<td>Aging; non-ergodic averages</td>
+<td><strong>Robust</strong></td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Single-atom diffusion</td>
+<td>Brownian?</td>
+<td>Linear MSD, non-Gaussian, slow ergodicity</td>
+<td>Cs atom (<a href="https://www.nature.com/articles/nphys3911">Kindermann 2017</a>)</td>
+<td>—</td>
+<td>Higher-order correlations</td>
+<td><strong>Robust (MSD misleads)</strong></td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Bacterial cytoplasm</td>
+<td>—</td>
+<td>α = 0.70 ± 0.07 (MSD); 0.77 ± 0.03 (PSD)</td>
+<td><em>E. coli</em> mRNA (<a href="https://inadilic.fr/wp-content/uploads/data-files/golding-cox-2015-10-05/GC_source.pdf">Golding &amp; Cox 2006</a>)</td>
+<td>~2</td>
+<td>Post hoc p-variation</td>
+<td><strong>Anomalous but measured; mechanism contested</strong></td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Chromosomal loci</td>
+<td>α_medium/2 (Rouse in viscoelastic medium)</td>
+<td>α ≈ 0.39 (unverified)</td>
+<td><em>E. coli</em>, <em>Caulobacter</em> (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.104.238102">Weber 2010</a>†)</td>
+<td>~2 (unverified)</td>
+<td>VACF; cross-consistency; ATP depletion</td>
+<td><strong>Robust (mechanism supported)</strong></td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>T-cell migration</td>
+<td>Generalized Lévy walk</td>
+<td>Reanalysis: MSD exponent ≈1.54, tail ≈5.34</td>
+<td>Two-photon imaging (<a href="https://f1000research.com/articles/12-87/v2">Patel 2023</a>)</td>
+<td>Minutes</td>
+<td>Data QC; CRW null</td>
+<td><strong>Violated (overturned)</strong></td>
+</tr>
+<tr>
+<td>Particle</td>
+<td>Bjorken scaling</td>
+<td>F₂(x), Q²-independent</td>
+<td>Logarithmic violations described by DGLAP; α_s(M_Z) = 0.1183</td>
+<td>HERA (<a href="https://arxiv.org/abs/1506.06042">H1 &amp; ZEUS 2015</a>)</td>
+<td>~6 in Q² and x</td>
+<td>Precision QCD fit</td>
+<td><strong>Violated logarithmically; log-corrected law gold standard</strong></td>
+</tr>
+<tr>
+<td>Particle</td>
+<td>Hadron p_T spectra</td>
+<td>n = 4 at leading twist</td>
+<td>Hadron n_eff above NLO (values unverified); Tsallis n ≈ 4.5–6.0</td>
+<td>LHC and Tevatron (<a href="https://arxiv.org/abs/1006.4045">Arleo 2010</a>; <a href="https://journals.aps.org/prd/abstract/10.1103/PhysRevD.87.114007">Wong &amp; Wilk 2013</a>)</td>
+<td>Up to "14 decades" in σ (unverified)</td>
+<td>Photons/jets vs hadrons</td>
+<td><strong>Robust, not exact; Tsallis is an empirical fit</strong></td>
+</tr>
+<tr>
+<td>Particle</td>
+<td>KNO scaling</td>
+<td>Energy-independent ψ(n/⟨n⟩)</td>
+<td>Holds for |η| &lt; 0.5; violated for |η| &lt; 2.4; returns in high-p_T jets</td>
+<td>UA5, CMS, ALICE (<a href="https://arxiv.org/html/2406.04856">arXiv:2406.04856</a>)</td>
+<td>~2 in √s</td>
+<td>Normalized moments</td>
+<td><strong>Violated</strong></td>
+</tr>
+<tr>
+<td>Particle</td>
+<td>Total cross section</td>
+<td>s^0.0808 (pomeron) vs ln²s bound</td>
+<td>Fits; TOTEM 110.6 ± 3.4 mb at 13 TeV (unverified)</td>
+<td>pp, p̄p (<a href="https://arxiv.org/abs/1712.06153">TOTEM 2019</a>)</td>
+<td>~3 in √s</td>
+<td>Froissart bound</td>
+<td><strong>Empirical fit (effective); bound exact</strong></td>
+</tr>
+<tr>
+<td>Nuclear</td>
+<td>Fragment yields</td>
+<td>Fisher A^−τ at critical point</td>
+<td>τ ≈ 2.1–2.6 (unverified); bulk T_c 17.9 ± 0.4 MeV (unverified)</td>
+<td>EOS, ISiS, LBNL (<a href="https://link.aps.org/doi/10.1103/PhysRevC.87.054622">Elliott 2013</a>)</td>
+<td>1–1.5</td>
+<td>Percolation and spinodal rivals</td>
+<td><strong>Contested</strong></td>
+</tr>
+<tr>
+<td>Nuclear</td>
+<td>Zipf in fragmentation</td>
+<td>λ = 1 at T_c</td>
+<td>λ ≈ 1 in lattice-gas model</td>
+<td>Model (<a href="https://arxiv.org/html/nucl-th/0010073">Ma 1999</a>)</td>
+<td>Ranks 1–~10</td>
+<td>Equivalent to τ ≈ 2 (derived)</td>
+<td><strong>Contested; not independent</strong></td>
+</tr>
+<tr>
+<td>Nuclear</td>
+<td>QCD critical point</td>
+<td>κ₄ ∝ ξ⁷ (3D Ising)</td>
+<td>Non-monotonic C₄/C₂, 2–5σ near 20 GeV</td>
+<td>STAR BES-II (<a href="https://arxiv.org/html/2602.08356v1">status report 2026</a>)</td>
+<td>—</td>
+<td>Non-critical baselines fail</td>
+<td><strong>Contested</strong></td>
+</tr>
+<tr>
+<td>Nuclear</td>
+<td>Flow and viscosity</td>
+<td>NCQ collapse; η/s near 1/(4π)</td>
+<td>NCQ ±20% at LHC, fails at 3 GeV (unverified); η/s ≈ 1–1.5 × 1/(4π) (unverified)</td>
+<td>RHIC, LHC (<a href="https://doi.org/10.1103/PhysRevLett.94.111601">KSS 2005</a>†)</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Violated outside window (NCQ); robust ratio (KSS)</strong></td>
+</tr>
+<tr>
+<td>Plasma</td>
+<td>Tokamak confinement</td>
+<td>Empirical IPB98(y,2)</td>
+<td>Some ITPA20 exponent uncertainties &gt; 200% (Bayesian)</td>
+<td>Multi-machine database (<a href="https://arxiv.org/html/2604.22728">Butt 2026</a>)</td>
+<td>~2 in τ_E (notes)</td>
+<td>Bayesian; dimensionless constraints</td>
+<td><strong>Empirical fit</strong></td>
+</tr>
+<tr>
+<td>Plasma</td>
+<td>Greenwald limit</td>
+<td>n_G = I_p/(πa²)</td>
+<td>Holds across machines; derivation incomplete</td>
+<td>Many machines (unverified)</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Empirical fit</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-extended-benchmark-ladder-with-biology-placed-on-it">The extended benchmark ladder, with biology placed on it</h2>
+<h3 id="five-rungs-from-physics-4a-plus-two-categories-that-4b-forced-into-view">Five rungs from Physics 4A, plus two categories that 4B forced into view</h3>
+<p>Physics 4A ranked systems by how many independent kinds of evidence they combine, and found that range in decades is neither necessary nor sufficient. Part 4B confirms that finding from the other direction. Capillary waves (0.8 decade) and the quantum-gas flux measurement (about one decade) are stronger than convection (seven to eleven decades), because they test a parameter-free prediction or measure the flux directly. The 4A rungs carry over unchanged. Two new categories are needed because particle, plasma and transport physics contain many laws that make no universality claim at all, or that were tested and failed:</p>
+<ul>
+<li><strong>R, empirical regression or interpolating fit.</strong> A descriptive multi-parameter power law or crossover function. It can be useful and even predictive, but its exponents are not class numbers, and ranking it on a universality ladder is a category error.</li>
+<li><strong>X, violated or overturned.</strong> A law that fails in the tested regime, or a claim withdrawn after reanalysis. It stays on the chart because the failure is instructive.</li>
+</ul>
+<p>A further distinction runs through rung E. <strong>Tunability predicted by theory is strong evidence</strong> (cold-atom Lévy walks, the dielectric-breakdown family, colloid-shape class switching between known classes), while <strong>exponents that drift for unexplained reasons are non-universal</strong> (gravity waves in tanks, Hooge's α_H, fragmentation classes).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Criteria</th>
+<th>4A members (range)</th>
+<th>4B members added (range)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Precision universality</strong></td>
+<td>Three or more asymptotic decades or exact theory; two or more independent signatures tied by relations, distributions or amplitude ratios; corrections understood; convergence across microscopically different systems</td>
+<td>⁴He λ (~7); pure fluids (~3–4); 2+1D directed percolation in liquid crystals; FeF₂ (unverified)</td>
+<td><strong>1D KPZ</strong> (exact exponents, Tracy–Widom distributions and Airy covariances in liquid crystals, collapse in 1D polaritons, rigorous fixed point); <strong>DGLAP-evolved scaling violations at HERA</strong> (~6 decades in two variables, precision QCD; ranks the log-corrected law, not Bjorken scaling itself)</td>
+</tr>
+<tr>
+<td><strong>B. Class-level confirmation or parameter-free prediction</strong></td>
+<td>Multiple signatures <em>or</em> a parameter-free number matched; class assignment explained microscopically</td>
+<td>Barkhausen noise (2–4); insulating quantum magnets (≤1); good-solvent polymers (~3); DLCA/RLCA (1–2); crack-line class; jamming θ, γ (~1); Rydberg Kibble–Zurek (0.6)</td>
+<td><strong>4/5 law</strong> (≲1, exact); <strong>Kolmogorov constant</strong> across &gt;100 flows; <strong>low-order ζ_p</strong> (reproducible anomalous exponents without theory); <strong>2D inverse cascade</strong> (~1, plus non-intermittency and SLE₆ in DNS); <strong>capillary KZ spectrum</strong> (0.8, forcing-independent); <strong>BEC constant flux</strong> (~1, flux measured); <strong>dendrite selection</strong> ρ²V = const; <strong>quantum-dot blinking</strong> ergodicity breaking (4–5, unverified); <strong>cold-atom Lévy walks</strong> (~1, tuned as predicted); <strong>Scher–Montroll two-slope transients</strong> (several, unverified); <strong>McWhorter and DDH 1/f</strong> (parameter sweeps confirm mechanism); <strong>wall log law form</strong> (1–1.6, with κ contested)</td>
+</tr>
+<tr>
+<td><strong>C. Scaling established, class or mechanism contested</strong></td>
+<td>A power law or collapse over one to three decades; one or two exponents; mechanism disputed</td>
+<td>Heavy-fermion ω/T; YbRh₂Si₂; granular shear; nanopillars; Vycor AE (7); PMMA crack avalanches; fracture ζ below the process zone; yielding</td>
+<td><strong>Nu–Ra</strong> (7–11); <strong>solar-wind inertial index</strong> (2–3); <strong>atmospheric mesoscale −5/3</strong> (~2); <strong>high-order ζ_p saturation</strong>; <strong>sub-ion −2.8</strong> (~1); <strong>fusion-edge avalanches</strong> (~1); <strong>laboratory Laplacian patterns vs DLA</strong> (1–2); <strong>2+1D KPZ experiments</strong>, including the disputed 2026 polariton claim; <strong>SQUID flux noise</strong> (robust spectrum, partial mechanism); <strong>nuclear fragment yields and Zipf</strong> (1–1.5); <strong>QCD critical-point bump</strong>; <strong>Richardson t³</strong> (&lt;1)</td>
+</tr>
+<tr>
+<td><strong>D. Effective or pre-asymptotic</strong></td>
+<td>Reproducible, but known to differ from the asymptotic value because of crossovers, running couplings or corrections</td>
+<td>Reptation 3.4 vs 3; DNA diffusion −0.571; TlCuCl₃ φ; SF₆ reanalysis</td>
+<td><strong>The −5/3 exponent itself</strong> (0.03–0.05 intermittency correction plus bottleneck); <strong>DLA D at finite size and in the lab</strong>; <strong>4/5 law at laboratory R_λ</strong>; <strong>Nu–Ra effective exponents</strong> under Grossmann–Lohse; <strong>small-x F₂ ∝ x^−λ(Q²)</strong>; <strong>hadron n_eff</strong>; <strong>pomeron s^0.08</strong>; <strong>Bjorken scaling</strong> as an approximation; <strong>drag-steepened 2D enstrophy slope</strong></td>
+</tr>
+<tr>
+<td><strong>E. Non-universal or tunable</strong></td>
+<td>Exponent varies with material, drive or preparation (unexplained variation), or switches between known classes (explained variation)</td>
+<td>Percolation conductivity; gel rheology; martensite AE; SIT zν; clogging; fragmentation; Planckian α_P</td>
+<td><strong>Lab gravity-wave slopes</strong> (−3.2 to −4.3 with forcing); <strong>elastic plates</strong>; <strong>non-equilibrium C_ε</strong>; <strong>Hooge α_H</strong>; <strong>flux-noise α vs T</strong>; <strong>general 1/f β 0.5–1.5</strong>; <strong>geological CTRW β</strong>; colloid-deposition class switching (explained)</td>
+</tr>
+<tr>
+<td><strong>R. Empirical regression or fit</strong> (new)</td>
+<td>Multi-parameter log-linear regression or crossover interpolation; no universality claim</td>
+<td>—</td>
+<td><strong>IPB98(y,2) and ITPA20</strong> (exponent uncertainties &gt; 200% for some); <strong>Greenwald limit</strong>; <strong>Tsallis p_T fits</strong>; <strong>negative-binomial multiplicity fits</strong></td>
+</tr>
+<tr>
+<td><strong>X. Violated or overturned</strong> (new)</td>
+<td>Fails in the tested regime or withdrawn on reanalysis</td>
+<td>Round-grain sandpile SOC</td>
+<td><strong>KNO beyond ISR energies</strong>; <strong>NCQ outside RHIC energies</strong>; <strong>BTW SOC as the source of 1/f</strong>; <strong>KPZ as the class of Heisenberg-chain transport</strong>; <strong>T-cell Lévy walks</strong>; <strong>She–Lévêque and log-normal forms at high order</strong> (provisional); <strong>Mandelbrot's infinite drift for DLA</strong> (disfavoured); <strong>Voss–Clarke temperature fluctuations as a general 1/f source</strong> (unverified)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="where-the-biology-claims-of-parts-1a1c-and-category-5-sit">Where the biology claims of Parts 1A–1C and Category 5 sit</h3>
+<p>The table places the biological claims that correspond to 4B systems against their nearest physics benchmark. Biological values are those reported in the earlier reports, with flags carried over.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Biology claim</th>
+<th>Value and window</th>
+<th>What it has</th>
+<th>What it lacks, judged against the physics benchmark</th>
+<th>Nearest physics analogue</th>
+<th>Rung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24-h heart-rate 1/f, DFA α₂ ≈ 1</td>
+<td>α₂ ≈ 1.0 (unverified); ~2 decades (unverified) (<a href="https://pubmed.ncbi.nlm.nih.gov/11538314/">Peng et al. 1995</a>)</td>
+<td>Reproducible description across PhysioNet records</td>
+<td>No β ± σ with white and Lorentzian terms; no second spectrum or non-Gaussianity test found in this series; no parameter sweep compared with a model prediction; sleep and circadian non-stationarity mixes regimes</td>
+<td>Caloyannides's op-amp record (6.3 decades, no mechanism) is the ceiling of a spectrum-only claim; McWhorter/DDH is the target</td>
+<td><strong>C</strong> as description; <strong>below ladder</strong> as mechanism</td>
+</tr>
+<tr>
+<td>Heart-rate α₁</td>
+<td>4–16 beats, 0.6 decade; healthy supine 0.77–0.85 (<a href="https://www.academia.edu/23545803/Physiological_Background_of_the_Loss_of_Fractal_Heart_Rate_Dynamics">Tulppo 2005</a>)</td>
+<td>Autonomic manipulations move it; post-infarction prognosis in one group</td>
+<td>Window inside the DFA short-scale bias zone; a crossover index, not an exponent</td>
+<td>Hooge's α_H: a useful figure of merit, not a mechanism</td>
+<td><strong>Off-ladder (index)</strong></td>
+</tr>
+<tr>
+<td>Heart-rate multifractal width</td>
+<td>32–1,024 beats, 1.5 decades; atropine 0.16 → 0.03 (<a href="https://amaral.northwestern.edu/media/publication_pdfs/Amaral-2001-Phys.Rev.Lett.-86-6026.pdf">Amaral 2001</a>); reversed at 9–120 s (<a href="https://link.springer.com/article/10.1140/epjs/s11734-026-02339-2">Castiglioni 2026</a>)</td>
+<td>Pharmacological intervention</td>
+<td>Phase randomization only; no variance control; scale-dependent sign</td>
+<td>Turbulence ζ_p: multifractal models are indistinguishable at low order and need p ≳ 10 with huge samples</td>
+<td><strong>C–E</strong></td>
+</tr>
+<tr>
+<td>EEG/ECoG aperiodic exponent</td>
+<td>Knee plus tail; χ ≈ 4 at 80–500 Hz (unverified) (<a href="https://doi.org/10.7554/eLife.61277">Gao 2020</a>; <a href="https://link.springer.com/article/10.1007/s12021-022-09581-8">Gerster 2022</a>)</td>
+<td>Parameterization (offset, knee, exponent)</td>
+<td>The knee makes it a Lorentzian plus tail; E/I reading competes with extracellular filtering (<a href="https://doi.org/10.1103/PhysRevLett.97.118102">Bédard 2006</a>)</td>
+<td>Schottky–Bernamont Lorentzian superposition; flux-noise knees and aliasing-induced pivots</td>
+<td><strong>D</strong> (effective slope of a crossover)</td>
+</tr>
+<tr>
+<td>Cognitive and behavioural 1/f</td>
+<td>1/f^α, α ≈ 0.5–1 (unverified)</td>
+<td>Long records</td>
+<td>ARMA(1,1) often fits as well as ARFIMA (<a href="https://doi.org/10.3758/BF03196615">Wagenmakers 2004</a>)</td>
+<td>Pre-DDH device noise: spectra without a mechanism test</td>
+<td><strong>E / below ladder</strong></td>
+</tr>
+<tr>
+<td>Fractal ion-channel gating</td>
+<td>Dwell-time power laws over ≤1–2 decades</td>
+<td>A proposed mechanism</td>
+<td>Discrete Markov models win by likelihood (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1330394/">McManus 1988</a>)</td>
+<td>Quantum-dot blinking, where power-law dwell times survive over 4–5 decades and aging is observed</td>
+<td><strong>X</strong></td>
+</tr>
+<tr>
+<td><em>E. coli</em> cytoplasmic subdiffusion</td>
+<td>α = 0.70 ± 0.07 / 0.77 ± 0.03, ~2 decades (<a href="https://inadilic.fr/wp-content/uploads/data-files/golding-cox-2015-10-05/GC_source.pdf">Golding &amp; Cox 2006</a>)</td>
+<td>Two estimators; robustness across mutants and drugs</td>
+<td>Mechanism only from post hoc p-variation; no perturbation separating CTRW, fBm and obstruction; α numerically equals 2D percolation obstruction by coincidence</td>
+<td>Single-atom diffusion (MSD misleads); cold atoms (exponent tuned by a measured parameter)</td>
+<td><strong>C</strong></td>
+</tr>
+<tr>
+<td>Chromosomal-locus subdiffusion</td>
+<td>α ≈ 0.39 vs medium ≈ 0.7 (unverified) (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.104.238102">Weber 2010</a>†)</td>
+<td>VACF shape, cross-consistency α_locus = α_medium/2, ATP depletion</td>
+<td>Values unverified; ~2 decades</td>
+<td>Rouse polymer theory in a viscoelastic medium; consistency between two measured exponents</td>
+<td><strong>B</strong> (lower edge)</td>
+</tr>
+<tr>
+<td>Membrane channels and insulin granules</td>
+<td>Values not retrieved (<a href="https://www.pnas.org/doi/10.1073/pnas.1016325108">Weigel 2011</a>†; <a href="https://www.pnas.org/doi/10.1073/pnas.1221962110">Tabei 2013</a>†)</td>
+<td>Ergodicity tests plus drugs separating components</td>
+<td>α values and time ranges unverified; the 2025 "spurious non-ergodicity" question applies</td>
+<td>Quantum-dot blinking (ergodicity breaking with the distribution observed)</td>
+<td><strong>B–C</strong></td>
+</tr>
+<tr>
+<td>"Brownian yet non-Gaussian" diffusion</td>
+<td>α = 1, exponential tails (<a href="https://www.pnas.org/doi/10.1073/pnas.0903554106">Wang 2009</a>†)</td>
+<td>Propagator shape</td>
+<td>Model class debated</td>
+<td>Single Cs atom (<a href="https://www.nature.com/articles/nphys3911">Kindermann 2017</a>)</td>
+<td><strong>B</strong> (phenomenon); <strong>C</strong> (mechanism)</td>
+</tr>
+<tr>
+<td>T-cell Lévy walks</td>
+<td>Reanalysis: MSD exponent ≈1.54, tail ≈5.34 (<a href="https://f1000research.com/articles/12-87/v2">Patel 2023</a>)</td>
+<td>—</td>
+<td>Frame gaps and a duplicated ID created the heavy tail</td>
+<td>Rotating-flow Lévy walks, where flight PDFs were measured directly</td>
+<td><strong>X</strong></td>
+</tr>
+<tr>
+<td><em>B. subtilis</em> DLA regime</td>
+<td>D = 1.73 ± 0.02 vs 1.71; ≤1.5 decades (<a href="https://www.sciencedirect.com/science/article/abs/pii/037843719090402E">Matsushita &amp; Fujikawa 1990</a>)</td>
+<td>Morphology diagram under nutrient and agar control; screening and colony repulsion</td>
+<td>No local-slope re-imaging; no harmonic-measure spectrum; D alone cannot separate DLA from a noisy dendrite or fractal seaweed</td>
+<td>Hele-Shaw fingering and electrodeposition morphology diagrams</td>
+<td><strong>C</strong> (best growth result in biology)</td>
+</tr>
+<tr>
+<td>3D bacterial colony roughness</td>
+<td>α ≈ 0.67–0.7 over ~2 decades (<a href="https://www.pnas.org/doi/10.1073/pnas.2208019119">Martínez-Calvo 2022</a>)</td>
+<td>Four species; Mullins–Sekerka model</td>
+<td>No β, no distribution; explicitly not EW or KPZ</td>
+<td>Quenched-disorder fronts (α ≈ 0.63–0.75, unverified) or Laplacian roughening</td>
+<td><strong>C</strong></td>
+</tr>
+<tr>
+<td>Compact bacterial fronts</td>
+<td>α ≈ 0.78 (unverified), ~1 decade</td>
+<td>—</td>
+<td>No β; no distribution; incompatible with 1D KPZ</td>
+<td>Anomalous-scaling traps (<a href="https://doi.org/10.1103/PhysRevLett.84.2199">Ramasco 2000</a>†)</td>
+<td><strong>Below ladder</strong></td>
+</tr>
+<tr>
+<td>Vero and HeLa monolayer fronts</td>
+<td>α ≈ 1/2, β ≈ 1/3 on flat substrates; α ≈ 0.63, β ≈ 0.75 in gel (secondary) (<a href="https://link.aps.org/doi/10.1103/PhysRevE.82.031903">Huergo 2010</a>)</td>
+<td>Two exponents; substrate switches class</td>
+<td>No Tracy–Widom distribution, no covariance; EW and KPZ widths differ by only ~21% per decade of time (derived)</td>
+<td>Paper combustion and colloids (exponent-level KPZ); spin-chain cautionary case</td>
+<td><strong>C</strong></td>
+</tr>
+<tr>
+<td>Sector-boundary wandering</td>
+<td>Transverse displacement ∝ L^2/3 (fit unverified) (<a href="https://www.pnas.org/doi/10.1073/pnas.0710150104">Hallatschek 2007</a>)</td>
+<td>Genetic readout of front roughness</td>
+<td>Indirect; any roughening with a similar z gives the same</td>
+<td>Heisenberg chains: z = 3/2 matched, class failed on higher moments</td>
+<td><strong>C</strong> (indirect)</td>
+</tr>
+<tr>
+<td>Mammal metabolic allometry</td>
+<td>True BMR 0.686 ± 0.014; local exponent 0.57 → 0.87 over ~5–6 decades (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones 2010</a>)</td>
+<td>Large n; phylogenetic methods</td>
+<td>Curvature; collinear covariates (temperature, taxon); inter-compilation noise</td>
+<td>IPB98/ITPA20 confinement regressions</td>
+<td><strong>R</strong>, with <strong>D</strong> character (running local exponent)</td>
+</tr>
+<tr>
+<td>Neuronal avalanches (carried from 4A)</td>
+<td>τ = 1.6 ± 0.2, α = 1.7 ± 0.2, 1/σνz = 1.3 ± 0.05 (<a href="https://link.aps.org/accepted/10.1103/PhysRevLett.108.208102">Friedman 2012</a>)</td>
+<td>Three exponents, relation, shape collapse</td>
+<td>Wide errors; state-dependent exponents; electrode-count cutoff</td>
+<td>Barkhausen noise (4A)</td>
+<td><strong>C</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-53-lesson-applied-to-biologys-equifinal-exponents">The −5/3 lesson applied to biology's equifinal exponents</h3>
+<p>Physics has at least six mechanisms for −5/3, five or more for 1/f (Lorentzian superposition, activated defects, avalanche variants, intermittency, fractal renewal processes), and at least six for an MSD exponent of 0.7. Biology's signature exponents are in the same position. Metabolic exponents near 3/4 have several proposed derivations, 1/f heart-rate and EEG spectra have the physics list plus physiological feedback models, and D ≈ 1.7 in a colony is shared by DLA, noisy dendrites and fractal seaweed. In physics, <strong>no member of any such family was ever identified by its slope.</strong> It was identified by a flux sign, an anisotropy, a temperature relation, a counting-statistics moment or a measured waiting-time distribution. A biology dissertation that names a mechanism for an exponent should name the second observable that distinguishes it from the other members of its family.</p>
+<h2 id="ten-lessons-that-transfer-to-biology">Ten lessons that transfer to biology</h2>
+<p><strong>1. Functional form is settled by rescaling the window with a control parameter, not by goodness of fit.</strong> Wall turbulence resolved log versus power law by locating the log region with Re-dependent bounds, by asking whether a fitted power-law exponent drifts toward zero as Re grows, and by closing instrument error budgets that moved κ by 0.015 (unverified). None of these steps was an R² comparison. Biology's power-law-versus-log-normal and power-law-versus-crossover disputes should adopt the same moves: define the scaling window from a mechanism-derived scale (a nutrient diffusion length, a respiratory period, a loop size), refit as that scale is manipulated, and report how the local exponent drifts. The KNO, pomeron and Bjorken cases show the same thing in particle physics: over one to two decades, a log, a ln²s and a weak power law are indistinguishable, and only multi-decade data plus a theory separate them.</p>
+<p><strong>2. Fits over one to two decades cannot detect corrections of 0.03–0.05.</strong> The canonical −5/3 carries an intermittency correction of about 0.03 (log-normal, μ = 0.25) to 0.05 (DNS ζ₂ ≈ 0.72) (derived), plus a bottleneck that decays only as R_λ^−0.04. Turbulence researchers responded by abandoning the spectral exponent as an intermittency measure. A biological exponent quoted as 0.75 ± 0.02 from one decade cannot be distinguished from 0.72 or 0.78 once systematic curvature is admitted, and Physics 4A showed systematic shifts of five to eight times the quoted error in the best helium data.</p>
+<p><strong>3. Spectra never identify mechanisms without parameter dependence, second spectra or non-Gaussianity.</strong> A century of device 1/f noise settled mechanisms only in MOSFETs (oxide thickness, bias, telegraph signals), metal films (the DDH slope–temperature relation) and partly in superconducting devices (temperature, geometry, surface chemistry, field). SOC's 1/f claim failed its own model. For heart-rate, EEG and behavioural 1/f, the transferable tests are: a sweep of a "temperature-like" variable whose predicted effect on β is written down in advance; the second spectrum and octave-band variance fluctuations, which separate a Gaussian sum of many independent relaxations from few or interacting units; and single-unit recordings as the analogue of single-fluctuator telegraph noise. Allan-variance or DFA slope checks distinguish β ≈ 1 from random-walk β ≈ 2.</p>
+<p><strong>4. Matching an exponent, or even a two-point scaling function, does not establish a universality class.</strong> Heisenberg-chain spin transport matched z = 3/2 and the KPZ structure-factor scaling function, and the third and fourth moments of the full counting statistics still ruled KPZ out. The 2026 two-dimensional polariton claim is disputed on whether its data collapse survives a different normalization. For biological KPZ claims (cell monolayers, tumour fronts, sector boundaries), the committee-grade standard is two exponents satisfying α + z = 2, the one-point distribution (skewness and kurtosis, or a Tracy–Widom fit for the right geometry), ideally the two-point covariance, at least 1.5–2 decades, and rejection of EW, quenched-KPZ, conserved and anomalous-scaling alternatives through structure-factor diagnostics.</p>
+<p><strong>5. Many particle-physics "power laws" are log-corrected approximations.</strong> Bjorken scaling is violated logarithmically; the small-x exponent runs with ln Q²; the p_T power index is an effective exponent that exceeds leading-twist counting; the pomeron power must yield to the Froissart ln²s bound. <strong>Exact scaling in physics is usually a statement about a limit or fixed point, and data sit near it, not at it.</strong> Report the local slope d ln Y/d ln X across the window rather than a single global exponent.</p>
+<p><strong>6. Empirical multi-parameter power-law regressions carry exponent uncertainties that can exceed 200%.</strong> Tokamak confinement laws are allometry with plasma variables. Bayesian reanalysis of ITPA20 found uncertainties above 200% for some exponents, preferred three-to-four-parameter models, and showed that the choice among R^1.97, R^1.71 and R^1.19 changes extrapolations by tens of percent (derived for a doubling of R). Comparative biology already has the corresponding tools: phylogenetic generalized least squares, errors-in-variables regression, dimensionless constraints and parsimony. Their exponents should be reported as regression coefficients with extrapolation risk, not as class numbers.</p>
+<p><strong>7. Measure the generating distribution or the flux, not only the moment.</strong> Every mechanistically secure transport result in physics measured the waiting-time, step-length or velocity distribution directly (quantum dots, rotating flow, cold atoms, Lévy glass), and the firmest cascade results measured a flux (BEC energy flux, S₃ sign). The biological analogues exist: dwell-time distributions at binding sites, run-length distributions with gap-aware tracking, and nutrient-flux measurements at colony tips.</p>
+<p><strong>8. Clean the data before fitting the tail.</strong> The T-cell Lévy walk came from 217 missing frames and a duplicated track ID, as the albatross Lévy flight came from sampling artifacts. Committee-grade tail claims need raw-data quality control, a likelihood comparison of truncated power law against log-normal and exponential, and a correlated-random-walk null.</p>
+<p><strong>9. Rank transforms and collapses are not independent evidence.</strong> Zipf's λ ≈ 1 is the rank form of τ ≈ 2. A data collapse is evidence for a single dominant scale and fails when a second scale appears, as KNO did with multiple parton interactions. Heavy tails also arise from heterogeneity alone: a Gamma mixture of exponentials is a Tsallis distribution, and heterogeneous diffusivity mimics ergodicity breaking.</p>
+<p><strong>10. Finite size can hide real criticality, and heterogeneity can fake it.</strong> The QCD critical point, if it exists, appears as a non-monotonic bump because the correlation length saturates at a few femtometres. Nuclear fragmentation shows power-law yields from about two hundred constituents with four rival mechanisms. Biological systems are finite by construction, so a critical claim must be phrased and tested as a finite-size statement, with the cutoff shown to move with system size.</p>
+<h2 id="physics-synthesis-across-parts-4a-and-4b">Physics synthesis across Parts 4A and 4B</h2>
+<h3 id="what-separates-the-gold-standard-power-laws-from-the-rest">What separates the gold-standard power laws from the rest</h3>
+<p>Across critical phenomena, disordered matter, turbulence, noise, transport, growth, particle, nuclear and plasma physics, the gold-standard laws share five features. Range alone is not among them.</p>
+<ul>
+<li><strong>Overdetermination.</strong> The exponent is tied to other measured quantities: hyperscaling and amplitude ratios (helium), eight scaling relations among twelve exponents (directed percolation), α + z = 2 plus full distributions (1D KPZ), the size–duration relation plus shape collapse (Barkhausen), a universal amplitude across flows (Kolmogorov constant).</li>
+<li><strong>A theory fixed before the measurement and more precise than the data.</strong> Conformal bootstrap and Monte Carlo for 3D Ising and XY classes; Bethe ansatz and random-matrix theory for KPZ; the kinetic equation for KZ spectra; NNLO QCD for DGLAP.</li>
+<li><strong>A second observable that is not a slope.</strong> A flux, a distribution, a higher moment, an anisotropy, a geometric statistic, a dwell-time distribution.</li>
+<li><strong>A control parameter that moves something as predicted.</strong> Demagnetizing factor (Barkhausen), lattice depth (cold atoms), forcing amplitude (capillary vs gravity waves), temperature (DDH), Reynolds number (log-law window), dissipation scale (BEC flux).</li>
+<li><strong>Systematic-error accounting and corrections to scaling.</strong> Wegner corrections in fluids, Pitot corrections in the SuperPipe, bottleneck scaling in spectra, correction-to-scaling analysis in DLA.</li>
+</ul>
+<p>The laws that remain contested fail on one of these, usually the second observable or the control of systematics. Convection has eleven decades and still disagrees at the 0.02 level. Vycor has seven decades and one exponent. The laws that failed (KNO, SOC-as-1/f, T-cell Lévy walks, KPZ in spin chains) were tested precisely <em>because</em> someone measured a second observable.</p>
+<h3 id="a-short-ranked-list">A short ranked list</h3>
+<ol>
+<li><strong>One-dimensional KPZ.</strong> Exact exponents, exact one-point and two-point distributions, a rigorously constructed fixed point, and distribution-level experiments on two independent platforms.</li>
+<li><strong>Thermal critical points in the 3D Ising and XY classes (4A).</strong> Three to seven decades, hyperscaling, amplitude ratios and theory to four or more decimals, with the helium 8σ tension as the honest reminder that even the best experiment carries unresolved systematics.</li>
+<li><strong>DGLAP-evolved structure functions at HERA.</strong> Six decades in two variables with precision QCD. It is the gold standard for a <strong>log-corrected</strong> law, which is the correct model for many biological "power laws."</li>
+<li><strong>Directed percolation in liquid-crystal turbulence (4A).</strong> Twelve exponents and eight relations.</li>
+<li><strong>Barkhausen noise (4A).</strong> The only crackling system meeting every criterion.</li>
+<li><strong>Three-dimensional turbulence's exact and universal core.</strong> The 4/5 law, the Kolmogorov constant across more than 100 flows, and reproducible low-order anomalous exponents that still lack a derivation.</li>
+<li><strong>Polymer self-avoiding-walk exponents (4A).</strong> Simulation to about 10⁻⁵, experiment to ±0.01–0.03.</li>
+<li><strong>Parameter-free narrow-window confirmations.</strong> Jamming θ (4A), the capillary KZ spectrum, the quantum-gas constant energy flux and Rydberg Kibble–Zurek μ (4A), each within one decade.</li>
+<li><strong>Mechanism-identified transport and noise.</strong> Quantum-dot ergodicity breaking, cold-atom Lévy walks, McWhorter and DDH 1/f.</li>
+<li><strong>Precise numerics without theory.</strong> DLA's D ≈ 1.71 and 2+1D KPZ exponents: numbers known to three decimals, underived.</li>
+</ol>
+<p>Below this list sit the contested laws (convection, MHD inertial range, the atmospheric mesoscale, fusion-edge avalanches, nuclear fragmentation, the QCD critical point, strange metals), the effective exponents (−5/3 as an exponent, reptation 3.4, pomeron s^0.08), the non-universal families (percolation conductivity, gel rheology, Hooge α_H, gravity-wave tanks), the empirical regressions (IPB98, Greenwald, Tsallis) and the violated claims (KNO, SOC-as-1/f, round-grain sandpiles, T-cell Lévy walks).</p>
+<h3 id="what-a-biologist-should-borrow">What a biologist should borrow</h3>
+<p>The transferable practice is compact. <strong>Derive the number before fitting it</strong>, as jamming, KZ and polymer theory did. <strong>Measure a second observable that is not a slope</strong>: a flux, a distribution, a higher moment, a dwell-time histogram or a geometric statistic. <strong>Find a control parameter and predict its effect</strong>: the demagnetizing factor of biology might be nutrient concentration, drug dose, temperature in ectotherms, or tissue size. <strong>Report the local slope and the window in decades</strong>, fit the crossover model explicitly, and treat corrections of 0.03–0.05 as undetectable below two decades. <strong>Separate regression coefficients from class exponents</strong>, and treat allometric and physiological regressions with the Bayesian, parsimonious and dimensionally constrained tools that fusion adopted. <strong>Clean the data before fitting tails</strong>, and compare against the simplest null (correlated random walk, ARMA, Markov states, log-normal). And <strong>use "consistent with" until a discriminating test has been passed</strong>, which is the phrasing physics itself uses for convection, the solar wind, fusion-edge SOC and the QCD critical point.</p>
+<h2 id="developments-of-20242026-with-caveats">Developments of 2024–2026, with caveats</h2>
+<p><strong>Two-dimensional KPZ in polariton lattices: reported, then disputed.</strong> Widmann et al. report 2D KPZ scaling in square and triangular polariton lattices (<a href="https://www.science.org/doi/10.1126/science.aeb4154"><em>Science</em> 392:221, 2026</a>). A July 2026 Comment attributes the data collapse to normalization and finds exponential and Gaussian decays with effective β = 0.5 and χ = 1 (<a href="https://arxiv.org/html/2607.24152">arXiv:2607.24152</a>).</p>
+<ul>
+<li><strong>Caveats:</strong> the Comment is a preprint and has not been refereed; no reply was found; the original main-text uncertainties were not retrieved. Related theory and a 2026 preprint on optically confined condensates exist but were not read (<a href="https://link.aps.org/doi/10.1103/PhysRevResearch.4.043207">PRR 2022</a>†; <a href="https://www.nature.com/articles/s42005-025-02233-8">Commun. Phys. 2025</a>†; <a href="https://arxiv.org/html/2604.15095v1">arXiv:2604.15095</a>†).</li>
+</ul>
+<p><strong>Spin-chain KPZ: rejected at the level of full counting statistics (2024).</strong> The 46-qubit measurement is the clearest recent example of a class failing on higher moments after matching exponents (<a href="https://arxiv.org/abs/2306.09333">Rosenberg et al. 2024</a>).</p>
+<ul>
+<li><strong>Caveat:</strong> chains and times are short; the result rejects KPZ as the class, not superdiffusion.</li>
+</ul>
+<p><strong>QCD critical point: 2–5σ deviations, no exponent (2025–2026).</strong> STAR BES-II (<em>PRL</em> 135:142301, 2025) and the 2026 status report describe deviations of C₄/C₂ from non-critical baselines near 20 GeV (<a href="https://arxiv.org/html/2602.08356v1">Luo, Xu et al. 2026</a>).</p>
+<ul>
+<li><strong>Caveats:</strong> significance depends on the baseline; baryon transport, finite size and acceptance remain alternative explanations; fixed-target results at 3.0–3.9 GeV were preliminary at Quark Matter 2025; a 2026 hydrodynamic-modelling preprint was seen only as a listing (<a href="https://pith.science/paper/2607.26912">pith 2607.26912</a>†).</li>
+</ul>
+<p><strong>Tokamak confinement: parsimony and &gt;200% uncertainties (April 2026).</strong> The extrapolation-oriented reanalysis of ITPA20 favours three-to-four-parameter models (<a href="https://arxiv.org/html/2604.22728">Butt et al. 2026</a>).</p>
+<ul>
+<li><strong>Caveat:</strong> a preprint; ITPA20 exponents themselves were not re-verified here.</li>
+</ul>
+<p><strong>Anomalous diffusion: AnDi-2 results (2025) and a spurious-ergodicity paper.</strong> The challenge showed α is the hardest parameter on short segments and that tracking is the bottleneck (<a href="https://www.nature.com/articles/s41467-025-61949-x">Muñoz-Gil et al. 2025</a>). A <em>PRX</em> paper on "genuine and spurious (non-)ergodicity" was located but not read (<a href="https://journals.aps.org/prx/abstract/10.1103/m3jj-6sqz">PRX</a>†).</p>
+<ul>
+<li><strong>Caveat:</strong> no AnDi-3 or ground-truth cellular benchmark was found for 2026.</li>
+</ul>
+<p><strong>Flux noise: pivot still unexplained.</strong> Weak-field experiments (2023) and spin Monte Carlo (2024) favour interacting-spin clusters, but no model reproduces the pivot (<a href="https://arxiv.org/abs/2301.07804">Rower et al. 2023</a>; <a href="https://arxiv.org/html/2403.09078">arXiv:2403.09078</a>). A 2025 <em>Nature Communications</em> paper on a qubit's spin environment in high fields, and two September 2026 preprints seen only through an aggregator, were not evaluated (<a href="https://www.nature.com/articles/s41467-025-65528-y">Nat. Commun. 2025</a>†).</p>
+<p><strong>Convection: subregimes and roughness (2024–2025).</strong> Subregime theory for the ultimate regime, Ra^1/2 with multiscale roughness, penetrative convection "touching" classical scaling, and early ultimate onset under supergravity were published (titles only; see the convection section). None resolves the 0.31 / 0.33 / 0.38 disagreement.</p>
+<p><strong>Turbulence repeatability (2026).</strong> A May 2026 preprint titled "On the repeatability of turbulence" appeared in searches for Göttingen tunnel work; its content was not read (<a href="https://arxiv.org/html/2605.07791">arXiv:2605.07791</a>†).</p>
+<p><strong>Conformal invariance in living matter (2025).</strong> A <em>Nature Physics</em> paper reports "universal conformal invariance in living biological matter" (title only) (<a href="https://www.nature.com/articles/s41567-025-02791-2">Nat. Phys. 2025</a>†). It is the most direct recent bridge between 2D-turbulence SLE results and biology and should be read before being cited.</p>
+<p><strong>Stable fields.</strong> No 2024–2026 result overturning the 4/5 law, the Kolmogorov-constant universality, the 1D KPZ picture, DLA's D ≈ 1.71, the capillary KZ match, the Golding–Cox exponent or the Patel reanalysis was found. A 2026 DLA preprint only restates the standard value.</p>
+<h2 id="corrections-the-researchers-found-and-conflicts-between-the-notes">Corrections the researchers found, and conflicts between the notes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>What was circulating</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Navon et al. 2019 venue</td>
+<td>Brief: <em>Nature</em></td>
+<td><strong>Science 366:382–385</strong> (<a href="https://www.science.org/doi/10.1126/science.aau6103">Science</a>); the 2016 cascade paper is in <em>Nature</em> 539:72</td>
+</tr>
+<tr>
+<td>Elliott et al. citation</td>
+<td>Brief: <em>PRL</em> 2002, "Determination of the coexistence curve, critical temperature, density, and pressure of bulk nuclear matter…"</td>
+<td>That title is <strong>Phys. Rev. C 87:054622 (2013)</strong> (<a href="https://link.aps.org/doi/10.1103/PhysRevC.87.054622">APS</a>). The 2002 paper is Elliott et al., <em>PRL</em> 88:042701, "Liquid to vapor phase transition in excited nuclei," with finite-system T_c ≈ 6.7 MeV (unverified). The brief conflated two papers</td>
+</tr>
+<tr>
+<td>Kolmogorov constant</td>
+<td>1D C₁ = 0.53 quoted beside 3D C_K ≈ 1.6; an automated summary gave "0.38"</td>
+<td>C_K = (55/18)C₁ ≈ 1.62 (derived). "0.38" is inconsistent with the isotropy relation and should be discarded. Pope's 1.5 corresponds to C₁ ≈ 0.49</td>
+</tr>
+<tr>
+<td>Harris et al. 2012 T-cell Lévy walks</td>
+<td>Cited as established</td>
+<td><strong>Contested and likely overturned</strong> by <a href="https://f1000research.com/articles/12-87/v2">Patel et al. 2023</a>: data errors; correlated random walks</td>
+</tr>
+<tr>
+<td>Intermittency correction to −5/3</td>
+<td>3D note: "≈ −5/3 − 0.03" (μ = 0.25)</td>
+<td>The same note's DNS ζ₂ ≈ 0.72 implies about −1.72, a 0.05 correction (derived). She–Lévêque gives ζ₂ = 0.696. Quote a range of 0.03–0.05</td>
+</tr>
+<tr>
+<td>Falcon et al. year</td>
+<td>Fetch tool labelled the paper 2014</td>
+<td><strong>2007</strong> (<em>PRL</em> 98:094503), per DOI</td>
+</tr>
+<tr>
+<td>Alexakis quasi-2D review</td>
+<td>arXiv:2411.08633 (Nov 2024) vs a fetched journal record <em>Rev. Mod. Plasma Phys.</em> 7:31 with a 2023 DOI</td>
+<td>Venue and year do not fit together; check before citing</td>
+</tr>
+<tr>
+<td>Somfai et al. 2003 cluster sizes</td>
+<td>Tool summary: "N up to 10⁴ with extrapolation to 10¹⁰"</td>
+<td>Unreliable; the researchers believe simulations used ~10⁶–10⁸ particles. Check the paper</td>
+</tr>
+<tr>
+<td>Wellstood 1987 and Koch 2007 titles</td>
+<td>Fetched reference lists gave wrong titles</td>
+<td>Rendering errors. Wellstood: "Low-frequency noise in dc superconducting quantum interference devices below 1 K" (unverified); Koch: "Model for 1/f flux noise in SQUIDs and qubits" (unverified)</td>
+</tr>
+<tr>
+<td>Wellstood flux-noise magnitude</td>
+<td>Thesis extraction: "A² ≈ 7 ± 3 µΦ₀/Hz^1/2"</td>
+<td>Dimensionally inconsistent as extracted; check the original</td>
+</tr>
+<tr>
+<td>Kumar et al. frequency coverage</td>
+<td>"13 orders of magnitude"</td>
+<td>Meaning garbled in extraction; do not quote</td>
+</tr>
+<tr>
+<td>Confinement-regression methodology paper</td>
+<td>Note: "Paz-Soldan et al. (2024)" at arXiv:2509.04279</td>
+<td>An arXiv number beginning 2509 corresponds to September 2025; the year and author attribution need checking</td>
+</tr>
+<tr>
+<td>Tsallis parameters</td>
+<td>Wong &amp; Wilk: n ≈ 4.5–6.0 (q ≈ 1.17–1.22, derived); "single q ≈ 1.1 over 14 decades" (unverified)</td>
+<td>q = 1.1 implies n = 10 (derived). Different fit conventions are likely; do not quote both as the same fit</td>
+</tr>
+<tr>
+<td>Early multifragmentation exponent</td>
+<td>τ ≈ 2.6 read as critical</td>
+<td>Outside Fisher's allowed 2 &lt; τ &lt; 2.5 (range unverified)</td>
+</tr>
+<tr>
+<td>Zipf in fragmentation</td>
+<td>Presented as an extra criticality signature</td>
+<td>λ = 1/(τ − 1), so λ ≈ 1 ≡ τ ≈ 2 (derived); not independent</td>
+</tr>
+<tr>
+<td>Fusion-edge SOC vs 1/f SOC</td>
+<td>Plasma note: the f^−1 range "resembles SOC sandpile spectra"; noise note: BTW sandpiles give 1/f², not 1/f</td>
+<td>The notes do not reconcile these. The plasma claim rests on sandpile variants not documented here; neither note supplies a discriminating test. Treat edge SOC as "consistent with"</td>
+</tr>
+<tr>
+<td>Richardson t³</td>
+<td>Transport note uses it as an established Lévy-walk example; turbulence note: laboratory data show t² and not a clean t³</td>
+<td>Dimensionally robust, weakly verified experimentally; cite both facts</td>
+</tr>
+<tr>
+<td>Nastrom–Gage flight count</td>
+<td>Brief: "~6,000"</td>
+<td>Researchers recall ~6,900 segments (unverified)</td>
+</tr>
+<tr>
+<td>Caloyannides exponent</td>
+<td>"1/f" in summaries</td>
+<td>Milotti reports 1/f^1.23</td>
+</tr>
+<tr>
+<td>Grant et al. 1962 range</td>
+<td>"2–3 decades"</td>
+<td>Unverified; widely quoted</td>
+</tr>
+<tr>
+<td>A 32,768³ DNS</td>
+<td>Brief claim</td>
+<td>Not verified; the documented record is 18,432³ (unverified)</td>
+</tr>
+<tr>
+<td>TOTEM vs ATLAS-ALFA</td>
+<td>Plasma/particle note: "~2σ" tension</td>
+<td>On the quoted (unverified) numbers the difference is about 1.7σ (derived)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-gaps">Open gaps</h2>
+<p>The largest verification gaps are in numbers that carry arguments in this report. The high-order ζ_p tables of Iyer et al. 2020 and Buaria and Sreenivasan 2023, the He et al. 2012 post-transition exponent and Ra*, the Marusic et al. 2013 log-region bounds and constants, and the Göttingen tunnel's intermittency results at R_λ ≈ 5,000–6,000 were all blocked. In 2D and wave turbulence, the measured slopes and ranges of Paret and Tabeling, Rutgers, and Kellay and Goldburg, the SLE κ with its uncertainty, the BEC exponent 3.5, the elastic-plate power scaling and the Podesta et al. solar-wind indices were not read. In growth, the digits of Menshutin 2012, Tolman and Meakin 1989, Pagnani and Parisi 2015, Kelling and Ódor, Halpin-Healy 2012, Yunker et al. 2013 and Praud and Swinney 2005 need checking, and no verified lightning fractal dimension exists in the notes. In noise, the DDH formula and its original tests, Connors et al.'s exponents and Bylander and Quintana's qubit spectroscopy were not read. In transport, α values and time ranges for Weigel, Jeon, Tabei and Weber, and the exponents of Solomon et al., Kuno et al. and Brokmann et al., are unverified. In particle, nuclear and plasma physics, the ITPA20 exponents, TOTEM and ATLAS cross sections, EOS exponents, Elliott's T_c values and STAR's significance by baseline need primary reading.</p>
+<p>Beyond verification, several substantive questions are open as of September 2026:</p>
+<ul>
+<li>a first-principles derivation of ζ_p for Navier–Stokes, and whether high-order saturation survives at higher Reynolds number;</li>
+<li>the universality of the von Kármán constant;</li>
+<li>the ultimate regime of convection and its aspect-ratio dependence;</li>
+<li>the MHD inertial exponent, and whether −3/2 and −5/3 reflect different turbulence ages or different physics;</li>
+<li>the mechanism of the atmospheric mesoscale spectrum;</li>
+<li>experimental SLE statistics in 2D turbulence;</li>
+<li>a theory of DLA's dimension, and whether any simulation beyond ~10⁹ particles reopens self-similarity;</li>
+<li>the finite upper critical dimension of KPZ and the fate of the 2026 polariton claim;</li>
+<li>the microscopic origin of flux noise and its pivot;</li>
+<li>ground-truth cellular benchmarks for anomalous-diffusion mechanism classification;</li>
+<li>whether the QCD critical point exists and where;</li>
+<li>a physics-constrained, extrapolation-tested confinement scaling.</li>
+</ul>
+<p>For a fractals-in-biology dissertation, four gaps are opportunities rather than obstacles. No second-spectrum or octave-variance analysis of heart-rate or EEG 1/f was found in this series of reports. No biological KPZ claim reports a Tracy–Widom-type distribution or a measured two-point covariance. No bacterial colony study reports a harmonic-measure multifractal spectrum. And no allometric analysis was found that applies the Bayesian extrapolation and parsimony criteria now used for tokamak scalings.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Part 4B changes the question from "how long is the straight line?" to "what else was measured?" The laws that physics trusts most in these fields are not the ones with the widest windows. They are the ones where a flux, a distribution, a higher moment or a tuned parameter was measured and matched to a number fixed beforehand. The capillary spectrum's forcing independence over less than a decade outranks convection's eleven decades, and the spin chain's third moment outweighed a matching exponent and scaling function. The same ordering explains the failures: KNO, SOC-as-1/f and T-cell Lévy walks were overturned by exactly the second observable that their proponents had not measured. Physics also turns out to be more comfortable than biology with laws that are not power laws: log-corrected scaling, running exponents, crossover functions and empirical regressions are all respectable categories, provided they are labelled as such.</p>
+<p>For biology, the practical consequence is a change in what counts as progress. Refining a fractal dimension or a DFA exponent to another decimal adds little. Progress is adding the missing second observable: a second spectrum for heart-rate 1/f, a dwell-time distribution for subdiffusion, a height distribution for a KPZ front, a nutrient-flux map for a DLA colony, a Bayesian extrapolation test for an allometric law. Each of those is achievable with existing data or instruments, and each would move a biological claim up the ladder by the route physics itself used.</p>
+<h2 id="verify-before-citing">Verify before citing</h2>
+<p>Every entry below was recalled by the researchers, read only through a secondary record, or rests on a fetched summary known to be unreliable. Check against the primary source before quoting.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Claim or number</th>
+<th>Source to check</th>
+<th>Section</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grant et al. 1962: 2–3 decades of −5/3, R_λ of a few thousand</td>
+<td><a href="https://doi.org/10.1017/S002211206200018X">J. Fluid Mech. 12:241</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Antonia &amp; Burattini 2006: compensated S₃ peak &lt; 0.8</td>
+<td><a href="https://doi.org/10.1017/S0022112005008438">JFM 550:175</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>C_K ≈ 1.6 (Yeung &amp; Zhou 1997); 1.58 (Donzis &amp; Sreenivasan 2010)</td>
+<td><a href="https://link.aps.org/doi/10.1103/PhysRevE.56.1746">PRE 56:1746</a>; <a href="https://doi.org/10.1017/S0022112010001400">JFM 657:171</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>μ = 0.25 ± 0.05</td>
+<td><a href="https://doi.org/10.1063/1.858877">Sreenivasan &amp; Kailasnath 1993</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Anselmet 1984 R_λ 500–850, p ≤ 18</td>
+<td><a href="https://doi.org/10.1017/S0022112084000513">JFM 140:63</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>18,432³ DNS at R_λ ≈ 1,300; any 32,768³ claim</td>
+<td><a href="https://doi.org/10.1103/PhysRevFluids.5.110517">Yeung &amp; Ravikumar 2020</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Scalar saturation value; C_OC ≈ 0.4</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.121.264501">Iyer et al. 2018</a>; <a href="https://doi.org/10.1063/1.868826">Sreenivasan 1996</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>SuperPipe κ 0.436 → 0.421; power law below y⁺ ≈ 500</td>
+<td><a href="https://doi.org/10.1017/S0022112098002419">Zagarola &amp; Smits 1998</a>; <a href="https://doi.org/10.1017/S0022112003007304">McKeon 2004</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Log region 3Re_τ^1/2 to 0.15Re_τ; A₁ ≈ 1.26; κ ≈ 0.39</td>
+<td><a href="https://fluids.princeton.edu/pubs/Marusic_et_al_2013.pdf">Marusic et al. 2013</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>κ = 0.40 ± 0.02; flow-dependent κ 0.37/0.38/0.41</td>
+<td><a href="https://fluids.princeton.edu/pubs/Bailey_et_al_2014.pdf">Bailey 2014</a>; <a href="https://doi.org/10.1063/1.3006423">Nagib &amp; Chauhan 2008</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Bourgoin 2006 R_λ ≈ 815; Richardson g 0.1–1, DNS ≈ 0.5–0.6</td>
+<td><a href="https://doi.org/10.1126/science.1121726">Science 311:835</a>; <a href="https://doi.org/10.1146/annurev.fluid.40.111406.102224">Salazar &amp; Collins 2009</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Niemela 2000: Nu = 0.124 Ra^0.309 over 10⁶–10¹⁷</td>
+<td><a href="https://doi.org/10.1038/35009036">Nature 404:837</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>He et al. 2012: exponent ≈0.38 above Ra* ≈ 10¹³–5×10¹⁴</td>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.108.024502">PRL 108:024502</a></td>
+<td>3D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>2D slopes and ranges (Paret &amp; Tabeling; Rutgers)</td>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.79.4162">PRL 79:4162</a>; <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.81.2244">PRL 81:2244</a></td>
+<td>2D</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>SLE κ = 6, D = 7/4 in 2D turbulence</td>
+<td><a href="https://www.nature.com/articles/nphys217">Bernard et al. 2006</a></td>
+<td>2D</td>
+<td>unverified values</td>
+</tr>
+<tr>
+<td>2D inverse-cascade S₃ = +(3/2)εr</td>
+<td>Bernard 1999; Lindborg 1999 (no link)</td>
+<td>2D</td>
+<td>unverified, no link</td>
+</tr>
+<tr>
+<td>Nastrom–Gage flight count, fit ranges, transition wavelength</td>
+<td><a href="https://journals.ametsoc.org/view/journals/atsc/42/9/1520-0469_1985_042_0950_acoaws_2_0_co_2.xml">J. Atmos. Sci. 42:950</a></td>
+<td>Geo</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Lindborg 1999/2006 downscale flux and stratified −5/3</td>
+<td>JFM 388:259; JFM 550:207 (no link)</td>
+<td>Geo</td>
+<td>unverified, no link</td>
+</tr>
+<tr>
+<td>BEC n(k) ∝ k^−3.5</td>
+<td><a href="https://arxiv.org/abs/1609.01271">Navon et al. 2016</a></td>
+<td>Wave</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Elastic-plate power scaling P^0.6–0.7</td>
+<td><a href="https://arxiv.org/abs/0805.2886">Mordant 2008</a>; Boudaoud et al. 2008</td>
+<td>Wave</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Capillary DNS ω^−17/6 and P^1/2 scaling (Deike et al. 2014)</td>
+<td><em>PRL</em> 112:234501 (no link)</td>
+<td>Wave</td>
+<td>unverified, no link</td>
+</tr>
+<tr>
+<td>He-II k^−5/3; Kelvin-wave −5/3 vs −7/5</td>
+<td><a href="https://www.pnas.org/doi/10.1073/pnas.1400033111">Barenghi et al. 2014</a></td>
+<td>Wave</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Solar wind at 1 au: B ≈ −5/3, v ≈ −3/2</td>
+<td><a href="https://iopscience.iop.org/article/10.1086/519211">Podesta et al. 2007</a></td>
+<td>MHD</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Electron-range slope ≈ −4</td>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.102.231102">Sahraoui et al. 2009</a></td>
+<td>MHD</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Edge blobs as filtered Poisson process with Lorentzian spectra</td>
+<td>Garcia et al. 2012–2018 (no link)</td>
+<td>Plasma</td>
+<td>unverified, no link</td>
+</tr>
+<tr>
+<td>DLA D = 1.715 ± 0.004, 2.495 ± 0.005</td>
+<td><a href="https://doi.org/10.1103/PhysRevA.40.428">Tolman &amp; Meakin 1989</a></td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>DLA D = 1.713 ± 0.003 (conformal maps)</td>
+<td><a href="https://doi.org/10.1103/PhysRevE.59.1368">Davidovitch et al. 1999</a></td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Menshutin 2012 D and cluster size (~10⁹)</td>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.108.015501">PRL 108:015501</a></td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Laplacian experiments: 1.62 ± 0.04; 1.70 ± 0.05; 1.66 ± 0.03; 2.43 ± 0.03</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.55.2688">Måløy 1985</a>; <a href="https://doi.org/10.1038/314141a0">Nittmann 1985</a>; <a href="https://doi.org/10.1103/PhysRevLett.53.286">Matsushita 1984</a>; <a href="https://doi.org/10.1038/309225a0">Brady &amp; Ball 1984</a></td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Praud &amp; Swinney 2005: D = 1.70 ± 0.02</td>
+<td><em>PRE</em> 72:011406 (no link)</td>
+<td>Growth</td>
+<td>unverified, high priority</td>
+</tr>
+<tr>
+<td>Dendrite σ* ≈ 0.0195; microgravity V(Δ) discrepancy</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.73.573">Glicksman et al. 1994</a></td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Paper combustion β ≈ 0.32 ± 0.04; short-scale α 0.6–0.7</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.79.1515">Maunuksela 1997</a>; <a href="https://doi.org/10.1103/PhysRevE.64.036101">Myllys 2001</a></td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Colloid deposition β ≈ 0.5, 0.37 ± 0.04, 0.68</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.110.035501">Yunker et al. 2013</a></td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>2+1D KPZ α 0.3869(4), β 0.2415(15), z 1.6131; α ≈ 0.393</td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/26274100">Pagnani &amp; Parisi 2015</a>; <a href="https://doi.org/10.1103/PhysRevE.84.061150">Kelling &amp; Ódor 2011</a>; <a href="https://arxiv.org/html/cond-mat/0005105v2">Marinari 2000</a></td>
+<td>Growth</td>
+<td>unverified digits</td>
+</tr>
+<tr>
+<td>2D KPZ skewness 0.42–0.43; CdTe films match 2D KPZ</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.109.170602">Halpin-Healy 2012</a>; <a href="https://doi.org/10.1103/PhysRevB.89.045309">Almeida 2014</a></td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Fontaine 2022 and Widmann 2026 exponent uncertainties</td>
+<td><a href="https://www.nature.com/articles/s41586-022-05001-8">Nature 608:687</a>; <a href="https://www.science.org/doi/10.1126/science.aeb4154">Science 392:221</a></td>
+<td>Growth</td>
+<td>not retrieved</td>
+</tr>
+<tr>
+<td>Scheie 2021 and Wei 2022 z ≈ 3/2 details</td>
+<td><a href="https://doi.org/10.1038/s41567-021-01191-6">Nat. Phys. 17:726</a>; <a href="https://doi.org/10.1126/science.abk2397">Science 376:716</a></td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Quenched-front α 0.63–0.75</td>
+<td><a href="https://doi.org/10.1080/00018739700101498">Krug 1997</a> and imbibition papers</td>
+<td>Growth</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>DDH slope–temperature formula and original metals</td>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.43.646">PRL 43:646</a></td>
+<td>Noise</td>
+<td>unverified formula</td>
+</tr>
+<tr>
+<td>Pellegrini et al. 1983 thick-film details</td>
+<td><em>PRB</em> 27:1233 (via <a href="https://arxiv.org/pdf/physics/0204033">Milotti</a>)</td>
+<td>Noise</td>
+<td>quote verified; details unverified</td>
+</tr>
+<tr>
+<td>Wellstood 1987 flux-noise magnitude and title</td>
+<td><em>APL</em> 50:772 (no link)</td>
+<td>Noise</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Connors 2019 β per dot; Bylander 2011; Quintana 2017</td>
+<td><a href="https://arxiv.org/abs/1907.07549">arXiv:1907.07549</a></td>
+<td>Noise</td>
+<td>not retrieved</td>
+</tr>
+<tr>
+<td>Scher–Montroll material exponents (a-As₂Se₃ ≈ 0.45; TNF:PVK ≈ 0.8)</td>
+<td>Pfister &amp; Scher 1978 (no link)</td>
+<td>Transport</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Solomon 1993 exponents (flight 2.3 ± 0.2; sticking 1.6 ± 0.3; variance 1.65 ± 0.15)</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.71.3975">PRL 71:3975</a></td>
+<td>Transport</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>QD blinking m ≈ 1.5; μ_on ≈ 0.6, μ_off ≈ 0.5</td>
+<td><a href="https://doi.org/10.1063/1.480896">Kuno 2000</a>; <a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.90.120601">Brokmann 2003</a></td>
+<td>Transport</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Percolation d_w ≈ 2.87 (2D), ≈3.8 (3D)</td>
+<td><a href="https://doi.org/10.1080/00018738700101072">Havlin &amp; ben-Avraham 1987</a></td>
+<td>Transport</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Weber 2010 α ≈ 0.39, time range 1–100 s</td>
+<td><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.104.238102">PRL 104:238102</a></td>
+<td>Transport</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Weigel, Jeon, Tabei α values and ranges</td>
+<td>Links in the transport section</td>
+<td>Transport</td>
+<td>not retrieved</td>
+</tr>
+<tr>
+<td>Caspi 2000 t^3/2 superdiffusion</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.85.5655">PRL 85:5655</a></td>
+<td>Transport</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>AnDi-1 best α MAE ≈ 0.14, F1 ≈ 0.88</td>
+<td><a href="https://www.nature.com/articles/s41467-021-26320-w">Nat. Commun. 12:6253</a></td>
+<td>Transport</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>HERA range 0.045–50,000 GeV², x 6×10⁻⁷–0.65; small-x λ values</td>
+<td><a href="https://arxiv.org/abs/1506.06042">H1 &amp; ZEUS 2015</a></td>
+<td>Particle</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Hadron n_eff ≈ 6–7 vs NLO ≈ 5</td>
+<td><a href="https://arxiv.org/abs/1006.4045">Arleo et al. 2010</a></td>
+<td>Particle</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Tsallis "14 decades" with q ≈ 1.1</td>
+<td>Cirto, Tsallis, Wong &amp; Wilk, arXiv:1409.3278 (no link fetched)</td>
+<td>Particle</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>UA5 KNO violation and NBD k(√s)</td>
+<td>UA5 <em>PLB</em> 138:304; <em>Phys. Rep.</em> 154:247 (no link)</td>
+<td>Particle</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>TOTEM σ_tot 110.6 ± 3.4 mb; ATLAS-ALFA 104.7 ± 1.1 mb; odderon 5.2σ</td>
+<td><a href="https://link.springer.com/article/10.1140/epjc/s10052-019-6567-0">TOTEM 2019</a></td>
+<td>Particle</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Finn 1982 τ ≈ 2.6; EOS τ = 2.14 ± 0.06, β = 0.29 ± 0.02, γ = 1.4 ± 0.1</td>
+<td><a href="https://doi.org/10.1103/PhysRevLett.49.1321">Finn 1982</a>; Gilkes 1994 (no link)</td>
+<td>Nuclear</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Fisher droplet range 2 &lt; τ &lt; 2.5; 3D Ising τ ≈ 2.21</td>
+<td>Fisher 1967 (no link)</td>
+<td>Nuclear</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Elliott 2013 T_c 17.9 ± 0.4 MeV, ρ_c, p_c; Elliott 2002 T_c ≈ 6.7 MeV</td>
+<td><a href="https://link.aps.org/doi/10.1103/PhysRevC.87.054622">PRC 87:054622</a></td>
+<td>Nuclear</td>
+<td>unverified values</td>
+</tr>
+<tr>
+<td>Lattice T_pc 156.5 ± 1.5 and 158.0 ± 0.6 MeV; T_c⁰ ≈ 132 MeV</td>
+<td><a href="https://www.sciencedirect.com/science/article/pii/S0370269319303223">HotQCD 2019</a>; <a href="https://link.aps.org/doi/10.1103/PhysRevLett.123.062002">Ding 2019</a></td>
+<td>Nuclear</td>
+<td>unverified values</td>
+</tr>
+<tr>
+<td>STAR BES-I 3.1σ; BES-II significance by baseline</td>
+<td>Status report (<a href="https://arxiv.org/html/2602.08356v1">arXiv:2602.08356</a>)</td>
+<td>Nuclear</td>
+<td>partly unverified</td>
+</tr>
+<tr>
+<td>NCQ ±20% at LHC; failure at 3 GeV; η/s ≈ 1–1.5 × 1/(4π); ALICE multiplicity s^0.155 vs s^0.103</td>
+<td>Links in the QGP section (mostly no link)</td>
+<td>Nuclear</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>ITPA20 exponents (R^1.71; ITER-like R^1.19)</td>
+<td><a href="https://iopscience.iop.org/article/10.1088/1741-4326/abdb91">Verdoolaege 2021</a></td>
+<td>Plasma</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>IPB98(y,2) coefficient and exponents</td>
+<td><a href="https://doi.org/10.1088/0029-5515/39/12/302">ITER Physics Basis 1999</a></td>
+<td>Plasma</td>
+<td>standard; spot-check</td>
+</tr>
+<tr>
+<td>β-degradation absence in dedicated scans</td>
+<td>Petty 2008 (no link)</td>
+<td>Plasma</td>
+<td>unverified</td>
+</tr>
+<tr>
+<td>Biology rows carried from Parts 1A–1C (HRV α₂, Peng 1995 means, EEG χ ≈ 4, bacterial front α ≈ 0.78, Huergo exponents)</td>
+<td>See the earlier reports' verification tables</td>
+<td>Ladder</td>
+<td>unverified in earlier reports</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

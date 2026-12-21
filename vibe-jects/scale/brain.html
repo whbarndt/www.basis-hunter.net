@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brain · Scale</title>
+<meta name="description" content="Scaling in the brain: fractal neurons, wiring and folding laws, connectomes, neuronal avalanches and the criticality debate, each claim graded on the site's evidence ladder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: the Brain hub. Shared tokens and components live in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+  .hub-hero { padding-block: var(--s-7) var(--s-5); display: grid; gap: var(--s-5); }
+  .hub-hero h1 { max-width: 20ch; font-size: clamp(2.2rem, 5vw, 3.5rem); }
+  .hub-hero h1 em { font-style: italic; color: var(--stat); }
+  .hero-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s-6); align-items: end; }
+  @media (max-width: 860px) { .hero-top { grid-template-columns: minmax(0, 1fr); } }
+
+  /* status markers (same look as the Fractals subpages) */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); vertical-align: 0.12em; white-space: nowrap; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--tit { border-style: dashed; color: var(--ink-3); }
+  .mk--sec { color: var(--ink-2); background: var(--paper-2); }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .legend li .mk { margin: 0; }
+  .offl { display: inline-grid; place-items: center; min-height: 1.6rem; padding-inline: 0.3rem; font: 700 0.62rem/1.05 var(--f-ui); letter-spacing: 0.03em; text-transform: uppercase; text-align: center; border-radius: 4px; border: 1.5px dotted var(--ink-3); color: var(--ink-3); background: var(--paper-3); }
+  .gtext { font: 500 var(--t-xs)/1.35 var(--f-mono); color: var(--ink-2); }
+
+  /* ---------- the ladder instrument ---------- */
+  .ladder { display: grid; gap: var(--s-3); }
+  .ladder-top { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; justify-content: space-between; font-family: var(--f-ui); }
+  .ladder-top .count { font-size: var(--t-sm); color: var(--ink-2); }
+  .ladder-top .controls { margin: 0; }
+  .lgrid { --strip: minmax(0, 27rem); }
+  .lhead, .lrow { display: grid; grid-template-columns: minmax(0, 1fr) var(--strip); gap: var(--s-2) var(--s-5); align-items: center; }
+  .lhead { padding-bottom: var(--s-2); border-bottom: 2px solid var(--ink); position: relative; }
+  .lhead .lbl { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  .cols { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); justify-items: center; align-items: end; gap: 0; }
+  .dir { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); font: 500 0.68rem/1.2 var(--f-ui); color: var(--ink-3); margin-bottom: 4px; }
+  .dir span:first-child { grid-column: 1 / 8; display: flex; justify-content: space-between; border-bottom: 1px solid var(--rule); padding-bottom: 2px; margin-right: 4px; }
+  .dir span:last-child { grid-column: 8 / 10; text-align: center; border-bottom: 1px dotted var(--ink-3); padding-bottom: 2px; }
+  .lrows > div { border-bottom: 1px solid var(--rule); }
+  .lrow {
+    appearance: none; -webkit-appearance: none; background: transparent; border: 0; margin: 0; width: 100%;
+    text-align: left; font: inherit; color: inherit; padding: 0.4rem 0; cursor: pointer; border-radius: 0;
+  }
+  .lrow:hover { background: color-mix(in srgb, var(--paper-2) 70%, transparent); }
+  .lrow[aria-expanded="true"] { background: var(--paper-2); }
+  .lrow .lab { display: flex; flex-wrap: wrap; gap: 0.15rem 0.5rem; align-items: baseline; min-width: 0; padding-left: 0.2rem; }
+  .lrow .ln { font: 600 var(--t-sm)/1.3 var(--f-ui); color: var(--ink); }
+  .lrow .pt { font: 600 0.62rem/1 var(--f-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .lrow .tw { font: 600 0.72rem/1 var(--f-ui); color: var(--ink-3); margin-left: auto; padding-right: 0.3rem; }
+  .lrow[aria-expanded="true"] .tw { transform: rotate(90deg); }
+  .strip {
+    display: block; position: relative; height: 1.7rem; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+    background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px); background-size: calc(100% / 9) 100%; background-position: calc(100% / 9) 0;
+  }
+  .strip .zone { position: absolute; top: 0; bottom: 0; left: calc(700% / 9); right: 0; background: color-mix(in srgb, var(--paper-2) 80%, transparent); }
+  .strip .bar { position: absolute; top: 50%; height: 6px; transform: translateY(-50%); border-radius: 3px; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+  .strip .m { position: absolute; top: 50%; width: 0.82rem; height: 0.82rem; transform: translate(-50%, -50%); background: var(--ink); border: 2px solid var(--ink); }
+  .strip .m--dyn { border-radius: 50%; }
+  .strip .m--h { background: var(--paper-3); }
+  .strip .m--x { border-color: var(--bad); background: var(--bad); }
+  .strip .m--x.m--h { background: var(--paper-3); }
+  .strip .m--o { border-color: var(--ink-3); background: var(--ink-3); }
+  .strip .m--o.m--h { background: var(--paper-3); }
+  .ldet { padding: var(--s-3) var(--s-3) var(--s-4); background: var(--paper-2); display: grid; gap: var(--s-3); }
+  .ldet[hidden] { display: none; }
+  .ldet dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-5); }
+  @media (max-width: 640px) { .ldet dl { grid-template-columns: minmax(0, 1fr); } }
+  .ldet dt { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .ldet dd { margin: 0.2rem 0 0; font-size: var(--t-sm); line-height: 1.45; }
+  .ldet .go { font: 600 var(--t-sm)/1.2 var(--f-ui); }
+  .lkey { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font: 500 var(--t-xs)/1.4 var(--f-ui); color: var(--ink-2); align-items: center; }
+  .lkey .k { display: inline-flex; gap: 0.4rem; align-items: center; }
+  .lkey i { display: inline-block; width: 0.75rem; height: 0.75rem; border: 2px solid var(--ink); background: var(--ink); flex: none; }
+  .lkey i.c { border-radius: 50%; }
+  .lkey i.h { background: var(--paper-3); }
+  .lkey i.bar { width: 1.6rem; height: 6px; border: 0; border-radius: 3px; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+  @media (max-width: 720px) {
+    .lhead, .lrow { grid-template-columns: minmax(0, 1fr); }
+    .lhead .lbl { display: none; }
+    .lrow { padding: 0.45rem 0 0.35rem; }
+  }
+
+  /* doors */
+  .door-wrap { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+  .door .eyebrow { color: var(--stat); }
+
+  /* verdict table */
+  .verdict td:first-child { font-family: var(--f-ui); font-weight: 600; min-width: 11rem; }
+  .verdict td { min-width: 12rem; }
+  .verdict .grade { margin-right: 0.15rem; }
+  .saytab td:first-child { min-width: 15rem; }
+  .saytab td:nth-child(2) { min-width: 12rem; color: var(--ink-2); }
+
+  /* Taylor program */
+  .lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+  .line { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4); background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); min-width: 0; }
+  .line h3 { font-size: var(--t-lg); }
+  .line p { font-size: var(--t-sm); line-height: 1.45; color: var(--ink-2); }
+  .line p b { color: var(--ink); font-family: var(--f-ui); font-weight: 600; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.3rem; }
+  .line .row .chip { white-space: normal; text-align: left; line-height: 1.25; }
+  .words { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+  .exch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--rule); }
+  .exch > h3 { grid-column: 1 / -1; font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .exch .side { display: grid; gap: var(--s-2); align-content: start; min-width: 0; }
+  .exch .who { font: 600 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+  .exch .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .exch .note { grid-column: 1 / -1; font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; border-left: 3px solid var(--stat); padding-left: var(--s-3); }
+  @media (max-width: 700px) { .exch { grid-template-columns: minmax(0, 1fr); } }
+
+  /* across the site */
+  .across { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+  .xsec { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) 0; border-top: 1px solid var(--rule); min-width: 0; }
+  .xsec .t { font-family: var(--f-ui); font-weight: 700; font-size: var(--t-sm); }
+  .xsec p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+
+  /* open questions */
+  .gaps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--s-4) var(--s-5); counter-reset: gap; }
+  .gaps li { counter-increment: gap; display: grid; gap: var(--s-2); align-content: start; border-top: 1px solid var(--ink); padding-top: var(--s-3); min-width: 0; }
+  .gaps li::before { content: counter(gap, decimal-leading-zero); font: 600 var(--t-xs)/1 var(--f-mono); color: var(--ink-3); }
+  .gaps h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; line-height: 1.3; }
+  .gaps p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .gaps .meta { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; font: 500 var(--t-xs)/1.3 var(--f-ui); }
+  .corr { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); font-size: var(--t-sm); line-height: 1.45; color: var(--ink-2); }
+  .corr b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="brain"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hub-hero" aria-labelledby="hub-title">
+    <div class="hero-top">
+      <div class="stack">
+        <span class="eyebrow">Brain</span>
+        <h1 id="hub-title">Neurons and brain activity scale over <em>one to three decades</em>, and no claim reaches the top of the evidence ladder</h1>
+      </div>
+      <p class="lede">Neuron arbors have a reproducible, pipeline-specific fractal dimension, a complexity index measured over about one decade of scale. Brain activity shows approximate crackling-noise scaling that changes with state and returns after disturbance. Neither yet meets the physics standard for a fractal or a critical point. The chart below places the section's main claims on the site's evidence ladder.</p>
+    </div>
+
+    <figure class="fig ladder" aria-labelledby="ladder-cap">
+      <div class="ladder-top">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter claims by subpage" data-filter-target="#ladder-rows" data-attr="part" id="ladder-seg">
+            <button type="button" data-value="all" aria-pressed="true">All claims</button>
+            <button type="button" data-value="shape" aria-pressed="false">Neuron and brain shape</button>
+            <button type="button" data-value="dyn" aria-pressed="false">Dynamics and behaviour</button>
+          </div>
+        </div>
+        <span class="count" id="ladder-count" aria-live="polite"></span>
+      </div>
+      <div class="lgrid">
+        <div class="lhead" aria-hidden="true">
+          <span class="lbl">Claim · grade as the report gives it</span>
+          <div>
+            <div class="dir"><span><span>Stronger</span><span>Ladder rungs</span><span>Weaker</span></span><span>Outside</span></div>
+            <div class="cols">
+              <span class="grade" data-g="A">A</span><span class="grade" data-g="B">B</span><span class="grade" data-g="C">C</span><span class="grade" data-g="D">D</span><span class="grade" data-g="E">E</span><span class="grade" data-g="R">R</span><span class="grade" data-g="X">X</span><span class="offl" title="Below or off the ladder">Off</span><span class="offl" title="Not a power law">Not PL</span>
+            </div>
+          </div>
+        </div>
+        <div class="lrows" id="ladder-rows"></div>
+      </div>
+      <div class="lkey" aria-label="Chart key">
+        <span class="k"><i></i>Neuron and brain shape</span>
+        <span class="k"><i class="c"></i>Dynamics and behaviour</span>
+        <span class="k"><i class="h c"></i>Candidate or secondary reading</span>
+        <span class="k"><i class="bar"></i>Placed across a range of rungs</span>
+        <span class="k">A mark at a cell's left edge means “upper edge” of that rung</span>
+      </div>
+      <figcaption id="ladder-cap"><b>Figure</b>Each row is one claim from the two Brain reports, placed where the reports put it on the Physics benchmark ladder. Column A is empty: no neural claim reaches it, and no claim about brain dynamics reaches B outright (the visual-cortex eigenspectrum and dimensionality straddle B–C). “Off” covers within-pipeline indices and descriptors that the reports place below or off the ladder; “Not PL” marks regularities whose best-supported form is not a power law. Select a row for its value, what it has, what it lacks and the nearest physics analogue. <a href="#grades">What the rungs mean</a>.</figcaption>
+    </figure>
+
+    <div class="figs" role="list">
+      <div role="listitem"><span class="v">0</span><span class="k">Neural avalanche datasets that pass all five crackling-noise tests. Barkhausen noise in magnets passes all five; whole-brain zebrafish data come closest, at about four.</span></div>
+      <div role="listitem"><span class="v">≈ 1 decade</span><span class="k">Scaling window behind neuron D = 1.41–1.47, from about 100 rat CA1 neurons and 453 mouse bipolar cells reconstructed in 3D.</span></div>
+      <div role="listitem"><span class="v">1.305</span><span class="k">Cortical folding slope across 3,650 human brain scans, against 5/4 = 1.25 derived before any fit (de Moraes et al. 2022).</span></div>
+    </div>
+  </section>
+
+  <!-- SUBPAGES -->
+  <section class="wrap sec" id="pages" aria-labelledby="pages-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Two subpages</span><p class="note">Built from two research reports: <i>Fractal neurons and brain morphology</i> and <i>Brain dynamics and criticality</i>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="pages-h">Shape and activity are graded against the same physics benchmarks</h2>
+          <p>One subpage covers the brain's structure, from single dendrites to cortical folding and whole connectomes. The other covers its activity, from spikes and EEG spectra to avalanches and everyday behaviour.</p>
+        </div>
+        <div class="two">
+          <div class="door-wrap">
+            <a class="door door--stat" href="brain-morphology.html">
+              <span class="eyebrow">Subpage · structure</span>
+              <h3>Neuron and brain shape</h3>
+              <p class="small muted">Fractal dimensions of neurons and glia, the wiring laws behind arbor shape, brain allometry, cortical folding and connectomes.</p>
+              <ul>
+                <li>3D reconstructions give D = 1.41–1.47 over about one decade, from about 100 rat CA1 neurons and 453 mouse bipolar cells. D falls as arbors grow, from 1.53 to 1.44.</li>
+                <li>The best-supported law of arbor shape is the Cuntz 2/3 length law, tested on 6,577 reconstructions. It predicts total length and needs no fractal dimension.</li>
+                <li>The cortical folding law has an exponent of 5/4 derived before the fit. Across 3,650 human scans the measured slope is 1.305.</li>
+                <li>Connectomes are heavy-tailed without being demonstrably scale-free. Synaptic strengths are log-normal, and connection probability decays exponentially with distance.</li>
+              </ul>
+              <span class="go">Open neuron and brain shape <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Neuron and brain shape sections"><a href="brain-morphology.html#dimensions">Dimensions</a><a href="brain-morphology.html#wiring">Wiring laws</a><a href="brain-morphology.html#crossover">Crossover</a><a href="brain-morphology.html#taylor">Taylor program</a><a href="brain-morphology.html#allometry">Allometry</a><a href="brain-morphology.html#connectomes">Connectomes</a><a href="brain-morphology.html#ladder">Ladder</a></nav>
+          </div>
+          <div class="door-wrap">
+            <a class="door door--stat" href="brain-dynamics.html">
+              <span class="eyebrow">Subpage · activity and behaviour</span>
+              <h3>Brain dynamics and criticality</h3>
+              <p class="small muted">Neuronal avalanches and the criticality debate, the aperiodic EEG exponent, spike statistics and behavioural power laws.</p>
+              <ul>
+                <li>No neural avalanche dataset passes all five crackling-noise tests. None shows a cutoff that scales with physical size or with a tuned control parameter.</li>
+                <li>The best datasets point to different classes: a size–duration exponent of about 1.2–1.3 in rodent spiking (Fontenele’s shape-collapse value <span class="mk mk--unv">unverified</span>; about 1.35 derived from its τ and α), 1.85 in zebrafish and 2 in short mouse avalanches.</li>
+                <li>Drugs, anesthesia, sleep loss and visual deprivation all move scaling indices. After deprivation, a deviation measure returns to baseline within about 48 hours.</li>
+                <li>Power laws of practice and mobility, and probably of sleep–wake bouts, come largely from averaging exponential or log-normal parts.</li>
+              </ul>
+              <span class="go">Open brain dynamics and criticality <span aria-hidden="true">→</span></span>
+            </a>
+            <nav class="toc" aria-label="Brain dynamics sections"><a href="brain-dynamics.html#avalanches">Avalanches</a><a href="brain-dynamics.html#theory">Theory</a><a href="brain-dynamics.html#aperiodic">Aperiodic exponent</a><a href="brain-dynamics.html#spikes">Spikes</a><a href="brain-dynamics.html#behaviour">Behaviour</a><a href="brain-dynamics.html#aggregation">Aggregation</a><a href="brain-dynamics.html#synthesis">Synthesis</a></nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRADES -->
+  <section class="wrap sec" id="grades" aria-labelledby="grades-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Grades</span><p class="note">Grades and flags are copied from the reports, qualifiers included, and never upgraded. <a href="index.html#read">How the site grades evidence</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="grades-h">Each claim keeps the rung its report gave it</h2>
+          <p>The rungs come from the Physics benchmark ladder, which ranks a scaling claim by how many independent kinds of evidence it combines. Range in decades matters but does not decide the rung on its own. Jamming reaches rung B with one decade because its exponent is a parameter-free prediction; acoustic emission in Vycor stays at C with seven decades and one exponent.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <span class="eyebrow" style="color: var(--stat)">Evidence ladder</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more asymptotic decades, several exponents tied by relations, theory more precise than data.</span></li>
+              <li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation</b>, or a parameter-free prediction matched. Barkhausen noise is the benchmark.</span></li>
+              <li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established</b>, mechanism contested.</span></li>
+              <li><span><span class="grade" data-g="D">D</span></span><span><b>Effective</b> or pre-asymptotic exponents.</span></li>
+              <li><span><span class="grade" data-g="E">E</span></span><span><b>Non-universal or tunable</b> exponents.</span></li>
+              <li><span><span class="grade" data-g="R">R</span></span><span><b>Empirical regression.</b></span></li>
+              <li><span><span class="grade" data-g="X">X</span></span><span><b>Violated</b> as stated.</span></li>
+              <li><span><span class="offl">Off</span></span><span><b>Below or off the ladder.</b> A within-pipeline index rather than an exponent (below), or a descriptor, biomarker or perception result judged by other standards (off).</span></li>
+              <li><span><span class="offl">Not PL</span></span><span><b>Not a power law.</b> The best-supported form is a single-scale law, an exponential or a log-normal.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="eyebrow">Status markers, carried over unchanged</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="mk mk--unv">unverified</span></span><span><b>Unverified.</b> Background knowledge the researchers could not re-read at the source. Written [unverified] in the reports.</span></li>
+              <li><span><span class="mk mk--dag">†</span></span><span><b>Cited from memory.</b> The site's marker for memory citations. The Brain reports fold this case into [unverified], so this page shows that marker instead.</span></li>
+              <li><span><span class="mk mk--tit">title only</span></span><span><b>Title only.</b> Only the bibliographic record was confirmed.</span></li>
+              <li><span><span class="mk mk--sec">as cited</span></span><span><b>Secondary.</b> Read through a review or later paper that quotes it.</span></li>
+              <li><span><span class="mk mk--pre">preprint</span></span><span><b>Preprint.</b> Not yet peer reviewed.</span></li>
+              <li><span><span class="mk mk--ih">inference</span></span><span><b>Researchers' inference.</b> Arithmetic or reasoning by the reports' authors, to be tested as such.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT SURVIVES -->
+  <section class="wrap sec" id="survives" aria-labelledby="surv-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">What survives</span><p class="note">The reports' synthesis across both subpages, about twenty claims from single arbors to behaviour, shortened.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="surv-h">The brain's firmest regularities are single scales and exponents predicted before the fit</h2>
+          <p>Sorted by what the evidence supports, the section's claims fall into five groups. Only the first contains power laws that hold over about two decades with proper controls, and none of those exceeds about three decades.</p>
+        </div>
+        <div class="table-wrap verdict">
+          <table>
+            <thead><tr><th>Verdict</th><th>Claims and their rungs</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Power law over about two decades, with controls</td><td>Visual-cortex eigenspectrum α ≈ 1 with a bound derived in advance, and dimensionality that grows with neuron number <span class="gtext">B–C</span>; envelope long-range correlations beyond shuffled surrogates <span class="gtext">C as description</span>; peripheral fractal spike trains; the cortical folding law, with a 5/4 exponent derived before the fit (cross-species range <span class="mk mk--unv">unverified</span>) and a human slope of 1.305 over 3,650 scans <span class="gtext">C, upper edge</span></td><td>Cross-validation or shuffle controls, or an exponent derived before the fit</td></tr>
+              <tr><td>Regulated, approximately scale-invariant, class unknown</td><td>Neuronal avalanches <span class="grade" data-g="C">C</span> (zebrafish <span class="gtext">C, upper edge (B candidate)</span>); coarse-graining exponents <span class="grade" data-g="C">C</span></td><td>Three exponent sets disagree; interventions move indices; no cutoff scales with a control parameter or physical size; rivals without a critical point reproduce most signatures</td></tr>
+              <tr><td>Heavy-tailed, log-normal or a mixture</td><td>Firing rates, synaptic strengths and interareal weights <span class="offl">Not PL</span>; connectome degrees; interspike-interval tails; human mobility</td><td>Generic multiplicative or nonlinear mechanisms; within-unit forms are log-normal</td></tr>
+              <tr><td>Characteristic scales, crossovers and single-scale laws</td><td>Neuronal timescales and the aperiodic knee; the exponential distance rule, λ ≈ 0.19 mm⁻¹ in macaque and 0.77 mm⁻¹ in mouse <span class="offl">Not PL</span>; neuron D ≈ 1.41–1.47 as a one-decade slope across a crossover <span class="gtext">Below ladder (index)</span>; concave brain–body allometry over 1,504 species <span class="grade" data-g="R">R</span><span class="gtext">R with D character</span></td><td>A single fitted exponent is a window-dependent midpoint</td></tr>
+              <tr><td>Aggregate artifact or unresolved mixture</td><td>Practice <span class="gtext">X at the individual level; R as an aggregate</span>; forgetting, in part; wake bouts at clinical sample sizes <span class="gtext">C–E, at risk of X</span>; reaction-time tails; 1/f in behaviour</td><td>Individual-level forms differ from pooled forms</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose" style="margin-top: var(--s-6)">
+          <p>Across both reports the strongest neural regularities are of two kinds. Some are <strong>single-scale laws</strong>: the exponential distance rule for wiring, log-normal strengths produced by multiplicative dynamics, and hierarchies of neuronal timescales. Others are <strong>exponents derived before they were fitted</strong>: the Cuntz 2/3 length law, the 5/4 folding law and the 1 + 2/d bound on visual-cortex eigenspectra. Fitted slopes over one or two decades are the weakest class of evidence, whether the slope is a neuron's D, an avalanche exponent or the aperiodic EEG exponent.</p>
+          <p>No neural claim reaches rung A, and no dynamical claim reaches B outright: the visual-cortex eigenspectrum and dimensionality straddle B–C. The closest candidates for B come from three corners of the field, and each lacks one thing: the folding law needs phylogenetic statistics, the eigenspectrum bound needs a wider range, and the zebrafish avalanches need a sweep of a control parameter.</p>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p>The reports' defensible summary: <strong>“regulated, tunable, near-critical scale invariance over one to three decades.”</strong> They judge the claim “the brain is critical” not defensible on present evidence.</p>
+        </div>
+
+        <h3 style="margin-top: var(--s-7); margin-bottom: var(--s-3)">Wording the reports recommend</h3>
+        <div class="table-wrap saytab">
+          <table>
+            <thead><tr><th>Say</th><th>Avoid</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>“Neuronal avalanches show approximate crackling-noise scaling that depends on state and is homeostatically restored.”</td><td>“The brain is critical” or “self-organized critical.”</td><td>No study shows cutoff scaling; neural models give quasi-criticality</td></tr>
+              <tr><td>“Neuron D ≈ 1.4 is a one-decade complexity index.”</td><td>“Neurons are fractal with D = 1.4.”</td><td>The crossover reading of the shape report</td></tr>
+              <tr><td>“The aperiodic exponent steepens with GABA<sub>A</sub> potentiation, sleep and lower arousal, and flattens with adult age.”</td><td>“The aperiodic exponent measures the E/I ratio.”</td><td>Disinhibition does not flatten it, and the mapping is nonlinear</td></tr>
+              <tr><td>“Firing rates across neurons are right-skewed, well described by a log-normal.”</td><td>“Firing rates follow a power law.”</td><td>Log-normal form with a generic mechanism</td></tr>
+              <tr><td>“Learning curves are exponential for individuals; the power law describes averages.”</td><td>“The power law of practice.”</td><td>Individual series favour exponentials</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: var(--s-7); margin-bottom: var(--s-3)">Common citations the reports correct</h3>
+        <ul class="corr">
+          <li><b>Recovery after monocular deprivation</b> is often quoted as about 24 hours. The primary paper reads 48 hours, with firing rates back only by about 84 hours (Ma et al. 2019).</li>
+          <li><b>The wake-bout exponent “≈ 1.3”</b> is a cumulative exponent. The probability-density exponents are 2.0–2.3 across mice, rats, cats and humans (Lo et al. 2004).</li>
+          <li><b>Pollock's scaling “over four orders of magnitude”</b>: 2.5 m down to 1 mm is about 3.4 decades, split across two regimes.</li>
+          <li><b>“m ≈ 0.98 in humans”</b>: the subsampling-corrected estimate came from rat, cat and macaque recordings only (Wilting &amp; Priesemann 2018).</li>
+          <li><b>The 2026 cultured-neuron fractal study</b> in <i>Neuroinformatics</i> is independent of Taylor's group (Asir RV A et al. 2026).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAYLOR PROGRAM -->
+  <section class="wrap sec" id="taylor" aria-labelledby="tay-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Taylor program</span><p class="note">Richard Taylor's group at the University of Oregon. Claims, critiques and replies are given in each side's own words. Full assessment on <a href="brain-morphology.html#taylor">Neuron and brain shape</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="tay-h">Richard Taylor's program runs five lines at five levels of evidence</h2>
+          <p>The program links neuron shape, neural implants, visual perception, eye movements and abstract art through one variable, the fractal dimension D, and one shared hypothesis: matching an electrode's geometry to a neuron's geometry should improve the interface. The group calls neurons “limited-range fractals”, a phrase in the title of its 2023 paper. On this site that tier asks for a stated window, a matched null and a synthetic benchmark (<a href="fractals-statistical.html">Statistical fractals</a>). The window is stated; the matched null is the step still to come.</p>
+        </div>
+        <div class="lines">
+          <article class="line">
+            <h3>Fractal neurons</h3>
+            <div class="row"><span class="chip chip--stat">Descriptive: strong</span><span class="chip">Constraint: modelled</span><span class="chip">Causal: no intervention yet</span></div>
+            <p><b>Evidence</b>3D box counting of about 100 CA1 neurons (median D 1.41 basal, 1.42 apical) and 453 bipolar cells (1.47 ± 0.01), plus about 1,600 computationally distorted neurons that trace connectivity and cost against D.</p>
+            <p><b>Independent</b>Other groups now use FD as a readout. No independent 3D replication of 1.41, and no independent test of the optimization claim, was found.</p>
+            <p><b>Open test</b>Is D ≈ 1.4 special, or what any optimal tree of matched density gives?</p>
+          </article>
+          <article class="line">
+            <h3>Fractal electrodes</h3>
+            <div class="row"><span class="chip">Preclinical</span><span class="chip chip--warn">No in vivo test found</span></div>
+            <p><b>Evidence</b>In simulation an H-tree stimulated all nine model neurons at 0.32 V against 0.90 V. On carbon-nanotube electrodes in culture, neurons gathered on the fractal pattern and glia covered the gaps; grids gave the highest neurite density.</p>
+            <p><b>Independent</b>Other fractal geometries needed 22% less input power (Golestanirad 2013) and gave 57% higher charge-storage capacity (Park, Takmakov &amp; Lee 2018).</p>
+            <p><b>Open test</b>Do the gains survive in tissue, against controls matched on area, perimeter and gaps?</p>
+          </article>
+          <article class="line">
+            <h3>Fractal fluency</h3>
+            <div class="row"><span class="chip chip--stat">Preference: descriptive, replicated</span><span class="chip">Physiology: associative</span></div>
+            <p><b>Evidence</b>Statistical fractals show a population-level tendency for preference to peak at intermediate D, in at least five samples of 42 to 443 people. Physiological results rest on an EEG sample of 31 and a skin-conductance sample of 24 <span class="mk mk--sec">as cited</span>.</p>
+            <p><b>Independent</b>All preference studies include Taylor as a co-author. One unaffiliated study (Ibrahim et al. 2025) agrees on best stress recovery at mid-D.</p>
+            <p><b>Open test</b>A pre-registered, multi-site replication of the stress effect, with effect sizes.</p>
+          </article>
+          <article class="line">
+            <h3>Eye movements</h3>
+            <div class="row"><span class="chip">Descriptive</span><span class="chip chip--warn">Window not reported</span></div>
+            <p><b>Evidence</b>Gaze paths of six observers had D ≈ 1.4–1.5 whatever the D of the image viewed (1.1–1.9). <span class="mk mk--sec">as cited</span> via the group's 2011 review.</p>
+            <p><b>Independent</b>None found.</p>
+            <p><b>Open test</b>Compare with random walks and Lévy flights confined to the same screen area and fixation count, through the same pipeline.</p>
+          </article>
+          <article class="line">
+            <h3>Pollock's poured paintings</h3>
+            <div class="row"><span class="chip chip--stat">Descriptive, independently supported</span><span class="chip">Authentication: disputed</span></div>
+            <p><b>Evidence</b>Two regimes: a drip regime over 1.1–1.3 decades and a larger regime over about 2. A 14-versus-51 authentication test; a 2024 ResNet50 classifier at 98.9% accuracy.</p>
+            <p><b>Independent</b>Shamir's classifiers reached 93% and about 96%; a 2D fluctuation analysis supports the career trend (Alvarez-Ramirez et al. 2016).</p>
+            <p><b>Open test</b>A blinded, pre-registered third-party test on works never used in training.</p>
+          </article>
+        </div>
+
+        <div class="words">
+          <div class="exch">
+            <h3>Is about one decade enough? The neuron papers</h3>
+            <div class="side"><span class="who">Taylor's group</span><p>About one decade is enough for functional optimization, and limited-range fractals are standard practice in physics. The papers state their limits openly: a window of about one decade, the spine-layer width as the model's only input, one cell type per study.</p></div>
+            <div class="side"><span class="who">General counterpoints</span><p>No published critique aimed at these neuron papers was found. The general ones are Panico and Sterling's “Retinal neurons and vessels are not fractal but space-filling” (abstract read: a “fractal dimension” of 2, filling space “down to some cut-off scale”), Cuntz's finding that dendrites “are functionally distinct from distribution networks”, and demonstrations that random or finite structures fake one to two decades of scaling.</p></div>
+            <p class="note">The report finds the group's description of practice accurate: experimental fractal claims in <i>Physical Review</i> journals had ranges centred on about 1.3 decades (Avnir et al. 1998). Its own reading, labelled <span class="mk mk--ih">inference</span>, is that D ≈ 1.4 may be a slope across the crossover from single wires to a filled territory. That would translate the connectivity–cost optimum into a statement about optimal branch density. A matched null of optimal trees would decide it.</p>
+          </div>
+          <div class="exch">
+            <h3>The Pollock scaling range</h3>
+            <div class="side"><span class="who">Jones-Smith &amp; Mathur 2006</span><p>The ranges are “too small a range to be usefully considered as fractal”.</p></div>
+            <div class="side"><span class="who">Taylor, Micolich &amp; Jonas 2006</span><p>Dismissing limited-range fractals would “eliminate approximately half” of published physical fractal studies; the description is physically sound and useful.</p></div>
+            <p class="note">The report judges both statements accurate. The drip regime falls below the two-decade heuristic and the larger regime meets it. The disagreement is over what limited-range scaling can be used for.</p>
+          </div>
+          <div class="exch">
+            <h3>Authentication</h3>
+            <div class="side"><span class="who">Jones-Smith, Mathur &amp; Krauss 2009</span><p>Of seven paintings analysed, two authentic Pollocks failed the criteria and two works commissioned from drip-technique artists passed “comfortably”; the criteria “provide no information about artistic authenticity”.</p></div>
+            <div class="side"><span class="who">Micolich et al. 2007</span><p>The critique is “an extremely simplistic misrepresentation”. The method was never a stand-alone authenticator and is useful “when coupled with … provenance, connoisseurship and materials analysis”.</p></div>
+            <p class="note">The report calls the 14-versus-51 result a real out-of-sample test, but a small one, and the critics' counter-examples adversarial nulls. Neither side's sample meets a modern classifier-validation standard. More on the <a href="fractals.html#perception">Fractals page</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACROSS THE SITE -->
+  <section class="wrap sec" id="across" aria-labelledby="acr-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Across the site</span><p class="note">All twelve sections are live.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="acr-h">The Brain section borrows its standards from the rest of the site</h2></div>
+        <div class="across" id="across-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUN FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Brain facts</span><p class="note">Each fact carries the grade or status its report gives and a source.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Fourteen things worth knowing</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts" data-filter-target="#fact-list" data-attr="part">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="shape" aria-pressed="false">Shape</button>
+            <button type="button" data-value="dyn" aria-pressed="false">Dynamics</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN QUESTIONS -->
+  <section class="wrap sec" id="open" aria-labelledby="open-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Open questions</span><p class="note">Each gap is open in the reports' reading of the literature, and most can be closed with public data or existing reconstructions.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="open-h">Eleven questions a dissertation could close</h2>
+          <p>None of them needs another fitted slope. Each needs a matched null, a wider window, a model comparison or a variable that is deliberately moved.</p>
+        </div>
+        <ol class="gaps" id="gap-list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Full research reports: <i>Fractal neurons and brain morphology</i> (Neuroscience Part 2A) and <i>Brain dynamics and criticality</i> (Part 2B, September 2026). Each subpage lists its complete references.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://www.nature.com/articles/s41598-021-81421-2">Smith et al. 2021, 3D CA1 neurons and the connectivity–cost model, <i>Sci Rep</i></a></li>
+          <li><a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland et al. 2023, limited-range fractal neurons, <i>Front Netw Physiol</i></a></li>
+          <li><a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025, 453 bipolar cells, <i>Fractal Fract</i> 9:9</a></li>
+          <li><a href="https://d.docksci.com/fractal-dimension-of-dendritic-tree-of-cerebellar-purkinje-cell-during-onto-and-_5e7db44a097c4771308b456d.html">Takeda et al. 1992, Purkinje cell D in development and phylogeny</a></li>
+          <li><a href="https://www.academia.edu/21002185/Neurons_and_fractals_how_reliable_and_useful_are_calculations_of_fractal_dimensions">Jelinek &amp; Fernández 1998, seven estimators on 192 cells</a></li>
+          <li><a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2017.00235/full">Fernández-Arjona et al. 2017, microglial D</a></li>
+          <li><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000877">Cuntz et al. 2010, optimal-wiring tree model</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3390826">Cuntz, Mathy &amp; Häusser 2012, the 2/3 length law</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6532510/">Chandrasekhar &amp; Navlakha 2019, Pareto-optimal arbors</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-025-09784-4">Meng et al. 2026, surface minimization in physical networks, <i>Nature</i></a></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/10.1002/cne.903610311">Panico &amp; Sterling 1995, “not fractal but space-filling”</a> (abstract read)</li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998, scaling ranges of experimental fractal claims</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004, high R² over short log–log windows</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996, apparent fractality of random structures</a></li>
+          <li><a href="https://www.nature.com/articles/s41598-017-06762-3">Watterson, Montgomery &amp; Taylor 2017, fractal electrode simulation</a></li>
+          <li><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0265685">Moslehi et al. 2022a, carbon-nanotube fractal electrodes, <i>PLOS One</i></a></li>
+          <li><a href="https://www.nature.com/articles/s41598-022-21742-y">Moslehi et al. 2022b, retinal co-cultures</a></li>
+          <li><a href="https://www.frontiersin.org/articles/10.3389/fneng.2013.00003/full">Golestanirad et al. 2013, Sierpinski-carpet electrodes</a></li>
+          <li><a href="https://www.nature.com/articles/s41598-018-22545-w">Park, Takmakov &amp; Lee 2018, Vicsek fractal electrodes</a></li>
+          <li><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00060/full">Taylor et al. 2011, fractal fluency review</a></li>
+          <li><a href="https://www.frontiersin.org/articles/10.3389/fnhum.2016.00213/full">Street et al. 2016, preference on four continents</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0360132325011758">Ibrahim et al. 2025, VR interiors and stress recovery</a></li>
+          <li><a href="https://www.nature.com/articles/20833">Taylor, Micolich &amp; Jonas 1999, Pollock</a></li>
+          <li><a href="https://www.nature.com/articles/nature05398">Jones-Smith &amp; Mathur 2006, <i>Nature</i></a></li>
+          <li><a href="https://www.nature.com/articles/nature05399">Taylor, Micolich &amp; Jonas 2006, reply, <i>Nature</i></a></li>
+          <li><a href="https://arxiv.org/abs/0710.4917">Jones-Smith, Mathur &amp; Krauss 2009, authentication critique</a></li>
+          <li><a href="https://arxiv.org/abs/0712.1652">Micolich et al. 2007, reply on authentication</a></li>
+          <li><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0302962">Smith et al. 2024, ResNet50 Pollock classifier</a></li>
+          <li><a href="https://doi.org/10.1038/s41559-024-02451-3">Venditti, Baker &amp; Barton 2024, curved brain–body scaling</a></li>
+          <li><a href="https://academic.oup.com/brain/article/148/3/689/7909879">Goriely 2024, the 86 billion neuron estimate, <i>Brain</i></a></li>
+          <li><a href="https://doi.org/10.1126/science.aaa9101">Mota &amp; Herculano-Houzel 2015, universal folding law, <i>Science</i></a></li>
+          <li><a href="https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.897226/full">de Moraes et al. 2022, folding law in 3,650 scans</a></li>
+          <li><a href="https://doi.org/10.1038/s41467-019-08746-5">Broido &amp; Clauset 2019, scale-free networks are rare</a></li>
+          <li><a href="https://www.nature.com/articles/s41586-024-07968-y">Lin et al. 2024, FlyWire network statistics</a></li>
+          <li><a href="https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002512">Horvát et al. 2016, exponential distance rule</a></li>
+          <li><a href="https://arxiv.org/html/2407.17220v2">Cirunay et al. 2025, connectome weight tails</a></li>
+          <li><a href="https://doi.org/10.1038/35065675">Sethna, Dahmen &amp; Myers 2001, crackling noise</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S089662731830953X">Ponce-Alvarez et al. 2018, whole-brain zebrafish avalanches, <i>Neuron</i></a></li>
+          <li><a href="https://www.nature.com/articles/s41467-023-37976-x">Capek et al. 2023, parabolic avalanches in mouse cortex</a></li>
+          <li><a href="https://link.aps.org/accepted/10.1103/PhysRevLett.108.208102">Friedman et al. 2012, avalanche shape collapse, <i>PRL</i></a></li>
+          <li><a href="https://www.jneurosci.org/content/29/49/15595">Shew et al. 2009, dynamic range peaks at baseline</a></li>
+          <li><a href="https://www.jneurosci.org/content/33/44/17363">Meisel et al. 2013, sleep deprivation and branching</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S0896627319307378">Ma et al. 2019, homeostatic return after deprivation</a></li>
+          <li><a href="https://www.nature.com/articles/s41593-023-01536-9">Xu et al. 2024, waking, sleep and criticality</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-018-04725-4">Wilting &amp; Priesemann 2018, the reverberating regime</a></li>
+          <li><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006081">Priesemann &amp; Shriki 2018, latent-drive mimics</a></li>
+          <li><a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017, non-critical systems that pass</a></li>
+          <li><a href="https://elifesciences.org/articles/89337">Morrell, Nemenman &amp; Sederberg 2024, latent variables</a></li>
+          <li><a href="https://arxiv.org/html/2301.09600v4">Brinkman 2025, renormalization group of spiking networks, <i>PRX Life</i></a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/pii/S0896627325003915">Hengen &amp; Shew 2025, “Is criticality a unified setpoint of brain function?”, <i>Neuron</i></a></li>
+          <li><a href="https://arxiv.org/html/2604.21071">Sipling, Zhang &amp; Di Ventra 2026, critical assessment (arXiv v3; journal page not read)</a></li>
+          <li><a href="https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2025.1724190/full">Li et al. 2026, measurement moves coarse-graining exponents</a></li>
+          <li><a href="https://link.springer.com/article/10.1007/s12021-022-09581-8">Gerster et al. 2022, fit range and the aperiodic exponent</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-024-45922-8">Brake et al. 2024, propofol and synaptic kinetics</a></li>
+          <li><a href="https://journals.physiology.org/doi/full/10.1152/jn.00445.2023">Salvatore et al. 2024, bidirectional E/I test in mice</a></li>
+          <li><a href="https://www.medrxiv.org/content/10.1101/2024.10.14.24314925v2">Donoghue 2025, 143 clinical aperiodic reports</a> (also <a href="https://onlinelibrary.wiley.com/doi/10.1111/ejn.70255"><i>EJN</i></a>)</li>
+          <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0301406">Østergaard et al. 2024, vigilance as a confound</a></li>
+          <li><a href="https://www.jneurosci.org/content/21/4/1370">Linkenkaer-Hansen et al. 2001, envelope long-range correlations</a></li>
+          <li><a href="https://www.nature.com/articles/nn.3862">Murray et al. 2014, hierarchy of timescales</a></li>
+          <li><a href="https://doi.org/10.1038/s41586-019-1346-5">Stringer et al. 2019, visual-cortex eigenspectrum</a></li>
+          <li><a href="https://www.cell.com/neuron/fulltext/S0896-6273(24)00121-1">Manley et al. 2024, dimensionality of 970,546 neurons</a></li>
+          <li><a href="https://doi.org/10.3758/BF03212979">Heathcote, Brown &amp; Mewhort 2000, practice curves</a></li>
+          <li><a href="https://doi.org/10.1073/pnas.0408242101">Lo et al. 2004, sleep–wake bouts in four species</a></li>
+          <li><a href="https://doi.org/10.1371/journal.pone.0014204">Chu-Shore, Westover &amp; Bianchi 2010, the zone of mimicry</a></li>
+          <li><a href="https://arxiv.org/abs/2608.23194">Ferres &amp; Gonçalves 2026, mobility under lockdown</a> <span class="mk mk--pre">preprint</span></li>
+          <li><a href="https://ar5iv.arxiv.org/html/0907.4297">Takeuchi et al. 2009, directed percolation in liquid crystals</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var MORPH = "brain-morphology.html", DYN = "brain-dynamics.html";
+  var COL = { A: 0, B: 1, C: 2, D: 3, E: 4, R: 5, X: 6, O: 7, N: 8 };
+  var FLAG = {
+    unv: '<span class="mk mk--unv">unverified</span>',
+    sec: '<span class="mk mk--sec">as cited</span>',
+    tit: '<span class="mk mk--tit">title only</span>',
+    pre: '<span class="mk mk--pre">preprint</span>',
+    ih: '<span class="mk mk--ih">inference</span>'
+  };
+
+  /* ---------------- Ladder data ----------------
+     g: grade exactly as the reports give it.
+     m: marks as [column, style]; style "s" solid, "h" hollow (candidate or secondary reading), "su" solid at the upper edge.
+     r: optional [from, to] range bar.
+     Values, "has", "lacks" and analogues follow the ladder tables of both reports. */
+  var L = [
+    { p: "shape", n: "Junctions that minimize surface (Meng et al. 2026)", g: "B candidate, pending replication", m: [["B", "h"]],
+      v: "About 15% of nodes are not bifurcations; about 98% of human connectome sprouts end in a synapse", has: "Second observables (junction degree, sprout angle, synapse at sprout) predicted by one principle across six systems", lacks: "Independent replication", an: "Dendrite selection constant (rung B in Physics)", href: MORPH + "#wiring" },
+    { p: "dyn", n: "Visual-cortex eigenspectrum and dimensionality", g: "B–C", m: [], r: ["B", "C"],
+      v: "Eigenspectrum α ≈ 1.04 over about two decades of rank " + FLAG.unv + "; dimensionality grows with neuron number over about three decades", has: "Cross-validated; a bound derived before the fit", lacks: "More than two decades; a mechanism", an: "Parameter-free bound (jamming-like logic)", href: DYN + "#spikes" },
+    { p: "dyn", n: "Zebrafish whole-brain avalanches", g: "C, upper edge (B candidate)", m: [["C", "su"], ["B", "h"]],
+      v: "τ = 2.01, α = 3.01, 1/σνz ≈ 1.85; about four of the five crackling tests", has: "Three independent exponents, the relation, collapse, a class match, perturbation", lacks: "Cutoff against a control parameter; decades; n; the exponents may be loop-integrated " + FLAG.ih, an: "Barkhausen noise (B)", href: DYN + "#avalanches" },
+    { p: "shape", n: "Universal cortical folding law", g: "C, upper edge", m: [["C", "su"]],
+      v: "5/4 derived a priori; human slope 1.305 across 3,650 scans; cross-species range ≈ 4–5 decades " + FLAG.unv, has: "Exponent derived before the fit; tests within individuals, within species and across species; a crumpled-paper analogue", lacks: "A phylogenetic mixed-model test; a confidence interval on 1.305 against 1.25", an: "Universality across microscopically different systems", href: MORPH + "#allometry", note: "The report calls it the strongest universality candidate in the field." },
+    { p: "shape", n: "Cuntz 2/3 dendrite length law", g: "C, upper edge", m: [["C", "su"]],
+      v: "Pooled exponent 0.70; per dataset 0.72 ± 0.10; 6,577 cells", has: "Exponent derived a priori (Beardwood–Halton–Hammersley theorem); a parameter, the balancing factor, that moves the exponent as predicted", lacks: "The balancing factor is fitted, not independently measured; decades of n and V not stated", an: "Jamming θ; good-solvent polymer ν", href: MORPH + "#wiring", note: "Path to B if the balancing factor is measured independently." },
+    { p: "dyn", n: "Mouse two-photon parabolic avalanches", g: "C", m: [["C", "s"]],
+      v: "χ ≈ 2 with a parabolic collapse, for short avalanches only; long avalanches give χ ≈ 1–1.3", has: "Collapse; mean-field shape; χ ≈ 2", lacks: "Stable τ and α; the relation; long avalanches", an: "Mean-field Barkhausen class 1 and nanopillars", href: DYN + "#avalanches" },
+    { p: "dyn", n: "Homeostatic return of the deviation from criticality (DCC)", g: "C (as a regulated index)", m: [["C", "s"]],
+      v: "DCC more than triples after monocular deprivation and returns to baseline by 48 h; waking raises it and sleep resets it", has: "Causal perturbation; homeostatic return; sleep reset", lacks: "Exponent-level class; susceptibility", an: "Demagnetizing-field self-tuning, in spirit only", href: DYN + "#avalanches" },
+    { p: "dyn", n: "Coarse-graining (renormalization-group) exponents", g: "C", m: [["C", "s"]],
+      v: "α̃ ≈ 1.4, μ ≈ 0.71 over 1.5–2 decades of cluster size " + FLAG.unv, has: "Nontrivial; shuffle-controlled; similar across regions", lacks: "Invariance to bin and modality; scaling with physical size", an: "Precision exponents without a class", href: DYN + "#theory" },
+    { p: "dyn", n: "Long-range correlations in oscillation envelopes", g: "C as description; below ladder as mechanism", m: [["C", "s"], ["O", "h"]],
+      v: "DFA exponents 0.68–0.73 over about 5–300 s (1.8 decades); shuffled data give about 0.5", has: "Surrogate-controlled; heritable " + FLAG.unv, lacks: "ARFIMA model comparison; more than two decades", an: "Device 1/f noise before its mechanism was tested", href: DYN + "#spikes" },
+    { p: "shape", n: "White matter against grey matter", g: "C–D", m: [], r: ["C", "D"],
+      v: "Exponents 1.23–1.28 against 4/3 minus a correction", has: "Exponent derived a priori", lacks: "Phylogenetic control; a single mechanism (two derivations compete)", an: "Effective exponents with corrections", href: MORPH + "#allometry" },
+    { p: "dyn", n: "Rodent spiking avalanches", g: "C–E", m: [], r: ["C", "E"],
+      v: "1/σνz ≈ 1.2–1.3 (Fontenele’s shape-collapse value " + FLAG.unv + "; about 1.35 derived from its τ and α); exponents vary with state", has: "Three exponents; the relation at one state; state control", lacks: "Class; a cutoff that scales with physical size", an: "Martensite (exponents that drift with drive)", href: DYN + "#avalanches" },
+    { p: "dyn", n: "Sleep–wake bout durations", g: "C–E, at risk of X", m: [["X", "h"]], r: ["C", "E"],
+      v: "Wake-bout density exponent ≈ 2.0–2.3 in four species (cumulative ≈ 1.0–1.3)", has: "Four species; developmental and locus coeruleus dependence " + FLAG.unv, lacks: "Maximum-likelihood fitting; exclusion of a mixture", an: "Ion-channel dwell times (X after model comparison)", href: DYN + "#behaviour" },
+    { p: "dyn", n: "Aperiodic (1/f-like) EEG exponent", g: "D (effective slope); the kinetic account is B-like for τ<sub>I</sub>", m: [["D", "s"], ["B", "h"]],
+      v: "A true exponent of 2 is fitted at 1.97 to 0.70 depending on fit range; propofol lengthens the inhibitory decay constant from 16.7 to 43.2 ms", has: "Reliable parameterization; one kinetic dose–response", lacks: "A single power law (the spectrum has a knee); a bidirectional mechanism", an: "Superposition of relaxations; the Dutta–Dimon–Horn sweep for the kinetic test", href: DYN + "#aperiodic" },
+    { p: "dyn", n: "Drifting exponents in cultures (quasicriticality)", g: "E", m: [["E", "s"]],
+      v: "τ 1.57–1.65 and α 1.73–1.98, drifting with drive", has: "The relation holds as the exponents drift", lacks: "Independent confirmation of the drift theory predicts", an: "Explained tunability in rung E", href: DYN + "#avalanches" },
+    { p: "shape", n: "Brain–body allometry", g: "R with D character", m: [["R", "s"], ["D", "h"]],
+      v: "Concave, quadratic coefficient β = −0.019, across about 8 decades and 1,504 mammal species", has: "1,504 species; Bayesian phylogenetics", lacks: "A single exponent does not exist", an: "Metabolic scaling; tokamak regressions", href: MORPH + "#allometry" },
+    { p: "shape", n: "Cellular scaling rules (neuron number)", g: "R", m: [["R", "s"]],
+      v: "Rodent ≈ 1.5–1.6; primate ≈ 1.0 " + FLAG.unv, has: "Clade contrasts", lacks: "Phylogenetic control; confidence intervals; n", an: "None named", href: MORPH + "#allometry" },
+    { p: "dyn", n: "Power law of practice", g: "X at the individual level; R as an aggregate", m: [["X", "s"], ["R", "s"]],
+      v: "Group curves fit a power law; individual learners mostly fit exponentials", has: "Group fits", lacks: "Survival at the individual level", an: "Round-grain sandpile", href: DYN + "#behaviour" },
+    { p: "shape", n: "Voxel-level fMRI “scale-free” degree", g: "X", m: [["X", "s"]],
+      v: "Degree exponent γ ≈ 2 from log–log least squares " + FLAG.unv, has: "Nothing listed", lacks: "Survival of any change of node definition", an: "T-cell Lévy walks; round-grain sandpiles", href: MORPH + "#connectomes" },
+    { p: "shape", n: "3D neuron arbor D (CA1, bipolar)", g: "Below ladder (index); constraint-level modelling", m: [["O", "s"]],
+      v: "D = 1.41–1.47 over about 1–1.2 decades (the 1.2 is the researchers' arithmetic " + FLAG.ih + ")", has: "Large n (about 100 + 453); 3D; a model comparator; arbor size moves D", lacks: "Plateau test; matched null; a value derived before the fit; a second observable", an: "Aggregate fractal dimension; random-sphere fakes", href: MORPH + "#dimensions" },
+    { p: "shape", n: "Gaze-trajectory D", g: "Below ladder", m: [["O", "s"]],
+      v: "D ≈ 1.4–1.5; window not reported; six observers " + FLAG.sec, has: "Stimulus invariance", lacks: "Window, null, n", an: "Bounded random walks", href: MORPH + "#taylor" },
+    { p: "shape", n: "Connectome weight tails from EM data", g: "Below ladder / contested", m: [["O", "s"]],
+      v: "α ≈ 3–4.5 with KS distances of 0.3–0.4 for every candidate", has: "Very large n", lacks: "Likelihood-ratio tests; a model family that stays the same across data releases", an: "None named", href: MORPH + "#connectomes" },
+    { p: "shape", n: "Pollock drip and Lévy regimes", g: "Off-ladder descriptor; below ladder as an exponent", m: [["O", "s"]],
+      v: "Drip regime 1.1–1.3 decades; larger regime about 2 decades", has: "An out-of-sample test (14 vs 51); independent classifiers agree on multiscale distinctiveness", lacks: "Plateau test; open criteria; larger blinded holdouts", an: "A descriptive feature, not a universality claim", href: MORPH + "#taylor" },
+    { p: "shape", n: "Fractal-fluency preference", g: "Off-ladder", m: [["O", "s"]],
+      v: "Preference peaks at D ≈ 1.3 for statistical fractals", has: "N up to 443; a replicated trend", lacks: "Judged by psychophysics standards; it is not a scaling claim", an: "None named", href: MORPH + "#taylor" },
+    { p: "shape", n: "Cortical surface D from MRI", g: "Off-ladder (index)", m: [["O", "s"]],
+      v: "2.2–2.8 depending on method, over about 1–1.5 decades", has: "Test–retest ICC 0.77–0.94; age effects", lacks: "Harmonized effect sizes; a like-for-like link to the folding-law dimension", an: "Heart-rate variability α1 as an index", href: MORPH + "#allometry" },
+    { p: "shape", n: "Exponential distance rule for wiring", g: "Not a power law; the strongest connectome regularity", m: [["N", "s"]],
+      v: "λ ≈ 0.19 mm⁻¹ in macaque and 0.77 mm⁻¹ in mouse", has: "Generative; predicts graphs out of sample; λ scales with brain size", lacks: "A formal likelihood-ratio test against a power law", an: "A single-scale law, like a correlation length", href: MORPH + "#connectomes" },
+    { p: "shape", n: "Log-normal synaptic strengths", g: "Not a power law; mechanism-level", m: [["N", "s"]],
+      v: "A two-log-normal mixture beats one log-normal (p < 10⁻³⁹); multiplicative (Kesten) size dynamics " + FLAG.unv, has: "The generating dynamics measured directly", lacks: "Nothing listed", an: "Measure the generating distribution (Physics 4B)", href: MORPH + "#connectomes" },
+    { p: "dyn", n: "Neuronal timescales", g: "Not a power law", m: [["N", "s"]],
+      v: "64–77 ms in MT rising to 257–340 ms in anterior cingulate cortex", has: "Large n; Bayesian model selection", lacks: "Nothing listed", an: "Correlation length (single scale)", href: DYN + "#spikes" }
+  ];
+
+  function pos(col, style) { // percentage across the 9-column strip
+    var c = COL[col], x = (c + 0.5) / 9 * 100;
+    if (style === "su") x = (c + 0.2) / 9 * 100;
+    return x;
+  }
+  function stripHTML(it) {
+    var h = '<span class="zone"></span>';
+    if (it.r) {
+      var a = pos(it.r[0]), b = pos(it.r[1]);
+      h += '<span class="bar" style="left:' + a.toFixed(2) + '%;width:' + (b - a).toFixed(2) + '%"></span>';
+      if (!it.m.some(function (m) { return m[0] === it.r[0]; })) it.m = it.m.concat([[it.r[0], "s"], [it.r[1], "s"]]);
+    }
+    it.m.forEach(function (m) {
+      var cls = "m" + (it.p === "dyn" ? " m--dyn" : "") + (m[1] === "h" ? " m--h" : "") + (m[0] === "X" ? " m--x" : "") + (m[0] === "O" ? " m--o" : "");
+      h += '<span class="' + cls + '" style="left:' + pos(m[0], m[1]).toFixed(2) + '%"></span>';
+    });
+    return h;
+  }
+  function strip(s) { return s.replace(/<[^>]+>/g, ""); }
+
+  (function buildLadder() {
+    var host = document.getElementById("ladder-rows"); if (!host) return;
+    host.innerHTML = L.map(function (it, i) {
+      var id = "ld-" + i;
+      var part = it.p === "dyn" ? "Dynamics" : "Shape";
+      return '<div data-part="' + it.p + '">' +
+        '<button type="button" class="lrow" aria-expanded="false" aria-controls="' + id + '" aria-label="' + strip(it.n) + '. Grade: ' + strip(it.g) + '. ' + part + '.">' +
+          '<span class="lab"><span class="ln">' + it.n + '</span><span class="gtext">' + it.g + '</span><span class="pt">' + part + '</span><span class="tw" aria-hidden="true">›</span></span>' +
+          '<span class="strip" aria-hidden="true">' + stripHTML(it) + '</span>' +
+        '</button>' +
+        '<div class="ldet" id="' + id + '" hidden>' +
+          '<dl>' +
+            '<div><dt>Value and window</dt><dd>' + it.v + '</dd></div>' +
+            '<div><dt>What it has</dt><dd>' + it.has + '</dd></div>' +
+            '<div><dt>What it lacks against physics</dt><dd>' + it.lacks + '</dd></div>' +
+            '<div><dt>Nearest physics analogue</dt><dd>' + it.an + (it.note ? '. ' + it.note : '') + '</dd></div>' +
+          '</dl>' +
+          '<a class="go" href="' + it.href + '">Read more on ' + (it.p === "dyn" ? "Brain dynamics and criticality" : "Neuron and brain shape") + ' <span aria-hidden="true">→</span></a>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+    host.addEventListener("click", function (e) {
+      var b = e.target.closest(".lrow"); if (!b) return;
+      var open = b.getAttribute("aria-expanded") === "true";
+      b.setAttribute("aria-expanded", String(!open));
+      document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+    });
+    function count() {
+      var rows = host.children, n = 0;
+      for (var k = 0; k < rows.length; k++) if (!rows[k].hidden) n++;
+      document.getElementById("ladder-count").textContent = n + " of " + rows.length + " claims shown. Select a row for details.";
+    }
+    count();
+    var seg = document.getElementById("ladder-seg");
+    if (seg) seg.addEventListener("click", function () { setTimeout(count, 0); });
+  })();
+
+  /* ---------------- Across the site ---------------- */
+  var ACROSS = [
+    ["fractals", 'Neurons are the site\'s main biological test of the limited-range fractal claim: D ≈ 1.4–1.5 over about one decade, which the Brain reports read as a one-decade complexity index. The Fractals section sets the measurement standard this page applies, a <a href="fractals.html#standard">plateau, a matched null and a benchmark</a>, and the <a href="fractals-statistical.html">statistical fractals</a> subpage grades neurons beside other natural fractals.'],
+    ["physics", "The crackling-noise criteria that grade neuronal avalanches come from here. Barkhausen noise in magnets passes all five tests and sets rung B; no neural dataset passes them all."],
+    ["foundations", "The imitators of criticality: latent variables that produce Zipf laws and avalanche signatures without fine-tuning, Kesten processes that give log-normals or power-law tails, quasi-criticality, and the Clauset protocol for fitting tails."],
+    ["life", "The crossover lesson: many published physiological exponents are two regimes joined at a characteristic scale. In the shape report's own reading, neuron D is the neural case, with its crossover set by the spacing between targets " + FLAG.ih]
+  ];
+  (function () {
+    var host = document.getElementById("across-grid"); if (!host || !window.PL_SITE) return;
+    var byId = {}; window.PL_SITE.sections.forEach(function (s) { byId[s.id] = s; });
+    host.innerHTML = ACROSS.map(function (a) {
+      var s = byId[a[0]]; if (!s) return "";
+      var head = s.status === "live" && s.href ? '<a class="t" href="' + s.href + '">' + s.title + '</a>' : '<span class="t">' + s.title + '<span class="state state--soon">In preparation</span></span>';
+      return '<div class="xsec">' + head + '<p>' + a[1] + '</p></div>';
+    }).join("");
+  })();
+
+  /* ---------------- Facts ----------------
+     [part, text, grade letter or null, status text as the report gives it, source label, url, extra flag] */
+  var FACTS = [
+    ["shape", "In a 1992 Purkinje-cell study, the example scaling window was 4.1–20.5 µm, a factor of five and less than one decade, yet every fit had R² above 0.998. A high R² over a short window says nothing about power-law behaviour.", null, "Below ladder", "Takeda et al. 1992", "https://d.docksci.com/fractal-dimension-of-dendritic-tree-of-cerebellar-purkinje-cell-during-onto-and-_5e7db44a097c4771308b456d.html"],
+    ["shape", "Bigger neurons score lower. In 453 mouse bipolar cells, D fell from 1.53 for arbors under 10 µm in radius to 1.44 for arbors over 20 µm, so D is not a size-free measure of complexity.", null, "Below ladder (index)", "Taylor, Brouse & Rowland 2025", "https://www.mdpi.com/2504-3110/9/1/9"],
+    ["shape", "Dendrite length follows a 2/3 law: across 6,577 reconstructions the pooled exponent is 0.70. Random wiring gives about 1, and the fractal network model of West, Brown and Enquist predicts 4/3.", "C", "C, upper edge", "Cuntz, Mathy & Häusser 2012", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3390826"],
+    ["shape", "In the fly brain, only 3% of neuron pairs have arbours within 50 µm of each other, but those pairs make 71% of all connections.", null, "Robust (qualitative)", "Lin et al. 2024", "https://www.nature.com/articles/s41586-024-07968-y"],
+    ["shape", "Real branching networks break the textbook fork. About 15% of nodes are not bifurcations, and in the human connectome 3,911 of 4,003 sideways sprouts end in a synapse.", null, "B candidate, pending replication", "Meng et al. 2026", "https://www.nature.com/articles/s41586-025-09784-4"],
+    ["shape", "The famous 86 billion neurons comes from four male brains. Its 95% interval is 73–99 billion, five female brains gave 67 billion, and the defensible phrasing is about 60–100 billion.", null, "Statistical critique; replies", "Goriely 2024", "https://academic.oup.com/brain/article/148/3/689/7909879", "tit"],
+    ["shape", "The cortical folding law was derived from the physics of a self-avoiding surface under tension. The same model explains how paper balls crumple.", "C", "C, upper edge", "Mota & Herculano-Houzel 2015", "https://doi.org/10.1126/science.aaa9101"],
+    ["dyn", "Whole-brain avalanches in larval zebrafish (τ = 2.01, α = 3.01) match the 3D random-field Ising model, and explicitly not directed percolation.", "C", "C, upper edge (B candidate)", "Ponce-Alvarez et al. 2018", "https://www.sciencedirect.com/science/article/pii/S089662731830953X"],
+    ["dyn", "When one eye is closed, a rat's visual cortex drifts from the crackling relation within four hours and returns by 48 hours, while firing is still suppressed. Firing rates recover only by about 84 hours.", "C", "C (as a regulated index)", "Ma et al. 2019", "https://www.sciencedirect.com/science/article/pii/S0896627319307378"],
+    ["dyn", "Fit range alone changes a spectral exponent. A simulated spectrum with a true exponent of 2 gave 1.97 when fitted over 1–10 Hz and 0.70 over 1–200 Hz.", "D", "Aperiodic exponent: D (effective slope)", "Gerster et al. 2022", "https://link.springer.com/article/10.1007/s12021-022-09581-8"],
+    ["dyn", "Propofol lengthened the inhibitory synaptic decay constant fitted from scalp EEG from 16.7 ms to 43.2 ms before loss of consciousness, matching GABA<sub>A</sub> kinetics measured in vitro.", null, "Kinetic account: B-like for τ<sub>I</sub>", "Brake et al. 2024", "https://www.nature.com/articles/s41467-024-45922-8"],
+    ["dyn", "Wake bouts during sleep have a heavy tail with density exponent 2.2 in mice, 2.3 in rats, 2.0 in cats and 2.3 in humans. The often quoted 1.3 is the cumulative exponent.", null, "C–E, at risk of X", "Lo et al. 2004", "https://doi.org/10.1073/pnas.0408242101"],
+    ["dyn", "Light-bead microscopy recorded up to 970,546 neurons in mouse cortex, and the number of reliable dimensions kept growing with neuron number as a sublinear power law.", null, "B–C; exponent sign", "Manley et al. 2024", "https://www.cell.com/neuron/fulltext/S0896-6273(24)00121-1", "unv"],
+    ["dyn", "Most individual learners improve exponentially. Averaging exponentials with different rates produces the group's “power law of practice”.", "X", "X at the individual level; R as an aggregate", "Heathcote, Brown & Mewhort 2000", "https://doi.org/10.3758/BF03212979"]
+  ];
+  (function () {
+    var host = document.getElementById("fact-list"); if (!host) return;
+    host.innerHTML = FACTS.map(function (f) {
+      var badge = f[2] ? '<span class="grade" data-g="' + f[2] + '">' + f[2] + '</span>' : (/^Below|^Off/.test(f[3]) ? '<span class="offl" style="min-height:1.4rem">Off</span>' : "");
+      var kind = f[0] === "dyn" ? '<span class="chip">Dynamics</span>' : '<span class="chip">Shape</span>';
+      var src = f[5] ? '<a href="' + f[5] + '">' + f[4] + '</a>' : f[4];
+      var flag = f[6] ? " " + FLAG[f[6]] : "";
+      return '<article class="fact" data-part="' + f[0] + '"><p>' + f[1] + '</p><div class="meta">' + kind + badge + '<span>' + f[3] + flag + '</span><span>· ' + src + '</span></div></article>';
+    }).join("");
+  })();
+
+  /* ---------------- Open questions ---------------- */
+  var GAPS = [
+    ["shape", "Run the matched null for neuron D", "Box-count optimal-wiring (Cuntz) trees with matched target density, branch width and balancing factor through the same voxelization and window rule. If they return 1.4, the cost function explains D; if real neurons differ, D carries extra structure.", MORPH + "#crossover"],
+    ["shape", "Plot local slopes against branch spacing", "A fractal gives a plateau in the local slope; a crossover gives a sigmoid that collapses across cells. The 453 bipolar cells and the CA1 arbors already exist.", MORPH + "#crossover"],
+    ["shape", "Extend the window to three decades with EM", "Electron-microscopy volumes (H01, MICrONS) resolve 0.1 µm branches across arbors hundreds of microns wide. This is the decisive test of the limited-range fractal claim.", MORPH + "#crossover"],
+    ["shape", "Audit connectome tails properly", "Apply the full Clauset protocol (maximum likelihood, goodness of fit, likelihood-ratio tests against log-normal and truncated forms) to FlyWire, MICrONS and H01. No group has.", MORPH + "#connectomes"],
+    ["shape", "Give the folding law phylogenetic statistics", "A phylogenetic mixed model and a confidence interval on the human slope of 1.305 are what stand between the law and a rung-B candidacy.", MORPH + "#allometry"],
+    ["shape", "Test fractal electrodes in tissue", "Measure stimulation thresholds on retinal explants and then in an animal implant, against electrodes matched on area, perimeter and gap statistics.", MORPH + "#taylor"],
+    ["dyn", "Sweep a control parameter both ways", "Grade GABA<sub>A</sub> block, optogenetic E/I or a neuromodulator over many levels. Look for a diverging cutoff, collapse across levels and hysteresis on the return leg. No such study was found.", DYN + "#theory"],
+    ["dyn", "Re-analyse public avalanche data with one pipeline", "Use a common bin rule rescaled by the inter-event interval, and run matched latent-drive, subcritical and memory-induced simulations through the same code. This tests the bin-width argument on neutral ground.", DYN + "#avalanches"],
+    ["dyn", "Condition the zebrafish avalanches on state", "If τ falls toward about 1.6 near the most susceptible state, the fish match a swept-field version of their class. " + FLAG.ih, DYN + "#avalanches"],
+    ["dyn", "Refit wake bouts on large sleep cohorts", "Pool nights per person in SHHS or MESA and compare power-law and multi-exponential models by likelihood. No maximum-likelihood reanalysis since 2015 was found.", DYN + "#behaviour"],
+    ["dyn", "Measure fractal fluency with vigilance controls", "A pre-registered EEG study of viewers looking at images of different D, reporting the aperiodic exponent, offset, knee and envelope correlations with vigilance labels. It removes the main confound in the physiology claim.", DYN + "#aperiodic"]
+  ];
+  (function () {
+    var host = document.getElementById("gap-list"); if (!host) return;
+    host.innerHTML = GAPS.map(function (g) {
+      return '<li><h3>' + g[1] + '</h3><p>' + g[2] + '</p><div class="meta"><span class="chip">' + (g[0] === "dyn" ? "Dynamics" : "Shape") + '</span><a href="' + g[3] + '">Where it comes from</a></div></li>';
+    }).join("");
+  })();
+})();
+</script>
+</body>
+</html>

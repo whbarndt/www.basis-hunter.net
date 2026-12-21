@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urban scaling and the pace of life · Scale</title>
+<meta name="description" content="Urban scaling and the pace of life: each claim with its exponent convention (cross-sectional β, temporal a_i, per-capita β − 1, Bettencourt's interaction exponent δ, Taylor exponent b), range in decades, fit method, grade on the benchmark ladder and the report's verification marks, with a simulation of how composition, scatter and dropped zeros set a fitted urban β.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: Cities, society and conflict, Urban scaling and the pace of life subpage. Built only from tokens in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+
+  /* hero */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 { max-width: 22ch; font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
+  .figs.tight .v { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+  .hero-figs { grid-template-columns: minmax(0, 1fr); }
+  .hero-figs > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+
+  /* simulation */
+  .sim { display: grid; gap: var(--s-4); border-top: 3px solid var(--stat); }
+  .sim-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: baseline; justify-content: space-between; }
+  .sim-head .row { gap: var(--s-2); }
+  .sim h2 { font-size: var(--t-lg); font-weight: 600; }
+  .sim h3 { font-size: var(--t-md); font-weight: 600; }
+  .sim .intro { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .sim .ctl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .sim .ctl[hidden] { display: none; }
+  .sim .ctl label, .sim .ctl .lab { font-weight: 600; }
+  .sim output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; font-size: var(--t-sm); }
+  .sim .ctl .seg, .sim .ctl .presets { grid-column: 2 / -1; justify-self: start; }
+  @media (max-width: 520px) { .sim .ctl { grid-template-columns: minmax(0, 1fr) auto; } .sim .ctl label, .sim .ctl .lab, .sim .ctl .seg, .sim .ctl .presets { grid-column: 1 / -1; } }
+  .sim svg { display: block; width: 100%; height: auto; background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); align-items: center; }
+  .key .sw { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+  .key .sw--dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); margin-right: 6px; }
+  .key .sw--comp { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); margin-right: 6px; }
+  .key .sw--zero { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--bad); background: transparent; margin-right: 6px; }
+  .key .sw--out { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); margin-right: 6px; }
+  .key .sw--fit { background: var(--stat); }
+  .key .sw--ref { background: repeating-linear-gradient(90deg, var(--math) 0 6px, transparent 6px 9px); }
+  .key .sw--pois { background: repeating-linear-gradient(90deg, var(--warn) 0 3px, transparent 3px 5px); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stats > div { display: grid; gap: 2px; border-top: 2px solid var(--rule); padding-top: var(--s-2); min-width: 0; }
+  .stats .s-fit { border-color: var(--stat); }
+  .stats .s-ref { border-color: var(--math); }
+  .stats .s-thr { border-color: var(--warn); }
+  .stats b { font-family: var(--f-mono); color: var(--ink); font-weight: 500; font-size: var(--t-sm); overflow-wrap: anywhere; }
+  .sim .read { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink); line-height: 1.5; min-height: 7.5em; }
+  .sim .read b { font-weight: 600; }
+  .realv { display: grid; gap: var(--s-2); border-top: 1px solid var(--rule); padding-top: var(--s-4); }
+  .realv table { font-size: var(--t-xs); }
+  .fine { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; }
+  .caveat { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: var(--s-3) var(--s-4); border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--t-sm); line-height: 1.5; display: grid; gap: var(--s-2); }
+  .caveat .eyebrow { color: var(--warn); }
+  .caveat ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-1); }
+
+  /* markers carried over from the report */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px;
+        border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; margin-inline: 0.1em; }
+  .mk--none { border-color: color-mix(in srgb, var(--ink) 30%, transparent); color: var(--ink); background: var(--paper-3); white-space: normal; line-height: 1.25; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; white-space: normal; line-height: 1.25; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; white-space: normal; line-height: 1.25; }
+  .mk--rev { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: transparent; border-style: dashed; white-space: normal; line-height: 1.25; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); white-space: normal; line-height: 1.25; }
+  .mk--inf { border-color: var(--ink-3); color: var(--ink-2); background: transparent; border-style: dotted; white-space: normal; line-height: 1.25; }
+  .legend li .mk, .legend li .cat { margin: 0; }
+  .legend.wide li { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  .legend.rungs li { grid-template-columns: 6.4rem minmax(0, 1fr); }
+
+  /* presentation categories, from the report's website notes */
+  .cat { display: inline-block; font: 600 0.68rem/1.3 var(--f-ui); letter-spacing: 0.02em; padding: 0.2rem 0.42rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-3); }
+  .cat[data-c="safe"] { color: var(--stat); background: var(--stat-soft); border-color: color-mix(in srgb, var(--stat) 40%, transparent); }
+  .cat[data-c="caveat"] { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+  .cat[data-c="caution"] { color: var(--bad); background: transparent; border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+  .cat[data-c="excl"] { border-style: dashed; border-color: var(--ink-3); }
+  .gq { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .gq b { color: var(--ink); }
+
+  /* headline strip, "does not show" line, "not power laws" box */
+  .hl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--stat); border-bottom: 1px solid var(--rule); margin-block: var(--s-4); font-size: var(--t-sm); line-height: 1.45; }
+  .hl > div { padding: var(--s-3) var(--s-3) var(--s-3) 0; min-width: 0; display: grid; gap: var(--s-1); align-content: start; }
+  .hl > div + div { padding-left: var(--s-3); border-left: 1px solid var(--rule); }
+  .hl .k { font: 600 var(--t-xs)/1.2 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  @media (max-width: 760px) { .hl { grid-template-columns: minmax(0, 1fr); } .hl > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
+  .dns { border-left: 3px solid var(--warn); padding: var(--s-2) 0 var(--s-2) var(--s-4); max-width: var(--measure); font-size: var(--t-sm); line-height: 1.5; margin-top: var(--s-4); }
+  .dns b:first-child { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--warn); margin-right: 0.35rem; }
+  .notpl { border: 1px dashed var(--ink-3); border-radius: var(--radius); padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-3); max-width: 52rem; margin-top: var(--s-5); font-size: var(--t-sm); line-height: 1.5; }
+  .notpl ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); }
+  .say { border-left: 3px solid var(--stat); padding: var(--s-2) 0 var(--s-2) var(--s-4); max-width: var(--measure); font-size: var(--t-md); line-height: 1.5; margin-top: var(--s-4); }
+  .say b:first-child { display: block; font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--stat); margin-bottom: var(--s-1); }
+
+  /* tables */
+  .table-wrap table { min-width: 640px; }
+  .t-mid table { min-width: 780px; }
+  .t-wide table { min-width: 980px; }
+  .t-xwide table { min-width: 1480px; }
+  .t-narrow table { min-width: 0; }
+  td.n, th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+  table .lead { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .count { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .sc td:first-child { font-family: var(--f-mono); color: var(--ink-3); white-space: nowrap; }
+  .sc td:nth-child(2) { min-width: 11rem; }
+  .sc td:nth-child(3) { min-width: 7.5rem; }
+  .sc td:nth-child(4), .sc td:nth-child(5), .sc td:nth-child(6) { min-width: 9.5rem; }
+  .sc td:nth-child(7), .sc td:nth-child(8), .sc td:nth-child(9) { min-width: 8.5rem; }
+  .sc td:nth-child(10) { min-width: 7rem; }
+  .gr td:first-child { min-width: 12rem; }
+  .gr td:nth-child(2) { min-width: 7rem; }
+  .cor td:first-child { font-family: var(--f-mono); color: var(--ink-3); min-width: 0; }
+  .cor td { min-width: 12rem; }
+  .gaps td:first-child { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); min-width: 12rem; }
+  .gaps td { min-width: 10rem; }
+  .dir { font-family: var(--f-ui); font-weight: 600; font-size: var(--t-xs); }
+
+  /* prose blocks */
+  .eq { font-family: var(--f-display); font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-style: italic; padding: var(--s-1) 0; overflow-wrap: anywhere; }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+  h3.sub .cat { vertical-align: 0.2em; margin-left: 0.3rem; }
+  h2 .cat { vertical-align: 0.55em; margin-left: 0.3rem; letter-spacing: 0.02em; }
+  .prose h3 + p, .prose h3 + ul { margin-top: var(--s-3); }
+  .card.side { display: grid; gap: var(--s-3); align-content: start; }
+  .side h4 { font: 700 var(--t-sm)/1.3 var(--f-ui); }
+  .side .who { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); font-weight: 600; }
+  .side ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); font-size: var(--t-sm); line-height: 1.5; }
+  .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .side blockquote { margin: 0; padding-left: var(--s-3); border-left: 2px solid var(--rule); font-style: italic; font-size: var(--t-sm); line-height: 1.5; }
+  .block { margin-top: var(--s-5); }
+  .grid-sides { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); margin-top: var(--s-4); }
+
+  /* facts and sources */
+  .sources a { word-break: break-word; }
+  .src-group { column-span: all; font: 700 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); list-style: none; margin: var(--s-4) 0 var(--s-2) -1.2em; }
+  .src-group:first-child { margin-top: 0; }
+  .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-4); margin-top: var(--s-5); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="society" data-page="Urban scaling and the pace of life"></header>
+
+<main id="main">
+<!-- HERO -->
+<section class="wrap hero hero--stat" aria-labelledby="page-title">
+<div class="hero-grid">
+<div class="stack">
+<span class="eyebrow">Cities, society and conflict · Urban scaling and the pace of life</span>
+<h1 id="page-title">Urban scaling is a reproducible elasticity inside each country, not a universal <em>1.15</em>, and the walking-speed law rests on fifteen towns</h1>
+<p class="lede">Two domains from the Cities, society and conflict report. Its defensible sentence: “Within a country and a fixed city definition, many totals scale with population with elasticities of about 0.8–1.3; the values are reproducible regressions, depend on how cities are defined, and are partly explained by who lives in cities and what industries they host.” The theory's derived interaction exponent, 1/6, misses its one direct test, and walking speed against city size is a log-linear fit on fifteen towns that age and sex composition explains.</p>
+<p class="small muted ui">Part of the <a href="society.html">Cities, society and conflict</a> section, which holds the full master claim table, the synthesis on measurement and denominators, identifiability and the bridge to fractal biology. City sizes, Zipf's law, fractal urban form and street networks are on <a href="society-form.html">the urban form page</a>; war sizes, terrorism and pandemics are on <a href="society-conflict.html">the conflict and outbreaks page</a>. Content from the research report <i>Cities society and conflict scaling laws</i>, whose recurring lesson is that “in social systems, how the unit is defined, what the count is divided by and which events are sampled set the exponent more than the dynamics do.”</p>
+<div class="figs tight hero-figs" role="list">
+<div role="listitem"><span class="v">β 1.10–1.13</span><span class="k">US metropolitan GDP against population: 1.11, 1.12 and 1.10 in 1969, 1989 and 2008, by ordinary least squares on logs across about 360 metropolitan areas spanning roughly 2.5 decades of population <span class="mk mk--ih">derived; approximate</span>. That is 7–9% more per capita per doubling <span class="mk mk--ih">derived</span>, not 15%. “The strongest empirical fact in urban scaling”, and a within-country elasticity for one delineation: grade <span class="grade" data-g="R">R</span>.</span></div>
+<div role="listitem"><span class="v">δ 0.08–0.13, not 1/6</span><span class="k">Per-capita contact exponent measured on Portuguese mobile and UK landline call records (total contacts scale as N<sup>1.08–1.13</sup>). Every contact (degree) interval excludes the 1 + 1/6 = 1.167 that Bettencourt's 2013 theory derives with H = 1 <span class="mk mk--ih">derived</span>. The theory is exact given H, “A (model)”; δ = 1/6 as a prediction is <span class="grade" data-g="X">X</span>.</span></div>
+<div role="listitem"><span class="v">1.46 → 1.00</span><span class="k">EU cinema use: β under the log-normal fluctuation model equivalent to OLS on logs, and with the Taylor exponent of the fluctuations left free (Leitão et al.). The estimator's model of noise moves β by more than its confidence interval: grade <span class="grade" data-g="E">E</span>.</span></div>
+<div role="listitem"><span class="v">0.09 ± 0.02, 15 towns</span><span class="k">Walking speed against population, a log–log re-plot of a log-linear fit on 15 towns in six countries over about 2.6 decades. A logarithm reproduces the “exponent” <span class="mk mk--ih">derived</span>, age and sex composition reproduces the slope, and across 31 countries' largest cities (23 of 28 above one million) population correlates with a pace index at r = −0.07 (n.s.). <span class="grade" data-g="X">X</span> as a scaling law.</span></div>
+</div>
+</div>
+
+<div class="panel sim" aria-labelledby="sim-h">
+<div class="sim-head">
+<h2 id="sim-h">A fitted urban β can exceed 1 with no interaction at all, and a tight fit to totals says little about per-capita output</h2>
+<span class="row"><span class="chip chip--stat">In-site simulation</span><span class="chip chip--warn">Illustration, not data</span></span>
+</div>
+<p class="intro">A seeded system of 360 cities with heavy-tailed populations from 5 × 10⁴ to 2 × 10⁷, the report's approximate US metropolitan range. Choose what generates each city's total, then fit Y ∝ N<sup>β</sup> the canonical way: ordinary least squares of ln Y on ln N with heteroskedasticity-robust errors. The upper panel shows totals, where any extensive quantity lines up; the lower panel shows the same cities per capita, where the population effect, if any, lives. Verdicts come from the settings and from 60 further seeded systems, not from the one draw shown.</p>
+<div class="ctl">
+<span class="lab" id="mode-l">What generates Y</span>
+<div class="seg" id="sim-mode" role="group" aria-labelledby="mode-l">
+<button type="button" data-m="none" aria-pressed="true">Per capita independent of size</button>
+<button type="button" data-m="comp" aria-pressed="false">Composition only</button>
+<button type="button" data-m="rare" aria-pressed="false">Rare count, zeros dropped</button>
+</div>
+</div>
+<div class="ctl">
+<label for="sim-sig">Per-capita scatter σ (ln units)</label>
+<input type="range" id="sim-sig" min="0.05" max="0.6" step="0.01" value="0.25">
+<output id="sim-sig-out" for="sim-sig">0.25</output>
+</div>
+<div class="ctl" id="ctl-k" hidden>
+<label for="sim-k">Rise in high-output share per decade of N</label>
+<input type="range" id="sim-k" min="0" max="0.2" step="0.01" value="0.12">
+<output id="sim-k-out" for="sim-k">0.12</output>
+</div>
+<div class="ctl" id="ctl-c" hidden>
+<label for="sim-c">Expected count in a city of 100,000</label>
+<input type="range" id="sim-c" min="0" max="1000" step="1" value="534">
+<output id="sim-c-out" for="sim-c">2.0</output>
+</div>
+<div class="ctl" id="ctl-b" hidden>
+<label for="sim-b">Generating β of the count</label>
+<input type="range" id="sim-b" min="0.8" max="1.3" step="0.01" value="1">
+<output id="sim-b-out" for="sim-b">1.00</output>
+</div>
+<div class="ctl">
+<span class="lab" id="cut-l">Smallest city fitted</span>
+<div class="seg" id="sim-cut" role="group" aria-labelledby="cut-l">
+<button type="button" data-n="50000" aria-pressed="true">all, from 5 × 10⁴</button>
+<button type="button" data-n="100000" aria-pressed="false">10⁵</button>
+<button type="button" data-n="500000" aria-pressed="false">5 × 10⁵</button>
+</div>
+</div>
+<div class="ctl">
+<span class="lab">Random seed</span>
+<span class="row"><button type="button" class="btn btn--ghost" id="sim-seed">Draw again with a new seed</button><output id="sim-seed-out">seed 1</output></span>
+</div>
+<svg id="sim-svg" viewBox="0 0 560 470" role="img" aria-labelledby="sim-svg-t">
+<title id="sim-svg-t">Upper panel: total output against population on logarithmic axes with the least-squares line. Lower panel: output per capita against population with the fitted slope β − 1.</title>
+</svg>
+<div class="key" aria-hidden="true">
+<span><span class="sw sw--dot"></span>city in the fit</span>
+<span><span class="sw sw--comp"></span>composition mode: shade rises with the high-output share</span>
+<span><span class="sw sw--out"></span>below the smallest city fitted</span>
+<span><span class="sw sw--zero"></span>zero count, dropped before logs</span>
+<span><span class="sw sw--fit"></span>OLS on logs, slope β̂ (upper) and β̂ − 1 (lower)</span>
+<span><span class="sw sw--ref"></span>β = 1, no change per capita</span>
+<span><span class="sw sw--pois"></span>Poisson likelihood with zeros kept</span>
+</div>
+<div class="stats" id="sim-stats" aria-hidden="true"></div>
+<p class="read" id="sim-read" aria-live="polite">The simulation needs JavaScript. The results it illustrates are set out in the sections below.</p>
+
+<div class="realv">
+<h3>Reported values beside it, from the report (not simulated)</h3>
+<div class="table-wrap t-narrow">
+<table>
+<thead><tr><th>What</th><th class="n">Value</th><th>Grade or mark</th></tr></thead>
+<tbody>
+<tr><td>US MSA GDP, 1969 / 1989 / 2008 (Bettencourt 2013)</td><td class="n">1.11 / 1.12 / 1.10</td><td><span class="grade" data-g="R">R</span></td></tr>
+<tr><td>R² of a power law to US MSA totals if per-capita output were independent of size, against the observed fit (Shalizi)</td><td class="n">0.94 vs 0.96</td><td><span class="mk mk--none">Unflagged in report</span></td></tr>
+<tr><td>EU cinema use, OLS-equivalent model vs Taylor exponent free (Leitão)</td><td class="n">1.46 vs 1.00</td><td><span class="grade" data-g="E">E</span></td></tr>
+<tr><td>Swedish total wages; per-capita exponent with individual controls (Keuschnigg)</td><td class="n">1.082 ± 0.022; 0.028 ± 0.009</td><td><span class="gq"><b>Not on ladder</b> (causal); 39–66% composition</span></td></tr>
+<tr><td>US new patents, 2001 (Bettencourt 2007)</td><td class="n">1.27 [1.25, 1.29], adj-R² 0.72</td><td><span class="mk mk--unv">n column order unverified</span></td></tr>
+<tr><td>England and Wales patents at 14 persons/ha, no commuting (Arcaute)</td><td class="n">0.98 [0.84, 1.13]</td><td><span class="grade" data-g="X">X</span> <span class="gq">(superlinearity, in this system)</span></td></tr>
+<tr><td>US firearm homicides, complete 2020 NCHS data (Figueira)</td><td class="n">0.967 [0.921, 1.013]</td><td><span class="grade" data-g="R">R</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="fine">Doubling arithmetic, from the report's conventions: per-capita change per doubling is 2<sup>β−1</sup> − 1, so β = 1.12 is about 8.7% per doubling, not 12% <span class="mk mk--ih">derived; coordinator-checked</span>.</p>
+</div>
+
+<div class="caveat">
+<span class="eyebrow">What this picture cannot show</span>
+<ul>
+<li>That real urban superlinearity is composition. The report's evidence is that composition explains 39–66% of the Swedish wage exponent and that industry shares absorb the US population term, while “about 34–61% of the wage exponent remains” after controls. Composition and interaction accounts get equal billing; this simulation builds the composition-only case to show it is sufficient for β &gt; 1, not that it is the whole story.</li>
+<li>Definitional effects. Arcaute's more than 20,000 delineations of England and Wales and Louf and Barthelemy's sign flip of per-capita CO₂ come from redrawing boundaries, which a list of cities with fixed populations cannot reproduce.</li>
+<li>Leitão's point that the Taylor exponent of the fluctuations decides β in half of 15 datasets. Here the scatter is log-normal with a fixed σ, which is the model OLS on logs assumes.</li>
+<li>That dropping zeros always flattens β. The report labels that direction <span class="mk mk--inf">writer's inference</span>, and notes that top-k censoring does the opposite and “manufactures sublinearity”.</li>
+</ul>
+</div>
+<p class="fine"><span class="mk mk--ih">in-site</span> From the report: OLS on ln Y against ln N with heteroskedasticity-robust errors as the canonical estimator; the US MSA range of about 5 × 10⁴ to 2 × 10⁷; per-capita exponent β − 1 and the doubling effect 2<sup>β−1</sup> − 1; Shalizi's point that per-capita independence still gives a high R² for totals, and the reporting standard's “per-capita R²”; industry shares and individual controls as composition controls; the need to drop zeros before taking logs, with Alves et al.'s “at least one case of homicide” as an example; Poisson or negative-binomial models with zeros retained as the report's remedy; Bettencourt and Lobo's European sample above 500,000. Illustrative and not from the report: 360 cities; populations drawn from a Pareto distribution with ζ = 1 truncated to the range above; the scatter σ; a high-output activity four times as productive per person as the rest, with a base share of 0.08, a gradient set by the slider and its own noise of 0.05; Poisson counts with log-normal overdispersion; the 60 replicate seeds; the Poisson fit by iteratively reweighted least squares with sandwich errors. Runs are seeded and repeatable. Fitting relations, rather than distributions, is covered on <a href="foundations-fitting.html#relations">Fitting and testing</a>.</p>
+<noscript><p class="fine">The simulation needs JavaScript. The page's text and tables do not.</p></noscript>
+</div>
+</div>
+
+<nav class="toc" aria-label="On this page">
+<a href="#markers">Markers and grades</a><a href="#conventions">Conventions</a><a href="#urban">Urban scaling</a><a href="#elasticity">The OLS core</a><a href="#theory">The 1/6 theory</a><a href="#definitions">Definitions, fluctuations, composition</a><a href="#trajectories">Individual cities</a><a href="#cross-country">Countries and archaeology</a><a href="#mechanisms">Mechanisms</a><a href="#regression">Regression and crime</a><a href="#recent">Recent work</a><a href="#urban-grades">Urban grades</a><a href="#pace">Pace of life</a><a href="#walking">Walking speed</a><a href="#contacts">Phone contacts</a><a href="#wages">Innovation and wages</a><a href="#other-pace">Other pace indicators</a><a href="#singularity">Organisms and singularities</a><a href="#pace-grades">Pace grades</a><a href="#measurement">Measurement</a><a href="#derived">Derived exponents</a><a href="#scorecard">Scorecard</a><a href="#popular">Popular claims</a><a href="#corrections">Corrections</a><a href="#open">Open questions</a><a href="#facts">Facts</a><a href="#sources">Sources</a>
+</nav>
+</section>
+
+<!-- MARKERS -->
+<section class="wrap sec" id="markers" aria-labelledby="markers-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">How to read this page</span><p class="note">Grades, exponent conventions and verification marks are copied from the report. None is raised.</p><p class="note">The ladder comes from the reports behind <a href="physics.html#grades">Physics of scaling</a>; the standard for fitting a relation is on <a href="foundations-fitting.html#checklist-relation">Fitting and testing</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="markers-h">Each claim carries a ladder rung, an exponent convention and the report's verification marks</h2>
+<p>For each area the report gives the laws, the evidence (data, decades, method), the mechanisms (labelled descriptive, constraint or causal), the grade and what would change it. It asks two questions of every exponent: was it measured over enough range, by a method that could have rejected it, and does anything other than the exponent itself tie it to a mechanism? This page carries two of the report's seven areas, urban scaling and the pace of life, and rows 1–18 and 86–94 of its 94-row master claim table.</p>
+</div>
+<div class="two">
+<div class="card">
+<span class="eyebrow">Verification marks, carried over unchanged</span>
+<ul class="legend wide" style="margin-top: var(--s-4)">
+<li><span><span class="mk mk--ih">derived</span></span><span><b>[derived].</b> “Arithmetic by the researchers, the coordinator or the writer from cited numbers.” “Coordinator-checked” or “writer-checked” is added where the report says it was re-run.</span></li>
+<li><span><span class="mk mk--unv">unverified</span></span><span><b>[unverified].</b> “From background knowledge, an unopened source, or a fetch-tool summary that could not be checked.”</span></li>
+<li><span><span class="mk mk--dag">†</span></span><span><b>Dagger.</b> “A standard source whose full text was not opened, so its numbers come from abstracts, secondary sources or memory.”</span></li>
+<li><span><span class="mk mk--inf">writer's inference</span></span><span><b>Writer's inference.</b> “A conclusion drawn in this synthesis and not stated by any source.” The report also labels one step “[standard econometrics; inference]”; that label is kept in its words.</span></li>
+<li><span><span class="mk mk--unv">verify</span></span><span><b>Verify.</b> The report flags a citation it gives from memory, and any arXiv identifier dated after mid-2026, with “verify”. On this page it marks the 1960 doomsday date and citation, and items from the report's “Verify before citing” list.</span></li>
+<li><span><span class="mk mk--pre">preprint</span></span><span><b>Peer-review status</b> “is given for every 2024–2026 item.” Peer-reviewed recent items carry <span class="mk mk--rev">peer-reviewed</span>; preprints and working papers carry this label.</span></li>
+<li><span><span class="mk mk--none">Unflagged in report</span></span><span>The report attaches no mark. It does not say that unmarked values were checked against their sources, so this page does not call them checked. The label is used on fact cards and in the simulation's table of reported values.</span></li>
+<li><span><span class="mk mk--ih">in-site</span></span><span>The simulation made for this page. It illustrates a sourced point and is not evidence for it.</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)"><b>Access limits.</b> “Several researchers met paywalls, CAPTCHAs, rate limits or exhausted search budgets … So ‘no study found’ means a gap in the search, not proof of absence. Where two note files conflict, this report names the conflict, and it prefers the reading that came from a primary text.”</p>
+</div>
+<div class="card">
+<span class="eyebrow">The series benchmark ladder</span>
+<ul class="legend rungs" style="margin-top: var(--s-4)">
+<li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more asymptotic decades; two or more exponents tied by a relation; corrections fitted; convergence across microscopically different systems.</span></li>
+<li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation.</b> Multiple signatures, <i>or</i> a parameter-free universal number; class assignment explained microscopically.</span></li>
+<li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established, class or mechanism contested.</b> A power law or collapse over about 1–3 decades; mechanism disputed.</span></li>
+<li><span><span class="grade" data-g="D">D</span></span><span><b>Effective or pre-asymptotic.</b> Reproducible, but known to differ from any asymptotic value, or a properly fitted index over a limited window.</span></li>
+<li><span><span class="grade" data-g="E">E</span></span><span><b>Non-universal or tunable.</b> The exponent varies continuously with system, definition, method, policy or era.</span></li>
+<li><span><span class="grade" data-g="R">R</span></span><span><b>Empirical regression or descriptive law.</b> No claim to asymptotic universality; usually least squares on log–log axes, with limited model comparison.</span></li>
+<li><span><span class="grade" data-g="X">X</span></span><span><b>Violated or refuted.</b> The claim as stated fails a test.</span></li>
+<li><span><span class="gq"><b>A (model)</b></span></span><span>“An exact result inside a model.” Written here as a plain label, never as a solid rung-A chip.</span></li>
+<li><span><span class="gq"><b>Not on ladder</b></span></span><span>“Thresholds, linear laws, elasticities, shares, model outputs and causal effects that are not exponents.” <b>Untested</b>: “no fit of the stated form exists”. <b>Unestablished</b>: “a claim whose test has not been run or whose evidence cannot bear it.” <b>Not testable as stated</b> is used for the urban finite-time singularity.</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)">The ladder “ranks claims by how many independent kinds of evidence they combine. Range matters, but it is neither necessary nor sufficient.” Following the coordinator's instruction, <strong>“a tail with fewer than about 100 events above x<sub>min</sub>, or fitted over fewer than about two decades, is graded no higher than C/D.”</strong> The urban and pace-of-life claims are regressions rather than tails, and most sit at R. Intermediate grades (“X/R”, “R/E”, “E/X”) are kept where the researchers assigned them, and mechanisms are labelled at three levels: <b>descriptive</b> (Y follows a form over a stated range), <b>constraint</b> (the exponent is what a constraint forces) and <b>causal</b> (intervening on a parameter moves the exponent as predicted).</p>
+</div>
+</div>
+
+<div class="two block" id="conventions">
+<div class="card">
+<span class="eyebrow">Exponent conventions used on this page</span>
+<ul class="legend wide" style="margin-top: var(--s-4)">
+<li><span><b>β</b></span><span>Urban indicator–population elasticity, Y ∝ N<sup>β</sup>, <strong>fitted across cities at one time</strong> (cross-sectional; also written b or β<sub>T</sub>, “transversal”).</span></li>
+<li><span><b>β − 1</b></span><span>Per-capita exponent: Y/N ∝ N<sup>β−1</sup>. <strong>The doubling effect is 2<sup>β−1</sup> − 1, not β − 1.</strong></span></li>
+<li><span><b>a<sub>i</sub></b></span><span>Temporal exponent of one city along its own trajectory (also β<sub>i</sub>). Bettencourt et al. 2020: a<sub>i</sub> = β + η/γ<sub>i</sub>, with η the growth rate of the intensive prefactor and γ<sub>i</sub> the city's population growth rate.</span></li>
+<li><span><b>δ</b></span><span>Bettencourt's per-capita interaction exponent: contacts per capita ∝ N<sup>δ</sup>, which is β − 1 of total contacts. Theory: 1/6.</span></li>
+<li><span><b>b</b> (Leitão's δ)</span><span>Taylor's-law exponent of the fluctuations, Var ∝ mean<sup>b</sup>. Leitão et al. write it δ; <strong>it is not Bettencourt's δ</strong>. On this page it is written b, “the Taylor exponent”.</span></li>
+<li><span><b>ν, α, H, D</b></span><span>In Bettencourt 2013: ν is the network-volume exponent (5/6 at H = 1), α the land-area exponent (2/3; not a tail index), D the dimension of space and H the dimension of a person's path.</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)"><b>Worked conversions</b> <span class="mk mk--ih">derived</span>: urban β = 1.12 means 2<sup>0.12</sup> − 1 ≈ 8.7% more per capita per doubling, not 12%. US GDP at 1.10–1.13 is 7–9% per doubling. Per-capita contact exponents of 0.08–0.13 are 5.7–9.4% more contacts per person per doubling. Walking speed's 0.09 is about 6.4% per doubling.</p>
+</div>
+<div class="stack">
+<div class="card">
+<span class="eyebrow">Two deltas, one symbol</span>
+<p class="small" style="margin-top: var(--s-3)">The report's conventions table lists δ twice: as Bettencourt's per-capita interaction exponent (theory 1/6) and, under the Taylor's-law exponent b, as Leitão's name for that exponent. They measure different things. Bettencourt's δ says how fast contacts per person rise with city size; Leitão's δ says how the variance of a city's output rises with its expected output, and it is a nuisance parameter that decides which likelihood model, and so which β, the data prefer. Where this page quotes Leitão it writes “Taylor exponent b (Leitão's δ)”.</p>
+</div>
+<div class="card" id="categories">
+<span class="eyebrow">How each claim is presented, from the report's website notes</span>
+<ul class="legend wide" style="margin-top: var(--s-4)">
+<li><span><span class="cat" data-c="safe">Headline, with caveat</span></span><span>The report's “safe headline examples (with stated caveat)”: stated with convention, decades, data and method, and called “regularities” or “power laws over the observed range”. Here: the within-country US GDP elasticity 1.10–1.13; clustering invariance in phone networks.</span></li>
+<li><span><span class="cat" data-c="caveat">Caveat required</span></span><span>Carries a “what this does not show” line. Here: urban β (definition, composition); contact scaling (phone sampling).</span></li>
+<li><span><span class="cat" data-c="caution">Cautionary example</span></span><span>Used “to teach conventions, definitions, truncation and second observables”. Here: δ = 1/6; universal 0.85/1.15; walking speed ∝ N<sup>0.09</sup>; finite-time singularities.</span></li>
+<li><span><span class="cat" data-c="excl">Not a power law</span></span><span>Appears only in a “regular but not power-law” box. Here: the heat island (logarithmic) and Marchetti's constant (an aggregate mean).</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)">The website notes name claims, not table rows; matching them to rows of the <a href="#scorecard">scorecard</a> and attaching them to headings is this page's reading.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- URBAN OVERVIEW -->
+<section class="wrap sec" id="urban" aria-labelledby="urban-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Urban scaling</span><p class="note">Scorecard rows 1–18.</p><p class="note">Exponents are cross-sectional β unless labelled a<sub>i</sub>; per-capita changes use 2<sup>β−1</sup> − 1.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="urban-h">Urban scaling is a robust regression, not a law: a reproducible elasticity inside each country, not a universal 1.15 <span class="cat" data-c="caveat">Caveat required</span></h2>
+<p>Bettencourt and colleagues fitted Y ∝ N<sup>β</sup> by OLS on logs to roughly 300–400 functional urban units per country and reported socioeconomic β ≈ 1.1–1.3 and infrastructure β ≈ 0.77–0.87. The most reproducible number is US metropolitan GDP at 1.10–1.13. Redefining the city, changing the model of fluctuations or controlling for who lives in cities each moves β by more than its confidence interval, and individual cities do not grow along the cross-sectional line.</p>
+</div>
+<div class="hl">
+<div><span class="k">Observable</span><span>Totals (GDP, wages, patents, crimes, road length) against population, one country and one year at a time.</span></div>
+<div><span class="k">Convention</span><span>Cross-sectional β; per-capita exponent β − 1.</span></div>
+<div><span class="k">Range</span><span>About 5 × 10⁴ to 2 × 10⁷ people for US MSAs, roughly 2.5 decades <span class="mk mk--ih">derived; approximate</span>.</span></div>
+<div><span class="k">Reads as</span><span>US GDP <span class="grade" data-g="R">R</span>; universal 1.15/0.85 <span class="grade" data-g="E">E</span>; δ = 1/6 <span class="grade" data-g="X">X</span>; theory <span class="gq"><b>A (model)</b></span>.</span></div>
+</div>
+<p class="dns"><b>What this does not show</b>That one β holds across countries, city definitions or indicators; that the exponent comes from social interaction rather than from composition and industry mix; that a power law fits better than a logarithm or a spline (it does not, on US GDP per capita); or that any one city will follow the cross-sectional line as it grows.</p>
+</div>
+</div>
+</section>
+
+<!-- ELASTICITY -->
+<section class="wrap sec" id="elasticity" aria-labelledby="el-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">The empirical core</span><p class="note">Scorecard rows 1 and 2.</p><p class="note">“adj-R²” is the adjusted R² of the fit to totals, which is dominated by the trivial N¹ trend.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="el-h">The empirical core is OLS on about 300–400 units per country over roughly 2.5 decades, and its steadiest number is US GDP at 1.10–1.13 <span class="cat" data-c="safe">Headline, with caveat</span></h2>
+<p>The canonical evidence is a set of national cross-sections fitted by ordinary least squares on ln Y against ln N, with heteroskedasticity-robust errors. No functional-form comparison, count model or reduced-major-axis fit was reported.</p>
+</div>
+<div class="prose">
+<p>Bettencourt, Lobo, Helbing, Kühnert and West used “integrated economic and social units, usually referred to as unified labor markets”: US metropolitan statistical areas (MSAs), European Larger Urban Zones and Chinese Urban Administrative Units. “Fits to data were performed by using ordinary least-squares with a correction for heteroskedasticity” (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329">Bettencourt et al. 2007</a>). The rows the researchers could extract:</p>
+</div>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>Indicator</th><th class="n">β [95% CI]</th><th class="n">adj-R²</th><th class="n">n</th><th>Country, year</th></tr></thead>
+<tbody>
+<tr><td class="lead">New patents</td><td class="n">1.27 [1.25, 1.29]</td><td class="n">0.72</td><td class="n">331</td><td>US 2001</td></tr>
+<tr><td class="lead">Total wages</td><td class="n">1.12 [1.09, 1.13]</td><td class="n">0.96</td><td class="n">361</td><td>US 2002</td></tr>
+<tr><td class="lead">Serious crimes</td><td class="n">1.16 [1.11, 1.18]</td><td class="n">0.89</td><td class="n">287</td><td>US</td></tr>
+<tr><td class="lead">New AIDS cases</td><td class="n">1.23 [1.18, 1.29]</td><td class="n">0.76</td><td class="n">93</td><td>US</td></tr>
+<tr><td class="lead">Total electrical consumption</td><td class="n">1.07 [1.03, 1.11]</td><td class="n">0.88</td><td class="n">392</td><td>US</td></tr>
+<tr><td class="lead">GDP</td><td class="n">1.15 [1.06, 1.23]</td><td class="n">0.96</td><td class="n">295</td><td>China 2002</td></tr>
+<tr><td class="lead">Total housing</td><td class="n">1.00 [0.99, 1.01]</td><td class="n">0.99</td><td class="n">316</td><td>US 1990</td></tr>
+<tr><td class="lead">Total employment</td><td class="n">1.01 [0.99, 1.02]</td><td class="n">0.98</td><td class="n">331</td><td>US 2001</td></tr>
+<tr><td class="lead">Gasoline stations</td><td class="n">0.77 [0.74, 0.81]</td><td class="n">0.93</td><td class="n">318</td><td>US 2001</td></tr>
+<tr><td class="lead">Electrical cables</td><td class="n">0.87 [0.82, 0.92]</td><td class="n">0.75</td><td class="n">380</td><td>Germany 2002</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Bettencourt et al. 2007, Table 1, as extracted. The crime, AIDS and electricity rows come from the pace-of-life researcher's reading of the PMC table; the urban-scaling researcher could not re-open it (the PNAS PDF returned 403), and <span class="mk mk--unv">the column assignment of n is unverified</span>. The report's verify list asks for serious crime 1.16, AIDS 1.23, electricity 1.07 and the n column order to be checked against PNAS 104:7301.</p>
+
+<div class="prose block">
+<p><strong>The 2010 follow-up added residuals that persist for decades.</strong> US gross metropolitan product (GMP) in 2006 scaled as <strong>β = 1.126 [1.101, 1.149]</strong> across about 360 MSAs. The residuals, scale-adjusted metropolitan indicators (SAMIs), are Laplace-distributed, with σ = 0.07 for income, 0.17 for violent crime and 0.42 for patents, and their autocorrelation times are about 19 years for patents and 35 for income (<a href="https://pdodds.w3.uvm.edu/research/papers/others/2010/bettencourt2010a.pdf">Bettencourt et al. 2010</a>). The population range of a US MSA sample is about 5 × 10⁴ to 2 × 10⁷, roughly 2.5 decades <span class="mk mk--ih">derived; approximate; not stated in the fetched text</span>.</p>
+<p><strong>US MSA GDP at β ≈ 1.10–1.13 is the single most reproducible number in the field.</strong> It was 1.11 [1.09, 1.13] in 1969, 1.12 [1.10, 1.14] in 1989 and 1.10 [1.08, 1.13] in 2008 (<a href="https://www.colorado.edu/socialreactors/sites/default/files/attached-files/bettencourt_2013_science.pdf">Bettencourt 2013</a>); 1.12 [1.10, 1.15] on 366 MSAs in Shalizi's reanalysis; and 1.11 under Leitão's best likelihood model. In the report's words, “that stability is real, and it is the strongest empirical fact in urban scaling. It is also a <em>within-country elasticity</em>, over about 2.5 decades, for one delineation.”</p>
+<p><strong>The grade is R.</strong> It is robust across decades and survives Leitão, but a power law is not preferred over a logarithm or a spline, and the range is about 2.5 decades. Shalizi found that logarithmic, logistic and spline fits to per-capita GMP all give the same RMS error, about 0.23 (<a href="https://arxiv.org/pdf/1102.4101">Shalizi 2011</a>). The “universal 1.15 socioeconomic, 0.85 infrastructure” is graded <span class="grade" data-g="E">E</span>: it “moves with definition, cutoff, fluctuation model, region, period and indicator complexity”.</p>
+</div>
+<p class="dns"><b>What this does not show</b>A power law preferred over other forms (none was tested in the 2007 paper; a logarithm and a spline match it on per-capita GMP); a value outside the US, outside one delineation or outside about 2.5 decades of population; or that the adjusted R² values near 0.96 measure a population effect, since per-capita independence alone gives 0.94.</p>
+</div>
+</div>
+</section>
+
+<!-- THEORY -->
+<section class="wrap sec" id="theory" aria-labelledby="th-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">The 1/6 theory</span><p class="note">Scorecard rows 3–8.</p><p class="note">δ here is Bettencourt's per-capita interaction exponent.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="th-h">The 1/6 derivation is exact given H = 1, H is assumed, and the derivation's one direct test misses <span class="cat" data-c="caution">Cautionary example: δ = 1/6</span></h2>
+<p>Bettencourt's 2013 theory derives δ = H/[D(D + H)], which is 1/6 for a two-dimensional city and a path dimension H = 1, and predicts β = 7/6 for outputs and 5/6 for network volume. The value of H is argued, not measured; per-capita phone contacts scale at 0.08–0.13.</p>
+</div>
+<div class="prose">
+<p><strong>Four assumptions</strong> (<a href="https://www.colorado.edu/socialreactors/sites/default/files/attached-files/bettencourt_2013_science.pdf">Bettencourt 2013</a>):</p>
+<ol>
+<li>A mixing population, in which “citizens can explore it fully given the resources at their disposal”.</li>
+<li>Incremental, decentralized network growth.</li>
+<li>Bounded human effort, so the per-person interaction cost G does not depend on N.</li>
+<li>Outputs proportional to local interactions, “Y = GN²/A<sub>n</sub> ∝ N<sup>(1+δ)</sup>”.</li>
+</ol>
+<p>With land area A ∝ N<sup>D/(D+H)</sup>, the per-capita interaction exponent is</p>
+<p class="eq">δ = H / [D(D + H)]</p>
+<p>For D = 2 and H = 1 this gives δ = 1/6, outputs β = 7/6, network volume ν = 5/6 and land area α = 2/3. <strong>Label: A (model)</strong>, exact given H.</p>
+<p><strong>H = 1 is an argument.</strong> In the paper's words, “H = 1 corresponds to the most natural assumption, that these costs are proportional to the linear extent (diameter) of the city”, and “while I leave H as a parameter in the main text, I expect that it would naturally be of order H ≈ 1.” δ is sensitive to that choice: H = 1/2 gives 1/10 and H = 2 gives 1/4 <span class="mk mk--ih">derived</span>. The theory's own table gives observed δ in [0.00, 0.25], which spans H from 0 to 2, “so the data do not pin H.”</p>
+<p><strong>The research brief got the formula wrong.</strong> The coordinator's brief wrote δ = H/D with H = 1/3, which lands on 1/6 by a different route. Under the paper's formula, H = 1/3 would give δ = (1/3)/(2 · 7/3) = 1/14 ≈ 0.071 <span class="mk mk--ih">derived; coordinator-checked</span>.</p>
+</div>
+
+<h3 class="sub">Total contacts scale as N<sup>1.08–1.13</sup>, and every contact interval excludes 7/6</h3>
+<div class="prose">
+<p>Schläpfer and colleagues measured how total contacts scale with city size on Portuguese mobile-phone records (440 million calls over 409 days) and UK landline records (7.6 billion calls in one month of 2005) (<a href="https://arxiv.org/pdf/1210.5215">Schläpfer et al. 2014</a>; doi:10.1098/rsif.2013.0789):</p>
+</div>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>Quantity</th><th class="n">Portugal, statistical cities</th><th class="n">Portugal, municipalities</th><th class="n">UK, 24 Urban Audit cities</th></tr></thead>
+<tbody>
+<tr><td class="lead">Total contacts (degree)</td><td class="n">1.12 [1.11, 1.14]</td><td class="n">1.13 [1.11, 1.14]</td><td class="n">1.08 [1.05, 1.12]</td></tr>
+<tr><td class="lead">Call volume</td><td class="n">1.11 [1.09, 1.12]</td><td class="n">1.15 [1.13, 1.17]</td><td class="n">1.10 [1.07, 1.14]</td></tr>
+<tr><td class="lead">Number of calls</td><td class="n">1.10 [1.09, 1.11]</td><td class="n">1.13 [1.11, 1.14]</td><td class="n">1.08 [1.05, 1.11]</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Cross-sectional β of totals; the per-capita exponent is β − 1. Fitted by nonlinear least squares on totals.</p>
+<div class="prose block">
+<p><strong>Every contact (degree) exponent excludes 1 + 1/6 = 1.167; one call-volume interval, Portuguese municipalities, just reaches it</strong> <span class="mk mk--ih">derived</span>. As a quantitative prediction, δ = 1/6 is therefore <span class="grade" data-g="X">X</span> at the CI level. The per-capita contact effect of 0.08–0.13 implies 5.7–9.4% more contacts per person per doubling <span class="mk mk--ih">derived</span>. The circulating “12% more contacts per doubling” confuses the exponent with the doubling effect: 2<sup>0.12</sup> − 1 ≈ 8.7% <span class="mk mk--ih">derived; coordinator-checked</span>. The two researchers disagree on whether the paper itself uses that phrasing, so it should be checked before quoting <span class="mk mk--unv">verify</span>.</p>
+</div>
+
+<h3 class="sub">The output and network predictions are marginal or loose, and land area is the weakest leg</h3>
+<div class="prose">
+<ul>
+<li><strong>Output, 7/6.</strong> US GDP in the 2013 figure is 1.126 ± 0.023 against 7/6 = 1.167. If ± is one standard error, the value is 1.8σ below the prediction; if ± is a 95% interval, it lies just outside <span class="mk mk--ih">derived</span>. The ± convention was not confirmed <span class="mk mk--unv">verify against <i>Science</i> 340:1438, Fig. 1</span>. Every year of the long US GDP series (1.10–1.12) has a CI that excludes 1.167 <span class="mk mk--ih">derived</span>. Grade <span class="grade" data-g="X">X</span>/<span class="grade" data-g="R">R</span>.</li>
+<li><strong>Network volume, 5/6.</strong> Road length across 415 US metropolitan areas, 0.849 ± 0.038 with R² = 0.65, is consistent with ν = 5/6, “but so is almost anything between 0.77 and 0.92, the theory's own tabulated range.” Grade <span class="grade" data-g="R">R</span>; geometry is not excluded.</li>
+<li><strong>Land area, 2/3.</strong> Observed α spans [0.56, 1.04], which the paper attributes to “different definitions of the city in space”. Grade <span class="grade" data-g="E">E</span>.</li>
+</ul>
+</div>
+
+<h3 class="sub" id="sum-rule">The sum rule β + ν = 2 is the sharpest test the theory offers, and it is rarely reported</h3>
+<div class="prose">
+<p>The theory predicts outputs β = 1 + δ and network volume ν = 1 − δ, so β + ν = 2 whatever H is <span class="mk mk--ih">derived</span>. The available pairs <span class="mk mk--ih">derived</span>:</p>
+</div>
+<div class="table-wrap t-narrow block" style="max-width: 44rem">
+<table>
+<thead><tr><th>Pair</th><th class="n">β + ν</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>US 2013: GDP 1.126 + roads 0.849</td><td class="n">1.975</td><td>Consistent with 2</td></tr>
+<tr><td>2007: wages 1.12 + gasoline stations 0.77</td><td class="n">1.89</td><td>—</td></tr>
+<tr><td>China: GDP 1.22 + built-up area 0.88 (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0221017">Zünd &amp; Bettencourt 2019</a>)</td><td class="n">2.10</td><td>Built-up area is land, not network</td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p>A pre-registered sum-rule test, with matched units and years and a joint confidence region, would test the theory without needing H <span class="mk mk--inf">writer's inference</span>. The master table grades the sum rule <strong>“Untested formally”</strong>. A second 1/6 prediction, for downtown building height, is tested on the <a href="society-form.html#urban-form">urban form page</a>.</p>
+</div>
+<p class="dns"><b>What this does not show</b>That the theory is wrong as a model (it is exact given its assumptions), or that interactions play no part in urban outputs. It shows that H = 1 is a choice the data do not pin, and that the one direct measurement of per-capita contacts falls below 1/6.</p>
+</div>
+</div>
+</section>
+
+<!-- DEFINITIONS -->
+<section class="wrap sec" id="definitions" aria-labelledby="def-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Definitions, fluctuations, composition</span><p class="note">Scorecard rows 9–12.</p><p class="note">The report asks that composition and interaction explanations get equal billing; both sides are set out below in their own words.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="def-h">Definitions, fluctuations and composition each move β by more than its confidence interval <span class="cat" data-c="caveat">Caveat required: urban β</span></h2>
+<p>Redrawing city boundaries moves β across 1 in England and Wales; the model of fluctuations moves EU cinema use from 1.46 to 1.00; and industry mix and individual composition absorb much of the population term. The scaling school's defence is fair and partly compatible: superlinearity appears at the top of the size range and fades as small units enter.</p>
+</div>
+
+<h3 class="sub" style="margin-top: 0">Redefining cities moves β across 1</h3>
+<div class="prose">
+<p>Arcaute and colleagues rebuilt England and Wales from wards. They clustered by density (1–40 persons per hectare), by commuting thresholds (0–100%) and by population cutoffs (0 to 1.5 × 10⁵), generating “&gt;2×10⁴ realisations of systems of cities” (<a href="https://arxiv.org/pdf/1301.1674">Arcaute et al. 2015</a>). At the optimum density of 14 persons/ha without commuting:</p>
+</div>
+<div class="table-wrap t-narrow block" style="max-width: 40rem">
+<table>
+<thead><tr><th>England and Wales, 14 persons/ha</th><th class="n">β [95% CI]</th></tr></thead>
+<tbody>
+<tr><td>Total income</td><td class="n">1.0 [0.99, 1.02]</td></tr>
+<tr><td>Patents</td><td class="n">0.98 [0.84, 1.13]</td></tr>
+<tr><td>Road area</td><td class="n">1.0 [0.99, 1.01]</td></tr>
+<tr><td>Financial-intermediation employment</td><td class="n">1.08 [1.04, 1.11]</td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p>Patents are superlinear with a 10⁴ cutoff and linear with a 5 × 10⁴ cutoff, a “lack of self-similarity for the full range of scales examined”, and many cities above 1.8 × 10⁵ people had not “a single patent recorded over ten years”. The master table grades England and Wales superlinearity <span class="grade" data-g="X">X</span> <span class="gq">(in this system)</span>: near-linear under density definitions. Cottineau and colleagues found the same for France with about 5,000 definitions: “different scaling regimes can be encountered for the same territory, time and attribute” (<a href="https://discovery.ucl.ac.uk/1501438/">Cottineau et al. 2017</a>; abstract only <span class="mk mk--dag">†</span>).</p>
+<p><strong>The definition can flip a sign.</strong> Louf and Barthelemy showed that per-capita transport CO₂ <em>rises</em> with population across US Urban Areas and <em>falls</em> across MSAs, and concluded that “conclusions cannot safely be drawn from data analysis alone” (<a href="https://arxiv.org/pdf/1410.4964">Louf &amp; Barthelemy 2014</a>). Grade <span class="grade" data-g="E">E</span>/<span class="grade" data-g="X">X</span>: sign set by definition. In the report's words, “larger cities are greener” and “larger cities are less green” are both correct for different boundaries.</p>
+</div>
+
+<div class="grid-sides">
+<div class="card side">
+<span class="who">The critique</span>
+<h4>Scaling depends on where the city ends</h4>
+<blockquote>“Lack of self-similarity for the full range of scales examined.” (Arcaute et al.)</blockquote>
+<blockquote>“Different scaling regimes can be encountered for the same territory, time and attribute.” (Cottineau et al.)</blockquote>
+<p>Strano and Sood found Western European zones at β = 1 ± 0.05 and Eastern ones at 1.25–1.42, reading superlinearity as something that “represents a phase of economic growth rather than a steady, universal urban feature” (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0159465">Strano &amp; Sood 2016</a>).</p>
+</div>
+<div class="card side">
+<span class="who">The defence</span>
+<h4>Centre each nation and scaling reappears</h4>
+<p>Bettencourt and Lobo centred each national system before pooling 102 European functional urban areas above 500,000. They obtained GDP 1.17 [1.11, 1.22], urbanized area 0.93 [0.88, 0.98], employment 1.02 [1.00, 1.05] and patents 1.13 [0.91, 1.34], and argued that scaling “becomes visible statistically as more cities are considered” (<a href="https://wiki.santafe.edu/images/9/91/Urban_Scaling_Europe_Bettencourt_Lobo_2016.pdf">Bettencourt &amp; Lobo 2016</a>).</p>
+<p>Lobo, Bettencourt and Ortman's “answers to frequent questions” is listed among the defences (<a href="https://ideas.repec.org/a/sae/envirb/v52y2025i7p1701-1716.html">Lobo et al. 2025</a> <span class="mk mk--rev">peer-reviewed</span>; abstract only <span class="mk mk--dag">†</span>); the report does not summarise its content.</p>
+</div>
+<div class="card side">
+<span class="who">Where it stands</span>
+<h4>Partly a range effect</h4>
+<p>The Bettencourt–Lobo UK sample is 15 areas above 500,000, about 1.4 decades <span class="mk mk--ih">derived</span>; Arcaute reaches down to small towns. The report: “The disagreement is partly a range effect: superlinearity at the top, near-linearity once small units enter.” That is the pattern the Economics report found for Zipf holding “only in the tail”.</p>
+<p>The report records no direct reply from Arcaute or Cottineau to the 2016 centring argument.</p>
+</div>
+</div>
+
+<h3 class="sub">The fluctuation model decides the answer in half the datasets</h3>
+<div class="prose">
+<p>Leitão and colleagues fitted five likelihood models, each with a Taylor's-law variance V(y|x) = γE(y|x)<sup>b</sup>, where b is the Taylor exponent (their δ) (<a href="https://arxiv.org/pdf/1604.02872">Leitão et al. 2016</a>):</p>
+<ul>
+<li>log-normal with b = 2, which is equivalent to OLS on logs;</li>
+<li>log-normal with b free in [1, 3];</li>
+<li>Gaussian with b = 1;</li>
+<li>Gaussian with b free in [1, 2];</li>
+<li>a “person model” that assigns tokens to individuals.</li>
+</ul>
+<p>Across 15 datasets, free-b models were preferred in 8, and only 4 were clearly superlinear. <strong>EU cinema use gives β = 1.46 under the OLS-equivalent model and 1.00 with b free</strong> (221 EU cities, master-table row 10, grade <span class="grade" data-g="E">E</span>: estimator-dependent). US GDP survived at 1.11, and Brazilian GDP was 1.04 on 5,565 municipalities. In Leitão's words, answers “crucially depend on the fluctuations contained in the data, on how they are modeled, and on the fact that the city sizes are heavy-tailed distributed.” The report records no reply from the scaling school to this comparison.</p>
+</div>
+
+<h3 class="sub" id="composition">Composition and industry mix explain much of the superlinearity, and they get equal billing with network theories</h3>
+<div class="prose">
+<p>In the report's words, composition and sorting “are not artefacts; they are alternative causal accounts that deserve equal billing with network and interaction theories.” What the evidence rules out “is the claim that superlinearity is <em>only</em> interactions, or that its magnitude is a universal constant.”</p>
+</div>
+<div class="grid-sides">
+<div class="card side">
+<span class="who">Composition and sorting</span>
+<h4>Who lives in cities and which industries locate there</h4>
+<p><b>Shalizi</b> (<a href="https://arxiv.org/pdf/1102.4101">2011</a>): if per-capita output were completely independent of population, a power law fitted to US MSA totals would still give R² = 0.94, against the observed 0.96. A model with the shares of information technology, finance, professional services and management reaches cross-validated MSE 0.053 against 0.067 for the power law, and the population coefficient falls to −2.6 × 10⁻³. His reading: a “hierarchy of central places”.</p>
+<p><b>Keuschnigg, Mutgan and Hedström</b> (<a href="https://reglab.se/wp-content/uploads/2019/02/Urban-scaling-and-the-regional-divide.pdf">2019</a>): Swedish registers, 1.29 million fully employed Swedish-born men; 75 labour-market areas for the scaling relations, and 73 for the wage regressions after the mining areas Gällivare and Kiruna are dropped. Total wages scale as <strong>β = 1.082 ± 0.022</strong>; the per-capita exponent falls to 0.028 ± 0.009 with controls for education, experience, cognitive ability and creative work, and to 0.050 ± 0.014 in a movers design. “Population characteristics explain between 39 and 66% of the scaling parameter for wages.”</p>
+<p><b>Combes, Duranton and Gobillon</b> (<a href="https://matthewturner.org/ec2410/readings/Combes_Duranton_Gobillon_JUE_2008.pdf">2008</a>): controlling for worker sorting halves the French density elasticity of wages, from 4.9% to 3.0%.</p>
+</div>
+<div class="card side">
+<span class="who">Interaction</span>
+<h4>More encounters per person in larger cities</h4>
+<p>The interaction account survives as a partial explanation. After controls, “about 34–61% of the wage exponent remains”, and “remote work reduced the urban premium for relationship-building skills”: the urban wage premium fell most in occupations with the highest work-from-home adoption (<a href="https://direct.mit.edu/rest/article/doi/10.1162/REST.a.1681/134627/The-Effect-of-Working-from-Home-on-the">Liu &amp; Su</a> <span class="mk mk--rev">peer-reviewed</span>; magnitudes not extracted).</p>
+<p>Schläpfer's call records show contacts per person rising with city size (total contacts N<sup>1.08–1.13</sup>), though below the theory's 1/6 and with phone-sampling caveats (see <a href="#contacts">phone contacts</a>).</p>
+<p>The report records no direct reply from the network-theory side to Shalizi's industry-share model or to Keuschnigg's decomposition.</p>
+</div>
+<div class="card side">
+<span class="who">The report's fair statement</span>
+<h4>About a third to three-fifths is interaction</h4>
+<p>“Interactions explain at most about a third to three-fifths of the wage superlinearity, and sorting explains the rest. Both are real effects of cities, but only one is an interaction mechanism.”</p>
+<p>The master table grades the claim “wage superlinearity is interaction” <span class="gq"><b>Not on ladder</b> (causal)</span>: 39–66% composition. The simulation's composition mode shows that composition alone can produce β &gt; 1 with a high R².</p>
+</div>
+</div>
+<p class="dns"><b>What this does not show</b>That urban superlinearity is an artefact. Composition and sorting are real effects of cities. What fails is a universal β and a reading of β as interaction alone.</p>
+</div>
+</div>
+</section>
+
+<!-- TRAJECTORIES -->
+<section class="wrap sec" id="trajectories" aria-labelledby="tr-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Individual cities</span><p class="note">Scorecard row 13. a<sub>i</sub> is the temporal exponent of city i; β is the cross-section.</p><p class="note">The biological parallel is the Hatton result on <a href="life-metabolic.html#across-life">Metabolic scaling across life</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="tr-h">Individual cities do not grow along the cross-sectional line; a city's temporal exponent can take any value</h2>
+<p>A stable cross-sectional β licenses no prediction about any one city's trajectory. Pittsburgh's temporal exponent for congestion costs is −32.6.</p>
+</div>
+<div class="prose">
+<p><strong>Bettencourt et al. derive a<sub>i</sub> = β + η/γ<sub>i</sub></strong>, where η is the growth rate of the intensive prefactor (national productivity growth) and γ<sub>i</sub> is the city's population growth rate. Temporal and cross-sectional exponents coincide only if η = 0, β is constant and residuals are negligible, and a<sub>i</sub> diverges as γ<sub>i</sub> → 0. In US congestion costs for 1982–2014, <strong>Pittsburgh's a<sub>i</sub> is −32.6</strong>, and Cleveland and Detroit also show very large exponents (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7061707/">Bettencourt et al. 2020</a>).</p>
+<ul>
+<li><strong>US, congestion delay.</strong> For 101 US cities only about 30% show a clean individual power law, with mean exponent 2.46 against a pooled cross-sectional 1.36 ± 0.01. Another 40% show two regimes; the remaining 30% are inconsistent (<a href="https://arxiv.org/pdf/1710.09559">Depersin &amp; Barthelemy 2018</a>).</li>
+<li><strong>Brazil, 5,507 fast-growing agglomerations, 1998–2014.</strong> The two exponents coincide only under high growth and a stable β (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0233003">Ribeiro et al. 2020</a>).</li>
+<li><strong>Wages.</strong> Transversal β ≈ 1.13, but mean longitudinal elasticity ≈ 4–5: “cities cannot, in general, be regarded as scaled replicas of one another” (<a href="https://arxiv.org/html/2603.30021v1">Marquis &amp; Barthelemy 2026</a>, arXiv:2603.30021 <span class="mk mk--pre">preprint</span>).</li>
+</ul>
+<p><strong>The biological parallel is exact: ontogenetic against interspecific allometry.</strong> A static cross-species slope such as Kleiber's is not a growth law for any individual. Hatton et al. show how an across-group slope of 0.96 arises from staggered group intercepts while metabolism scales near 3/4 within some groups (<a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019</a>, via the Metabolic report). National productivity growth η plays the role of the staggered intercepts, and Depersin and Barthelemy's pooled “all cities, all years” 1.36 is the time-axis version of the Hatton pooled artefact.</p>
+<p>Grade <span class="grade" data-g="X">X</span> for “cities grow along the cross-sectional line” as a general claim; conditional <span class="grade" data-g="R">R</span> for fast-growing systems.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CROSS-COUNTRY -->
+<section class="wrap sec" id="cross-country" aria-labelledby="cc-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Countries and archaeology</span><p class="note">Scorecard row 14.</p><p class="note">RMA and SMA are reduced and standardized major-axis slopes, which treat errors in N symmetrically.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="cc-h">Cross-country and archaeological evidence is consistent, and partly circular</h2>
+<p>National GDP exponents vary as the definitional critique predicts, measurement error in population attenuates OLS slopes <span class="mk mk--inf">standard econometrics; inference</span>, and archaeological settlement scaling matches 2/3 and 7/6 in point estimate with populations partly computed from area.</p>
+</div>
+<div class="table-wrap t-narrow" style="max-width: 44rem">
+<table>
+<thead><tr><th>National system</th><th class="n">GDP β</th></tr></thead>
+<tbody>
+<tr><td>US</td><td class="n">1.10–1.13</td></tr>
+<tr><td>China, prefecture-level urban districts, 2014 (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0221017">Zünd &amp; Bettencourt 2019</a>)</td><td class="n">1.22 [1.171, 1.269]</td></tr>
+<tr><td>European functional systems</td><td class="n">1.08–1.20</td></tr>
+<tr><td>Western European zones</td><td class="n">1.00</td></tr>
+<tr><td>Brazil, under likelihood</td><td class="n">1.04</td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p><strong>Errors in N.</strong> China's hukou register undercounts Beijing's residents by about 38% (13.3 million against about 21.6 million) <span class="mk mk--ih">derived: 13.3/21.6 = 0.62</span>. Classical measurement error in ln N attenuates OLS β toward zero <span class="mk mk--inf">standard econometrics; inference</span>. None of the core papers reports RMA or SMA slopes. The correction factor |b<sub>SMA</sub>|/|b<sub>OLS</sub>| = 1/|r| is about 1.02 for GDP (r² = 0.96) and about 1.18 for patents (r² = 0.72) <span class="mk mk--ih">derived</span>. <strong>Patents are both the strongest superlinearity claim and the fit most exposed to the choice of line.</strong></p>
+<p><strong>Archaeological settlement scaling</strong> matches 2/3 and 7/6 in point estimate, but the support is not fully independent:</p>
+<ul>
+<li><strong>Pre-Hispanic Basin of Mexico</strong> (about 4,000 sites): area exponents 0.63–0.76 by period, and monument construction 1.177 [1.028, 1.327]. Population was estimated from sherd-density classes times area, which the authors concede “ensures that there will be a relationship” (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4644079/">Ortman et al. 2015</a>).</li>
+<li><strong>Roman Empire.</strong> Populations were computed as N = 41.834·A<sup>1.3361</sup>, which builds in A ∝ N<sup>0.75</sup> <span class="mk mk--ih">derived</span> (<a href="https://www.academia.edu/35327086/Hanson_J_W_Ortman_S_G_and_Lobo_J_2017_Urbanization_and_the_division_of_labour_in_the_Roman_Empire_Journal_of_the_Royal_Society_Interface_20170367_1_24">Hanson, Ortman &amp; Lobo 2017</a>).</li>
+<li><strong>Central Mesa Verde</strong>, the cleanest case, with population from house counts: α = 0.662 [0.513, 0.812] with R² = 0.216 over about 1.8 decades (<a href="https://sfi-edu.s3.amazonaws.com/sfi-edu/production/uploads/sfi-com/dev/uploads/filer/00/1a/001a716b-20e1-47a6-8c23-4560d60e6246/15-11-044.pdf">Ortman &amp; Coffey 2015</a>, SFI working paper). That interval includes both 2/3 and 3/4 and only marginally excludes 5/6 <span class="mk mk--ih">derived</span>.</li>
+</ul>
+<p>Grade <span class="grade" data-g="R">R</span> with circularity flags: “consistency evidence, not a test.”</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MECHANISMS -->
+<section class="wrap sec" id="mechanisms" aria-labelledby="mech-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Mechanisms</span><p class="note">Scorecard rows 4, 12, 15 and 16.</p><p class="note">Labels are the report's explanation levels: descriptive, constraint, causal.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="mech-h">Every model reaches 1.15 with one or two parameters, and none has been tested by intervention</h2>
+<p>Network theory, density-driven ties, a two-parameter hierarchy, a capability model and composition all reproduce superlinear β. Of the models the researchers read, only the capability model predicts why exponents differ between phenomena.</p>
+</div>
+<div class="table-wrap t-wide">
+<table class="gr">
+<thead><tr><th>Model</th><th>What fixes β</th><th>Predictions beyond β</th><th>Label</th><th>Grade</th></tr></thead>
+<tbody>
+<tr><td class="lead">Bettencourt 2013 network theory</td><td>H, D (β = 1 + H/[D(D + H)])</td><td>ν = 1 − δ (sum rule), α = 2/3, δ = 1/6, optimum G* ≈ G<sub>max</sub>/8</td><td>Constraint</td><td><span class="gq"><b>A (model)</b>;</span> δ = 1/6 <span class="grade" data-g="X">X</span>; α <span class="grade" data-g="E">E</span>; ν consistent (<span class="grade" data-g="R">R</span>)</td></tr>
+<tr><td class="lead">Pan et al. density-driven ties</td><td>Rank-based friendship, P<sub>ij</sub> ∝ 1/rank; ties per person ln ρ + C</td><td>T(ρ) = ρ ln ρ + C′ρ; β drifts toward 1 at high density</td><td>Constraint</td><td><span class="grade" data-g="D">D</span>: an effective exponent</td></tr>
+<tr><td class="lead">Arbesman–Kleinberg–Strogatz hierarchy</td><td>Output ∝ N<sup>(1+β−α)</sup> from two free decay parameters</td><td>“Superlinear, but not necessarily power laws”</td><td>Descriptive</td><td><span class="grade" data-g="E">E</span></td></tr>
+<tr><td class="lead">Gomez-Lievano capability model</td><td>E{Y} ≈ N·e<sup>(−Mq(1−r))</sup>, diversity r = a + b ln N</td><td>β against ln(prevalence) negative; β against residual σ positive, both with intercept 1</td><td>Constraint</td><td><span class="grade" data-g="E">E</span> by design, and predictive</td></tr>
+<tr><td class="lead">Composition and sorting (Keuschnigg; Shalizi; Combes)</td><td>Who lives in cities and which industries locate there</td><td>β falls with individual controls; population term vanishes with industry shares</td><td>Causal (quasi-experimental)</td><td><span class="gq"><b>Not on ladder</b> (causal effect); explains 39–66%</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">In the Arbesman row, β and α are that model's two decay parameters, not the urban β or the land-area α. Rows as printed in the report.</p>
+<div class="prose block">
+<p><strong>Pan's “parameter-free” 1.15 depends on the units of density.</strong> T(ρ) = ρ ln ρ + C′ρ has local log-slope 1 + 1/(ln ρ + C′). It equals 1.15 only when ln ρ + C′ ≈ 6.7, and it runs from 1.25 at 4 to 1.10 at 10 <span class="mk mk--ih">derived</span>, so the “exponent” depends on the density units and the range sampled (<a href="https://arxiv.org/pdf/1210.6070">Pan et al. 2013</a>). The model predicts concave curvature, which is testable, and places the drivers in density, not population. Master-table row 15: <span class="grade" data-g="D">D</span>, effective and unit-dependent.</p>
+<p><strong>The capability model is the only one read that predicts why exponents differ.</strong> In Gomez-Lievano, Patterson-Lomba and Hausmann's model more complex phenomena need more capabilities and scale more steeply. It reproduces the residual widths across 43 US phenomena, though the authors warn “we do not expect predictions of this model to be numerically accurate” (<a href="https://arxiv.org/pdf/1604.07876">Gomez-Lievano et al. 2017</a>). Balland and colleagues supply the matching evidence: exponents range from about 1.04 for employment to about 1.8 for the most complex patents, correlated with complexity at r = 0.62–0.82 (<a href="https://arxiv.org/pdf/1807.07887">Balland et al. 2020</a>). Row 16: <span class="grade" data-g="E">E</span> (predictive).</p>
+<p><strong>No model has been tested by intervention.</strong> The Swedish movers design is the only quasi-causal identification found, and it attributes most of the effect to composition.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- REGRESSION -->
+<section class="wrap sec" id="regression" aria-labelledby="reg-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Regression and crime</span><p class="note">Scorecard rows 17 and 18.</p><p class="note">The simulation above shows the zero-count case; censoring works the other way.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="reg-h">Zeros, variance, errors in N and pooling each move β, and crime scaling illustrates all four</h2>
+<p>The canonical estimator makes four assumptions, and each can move β by more than its confidence interval.</p>
+</div>
+<div class="table-wrap t-mid">
+<table>
+<thead><tr><th>Assumption of OLS on logs</th><th>What happens when it fails</th></tr></thead>
+<tbody>
+<tr><td class="lead">Log-normal fluctuations with Taylor exponent 2</td><td>Leitão shows this alone moves EU cinema use from 1.46 to 1.00.</td></tr>
+<tr><td class="lead">No zeros</td><td>Rare indicators force filtering: Alves and colleagues “considered only cities with at least one case of homicide” (<a href="https://arxiv.org/pdf/1306.3174">Alves et al. 2013</a>). Finance and Cottineau show that treating zeros properly reverses a conclusion about foreign investment in French cities (<a href="https://ideas.repec.org/a/sae/envirb/v46y2019i9p1663-1677.html">Finance &amp; Cottineau 2019</a> <span class="mk mk--dag">†</span>). Conditioning on Y &gt; 0 among small cities flattens β for rare indicators <span class="mk mk--inf">writer's inference</span>.</td></tr>
+<tr><td class="lead">No censoring</td><td>Top-k censoring “favors sublinear over superlinear scaling”. US firearm homicides look sublinear in CDC WONDER, which suppresses counts of 9 or fewer, but give 0.967 [0.921, 1.013] on complete 2020 NCHS data (<a href="https://journals.plos.org/complexsystems/article?id=10.1371/journal.pcsy.0000029">Figueira et al. 2025</a> <span class="mk mk--rev">peer-reviewed</span>). Row 18: <span class="grade" data-g="R">R</span>; censoring manufactured sublinearity.</td></tr>
+<tr><td class="lead">N measured without error, one population per fit</td><td>Violated by the hukou undercount and by uncentred pooling across nations or years.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="sub">Crime exponents depend on the offence, the country and whether population or density is the denominator <span class="cat" data-c="caveat">Caveat required: urban β</span></h3>
+<div class="prose">
+<ul>
+<li><strong>US serious crime</strong> is 1.16 in the 2007 table <span class="mk mk--unv">verify</span>.</li>
+<li><strong>Across countries</strong>, theft is superlinear in 9 of 11 countries at 1.10–1.67, while burglary is linear in 7 of 10 (<a href="https://link.springer.com/article/10.1186/s40163-021-00155-8">Oliveira 2021</a>).</li>
+<li><strong>England and Wales</strong>: crime scales with <em>density</em> at 1.08–1.55, with breakpoints at 10–70 persons/ha (<a href="https://arxiv.org/html/1802.00972">Ribeiro, Hanley &amp; Lewis</a>; year to confirm).</li>
+<li><strong>Mexico</strong>: “approximately 50% of homicides come from 5% of cities” (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0040393">Gomez-Lievano, Youn &amp; Bettencourt 2012</a>).</li>
+</ul>
+<p><strong>The report gives interaction and composition explanations equal standing.</strong> Superlinear crime can come from more encounters per person or from the concentration of risk factors (age structure, poverty, policing, reporting) in large cities. No study found separates the two with individual-level data. Crime scaling is <span class="grade" data-g="R">R</span> within a country and <span class="grade" data-g="E">E</span> across countries and offences; master-table row 17 grades it <span class="grade" data-g="R">R</span>/<span class="grade" data-g="E">E</span>.</p>
+</div>
+<p class="dns"><b>What this does not show</b>That crime rises with city size because people meet more often. Nothing in the report separates encounter rates from the concentration of risk factors, and the measured exponent depends on the offence, the country, density versus population, and how zero and suppressed counts are handled.</p>
+</div>
+</div>
+</section>
+
+<!-- RECENT -->
+<section class="wrap sec" id="recent" aria-labelledby="rec-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Recent work</span><p class="note">Peer-review status as the report gives it, as of September 2026.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="rec-h">Work from 2020 to 2026 adds critiques and applications, but no global test</h2>
+<p>The literature has three strands: defences, methodological refinements and applications. No peer-reviewed global socioeconomic β on harmonized GHSL functional urban areas was found.</p>
+</div>
+<div class="prose">
+<ul>
+<li><strong>Defences.</strong> Lobo, Bettencourt and Ortman's “answers to frequent questions” (<a href="https://ideas.repec.org/a/sae/envirb/v52y2025i7p1701-1716.html">Lobo et al. 2025</a>, <i>EPB</i> 52(7) <span class="mk mk--rev">peer-reviewed</span>; abstract only <span class="mk mk--dag">†</span>).</li>
+<li><strong>Methodological refinements</strong>: censoring (Figueira et al.), cross-sectional against temporal exponents (Marquis &amp; Barthelemy), and population-plus-area models. Ribeiro, Rybski and Kropp found that a translog model beats a single power law for US CO₂, so “population changes always have a greater effect on emissions than population density” (<a href="https://www.nature.com/articles/s41467-019-11184-y">Ribeiro, Rybski &amp; Kropp 2019</a>).</li>
+<li><strong>Applications</strong>, including COVID, where Stier, Berman and Bettencourt imported δ = 1/6 into an SIR model; see <a href="#other-pace">other pace indicators</a>.</li>
+<li><strong>The one global remote-sensing study retrieved.</strong> Li, Zhang and Wu, on 21,280 OpenStreetMap administrative units in 223 countries, give roads β = 0.585 (R² 0.514) and built-up area 0.749 (R² 0.689), far below 0.85; a reviewer on the summary platform flagged its income threshold as post hoc (<a href="https://pith.science/paper/2412.02299">Li et al. 2024</a>, arXiv:2412.02299 <span class="mk mk--pre">preprint; read via a summary with referee notes</span>).</li>
+<li><strong>The definitional question is still live.</strong> A 2026 Netherlands paper compares the urban centre with the functional urban area (<a href="https://www.sciencedirect.com/science/article/pii/S2210670726003495">a 2026 Netherlands comparison of urban centre and functional urban area, title only</a>). An NO₂ urban-scaling paper, arXiv:2605.28672, was found by title only <span class="mk mk--pre">preprint</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- URBAN GRADES -->
+<section class="wrap sec" id="urban-grades" aria-labelledby="ug-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Urban grades</span><p class="note">The report's summary grades for urban scaling and the four results that would change them.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="ug-h">US GDP is R, the universal 1.15/0.85 is E, δ = 1/6 is X, and four studies would change the picture</h2>
+</div>
+<div class="table-wrap t-mid">
+<table class="gr">
+<thead><tr><th>Claim</th><th>Grade</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td class="lead">US MSA GDP β ≈ 1.10–1.13</td><td><span class="grade" data-g="R">R</span></td><td>Robust across decades and survives Leitão, but a power law is not preferred over a logarithm or a spline, and the range is about 2.5 decades.</td></tr>
+<tr><td class="lead">“β ≈ 1.15 socioeconomic, 0.85 infrastructure, universal”</td><td><span class="grade" data-g="E">E</span></td><td>Moves with definition, cutoff, fluctuation model, region, period and indicator complexity.</td></tr>
+<tr><td class="lead">δ = 1/6</td><td><span class="grade" data-g="X">X</span></td><td>Against the phone data.</td></tr>
+<tr><td class="lead">Theory</td><td><span class="gq"><b>A (model)</b></span></td><td>Exact given H.</td></tr>
+<tr><td class="lead">Cross-sectional β as a growth law</td><td><span class="grade" data-g="X">X</span></td><td>a<sub>i</sub> = β + η/γ<sub>i</sub>; Pittsburgh −32.6.</td></tr>
+<tr><td class="lead">Composition share</td><td><span class="gq"><b>Not on ladder</b></span></td><td>“Well-identified causal econometrics, not on the ladder.”</td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p><strong>Four results would change the picture:</strong></p>
+<ol>
+<li>A global, harmonized study on GHSL functional urban areas that fits Poisson or negative-binomial likelihood models with zeros retained, reports β as a surface over the definitional grid, and reports the Taylor exponent jointly.</li>
+<li>A pre-registered sum-rule test, β<sub>output</sub> + ν<sub>network</sub> = 2, on matched units.</li>
+<li>A direct measurement of H, the path dimension, from mobility data, which would make δ a prediction rather than a choice.</li>
+<li>Individual-level panels that measure contacts and outputs for the same people.</li>
+</ol>
+</div>
+<p class="say"><b>What can be said</b>“Within a country and a fixed city definition, many totals scale with population with elasticities of about 0.8–1.3; the values are reproducible regressions, depend on how cities are defined, and are partly explained by who lives in cities and what industries they host.”</p>
+</div>
+</div>
+</section>
+
+<!-- PACE OVERVIEW -->
+<section class="wrap sec" id="pace" aria-labelledby="pace-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Pace of life</span><p class="note">Scorecard rows 86–94.</p><p class="note">The report calls pace-of-life scaling “the weakest of the seven areas”.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="pace-h">Pace of life and social interaction: fifteen towns, a missed exponent and a confounded replication</h2>
+<p>Walking speed against population rests on 15 towns in six countries, and a log-linear law fits as well as N<sup>0.09</sup>; age and sex composition explains the slope, and among the largest cities the correlation vanishes. Phone contacts scale superlinearly, but below the theory, and a Brazilian replication finds that the user base itself scales as N<sup>1.29</sup>. The finite-time singularity of city growth is an assumption about the growth equation, not a result.</p>
+</div>
+<div class="hl">
+<div><span class="k">Observables</span><span>Pedestrian speed; phone contacts and calls; wages and patents; early COVID growth rates; travel time.</span></div>
+<div><span class="k">Conventions</span><span>β of totals; per-capita exponent β − 1; Bettencourt's δ for contacts and growth rates.</span></div>
+<div><span class="k">Range</span><span>Walking: 15 towns over about 2.6 decades of population. Contacts: national call records.</span></div>
+<div><span class="k">Reads as</span><span>Walking <span class="grade" data-g="R">R</span> as a regression, <span class="grade" data-g="X">X</span> as a law; contacts <span class="grade" data-g="R">R</span>; δ = 1/6 <span class="grade" data-g="X">X</span>; singularity not testable as stated.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WALKING -->
+<section class="wrap sec" id="walking" aria-labelledby="walk-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Walking speed</span><p class="note">Scorecard row 86.</p><p class="note">Speeds are in feet per second, as the report gives them.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="walk-h">Walking speed is a log-linear fit on fifteen towns, and who is walking explains it <span class="cat" data-c="caution">Cautionary example</span></h2>
+<p>The founding dataset cannot distinguish a logarithm from a power law; the slope is reproduced by age and sex composition; and among 31 countries' largest cities the correlation with population disappears.</p>
+</div>
+<div class="prose">
+<p><strong>The founding dataset is 15 towns in six countries.</strong> Bornstein and Bornstein timed pedestrians over a constant distance and concluded that “pace of life varies in a regular fashion with the size of the local population, regardless of the cultural setting” (<a href="https://www.nature.com/articles/259557a0">Bornstein &amp; Bornstein 1976</a> <span class="mk mk--dag">†</span>). The hypothesis came “following a suggestion from Lowin et al.”, so <strong>Lowin et al. originated the idea rather than critiquing it</strong>, contrary to the research brief. A secondary account gives observation years of 1972–1974, 50 ft of “single, unencumbered walkers”, Itea (population 2,500) as slowest and Prague (over one million) as fastest, and “walking speed and the log of the population” correlated at r = 0.91 (<a href="https://blog.jcx.au/posts/the-speed-of-cities">Collins blog</a>, secondary). That account says “15 countries”, which conflicts with the abstract's six; the abstract governs.</p>
+<p><strong>Bettencourt and colleagues re-plotted these data on log–log axes</strong> and reported “power law scaling with an exponent of 0.09 ± 0.02 (R² = 0.80)” (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329/">Bettencourt et al. 2007</a>). The brief's 0.10 should read 0.09 ± 0.02.</p>
+<p><strong>A log-linear law reproduces the “exponent”</strong> <span class="mk mk--ih">derived</span>. The textbook form v = 0.86 log₁₀ P + 0.05 ft/s has local log–log slope b/(v ln 10). That slope drifts from 0.126 at P = 2,500 to 0.072 at 10⁶, and its mean of about 0.09–0.10 is Bettencourt's value. Over 2.6 decades with n = 15, a curvature of about 0.05 in local slope is undetectable. <strong>“Bettencourt's power law is a re-plot of a log-linear fit, not a model comparison.”</strong> A power law is also unbounded, while walking speed has a biomechanical ceiling. (A textbook version that takes P in thousands gives an impossible 0.39 ft/s for Itea; raw population gives 2.97 ft/s <span class="mk mk--ih">derived</span>.)</p>
+</div>
+
+<div class="grid-sides">
+<div class="card side">
+<span class="who">The claim</span>
+<h4>Pace of life rises with city size, regardless of culture</h4>
+<blockquote>“Pace of life varies in a regular fashion with the size of the local population, regardless of the cultural setting.” (Bornstein &amp; Bornstein 1976)</blockquote>
+<blockquote>“Power law scaling with an exponent of 0.09 ± 0.02 (R² = 0.80).” (Bettencourt et al. 2007)</blockquote>
+<p>Bettencourt and colleagues place walking speed against population beside heart rate against body mass in one figure (see <a href="#singularity">below</a>).</p>
+</div>
+<div class="card side">
+<span class="who">The reanalyses</span>
+<h4>Composition, and no effect among large cities</h4>
+<p><b>Wirtz and Ries</b> replicated the correlation and attributed it to demography: “larger cities had higher proportions of young males and lower proportions of people older than 60 years”. Walking speed <em>predicted from age structure alone</em>, regressed on population, had a slope indistinguishable from the observed one (p &gt; 0.95) (<a href="https://www.researchgate.net/publication/233521899_The_Pace_of_Life_-_Reanalysed_Why_Does_Walking_Speed_of_Pedestrians_Correlate_With_City_Size">Wirtz &amp; Ries 1992</a>; journal <span class="mk mk--unv">unverified</span>).</p>
+<p><b>Levine and Norenzayan</b> measured 31 countries' largest cities, 23 of 28 above one million. City population correlated with their pace index at <strong>r = −0.07 (n.s.)</strong>, while GDP per capita correlated at 0.74 and temperature at −0.58 (<a href="https://www2.psych.ubc.ca/~ara/Manuscripts/Levine&amp;Norenzayan%20POL.pdf">Levine &amp; Norenzayan 1999</a>).</p>
+</div>
+<div class="card side">
+<span class="who">Where it stands</span>
+<h4>“Villages walk slower than cities, mostly because of who walks”</h4>
+<p>The report records no reply from Bornstein and Bornstein or from Bettencourt and colleagues to Wirtz and Ries or to Levine and Norenzayan.</p>
+<p>Walking-speed studies “observe whoever is on the main street on one day: downtown commuters in cities, older shoppers in villages.”</p>
+<p>Wiseman's “10% faster than in the early 1990s” (13.76 s → 12.49 s over 60 ft in 16 cities) is a <strong>press release</strong> with no significance tests (<a href="http://www.richardwiseman.com/resources/Pace%20of%20LifePR.pdf">Wiseman 2007</a>). Even taken at face value, that secular change dwarfs the cross-sectional effect of about 6.4% per doubling (2<sup>0.09</sup>) <span class="mk mk--ih">derived</span>.</p>
+</div>
+</div>
+<div class="prose block">
+<p>Grades: <span class="grade" data-g="R">R</span> for the Bornstein regression; <span class="grade" data-g="X">X</span> for “pace of life ∝ N<sup>0.09</sup>” as a scaling law.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACTS -->
+<section class="wrap sec" id="contacts" aria-labelledby="con-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Phone contacts</span><p class="note">Scorecard rows 87–89. The Portuguese and UK exponents are tabled in <a href="#theory">the 1/6 theory section</a>.</p><p class="note">Tie geography links to the visitation law on <a href="networks-behaviour.html#mobility">Networks: mobility</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="con-h">Phone contacts scale superlinearly, but below the theory and with sampling confounds <span class="cat" data-c="caveat">Caveat required: contact scaling</span></h2>
+<p>Total contacts scale as N<sup>1.08–1.13</sup> in Portugal and the UK, and every contact exponent excludes the theory's 7/6. Clustering stays fixed as cities grow. The one out-of-sample replication, in Brazil, finds the user base itself growing faster than population.</p>
+</div>
+<div class="prose">
+<p><strong>People add contacts while local triadic structure stays fixed.</strong> The clustering coefficient does not change with city size (⟨C⟩ ≈ 0.25 in Portugal, 0.078 in the UK), and individual degree follows a skewed log-normal chosen by BIC over generalized Pareto and double Pareto–log-normal (<a href="https://arxiv.org/pdf/1210.5215">Schläpfer et al. 2014</a>). <span class="cat" data-c="safe">Headline, with caveat: clustering invariance</span></p>
+<p><strong>The method weights large cities and the trivial trend.</strong> Exponents come from nonlinear least squares on totals with adjusted R² &gt; 0.98, “which mostly reflects the trivial N¹ trend (Shalizi's point)”. The city definition moves the call-volume exponent from 1.11 to 1.15 with non-overlapping CIs, about the gap between interaction and output exponents <span class="mk mk--ih">derived</span>. Portuguese data come from one operator with about 20% penetration; no systematic coverage trend with size was found, “but none was shown as a coverage-against-N exponent.”</p>
+<p>Grades: <span class="grade" data-g="R">R</span> for contact scaling; <span class="grade" data-g="R">R</span> for clustering invariance; <span class="grade" data-g="X">X</span> for δ = 1/6.</p>
+</div>
+
+<h3 class="sub">The one out-of-sample replication raises the sampling problem it was meant to settle</h3>
+<div class="prose">
+<p>Alencar and colleagues analysed 3.1 billion calls in Brazil's 100 most populous municipalities (one operator, about 85% prepaid, one month of 2013). They found cumulative contacts β = 1.19 ± 0.02, but <strong>users scale with population as N<sup>1.29 ± 0.03</sup></strong> (<a href="https://arxiv.org/pdf/2503.00550">Alencar et al., arXiv:2503.00550</a>; published in <i>Computational Urban Science</i> 2026, doi:10.1007/s43762-026-00252-x <span class="mk mk--rev">peer-reviewed, per the Springer URL; article body not re-read</span>). Taken at face value, contacts per <em>user</em> fall with city size (N<sup>−0.10</sup>) <span class="mk mk--ih">derived</span>, and the superlinearity of totals could be a market-penetration effect. Whether the authors normalized differently was not checked. The authors themselves caution about “city-specific marketing campaigns and predominantly prepaid users”. Grade <span class="grade" data-g="R">R</span>, confounded.</p>
+</div>
+
+<h3 class="sub">Tie geography follows gravity-like decay laws with breaks</h3>
+<div class="prose">
+<p>LiveJournal friendships follow P(r) ∝ r<sup>−1</sup> and Belgian phone links r<sup>−2</sup> (<a href="https://arxiv.org/html/1002.1802">Hu et al., secondary</a>). Facebook's Social Connectedness Index has a distance elasticity of −1.99 under 200 miles and −1.16 beyond (<a href="https://pages.stern.nyu.edu/~jstroebe/PDF/JEP_SCI.pdf">Bailey et al. 2018</a>). These are <span class="grade" data-g="R">R</span>-grade regressions with breaks. They link to the Networks report's visitation law, ρ ∝ (r f)<sup>−η</sup> with η = 2, graded R (C candidate), on <a href="networks-behaviour.html#mobility">the Networks mobility section</a>.</p>
+</div>
+<p class="dns"><b>What this does not show</b>That interactions per resident rise as N<sup>0.08–0.13</sup>. Call records observe subscribers, not residents; in Brazil the user base grows as N<sup>1.29</sup>, and in Portugal no coverage trend against city size was shown as a coverage-against-N exponent. No face-to-face (Bluetooth or WiFi) multi-city study exists, and no post-2020 phone-contact replication in the same country was found.</p>
+</div>
+</div>
+</section>
+
+<!-- WAGES -->
+<section class="wrap sec" id="wages" aria-labelledby="wag-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Innovation and wages</span><p class="note">Scorecard row 90. Per-capita exponents are β − 1.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="wag-h">The causal agglomeration effect is about a third of the wage exponent, and innovation exponents are a spread, not a number</h2>
+<p>Economists' identified elasticities are far smaller than the physicists' per-capita exponents.</p>
+</div>
+<div class="table-wrap t-mid">
+<table>
+<thead><tr><th>Estimate</th><th class="n">Per-capita exponent</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="lead">Raw, Sweden</td><td class="n">0.08</td><td><a href="https://reglab.se/wp-content/uploads/2019/02/Urban-scaling-and-the-regional-divide.pdf">Keuschnigg et al. 2019</a></td></tr>
+<tr><td class="lead">Raw, US</td><td class="n">0.12</td><td>—</td></tr>
+<tr><td class="lead">Causal, France (density, worker fixed effects)</td><td class="n">0.03</td><td><a href="https://matthewturner.org/ec2410/readings/Combes_Duranton_Gobillon_JUE_2008.pdf">Combes et al. 2008</a></td></tr>
+<tr><td class="lead">Causal, Sweden (controls; movers design)</td><td class="n">0.028–0.050</td><td><a href="https://reglab.se/wp-content/uploads/2019/02/Urban-scaling-and-the-regional-divide.pdf">Keuschnigg et al. 2019</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The French figure is a density elasticity, not a population exponent. The report gives the raw US value without a separate citation.</p>
+<div class="prose block">
+<p>“1.12–1.15” in wages is therefore compatible with agglomeration economics only if 40–75% of it is sorting, industry mix or cost of living, which leaves a true interaction effect near β ≈ 1.03–1.05 <span class="mk mk--ih">derived</span>.</p>
+<p><strong>Innovation exponents run from 1.04 to about 1.8</strong> and correlate with complexity at r = 0.62–0.82 across patents, papers, industries and occupations in 353 US MSAs (<a href="https://arxiv.org/pdf/1807.07887">Balland et al. 2020</a>). That is <span class="grade" data-g="E">E</span> across activities; the complexity–β correlation itself is <span class="grade" data-g="R">R</span>. The sampling-from-log-normals argument of Gómez-Liévano, Vysotsky and Lobo implies that rare, skewed outputs can show inflated β in small cities through sampling alone (<a href="https://journals.sagepub.com/doi/10.1177/2399808320942366">Gómez-Liévano et al. 2021</a> <span class="mk mk--dag">†</span>; content not read).</p>
+<p>Wage agglomeration is graded <span class="grade" data-g="R">R</span> (causal econometrics).</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- OTHER PACE -->
+<section class="wrap sec" id="other-pace" aria-labelledby="op-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Other pace indicators</span><p class="note">Scorecard rows 91 and 92.</p><p class="note">Epidemic outbreak sizes and growth laws are on the <a href="society-conflict.html#pandemics">pandemics section</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="op-h">Early COVID growth scaled with city size and then faded, daily rhythms follow the sun, and Marchetti's constant is an aggregate mean</h2>
+</div>
+<h3 class="sub" style="margin-top: 0">Early COVID growth rates rose with city size, and the effect decayed</h3>
+<div class="prose">
+<ul>
+<li><strong>Stier, Berman and Bettencourt.</strong> Across US MSAs in March 2020 (11 days), δ ≈ 1/6 with a CI of about 0.11–0.20 and R² = 0.21 by OLS on logs. They caution that “we are not aware of any county or city level testing data”, and the exponent “declined toward zero” after June 2020 (<a href="https://www.nature.com/articles/s42949-021-00030-0">Stier et al. 2021</a>, <i>npj Urban Sustainability</i>, not <i>PLoS ONE</i>). Whether 1/6 was fitted or imported from theory was not resolved <span class="mk mk--unv">verify</span>: the medRxiv version states that k(N) = k₀N<sup>δ</sup> “with δ ≈ 1/6” and imports it into an SIR model, and the notes record different MSA counts across versions (163, 201, 366).</li>
+<li><strong>UK.</strong> Case exponents rose to about 1.2 in April–August 2020 and fell to 1 by May 2022 (<a href="https://www.sciencedirect.com/science/article/pii/S2226585624000232">Xu, Zhang et al. 2024</a> <span class="mk mk--rev">peer-reviewed</span>).</li>
+</ul>
+<p>Arrival order alone produces superlinear early growth in hubs that then decays. Grade <span class="grade" data-g="R">R</span>/<span class="grade" data-g="E">E</span>: transient and intervention-sensitive. The research brief's “β ≈ 1.15” for Stier et al. is not what the paper reports: it reports δ for the per-capita growth rate, and 1 + 1/6 ≈ 1.17 is derived. Nor does Schläpfer's contact scaling confirm their δ ≈ 1/6: its contact intervals exclude 1/6, and Stier's own fit has R² = 0.21 over 11 days.</p>
+</div>
+
+<h3 class="sub">Daily rhythms follow the sun, not population</h3>
+<div class="prose">
+<p>In about one million subscribers across 36 southern-European cities, the onset and end of calling “synchronizes with the east-west progression of the sun … regardless of the population size of each city” (<a href="https://ar5iv.arxiv.org/html/1704.06187">Monsivais et al. 2017</a>).</p>
+</div>
+
+<h3 class="sub">Marchetti's one-hour travel budget is the urban analogue of the billion-heartbeat invariant <span class="cat" data-c="excl">Not a power law</span></h3>
+<div class="prose">
+<p>Both are aggregate means that fail at the individual level. The review evidence is that “travel time expenditures are not constant except, perhaps, at the most aggregate level” (<a href="https://escholarship.org/uc/item/3kr185ts">Mokhtarian &amp; Chen 2004</a>). Marchetti's primary report was blocked, so his data are <span class="mk mk--unv">unverified</span> (<a href="https://www.sciencedirect.com/science/article/abs/pii/0040162594900418">Marchetti 1994</a> <span class="mk mk--dag">†</span>). <strong>Neither the travel budget nor the heartbeat count has been tested as a function of city size with a stated exponent and CI</strong>; “invariant with N” is an unexamined null, not a result. Grades: <span class="grade" data-g="R">R</span> for the aggregate mean; <span class="grade" data-g="X">X</span> as an individual invariant; <span class="gq"><b>untested</b></span> against N. The heartbeat side is on <a href="life-metabolic.html#heartbeats">Metabolic scaling: heartbeats</a>.</p>
+<p><strong>Cities are not scaled organisms even on their own “metabolic” variable.</strong> Total electrical consumption scales at 1.07 [1.03, 1.11] in the US; a strict organism analogy would predict sublinear energy use.</p>
+</div>
+
+<div class="notpl" id="excluded">
+<span class="eyebrow">Regular, but not power laws</span>
+<p>The report's website notes exclude these as power laws. They may appear only here.</p>
+<ul>
+<li><strong>Marchetti's constant</strong>, about one hour of travel a day: an aggregate mean from surveys, described rather than fitted; <span class="grade" data-g="R">R</span> for the aggregate, <span class="grade" data-g="X">X</span> for individuals, untested against city size (master-table row 92).</li>
+<li><strong>The urban heat island.</strong> Surface heat-island intensity across the 5,000 largest European urban clusters “increases with the logarithm of the city size”, by about +0.4 °C per doubling, with R² = 0.34 (<a href="https://www.nature.com/articles/s41598-017-04242-2">Zhou, Rybski &amp; Kropp 2017</a>). A logarithmic law, <span class="grade" data-g="R">R</span>, not a power law (master-table row 43). Its D<sub>f</sub> effect (compact is hotter) partly encodes compactness, the same occupancy confound as built-up D, which is discussed on the <a href="society-form.html#urban-form">urban form page</a>.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SINGULARITY -->
+<section class="wrap sec" id="singularity" aria-labelledby="sing-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Organisms and singularities</span><p class="note">Scorecard rows 93 and 94.</p><p class="note">Heart rate and lifespan scaling are on <a href="life-physiology.html#heart">Physiology</a> and <a href="life-metabolic.html#mammals">Metabolic scaling</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="sing-h">“Cities are organisms” holds as a sign contrast only, and the finite-time singularity is built into the assumed growth equation <span class="cat" data-c="caution">Cautionary example</span></h2>
+</div>
+<h3 class="sub" style="margin-top: 0">The analogy is strongest as a sign contrast and weakest as a quantitative mirror</h3>
+<div class="prose">
+<ul>
+<li><strong>Biological side.</strong> Heart rate ∝ M<sup>−1/4</sup> is robust over many decades with hundreds of species (Physiological report). Lifespan scales as M<sup>0.153</sup> in mammals, not M<sup>0.25</sup>, and canonical WBE is falsified as a quantitative universal law (Metabolic report).</li>
+<li><strong>Urban side.</strong> The pace exponent rests on 15 towns, and interaction exponents miss 1/6.</li>
+</ul>
+<p>Bettencourt and colleagues set the two side by side in one figure (“walking speed vs. population … heart rate vs. the size (mass) of organisms”); the two claims have very different evidential weight. The same paper cautions that urban dynamics “transcends biology and redefines metaphors of urban ‘metabolism’”. Marquis and Barthelemy put the structural objection plainly: allometry works where “larger entities are effectively scaled-up versions of smaller ones”, and “cities cannot, in general, be regarded as scaled replicas of one another” (<a href="https://arxiv.org/html/2603.30021v1">Marquis &amp; Barthelemy 2026</a> <span class="mk mk--pre">preprint</span>). Grade: <span class="gq"><b>descriptive</b></span> for the sign contrast.</p>
+</div>
+
+<h3 class="sub">The finite-time singularity follows from the assumption, in three versions</h3>
+<div class="prose">
+<ul>
+<li><strong>Bettencourt's version.</strong> The growth model dN/dt = (Y₀/E)N<sup>β</sup> − (R/E)N blows up at finite t whenever β &gt; 1. The paper draws the consequence that “major innovations or adaptations must arise at an accelerated rate” to avoid collapse (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329/">Bettencourt et al. 2007</a>). The singularity would be tested only if Y₀, R and E were measured independently of the population trajectory, which has not been done. “Accelerating innovation cycles” is the auxiliary hypothesis that rescues the model, and without a pre-specified definition of an innovation and its timing it is unfalsifiable. Grade: <span class="gq"><b>Not testable as stated</b></span>.</li>
+<li><strong>Johansen and Sornette's world-population version.</strong> A 6–8-parameter log-periodic fit gives t<sub>c</sub> = 2052 ± 10 (<a href="https://arxiv.org/pdf/cond-mat/0002075">Johansen &amp; Sornette 2001</a>). Its premise failed: world population growth peaked around 1970, as the paper notes, and the authors reinterpret t<sub>c</sub> as a “regime change”. Grade <span class="grade" data-g="X">X</span> (premise).</li>
+<li><strong>The historical precedent.</strong> Von Foerster, Mora and Amiot's 1960 hyperbolic fit, “Doomsday: Friday, 13 November, A.D. 2026” (<i>Science</i> 132:1291), placed the singularity about six weeks from the date of the report. The report gives this citation from memory and flags both the date and the citation <span class="mk mk--unv">verify</span>; that the date is a Friday is <span class="mk mk--ih">derived</span>. The illustration is simple: a hyperbolic premise fitted to past growth failed when growth itself turned.</li>
+</ul>
+<p>Grades: <span class="gq"><b>descriptive</b></span> for the sign contrast; <span class="gq"><b>Not testable as stated</b></span> for the urban singularity; <span class="grade" data-g="X">X</span> for the hyperbolic premise of world-population singularities.</p>
+</div>
+<p class="dns"><b>What this does not show</b>That a city or the world will reach a singularity, or that one was avoided by innovation. The divergence is a property of the growth equation assumed when β &gt; 1, and the inputs that could test it have not been measured independently.</p>
+</div>
+</div>
+</section>
+
+<!-- PACE GRADES -->
+<section class="wrap sec" id="pace-grades" aria-labelledby="pg-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Pace grades</span><p class="note">The report's summary grades for the pace-of-life area, and the analysis it calls most useful.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="pg-h">Pace-of-life claims reach R at best, and one national call-record analysis would test the interaction exponent properly</h2>
+</div>
+<div class="table-wrap t-mid">
+<table class="gr">
+<thead><tr><th>Claim</th><th>Grade</th></tr></thead>
+<tbody>
+<tr><td class="lead">Walking speed</td><td><span class="grade" data-g="R">R</span> <span class="gq">(regression);</span> <span class="grade" data-g="X">X</span> <span class="gq">as a law</span></td></tr>
+<tr><td class="lead">Contact scaling</td><td><span class="grade" data-g="R">R</span><span class="gq">; δ = 1/6:</span> <span class="grade" data-g="X">X</span></td></tr>
+<tr><td class="lead">Clustering invariance</td><td><span class="grade" data-g="R">R</span></td></tr>
+<tr><td class="lead">Brazil replication</td><td><span class="grade" data-g="R">R</span><span class="gq">, confounded</span></td></tr>
+<tr><td class="lead">Wage agglomeration</td><td><span class="grade" data-g="R">R</span> <span class="gq">(causal econometrics)</span></td></tr>
+<tr><td class="lead">Complexity–β</td><td><span class="grade" data-g="R">R</span><span class="gq">, with β</span> <span class="grade" data-g="E">E</span> <span class="gq">across activities</span></td></tr>
+<tr><td class="lead">COVID δ</td><td><span class="grade" data-g="R">R</span>/<span class="grade" data-g="E">E</span></td></tr>
+<tr><td class="lead">Marchetti</td><td><span class="grade" data-g="R">R</span> <span class="gq">(aggregate),</span> <span class="grade" data-g="X">X</span> <span class="gq">(individual)</span></td></tr>
+<tr><td class="lead">Finite-time singularity</td><td><span class="gq"><b>Not testable as stated</b></span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p><strong>The single most useful analysis</strong>, in the report's words, uses one national call-record dataset with ground-truth operator penetration by city. Regress per-user degree on N with a Poisson or negative-binomial model, user-level random effects and age and sex covariates. Compare log-linear, power-law and ρ ln ρ forms by AIC across three or more city definitions, before and after a lockdown.</p>
+<p><strong>Remote work has already supplied a perturbation.</strong> The urban wage premium fell most in occupations with the highest work-from-home adoption, driven by “relationship-building skills” (<a href="https://direct.mit.edu/rest/article/doi/10.1162/REST.a.1681/134627/The-Effect-of-Working-from-Home-on-the">Liu &amp; Su</a> <span class="mk mk--rev">peer-reviewed</span>; magnitudes not extracted). That is evidence that the interaction component is behavioural and removable, so <span class="grade" data-g="E">E</span>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MEASUREMENT -->
+<section class="wrap sec" id="measurement" aria-labelledby="meas-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Measurement</span><p class="note">The rows of the report's measurement table that concern urban scaling and interaction scaling. The full table, with the conflict and outbreak rows, is on the <a href="society.html#measurement">section page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="meas-h">Boundaries, cutoffs, noise models, zeros, sorting and phone sampling set urban exponents before any city does</h2>
+<p>In the report's words, “a social exponent is a property of a counting system before it is a property of a society.” Statistical offices decide what a city is, and phone operators decide who is observed.</p>
+</div>
+<div class="table-wrap t-wide">
+<table>
+<thead><tr><th>Mechanism</th><th>Domain</th><th>Direction</th><th>Key evidence</th></tr></thead>
+<tbody>
+<tr><td class="lead">City definition (density, commuting, administrative)</td><td>Urban scaling</td><td class="dir">Moves β across 1; flips signs</td><td>&gt;2×10⁴ definitions (Arcaute); CO₂ per capita UA vs MSA (Louf &amp; Barthelemy)</td></tr>
+<tr><td class="lead">Population cutoff</td><td>Urban scaling; city sizes</td><td class="dir">Superlinearity lives at the top; ζ set by the cut</td><td>Patents 1.11 → 0.98 (10⁴ → 5×10⁴); US places 1.42 → 0.86</td></tr>
+<tr><td class="lead">Fluctuation (Taylor-exponent) model</td><td>Urban scaling</td><td class="dir">Moves β by up to 0.46</td><td>EU cinema 1.46 vs 1.00 (Leitão)</td></tr>
+<tr><td class="lead">Zero-count exclusion</td><td>Rare indicators</td><td class="dir">Flattens β for rare outputs <span class="mk mk--inf">inference</span></td><td>Homicide “at least one case” (Alves); patents zero in large cities</td></tr>
+<tr><td class="lead">Top-k censoring</td><td>Crime, firearms</td><td class="dir">Manufactures sublinearity</td><td>CDC WONDER ≤9 suppression vs NCHS 0.967 (Figueira)</td></tr>
+<tr><td class="lead">Industry mix and sorting</td><td>Wages, GDP</td><td class="dir">Inflates the interaction reading</td><td>Population term vanishes (Shalizi); 39–66% composition (Keuschnigg); FE halves elasticity (Combes)</td></tr>
+<tr><td class="lead">Errors in N (hukou, estimated populations)</td><td>Urban scaling</td><td class="dir">Attenuates β toward 0 <span class="mk mk--inf">inference</span>; circular if N derives from area</td><td>Beijing 13.3M vs 21.6M; Roman N ∝ A<sup>1.34</sup></td></tr>
+<tr><td class="lead">Cross-sectional vs temporal exponent</td><td>Urban scaling</td><td class="dir">Any value, diverging as growth stalls</td><td>Pittsburgh −32.6</td></tr>
+<tr><td class="lead">Pooling nations or years without centring</td><td>Urban scaling</td><td class="dir">Hatton-type slope unrelated to within-group slopes</td><td>East vs West EU 1.42 vs 1.00; “all cities all years” 1.36</td></tr>
+<tr><td class="lead">Interventions</td><td>Epidemic growth; urban β</td><td class="dir">Create algebraic growth; move β toward 1</td><td>SIR-X; COVID δ → 0; remote work</td></tr>
+<tr><td class="lead">Phone-user sampling</td><td>Interaction scaling</td><td class="dir">Manufactures superlinear totals</td><td>Brazil users ∝ N<sup>1.29</sup></td></tr>
+<tr><td class="lead">Log vs power law over 1–3 decades</td><td>Pace of life; urban</td><td class="dir">Hides functional form</td><td>Walking speed log fit reads as 0.09</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows as printed in the report. The population-cutoff row's “ζ set by the cut” and “US places 1.42 → 0.86” concern city sizes, covered on the <a href="society-form.html#city-sizes">urban form page</a>; the patents “1.11” appears only in this table of the report, whose text says “superlinear with a 10⁴ cutoff”. SIR-X belongs to epidemic growth, on the <a href="society-conflict.html#pandemics">pandemics section</a>.</p>
+
+<div class="prose block">
+<p><strong>The modifiable areal unit problem.</strong> Arcaute's β-surface over more than 20,000 definitions puts patents on both sides of 1, and Louf and Barthelemy's per-capita CO₂ flips sign between Urban Areas and MSAs. <strong>Remedy:</strong> report the exponent as a surface over a pre-registered grid of definitions, as Arcaute and Cottineau do, not as one number.</p>
+<p><strong>Cutoffs.</strong> Patents in England and Wales are superlinear with a 10⁴ cutoff and linear at 5 × 10⁴; the Bettencourt–Lobo European defence uses areas above 500,000, about 1.4 decades. <strong>Remedy:</strong> report β against N<sub>min</sub>. “A single … ‘β = 1.15’ with no cutoff curve is R at best.”</p>
+<p><strong>The estimator is a model of noise.</strong> OLS on logs assumes log-normal noise with Taylor exponent 2, and it must drop zeros. Zero exclusion conditions on Y &gt; 0 among small cities and flattens β for rare indicators <span class="mk mk--inf">writer's inference</span>; top-k censoring does the opposite. <strong>Remedy:</strong> Poisson or negative-binomial GLMs, hurdle or zero-inflated models, or Leitão's Gaussian and person models; report the Taylor exponent jointly, and report RMA or SMA alongside OLS when N is measured with error.</p>
+<p><strong>Sampling who is observed.</strong> “Phone data observe subscribers, not residents.” In Brazil users scale as N<sup>1.29</sup> while contacts scale as N<sup>1.19</sup>; Portugal's single operator (about 20% share) is exposed to the same problem if market share varies with city size.</p>
+<p><strong>For biology</strong>, the report's transferable rule from urban allometry is to “report per-capita (mass-specific) R², RMA alongside OLS, and within-group slopes before pooled ones.” The wider bridge is on the <a href="society.html">section page</a>.</p>
+</div>
+
+<h3 class="sub">The report's minimum reporting standard for a social exponent</h3>
+<div class="prose">
+<ol>
+<li>the unit and its delineation rule, and the population, fatality or event threshold;</li>
+<li>N, n<sub>tail</sub>, x<sub>min</sub> and the decades between x<sub>min</sub> and the maximum;</li>
+<li>the convention (β, ζ, CCDF, density, ξ, τ, D with method);</li>
+<li>a likelihood estimate with a stated threshold rule and dependence-robust (block-bootstrap) errors;</li>
+<li>likelihood ratios against log-normal, stretched-exponential and truncated forms, or against log and ρ ln ρ forms for regressions;</li>
+<li>the exponent across a grid of definitions and cutoffs, not at one point;</li>
+<li>for regressions, per-capita R², a count model with zeros retained, and results before and after composition controls;</li>
+<li>the denominator (absolute, per capita, per dyad) and the question it answers;</li>
+<li>any change in data collection during the sample.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DERIVED -->
+<section class="wrap sec" id="derived" aria-labelledby="der-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Derived exponents</span><p class="note">The rows of the report's derived-exponents table for these two areas; the full table is on the <a href="society.html#derived">section page</a>.</p><p class="note">The report's SOC section concerns wars, strikes and epidemics, not these areas.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="der-h">No urban or pace-of-life derivation has been confirmed at the precision claimed; the sum rule is a genuine two-measurement test</h2>
+<p>The report asks of every derived number whether the derivation is independent of the data used to test it, and whether the data confirm it.</p>
+</div>
+<div class="table-wrap t-xwide">
+<table>
+<thead><tr><th>Result</th><th>Derivation</th><th>Derived value</th><th>Independent of the data?</th><th>Data confirm it?</th><th>Grade</th></tr></thead>
+<tbody>
+<tr><td class="lead">Bettencourt 2013 interaction exponent</td><td>δ = H/[D(D+H)], D = 2, H = 1</td><td>1/6 (H = 1/3 would give 1/14 <span class="mk mk--ih">derived; coordinator-checked</span>)</td><td><strong>Partly.</strong> H is assumed, not measured; the observed δ range [0, 0.25] spans H = 0–2</td><td><strong>No.</strong> Schläpfer contact exponents 0.08–0.13, CIs exclude 1/6. “12% per doubling” is 2<sup>0.12</sup> − 1 ≈ 8.7% <span class="mk mk--ih">derived; coordinator-checked</span></td><td><span class="gq"><b>A (model)</b>; empirically</span> <span class="grade" data-g="X">X</span></td></tr>
+<tr><td class="lead">Sum rule</td><td>β<sub>output</sub> + ν<sub>network</sub> = (1 + δ) + (1 − δ) = 2</td><td>2, for any H <span class="mk mk--ih">derived</span></td><td>Yes</td><td><strong>Partly.</strong> US 2013 1.975; 2007 pair 1.89; China 2.10 (land, not network) <span class="mk mk--ih">derived</span></td><td><span class="gq"><b>Untested formally</b></span></td></tr>
+<tr><td class="lead">Finite-time singularities (Bettencourt; Johansen–Sornette; von Foerster)</td><td>dN/dt ∝ N<sup>β</sup>, β &gt; 1</td><td>Divergence at t<sub>c</sub></td><td><strong>No:</strong> built into the assumed ODE</td><td>Hyperbolic world growth ended ~1970; von Foerster's date is November 2026 <span class="mk mk--unv">verify</span></td><td><span class="gq"><b>Not testable as stated</b>; premise</span> <span class="grade" data-g="X">X</span></td></tr>
+<tr><td class="lead">Pan density ties</td><td>T = ρ ln ρ + C′ρ</td><td>Local slope 1 + 1/(ln ρ + C′); 1.15 at 6.7 <span class="mk mk--ih">derived</span></td><td>Yes (form)</td><td>β ≈ 1.15 reproduced; units set the value</td><td><span class="grade" data-g="D">D</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p>The report's overall reading: “The sum rule is a genuine two-measurement test that could fail, and on the one matched US pair it passes. The famous derived exponents all fail or depend on a choice. δ = 1/6 is excluded … The finite-time singularity is an assumption.”</p>
+</div>
+
+<h3 class="sub" id="identifiability">Urban 1.15 has many roads, and only second observables separate them</h3>
+<div class="prose">
+<p>Urban 1.15 “comes from Bettencourt's network theory (δ = 1/6 at H = 1), from Pan's ρ ln ρ (whose effective exponent depends on density units), from Arbesman's two-parameter hierarchy, from Gomez-Lievano's capability-multiplicative model (where β − 1 = Mbq varies with complexity), and from composition and industry mix.” A single exponent therefore identifies none of them. The full identifiability table is on the <a href="society.html#identifiability">section page</a>; its urban row:</p>
+</div>
+<div class="table-wrap t-wide block">
+<table>
+<thead><tr><th>Exponent</th><th>Candidate mechanisms</th><th>Discriminating prediction</th><th>Has it been done?</th></tr></thead>
+<tbody>
+<tr><td class="lead">β ≈ 1.15 (urban)</td><td>Network theory; ρ ln ρ; capability model; composition</td><td>Sum rule; concave curvature with density; β against complexity and residual σ; β after individual controls</td><td>Composition <strong>yes</strong> (39–66%); complexity <strong>yes</strong> (Balland, Gomez-Lievano); sum rule and curvature <strong>no</strong></td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p><strong>Causal claims need an intervention that moves the exponent as predicted.</strong> Social systems come closer than most domains because policy supplies natural experiments: COVID interventions moved growth and urban epidemic exponents, remote work moved the wage premium, and Sweden's movers design separates sorting from agglomeration. “None of these yet moves an exponent quantitatively as a named mechanism predicts.”</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SCORECARD -->
+<section class="wrap sec" id="scorecard" aria-labelledby="sc-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">The scorecard</span><p class="note">Rows 1–18 and 86–94 of the report's 94-row master claim table. The full table is on the <a href="society.html#table">section page</a>.</p><p class="note">“dec” decades; “[d]” derived; “NLS” nonlinear least squares; “PT” Portugal; “UA” Urban Areas.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="sc-h">Twenty-seven graded claims: no measured exponent reaches rungs A–C, and the famous derived values fail or depend on a choice</h2>
+<p>No row reaches rungs A–C as a measured exponent. The “A (model)” label belongs to Bettencourt's theory as mathematics and says nothing about whether cities meet its assumptions. The table can be filtered by area, or by the way the report's website notes say each claim should be presented.</p>
+</div>
+<div class="controls">
+<div class="seg" id="sc-seg" role="group" aria-label="Filter the scorecard" data-filter-target="#sc-body" data-attr="k">
+<button type="button" data-value="all" aria-pressed="true">All</button>
+<button type="button" data-value="urb" aria-pressed="false">Urban scaling</button>
+<button type="button" data-value="pace" aria-pressed="false">Pace of life</button>
+<button type="button" data-value="safe" aria-pressed="false">Headline, with caveat</button>
+<button type="button" data-value="caveat" aria-pressed="false">Caveat required</button>
+<button type="button" data-value="caution" aria-pressed="false">Cautionary</button>
+<button type="button" data-value="excl" aria-pressed="false">Not a power law</button>
+</div>
+<input class="search" id="sc-search" type="search" placeholder="Search claims, forms, methods" aria-label="Search the scorecard" data-search-target="#sc-table">
+<span class="count" id="sc-count" aria-live="polite"></span>
+</div>
+<div class="table-wrap t-xwide">
+<table class="sc" id="sc-table">
+<thead><tr><th>#</th><th>Claim</th><th>Grade</th><th>Form</th><th>Exponent (convention)</th><th>Data; decades</th><th>Method</th><th>Alternatives tested</th><th>Rationale</th><th>Presented as</th></tr></thead>
+<tbody id="sc-body">
+<tr data-k="urb safe"><td>1</td><td class="lead">US MSA GDP superlinear</td><td><span class="grade" data-g="R">R</span></td><td>Y ∝ N<sup>β</sup></td><td>β 1.10–1.13</td><td>~360 MSAs, 1969–2008; ~2.5 dec [d]</td><td>OLS logs</td><td>Log, spline, industry (Shalizi); 5 likelihood models (Leitão)</td><td>Stable, but a power law is not preferred over a log</td><td><span class="cat" data-c="safe">Headline, with caveat</span></td></tr>
+<tr data-k="urb caution"><td>2</td><td class="lead">Universal β ≈ 1.15 / 0.85</td><td><span class="grade" data-g="E">E</span></td><td>Y ∝ N<sup>β</sup></td><td>1.15 / 0.85</td><td>Many countries</td><td>OLS</td><td>&gt;2×10⁴ definitions; fluctuation models</td><td>Moves with definition, cutoff, variance model, region</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+<tr data-k="urb caution"><td>3</td><td class="lead">δ = 1/6 (per-capita interactions)</td><td><span class="grade" data-g="X">X</span></td><td>Derived</td><td>1/6</td><td>PT, UK phone data</td><td>NLS</td><td>—</td><td>Contact CIs 0.08–0.13 exclude 0.167</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+<tr data-k="urb none"><td>4</td><td class="lead">Bettencourt 2013 theory</td><td><span class="gq"><b>A (model)</b></span></td><td>δ = H/[D(D+H)]</td><td>1/6 at H = 1</td><td>Theory</td><td>Analytic</td><td>—</td><td>Exact given H; H argued, not measured</td><td>—</td></tr>
+<tr data-k="urb none"><td>5</td><td class="lead">Output β = 7/6</td><td><span class="grade" data-g="X">X</span>/<span class="grade" data-g="R">R</span></td><td>Derived</td><td>1.167</td><td>US GDP 1.10–1.13</td><td>OLS</td><td>—</td><td>Every US GDP year CI excludes 1.167</td><td>—</td></tr>
+<tr data-k="urb none"><td>6</td><td class="lead">Network ν = 5/6</td><td><span class="grade" data-g="R">R</span></td><td>Derived</td><td>0.833</td><td>US roads 0.849 ± 0.038</td><td>OLS</td><td>—</td><td>Consistent, R² 0.65; geometry not excluded</td><td>—</td></tr>
+<tr data-k="urb none"><td>7</td><td class="lead">Land area α = 2/3</td><td><span class="grade" data-g="E">E</span></td><td>Derived</td><td>0.667</td><td>Observed 0.56–1.04</td><td>Various</td><td>—</td><td>Definition-dependent</td><td>—</td></tr>
+<tr data-k="urb none"><td>8</td><td class="lead">Sum rule β + ν = 2</td><td><span class="gq"><b>Untested formally</b></span></td><td>Derived identity</td><td>2</td><td>US 1.975; 2007 pair 1.89; China 2.10 [d]</td><td>Sum of OLS</td><td>—</td><td>Sharpest test; rarely reported</td><td>—</td></tr>
+<tr data-k="urb caveat"><td>9</td><td class="lead">England &amp; Wales superlinearity</td><td><span class="grade" data-g="X">X</span> <span class="gq">(in this system)</span></td><td>Y ∝ N<sup>β</sup></td><td>Income 1.0; patents 0.98</td><td>8,850 wards, &gt;2×10⁴ systems</td><td>OLS</td><td>Definitions, cutoffs</td><td>Near-linear under density definitions</td><td><span class="cat" data-c="caveat">Caveat: urban β</span></td></tr>
+<tr data-k="urb caveat"><td>10</td><td class="lead">EU cinema use superlinear</td><td><span class="grade" data-g="E">E</span></td><td>Y ∝ N<sup>β</sup></td><td>1.46 vs 1.00</td><td>221 EU cities</td><td>Likelihood</td><td>5 variance models</td><td>Estimator-dependent</td><td><span class="cat" data-c="caveat">Caveat: urban β</span></td></tr>
+<tr data-k="urb caveat"><td>11</td><td class="lead">Per-capita CO₂ scaling</td><td><span class="grade" data-g="E">E</span>/<span class="grade" data-g="X">X</span></td><td>Y/N ∝ N<sup>(β−1)</sup></td><td>Sign flips</td><td>US UA vs MSA</td><td>OLS</td><td>Two definitions</td><td>Sign set by definition</td><td><span class="cat" data-c="caveat">Caveat: urban β</span></td></tr>
+<tr data-k="urb caveat"><td>12</td><td class="lead">Wage superlinearity is interaction</td><td><span class="gq"><b>Not on ladder</b> (causal)</span></td><td>Decomposition</td><td>0.082 → 0.028–0.050</td><td>Swedish registers</td><td>Controls; movers</td><td>Composition</td><td>39–66% composition</td><td><span class="cat" data-c="caveat">Caveat: urban β</span></td></tr>
+<tr data-k="urb none"><td>13</td><td class="lead">Cities grow along cross-sectional line</td><td><span class="grade" data-g="X">X</span> <span class="gq">(general)</span></td><td>a<sub>i</sub> = β</td><td>a<sub>i</sub> = β + η/γ<sub>i</sub></td><td>US congestion; Brazil</td><td>Panels</td><td>Trajectories</td><td>Pittsburgh −32.6</td><td>—</td></tr>
+<tr data-k="urb none"><td>14</td><td class="lead">Archaeological 2/3 and 7/6</td><td><span class="grade" data-g="R">R</span></td><td>Y ∝ N<sup>β</sup></td><td>Area 0.63–0.76; monuments 1.18</td><td>Mexico, Mesa Verde, Rome</td><td>OLS</td><td>Split at N = 5,000</td><td>Population partly from area (circular)</td><td>—</td></tr>
+<tr data-k="urb none"><td>15</td><td class="lead">Pan ρ ln ρ gives 1.15</td><td><span class="grade" data-g="D">D</span></td><td>T = ρ ln ρ + C′ρ</td><td>Local 1 + 1/ln ρ</td><td>US, EU</td><td>Model</td><td>Density vs population</td><td>Effective, unit-dependent</td><td>—</td></tr>
+<tr data-k="urb none"><td>16</td><td class="lead">Gomez-Lievano complexity model</td><td><span class="grade" data-g="E">E</span> <span class="gq">(predictive)</span></td><td>β − 1 = Mbq</td><td>Varies</td><td>43 US phenomena</td><td>Model + regression</td><td>Cross-phenomenon lines</td><td>Predicts non-universality</td><td>—</td></tr>
+<tr data-k="urb caveat"><td>17</td><td class="lead">Crime superlinear</td><td><span class="grade" data-g="R">R</span>/<span class="grade" data-g="E">E</span></td><td>Y ∝ N<sup>β</sup></td><td>1.16 (US); theft 1.10–1.67</td><td>12 countries</td><td>OLS</td><td>—</td><td>Varies by country, offence</td><td><span class="cat" data-c="caveat">Caveat: urban β</span></td></tr>
+<tr data-k="urb none"><td>18</td><td class="lead">Firearm homicide sublinear</td><td><span class="grade" data-g="R">R</span></td><td>Y ∝ N<sup>β</sup></td><td>0.967 [0.921, 1.013] complete</td><td>US NCHS 2020</td><td>OLS + censoring bounds</td><td>Censored vs complete</td><td>Censoring manufactured sublinearity</td><td>—</td></tr>
+<tr data-k="pace caution"><td>86</td><td class="lead">Walking speed ∝ N<sup>0.09</sup></td><td><span class="grade" data-g="X">X</span> <span class="gq">(as law)</span></td><td>Power law</td><td>0.09 ± 0.02</td><td>15 towns; 2.6 dec</td><td>Log–log re-plot</td><td>Log form equal [d]</td><td>Composition; n.s. above 10⁶</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+<tr data-k="pace caveat"><td>87</td><td class="lead">Contacts ∝ N<sup>β</sup></td><td><span class="grade" data-g="R">R</span></td><td>Power law</td><td>1.08–1.13</td><td>PT, UK</td><td>NLS</td><td>Definitions</td><td>Reproducible; weights large cities</td><td><span class="cat" data-c="caveat">Caveat: contact scaling</span></td></tr>
+<tr data-k="pace safe"><td>88</td><td class="lead">Clustering invariant</td><td><span class="grade" data-g="R">R</span></td><td>Constant</td><td>⟨C⟩ ≈ 0.25</td><td>PT, UK</td><td>Means</td><td>—</td><td>Robust</td><td><span class="cat" data-c="safe">Headline, with caveat</span></td></tr>
+<tr data-k="pace caveat"><td>89</td><td class="lead">Brazil contacts</td><td><span class="grade" data-g="R">R</span><span class="gq">, confounded</span></td><td>Power law</td><td>1.19; users 1.29</td><td>100 municipalities</td><td>OLS</td><td>None</td><td>Penetration</td><td><span class="cat" data-c="caveat">Caveat: contact scaling</span></td></tr>
+<tr data-k="pace none"><td>90</td><td class="lead">Complexity sets β</td><td><span class="grade" data-g="R">R</span><span class="gq">; β</span> <span class="grade" data-g="E">E</span></td><td>Correlation</td><td>1.04–1.8</td><td>353 MSAs</td><td>OLS</td><td>Complexity proxies</td><td>Spread, not a number</td><td>—</td></tr>
+<tr data-k="pace none"><td>91</td><td class="lead">Early COVID δ</td><td><span class="grade" data-g="R">R</span>/<span class="grade" data-g="E">E</span></td><td>r ∝ N<sup>δ</sup></td><td>≈1/6 [0.11, 0.20]</td><td>US MSAs, 11 days</td><td>OLS</td><td>None</td><td>R² 0.21; testing confound</td><td>—</td></tr>
+<tr data-k="pace excl"><td>92</td><td class="lead">Marchetti constant</td><td><span class="grade" data-g="R">R</span><span class="gq">;</span> <span class="grade" data-g="X">X</span> <span class="gq">(individual)</span></td><td>Aggregate mean</td><td>~1 h/day</td><td>Surveys</td><td>Descriptive</td><td>Disaggregate</td><td>Untested vs N</td><td><span class="cat" data-c="excl">Not a power law</span></td></tr>
+<tr data-k="pace caution"><td>93</td><td class="lead">Urban finite-time singularity</td><td><span class="gq"><b>Not testable as stated</b></span></td><td>dN/dt ∝ N<sup>β</sup></td><td>β &gt; 1</td><td>Model</td><td>Analytic</td><td>—</td><td>Built into ODE</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+<tr data-k="pace caution"><td>94</td><td class="lead">World-population singularity</td><td><span class="grade" data-g="X">X</span> <span class="gq">(premise)</span></td><td>Log-periodic</td><td>t<sub>c</sub> 2052 ± 10</td><td>Year 0–1998</td><td>6–8-param NLS</td><td>—</td><td>Growth peaked ~1970</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows and cells as printed in the report's master table. In row 3 the exponents 0.08–0.13 are per-capita (β − 1) contact exponents. The “Presented as” column is this page's mapping of the report's website notes onto rows; the heat island, the other excluded item, is row 43 in the report's urban form block.</p>
+</div>
+</div>
+</section>
+
+<!-- POPULAR CLAIMS -->
+<section class="wrap sec" id="popular" aria-labelledby="pop-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Popular claims</span><p class="note">The rows of the report's fact-check that concern urban scaling and the pace of life. The full fact-check is on the <a href="society.html">section page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="pop-h">“Fifteen per cent more of everything” is half true, and universal 0.85, cities as organisms and big-city walking do not hold as stated</h2>
+</div>
+<div class="table-wrap t-wide">
+<table>
+<thead><tr><th>Claim</th><th>Evidence</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td class="lead">“Cities are superlinear: double the size, 15% more of everything per capita”</td><td>US MSA GDP β 1.10–1.13, which gives 7–9% per doubling <span class="mk mk--ih">derived</span>, not 15%; England &amp; Wales near-linear under density definitions; Western EU 1.00; Brazil 1.04; composition explains 39–66% of wage scaling (<a href="https://arxiv.org/pdf/1301.1674">Arcaute 2015</a>; <a href="https://reglab.se/wp-content/uploads/2019/02/Urban-scaling-and-the-regional-divide.pdf">Keuschnigg 2019</a>)</td><td><strong>Half true.</strong> Many socioeconomic totals are mildly superlinear within countries; the size is definition- and composition-dependent, and “15%” conflates β − 1 with the doubling effect</td></tr>
+<tr><td class="lead">“Infrastructure scales as 0.85 universally”</td><td>US roads 0.849 (R² 0.65); gasoline stations 0.77; China built-up 0.88; global OSM roads 0.585; England &amp; Wales road area 1.0 (<a href="https://pith.science/paper/2412.02299">Li et al. 2024</a> <span class="mk mk--pre">preprint</span>)</td><td><strong>False as universal.</strong> Sublinear in many US and Chinese fits; geometry predicts much of it</td></tr>
+<tr><td class="lead">“Cities are like organisms”</td><td>Sign contrast (sublinear vs superlinear) holds descriptively; δ = 1/6 excluded; electricity 1.07 (not sublinear); cross-sectional ≠ temporal (<a href="https://arxiv.org/html/2603.30021v1">Marquis &amp; Barthelemy 2026</a> <span class="mk mk--pre">preprint</span>)</td><td><strong>Metaphor, not mechanism.</strong> Cities are not scaled replicas of one another</td></tr>
+<tr><td class="lead">“Big cities walk faster”</td><td>15 towns; log fit equals N<sup>0.09</sup>; age–sex composition explains slope; r = −0.07 among cities &gt; 10⁶ (<a href="https://www.researchgate.net/publication/233521899_The_Pace_of_Life_-_Reanalysed_Why_Does_Walking_Speed_of_Pedestrians_Correlate_With_City_Size">Wirtz &amp; Ries</a>; <a href="https://www2.psych.ubc.ca/~ara/Manuscripts/Levine&amp;Norenzayan%20POL.pdf">Levine &amp; Norenzayan</a>)</td><td><strong>Villages walk slower than cities, mostly because of who walks.</strong> Not a scaling law</td></tr>
+<tr><td class="lead">“Marchetti's constant: everyone travels one hour a day”</td><td>“Not constant except, perhaps, at the most aggregate level” (<a href="https://escholarship.org/uc/item/3kr185ts">Mokhtarian &amp; Chen 2004</a>); untested against city size</td><td><strong>Aggregate regularity only</strong></td></tr>
+<tr><td class="lead">“Cities face a finite-time singularity”</td><td>Built into dN/dt ∝ N<sup>β</sup> with β &gt; 1; world-population singularities failed as growth peaked ~1970</td><td><strong>An assumption, not a finding</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows as printed in the report's fact-check. In the walking-speed row, Levine and Norenzayan's 31 cities include 23 of 28 above one million (see <a href="#walking">walking speed</a>).</p>
+</div>
+</div>
+</section>
+
+<!-- CORRECTIONS -->
+<section class="wrap sec" id="corrections" aria-labelledby="cor-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Corrections</span><p class="note">Numbers are the report's correction numbers. The full list, with the city-size, war and pandemic rows, is in the report.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="cor-h">Common citations misstate the 1/6 formula, the doubling effect, the walking-speed exponent and its history</h2>
+</div>
+<div class="table-wrap t-mid">
+<table class="cor">
+<thead><tr><th>#</th><th>Common citation or brief claim</th><th>Correction</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Bettencourt 2013: δ = H/D with H = 1/3</td><td><strong>δ = H/[D(D+H)] with D = 2, H = 1 gives 1/6; H = 1/3 would give 1/14</strong> <span class="mk mk--ih">derived; coordinator-checked</span>. H is argued, not measured</td></tr>
+<tr><td>8</td><td>Schläpfer et al. 2014 article “20131018”</td><td><strong>doi:10.1098/rsif.2013.0789</strong>; “20121018” is a file-name date stamp</td></tr>
+<tr><td>9</td><td>Bettencourt walking-speed exponent 0.10</td><td><strong>0.09 ± 0.02 (R² = 0.80)</strong></td></tr>
+<tr><td>10</td><td>Lowin et al. critiqued the walking-speed idea</td><td><strong>Lowin et al. originated it; the critique is Wirtz &amp; Ries 1992</strong></td></tr>
+<tr><td>11</td><td>Wiseman 2007 as a study</td><td><strong>A British Council press release, no significance tests</strong></td></tr>
+<tr><td>22</td><td>Stier et al. in <i>PLoS ONE</i></td><td><strong><i>npj Urban Sustainability</i> 1:31</strong>, doi:10.1038/s42949-021-00030-0</td></tr>
+<tr><td>24</td><td>“12% more contacts per doubling”</td><td><strong>β − 1 = 0.12 gives 2<sup>0.12</sup> − 1 ≈ 8.7% per doubling</strong> <span class="mk mk--ih">derived; coordinator-checked</span></td></tr>
+<tr><td>31</td><td>Pan et al.'s β ≈ 1.15 is “parameter-free”</td><td><strong>Effective slope 1 + 1/(ln ρ + C′); value depends on density units</strong> <span class="mk mk--ih">derived</span></td></tr>
+<tr><td>32</td><td>Bornstein &amp; Bornstein: “15 countries” (secondary)</td><td><strong>Six countries, 15 towns (Nature abstract)</strong></td></tr>
+<tr><td>33</td><td>Textbook Bornstein fit with “P in thousands”</td><td><strong>Gives an impossible 0.39 ft/s for Itea; raw population gives 2.97 ft/s</strong> <span class="mk mk--ih">derived</span></td></tr>
+<tr><td>34</td><td>Stier et al. as confirming δ = 1/6 via Schläpfer</td><td><strong>Schläpfer's contact CIs exclude 1/6; Stier's R² = 0.21 over 11 days</strong></td></tr>
+<tr><td>35</td><td>Stier's “β ≈ 1.15” (brief)</td><td><strong>The paper reports δ for per-capita growth rate; 1 + 1/6 ≈ 1.17 is derived</strong></td></tr>
+<tr><td>36</td><td>“Xu et al.” as a mobile-interaction scaling reference</td><td><strong>Not identifiable; the Xu et al. papers found are UK COVID allometry (2024) and African city sizes (2025)</strong></td></tr>
+<tr><td>42</td><td>Ribeiro, Hanley &amp; Lewis crime paper year</td><td><strong>PLoS ONE 2017/2018; arXiv:1802.00972</strong> (year to confirm)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="sub" id="verify">Verify before citing</h3>
+<div class="prose">
+<p>Items marked [unverified] or † in the notes or the report, or flagged “verify”. In the report's words, <strong>bold rows change a headline number if wrong</strong>.</p>
+</div>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>Item</th><th>To verify</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td class="lead"><strong>Von Foerster, Mora &amp; Amiot 1960</strong></td><td><strong>“Doomsday: Friday, 13 November, A.D. 2026”, <i>Science</i> 132:1291 (from memory); the date is a Friday [d]</strong></td><td><i>Science</i> archive</td></tr>
+<tr><td class="lead"><strong>Stier et al.</strong></td><td><strong>Whether δ ≈ 1/6 was fitted or imported; MSA counts 163/201/366 across versions</strong>; the <i>J. Extreme Events</i> version's authorship</td><td>npj Urban Sustain. 1:31; medRxiv v1/v2</td></tr>
+<tr><td class="lead"><strong>Bettencourt 2007 Table 1</strong></td><td><strong>Serious crime 1.16, AIDS 1.23, electricity 1.07 and n column order</strong></td><td>PNAS 104:7301</td></tr>
+<tr><td class="lead"><strong>Schläpfer “12% per doubling”</strong></td><td><strong>Whether the paper uses the phrase; article number 20130789</strong></td><td>JRSI 11, doi:10.1098/rsif.2013.0789</td></tr>
+<tr><td class="lead">Bettencourt 2013</td><td>± convention (SE vs 95% CI) on 1.126 ± 0.023 and 0.849 ± 0.038</td><td><i>Science</i> 340:1438 Fig. 1</td></tr>
+<tr><td class="lead">Wirtz &amp; Ries 1992</td><td>Journal, volume, n</td><td>Primary text</td></tr>
+<tr><td class="lead">Marchetti 1994</td><td>Datasets and numbers</td><td>IIASA RR-95-04</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Keuschnigg's count of labour-market areas (73 vs 75) is no longer listed: the report's correction 48 (5 Dec 2026) finds both right, 75 for the scaling relations and 73 for the wage regressions.</p>
+
+<h3 class="sub" id="peer-review">Peer-review status of recent and flagged items</h3>
+<div class="table-wrap t-mid">
+<table>
+<thead><tr><th>Item</th><th>Status as of September 2026</th></tr></thead>
+<tbody>
+<tr><td>Marquis &amp; Barthelemy 2026, arXiv:2603.30021 (“On the meaning of urban scaling”)</td><td><span class="mk mk--pre">Preprint</span></td></tr>
+<tr><td>Alencar et al. 2026 (Brazil phone scaling), arXiv:2503.00550</td><td><span class="mk mk--rev">Peer-reviewed</span> <i>Computational Urban Science</i> 2026, doi:10.1007/s43762-026-00252-x (per the Springer URL; article body not re-read)</td></tr>
+<tr><td>Li, Zhang &amp; Wu 2024, arXiv:2412.02299 (global OSM scaling)</td><td><span class="mk mk--pre">Preprint</span> read via a pith.science summary with referee notes</td></tr>
+<tr><td>Figueira, Succar, Barak Ventura &amp; Porfiri 2025, <i>PLOS Complex Systems</i> 2(1):e0000029</td><td><span class="mk mk--rev">Peer-reviewed</span></td></tr>
+<tr><td>Lobo, Bettencourt &amp; Ortman 2025, <i>EPB</i> 52(7):1701–1716</td><td><span class="mk mk--rev">Peer-reviewed</span> (abstract only read)</td></tr>
+<tr><td>Liu &amp; Su, <i>Rev. Econ. Stat.</i>, doi:10.1162/REST.a.1681 (remote work)</td><td><span class="mk mk--rev">Peer-reviewed</span> (magnitudes not extracted)</td></tr>
+<tr><td>Stier et al. 2021, <i>npj Urban Sustain.</i> 1:31; Xu, Zhang et al. 2024, <i>J. Urban Manag.</i> 13(2)</td><td>Peer-reviewed</td></tr>
+<tr><td>NO₂ urban scaling, arXiv:2605.28672</td><td><span class="mk mk--pre">Preprint</span>, found by title only</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- OPEN -->
+<section class="wrap sec" id="open" aria-labelledby="open-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Open questions</span><p class="note">The researchers found no published study for any of these. “No study found” is a gap in the search, not proof of absence.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="open-h">No global count-model study, no sum-rule test, no measurement of H and no face-to-face contact study: open gaps that bear on these grades</h2>
+</div>
+<div class="table-wrap t-wide">
+<table class="gaps">
+<thead><tr><th>Gap</th><th>What a study would do</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>No peer-reviewed global socioeconomic scaling on remote-sensing boundaries</td><td>Poisson/NB count models with zeros on GHS-FUA; β-surface over definitions</td><td>The decisive test of urban universality</td></tr>
+<tr><td>No sum-rule test</td><td>Joint confidence region for β<sub>output</sub> + ν<sub>network</sub> = 2 on matched units</td><td>Tests Bettencourt's theory without assuming H</td></tr>
+<tr><td>No direct measurement of H</td><td>Path-dimension estimate from GPS or CDR trajectories</td><td>Turns δ into a prediction</td></tr>
+<tr><td>No face-to-face interaction scaling study</td><td>Multi-city Bluetooth/WiFi contact data across city sizes</td><td>Tests interaction scaling without phone-penetration confounds</td></tr>
+<tr><td>No post-2020 phone-contact replication</td><td>Same-country CDR contact scaling before and after lockdowns, per user, with penetration controls</td><td>Tests whether the interaction exponent is behavioural</td></tr>
+</tbody>
+</table>
+</div>
+<div class="prose block">
+<p>The report adds a fourth urban result that would change the picture: individual-level panels that measure contacts and outputs for the same people. For crime, it notes that no study found separates encounter rates from the concentration of risk factors with individual-level data.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FACTS -->
+<section class="wrap sec" id="facts" aria-labelledby="facts-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Facts</span><p class="note">Each card keeps the report's grade and marks. “Unflagged in report” means the report attaches no mark to the value; it does not mean the value was checked.</p></aside>
+<div>
+<div class="sec-head"><h2 id="facts-h">Twenty-four findings, each with its convention, grade and mark</h2></div>
+<div class="facts" id="fact-list">
+<article class="fact"><p><span class="num muted">1.</span> <strong>US metropolitan GDP scaled as β = 1.11, 1.12 and 1.10 in 1969, 1989 and 2008.</strong> OLS on logs across about 360 MSAs, roughly 2.5 decades of population; 7–9% more per capita per doubling.</p><div class="meta"><span class="grade" data-g="R">R</span><span class="mk mk--ih">decades and doubling derived</span><span><a href="https://www.colorado.edu/socialreactors/sites/default/files/attached-files/bettencourt_2013_science.pdf">Bettencourt 2013</a></span></div></article>
+<article class="fact"><p><span class="num muted">2.</span> <strong>Residuals from US scaling fits are Laplace-distributed and persist for decades.</strong> σ = 0.07 for income, 0.17 for violent crime and 0.42 for patents; autocorrelation times about 19 years for patents and 35 for income.</p><div class="meta"><span class="mk mk--none">Unflagged in report</span><span><a href="https://pdodds.w3.uvm.edu/research/papers/others/2010/bettencourt2010a.pdf">Bettencourt et al. 2010</a></span></div></article>
+<article class="fact"><p><span class="num muted">3.</span> <strong>US new patents scale as β = 1.27 [1.25, 1.29] with adjusted R² 0.72; gasoline stations as 0.77 [0.74, 0.81].</strong> OLS with a heteroskedasticity correction; no functional-form comparison reported.</p><div class="meta"><span class="mk mk--unv">n column order unverified</span><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329">Bettencourt et al. 2007</a></span></div></article>
+<article class="fact"><p><span class="num muted">4.</span> <strong>δ = H/[D(D + H)] gives 1/6 for D = 2 and H = 1, 1/10 for H = 1/2 and 1/4 for H = 2.</strong> The theory's own table gives observed δ in [0.00, 0.25], spanning H from 0 to 2.</p><div class="meta"><span class="gq"><b>A (model)</b>, exact given H</span><span class="mk mk--ih">H variants derived</span><span><a href="https://www.colorado.edu/socialreactors/sites/default/files/attached-files/bettencourt_2013_science.pdf">Bettencourt 2013</a></span></div></article>
+<article class="fact"><p><span class="num muted">5.</span> <strong>Total phone contacts scale as N<sup>1.12</sup>, N<sup>1.13</sup> and N<sup>1.08</sup> for Portuguese statistical cities, Portuguese municipalities and 24 UK cities.</strong> Every contact interval excludes 7/6 = 1.167.</p><div class="meta"><span class="grade" data-g="X">X</span><span>for δ = 1/6;</span><span class="grade" data-g="R">R</span><span>for contact scaling</span><span class="mk mk--ih">exclusion derived</span><span><a href="https://arxiv.org/pdf/1210.5215">Schläpfer et al. 2014</a></span></div></article>
+<article class="fact"><p><span class="num muted">6.</span> <strong>US GDP's 1.126 ± 0.023 sits 1.8σ below 7/6 if ± is one standard error, and just outside if it is a 95% interval.</strong> Every year of the long US GDP series has a CI that excludes 1.167.</p><div class="meta"><span class="grade" data-g="X">X</span>/<span class="grade" data-g="R">R</span><span>for output β = 7/6</span><span class="mk mk--ih">derived</span><span class="mk mk--unv">± convention to verify</span><span><a href="https://www.colorado.edu/socialreactors/sites/default/files/attached-files/bettencourt_2013_science.pdf">Bettencourt 2013</a></span></div></article>
+<article class="fact"><p><span class="num muted">7.</span> <strong>The sum rule β + ν = 2 holds for any H; the matched US pair gives 1.975.</strong> The 2007 pair gives 1.89 and China 2.10, with built-up area standing in for network volume.</p><div class="meta"><span class="gq"><b>Untested formally</b></span><span class="mk mk--ih">derived</span><span><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0221017">Zünd &amp; Bettencourt 2019</a></span></div></article>
+<article class="fact"><p><span class="num muted">8.</span> <strong>Rebuilt from wards at 14 persons/ha, England and Wales give total income β = 1.0 [0.99, 1.02] and patents 0.98 [0.84, 1.13].</strong> More than 20,000 city systems were generated; patents are superlinear with a 10⁴ cutoff and linear with 5 × 10⁴.</p><div class="meta"><span class="grade" data-g="X">X</span><span>(superlinearity, in this system)</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/1301.1674">Arcaute et al. 2015</a></span></div></article>
+<article class="fact"><p><span class="num muted">9.</span> <strong>Per-capita transport CO₂ rises with population across US Urban Areas and falls across MSAs.</strong> The sign of the trend is set by the city definition.</p><div class="meta"><span class="grade" data-g="E">E</span>/<span class="grade" data-g="X">X</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/1410.4964">Louf &amp; Barthelemy 2014</a></span></div></article>
+<article class="fact"><p><span class="num muted">10.</span> <strong>EU cinema use gives β = 1.46 under the OLS-equivalent log-normal model and 1.00 with the Taylor exponent free.</strong> Free-exponent models were preferred in 8 of 15 datasets, and only 4 were clearly superlinear.</p><div class="meta"><span class="grade" data-g="E">E</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/1604.02872">Leitão et al. 2016</a></span></div></article>
+<article class="fact"><p><span class="num muted">11.</span> <strong>If US per-capita output were independent of population, a power law fitted to MSA totals would still give R² = 0.94, against the observed 0.96.</strong> Industry shares beat the power law in cross-validation (MSE 0.053 vs 0.067).</p><div class="meta"><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/1102.4101">Shalizi 2011</a></span></div></article>
+<article class="fact"><p><span class="num muted">12.</span> <strong>Swedish total wages scale as β = 1.082 ± 0.022; with individual controls the per-capita exponent falls to 0.028 ± 0.009.</strong> “Population characteristics explain between 39 and 66% of the scaling parameter for wages.”</p><div class="meta"><span class="gq"><b>Not on ladder</b> (causal)</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://reglab.se/wp-content/uploads/2019/02/Urban-scaling-and-the-regional-divide.pdf">Keuschnigg et al. 2019</a></span></div></article>
+<article class="fact"><p><span class="num muted">13.</span> <strong>Pittsburgh's temporal exponent for congestion costs, 1982–2014, is a<sub>i</sub> = −32.6.</strong> a<sub>i</sub> = β + η/γ<sub>i</sub> diverges as a city's population growth stalls.</p><div class="meta"><span class="grade" data-g="X">X</span><span>for “cities grow along the cross-sectional line” (general)</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7061707/">Bettencourt et al. 2020</a></span></div></article>
+<article class="fact"><p><span class="num muted">14.</span> <strong>Of 101 US cities, about 30% show a clean individual power law for congestion delay, with mean exponent 2.46 against a pooled cross-sectional 1.36 ± 0.01.</strong> 40% show two regimes; 30% are inconsistent.</p><div class="meta"><span class="grade" data-g="X">X</span><span>for “cities grow along the cross-sectional line” (general)</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/1710.09559">Depersin &amp; Barthelemy 2018</a></span></div></article>
+<article class="fact"><p><span class="num muted">15.</span> <strong>China's hukou register counts 13.3 million Beijing residents against about 21.6 million, an undercount of about 38%.</strong> Errors in ln N attenuate OLS β; the SMA correction is about 1.02 for GDP and 1.18 for patents.</p><div class="meta"><span class="mk mk--ih">derived</span><span class="mk mk--inf">attenuation: standard econometrics; inference</span></div></article>
+<article class="fact"><p><span class="num muted">16.</span> <strong>Central Mesa Verde, with population from house counts, gives an area exponent of 0.662 [0.513, 0.812] with R² = 0.216 over about 1.8 decades.</strong> The interval includes both 2/3 and 3/4.</p><div class="meta"><span class="grade" data-g="R">R</span><span>(archaeological, with circularity flags)</span><span class="mk mk--pre">working paper</span><span><a href="https://sfi-edu.s3.amazonaws.com/sfi-edu/production/uploads/sfi-com/dev/uploads/filer/00/1a/001a716b-20e1-47a6-8c23-4560d60e6246/15-11-044.pdf">Ortman &amp; Coffey 2015</a></span></div></article>
+<article class="fact"><p><span class="num muted">17.</span> <strong>Pan's T(ρ) = ρ ln ρ + C′ρ has local slope 1.25 at ln ρ + C′ = 4 and 1.10 at 10.</strong> It equals 1.15 only near 6.7, so the “parameter-free” value depends on density units.</p><div class="meta"><span class="grade" data-g="D">D</span><span class="mk mk--ih">derived</span><span><a href="https://arxiv.org/pdf/1210.6070">Pan et al. 2013</a></span></div></article>
+<article class="fact"><p><span class="num muted">18.</span> <strong>Across 353 US MSAs, scaling exponents run from about 1.04 for employment to about 1.8 for the most complex patents.</strong> They correlate with complexity at r = 0.62–0.82.</p><div class="meta"><span class="grade" data-g="R">R</span><span>; β</span><span class="grade" data-g="E">E</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/1807.07887">Balland et al. 2020</a></span></div></article>
+<article class="fact"><p><span class="num muted">19.</span> <strong>US firearm homicides look sublinear in suppressed CDC WONDER data but give 0.967 [0.921, 1.013] on complete 2020 NCHS data.</strong> Top-k censoring manufactured the sublinearity.</p><div class="meta"><span class="grade" data-g="R">R</span><span class="mk mk--rev">peer-reviewed</span><span><a href="https://journals.plos.org/complexsystems/article?id=10.1371/journal.pcsy.0000029">Figueira et al. 2025</a></span></div></article>
+<article class="fact"><p><span class="num muted">20.</span> <strong>Walking speed against population was re-plotted as “power law scaling with an exponent of 0.09 ± 0.02 (R² = 0.80)” on 15 towns in six countries.</strong> A log-linear fit's local slope drifts from 0.126 to 0.072, with a mean of about 0.09–0.10, Bettencourt's value.</p><div class="meta"><span class="grade" data-g="X">X</span><span>as a law</span><span class="mk mk--ih">log-linear slopes derived</span><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329/">Bettencourt et al. 2007</a></span></div></article>
+<article class="fact"><p><span class="num muted">21.</span> <strong>Walking speed predicted from age structure alone, regressed on population, has a slope indistinguishable from the observed one (p &gt; 0.95).</strong> Larger towns had more young men and fewer people over 60.</p><div class="meta"><span class="mk mk--unv">journal unverified</span><span><a href="https://www.researchgate.net/publication/233521899_The_Pace_of_Life_-_Reanalysed_Why_Does_Walking_Speed_of_Pedestrians_Correlate_With_City_Size">Wirtz &amp; Ries 1992</a></span></div></article>
+<article class="fact"><p><span class="num muted">22.</span> <strong>In Brazil's 100 most populous municipalities, cumulative contacts scale as N<sup>1.19 ± 0.02</sup> but phone users as N<sup>1.29 ± 0.03</sup>.</strong> Contacts per user would fall as N<sup>−0.10</sup>.</p><div class="meta"><span class="grade" data-g="R">R</span><span>, confounded</span><span class="mk mk--ih">per-user exponent derived</span><span class="mk mk--rev">peer-reviewed</span><span><a href="https://arxiv.org/pdf/2503.00550">Alencar et al. 2026</a></span></div></article>
+<article class="fact"><p><span class="num muted">23.</span> <strong>Across US MSAs over 11 days of March 2020, early COVID growth rates gave δ ≈ 1/6 with a CI of about 0.11–0.20 and R² = 0.21.</strong> The exponent “declined toward zero” after June 2020.</p><div class="meta"><span class="grade" data-g="R">R</span>/<span class="grade" data-g="E">E</span><span class="mk mk--unv">fitted or imported: verify</span><span><a href="https://www.nature.com/articles/s42949-021-00030-0">Stier et al. 2021</a></span></div></article>
+<article class="fact"><p><span class="num muted">24.</span> <strong>A 6–8-parameter log-periodic fit to world population gave a singularity at t<sub>c</sub> = 2052 ± 10.</strong> World population growth peaked around 1970, and the authors reinterpret t<sub>c</sub> as a “regime change”.</p><div class="meta"><span class="grade" data-g="X">X</span><span>(premise)</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/cond-mat/0002075">Johansen &amp; Sornette 2001</a></span></div></article>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<section class="wrap sec" id="sources" aria-labelledby="src-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Sources</span><p class="note">Every link appears in the research report. A dagger marks a source whose full text the researchers did not open; “preprint”, “working paper” and “peer-reviewed” repeat the report's labels.</p></aside>
+<div>
+<div class="sec-head"><h2 id="src-h">Sources</h2><p>From the report <i>Cities society and conflict scaling laws</i>. Titles are given where the report records them; otherwise the link text describes the content the report draws on. The 1960 doomsday paper has no link in the report and is cited above in its words.</p></div>
+<ol class="sources">
+<li class="src-group">Urban scaling</li>
+<li><a href="https://arxiv.org/pdf/1306.3174">Alves, Ribeiro, Lenzi &amp; Mendes 2013, “Distance to the scaling law”, <i>PLoS ONE</i> 8:e69580</a></li>
+<li><a href="https://pdodds.w3.uvm.edu/files/papers/others/2009/arbesman2009a.pdf">Arbesman, Kleinberg &amp; Strogatz 2009, “Superlinear scaling for innovation in cities”, <i>Phys. Rev. E</i> 79:016115</a></li>
+<li><a href="https://arxiv.org/pdf/1301.1674">Arcaute, Hatna, Ferguson, Youn, Johansson &amp; Batty 2015, “Constructing cities, deconstructing scaling laws”, <i>J. R. Soc. Interface</i> 12:20140745</a></li>
+<li><a href="https://arxiv.org/pdf/1807.07887">Balland et al. 2020, “Complex economic activities concentrate in large cities”, <i>Nat. Hum. Behav.</i> 4:248</a></li>
+<li><a href="https://www.colorado.edu/socialreactors/sites/default/files/attached-files/bettencourt_2013_science.pdf">Bettencourt 2013, “The origins of scaling in cities”, <i>Science</i> 340:1438</a></li>
+<li><a href="https://wiki.santafe.edu/images/9/91/Urban_Scaling_Europe_Bettencourt_Lobo_2016.pdf">Bettencourt &amp; Lobo 2016, “Urban scaling in Europe”, <i>J. R. Soc. Interface</i> 13:20160005</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329">Bettencourt, Lobo, Helbing, Kühnert &amp; West 2007, “Growth, innovation, scaling, and the pace of life in cities”, <i>PNAS</i> 104:7301</a></li>
+<li><a href="https://pdodds.w3.uvm.edu/research/papers/others/2010/bettencourt2010a.pdf">Bettencourt, Lobo, Strumsky &amp; West 2010, “Urban scaling and its deviations”, <i>PLoS ONE</i> 5:e13541</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7061707/">Bettencourt, Yang, Lobo, Kempes, Rybski &amp; Hamilton 2020, “The interpretation of urban scaling analysis in time”, <i>J. R. Soc. Interface</i> 17:20190846</a></li>
+<li><a href="https://matthewturner.org/ec2410/readings/Combes_Duranton_Gobillon_JUE_2008.pdf">Combes, Duranton &amp; Gobillon 2008, “Spatial wage disparities: sorting matters!”, <i>J. Urban Econ.</i> 63(2)</a></li>
+<li><a href="https://discovery.ucl.ac.uk/1501438/">Cottineau, Hatna, Arcaute &amp; Batty 2017, “Diverse cities or the systematic paradox of urban scaling laws”, <i>CEUS</i> 63</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://arxiv.org/pdf/1710.09559">Depersin &amp; Barthelemy 2018, “From global scaling to the dynamics of individual cities”, <i>PNAS</i> 115:2317</a></li>
+<li><a href="https://journals.plos.org/complexsystems/article?id=10.1371/journal.pcsy.0000029">Figueira, Succar, Barak Ventura &amp; Porfiri 2025, “Urban scaling with censored data”, <i>PLOS Complex Syst.</i> 2(1)</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://ideas.repec.org/a/sae/envirb/v46y2019i9p1663-1677.html">Finance &amp; Cottineau 2019, “Are the absent always wrong?”, <i>EPB</i> 46(9)</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://arxiv.org/pdf/1604.07876">Gomez-Lievano, Patterson-Lomba &amp; Hausmann 2017, “Explaining the prevalence, scaling and variance of urban phenomena”, <i>Nat. Hum. Behav.</i> 1:0012</a></li>
+<li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0040393">Gomez-Lievano, Youn &amp; Bettencourt 2012, “The statistics of urban scaling and their connection to Zipf's law”, <i>PLoS ONE</i> 7:e40393</a></li>
+<li><a href="https://journals.sagepub.com/doi/10.1177/2399808320942366">Gómez-Liévano, Vysotsky &amp; Lobo 2021, “Artificial increasing returns to scale…”, <i>EPB</i></a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://www.academia.edu/35327086/Hanson_J_W_Ortman_S_G_and_Lobo_J_2017_Urbanization_and_the_division_of_labour_in_the_Roman_Empire_Journal_of_the_Royal_Society_Interface_20170367_1_24">Hanson, Ortman &amp; Lobo 2017, “Urbanization and the division of labour in the Roman Empire”, <i>J. R. Soc. Interface</i> 14:20170367</a></li>
+<li><a href="https://reglab.se/wp-content/uploads/2019/02/Urban-scaling-and-the-regional-divide.pdf">Keuschnigg, Mutgan &amp; Hedström 2019, “Urban scaling and the regional divide”, <i>Sci. Adv.</i> 5:eaav0042</a></li>
+<li><a href="https://arxiv.org/pdf/1604.02872">Leitão, Miotto, Gerlach &amp; Altmann 2016, “Is this scaling nonlinear?”, <i>R. Soc. Open Sci.</i> 3:150649</a></li>
+<li><a href="https://pith.science/paper/2412.02299">Li, Zhang &amp; Wu 2024, global urban scaling on OSM administrative units, arXiv:2412.02299 (pith.science summary)</a> <span class="mk mk--pre">preprint</span></li>
+<li><a href="https://ideas.repec.org/a/sae/envirb/v52y2025i7p1701-1716.html">Lobo, Bettencourt &amp; Ortman 2025, “Urban scaling theory: answers to frequent questions”, <i>EPB</i> 52(7)</a> <span class="mk mk--rev">peer-reviewed</span> <span class="mk mk--dag">†</span></li>
+<li><a href="https://arxiv.org/pdf/1410.4964">Louf &amp; Barthelemy 2014, “Scaling: lost in the smog”, <i>Env. Plan. B</i> 41:767</a></li>
+<li><a href="https://arxiv.org/html/2603.30021v1">Marquis &amp; Barthelemy 2026, “On the meaning of urban scaling”, arXiv:2603.30021</a> <span class="mk mk--pre">preprint</span></li>
+<li><a href="https://link.springer.com/article/10.1186/s40163-021-00155-8">Oliveira 2021, “More crime in cities?”, <i>Crime Science</i> 10</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4644079/">Ortman, Cabaniss, Sturm &amp; Bettencourt 2015, “Settlement scaling and increasing returns in an ancient society”, <i>Sci. Adv.</i> 1:e1400066</a></li>
+<li><a href="https://sfi-edu.s3.amazonaws.com/sfi-edu/production/uploads/sfi-com/dev/uploads/filer/00/1a/001a716b-20e1-47a6-8c23-4560d60e6246/15-11-044.pdf">Ortman &amp; Coffey 2015, “Settlement scaling in middle-range societies”, SFI WP 15-11-044</a> <span class="mk mk--pre">working paper</span></li>
+<li><a href="https://arxiv.org/pdf/1210.6070">Pan, Ghoshal, Krumme, Cebrian &amp; Pentland 2013, “Urban characteristics attributable to density-driven tie formation”, <i>Nat. Commun.</i> 4:1961</a></li>
+<li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0233003">Ribeiro, Meirelles, Netto, Neto &amp; Baronchelli 2020, “On the relation between transversal and longitudinal scaling in cities”, <i>PLoS ONE</i> 15:e0233003</a></li>
+<li><a href="https://arxiv.org/html/1802.00972">Ribeiro, Hanley &amp; Lewis, “Crime scaling with population density in England and Wales”, arXiv:1802.00972</a> (year to confirm)</li>
+<li><a href="https://www.nature.com/articles/s41467-019-11184-y">Ribeiro, Rybski &amp; Kropp 2019, “Effects of changing population or density on urban carbon dioxide emissions”, <i>Nat. Commun.</i></a></li>
+<li><a href="https://arxiv.org/pdf/1102.4101">Shalizi 2011, “Scaling and hierarchy in urban economies”, arXiv:1102.4101</a></li>
+<li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0159465">Strano &amp; Sood 2016, “Rich and poor cities in Europe”, <i>PLoS ONE</i> 11:e0159465</a></li>
+<li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0221017">Zünd &amp; Bettencourt 2019, “Growth and development in prefecture-level cities in China”, <i>PLoS ONE</i> 14:e0221017</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S2210670726003495">A 2026 Netherlands comparison of the urban centre and the functional urban area</a> (title only)</li>
+<li class="src-group">Pace of life and interaction</li>
+<li><a href="https://arxiv.org/pdf/2503.00550">Alencar et al. 2026, “Validating urban scaling laws through mobile phone data”, <i>Comput. Urban Sci.</i>, arXiv:2503.00550</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://pages.stern.nyu.edu/~jstroebe/PDF/JEP_SCI.pdf">Bailey, Cao, Kuchler, Stroebel &amp; Wong 2018, “Social connectedness”, <i>J. Econ. Perspect.</i> 32(3)</a></li>
+<li><a href="https://www.nature.com/articles/259557a0">Bornstein &amp; Bornstein 1976, “The pace of life”, <i>Nature</i> 259:557</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://blog.jcx.au/posts/the-speed-of-cities">Collins blog: a secondary account of the Bornstein walking-speed data</a></li>
+<li><a href="https://arxiv.org/html/1002.1802">Hu et al., secondary source for the distance decay of LiveJournal friendships and Belgian phone links</a></li>
+<li><a href="https://arxiv.org/pdf/cond-mat/0002075">Johansen &amp; Sornette 2001, “Finite-time singularity in the dynamics of the world population”, <i>Physica A</i> 294</a></li>
+<li><a href="https://www2.psych.ubc.ca/~ara/Manuscripts/Levine&amp;Norenzayan%20POL.pdf">Levine &amp; Norenzayan 1999, “The pace of life in 31 countries”, <i>J. Cross-Cult. Psychol.</i> 30(2)</a></li>
+<li><a href="https://direct.mit.edu/rest/article/doi/10.1162/REST.a.1681/134627/The-Effect-of-Working-from-Home-on-the">Liu &amp; Su, “The effect of working from home on the agglomeration economies of cities”, <i>Rev. Econ. Stat.</i></a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://www.sciencedirect.com/science/article/abs/pii/0040162594900418">Marchetti 1994, “Anthropological invariants in travel behavior”, <i>Technol. Forecast. Soc. Change</i> 47(1)</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://escholarship.org/uc/item/3kr185ts">Mokhtarian &amp; Chen 2004, “TTB or not TTB”, <i>Transp. Res. A</i> 38(9–10)</a></li>
+<li><a href="https://ar5iv.arxiv.org/html/1704.06187">Monsivais et al. 2017, “Tracking urban human activity from mobile phone calling patterns”</a></li>
+<li><a href="https://arxiv.org/pdf/1210.5215">Schläpfer et al. 2014, “The scaling of human interactions with city size”, <i>J. R. Soc. Interface</i> 11, doi:10.1098/rsif.2013.0789</a></li>
+<li><a href="https://www.nature.com/articles/s42949-021-00030-0">Stier, Berman &amp; Bettencourt 2021, “Early pandemic COVID-19 case growth rates increase with city size”, <i>npj Urban Sustain.</i> 1:31</a></li>
+<li><a href="https://www.researchgate.net/publication/233521899_The_Pace_of_Life_-_Reanalysed_Why_Does_Walking_Speed_of_Pedestrians_Correlate_With_City_Size">Wirtz &amp; Ries 1992, “The pace of life – reanalysed”</a> (journal <span class="mk mk--unv">unverified</span>)</li>
+<li><a href="http://www.richardwiseman.com/resources/Pace%20of%20LifePR.pdf">Wiseman 2007, pace-of-life press release (British Council)</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S2226585624000232">Xu, Zhang, McCulley, Wu, Li &amp; Jiao 2024, UK COVID case scaling with city size over time, <i>J. Urban Manag.</i> 13(2)</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li class="src-group">Cross-references</li>
+<li><a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019, “Linking scaling laws across eukaryotes”, <i>PNAS</i></a> (via the Metabolic report)</li>
+<li><a href="https://www.nature.com/articles/s41598-017-04242-2">Zhou, Rybski &amp; Kropp 2017, “The role of city size and urban form in the surface urban heat island”, <i>Sci. Rep.</i> 7:4791</a></li>
+</ol>
+<div class="doors">
+<a class="door door--stat" href="society.html"><h3>Cities, society and conflict</h3><p class="small muted">The full master claim table, measurement and denominators, identifiability, SOC and the bridge to fractal biology.</p><span class="go">Section page →</span></a>
+<a class="door door--stat" href="society-form.html"><h3>Urban form</h3><p class="small muted">City sizes and Zipf's law; fractal urban form, street networks and transport geometry.</p><span class="go">Companion page →</span></a>
+<a class="door door--stat" href="society-conflict.html"><h3>Conflict and outbreaks</h3><p class="small muted">War sizes and the long peace; terrorism and insurgency; pandemics and outbreaks.</p><span class="go">Companion page →</span></a>
+<a class="door door--stat" href="life-metabolic.html#across-life"><h3>Allometry across life</h3><p class="small muted">Hatton's eukaryote slope of 0.96 from staggered groups: the pooled artefact urban panels repeat.</p><span class="go">Life →</span></a>
+<a class="door door--math" href="foundations-fitting.html#relations"><h3>Fitting relations</h3><p class="small muted">A log–log slope as a hypothesis about error structure, independence and curvature.</p><span class="go">Foundations →</span></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------------- Scorecard row count ---------------- */
+  (function () {
+    var body = $("sc-body"), out = $("sc-count"), seg = $("sc-seg"), search = $("sc-search");
+    if (!body || !out) return;
+    function count() {
+      var rows = body.children, n = 0;
+      for (var i = 0; i < rows.length; i++) { if (!rows[i].hidden) n++; }
+      out.textContent = n + " of " + rows.length + " claims";
+    }
+    function later() { window.setTimeout(count, 0); }
+    if (seg) seg.addEventListener("click", later);
+    if (search) search.addEventListener("input", later);
+    count();
+  })();
+
+  var svg = $("sim-svg");
+  if (!svg) return;
+
+  /* ---------------- Random numbers ---------------- */
+  /* seeded generator (mulberry32) so every run is repeatable */
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function normals(R) {
+    var spare = null;
+    return function () {
+      if (spare !== null) { var g = spare; spare = null; return g; }
+      var u = 1 - R(), v = R(), r = Math.sqrt(-2 * Math.log(u));
+      spare = r * Math.sin(2 * Math.PI * v);
+      return r * Math.cos(2 * Math.PI * v);
+    };
+  }
+  function poisson(R, mu) {
+    if (!(mu > 0)) return 0;
+    if (mu < 30) {
+      var L = Math.exp(-mu), k = 0, p = 1;
+      do { k++; p *= R(); } while (p > L);
+      return k - 1;
+    }
+    var u = 1 - R(), v = R(), z = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    return Math.max(0, Math.round(mu + Math.sqrt(mu) * z));
+  }
+
+  /* ---------------- The synthetic system ---------------- */
+  var NC = 360, NMIN = 5e4, NMAX = 2e7, MHI = 4, S0 = 0.08, SNOISE = 0.05, NREP = 60, REF = 1e5;
+  var LN10 = Math.LN10;
+  var st = { mode: "none", sig: 0.25, k: 0.12, c: 0.5, bg: 1, cut: 5e4, seed: 1 };
+
+  /* populations (Pareto, zeta = 1, truncated) and standard normals, shared by every mode */
+  function base(seed) {
+    var R = rng(seed * 7919 + 13), g = normals(R), N = new Float64Array(NC), e1 = new Float64Array(NC), e2 = new Float64Array(NC);
+    var a = NMIN / NMAX;
+    for (var i = 0; i < NC; i++) {
+      var u = R();
+      N[i] = NMIN / (1 - u * (1 - a));
+      e1[i] = g(); e2[i] = g();
+    }
+    return { N: N, e1: e1, e2: e2, seed: seed };
+  }
+  function generate(b, s) {
+    var Y = new Float64Array(NC), sh = new Float64Array(NC), Rp = rng(b.seed * 104729 + 7), i;
+    for (i = 0; i < NC; i++) {
+      var N = b.N[i];
+      if (s.mode === "none") {
+        Y[i] = N * Math.exp(s.sig * b.e1[i]);
+      } else if (s.mode === "comp") {
+        var x = S0 + s.k * Math.log(N / NMIN) / LN10 + SNOISE * b.e2[i];
+        x = Math.min(0.95, Math.max(0.01, x));
+        sh[i] = x;
+        Y[i] = N * ((1 - x) + MHI * x) * Math.exp(s.sig * b.e1[i]);
+      } else {
+        var m = s.c * Math.pow(N / REF, s.bg) * Math.exp(s.sig * b.e1[i] - 0.5 * s.sig * s.sig);
+        Y[i] = poisson(Rp, m);
+      }
+    }
+    return { Y: Y, sh: sh };
+  }
+
+  /* ---------------- Fits ---------------- */
+  /* OLS of y on x with HC1 (heteroskedasticity-robust) standard error of the slope */
+  function ols(xs, ys) {
+    var n = xs.length, i, mx = 0, my = 0, sxx = 0, sxy = 0;
+    if (n < 5) return null;
+    for (i = 0; i < n; i++) { mx += xs[i]; my += ys[i]; }
+    mx /= n; my /= n;
+    for (i = 0; i < n; i++) { var dx = xs[i] - mx; sxx += dx * dx; sxy += dx * (ys[i] - my); }
+    if (!(sxx > 0)) return null;
+    var b = sxy / sxx, a = my - b * mx, sse = 0, sst = 0, sstp = 0, myp = my - mx, hc = 0;
+    for (i = 0; i < n; i++) {
+      var dx2 = xs[i] - mx, r = ys[i] - a - b * xs[i], yp = ys[i] - xs[i] - myp;
+      sse += r * r; sst += (ys[i] - my) * (ys[i] - my); sstp += yp * yp; hc += dx2 * dx2 * r * r;
+    }
+    var se = Math.sqrt(n / (n - 2) * hc) / sxx;
+    return { a: a, b: b, se: se, r2: sst > 0 ? 1 - sse / sst : 0, r2pc: sstp > 0 ? Math.max(0, 1 - sse / sstp) : 0, n: n, mx: mx, my: my };
+  }
+  /* OLS of y on x and a covariate s; returns the coefficient on x */
+  function ols2(xs, ss, ys) {
+    var n = xs.length, i, mx = 0, ms = 0, my = 0, sxx = 0, sss = 0, sxs = 0, sxy = 0, ssy = 0;
+    if (n < 6) return null;
+    for (i = 0; i < n; i++) { mx += xs[i]; ms += ss[i]; my += ys[i]; }
+    mx /= n; ms /= n; my /= n;
+    for (i = 0; i < n; i++) {
+      var dx = xs[i] - mx, ds = ss[i] - ms, dy = ys[i] - my;
+      sxx += dx * dx; sss += ds * ds; sxs += dx * ds; sxy += dx * dy; ssy += ds * dy;
+    }
+    var det = sxx * sss - sxs * sxs;
+    if (!(det > 1e-12)) return null;
+    return (sxy * sss - sxs * ssy) / det;
+  }
+  /* Poisson regression ln mu = a + b x by iteratively reweighted least squares, sandwich error on b */
+  function poisFit(xs, ys) {
+    var n = xs.length, i, mx = 0, tot = 0;
+    if (n < 5) return null;
+    for (i = 0; i < n; i++) { mx += xs[i]; tot += ys[i]; }
+    if (!(tot > 0)) return null;
+    mx /= n;
+    var xc = new Float64Array(n), b = 1, a, it, den = 0;
+    for (i = 0; i < n; i++) { xc[i] = xs[i] - mx; den += Math.exp(b * xc[i]); }
+    a = Math.log(tot / den);
+    var Sw = 0, Swx = 0, Swxx = 0, det = 1;
+    for (it = 0; it < 40; it++) {
+      var Swz = 0, Swxz = 0;
+      Sw = 0; Swx = 0; Swxx = 0;
+      for (i = 0; i < n; i++) {
+        var eta = a + b * xc[i], mu = Math.exp(eta), z = eta + (ys[i] - mu) / mu;
+        Sw += mu; Swx += mu * xc[i]; Swxx += mu * xc[i] * xc[i]; Swz += mu * z; Swxz += mu * xc[i] * z;
+      }
+      det = Sw * Swxx - Swx * Swx;
+      if (!(det > 0)) return null;
+      var a2 = (Swxx * Swz - Swx * Swxz) / det, b2 = (Sw * Swxz - Swx * Swz) / det;
+      var done = Math.abs(b2 - b) < 1e-10 && Math.abs(a2 - a) < 1e-10;
+      a = a2; b = b2;
+      if (!isFinite(a) || !isFinite(b) || Math.abs(b) > 10) return null;
+      if (done) break;
+    }
+    Sw = 0; Swx = 0; Swxx = 0;
+    var mus = new Float64Array(n);
+    for (i = 0; i < n; i++) { mus[i] = Math.exp(a + b * xc[i]); Sw += mus[i]; Swx += mus[i] * xc[i]; Swxx += mus[i] * xc[i] * xc[i]; }
+    det = Sw * Swxx - Swx * Swx;
+    var vb = 0;
+    for (i = 0; i < n; i++) { var r = ys[i] - mus[i], w = Sw * xc[i] - Swx; vb += r * r * w * w; }
+    return { a: a, b: b, mx: mx, se: Math.sqrt(vb) / det };
+  }
+
+  function fitAll(b, gd, s) {
+    var xs = [], ys = [], ss = [], ax = [], ay = [], nIn = 0, zeros = 0, i;
+    for (i = 0; i < NC; i++) {
+      if (b.N[i] < s.cut) continue;
+      nIn++;
+      var x = Math.log(b.N[i]);
+      ax.push(x); ay.push(gd.Y[i]);
+      if (gd.Y[i] > 0) { xs.push(x); ys.push(Math.log(gd.Y[i])); ss.push(gd.sh[i]); }
+      else zeros++;
+    }
+    var o = ols(xs, ys);
+    return {
+      o: o, nIn: nIn, zeros: zeros,
+      ctrl: s.mode === "comp" ? ols2(xs, ss, ys) : null,
+      pois: s.mode === "rare" ? poisFit(ax, ay) : null
+    };
+  }
+
+  /* ---------------- Replicates: 60 fixed seeds, independent of the drawn system ---------------- */
+  var reps = null;
+  function repBases() {
+    if (!reps) { reps = []; for (var j = 0; j < NREP; j++) reps.push(base(1000 + j)); }
+    return reps;
+  }
+  function band(arr) {
+    var v = arr.filter(function (x) { return x != null && isFinite(x); }).sort(function (p, q) { return p - q; });
+    if (v.length < 10) return null;
+    var m = v.length - 1;
+    var lo = v[Math.floor(0.025 * m)], hi = v[Math.ceil(0.975 * m)], mean = 0;
+    for (var i = 0; i < v.length; i++) mean += v[i];
+    return { lo: lo, hi: hi, mean: mean / v.length, n: v.length };
+  }
+  function replicate(s) {
+    var B = repBases(), beta = [], r2 = [], r2pc = [], ctrl = [], pois = [], zf = [];
+    for (var j = 0; j < B.length; j++) {
+      var f = fitAll(B[j], generate(B[j], s), s);
+      beta.push(f.o ? f.o.b : null); r2.push(f.o ? f.o.r2 : null); r2pc.push(f.o ? f.o.r2pc : null);
+      ctrl.push(f.ctrl); pois.push(f.pois ? f.pois.b : null);
+      zf.push(f.nIn ? f.zeros / f.nIn : null);
+    }
+    return { beta: band(beta), r2: band(r2), r2pc: band(r2pc), ctrl: band(ctrl), pois: band(pois), zf: band(zf) };
+  }
+
+  /* ---------------- Formatting ---------------- */
+  function f3(v) { return v == null || !isFinite(v) ? "n/a" : v.toFixed(3); }
+  function f2(v) { return v == null || !isFinite(v) ? "n/a" : v.toFixed(2); }
+  function dbl(b) {
+    if (b == null || !isFinite(b)) return "n/a";
+    var p = 100 * (Math.pow(2, b - 1) - 1);
+    return (p >= 0 ? "+" : "−") + Math.abs(p).toFixed(1) + "%";
+  }
+  function dblRange(bd) { return bd ? dbl(bd.lo) + " to " + dbl(bd.hi) : "n/a"; }
+  function bnd(bd, f) { return bd ? "[" + f(bd.lo) + ", " + f(bd.hi) + "]" : "n/a"; }
+  function pct(v) { return Math.round(100 * v) + "%"; }
+  function cfmt(c) { return c >= 10 ? c.toFixed(0) : c >= 1 ? c.toFixed(1) : c.toFixed(2); }
+  var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+  function pow10(e) { if (e === 0) return "1"; if (e === 1) return "10"; var s = String(e), o = "10"; for (var i = 0; i < s.length; i++) o += SUP[s.charAt(i)] || ""; return o; }
+  function numLabel(v) {
+    if (v >= 1e4 || v < 1e-3) { var e = Math.round(Math.log(v) / LN10), m = v / Math.pow(10, e); return (Math.abs(m - 1) < 1e-6 ? "" : Math.round(m) + "×") + pow10(e); }
+    if (v >= 1) return String(Math.round(v));
+    return String(+v.toPrecision(2));
+  }
+
+  /* ---------------- Drawing ---------------- */
+  var PL = 64, PR = 546, AT = 18, AB = 196, BT = 248, BB = 420, XL = 4.5, XH = 7.5;
+  function txt(x, y, t, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="11.5" ' + (extra || 'style="fill: var(--ink-2)"') + '>' + t + '</text>'; }
+  function ax(lx) { return PL + (lx - XL) / (XH - XL) * (PR - PL); }
+  function niceTicks(lo, hi) {
+    var out = [], e, k;
+    var span = hi - lo;
+    var mults = span > 2.2 ? [1] : span > 1.1 ? [1, 3] : [1, 2, 5];
+    for (e = Math.floor(lo) - 1; e <= Math.ceil(hi) + 1; e++) {
+      for (k = 0; k < mults.length; k++) {
+        var v = Math.log(mults[k]) / LN10 + e;
+        if (v >= lo - 1e-9 && v <= hi + 1e-9) out.push(v);
+      }
+    }
+    return out;
+  }
+
+  function draw(b, gd, f) {
+    var out = '<title id="sim-svg-t">Upper panel: total output against population on logarithmic axes with the least-squares line. Lower panel: output per capita against population with the fitted slope β − 1.</title>';
+    out += '<defs><clipPath id="su-clipA"><rect x="' + PL + '" y="' + AT + '" width="' + (PR - PL) + '" height="' + (AB - AT) + '"/></clipPath>' +
+      '<clipPath id="su-clipB"><rect x="' + PL + '" y="' + BT + '" width="' + (PR - PL) + '" height="' + (BB - BT) + '"/></clipPath></defs>';
+    var rare = st.mode === "rare", i, e;
+    var lyMin = Infinity, lyMax = -Infinity, lpMin = Infinity, lpMax = -Infinity;
+    for (i = 0; i < NC; i++) {
+      if (gd.Y[i] > 0) {
+        var ly = Math.log(gd.Y[i]) / LN10, lp = ly - Math.log(b.N[i]) / LN10;
+        if (ly < lyMin) lyMin = ly; if (ly > lyMax) lyMax = ly;
+        if (lp < lpMin) lpMin = lp; if (lp > lpMax) lpMax = lp;
+      }
+    }
+    if (!isFinite(lyMin)) { lyMin = 0; lyMax = 1; lpMin = -6; lpMax = -5; }
+    var YL = Math.floor(lyMin), YH = Math.ceil(lyMax + 1e-9); if (YH - YL < 1) YH = YL + 1;
+    var AB2 = rare ? AB - 18 : AB;
+    function ay(v) { return AB2 - (v - YL) / (YH - YL) * (AB2 - AT); }
+    var pad = Math.max(0.08, 0.06 * (lpMax - lpMin)), PLo = lpMin - pad, PHi = lpMax + pad;
+    function by(v) { return BB - (v - PLo) / (PHi - PLo) * (BB - BT); }
+
+    /* frames and grids */
+    out += '<rect x="' + PL + '" y="' + AT + '" width="' + (PR - PL) + '" height="' + (AB - AT) + '" fill="none" style="stroke: var(--rule)"/>';
+    out += '<rect x="' + PL + '" y="' + BT + '" width="' + (PR - PL) + '" height="' + (BB - BT) + '" fill="none" style="stroke: var(--rule)"/>';
+    for (e = 5; e <= 7; e++) {
+      var gx = ax(e).toFixed(1);
+      out += '<line x1="' + gx + '" x2="' + gx + '" y1="' + AT + '" y2="' + AB + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      out += '<line x1="' + gx + '" x2="' + gx + '" y1="' + BT + '" y2="' + BB + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      out += txt(ax(e), AB + 14, pow10(e), 'text-anchor="middle" style="fill: var(--ink-2)"');
+      out += txt(ax(e), BB + 14, pow10(e), 'text-anchor="middle" style="fill: var(--ink-2)"');
+    }
+    var step = YH - YL > 5 ? 2 : 1;
+    for (e = YL; e <= YH; e += step) {
+      out += '<line x1="' + PL + '" x2="' + PR + '" y1="' + ay(e).toFixed(1) + '" y2="' + ay(e).toFixed(1) + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      out += txt(PL - 6, ay(e) + 4, pow10(e), 'text-anchor="end" style="fill: var(--ink-2)"');
+    }
+    if (rare) {
+      out += '<line x1="' + PL + '" x2="' + PR + '" y1="' + (AB - 13) + '" y2="' + (AB - 13) + '" style="stroke: var(--rule)" stroke-dasharray="3 3"/>';
+      out += txt(PL - 6, AB - 3, "0", 'text-anchor="end" style="fill: var(--bad)"');
+    }
+    var tk = niceTicks(PLo, PHi);
+    for (i = 0; i < tk.length; i++) {
+      out += '<line x1="' + PL + '" x2="' + PR + '" y1="' + by(tk[i]).toFixed(1) + '" y2="' + by(tk[i]).toFixed(1) + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      out += txt(PL - 6, by(tk[i]) + 4, numLabel(Math.pow(10, tk[i])), 'text-anchor="end" style="fill: var(--ink-2)"');
+    }
+    /* cutoff shading */
+    if (st.cut > NMIN) {
+      var cx = ax(Math.log(st.cut) / LN10);
+      out += '<rect x="' + PL + '" y="' + AT + '" width="' + (cx - PL).toFixed(1) + '" height="' + (AB - AT) + '" style="fill: var(--paper-2)" fill-opacity="0.7"/>';
+      out += '<rect x="' + PL + '" y="' + BT + '" width="' + (cx - PL).toFixed(1) + '" height="' + (BB - BT) + '" style="fill: var(--paper-2)" fill-opacity="0.7"/>';
+      out += '<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + AT + '" y2="' + AB + '" style="stroke: var(--warn)" stroke-width="1.5"/>';
+      out += '<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + BT + '" y2="' + BB + '" style="stroke: var(--warn)" stroke-width="1.5"/>';
+    }
+    out += txt((PL + PR) / 2, BB + 30, "population N (log scale)", 'text-anchor="middle" style="fill: var(--ink-2)"');
+    out += '<text transform="translate(14 ' + ((AT + AB) / 2) + ') rotate(-90)" font-size="11.5" text-anchor="middle" style="fill: var(--ink-2)">' + (rare ? "count Y" : "total Y") + '</text>';
+    out += '<text transform="translate(14 ' + ((BT + BB) / 2) + ') rotate(-90)" font-size="11.5" text-anchor="middle" style="fill: var(--ink-2)">per capita Y/N</text>';
+    out += txt(PL + 6, AT + 14, rare ? "Totals: counts, zeros in the strip below" : "Totals", 'style="fill: var(--ink-2); font-weight: 600"');
+    out += txt(PL + 6, BT + 14, "Per capita", 'style="fill: var(--ink-2); font-weight: 600"');
+
+    /* points */
+    var gA = '<g clip-path="url(#su-clipA)">', gB = '<g clip-path="url(#su-clipB)">';
+    for (i = 0; i < NC; i++) {
+      var lx = Math.log(b.N[i]) / LN10, X = ax(lx).toFixed(1), inFit = b.N[i] >= st.cut;
+      var fill = !inFit ? 'style="fill: var(--rule)"' : st.mode === "comp" ? 'style="fill: var(--warn)" fill-opacity="' + Math.min(1, 0.18 + 1.6 * gd.sh[i]).toFixed(2) + '"' : 'style="fill: var(--ink-3)"';
+      if (gd.Y[i] > 0) {
+        var lyv = Math.log(gd.Y[i]) / LN10;
+        gA += '<circle cx="' + X + '" cy="' + ay(lyv).toFixed(1) + '" r="2.3" ' + fill + '/>';
+        gB += '<circle cx="' + X + '" cy="' + by(lyv - lx).toFixed(1) + '" r="2.3" ' + fill + '/>';
+      } else {
+        gA += '<circle cx="' + X + '" cy="' + (AB - 7) + '" r="2.4" fill="none" style="stroke: var(' + (inFit ? "--bad" : "--rule") + ')" stroke-width="1.2"/>';
+      }
+    }
+    /* reference slope 1 and fitted lines */
+    var o = f.o, x0 = Math.max(XL, Math.log(st.cut) / LN10), x1 = XH;
+    if (o) {
+      var mxl = o.mx / LN10, myl = o.my / LN10;
+      gA += '<line x1="' + ax(x0).toFixed(1) + '" y1="' + ay(myl + (x0 - mxl)).toFixed(1) + '" x2="' + ax(x1).toFixed(1) + '" y2="' + ay(myl + (x1 - mxl)).toFixed(1) + '" style="stroke: var(--math)" stroke-width="1.5" stroke-dasharray="6 4"/>';
+      gB += '<line x1="' + ax(x0).toFixed(1) + '" y1="' + by(myl - mxl).toFixed(1) + '" x2="' + ax(x1).toFixed(1) + '" y2="' + by(myl - mxl).toFixed(1) + '" style="stroke: var(--math)" stroke-width="1.5" stroke-dasharray="6 4"/>';
+      var ya0 = (o.a / LN10) + o.b * x0, ya1 = (o.a / LN10) + o.b * x1;
+      gA += '<line x1="' + ax(x0).toFixed(1) + '" y1="' + ay(ya0).toFixed(1) + '" x2="' + ax(x1).toFixed(1) + '" y2="' + ay(ya1).toFixed(1) + '" style="stroke: var(--stat)" stroke-width="2.4"/>';
+      gB += '<line x1="' + ax(x0).toFixed(1) + '" y1="' + by(ya0 - x0).toFixed(1) + '" x2="' + ax(x1).toFixed(1) + '" y2="' + by(ya1 - x1).toFixed(1) + '" style="stroke: var(--stat)" stroke-width="2.4"/>';
+    }
+    if (rare && f.pois) {
+      var p = f.pois;
+      var pa0 = (p.a + p.b * (x0 * LN10 - p.mx)) / LN10, pa1 = (p.a + p.b * (x1 * LN10 - p.mx)) / LN10;
+      gA += '<line x1="' + ax(x0).toFixed(1) + '" y1="' + ay(pa0).toFixed(1) + '" x2="' + ax(x1).toFixed(1) + '" y2="' + ay(pa1).toFixed(1) + '" style="stroke: var(--warn)" stroke-width="2" stroke-dasharray="3 2"/>';
+      gB += '<line x1="' + ax(x0).toFixed(1) + '" y1="' + by(pa0 - x0).toFixed(1) + '" x2="' + ax(x1).toFixed(1) + '" y2="' + by(pa1 - x1).toFixed(1) + '" style="stroke: var(--warn)" stroke-width="2" stroke-dasharray="3 2"/>';
+    }
+    out += gA + '</g>' + gB + '</g>';
+    svg.innerHTML = out;
+  }
+
+  /* ---------------- Readouts ---------------- */
+  function cell(cls, k, v) { return '<div class="' + cls + '"><span>' + k + '</span><b>' + v + '</b></div>'; }
+
+  function update() {
+    var b = base(st.seed), gd = generate(b, st), f = fitAll(b, gd, st), R = replicate(st), o = f.o;
+    draw(b, gd, f);
+    var html = "";
+    html += cell("s-fit", "β̂, OLS on logs [95% CI]", o ? f3(o.b) + " [" + f2(o.b - 1.96 * o.se) + ", " + f2(o.b + 1.96 * o.se) + "]" : "too few cities");
+    html += cell("s-fit", "Per capita per doubling, 2<sup>β̂−1</sup> − 1", o ? dbl(o.b) : "n/a");
+    html += cell("", "R² of totals", o ? f2(o.r2) : "n/a");
+    html += cell("", "R² per capita", o ? f2(o.r2pc) : "n/a");
+    if (st.mode === "none") html += cell("s-ref", "Generating β", "1 exactly");
+    else if (st.mode === "comp") html += cell("s-ref", "β̂ with the share as a covariate", f.ctrl != null ? f3(f.ctrl) : "n/a");
+    else html += cell("s-ref", "Poisson β̂, zeros kept [95% CI]", f.pois ? f3(f.pois.b) + " [" + f2(f.pois.b - 1.96 * f.pois.se) + ", " + f2(f.pois.b + 1.96 * f.pois.se) + "]" : "n/a");
+    html += cell("s-thr", "OLS β̂ over 60 seeded systems, middle 95%", bnd(R.beta, f3));
+    $("sim-stats").innerHTML = html;
+
+    var nTxt = f.nIn + " of " + NC + " cities are at or above the smallest size fitted" + (st.mode === "rare" ? ", and " + f.zeros + " of them record zero" : "") + ". ";
+    var t = "";
+    var bb = R.beta;
+    if (!bb) {
+      t = "<b>Too few cities to fit.</b> " + nTxt + "Lower the smallest city fitted or raise the expected count.";
+    } else if (st.mode === "none") {
+      t = "<b>No population effect is built in.</b> Every city's output per person comes from the same distribution, so the generating β is exactly 1. " + nTxt +
+        "Across 60 seeded systems with these settings the fitted β̂ spans " + bnd(bb, f3) + " and the R² of totals spans " + bnd(R.r2, f2) +
+        ", while population explains " + (R.r2pc ? pct(R.r2pc.lo) + "–" + pct(R.r2pc.hi) : "n/a") + " of the per-capita variation. A high R² on totals measures the trivial N¹ trend; for US metropolitan areas Shalizi's per-capita-independent benchmark is 0.94, against the observed 0.96.";
+    } else if (st.mode === "comp") {
+      var cb = R.ctrl;
+      if (st.k === 0) {
+        t = "<b>No composition gradient:</b> the high-output share does not change with size, so the generating β is 1. " + nTxt + "Across 60 systems β̂ spans " + bnd(bb, f3) + ".";
+      } else {
+        t = "<b>No one's output depends on city size here.</b> Each activity's output per person is fixed; only the share of the four-times-as-productive activity rises, by " + st.k.toFixed(2) + " per decade of population. " + nTxt +
+          "Across 60 systems OLS gives β̂ " + bnd(bb, f3) + ", or " + dblRange(bb) + " per capita per doubling, " +
+          (bb.lo > 1 ? "above 1 across the middle 95% of systems" : "not reliably above 1 at this gradient") + ". With the share as a covariate the population exponent becomes " + bnd(cb, f3) +
+          (cb && cb.lo <= 1 && cb.hi >= 1 ? ", consistent with 1" : "") + ". This is the shape of Shalizi's industry-share result and Keuschnigg's individual controls; it shows that composition is sufficient for β &gt; 1, not how much of a real β it explains.";
+      }
+    } else {
+      var pb = R.pois, zf = R.zf;
+      var verdict;
+      if (bb.hi < st.bg) verdict = "OLS after dropping zeros is flatter than the generating exponent across the middle 95% of systems, the direction the report labels writer's inference.";
+      else if (bb.lo > st.bg) verdict = "OLS after dropping zeros is steeper than the generating exponent across the middle 95% of systems.";
+      else verdict = "Here dropping zeros does not move β̂ beyond the spread between seeded systems.";
+      t = "<b>A rare count.</b> Counts have a generating β of " + st.bg.toFixed(2) + " and an expected " + cfmt(st.c) + " per 100,000 people. " + nTxt +
+        "Across 60 systems about " + (zf ? pct(zf.mean) : "n/a") + " of fitted cities record zero and are dropped before taking logs; OLS on the rest gives " + bnd(bb, f3) +
+        ", and a Poisson likelihood that keeps the zeros gives " + bnd(pb, f3) + (pb && pb.lo <= st.bg && pb.hi >= st.bg ? ", which contains the generating value" : "") + ". " + verdict;
+    }
+    $("sim-read").innerHTML = t;
+    $("sim-seed-out").textContent = "seed " + st.seed;
+  }
+
+  /* ---------------- Controls ---------------- */
+  function cFromSlider(v) { return Math.pow(10, -1.3 + 3 * v / 1000); }
+  function press(group, btn) { Array.prototype.forEach.call(group.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === btn)); }); }
+  function showCtl() {
+    $("ctl-k").hidden = st.mode !== "comp";
+    $("ctl-c").hidden = st.mode !== "rare";
+    $("ctl-b").hidden = st.mode !== "rare";
+  }
+  $("sim-mode").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    press(this, b); st.mode = b.getAttribute("data-m"); showCtl(); update();
+  });
+  $("sim-cut").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    press(this, b); st.cut = +b.getAttribute("data-n"); update();
+  });
+  $("sim-sig").addEventListener("input", function () { st.sig = +this.value; $("sim-sig-out").textContent = st.sig.toFixed(2); update(); });
+  $("sim-k").addEventListener("input", function () { st.k = +this.value; $("sim-k-out").textContent = st.k.toFixed(2); update(); });
+  $("sim-c").addEventListener("input", function () { st.c = cFromSlider(+this.value); $("sim-c-out").textContent = cfmt(st.c); update(); });
+  $("sim-b").addEventListener("input", function () { st.bg = +this.value; $("sim-b-out").textContent = st.bg.toFixed(2); update(); });
+  $("sim-seed").addEventListener("click", function () { st.seed += 1; update(); });
+
+  st.c = cFromSlider(+$("sim-c").value);
+  $("sim-c-out").textContent = cfmt(st.c);
+  showCtl();
+  update();
+})();
+</script>
+</body>
+</html>

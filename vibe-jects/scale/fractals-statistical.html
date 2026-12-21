@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statistical fractals · Scale</title>
+<meta name="description" content="Statistical fractals in nature and human making: records for size and range, the standard a fractal claim must meet, a graded catalogue of 101 objects, and why natural scaling windows are so short.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: Statistical fractals subpage. Built only from tokens in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+
+  /* hero */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 { max-width: 16ch; font-size: clamp(2.3rem, 5.4vw, 3.8rem); }
+
+  /* decades calculator */
+  .calc { display: grid; gap: var(--s-4); border-top: 3px solid var(--stat); }
+  .calc h2 { font-size: var(--t-lg); font-weight: 600; }
+  .calc .ctl { display: grid; gap: var(--s-2); font-family: var(--f-ui); font-size: var(--t-sm); }
+  .calc label { font-weight: 600; }
+  .calc select {
+    font: 400 var(--t-sm)/1.3 var(--f-ui); color: var(--ink); background: var(--paper-3); border: 1px solid var(--rule);
+    border-radius: var(--radius); padding: 0.5rem 0.6rem; width: 100%; max-width: 100%; min-width: 0;
+  }
+  .calc .read { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; min-height: 3em; }
+  .calc .read b { color: var(--ink); font-family: var(--f-mono); font-size: 1.02rem; }
+  .calc .big { font-family: var(--f-display); font-size: clamp(2rem, 4.5vw, 2.7rem); line-height: 1; color: var(--stat); font-variant-numeric: tabular-nums; }
+  .calc svg { display: block; width: 100%; height: auto; }
+  .calc .fine { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.45; }
+
+  /* status markers carried over from the report */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px;
+        border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; margin-inline: 0.1em; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .legend li .mk { margin: 0; }
+
+  /* tables */
+  .table-wrap table { min-width: 640px; }
+  .t-wide table { min-width: 940px; }
+  .t-xwide table { min-width: 1180px; }
+  .t-mid table { min-width: 720px; }
+  td.n, th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td .g { white-space: nowrap; }
+  td .grade, td .status { margin-right: 0.15rem; }
+  .gtxt { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; }
+  .gtxt .grade { min-width: 1.45rem; height: 1.45rem; font-size: 0.7rem; }
+  tr.cls th { background: var(--paper-2); color: var(--ink); padding: 0.45rem 0.6rem; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+  .ih-label { display: inline-flex; gap: var(--s-2); align-items: center; font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-bottom: var(--s-2); }
+
+  /* catalogue */
+  .cat td:first-child { font-family: var(--f-mono); color: var(--ink-3); font-size: var(--t-xs); white-space: nowrap; }
+  .cat td.obj { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); min-width: 13rem; }
+  .cat td.dom { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; }
+  .cat td.gr { min-width: 8.5rem; }
+  .cat tr[data-dom="human"] td.obj { color: var(--ink); }
+  .count { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .offl { display: inline-block; font: 600 0.66rem/1.2 var(--f-ui); letter-spacing: 0.04em; text-transform: uppercase; padding: 0.22rem 0.4rem; border-radius: 3px; border: 1px dashed var(--ink-3); color: var(--ink-2); }
+
+  /* misc blocks */
+  .eq { font-family: var(--f-display); font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-style: italic; padding: var(--s-2) 0; }
+  .quote-src { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .side h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .side .who { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); font-weight: 600; }
+  .side blockquote { margin: 0; padding-left: var(--s-3); border-left: 2px solid var(--rule); font-style: italic; }
+  .card.side { display: grid; gap: var(--s-3); align-content: start; }
+  .gline { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .gline > span { display: inline-flex; gap: 0.35rem; align-items: center; }
+  .fixlist { margin: 0; padding-left: 1.4em; display: grid; gap: var(--s-3); font-size: var(--t-sm); line-height: 1.5; max-width: 52rem; }
+  .fixlist .was { color: var(--ink-2); }
+  .fixlist .arrow { color: var(--ink-3); font-family: var(--f-ui); }
+  details.verify { border-top: 2px solid var(--ink); margin-top: var(--s-5); }
+  details.verify summary { cursor: pointer; font: 600 var(--t-sm)/1.3 var(--f-ui); padding: var(--s-3) 0; list-style-position: inside; }
+  details.verify summary span { font-weight: 400; color: var(--ink-2); }
+  .open-q { border-left: 3px solid var(--warn); }
+  .xlink { font-family: var(--f-ui); font-size: var(--t-sm); font-weight: 600; }
+  .prose h3 + p { margin-top: var(--s-3); }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+  .facts .meta .grade { min-width: 1.4rem; height: 1.4rem; font-size: 0.68rem; }
+  .figs.tight .v { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+  .door { margin-top: var(--s-5); }
+  .sources a { word-break: break-word; }
+  ol.rule { padding-left: 1.2em; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="fractals" data-page="Statistical fractals"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hero hero--stat" aria-labelledby="page-title">
+    <div class="hero-grid">
+      <div class="stack">
+        <span class="eyebrow">Fractals · Statistical</span>
+        <h1 id="page-title">Nature's fractals are real, and they are <em>short</em></h1>
+        <p class="lede">Every fractal ever measured stops at a smallest and a largest scale. A typical published one spans about 1.3 decades, a magnification of about 20. This page ranks the records, sets out the standard a claim must meet, grades 86 objects from the lab, living things, Earth, sky and cities plus 15 human-made ones, and explains why the windows are so short.</p>
+        <p class="small muted ui">Part of the <a href="fractals.html">Fractals</a> section. Its companion, <a href="fractals-mathematical.html">Mathematical fractals</a>, covers exact fractals with an infinite range. Content from the research report <i>Statistical fractals in nature</i>, 1 October 2026.</p>
+      </div>
+
+      <div class="panel calc" aria-labelledby="calc-h">
+        <h2 id="calc-h">How many decades can a mechanism deliver?</h2>
+        <div class="ctl">
+          <label for="calc-mech">Mechanism</label>
+          <select id="calc-mech"></select>
+        </div>
+        <div class="ctl">
+          <label for="calc-x" id="calc-xlabel">Control variable</label>
+          <input type="range" id="calc-x" min="0" max="1" step="0.01" value="0.5">
+        </div>
+        <div class="row" style="align-items: baseline; gap: var(--s-4)">
+          <span class="big" id="calc-dec">–</span>
+          <p class="read" id="calc-read" aria-live="polite">Pick a mechanism and move the slider.</p>
+        </div>
+        <svg id="calc-svg" viewBox="0 0 560 132" role="img" aria-labelledby="calc-svg-t">
+          <title id="calc-svg-t">The delivered scaling range on a ruler of 0 to 8 decades, beside the band where most published windows fall</title>
+        </svg>
+        <p class="fine"><span class="mk mk--ih">in-house</span> arithmetic from the formulas in the <a href="#decades">decades-rule table</a>. The shaded band is the range the Avnir survey reported for most published windows (0.5–2 decades, centred near 1.3); it is drawn as a band because the survey's bin counts are not reproduced here.</p>
+        <noscript><p class="fine">The calculator needs JavaScript. The same numbers appear in the decades-rule table below.</p></noscript>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#grades">Grades</a><a href="#records">Records</a><a href="#standard">The standard</a><a href="#decades">Decades rule</a><a href="#catalogue">Catalogue</a><a href="#physics">Physics and chemistry</a><a href="#biology">Biology</a><a href="#earth">Earth, sky and cities</a><a href="#human">Human-made</a><a href="#mechanisms">Mechanisms</a><a href="#fractal-biology">For fractal biology</a><a href="#bridge">Bridge</a><a href="#facts">Facts</a><a href="#corrections">Corrections</a><a href="#sources">Sources</a>
+    </nav>
+  </section>
+
+  <!-- GRADES -->
+  <section class="wrap sec" id="grades" aria-labelledby="grades-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">How claims are graded</span><p class="note">The ladder is the one used across the site. A grade reflects the evidence, and the scaling window is only one part of it.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="grades-h">Every claim here carries a grade, and no grade is ever raised</h2>
+          <p>Measured claims sit on a seven-rung ladder. Human-made objects are mostly psychophysics, design or engineering, so they are marked off-ladder, with the rung a slope would earn if someone offered it as a law. Where two research notes disagreed, the lower grade is shown.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <span class="eyebrow" style="color: var(--stat)">Evidence ladder</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more asymptotic decades, two or more exponents tied by relations, corrections fitted, convergence across systems.</span></li>
+              <li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation.</b> Multiple signatures or a parameter-free universal number, with a microscopic class assignment.</span></li>
+              <li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established</b> over 1–3 decades; mechanism or class contested.</span></li>
+              <li><span><span class="grade" data-g="D">D</span></span><span><b>Effective or pre-asymptotic.</b> Reproducible, but known to differ from the asymptotic value.</span></li>
+              <li><span><span class="grade" data-g="E">E</span></span><span><b>Non-universal or tunable.</b> The exponent varies with material, drive or preparation.</span></li>
+              <li><span><span class="grade" data-g="R">R</span></span><span><b>Regression descriptor.</b> A slope fitted over a short range, or by a method that returns a “D” for non-fractal input.</span></li>
+              <li><span><span class="grade" data-g="X">X</span></span><span><b>Violated</b> or overturned as stated.</span></li>
+              <li><span><span class="offl">Below</span></span><span><b>Below ladder.</b> Kept where a source report used it for a complexity index that is not an exponent. For ranking it sits with R.</span></li>
+              <li><span><span class="offl">Off</span></span><span><b>Off-ladder.</b> Human-made objects: descriptors, perception results and engineering, judged by reproducibility and out-of-sample performance.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="eyebrow">Status markers, carried over unchanged</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="mk mk--dag">†</span></span><span><b>Cited from memory.</b> A reference cited from memory, or from an earlier report's memory citation, and not re-opened. Verify before citing.</span></li>
+              <li><span><span class="mk mk--unv">unverified</span></span><span><b>Unverified.</b> A number that no opened source confirmed. Written [unverified] in the report.</span></li>
+              <li><span><span class="mk mk--pre">unrefereed</span></span><span><b>Preprint.</b> Not yet peer reviewed. Written [unrefereed] in the report.</span></li>
+              <li><span><span class="mk mk--ih">in-house</span></span><span><b>In-house.</b> Arithmetic or simulation by the project's researchers. It inherits the status of its inputs and is not an independent published result.</span></li>
+            </ul>
+            <p class="small muted" style="margin-top: var(--s-4)">The mechanism table uses a separate set of mathematical status codes for model values: E exact, PE physics-exact, N numerical only, Emp empirical fit. These are explained where they appear.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECORDS -->
+  <section class="wrap sec" id="records" aria-labelledby="rec-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Records</span><p class="note">Ranges are counted in linear decades. An area decade is two length decades and a mass decade is three, so they are converted before ranking.</p><p class="note"><a href="fractals.html#records">See every record on one ruler</a> on the main Fractals page.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="rec-h">Galaxies hold the size record, and every range above about six decades joins several instruments</h2>
+        </div>
+        <div class="prose">
+          <p>The galaxy distribution is the largest physical system with fractal-like geometry, and the measurements show where that geometry stops. Sylos Labini's 2011 numbers show the crossover directly: <strong>D = 2.1 ± 0.05 on 0.5–20 h⁻¹ Mpc, and 2.8 ± 0.05 on 30–150 h⁻¹ Mpc</strong>. SDSS luminous red galaxies give N(R) ∝ R³ “for radii greater than R ~ 70 h⁻¹ Mpc” (Hogg et al. 2005). WiggleZ gives 1% homogeneity scales of 71 ± 8, 70 ± 5, 81 ± 5 and 75 ± 4 h⁻¹ Mpc for z ≈ 0.2–0.8 and <strong>excludes any fractal with D₂ &lt; 2.97 above about 80 h⁻¹ Mpc at 99.99%</strong> (Scrimgeour et al. 2012). BOSS quasars bound 3 − ⟨D₂⟩ &lt; 1.7 × 10⁻³ (2σ) over 250–1,200 h⁻¹ Mpc, and eBOSS quasars reach homogeneity beyond about 110 h⁻¹ Mpc.</p>
+          <p>With h = 0.674, the fractal-like regime runs from about 2.3 × 10²² to 9.2 × 10²³ m, <strong>1.6 decades</strong>, and homogeneity sets in at about 3.2–3.7 × 10²⁴ m (in-house). Even the disputed “fractal universe” window, D ≈ 2.1 ± 0.2 over 0.5–150 h⁻¹ Mpc, spans only 2.5 decades. Guzzo's 1997 verdict still holds: galaxies are “clustered in a scale-free way on small and intermediate scales, [but] this behaviour does not continue indefinitely”.</p>
+          <p>The homogeneity radius depends on its definition. A dispersion-based convention gives an upper limit near 260 h⁻¹ Mpc in ΛCDM. A June 2026 DESI DR1 angular analysis of 2.14 million luminous red galaxies puts angular homogeneity at about 7–10°, equivalent to about 181–247 Mpc (computed with Planck H₀, not h⁻¹ Mpc; a 2D analysis) [unrefereed]; an angular scale is not directly comparable with the 3D values. A 2026 claim of D₂ = 0.983 over “4–5 orders of magnitude” in the CfA catalogue sits below the ladder as a selection artefact. Giant single structures, such as the Hercules–Corona Borealis Great Wall, the Big Ring and a 2026 “Giant Ring” [unrefereed], are tail events of a field. If confirmed they strain homogeneity-size arguments, but they leave the ensemble-average D₂ → 3 untouched.</p>
+        </div>
+        <div class="gline" style="margin-top: var(--s-4)">
+          <span><span class="grade" data-g="D">D</span>small-scale D ≈ 2, an effective local slope</span>
+          <span><span class="grade" data-g="B">B</span>the D₂ → 3 crossover (analogue)</span>
+          <span><span class="grade" data-g="X">X</span>an unbounded fractal universe</span>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p>The largest structure with fractal-like geometry is the cosmic web of galaxies. Its clustering looks roughly fractal, with dimension near 2, out to about 100 million light-years and fades into uniformity, dimension 3, by about 350 million light-years. That is where fractal nature ends.</p>
+        </div>
+
+        <h3 class="sub">The widest ranges, ranked within each class</h3>
+        <p class="small muted" style="max-width: var(--measure); margin-bottom: var(--s-4)">Three classes are ranked separately: geometric or self-affine sets, scale-invariant spectra, and size distributions. The primordial fluctuation spectrum reaches about 10²⁶ m but is a spectrum, so it is left out of the size ranking.</p>
+        <div class="table-wrap t-wide">
+          <table>
+            <thead><tr><th>Record holder</th><th>Decades (linear)</th><th>Single dataset?</th><th>Caveat</th></tr></thead>
+            <tbody>
+              <tr class="cls"><th colspan="4">Geometric or self-affine</th></tr>
+              <tr><td>Fault-surface roughness, H∥ = 0.58 ± 0.07, H⊥ = 0.81 ± 0.04 (Candela et al. 2012)</td><td class="n">~9 (50 µm–50 km)</td><td>No: LiDAR, profilometer and interferometer on 5 exhumed surfaces (41 patches, ~50 µm–10 m) plus 13 rupture traces (200 m–50 km)</td><td>The authors acknowledge “a data gap” between 10 m and 200 m; pre-factors vary</td></tr>
+              <tr><td>Rain and cloud fields, multifractal (Lovejoy &amp; Schertzer 1991)</td><td class="n">~9 (1 mm–1,000 km)</td><td>No: blotting paper, lidar, two satellites</td><td>Disjoint datasets; many dimensions, not one D</td></tr>
+              <tr><td>Earth topography, universal multifractal α = 1.79, C₁ = 0.12 (Gagnon et al. 2006)</td><td class="n">~7.6 (50 cm–planetary); ~5.7 within ±45% isotropy (40 m–planetary)</td><td>No: 4 DEMs, more than 200 million pixels</td><td>H varies by terrain: 0.46 bathymetry, 0.66 continents, 0.77 margins; monofractal models rejected</td></tr>
+              <tr><td>Lava-flow margins (Bruno et al. 1992)</td><td class="n">~5.1 pooled (0.5 m–60 km)</td><td>No: field, aerial, planetary</td><td>No single flow was measured over it (field ~1.5, aerial ~3.7 decades)</td></tr>
+              <tr><td>Cloud area–perimeter, D = 1.35 ± 0.05 (Lovejoy 1982)</td><td class="n">3 in length (1–1,000 km); 6.1 in area</td><td>One plot, radar and satellite</td><td>Area decades are not length decades</td></tr>
+              <tr><td>Galaxy distribution</td><td class="n">~1.6 (2.5 in the disputed window)</td><td>Yes, per survey</td><td>A crossover, without a constant D</td></tr>
+              <tr class="cls"><th colspan="4">Scale-invariant spectra</th></tr>
+              <tr><td>Interstellar electron density, structure function (Armstrong et al. 1995)</td><td class="n">6.7 (2 × 10⁶–10¹³ m)</td><td>No: five radio-propagation probes</td><td>A spectrum, which is a different thing from a fractal dimension</td></tr>
+              <tr><td>Same, directly built density spectrum</td><td class="n">~5 of wavenumber (10⁻¹³–10⁻⁸ m⁻¹)</td><td>No</td><td>Index ≈ 3.7, close to Kolmogorov's 11/3</td></tr>
+              <tr><td>Same, Kolmogorov-consistent composite</td><td class="n">“10 or more”</td><td>No: adds Faraday rotation and density gradients</td><td>Spliced; outer scale L₀ ≳ 10¹⁸ m</td></tr>
+              <tr><td>Interstellar medium, WHAM extension (Chepurnov &amp; Lazarian 2010)</td><td class="n">~11 (10⁶–10¹⁷ m)</td><td>No</td><td>Amplitudes matched “assuming that the spectrum is Kolmogorov”; WHAM traces n<sub>e</sub>²</td></tr>
+              <tr><td>Interstellar medium in situ, Voyager 1 (Lee &amp; Lee 2019)</td><td class="n">~6.4 (Kolmogorov part)</td><td><strong>Yes</strong></td><td>One sight line in the very local interstellar medium; a non-Kolmogorov “bulge” at kinetic scales</td></tr>
+              <tr><td>1/f noise in thick-film resistors (Milotti 2002)</td><td class="n">&gt;6 of frequency</td><td>Yes</td><td>A lower bound: “still no noise power flattening”</td></tr>
+              <tr><td>Cloud ensemble dimension D<sub>e</sub> ≈ 5/3 (Rees et al. 2024)</td><td class="n">~1.3 per fitted curve (in-house); 5 orders across all sensors</td><td>Multiple</td><td>The “10 orders” is a theoretical framing, not a measured window</td></tr>
+              <tr class="cls"><th colspan="4">Size distributions and scaling relations (not fractals)</th></tr>
+              <tr><td>Marine size spectrum, exponent −1.04 (Hatton et al. 2021)</td><td class="n">~23 of mass ≈ 7.7 of length</td><td>No: 12 groups aggregated</td><td>Rung R; binned regression, no alternatives tested</td></tr>
+              <tr><td>Cosmic rays (PDG 2025)</td><td class="n">~11 of energy</td><td>No: more than 10 experiments</td><td>At least 10 segments; “one power law over 11 decades” is false</td></tr>
+              <tr><td>Earthquakes, Gutenberg–Richter</td><td class="n">~5 of moment per global catalogue (M<sub>w</sub> 5.75–9.1) (in-house)</td><td>Catalogue-wise</td><td>Wider splices are [unverified]</td></tr>
+              <tr><td>Convection Nu–Ra (Niemela et al. 2000 †)</td><td class="n">~11 in Ra</td><td>–</td><td>Exponent still contested</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ol class="prose rule" style="margin-top: var(--s-5)">
+          <li><strong>No single unspliced geometric measurement exceeds about 6–7 decades</strong>, and every range above that joins instruments. The best single-instrument records are spectra: Voyager 1's 6.4 decades and thick-film 1/f noise above 6.</li>
+          <li><strong>The long-range winners are self-affine</strong>, as Avnir's survey found for its few 3–4-decade cases, which were all “surfaces and fronts”. That is the class where “the” fractal dimension is least uniquely defined.</li>
+          <li><strong>A scale-invariant spectrum is a different object from a fractal.</strong> A k<sup>−11/3</sup> spectrum read as a Gaussian field implies H = 1/3 and an iso-surface dimension of 8/3 (in-house, standard relations †). Laboratory scalar iso-surfaces measure about 2.36 instead (Sreenivasan &amp; Meneveau 1986 †). The site calls the big power law “a scale-invariant spectrum”. The scintillation segment is <span class="grade" data-g="C">C</span> and the 11-decade line is a <span class="grade" data-g="D">D</span> composite, “consistent with one Kolmogorov cascade”.</li>
+        </ol>
+
+        <h3 class="sub">Three earlier project claims are corrected</h3>
+        <div class="three">
+          <div class="card stack">
+            <span class="eyebrow">Interstellar decades</span>
+            <p class="small">Earlier: “often quoted as spanning 10–12 decades of length”. The primary abstract gives <strong>6.7 decades</strong> for the structure function (2 × 10⁶ m to 10¹³ m), about 5 decades of wavenumber for the directly built spectrum, and “10 or more decades” only for the composite with Faraday-rotation and density-gradient data. Lee &amp; Lee's 11.5 decades likewise include the large-scale extensions.</p>
+          </div>
+          <div class="card stack">
+            <span class="eyebrow">The units are metres</span>
+            <p class="small">Scalo &amp; Elmegreen's review states the range as “between 10⁶ cm and 10¹³ cm”. The primary abstract is in metres, Chepurnov &amp; Lazarian give “10⁶ m to 10¹³ m”, and Brandenburg &amp; Lazarian give the same range independently as “10⁸–10¹⁵ cm”. The cm label is a transcription slip.</p>
+          </div>
+          <div class="card stack">
+            <span class="eyebrow">Clouds span three decades</span>
+            <p class="small">Lovejoy's areas run “between 1 and 1.2 x 10(6) square kilometers”, with no characteristic length “between 1 and 1000 kilometers”: 6.1 decades of area and <strong>3 of length</strong>. D = 1.35 ± 0.05 still rests on a secondary citation (Rees et al. 2024); a 2021 analysis replicated D = 1.36.</p>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top: var(--s-4); max-width: var(--measure)">The largest-scale fractal is therefore the galaxy distribution. Even Lee &amp; Lee's generous 10¹⁸ m, about 30 pc, is about 10⁷ times smaller than the galaxy crossover (in-house).</p>
+        <p class="xlink" style="margin-top: var(--s-4)"><a href="fractals.html#records">See the records on one logarithmic ruler <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE STANDARD -->
+  <section class="wrap sec" id="standard" aria-labelledby="std-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">The standard</span><p class="note">The same standard applies to every fractal claim on the site. An interactive version of the ring control lives on the <a href="fractals.html#standard">main Fractals page</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="std-h">A fractal claim needs a plateau, a null and a benchmark, because a high R² proves nothing</h2>
+          <p>The survey that framed this debate is often misquoted, so its numbers are given exactly. Malcai, Lidar, Biham and Avnir searched for every experimental paper in <i>Physical Review</i> A–E and <i>PRL</i> from January 1990 to December 1996 with “fractal” in the title or abstract.</p>
+        </div>
+        <div class="figs tight" role="list">
+          <div role="listitem"><span class="v">165</span><span class="k">Papers found, 9.1% of the 1,821 experimental fractal papers in all journals over those years</span></div>
+          <div role="listitem"><span class="v">86</span><span class="k">Papers with a log–log plot from which a range could be read; 10 had two plots, giving 96 data points</span></div>
+          <div role="listitem"><span class="v">≈ 1.3</span><span class="k">Decades at the centre of the distribution, “spanning mainly … between 0.5 and 2.0”</span></div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>So 79 papers, 48%, showed no plot from which a range could be read (in-house, 165 − 86). Aggregation papers peaked “around 1.5 decades”, porous media “around one decade”, and only “surfaces and fronts” reported “three or four decades”. <strong>No median or mean was published.</strong> The project's earlier “median ≈ 1.3 decades” was a reading of “centered around”.</p>
+          <p>Two details sharpen the picture. An earlier version of the histogram had two cases at 3.7–3.8 decades, which the authors dropped as “too ‘liberal’”: one was “a deterministically built exact Koch fractal”. The reported D values peaked near 1.7 and 2.5, and scattering experiments “tend to provide the correlation dimension D₂”, so the histogram mixes dimension types. The authors concluded that fractality in the mathematical sense “requires ‘many’ orders of magnitude”, that “the data we collected do not seem to support it in an unequivocal way”, and that “the ability to fit data to Eq. 1 does not imply fractality and … the label ‘fractal’ is not needed”.</p>
+
+          <h3>The replies, and a dispute about definitions</h3>
+          <p>Mandelbrot and Pfeifer answered in a <i>Science</i> letters item, “Is Nature Fractal?” (279:783, 6 February 1998). Its text could not be read, so this page does not characterise their arguments. The second round, “Fractality in Nature” (279:1611, 13 March 1998), was read. A. A. Tsonis agreed that “natural systems are not described by simple scale-free models”, attributed limited scaling to random processes and to mechanisms acting at different scales, and criticised assuming a power law instead of testing whether it fits best. Biham, Malcai, Lidar and Avnir replied that “randomness…generates apparent fractal structures below medium densities over one to two decades”, and called for distinguishing “spurious and inherent power laws”. Their promised “guidelines and recommendations” were never located. Earlier, Shenker had argued that “fractals are endless geometrical processes, and not geometrical forms”.</p>
+          <p>The dispute was about definitions, since nobody contested the arithmetic. Avnir's group treats “fractal” as a claim about many decades plus a mechanism. The defenders treat it as a useful description over a finite range. Taylor, Micolich and Jonas later used the survey this way, replying to a critique of their Pollock analysis that rejecting limited-range fractals would eliminate “half the published investigations of physical fractals”. Both readings fit the data. The site states both positions as legitimate and always reports the decades.</p>
+        </div>
+
+        <h3 class="sub">Published minimum ranges run from “three scale levels” to “many orders of magnitude”</h3>
+        <div class="table-wrap t-mid">
+          <table>
+            <thead><tr><th>Source</th><th>Recommendation</th><th>Field</th></tr></thead>
+            <tbody>
+              <tr><td>Yale rule, via Conversano &amp; Tedeschini Lalli 2011</td><td>“At least three clear scale levels”; under 1 decade at ratio 1/2</td><td>Art and design</td></tr>
+              <tr><td>Marzi et al. 2020 (fractalbrain)</td><td>Automated window of at least 1.2 decades and 5 points; median chosen window 1.5 decades</td><td>Neuroimaging</td></tr>
+              <tr><td>Jelinek &amp; Ahammer 2025</td><td>“Linearity of the log-log plot over a minimum of one to 2 decades provides a meaningful result”; surrogates, sensitivity analysis, stationarity tests</td><td>Cross-disciplinary opinion</td></tr>
+              <tr><td>Halley et al. 2004</td><td>About two decades; random disc sprinkling “may exhibit apparently fractal behaviour over up to two orders of magnitude”</td><td>Ecology</td></tr>
+              <tr><td>Bonnet et al. 2001</td><td>Data typically span “1 order of magnitude”, but “2–3 orders of magnitude should be sampled”; “If the local slope does not show any significant plateau, power law behavior is not demonstrated”</td><td>Fracture networks</td></tr>
+              <tr><td>Avnir et al. 1998</td><td>“Many” orders of magnitude, no number</td><td>Physics</td></tr>
+              <tr><td>Taylor-group practice (Rowland et al. 2023)</td><td>“Limited-range fractal” over about one decade</td><td>Neuron morphology</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub">Random rods fake a decade of fractal scaling at low coverage</h3>
+        <div class="prose">
+          <p>For penetrable rods scattered at random on a line with coverage η, Hamburger, Biham and Avnir derived an apparent box-counting dimension D ≈ (η/(1 − η))<sup>½</sup> for η ≪ 1, over an apparent range Δ = log[(1 − η)/η]. <strong>One decade of apparent fractality needs only η &lt; 1/11.</strong> The model “does not predict a universal (specific) FD, but the whole allowable range of FD values”, typically “between one and two orders of magnitude”.</p>
+        </div>
+        <div class="table-wrap" style="margin-top: var(--s-4); max-width: 34rem">
+          <p class="ih-label"><span class="mk mk--ih">in-house</span> evaluations of their Eq. 17 (Eq. 16 [unverified])</p>
+          <table style="min-width: 0">
+            <thead><tr><th>Coverage η</th><th>Apparent range (decades)</th><th>Apparent D (1D)</th></tr></thead>
+            <tbody>
+              <tr><td class="n">1/11 ≈ 0.091</td><td class="n">1.00</td><td class="n">≈ 0.32</td></tr>
+              <tr><td class="n">0.05</td><td class="n">1.28</td><td class="n">≈ 0.23</td></tr>
+              <tr><td class="n">0.03</td><td class="n">1.51</td><td class="n">≈ 0.18</td></tr>
+              <tr><td class="n">0.01</td><td class="n">2.00</td><td class="n">≈ 0.10</td></tr>
+              <tr><td class="n">0.001</td><td class="n">3.00</td><td class="n">≈ 0.03</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top: var(--s-3); max-width: var(--measure)">Two decades require η ≤ 1% and confine the random apparent D to about 0.1. A two-decade plateau at a mid-range D is therefore much harder to produce by chance than a one-decade one.</p>
+
+        <h3 class="sub">A smooth ring “has” any dimension from 1.1 to 1.8</h3>
+        <div class="prose">
+          <p>Euclidean shapes fake fractals as readily as random ones. The project ran a control: 4,096 × 4,096 binary images, 41 box sizes from 1 to 1,024 px at ratio 2<sup>¼</sup>, least-squares fits over every one-decade window, one random seed and three grid offsets. It is an illustration, not a benchmark.</p>
+        </div>
+        <div class="table-wrap t-mid" style="margin-top: var(--s-4)">
+          <p class="ih-label"><span class="mk mk--ih">in-house</span> simulation</p>
+          <table>
+            <thead><tr><th>Control</th><th>Occupancy</th><th>D over one-decade windows</th><th>Minimum R²</th><th>Full 3-decade fit</th></tr></thead>
+            <tbody>
+              <tr><td>1-px circle, radius 1,600</td><td class="n">0.06%</td><td class="n">0.91–1.05</td><td class="n">0.9967</td><td class="n">1.00</td></tr>
+              <tr><td><strong>16-px-thick circle (smooth annulus)</strong></td><td class="n">0.96%</td><td><span class="num"><strong>1.10–1.77</strong></span> (1.77 at 1–10 px; 1.29 at 10–108 px; 1.10 at 76–861 px)</td><td class="n"><strong>0.9965</strong></td><td class="n"><strong>1.30</strong></td></tr>
+              <tr><td>Filled disc</td><td class="n">48%</td><td class="n">1.83–2.00</td><td class="n">0.998</td><td class="n">1.93</td></tr>
+              <tr><td>4,000 random points</td><td class="n">0.02%</td><td><span class="num">0.00–1.93</span> (1.53 at 38–431 px, R² 0.971)</td><td class="n">0.71</td><td class="n">0.81</td></tr>
+              <tr><td>3,000 random discs, r = 4 px</td><td class="n">0.87%</td><td><span class="num">0.68–1.92</span> (0.71 at 10–108 px, R² 0.98)</td><td class="n">0.94</td><td class="n">1.18</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-4)">
+          <p>The thick circle's “D = 1.30 over three decades, R² &gt; 0.996” would pass a naive screen. The diagnostic is that its local slope falls steadily from about 1.8 to 1.1, with no plateau. Any planar object of finite thickness has local slopes running from 2 inside the thickness to 0 or 1 at the object scale, so a short window lands on some intermediate value. Halley et al. made the same point from the noise side: Poisson noise gives low-D objects “an apparent dimension of 1.35 … with a remarkable degree of consistency”, and “any pattern, fractal or not, will give a gratifyingly high R²”.</p>
+          <p>Image size caps the range. Images of 1,000, 2,000 and 4,096 pixels per side span at most 3.0, 3.3 and 3.6 decades. After about half a decade is lost at each end, <strong>a usable plateau is at most about 2–2.6 decades</strong> (in-house). Kenkel found that each added decade needs about ten times more sampling. In molecular-beam epitaxy, “a linear increase in the scaling range … requires an exponential increase in the duration of the experiment” (Malcai et al. 1997; the transcribed formula is [unverified]).</p>
+          <p class="xlink"><a href="fractals.html#standard">Try the ring control yourself on the main Fractals page <span aria-hidden="true">→</span></a></p>
+
+          <h3>Objective windows change who chooses the window</h3>
+          <p>Automated scaling-region detectors now exist. Deshmukh, Bradley and Meiss fit every pair of endpoints and take the mode of the weighted slope distribution; “wide distributions with large error estimates indicate absence of a true scaling region”. Datseris and colleagues group segments of equal local slope and choose the longest, and warn that “the algorithm will deduce a linear region no matter what”. An objective window is necessary and insufficient. A defensible rule has four parts:</p>
+          <ol>
+            <li>Pre-register the detector and its tolerance.</li>
+            <li>Require a local-slope plateau of at least 1 decade, and 2 for an unqualified claim.</li>
+            <li>Require the plateau to be absent, or at a different slope, in occupancy-matched controls run through the same pipeline.</li>
+            <li>Report a fixed common window as a sensitivity check, because conclusions can flip between automated and fixed windows.</li>
+          </ol>
+        </div>
+
+        <h3 class="sub">A checklist for fractal dimensions, built the way Clauset, Shalizi and Newman built one for power laws</h3>
+        <div class="table-wrap t-wide">
+          <table>
+            <thead><tr><th>CSN step for distributions</th><th>Fractal-dimension analogue</th><th>Source of the component</th></tr></thead>
+            <tbody>
+              <tr><td>Estimate x<sub>min</sub> by KS minimisation</td><td>Estimate the scaling window objectively (weighted fit-ensemble mode, or a local-slope tolerance rule)</td><td>Deshmukh et al. 2021; Datseris et al. 2023</td></tr>
+              <tr><td>MLE exponent with standard error</td><td>D with a confidence interval from replication (objects, grid offsets, bootstrap over specimens), never the regression SE</td><td>Halley et al. 2004</td></tr>
+              <tr><td>Goodness-of-fit p from synthetic data</td><td>Plateau test: local slope constant within tolerance over at least 1–2 decades; Monte Carlo test of scale independence</td><td>Halley 2004</td></tr>
+              <tr><td>Likelihood-ratio tests against alternatives</td><td>Curvature test: quadratic or two-regime crossover model against a straight line, by information criterion or residual runs test</td><td>Tsonis 1998</td></tr>
+              <tr><td>Report n<sub>tail</sub></td><td>Report decades, number of box sizes and occupancy</td><td>Malcai et al. 1997; Kenkel 2013</td></tr>
+              <tr><td>(no analogue)</td><td>Null: occupancy-matched random pattern and Euclidean control through the identical pipeline; Fourier or shuffled surrogates for signals</td><td>Hamburger et al. 1996; in-house control table; Jelinek &amp; Ahammer 2025</td></tr>
+              <tr><td>(no analogue)</td><td>Benchmark: synthetic fractals of known D at the same resolution</td><td>Karperien 2013; Gonzato 2000</td></tr>
+              <tr><td>(no analogue)</td><td>Software line: version, grid-offset count, box ratio, window rule, foreground convention</td><td><i>Fractal morphology</i> report</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-4)">
+          <p>A claim that meets the standard reads like this:</p>
+          <p class="quote">“D<sub>B</sub> = x [CI from n objects] over a local-slope plateau of y decades (ε from a to b); a straight line is preferred over a crossover model by ΔAIC = z; occupancy-matched random and Euclidean controls give D = … with no plateau; the benchmark recovered D<sub>true</sub> ± e.”</p>
+          <p>The standard is attainable, and it produces informative negatives. Fischer and colleagues compared airborne laser scans of canopy height at nine Australian TERN sites, from arid woodland to mountain ash about 90 m tall, against theoretical fractal patterns. <strong>None of the nine was fractal</strong>, yet “they are very similar in how they deviate from fractality, irrespective of what ecosystem they are in”, and the deviations tracked tree size and aridity (press-level; scale range and test statistic not read).</p>
+
+          <h3>Self-affine records need H, and D only as a conversion</h3>
+          <p>Most long-range empirical “fractals” are self-affine graphs: rough surfaces, fronts, profiles and time series. A self-affine profile has local box dimension 2 − H below a crossover and global dimension 1 above it, and divider and box methods disagree (Mandelbrot 1985 †). <strong>D = 2 − H is a theorem only for exactly self-affine Gaussian models</strong> such as fBm and the Weierstrass function. Gneiting and Schlather built “simple stochastic models which allow for any combination of fractal dimension and Hurst exponent”. The textbook conversions, D = (5 − β)/2 (for 1 < β < 3) for a profile with S(f) ∝ f<sup>−β</sup> and D = (8 − β₂)/2 for an isotropic surface, hold only inside those models (Turcotte 1997 †). When two estimators disagree on one object, the first suspect is self-affinity or a crossover.</p>
+          <p><strong>Site rule:</strong> for profiles, surfaces and time series, report H (or β) with the estimator and scale band, and D = 2 − H only as a model-dependent conversion. Fix the fGn/fBm signal class before choosing an estimator; the madogram is the recommended trade-off for profiles.</p>
+          <p>A single D is also insufficient when the generalised dimensions separate, when objects of equal D differ in gappiness (lacunarity), or when the local slope drifts. A drift is a crossover and should be reported as a crossover scale. Report D only if the plateau test passes; report D₀, D₁ and D₂ for measures, and call something multifractal only if Δα exceeds the surrogate range; add occupancy-normalised lacunarity whenever two groups share a D. No standard error or hypothesis test for Δα or for lacunarity curves exists yet.</p>
+        </div>
+
+        <h3 class="sub">The words used for a claim depend on what it meets</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Plateau length</th><th>Required evidence</th><th>Wording</th></tr></thead>
+            <tbody>
+              <tr><td class="n">&lt; 1 decade</td><td>Window stated</td><td><strong>“Complexity index”</strong>, or “scale-dependent complexity (D<sub>B</sub> over x–y µm)”</td></tr>
+              <tr><td class="n">1–2 decades</td><td>Window stated, plus an occupancy-matched null and a synthetic benchmark</td><td><strong>“Limited-range (statistical) fractal”</strong></td></tr>
+              <tr><td class="n">≥ 2 decades</td><td>Null comparison passed (ideally also a mechanism or a second, independent exponent)</td><td><strong>“Fractal”</strong> without qualification</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin-top: var(--s-3); max-width: var(--measure)">The tiers map onto Avnir's histogram. Under a strict two-decade rule, most 1990s physics claims would be called “limited-range”, which is an honest description and carries no dismissal. Taylor's neuron papers already use exactly this middle-tier language.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECADES RULE -->
+  <section class="wrap sec" id="decades" aria-labelledby="dec-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">The decades rule</span><p class="note">Every worked example in this section is <span class="mk mk--ih">in-house</span> arithmetic from the cited formulas. The calculator at the top of the page uses the same formulas.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="dec-h">Every scaling range is the logarithm of a ratio raised to a power below one</h2>
+          <p>Every generating mechanism has an inner cutoff, a discreteness or regularising length that the scale-free equations lack, and an outer cutoff set by system size, finite time, depletion or a competing mechanism.</p>
+        </div>
+        <p class="eq">decades = (exponent &lt; 1) × log₁₀(dimensionless ratio)</p>
+        <div class="prose">
+          <p>The ratio might be Reynolds number, particle number, inverse volume fraction, time, or distance to a critical point. Each added decade costs a multiplicative factor in the control variable: 10<sup>4/3</sup> in Re, 10<sup>D</sup> in particle number, 10<sup>3−D</sup> in dilution, 10<sup>z</sup> in time. <strong>This logarithmic economics is the general reason empirical windows centre near 1.3 decades.</strong></p>
+        </div>
+        <div class="table-wrap t-wide" style="margin-top: var(--s-5)">
+          <p class="ih-label"><span class="mk mk--ih">in-house</span> worked examples</p>
+          <table>
+            <thead><tr><th>Mechanism</th><th>Formula for the range</th><th>Worked examples</th><th>Source of the formula</th></tr></thead>
+            <tbody>
+              <tr><td>Turbulent cascade</td><td class="n">L/η ≈ Re<sup>3/4</sup></td><td>Re = 10⁴ (lab jet): 3.0 decades; 10⁶ (wind tunnel): 4.5; 10⁸–10⁹ (atmospheric boundary layer): 6–6.75</td><td>K41 textbook † (<i>Turbulence</i> report)</td></tr>
+              <tr><td>Mass fractal from N particles</td><td class="n">log₁₀(R/a) = log₁₀N / D</td><td>3 decades of 2D DLA need N ≈ 10<sup>5.13</sup> ≈ 135,000 particles; a 10⁶-particle simulation [unrefereed] spans 3.5; soot with 10–10³ monomers [unverified] spans 0.5–1.7</td><td>N ≈ (R/a)<sup>D</sup></td></tr>
+              <tr><td>Colloidal gelation</td><td class="n">ξ/a ≈ φ<sup>−1/(3−D)</sup></td><td>D = 1.8: φ = 10⁻² gives ξ/a ≈ 46 (1.7 decades); 10⁻³ gives 316 (2.5); 10⁻⁴ gives 2,150 (3.3). Each extra decade costs about 16× dilution</td><td>Hasmy &amp; Jullien model; in-house derivation</td></tr>
+              <tr><td>Distance to criticality</td><td class="n">ξ/a ≈ |δ|<sup>−ν</sup></td><td>2D percolation ν = 4/3: |δ| = 0.1 gives 1.33; 0.01 gives 2.67; 0.001 gives 4.0. Two decades need |p − p<sub>c</sub>| ≲ 0.03</td><td><i>Power law foundations</i></td></tr>
+              <tr><td>Kinetic roughening</td><td class="n">ξ(t) ∝ t<sup>1/z</sup></td><td>KPZ (z = 3/2): 4 decades of time buy 2.7 of lateral scaling; EW (z = 2): 2</td><td>Family–Vicsek (<i>Turbulence</i> report)</td></tr>
+              <tr><td>Superposed relaxations (1/f)</td><td class="n">log₁₀(τ<sub>max</sub>/τ<sub>min</sub>); thermally activated: ΔE/(kT ln 10)</td><td>About 17 decades per eV of activation-energy spread at 300 K, which is why 1/f noise can span many decades</td><td>Dutta–Horn picture †</td></tr>
+              <tr><td>Recursive rule (L-system)</td><td class="n">k × log₁₀(1/s)</td><td>s ≈ 0.5–0.7 and k ≈ 4–7 give 1–2 decades</td><td><i>Fractal morphology</i>; <i>Mathematical fractals</i></td></tr>
+              <tr><td>Branching airway (Hess–Murray)</td><td class="n">0.1 decade per generation at h = 2<sup>−1/3</sup></td><td>Idealised 23–26 generations: 2.3–2.6; measured conducting tree (18 mm to 0.6 mm †): 1.5; to alveolar sacs (0.4 mm †): 1.65</td><td><i>Metabolic scaling</i>; biological notes</td></tr>
+              <tr><td>Gland branching (BARW)</td><td class="n">log₁₀(domain / annihilation radius)</td><td>Gland of a few mm with a 45 µm radius: about 1.5–2 (gland size assumed)</td><td>Bordeu et al. 2023</td></tr>
+              <tr><td>River networks</td><td class="n">log₁₀(basin / channel head)</td><td>Channel heads at 10²–10³ m to continental basins at 10⁶ m: at most 3–4 decades</td><td>Lague 2014 (Earth notes)</td></tr>
+              <tr><td>Imaging</td><td class="n">log₁₀(pixels) − ~1 decade of end losses</td><td>1,000-px image: 3.0 total, ≈ 2 usable; 4,096-px: 3.6 total, ≈ 2.6 usable</td><td>In-house control</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="two" style="margin-top: var(--s-5)">
+          <div class="callout callout--stat"><p><strong>Range is budgeted.</strong> It measures the experiment's resources more than how “fractal” nature is: doubling an experiment's effort adds only a fraction of a decade.</p></div>
+          <div class="callout callout--warn"><p><strong>Compare the window with the budget.</strong> A claimed window should be checked against what the mechanism could deliver at the system's Re, N, φ, δ or t. A wider window, or a mechanism that implies no window at all, is a warning sign.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="wrap sec" id="catalogue" aria-labelledby="cat-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Master catalogue</span><p class="note">Decades are linear unless stated. The note column records whether a non-fractal alternative, a null or a second observable was actually tested. Grades inherited from earlier reports keep their labels.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="cat-h">Of 86 graded objects the best reach rung B, and none reaches A with a geometric D</h2>
+          <p>Rung A appears only for control-parameter exponents in physics, never for a geometric dimension. Rung B is reached only where a kinetic or critical class is fixed independently. Most widely cited dimensions, from retina to cities, are R. Where an alternative was actually tested, most claims ended at X or “uninformative”. Fifteen human-made items follow the 86, graded off-ladder.</p>
+        </div>
+        <div class="controls">
+          <div class="seg" id="cat-seg" role="group" aria-label="Filter catalogue by domain" data-filter-target="#cat-body" data-attr="dom">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="phys" aria-pressed="false">Physics &amp; chemistry</button>
+            <button type="button" data-value="bio" aria-pressed="false">Biology</button>
+            <button type="button" data-value="earth" aria-pressed="false">Earth, sky &amp; cities</button>
+            <button type="button" data-value="human" aria-pressed="false">Human-made</button>
+          </div>
+          <input class="search" id="cat-search" type="search" placeholder="Search objects, methods, grades" aria-label="Search the catalogue" data-search-target="#cat-table">
+          <span class="count" id="cat-count" aria-live="polite"></span>
+        </div>
+        <div class="table-wrap t-xwide">
+          <table class="cat" id="cat-table">
+            <thead><tr><th>#</th><th>Object</th><th>Domain</th><th>D or exponent (type)</th><th>Window (decades)</th><th>Method · sample</th><th>Grade</th><th>Note</th></tr></thead>
+            <tbody id="cat-body"></tbody>
+          </table>
+        </div>
+        <noscript><p class="small muted" style="margin-top: var(--s-3)">The catalogue is drawn by JavaScript. With scripts off, the domain sections below give the same grades in prose.</p></noscript>
+        <p class="tcap">n.r. = not reported. Human-made rows (H1–H15) show the ladder entry in the grade column and the evidence grade in the note.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHYSICS AND CHEMISTRY -->
+  <section class="wrap sec" id="physics" aria-labelledby="phys-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Physics and chemistry</span><p class="note">Here D encodes the kinetic regime. It becomes a class exponent only when the kinetics are established independently.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="phys-h">Kinetic classes earn rung B in the lab, and adsorption slopes stay low</h2>
+        </div>
+        <div class="prose">
+          <h3>Aggregates: a second observable lifts the grade</h3>
+          <p>Colloidal cluster–cluster aggregation falls into two kinetic regimes. Sorensen's review gives D ≈ 1.75–1.8 for diffusion-limited aggregation (DLCA), “expected and well verified”, and D ≈ 2.1–2.2 once reaction limitation (RLCA) sets in. Lin and colleagues showed that gold, silica and polystyrene aggregate in the same two limits “independent of the chemical details” (digits ≈ 1.86 and ≈ 2.1 are † [unverified]). <strong>What lifts aggregation to rung B is the second observable, since the window is only 1–2 decades</strong>: growth kinetics, power-law for DLCA and exponential for RLCA, fix the class independently of D.</p>
+          <p>Fresh flame soot inherits DLCA (B). Aged atmospheric soot compacts toward D ≈ 2.6 († [unverified]), so its D is a state variable (E). In microgravity, dust D tracks the collision mechanism: about 1.4 for Brownian motion, 1.7 for differential settling and 1.9 for random velocities. The main unresolved discrepancy is TEM-projected DLCA at 1.75 against light scattering at 1.86; projection and partial restructuring are the likely causes.</p>
+          <p>Aerogels are mass fractals between a particle size of about 10–20 Å and a correlation length of about 40–300 Å, with D set by the recipe: base-catalysed about 1.8 ± 0.1, neutral 2.2–2.4, acid 2.2–2.3, sintered 2.3–2.7. Typical windows are 0.3–1.5 decades (in-house); the family is E, and base-catalysed gels are C as a DLCA match. Adsorption “surface fractals” span little length: a simulation found D = 2.093 ± 0.011 over “around two decades” of area, only 0.6 decade of length (in-house). Different isotherm models give different D on the same shale data, so <strong>single-isotherm FHH dimensions are R</strong>. Katz and Thompson's sandstone values (2.57–2.87) are † [unverified].</p>
+
+          <h3>Fracture and fronts: self-affine classes</h3>
+          <p>Fracture surfaces turned out to be self-affine. Mandelbrot, Passoja and Paullay's 1984 slit-island D for fractured metals is now a superseded, method-dependent index. The modern picture has two roughness classes over 1.5–3 decades: ζ ≈ 0.75–0.8 below the process zone (C), and ζ ≈ 0.4 above it, close to the LEFM line model's 0.385 (B–C).</p>
+          <p><strong>Kinetic roughening is the one place where laboratory physics matches exact theory at the level of whole distributions.</strong> Takeuchi and Sano grew turbulent clusters in a liquid crystal and measured α = 0.50(5) and β = 0.336(11) against KPZ's 1/2 and 1/3. The skewness and kurtosis converged to the Tracy–Widom values 0.2241 and 0.09345 “without requiring fitting parameters”. The time window, 2–28.4 s, is only 1.15 decades (in-house), so this is the top of rung B, short of A only on range.</p>
+          <p>Laplacian lab patterns match DLA's 1.71 to within about 5% over 1–2 decades: viscous fingering 1.62 ± 0.04, zinc electrodeposition 1.66 ± 0.03, 3D copper 2.43 ± 0.03 against 3D DLA's 2.50, surface discharges about 1.7 (all †). They stay at C because D alone cannot separate DLA from noisy dendrites. Gold films at the percolation threshold gave D ≈ 1.9 against the exact 91/48 = 1.896 (value †). Polymer coils remain the best-tested equilibrium fractal: R<sub>g</sub> ∝ M<sup>0.58–0.60</sup> over about 3 decades of M against ν = 0.587597(7) (B). The turbulent/non-turbulent interface measures D ≈ 2.36 ± 0.05 †, between the Kolmogorov-based 7/3 and the Gaussian 8/3, over 1–1.5 decades (C). STM maps of Ga₁₋ₓMnₓAs at a metal–insulator transition give η = 1.2 ± 0.3 over at most 1.4 decades (C/D).</p>
+        </div>
+        <div class="callout" style="margin-top: var(--s-5)">
+          <p>Best agreement with theory runs from 1D KPZ fronts, through percolation films and DLCA/RLCA (±0.05–0.1 across chemistries), to the fracture class and polymers. No laboratory statistical fractal in the catalogue reaches three asymptotic decades in a length-scale D.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIOLOGY -->
+  <section class="wrap sec" id="biology" aria-labelledby="bio-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Biology</span><p class="note">Neurons are covered in full in the <i>Fractal neurons</i> report and summarised here for grading.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="bio-h">No biological structure has passed the full standard, and the two tested cases failed</h2>
+        </div>
+        <div class="callout callout--warn">
+          <p><strong>No biological object has been shown to be a statistical fractal over at least two decades with a local-slope plateau and a tested non-fractal alternative.</strong> Six items combine at least 1.5 decades with a second observable, a mechanism or an intervention: the airway diameter law, tumour vessels, the <i>B. subtilis</i> DLA regime, denatured proteins, cohesin-depleted chromatin and motor-activity scaling. None pairs a demonstrated plateau with a formal comparison against a curved or crossover alternative. The two morphological structures where a non-fractal alternative was explicitly tested, coronary trees and roots, both failed.</p>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <h3>The two tested cases</h3>
+          <p>Zamir measured the right coronary artery of one human heart at 2,265 bifurcations, diameters 0.01–4.0 mm (2.6 decades), and tested whether asymmetry, area ratio and power-law index stay constant across levels. They do not: “while the tree does not have strict fractal properties … it has what we might call pseudo-fractal properties”. He computed no D. Bouda and colleagues digitised 36 shrub root systems in 3D, found local slopes varying by more than 25%, and concluded the roots “exhibit detail at too few scales”. Outside morphology, the forest-canopy test (0 of 9 sites fractal) and the overturned Lévy-foraging claims point the same way.</p>
+
+          <h3>Branching trees are finite hierarchies</h3>
+          <p>Human airway diameters follow Murray's cube law closely: D³ scales with the number of downstream tips with exponent 0.98 ± 0.03 (Mederacke et al. 2026, <i>Cell Systems</i> 17(8):101704; first posted as a bioRxiv preprint), a C-grade relation with a shear-stress mechanism. Weibel's model gives <strong>about 1.5 decades for the conducting tree and 1.65 in total</strong> (in-house, diameters †), more than the 1.3 often quoted. The airway skeleton's 3D box D is 1.54–1.67 in mice over 1.8 decades and falls from 1.56 to 1.45 across COPD stages in 8,135 people, both R. No primary source was found for the circulating “lung D ≈ 2.97” (or 1.57 in 2D).</p>
+          <p>Tumour vessels have D = 1.89 ± 0.04 and minimum-path dimension 1.10 ± 0.04, matching invasion percolation (1.89, 1.13); normal vessels have D = 1.70 ± 0.03 with minimum path about 1.0, closer to DLA. The window “holds for the range between 3 and 100 pixels or about 1.5 orders of magnitude”, and the authors call their fractal models “approximate” (C). The minimum-path exponent is the discriminating observable.</p>
+          <p>Retinal D now has a meta-analysis: 14 studies with 7,389 CVD cases give <strong>RR 1.14 (1.05–1.24) per unit decrease</strong>, pooled across software whose “unit” differs. In the Blue Mountains cohort (n = 3,143), the lowest D quartile carried HR 2.42 (1.15–5.07) for 12-year stroke death. The largest retinal GWAS since then, about 72,000 people, left fractal dimension out of its 17 phenotypes. Retinal D is a replicated regression descriptor (R). The only fractal-type clinical measure in routine use is the Trabecular Bone Score, a variogram slope.</p>
+
+          <h3>Neurons, cells and molecules</h3>
+          <p>3D neuron D is about 1.41 in roughly 100 CA1 cells and 1.47 ± 0.01 in 453 EM-reconstructed bipolar cells (Taylor, Brouse &amp; Rowland 2025), over about one decade. The group calls these “limited-range fractals”, which is the middle tier’s language. The Statistical fractals report ranks them with R (“Below ladder / R”): a reproducible descriptor, backed by a constraint model with about 1,600 distorted comparators. The <a href="brain-morphology.html#ladder">Fractal neurons report</a> places them below the ladder, as a within-pipeline index; on the site’s ranking the two sit together. Cortical FD explains 51.7% of age variance in 427 adults over 1–16 mm (1.2 decades), and its disease effects replicate in direction but not in magnitude (R).</p>
+          <p>Chromatin-texture FD predicted survival in 67 myeloma patients, validated only by bootstrap (R). <strong>Fungal mycelia are the clearest biological case of a tunable dimension</strong>: D<sub>M</sub> runs from about 1 in cord-forming <i>Armillaria</i> to near 2 in dense <i>Hypholoma</i> and shifts with nutrients, water, temperature and pH (E), which reads a foraging strategy. Reef geometry needs rugosity, D and height range jointly (R). The denatured-protein Flory exponent, ν = 0.598 ± 0.028 across 28 proteins, remains the best biological scaling result (B, lower edge). Protein-surface D depends on its definition, 2.0–2.6 (R/E). Heart-rate DFA α1 is a validated prognostic correlate over fewer than one decade of beats (R).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EARTH, SKY AND CITIES -->
+  <section class="wrap sec" id="earth" aria-labelledby="earth-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Earth, sky and cities</span><p class="note">Outside the lab, the ranking criterion that matters most is replication across instruments together with a second observable.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="earth-h">Clouds lead on replication, and the estimator alone moves D by 0.1–0.2</h2>
+        </div>
+        <div class="prose">
+          <h3>Clouds</h3>
+          <p><strong>Lovejoy's cloud perimeters are the best-replicated geometric fractal in the atmosphere.</strong> They span only about 3 decades, but the same D has come from radar and satellite (1982), Landsat, Himawari-8 at D = 1.36, and every DYAMOND storm-resolving model “within 10% of the observed value”. By type, cirrus give 1.37, cumulonimbus 1.18 and cumulus 1.19–1.28. Cahalan and Joseph's Landsat “double power-law behavior” is now read as a likely artefact of interior holes and domain truncation. The field-level ensemble dimension D<sub>e</sub> ≈ 5/3 is fitted over about 1.3 decades per curve (in-house); the “5 orders of magnitude” span all sensors and coarsening, not one fitted window, and its “10 orders of magnitude” is a theoretical extrapolation. Satellites give D<sub>e</sub> = 1.78 ± 0.09 and the SAM simulation 1.67 ± 0.08; 5/3 is the theorised value. Grades: individual perimeters C, the ensemble dimension R. A page must say which cloud dimension it means.</p>
+
+          <h3>Coastlines, rivers and topography</h3>
+          <p>Coastlines are reproducible regressions over 1–3 decades. Mandelbrot's 1967 divider dimensions came with no fit ranges or error bars. A global analysis of 11,503 segments gives a median D₂ of about 1.2, near 1.0 on sedimentary coasts and about 1.3 or more on rocky coasts, with west Scotland at 1.30 ± 0.04 over 300 m–20 km. <strong>The estimator gap on one line can exceed the gaps between countries</strong>: on China's coast the divider gives 1.2004 and box counting 1.0929. A 0.37-decade window gave Slovenia D = 0.88, impossible for a connected curve. Sapoval's damped-erosion model self-stabilises at 4/3, exact as a model, with its field link below the ladder. The claim that coasts are SLE curves fails: four κ estimators for Norway gave 3.40, 2.79, 4.41 and 7.89 (Abril et al. 2024, <i>Physica A</i> 653:130066) (X).</p>
+          <p>River networks are the best-tied geometric set in the Earth sciences. In the same 21 eastern-US basins, Rigon and colleagues measured Hack's h = 0.52–0.60, τ ≈ 1.43, mainstream sinuosity d<sub>l</sub> ≈ 1.02–1.07 and H ≈ 0.75–1.0, and verified h = d<sub>l</sub>/(1 + H) (C as a tied set). Horton's ratios and the “network dimension” ≈ 1.8 are what topologically random networks give anyway, so they are uninformative. Topography is self-affine only within bands: “only one” of 17 samples behaved as the fractal model predicts, and the same Arizona terrain gives D = 2.09 from 2D spectra and 1.52 from profiles (†). Mars breaks from β = 2.2–2.4 above about 3.3 km to 3.8 below. “Single-fractal topography” is X; per-band exponents are R.</p>
+
+          <h3>Method-dominated dimensions, and two kinds of “dimension” in geology</h3>
+          <p>For natural lightning, the same high-speed images give negative leaders 1.18 by box counting, 1.31 by sandbox and 1.38 by correlation. <strong>The estimator spread of about 0.2 exceeds the polarity difference</strong>, and choosing estimators selectively would reverse the ranking (E). Auroral contours range from 1.25–1.50 for rayless arcs to 1.73–1.88 for diffuse spots (E). Snowflake aggregates are cleaner: simulation and aircraft data agree on a mass dimension of 2.05 ± 0.1 (B, provisional).</p>
+          <p>Geometric dimensions describe sets: fault networks, hypocentres, lava margins, pores. Distributional “dimensions” are exponents of number–size laws: fragments, cave lengths, fault lengths. The two should never share a column. Box counting gives “similar results” for natural and “synthetic randomly distributed fracture networks” (R/E). The best geological geometric number is Kagan's corrected correlation dimension of shallow seismicity, <strong>D₂ = 2.20 ± 0.05</strong>, though he warns that “practically any value for the correlation dimension can obtain” if biases are ignored (C; across depth E). Lava-flow “five orders of magnitude” pools Hawaiian flows with flows on Venus, Mars and the Moon (R/E).</p>
+
+          <h3>Sky and cities</h3>
+          <p>Interstellar cloud boundaries give a perimeter–area D ≈ 1.3, “a universal result which does not depend on whether tracers of atomic, molecular or dust components are used” (C). Rosetta's comet dust gives D = 1.7 ± 0.1 on very few particles (R). Solar granulation dimensions vary with cell size and solar-cycle phase (E). <strong>The 4/3 coincidence recurs</strong> in Earth's clouds (1.33–1.37), interstellar clouds (1.3–1.36), Sapoval coasts and the percolation accessible perimeter. Several theories give 4/3, so the match says little about mechanism. Measuring the intensity spectrum and the perimeter D jointly on the same maps would be the discriminating test.</p>
+          <p>Cities have two different dimensions that are often conflated. Cardiff's 1949 <strong>boundary</strong> gave divider D of 1.15–1.33, narrowing to 1.23–1.29, over at most 2.4 decades; the authors stress that fractal concepts “apply only over restricted scales”. London's <strong>built-up mass</strong> dimension of about 1.72 († [unverified]) measures a different set. Built-up D spans about 1.4–1.9 and rises toward 2 as cities fill in: Lisbon went from 1.42 to 1.66 over 44 years and Beijing from 1.50 to 1.87 over 25. DLA's predicted density profile is falsified by exponential urban profiles, and no urban study with an occupancy-matched null was found (below ladder / R).</p>
+        </div>
+        <div class="callout" style="margin-top: var(--s-5)">
+          <p>Across this section the estimator or window moves D by 0.1–0.2 (coasts 1.20 vs 1.09; lightning 1.18 vs 1.38; Cardiff 1.15 vs 1.33), often as much as the differences being interpreted. Earth and sky fractals are best presented as limited-range, method-labelled descriptors. Clouds, river geometry and shallow hypocentres can be called replicated scaling with a disputed mechanism.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUMAN-MADE -->
+  <section class="wrap sec" id="human" aria-labelledby="hum-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Human-made</span><p class="note">A painting or an electrode has no universality class to confirm. What matters is whether a D-type descriptor is reproducible, whether it discriminates out of sample, and whether an effect on people replicates.</p><p class="note">Richard Taylor's University of Oregon group is at the centre of most of these questions. Claims and critiques are given in each side's own words.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="hum-h">Pollock's multiscale statistics are real, calling them fractal follows a convention, and design D is an index</h2>
+        </div>
+        <div class="prose">
+          <h3>Pollock: what was claimed, with corrected values</h3>
+          <p>Taylor, Micolich and Jonas reported in 1999 that Pollock's poured paintings show two scaling regimes. Box sizes ran from the canvas, L = 2.08 m, down to the finest paintwork, L = 0.8 mm, <strong>about 3.4 decades in total</strong> (in-house). The drip regime covered roughly 1 mm &lt; L &lt; 5 cm (1.1–1.3 decades fitted), and the Lévy, or body-motion, regime roughly 1 cm &lt; L &lt; 2.5 m (about 2 decades), with a transition “typically 1–5 cm”. In the group's words: “‘Composition with Pouring II’, one of his first drip paintings of 1943, has a D<sub>D</sub> value close to 1. ‘Number 14’ (1948), ‘Autumn Rhythm’ (1950) and ‘Blue Poles’ (1952) have values of 1.45, 1.67 and 1.72.” The 2011 review gives <i>Untitled</i> (1945) at D = 1.10 and an <i>Untitled</i> (1950) at 1.89. <strong>The popular figure “D ≈ 1.12 in 1943” does not match the primary wording</strong>: the 1943 painting is “close to 1”, and 1.10 belongs to the 1945 work.</p>
+        </div>
+
+        <h3 class="sub">The 2006 <i>Nature</i> exchange, in both sides' words</h3>
+        <div class="two">
+          <div class="card side">
+            <span class="who">Critique · Jones-Smith &amp; Mathur 2006</span>
+            <blockquote><p>The paintings are fractal only “over too small a range to be usefully considered as fractal”.</p></blockquote>
+            <p class="small">Such limited-range fractals “are easily generated without Lévy motion, both by freehand drawing and gaussian random motion”, so “several problems must therefore be addressed before fractal analysis can be used to authenticate paintings”.</p>
+            <p class="small muted">In press coverage, Jones-Smith said she could “make paintings at will in Photoshop that meet all the criteria he has made public”, and art historian Ellen Landau said “Taylor has refused to fully share his testing criteria” (press characterisation, not peer-reviewed text).</p>
+          </div>
+          <div class="card side">
+            <span class="who">Reply · Taylor, Micolich &amp; Jonas 2006</span>
+            <blockquote><p>Rejecting limited-range fractals would eliminate “half the published investigations of physical fractals”.</p></blockquote>
+            <p class="small">Their usage follows Mandelbrot's convention, and the description is “particularly appropriate for Pollock's patterns because it is physically reasonable”.</p>
+            <p class="small muted">Taylor's group later reported reanalysing the Photoshop star drawings and finding them “not fractal” (Taylor blog 2017, self-reported).</p>
+          </div>
+        </div>
+
+        <div class="prose" style="margin-top: var(--s-6)">
+          <h3>The 2007–2009 round</h3>
+          <p>The group published an authentication test, “Dimensional Interplay Analysis”, on 14 Pollocks against 51 non-Pollocks, reporting 100% success at identifying Pollocks and 100% failure for the others. Jones-Smith, Mathur and Krauss then applied the published criteria to three Pollocks, two Matter-cache paintings and two 2007 student paintings. Two authentic Pollocks failed and the two student works passed; they concluded that “no information about artistic authenticity can be gleaned from fractal analysis” (<i>PRE</i> 79:046111, 2009). Micolich and colleagues called that critique “an extremely simplistic misrepresentation”. They said the method was never a stand-alone authenticator and is useful “when coupled with … provenance, connoisseurship and materials analysis”, and argued that the critics' box counting gave D &gt; 2, impossible for a 2D image.</p>
+
+          <h3>The Matter paintings: the methods agreed, which falls short of validation</h3>
+          <p>In 2003 Alex Matter found <strong>32</strong> unknown works in his father's storage, in a package labelled “Pollock 1946 to 1949”. Taylor analysed six and found them “inconsistent with those of known Pollock's”. Harvard's Straus Center examined three of the 32 and found an orange pigment “not available until 1971”, materials “most likely not available until 1962 or 1963”, a paint that “came onto the market in 1986”, and a binder “not commercially available until the 1970s”. Pollock died in 1956. Harvard's Narayan Khandekar cautioned that conservation science can “disprove an attribution, but we never can prove an attribution”. Fractal and materials verdicts pointed the same way, but the fractal criteria were not public and the analysed sets only partly overlapped, so this does not count as independent validation of the fractal method.</p>
+        </div>
+
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p><strong>Where the Pollock question stands in 2026.</strong> The positions are closer than the headlines suggest. Both sides agree on the measured ranges. The drip regime falls below two decades and the Lévy regime meets it, yet under this site's tiers both sit in the “limited-range fractal” tier: the drip regime by length, and the Lévy regime because no null comparison meeting the standard has been published (in-house reading). Independent work supports distinctive multiscale statistics: Mureika and colleagues' “edge” multifractal analysis separated artists within the movement, Shamir's classifiers reached 93% and about 96%, Alvarez-Ramirez and colleagues found rising multifractal complexity from 1945 to 1950, and the group's own 2024 ResNet50 study reached 98.9% on 189 Pollocks and 399 non-Pollocks. No blinded, pre-registered third-party test on contested works has been published.</p>
+        </div>
+        <div class="gline" style="margin-top: var(--s-4)">
+          <span><span class="chip chip--stat">Strong</span>distinctive multiscale statistics (off-ladder descriptor)</span>
+          <span><span class="chip">Mixed</span>career rise in D (<span class="grade" data-g="R">R</span> as a trend)</span>
+          <span><span class="chip">Weak to mixed</span>two-regime Lévy mechanism (below ladder as an exponent)</span>
+          <span><span class="chip">Weak</span>fractal criteria alone authenticating, a use the group disclaims</span>
+          <span><span class="chip">Mixed to strong</span>fractal plus machine learning as complementary evidence, pending blind tests</span>
+        </div>
+
+        <div class="prose" style="margin-top: var(--s-6)">
+          <h3>Fractal fluency: a population trend with pattern-type and person-type exceptions</h3>
+          <p>The founding study, Spehar et al. 2003, reported in 220 participants that “visual preference peaks for fractal dimension between 1.3 and 1.5”. Later two-alternative studies placed the statistical-fractal peak at 1.2 (Street et al. 2016, N = 443 on four continents) and 1.3 (Robles et al. 2020). For exact fractals, preference rises with D in most people (Bies et al. 2016). <strong>Robles et al. 2021 extended the work to designed patterns</strong> (N = 78, 75 and 39): “complexity, engaging, and preference ratings increase with higher D-value”, while “refreshment ratings stay the same or decrease”. Effect sizes were large (complexity η²p = 0.82, engagement 0.73, tenseness 0.66). Preference split: <strong>66% preferred higher D and 34% lower D</strong>, with D = 1.6 giving the greatest agreement. No pre-registration was mentioned.</p>
+          <p>The physiological evidence rests on small samples. Hägerhäll et al. 2015 showed 35 adults Koch-curve stimuli at D = 1.1, 1.3 and 1.5; frontal alpha peaked at D = 1.3 and parietal and temporal alpha at D = 1.1. Skin conductance in 24 people showed the smallest stress rise at D = 1.4, reported in a review. The “60% dampening” figure appears only in a review without n. The only apparently unaffiliated test, Ibrahim et al. 2025, agrees on mid-D stress recovery in VR. A 2026 practitioner summary lists applications, from floors to a palliative-care unit, and concedes that “it's not always about finding a singular, most fitting dimension”. No independent failed replication, no pre-registered replication and no meta-analysis of fractal-D preference was found; that absence reflects how little independent testing exists.</p>
+          <p class="quote">People tend to prefer moderate complexity in natural-type fractals, but the preferred D depends on the pattern type, the person and the task.</p>
+        </div>
+        <div class="gline" style="margin-top: var(--s-3)">
+          <span><span class="chip chip--stat">Strong</span>population-level mid-D preference, as a descriptive trend</span>
+          <span><span class="chip">Weak</span>a single universal optimum, contradicted by the group's subgroup data</span>
+          <span><span class="chip">Weak to mixed</span>physiological stress reduction</span>
+          <span><span class="chip">Weak</span>gaze “resonance” at D ≈ 1.4–1.5 (n = 6)</span>
+          <span><span class="chip chip--warn">Folklore to weak</span>product health benefits; no outcome trials found</span>
+        </div>
+
+        <div class="prose" style="margin-top: var(--s-6)">
+          <h3>Electrodes and devices are built over the scales actually present</h3>
+          <p>Taylor-design fractal electrodes remain preclinical through 1 October 2026: a simulation, in vitro “herding” of neurons and glia, and a 2024 review chapter describing the work as “primarily in vitro”. No in vivo or explant stimulation test was located, while non-fractal retinal prostheses from other groups have reached in vivo and in situ stages. These electrodes are designed H-trees of 4–6 levels, about 1–1.5 decades, so the box-counting checklist does not apply; the right control is an electrode matched on area, perimeter and gap statistics. Industrial fractal fluid distributors, patented since 1994, work as designed hierarchical manifolds. No head-to-head comparison has shown that self-similarity itself, rather than equal-path branching, is the cause.</p>
+
+          <h3>Music, architecture, literature and film are descriptors at rung E</h3>
+          <p>Voss and Clarke found loudness fluctuations in Bach and in radio music and speech “approximately 1/f over about 3 decades of frequency”. Levitin and colleagues extended 1/f to rhythm in close to 2,000 pieces. Seventeen non-human species produce 1/f vocal patterns, and human music sits at β ≈ 0.4–1.1; the authors call the convergence “not tremendously surprising”. Since β varies by composer and spectra identify no mechanism, <strong>1/f in music is a strong description at rung E</strong>. The claimed “fractal geometry” of melodic intervals drew a reanalysis concluding “there is no inherent fractal nature in classical music”.</p>
+          <p>Bovill's Robie House analysis gave D from 1.645 to 1.441 depending on section and grid, and “neither the inner nor the outer scaling limits are defined”. The largest study, <strong>625 drawings of 85 houses</strong>, found that genres are not characterised by D and that architect distinctions were “inconclusive”. Sentence lengths in novels show β ≈ 1/2. In 295 Hollywood films, mean shot-length α = 0.55 (SD 0.25); the post-1960 rise toward 1/f is robust, but the overall trend explains only adjusted R² = 0.087. Brushstroke D across 2,092 paintings changed differently in painters with neurodegeneration, a suggestive result resting on seven artists. <strong>In every human-made case the same rule applies: a box-count slope over a finite window is a descriptor, and its value must be shown out of sample.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MECHANISMS -->
+  <section class="wrap sec" id="mechanisms" aria-labelledby="mech-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Mechanisms</span><p class="note">Status codes for model values: <b>E</b> exact (theorem or exact solution), <b>PE</b> physics-exact, <b>N</b> numerical only, <b>Emp</b> empirical fit. These are separate from the evidence grades.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="mech-h">Seventeen mechanisms make statistical fractals, and each brings its own pair of cutoffs</h2>
+          <p>Each generator has a model value with a definite mathematical status, natural systems claimed for it, tests it has passed or failed, and two physical cutoffs. Typical decades are in-house arithmetic from the cited formulas or come from the cited reports.</p>
+        </div>
+        <div class="table-wrap t-xwide">
+          <table>
+            <thead><tr><th>#</th><th>Mechanism</th><th>Model D or exponent</th><th>Status</th><th>Natural systems claimed</th><th>Supporting or failing tests</th><th>Inner cutoff</th><th>Outer cutoff</th><th>Typical decades</th></tr></thead>
+            <tbody>
+              <tr><td class="n">1</td><td>DLA / Laplacian growth</td><td>D ≈ 1.71 (2D), ≈ 2.50 (3D); Kesten D ≥ (d+1)/2</td><td>N (bound E)</td><td>Electrodeposits, porous fingering, discharges, <i>B. subtilis</i>, retinal vessels (claimed)</td><td>Lab 1.62–1.70 ± 0.05; morphology diagrams; D alone cannot exclude dendrites</td><td>Particle size; capillary or Mullins–Sekerka length</td><td>Diffusion length; cell size; walker density</td><td>1–2 (lab); log₁₀N/D</td></tr>
+              <tr><td class="n">2</td><td>Dielectric breakdown, DBM(η)</td><td>D(η) from 2 (η = 0) through 1.71 (η = 1) toward ~1</td><td>N / Emp</td><td>Lightning, discharges</td><td>Discharges ≈ 1.7 at η = 1; natural lightning D estimator-dominated</td><td>Electrode, channel width</td><td>Gap size</td><td>~1</td></tr>
+              <tr><td class="n">3</td><td>Dendritic solidification</td><td>Selection constant σ* ∝ ε<sup>7/4</sup>; no D</td><td>PE (solvability)</td><td>Snowflakes, metal dendrites</td><td>Succinonitrile σ* [unverified]; Nakaya diagram</td><td>Capillary length</td><td>Diffusion length, crystal size</td><td>Not fractal</td></tr>
+              <tr><td class="n">4</td><td>Cluster–cluster aggregation (DLCA / RLCA / ballistic)</td><td>1.8 / 2.1 / ~1.9 (3D)</td><td>N; universal across chemistries</td><td>Colloids, soot, aerogels, cosmic dust</td><td>Lin 1989 universality; kinetics discriminate</td><td>Monomer radius</td><td>Gelation ξ/a ≈ φ<sup>−1/(3−D)</sup>; sedimentation; time</td><td>≤ 2; aerogels to ~3</td></tr>
+              <tr><td class="n">5</td><td>Kinetic roughening (KPZ / EW)</td><td>1D: α = 1/2, β = 1/3; 2D: α ≈ 0.39</td><td>E (1D), N (2D)</td><td>Combustion fronts, colonies, thin films, cell monolayers</td><td>Takeuchi–Sano distribution-level pass; bacterial fronts, spin chain, 2D polaritons fail or disputed</td><td>Lattice, particle</td><td>ξ(t) ∝ t<sup>1/z</sup> up to system size</td><td>1–2</td></tr>
+              <tr><td class="n">6</td><td>Anomalous or quenched roughening</td><td>α<sub>loc</sub> ≠ α<sub>global</sub> (e.g. 0.5 vs 1.0)</td><td>Emp</td><td>Imbibition, fracture</td><td>Soriano et al. 2002</td><td>Disorder correlation length</td><td>Saturation length</td><td>~1–2</td></tr>
+              <tr><td class="n">7</td><td>Percolation (bulk, hull, accessible perimeter)</td><td>91/48, 7/4, 4/3 (2D); 2.523 (3D)</td><td>E / PE</td><td>Porous media, tumour vessels (invasion), 2D turbulence</td><td>Tumour two-exponent match; percolation experiments weak</td><td>Lattice or pore</td><td>ξ ∝ |δ|<sup>−ν</sup></td><td>ν·log₁₀(1/|δ|)</td></tr>
+              <tr><td class="n">8</td><td>Gradient percolation (Sapoval erosion)</td><td>4/3</td><td>Model-exact</td><td>Rocky coasts</td><td>GSHHS 1.2–1.35; world median ≈ 1.2</td><td>Lithology block size</td><td>Width of the gradient zone</td><td>~1–2</td></tr>
+              <tr><td class="n">9</td><td>Self-organised criticality</td><td>Manna τ ≈ 1.30; BTW ill-defined</td><td>N; tuning hidden in drive</td><td>Sandpiles, earthquakes, forests, brains</td><td>Rice piles yes, round grains no; forest-fire model not critical</td><td>Grain</td><td>Drive/dissipation ratio</td><td>~1–2</td></tr>
+              <tr><td class="n">10</td><td>Turbulent cascade</td><td>K41 −5/3; interface 7/3 (measured ≈ 2.36 †)</td><td>4/5 law E; 7/3 dimensional</td><td>Clouds, rain, plumes, jets, interstellar medium</td><td>Clouds 1.35 ± 0.05; interfaces ≈ 2.3–2.4 †; cascade models equifinal at low order</td><td>Kolmogorov scale η</td><td>Integral or planetary scale</td><td>Re<sup>3/4</sup>: 3 (lab) to ~6 (atmosphere)</td></tr>
+              <tr><td class="n">11</td><td>Branching and annihilating random walks (BARW)</td><td>No fixed D; projected 1.55 (zebrafish)</td><td>Model fit</td><td>Mammary gland, kidney, prostate, salivary gland, sensory arbors</td><td>Hannezo et al. 2017; Uçar et al. 2021; salivary needs an “inflationary” variant</td><td>Annihilation radius (45 µm in salivary gland)</td><td>Fat pad or organ</td><td>~1–2</td></tr>
+              <tr><td class="n">12</td><td>Genetic recursion / L-systems</td><td>Similarity dimension of a finite rule</td><td>Finite depth k</td><td>Romanesco, proximal lung, inflorescences</td><td>Azpeitia et al. 2021 genetics; cauliflower 1.88 over 1.2 decades</td><td>Meristem or terminal unit</td><td>End of the developmental program</td><td>(1/s)<sup>k</sup>: 1–2</td></tr>
+              <tr><td class="n">13</td><td>Optimisation (Murray, OCN, WBE)</td><td>Murray exponent 3; OCN τ ≈ 1.43, Hack ≈ 0.57</td><td>Exact given the functional</td><td>Vessels, airways, rivers</td><td>Murray holds in airways; Hack non-universal; Horton ratios random</td><td>Capillary or channel head</td><td>Body or basin</td><td>Airways ~1.5 measured (2.3–2.6 ideal); rivers 3–4</td></tr>
+              <tr><td class="n">14</td><td>Fragmentation cascade</td><td>D = ln(8f)/ln 2 †; comminution ≈ 2.58 †</td><td>Exact given f</td><td>Rock, ice, asteroids</td><td>Comminution 2.5–2.6; plastics 1.2; Villermaux 2025</td><td>Grain or process zone</td><td>Sample size, energy input</td><td>1–4</td></tr>
+              <tr><td class="n">15</td><td>Self-affine Gaussian processes (fBm / fGn)</td><td>Graph 2 − H; trail 1/H</td><td>E (model)</td><td>Topography, records, terrain generators</td><td>Topography ≈ Brown noise; 1D vs 2D D disagree</td><td>Sampling, smoothing</td><td>Record length, crossover</td><td>2–4 (data-limited)</td></tr>
+              <tr><td class="n">16</td><td>Lévy flights (truncated)</td><td>Trail D = min(α, d)</td><td>E (idealised process only)</td><td>Foraging, T-cell motility, Pollock's body motion (claimed)</td><td>Albatross claim overturned; T-cell Lévy walk did not survive data cleaning</td><td>Smallest step</td><td>Jump-length truncation; Gaussian convergence at long times</td><td>~1–2</td></tr>
+              <tr><td class="n">17</td><td>Superposed relaxations (1/f)</td><td>S ∝ 1/f over log₁₀(τ<sub>max</sub>/τ<sub>min</sub>)</td><td>Identity</td><td>Electronics, qubits, music, biology</td><td>Mechanisms testable only where parameters were swept</td><td>τ<sub>min</sub></td><td>τ<sub>max</sub></td><td>Can exceed 6</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="three" style="margin-top: var(--s-6)">
+          <div class="stack">
+            <h3>Snowflakes are the ordered twin of DLA</h3>
+            <p class="small">“The ratio of basal and prism growth rates must change by a factor of 1000 under different conditions”, and “the six arms of a single crystal all travel together” (Libbrecht 2008). Anisotropy and low noise turn the Laplacian instability into a deterministic dendrite with a selection constant and no D. Nature produces DLA statistics only when diffusion length far exceeds system size, anisotropy is weak and noise is strong, which is why DLA examples are laboratory-tuned.</p>
+          </div>
+          <div class="stack">
+            <h3>Natural criticality makes front fractals</h3>
+            <p class="small">Two decades of percolation need |p − p<sub>c</sub>| ≲ 0.03. Only invasion, a gradient or a feedback holds a random medium that close to threshold, and those mechanisms place the front at p<sub>c</sub> automatically. So critical fractals in nature are usually hulls, perimeters and invasion clusters. Cascade models are equifinal at low order, so a natural multifractal claim needs high-order moments or the generator itself.</p>
+          </div>
+          <div class="stack">
+            <h3>Biological branching stops by design</h3>
+            <p class="small">A meristem identity switch, a terminal-differentiation switch or a filled domain ends the program, so depth is a regulated phenotype. In branching-annihilating walks, tips “stochastically branch and randomly explore their environment but compete neutrally for space”, explaining mammary, kidney and prostate trees “without recourse to a rigid and deterministic sequence of genetically programmed events” (Hannezo et al. 2017).</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Why 2D image dimensions cluster at 1.2–1.8</h3>
+        <div class="callout open-q" style="max-width: none">
+          <p class="small ui" style="margin-bottom: var(--s-2)"><span class="chip chip--warn">Open research</span> &nbsp;Flagged in the notes as a candidate dissertation chapter. No paper was found that decomposes the clustering quantitatively.</p>
+          <p>Image-based D values in nature, tissue and art pile up between about 1.2 and 1.8. Five causes contribute, partly geometric and partly methodological.</p>
+        </div>
+        <ol class="prose" style="margin-top: var(--s-4)">
+          <li><strong>Hard bounds.</strong> A connected curve has D ≥ 1, and by Marstrand's projection theorem a projection onto an image plane has dimension min(D, 2) for almost every direction (theorem, proved). Values are confined to [1, 2] before any physics.</li>
+          <li><strong>Section and contour rules.</strong> Natural 3D rough surfaces typically have D ≈ 2.2–2.8, and their planar sections have D − 1 ≈ 1.2–1.8. Single contours of self-affine fields give (3 − H)/2 ≈ 1.1–1.5, and self-affine profiles with H ≈ 0.2–0.8 give 2 − H ≈ 1.2–1.8.</li>
+          <li><strong>Model values pile up in the band</strong>: 4/3 for the self-avoiding walk, Brownian frontier, accessible perimeter and turbulent contours; 1.5 for the KPZ profile; 1.71 for DLA; 7/4 for the percolation hull; near 1.8 for projected DLCA; 1.89 for the percolation cluster.</li>
+          <li><strong>Crossover artefacts for trees.</strong> A finite branching tree box-counted over about one decade between branch width, spacing and arbor size returns an intermediate slope, typically 1.4–1.7, whatever its growth rule.</li>
+          <li><strong>Estimator compression and noise.</strong> Short windows and sigmoidal box-count curves bias slopes toward the middle of [1, 2]. Poisson noise produces about 1.35 for low-D objects, random arrangements give 1–2 decades of apparent scaling, and the in-house thick circle spans 1.10–1.77.</li>
+        </ol>
+        <div class="prose" style="margin-top: var(--s-4)">
+          <p><strong>The clustering is therefore no evidence of a universal biological or natural D.</strong> The direct test has apparently never been run: generate 3D model fractals of known D, project and section them, box-count at matched resolution and occupancy, and compare the resulting histogram with the empirical one. Projection preserves D &lt; 2 only almost surely and only for ideal sets. Finite-width branches, overlap and occlusion bias projected D upward toward 2 for dense objects and leave sparse skeletons unchanged; RLCA aggregates (2.1) project to about 2 and lose their information; a 3D tree with D ≈ 1.4 should project to about 1.4, which makes 2D–3D agreement a useful internal check (in-house inference).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR FRACTAL BIOLOGY -->
+  <section class="wrap sec" id="fractal-biology" aria-labelledby="fb-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">For fractal biology</span><p class="note">Each item comes from the standard assembled above. Together they separate a descriptor from a tested fractal claim.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="fb-h">A defensible biological fractal claim reports twelve things</h2>
+          <p>The field's best-known measurements are reproducible descriptors, and that is a legitimate result. Fractal fluency, electrode design and biomarker work use D as a design, perceptual or clinical variable, and none of these uses requires biological D to be a universal exponent. Each requires only a reproducible, well-specified descriptor, which is consistent with an R grade and is a fair framing of the Taylor program. Taylor's own papers already use the right vocabulary: “limited-range fractals” over about one decade for CA1 and bipolar cells, a convention the Pollock reply defends and that describes physics practice accurately.</p>
+        </div>
+        <div class="table-wrap t-wide">
+          <table>
+            <thead><tr><th>Report</th><th>Why</th><th>Minimum acceptable form</th></tr></thead>
+            <tbody>
+              <tr><td>Dimension type and estimator, software version, grid offsets, box ratio, foreground convention</td><td>D values from different pipelines are not comparable (retinal control means span 1.40–1.81 across pipelines)</td><td>One “software line” in Methods</td></tr>
+              <tr><td>The scaling window in physical units and decades</td><td>The tier depends on it; most biological windows are 1–1.5 decades</td><td>“D<sub>B</sub> over 4–40 µm (1.0 decade)”</td></tr>
+              <tr><td>Local-slope curve, not only the fit</td><td>A thick circle gives R² &gt; 0.996 and D anywhere from 1.10 to 1.77</td><td>Plot of d log N / d log ε with the plateau marked</td></tr>
+              <tr><td>Objective, pre-registered window rule plus a fixed-window sensitivity check</td><td>Automated detectors “will deduce a linear region no matter what”</td><td>Deshmukh or Datseris rule, tolerance stated</td></tr>
+              <tr><td>Occupancy-matched random null and Euclidean control through the identical pipeline</td><td>Randomness gives 1–2 decades at any D; finite trees give 1.4–1.7 whatever their rule</td><td>Null D and plateau length reported beside the data</td></tr>
+              <tr><td>Mechanistic null for trees</td><td>The question is whether D ≈ 1.4 is special or what any optimal tree of matched density gives</td><td>Cuntz-style minimum-spanning-tree nulls matched on n, V, width and branching</td></tr>
+              <tr><td>Curvature or crossover model comparison</td><td>Tested biological claims (coronary, roots, canopies) tend to fail</td><td>ΔAIC of straight line against two-regime model</td></tr>
+              <tr><td>Benchmark of known D at the same resolution</td><td>Calibrates estimator bias (grid origin −9%, thickness +38%)</td><td>Recovery error on synthetic fractals</td></tr>
+              <tr><td>CI from replication across specimens</td><td>Regression SE is not an uncertainty on D</td><td>Bootstrap over cells or animals</td></tr>
+              <tr><td>3D versus projected D</td><td>Projection caps D at 2 and biases dense arbors upward</td><td>Both, with agreement as an internal check</td></tr>
+              <tr><td>For time series: signal class, H with estimator and band</td><td>D = 2 − H holds only for Gaussian self-affine models</td><td>H (madogram or DFA) with band; D only as conversion</td></tr>
+              <tr><td>A second observable or an intervention</td><td>What lifts physics fractals to rung B is kinetics, not range</td><td>Minimum-path dimension, lacunarity, growth law, or a manipulation that moves D</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub">Three practical upgrades</h3>
+        <div class="three">
+          <div class="card stack"><span class="eyebrow">1 · Show the curves</span><p class="small">Publish the local-slope curves and automated-window distributions for the 453 bipolar cells and the CA1 arbors, alongside occupancy-matched random and Euclidean controls. That turns “limited-range fractal” from a label into a tested claim.</p></div>
+          <div class="card stack"><span class="eyebrow">2 · Test against null trees</span><p class="small">Run the matched-density null-tree test proposed in the <i>Fractal neurons</i> report, to ask whether D ≈ 1.4 is special or what any optimal tree of matched density gives.</p></div>
+          <div class="card stack"><span class="eyebrow">3 · Decompose the 1.2–1.8 band</span><p class="small">Pursue the clustering decomposition in the <a href="#mechanisms">mechanisms section</a> as a chapter: project and section 3D fractals of known D and compare the histogram with published values.</p></div>
+        </div>
+        <div class="callout callout--stat" style="margin-top: var(--s-5)">
+          <p>A sentence of the form “D<sub>B</sub> = x [CI from n cells] over a local-slope plateau of y decades; a straight line is preferred over a crossover model by ΔAIC = z; matched controls give D = … with no plateau; the benchmark recovered D<sub>true</sub> ± e” would place a biological result above every entry in the current catalogue. The biological literature has not yet produced such a result, and the methods to do so now exist.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIDGE -->
+  <section class="wrap sec" id="bridge" aria-labelledby="br-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">The bridge</span><p class="note">The companion page grades results by proof status. This page grades them by evidence. Random fractals belong to both.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="br-h">Random fractals are exact in the limit and statistical in every sample</h2>
+        </div>
+        <div class="prose">
+          <p>Every dimension is a limit, so changing a set outside any finite range of scales cannot change its dimension, and <strong>no finite rendering, print, build or data set has a non-integer dimension</strong>. A k-th stage Koch curve has dimension exactly 1. Each iteration of an exact rule buys a fixed number of decades, 0.48 per Koch step, so three Koch iterations already match a typical physical fractal's 1.3 decades. A dimension estimated from data is a claim about a model extrapolated to δ → 0. The observable universe spans only about 10⁶² Planck lengths, so an infinite scaling range belongs to mathematics.</p>
+          <p>What separates the two pages is the rule. A mathematical fractal has a defined rule and limit; a statistical fractal has only statistical self-similarity over a finite range. Brownian motion, percolation, SLE, the continuum random tree and Mandelbrot cascades are the hinge: their dimensions hold almost surely at every scale, while every realisation stops at a lattice spacing below and a system size above. <strong>Their exact values (4/3, 7/4, 91/48, 1/H, min(α, d)) are the null hypotheses against which measured data are tested, never identities with the data.</strong></p>
+          <ul>
+            <li><strong>Coincident values cannot identify a class.</strong> 4/3 is at once the Brownian frontier, the percolation accessible perimeter, the SLE₆ boundary and the 2D self-avoiding walk, and it is close to measured cloud and coastline values.</li>
+            <li><strong>DLA inverts the split.</strong> It is defined exactly but known only statistically (Losev &amp; Smirnov 2025), so “D matches DLA” compares one estimate with another.</li>
+            <li><strong>Log-periodic corrections are a signature.</strong> Exact discrete scale invariance leaves them; statistical objects should wash them out. A natural structure showing them over several periods would point to a deterministic rule (a hypothesis in the <i>Mathematical fractals</i> report).</li>
+          </ul>
+          <p>Three rules carry across both pages: always report the decades, always name the dimension type and estimator, and treat an exact random-fractal value as a hypothesis to test.</p>
+        </div>
+        <a class="door door--math" href="fractals-mathematical.html">
+          <span class="eyebrow" style="color: var(--math)">Companion subpage · infinite scaling range</span>
+          <h3>Mathematical fractals</h3>
+          <p class="small muted">What a fractal dimension is, which values are proved, computed or open, and how random fractals such as SLE and percolation got their exact dimensions.</p>
+          <span class="go">Open mathematical fractals <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Fun facts</span><p class="note">Each fact carries its source and its status. A grade appears where the catalogue gives one.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Twenty-six things worth knowing about measured fractals</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts" data-filter-target="#fact-list" data-attr="kind">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="records" aria-pressed="false">Records</button>
+            <button type="button" data-value="method" aria-pressed="false">Method</button>
+            <button type="button" data-value="nature" aria-pressed="false">Nature</button>
+            <button type="button" data-value="human" aria-pressed="false">Human-made</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list"></div>
+        <noscript><p class="small muted">The fact cards are drawn by JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORRECTIONS -->
+  <section class="wrap sec" id="corrections" aria-labelledby="cor-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Corrections and conflicts</span><p class="note">Statuses are never upgraded. Where notes disagreed, the lower grade is shown.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="cor-h">Twenty-two earlier statements were corrected, and sixteen conflicts are resolved or flagged</h2></div>
+        <h3 style="margin-bottom: var(--s-3)">Corrections</h3>
+        <ol class="fixlist">
+          <li><span class="was">ISM spectrum “often quoted as spanning 10–12 decades of length”</span> <span class="arrow">→</span> 6.7 decades for the structure function; about 5 of wavenumber for the directly built spectrum; “10 or more” only for the spliced composite. It is a spectrum.</li>
+          <li><span class="was">Range “between 10⁶ cm and 10¹³ cm”</span> <span class="arrow">→</span> metres; a unit slip.</li>
+          <li><span class="was">“Lovejoy's clouds: six decades”</span> <span class="arrow">→</span> 3 decades of length, 6.1 of area; area bounds now confirmed; D = 1.35 ± 0.05 still rests on a secondary source.</li>
+          <li><span class="was">The interstellar medium as the largest-scale fractal</span> <span class="arrow">→</span> the galaxy distribution is larger by about 10⁷ and is a crossover.</li>
+          <li><span class="was">Headline “from ~1,000 km to ~70 au”</span> <span class="arrow">→</span> the abstract's lower bound is 2 × 10⁶ m, about 2,000 km.</li>
+          <li><span class="was">“Lung D ≈ 2.97 (3D)” and “≈ 1.57 (2D)”</span> <span class="arrow">→</span> no primary source; verified 3D skeleton values are 1.45–1.67.</li>
+          <li><span class="was">Airway tree “≈ 1.3 decades”</span> <span class="arrow">→</span> about 1.5 for the conducting tree, 1.65 in total; 1.3 fits generations 0–13 only.</li>
+          <li><span class="was">Protein-surface D ≈ 2.2 vs ≈ 2.4</span> <span class="arrow">→</span> unresolved, both [unverified]; presented as definition-dependent (2.0–2.6).</li>
+          <li><span class="was">“Husain et al. 2022” Australian coastline</span> <span class="arrow">→</span> Husain et al. 2021, <i>Sci. Rep.</i> 11:6304.</li>
+          <li><span class="was">River “sinuosity D ≈ 1.1–1.2”</span> <span class="arrow">→</span> Rigon's mainstream d<sub>l</sub> is 1.02–1.07; 1.1–1.2 is a divider D of single channels, a different measure.</li>
+          <li><span class="was">Pollock “D ≈ 1.12 in 1943”</span> <span class="arrow">→</span> “close to 1” in 1943; 1.10 for <i>Untitled</i> (1945).</li>
+          <li><span class="was">Cardiff and London D compared directly</span> <span class="arrow">→</span> Cardiff 1.23–1.29 is an edge divider D; London ≈ 1.72 † is a built-up mass dimension.</li>
+          <li><span class="was">Large solar granules “D ≈ 2.15”</span> <span class="arrow">→</span> the secondary source says “D ≈ 2”.</li>
+          <li><span class="was">“Median scaling range ≈ 1.3 decades”</span> <span class="arrow">→</span> “centered around 1.3”; no median or mean was published.</li>
+          <li><span class="was">“96 experimental papers”</span> <span class="arrow">→</span> 96 log–log plots from 86 papers, out of 165.</li>
+          <li><span class="was"><i>Science</i> 279:1611 as Mandelbrot's reply</span> <span class="arrow">→</span> 279:1611 is Tsonis plus an Avnir-group reply; the Mandelbrot and Pfeifer letters are 279:783 (unread).</li>
+          <li><span class="was">Fault roughness lower bound “50 mm”</span> <span class="arrow">→</span> 50 µm, as nine decades to 50 km requires.</li>
+          <li><span class="was">Spehar 2003 N “[unverified]”</span> <span class="arrow">→</span> 220 participants, per the group's 2011 review.</li>
+          <li><span class="was">Tumour-vessel values “[secondary]”</span> <span class="arrow">→</span> verified from the primary: D = 1.89 ± 0.04, d<sub>min</sub> 1.10 ± 0.04, window 3–100 px.</li>
+          <li><span class="was">Retinal-D meta-analysis “[title only]”</span> <span class="arrow">→</span> 14 studies, RR 1.14 (1.05–1.24) per unit for incidence.</li>
+          <li><span class="was">“Lovejoy 1982 D” open item</span> <span class="arrow">→</span> D = 1.35 ± 0.05 via Rees et al. 2024; replicated 1.36.</li>
+          <li><span class="was">Lee &amp; Lee's “10⁻¹⁸ to 10⁻⁶·⁵ m⁻¹” read as the scintillation range</span> <span class="arrow">→</span> about 11.5 decades including large-scale extensions.</li>
+        </ol>
+
+        <h3 style="margin: var(--s-6) 0 var(--s-3)">Conflicts between the research notes</h3>
+        <ol class="fixlist">
+          <li><span class="chip chip--stat">Resolved</span> Armstrong units: metres.</li>
+          <li><span class="chip chip--stat">Resolved</span> Lovejoy area bounds: confirmed from the abstract record.</li>
+          <li><span class="chip chip--warn">Unresolved</span> DLCA D: 1.75 (TEM) vs ≈ 1.86 (light scattering). Both kept, both at B.</li>
+          <li><span class="chip chip--warn">Unresolved</span> Lewis &amp; Rees protein D: 2.2 vs 2.4. Reported as a definition-dependent range.</li>
+          <li><span class="chip chip--warn">Unresolved</span> Fragment D values between two sources. Range 1.89–3.06 reported, grade E either way.</li>
+          <li><span class="chip">Lower grade shown</span> Katz–Thompson: E/C vs R contested, shown as E/R.</li>
+          <li><span class="chip chip--stat">Resolved</span> Comet 67P D: verified 1.7 ± 0.1 via Fulle &amp; Blum; grade R.</li>
+          <li><span class="chip">Combined</span> Galaxies: small-scale D ≈ 2 is D; the homogeneity crossover B (analogue); “fractal universe” X.</li>
+          <li><span class="chip">Both round alike</span> Galaxy light-year conversion with h = 0.674 or h ≈ 0.7: about 350 million light-years.</li>
+          <li><span class="chip chip--warn">Flagged</span> The turbulent-interface 7/3 derivation in the mechanism notes is internally inconsistent; the page keeps “7/3 vs 8/3” and marks the derivation [unverified].</li>
+          <li><span class="chip chip--stat">Resolved</span> Voss &amp; Clarke “≈ 3 decades”: verified at the Scholarpedia level.</li>
+          <li><span class="chip chip--stat">Resolved</span> Avnir follow-up letter: read as Tsonis plus the Avnir reply.</li>
+          <li><span class="chip">Kept, flagged</span> Mederacke 2026: exponent 0.98 ± 0.03 kept; cohort size [unverified] beyond the preprint.</li>
+          <li><span class="chip chip--warn">Flagged</span> Galaxy window ~1.6 decades vs “&lt;1.3”: the page uses the explicit arithmetic (1.6).</li>
+          <li><span class="chip">Not used</span> Colour label of the 1986 paint in the Matter works.</li>
+          <li><span class="chip">Not used</span> Tsonis data-length criterion, two transcriptions, both [unverified].</li>
+        </ol>
+
+        <details class="verify">
+          <summary>Items still to verify <span>· 61 entries carrying † or [unverified], plus the unrefereed preprints used</span></summary>
+          <div class="table-wrap t-mid" style="border-top: 0">
+            <table>
+              <thead><tr><th>Domain</th><th>Item</th><th>What to check</th></tr></thead>
+              <tbody>
+                <tr><td>Records</td><td>Armstrong et al. 1995</td><td>Fitted index ± σ; figure axis units; exact inequality symbols</td></tr>
+                <tr><td>Records</td><td>Lovejoy 1982</td><td>D in the equation image; radar and satellite specifics; number of areas; thresholds; fit method</td></tr>
+                <tr><td>Records</td><td>Lovejoy &amp; Schertzer 1991 multifractal datasets</td><td>Gap sizes; values</td></tr>
+                <tr><td>Records</td><td>Elmegreen &amp; Falgarone 1996</td><td>D ≈ 2.3 ± 0.3 and size range</td></tr>
+                <tr><td>Records</td><td>Nastrom &amp; Gage 1985</td><td>k<sup>−3</sup> and k<sup>−5/3</sup> ranges</td></tr>
+                <tr><td>Records</td><td>Ntelis et al. 2017</td><td>R<sub>H</sub> ≈ 60–65 h⁻¹ Mpc †</td></tr>
+                <tr><td>Records</td><td>Hatton et al. 2021</td><td>Published journal version (<i>Science Advances</i> †)</td></tr>
+                <tr><td>Records</td><td>Earthquake moment splices</td><td>Widest single-catalogue moment range</td></tr>
+                <tr><td>Standard</td><td>“Is Nature Fractal?” letters, <i>Science</i> 279:783</td><td>Full text before any characterisation</td></tr>
+                <tr><td>Standard</td><td>Malcai et al. 1997 MBE cost formula</td><td>t = (1/n)·10<sup>KΔ</sup>, K ≥ 4</td></tr>
+                <tr><td>Standard</td><td>Hamburger et al. 1996 Eq. 16</td><td>Reduction to Eq. 17</td></tr>
+                <tr><td>Standard</td><td>Mandelbrot 1985; Brown 1987</td><td>Self-affine dimension statements †</td></tr>
+                <tr><td>Standard</td><td>Cross 1994 soil-pore numbers; Smith, Lange &amp; Marks 1996; Kenkel &amp; Walker 1996; Losa</td><td>Range recommendations</td></tr>
+                <tr><td>Standard</td><td>Fischer et al. 2024 canopies</td><td>Scale range and test statistic</td></tr>
+                <tr><td>Standard</td><td>Turcotte 1997 spectral conversions</td><td>Formulas †</td></tr>
+                <tr><td>Phys-chem</td><td>Lin et al. 1989; Weitz &amp; Oliveria 1984; Schaefer et al. 1984</td><td>D digits, error bars, q ranges</td></tr>
+                <tr><td>Phys-chem</td><td>Soot k₀ 1.3–2.3; Pang et al. 2022 aged soot ~2.6</td><td>Values</td></tr>
+                <tr><td>Phys-chem</td><td>Vacher et al. 1988 PRB (D = 2.40 ± 0.03 neutral, ≈ 1.9 base)</td><td>Values; fracton dimension</td></tr>
+                <tr><td>Phys-chem</td><td>Pfeifer &amp; Avnir 1983; Avnir, Farin &amp; Pfeifer 1984</td><td>Adsorption D range</td></tr>
+                <tr><td>Phys-chem / Earth</td><td>Katz &amp; Thompson 1985</td><td>D 2.57–2.87; cutoffs ~10 Å to 10–100 µm; Comment content</td></tr>
+                <tr><td>Phys-chem</td><td>Mandelbrot, Passoja &amp; Paullay 1984</td><td>Slit-island D ≈ 1.26–1.28; surface D ≈ 2.28</td></tr>
+                <tr><td>Phys-chem</td><td>Måløy 1985; Nittmann 1985; Matsushita 1984; Brady &amp; Ball 1984; Niemeyer 1984; Praud &amp; Swinney 2005</td><td>Laplacian D values</td></tr>
+                <tr><td>Phys-chem</td><td>Voss, Laibowitz &amp; Allessandrini 1982</td><td>D ≈ 1.9, error bar, range</td></tr>
+                <tr><td>Phys-chem</td><td>Maier &amp; Rädler 1999</td><td>ν = 0.79 ± 0.04</td></tr>
+                <tr><td>Phys-chem</td><td>Sreenivasan &amp; Meneveau 1986; de Silva et al. 2013; Constantin, Procaccia &amp; Sreenivasan 1991</td><td>D ≈ 2.36 ± 0.05; ranges; 7/3 vs 8/3 derivation</td></tr>
+                <tr><td>Phys-chem</td><td>Yunker et al. 2013; Maunuksela 1997; Myllys 2001</td><td>Roughening exponents</td></tr>
+                <tr><td>Phys-chem</td><td>Non-interacting Anderson η ≈ 1.6–1.7; Faez et al. 2009</td><td>Values</td></tr>
+                <tr><td>Phys-chem</td><td>Blum &amp; Wurm: BCCA 1.9–2.0; 2D DLCA ≈ 1.45; Vold compactness</td><td>Values</td></tr>
+                <tr><td>Mechanisms</td><td>Voss 1984 finite-density crossover; Sapoval–Rosso–Gouyet front-width exponent 4/7</td><td>Formulas</td></tr>
+                <tr><td>Mechanisms</td><td>Turcotte D = ln(8f)/ln 2; Sammis et al. 1987 D ≈ 2.58; Turcotte Table 3.1</td><td>Formula and values</td></tr>
+                <tr><td>Mechanisms</td><td>Arenzon et al. 2007 τ = 187/91; p-model p ≈ 0.7; Kessler σ*; succinonitrile σ* ≈ 0.0195</td><td>Values</td></tr>
+                <tr><td>Mechanisms</td><td>Hannezo et al. 2017 rates and annihilation radius; second 2026 <i>Cell Systems</i> airway paper</td><td>Parameters; content</td></tr>
+                <tr><td>Biology</td><td>Weibel model diameters (18, 0.6, 0.4 mm); Weibel 1991 alveolar D ≈ 2.17</td><td>Values</td></tr>
+                <tr><td>Biology</td><td>Kitaoka et al. 1999 (nine rules, exponent ≈ 2.8, ~54,000 terminals)</td><td>Values</td></tr>
+                <tr><td>Biology</td><td><i>Open Biology</i> latex-cast D values; Boser et al. 2005 asthma D</td><td>Values</td></tr>
+                <tr><td>Biology</td><td>Liew et al. 2008 reliability and BP direction; Liew 2011 coronary U-shape</td><td>Values</td></tr>
+                <tr><td>Biology</td><td>Kassab 1993 (~11 Strahler orders); kidney ureteric generations</td><td>Values</td></tr>
+                <tr><td>Biology</td><td>Morse et al. 1985 (D 1.28–1.79; yardstick range)</td><td>Values</td></tr>
+                <tr><td>Biology</td><td>Torres-Pulliza et al. 2020 R–D–H identity and window</td><td>Values</td></tr>
+                <tr><td>Biology</td><td>Hausdorff 1995 gait α; Edwards 2007 albatross; Peng 1992 α ≈ 0.6</td><td>Values</td></tr>
+                <tr><td>Biology</td><td>Cross 1997; Losa reviews; Lennon 2015 content</td><td>Content</td></tr>
+                <tr><td>Earth</td><td>Richardson 1961 tables and ~10–1,000 km range; Feder 1988 Norway 1.52</td><td>Values</td></tr>
+                <tr><td>Earth</td><td>Huang &amp; Turcotte 1989; Perron 2008; Tarboton 1988 network dimensions</td><td>Values</td></tr>
+                <tr><td>Earth</td><td>Siebesma &amp; Jonker 2000 surface D ≈ 7/3</td><td>Value and window</td></tr>
+                <tr><td>Earth</td><td>Nittmann &amp; Stanley 1987 snow-crystal D ≈ 1.7</td><td>Value</td></tr>
+                <tr><td>Earth</td><td>Hohenegger 2012 and Ma et al. 2019 melt-pond numbers</td><td>Crossover area and D</td></tr>
+                <tr><td>Earth</td><td>Kagan &amp; Knopoff 1980 values</td><td>Values</td></tr>
+                <tr><td>Earth</td><td>Schaefer et al. 2021 lava re-examination</td><td>Findings</td></tr>
+                <tr><td>Sky</td><td>Falgarone, Phillips &amp; Walker 1991 D = 1.36 ± 0.02; Mannel et al. 2016</td><td>Values</td></tr>
+                <tr><td>Sky</td><td>McAteer et al. 2005 flare threshold D ≳ 1.2–1.25</td><td>Value</td></tr>
+                <tr><td>Sky</td><td>Sreenivasan iso-surface 2.36 as used in the spectrum-vs-fractal argument</td><td>Value</td></tr>
+                <tr><td>Cities</td><td><i>Fractal Cities</i> London ≈ 1.72, Cardiff ~1.6; Shen 2002 per-city extremes (Omaha ~1.28, New York ~1.70); Frankhauser European values</td><td>Values</td></tr>
+                <tr><td>Human-made</td><td>Phys.org claim that Taylor analysed 17 of 180+ drip paintings</td><td>Primary source</td></tr>
+                <tr><td>Human-made</td><td>Published Pollock authentication criteria and thresholds</td><td>Public availability</td></tr>
+                <tr><td>Human-made</td><td>Coddington et al. 2008; Irfan &amp; Stork 2009</td><td>Content</td></tr>
+                <tr><td>Human-made</td><td>Taylor 2006 <i>Leonardo</i> (n; source of “60%”)</td><td>Values</td></tr>
+                <tr><td>Human-made</td><td>Juliani et al. 2016 D values (about 1.1–1.3)</td><td>Values</td></tr>
+                <tr><td>Human-made</td><td>Voss &amp; Clarke 1978 listener result; Levitin 2012 counts (1,788 movements, 558 compositions, 40 composers) and CIs; Hsü &amp; Hsü D values</td><td>Values</td></tr>
+                <tr><td>Human-made</td><td>Ostwald &amp; Vaughan Wright vs Le Corbusier values</td><td>Values</td></tr>
+                <tr><td>Human-made</td><td>Irish Times <i>Finnegans Wake</i> indices (0.74; 0.08; 0.47)</td><td>Against the paper</td></tr>
+                <tr><td>Human-made</td><td>2024 <i>Bioengineering</i> electrode paper; 2024 “sight, sound, touch” chapter</td><td>Content</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted" style="margin: var(--s-4) 0; max-width: var(--measure)"><strong>Unrefereed preprints used on this page:</strong> DESI DR1 angular homogeneity (<a href="https://arxiv.org/html/2606.07854">arXiv:2606.07854</a>); Giant Ring (<a href="https://arxiv.org/html/2604.17534">arXiv:2604.17534</a>); 2D polariton KPZ Comment (<a href="https://arxiv.org/html/2607.24152">arXiv:2607.24152</a>); on-lattice DLA estimate (<a href="https://arxiv.org/pdf/2601.02417">arXiv:2601.02417</a>); percolation backbone value (<a href="https://arxiv.org/abs/2309.05050">Nolin et al.</a>); cohesin-depleted chromatin and loop density (Polovnikov 2023, 2026 bioRxiv); Pollock-style AI watermarking (<a href="https://arxiv.org/html/2410.20519v4">arXiv 2410.20519</a>); <i>Finnegans Wake</i> and <i>Hopscotch</i> punctuation preprints (<a href="https://arxiv.org/html/2501.12954">arXiv 2501.12954</a>; <a href="https://arxiv.org/html/2501.12955">arXiv 2501.12955</a>). The marine size-spectrum figures are from the bioRxiv version.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Full research report: <i>Statistical fractals in nature</i> (1 October 2026), with cross-references to <i>Mathematical fractals and their geometry</i> (30 September 2026). Sources marked † in the text were not re-opened.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998, <i>Science</i> survey of experimental scaling ranges</a></li>
+          <li><a href="https://qserver.usc.edu/wp-content/uploads/2014/03/Scaling.pdf">Malcai, Lidar, Biham &amp; Avnir 1997, survey of <i>Physical Review</i> papers, 1990–1996</a></li>
+          <li><a href="https://qserver.usc.edu/wp-content/uploads/2014/03/Fractality.pdf">Tsonis; Biham et al. 1998, “Fractality in Nature”, <i>Science</i> 279:1611</a></li>
+          <li><a href="https://arxiv.org/pdf/cond-mat/9604123">Hamburger, Biham &amp; Avnir 1996, apparent fractality of random structures</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004, apparent fractality and R² in ecology</a></li>
+          <li><a href="https://www.pure.ed.ac.uk/ws/files/11823160/Scaling.pdf">Bonnet et al. 2001, review of fracture-network scaling</a></li>
+          <li><a href="https://www.frontiersin.org/journals/physics/articles/10.3389/fphy.2025.1645620/full">Jelinek &amp; Ahammer 2025, <i>Frontiers in Physics</i></a></li>
+          <li><a href="https://www.nature.com/articles/s41598-020-73961-w">Marzi et al. 2020, fractalbrain toolkit</a></li>
+          <li><a href="https://arxiv.org/abs/2108.14000">Deshmukh, Bradley &amp; Meiss 2021, objective scaling regions</a></li>
+          <li><a href="https://pubs.aip.org/aip/cha/article/33/10/102101/2916352/Estimating-fractal-dimensions-A-comparative-review">Datseris et al. 2023, comparative review of fractal-dimension estimators</a></li>
+          <li><a href="https://arxiv.org/abs/physics/0109031">Gneiting &amp; Schlather, models that combine any fractal dimension and Hurst exponent</a></li>
+          <li><a href="https://ar5iv.labs.arxiv.org/html/1110.4041">Sylos Labini 2011, galaxy correlations</a></li>
+          <li><a href="https://arxiv.org/abs/astro-ph/0411197">Hogg et al. 2005, SDSS homogeneity</a></li>
+          <li><a href="https://arxiv.org/abs/1205.6812">Scrimgeour et al. 2012, WiggleZ homogeneity scale</a></li>
+          <li><a href="https://arxiv.org/pdf/1602.09010">Laurent et al. 2016, BOSS quasars</a></li>
+          <li><a href="https://arxiv.org/abs/astro-ph/9711206">Guzzo 1997, scale-free clustering that does not continue indefinitely</a></li>
+          <li><a href="https://api.openalex.org/works/doi:10.1086/175515">Armstrong et al. 1995 (abstract record via OpenAlex)</a></li>
+          <li><a href="https://www.nature.com/articles/s41550-018-0650-6">Lee &amp; Lee 2019, Voyager 1 density spectrum</a></li>
+          <li><a href="https://ar5iv.arxiv.org/html/0905.4413">Chepurnov &amp; Lazarian 2010, WHAM extension of the interstellar spectrum</a></li>
+          <li><a href="https://www.ipgp.fr/~klinger/web_Yann/papiers/candela_JGR12.pdf">Candela et al. 2012, <i>JGR</i>, fault roughness</a></li>
+          <li><a href="https://npg.copernicus.org/articles/13/541/2006/">Gagnon et al. 2006, Earth topography</a></li>
+          <li><a href="https://api.openalex.org/works/doi:10.1126/science.216.4542.185">Lovejoy 1982, <i>Science</i> 216:185 (abstract record)</a></li>
+          <li><a href="https://npg.copernicus.org/articles/31/497/2024/">Rees et al. 2024, cloud dimensions</a></li>
+          <li><a href="https://arxiv.org/abs/2108.08565">Christensen &amp; Driver 2021, cloud perimeters in storm-resolving models</a></li>
+          <li><a href="https://arxiv.org/html/2409.20315">Abril et al. 2024, coastline SLE test (arXiv version; published in <i>Physica A</i> 653:130066)</a></li>
+          <li><a href="https://www.phys.ksu.edu/personal/sor/publications/2001/light.pdf">Sorensen 2001, review of DLCA and RLCA aggregates</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7838955/">Woignier et al. 2021, aerogel fractal structure</a></li>
+          <li><a href="https://ar5iv.labs.arxiv.org/html/1001.5121">Takeuchi &amp; Sano 2010, KPZ interfaces in liquid crystals</a></li>
+          <li><a href="https://arxiv.org/abs/1002.0494">Clisby 2010, self-avoiding walk exponent</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/1999/zamir1999a.pdf">Zamir 1999, coronary tree “pseudo-fractal”</a></li>
+          <li><a href="https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.00149/full">Bouda et al. 2016, root systems</a></li>
+          <li><a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000, fractals and cancer</a></li>
+          <li><a href="https://link.springer.com/article/10.1186/s12886-025-04492-z">Zhang et al. 2025, retinal fractal dimension meta-analysis</a></li>
+          <li><a href="https://journals.asm.org/doi/full/10.1128/microbiolspec.funk-0033-2017">Fricker et al. 2017, fungal mycelia</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC515087/">Kohn et al. 2004, denatured proteins</a></li>
+          <li><a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2023.1072815/full">Rowland et al. 2023, neuron fractality</a></li>
+          <li><a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025, bipolar cells</a></li>
+          <li><a href="https://arxiv.org/html/0712.3076">Boffetta et al. 2008, global coastlines</a></li>
+          <li><a href="https://www.ias.ac.in/public/Volumes/jess/125/08/1615-1621.pdf">Ma, Liu &amp; Chen 2016, China's coastline</a></li>
+          <li><a href="https://hydrology.usu.edu/dtarb/96WR02397.pdf">Rigon et al. 1996, river basins</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/research/papers/others/1993/kirchner1993a.pdf">Kirchner 1993, Horton ratios in random networks</a></li>
+          <li><a href="https://escholarship.org/uc/item/9r74c08z">Kagan 2007, correlation dimension of shallow seismicity</a></li>
+          <li><a href="https://paul-longley.com/wp-content/uploads/2009/04/fracta-based-description-of-urban-form-1987.pdf">Batty &amp; Longley 1987, urban form</a></li>
+          <li><a href="https://www.nature.com/articles/20833">Taylor, Micolich &amp; Jonas 1999, <i>Nature</i> 399:422 †</a></li>
+          <li><a href="https://plus.maths.org/content/fractal-expressionism">Taylor, Micolich &amp; Jonas, “Fractal expressionism” (Plus reprint)</a></li>
+          <li><a href="https://www.nature.com/articles/nature05398">Jones-Smith &amp; Mathur 2006, <i>Nature</i></a></li>
+          <li><a href="https://www.nature.com/articles/nature05399">Taylor, Micolich &amp; Jonas 2006, reply, <i>Nature</i></a></li>
+          <li><a href="https://arxiv.org/pdf/0710.4917">Jones-Smith, Mathur &amp; Krauss, published as <i>PRE</i> 79:046111 (2009)</a></li>
+          <li><a href="https://arxiv.org/abs/0712.1652">Micolich et al. 2007, comment on the critique</a></li>
+          <li><a href="https://www.thecrimson.com/article/2007/2/22/potentially-pollock-more-than-10-years/">Harvard Crimson 2007, Matter paintings analysis</a></li>
+          <li><a href="https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2011.00060/full">Taylor et al. 2011, <i>Frontiers in Human Neuroscience</i></a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8416160/">Robles et al. 2021, fractal-based design</a></li>
+          <li><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0302962">Smith et al. 2024, <i>PLOS One</i>, Pollock classifier</a></li>
+          <li><a href="https://link.springer.com/chapter/10.1007/978-3-031-47606-8_43">Moslehi et al. 2024, fractal electrodes review chapter</a></li>
+          <li><a href="https://www.nature.com/articles/s41598-023-28444-z">Jermyn et al. 2023, 1/f in animal vocalisations</a></li>
+          <li><a href="https://link.springer.com/book/10.1007/978-3-319-32426-5">Ostwald &amp; Vaughan 2016, 625 drawings of 85 houses</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5849648/">Cutting et al. 2018, film shot lengths</a></li>
+          <li><a href="https://research-explorer.ista.ac.at/record/parent-system/pubrep/883">Hannezo et al. 2017, branching and annihilating random walks</a></li>
+          <li><a href="http://www.its.caltech.edu/~atomic/publist/PWJan08libbrecht-plus-cover.pdf">Libbrecht 2008, snowflake growth</a></li>
+          <li><a href="https://arxiv.org/abs/2307.14931">Losev &amp; Smirnov 2025, DLA</a></li>
+          <li><a href="https://arxiv.org/html/cond-mat/9504044">Hasmy &amp; Jullien, gelation model</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+  function sup(s) { return "<sup>" + s + "</sup>"; }
+  function trimNum(x, d) { return String(parseFloat(x.toFixed(d))); }
+  function p10(x) { return "10" + sup(trimNum(x, 2)); }
+  function plain(v) {
+    if (v >= 100) return Math.round(v).toLocaleString("en-US");
+    if (v >= 10) return trimNum(v, 1);
+    return trimNum(v, 2);
+  }
+  function mag(dec) {
+    var v = Math.pow(10, dec);
+    if (v < 1e6) { var p = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 1)); return "×" + (Math.round(v / p) * p).toLocaleString("en-US"); }
+    return "×10" + sup(dec.toFixed(1));
+  }
+
+  /* ---------------- Decades calculator (in-house arithmetic from the report's formulas) ---------------- */
+  var KT_LN10 = 8.617333e-5 * 300 * Math.LN10; // eV
+  var MECH = [
+    { id: "turb", name: "Turbulent cascade: L/η ≈ Re^(3/4)", label: "Reynolds number Re", min: 2, max: 9, step: 0.05, v: 6,
+      dec: function (x) { return 0.75 * x; },
+      show: function (x) { return "Re = " + p10(x); },
+      note: "Report examples: a lab jet (Re = 10⁴) gives 3.0 decades, a wind tunnel (10⁶) 4.5, the atmospheric boundary layer (10⁸–10⁹) 6–6.75." },
+    { id: "dla", name: "Mass fractal from N particles: 2D DLA, D = 1.71", label: "Number of particles N", min: 1, max: 7, step: 0.01, v: 5.13,
+      dec: function (x) { return x / 1.71; },
+      show: function (x) { return "N = " + p10(x) + (x <= 6.5 ? " (" + plain(Math.pow(10, x)) + ")" : ""); },
+      note: "Three decades of 2D DLA need about 135,000 particles. Each added decade costs a factor 10^D in particle number." },
+    { id: "gel", name: "Colloidal gel: ξ/a ≈ φ^(−1/(3−D)), D = 1.8", label: "Solids volume fraction φ", min: 1, max: 5, step: 0.05, v: 2,
+      dec: function (x) { return x / 1.2; },
+      show: function (x) { var pc = 100 * Math.pow(10, -x); return "φ = " + (pc >= 0.01 ? trimNum(pc, pc < 0.1 ? 3 : 2) + "%" : "10" + sup("−" + trimNum(x, 2))); },
+      note: "Clusters grow until they fill space. Each extra decade costs about 16× dilution." },
+    { id: "perc", name: "Distance to criticality: ξ/a ≈ |δ|^(−ν), 2D percolation ν = 4/3", label: "Distance from the threshold |δ|", min: 0.5, max: 4, step: 0.05, v: 1,
+      dec: function (x) { return 4 / 3 * x; },
+      show: function (x) { var v = Math.pow(10, -x); return "|δ| = " + (v >= 0.01 ? trimNum(v, 3) : "10" + sup("−" + trimNum(x, 2))); },
+      note: "Two decades need |p − p_c| ≲ 0.03. Only invasion, a gradient or a feedback holds a natural medium that close to threshold." },
+    { id: "kpz", name: "Kinetic roughening: ξ ∝ t^(1/z), KPZ z = 3/2", label: "Decades of growth time", min: 0.2, max: 6, step: 0.05, v: 4,
+      dec: function (x) { return x / 1.5; },
+      show: function (x) { return "t_max / t_min = " + p10(x); },
+      note: "Four decades of time buy 2.7 decades of lateral scaling. For Edwards–Wilkinson growth (z = 2) they buy 2." },
+    { id: "img", name: "Imaging: log₁₀(pixels) minus about 1 decade of end losses", label: "Image width in pixels", min: 2, max: 4.5, step: 0.01, v: 3,
+      dec: function (x) { return Math.max(0, x - 1); },
+      show: function (x) { return Math.round(Math.pow(10, x)).toLocaleString("en-US") + " px across, " + trimNum(x, 2) + " decades in total"; },
+      note: "A 1,000-px image spans 3.0 decades in total and about 2 usable; a 4,096-px image 3.6 and about 2.6." },
+    { id: "noise", name: "Superposed relaxations (1/f): ΔE / (kT ln 10) at 300 K", label: "Spread of activation energy ΔE (eV)", min: 0.05, max: 0.5, step: 0.01, v: 0.2, linear: true,
+      dec: function (x) { return x / KT_LN10; },
+      show: function (x) { return "ΔE = " + x.toFixed(2) + " eV"; },
+      note: "About 17 decades per eV of spread, which is why 1/f noise can span many decades." }
+  ];
+  var sel = $("calc-mech"), slider = $("calc-x");
+  MECH.forEach(function (m, i) { var o = document.createElement("option"); o.value = String(i); o.textContent = m.name; sel.appendChild(o); });
+
+  function rulerSVG(dec) {
+    var L = 22, R = 540, lo = 0, hi = 8;
+    function X(v) { return L + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (R - L); }
+    var s = '<title id="calc-svg-t">The delivered scaling range on a ruler of 0 to 8 decades, beside the band where most published windows fall</title>';
+    s += '<rect x="' + X(0.5) + '" y="30" width="' + (X(2) - X(0.5)) + '" height="44" rx="3" style="fill: color-mix(in srgb, var(--stat) 24%, transparent)"/>';
+    s += '<text x="' + X(0.5) + '" y="22" font-size="15" style="fill: var(--stat)">Most published: 0.5–2</text>';
+    s += '<rect x="' + X(6) + '" y="30" width="' + (X(7) - X(6)) + '" height="44" rx="3" style="fill: color-mix(in srgb, var(--warn) 24%, transparent)"/>';
+    s += '<text x="' + X(7) + '" y="22" font-size="15" text-anchor="end" style="fill: var(--warn)">Unspliced ceiling ≈ 6–7</text>';
+    s += '<line x1="' + X(1.3) + '" x2="' + X(1.3) + '" y1="28" y2="80" style="stroke: var(--stat)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<line x1="' + L + '" x2="' + R + '" y1="80" y2="80" style="stroke: var(--ink-3)" stroke-width="1"/>';
+    for (var t = 0; t <= 8; t++) {
+      s += '<line x1="' + X(t) + '" x2="' + X(t) + '" y1="80" y2="86" style="stroke: var(--ink-3)" stroke-width="1"/>';
+      s += '<text x="' + X(t) + '" y="102" font-size="15" text-anchor="middle" style="fill: var(--ink-2)">' + t + '</text>';
+    }
+    s += '<text x="' + X(1.3) + '" y="122" font-size="14" text-anchor="middle" style="fill: var(--stat)">1.3</text>';
+    s += '<text x="' + R + '" y="122" font-size="14" text-anchor="end" style="fill: var(--ink-2)">decades of scaling</text>';
+    var w = Math.max(2, X(dec) - X(0));
+    s += '<rect x="' + X(0) + '" y="45" width="' + w + '" height="14" rx="2" style="fill: var(--ink)"/>';
+    if (dec > hi) s += '<path d="M' + (R + 2) + ' 52 l-10 -9 v18 z" style="fill: var(--ink)"/>';
+    return s;
+  }
+
+  function calc() {
+    var m = MECH[parseInt(sel.value, 10) || 0], x = parseFloat(slider.value), d = m.dec(x);
+    $("calc-dec").textContent = d.toFixed(1);
+    var extra = m.id === "img" ? " usable" : "";
+    $("calc-read").innerHTML = "decades" + extra + " at " + m.show(x) + ", a magnification of " + mag(d) + ".<br>" + m.note;
+    $("calc-svg").innerHTML = rulerSVG(d);
+    slider.setAttribute("aria-valuetext", d.toFixed(1) + " decades");
+  }
+  function setMech() {
+    var m = MECH[parseInt(sel.value, 10) || 0];
+    slider.min = m.min; slider.max = m.max; slider.step = m.step; slider.value = m.v;
+    $("calc-xlabel").textContent = m.label + (m.linear ? "" : " (log scale)");
+    calc();
+  }
+  sel.addEventListener("change", setMech);
+  slider.addEventListener("input", calc);
+  setMech();
+
+  /* ---------------- Master catalogue ---------------- */
+  // [no, domainKey(s), domainLabel, object, D (type), window, method · sample, grade, note]
+  var CAT = [
+    [1, "phys", "Phys-chem", "Gold colloids, DLCA", "D<sub>f</sub> 1.75 (mass) † ±0.05", "~1–1.5", "TEM image · Au", "[B]", "Alt.: simulation; kinetics"],
+    [2, "phys", "Phys-chem", "Au, silica, polystyrene DLCA (Lin 1989)", "≈1.86 † (± n.r.)", "1–2 in q", "Static light scattering · 3 chemistries", "[B]", "Alt.: cross-chemistry; kinetics"],
+    [3, "phys", "Phys-chem", "Same, RLCA", "2.1–2.2, ±≤0.1", "1–2 in q", "SLS, SAXS · 3 chemistries", "[B]", "Alt.: kinetics (exponential growth)"],
+    [4, "phys", "Phys-chem", "Fresh flame soot", "1.75–1.8", "~0.5–1.7", "TEM + light scattering · many flames", "[B]", "Alt.: DLCA match"],
+    [5, "phys", "Phys-chem", "Aged atmospheric soot", "rises to ~2.6 †", "<1–1.5", "TEM", "[E]", "Alt.: none"],
+    [6, "phys", "Phys-chem", "Lab cosmic dust (Brownian / settling / random)", "1.4 / 1.7 / 1.9", "~1 in N", "Microgravity microscopy · one group", "[C]", "Alt.: mechanism varied"],
+    [7, "earth", "Sky", "IM Lup disk dust", "1.5 (model parameter)", "n/a", "Polarimetry + radiative transfer · 1 disk", "Below ladder", "Alt.: model fit only"],
+    [8, "earth", "Sky", "Comet 67P dust (MIDAS)", "1.7 (mass) ±0.1", "~1", "AFM monomer counting · few particles", "[R]", "Alt.: matches lab aggregation"],
+    [9, "phys", "Phys-chem", "Base-catalysed silica aerogel", "1.8 (mass) ±0.1", "~1 (a 15–20 Å, ξ 40–250 Å)", "SANS/SAXS · series", "[C]", "Alt.: DLCA consistent"],
+    [10, "phys", "Phys-chem", "Neutral/acid aerogels; sintered", "2.2–2.4; 2.3–2.7 ±0.1", "0.3–1.5", "SANS/SAXS/USAXS · series", "[E]", "Alt.: preparation varied"],
+    [11, "phys", "Phys-chem", "Adsorption surface D (gels, charcoals)", "D<sub>s</sub> 2–3 †", "≤1 (0.6 simulated)", "Molecular yardstick, FHH", "[E]; single-isotherm FHH [R]", "Alt.: models disagree"],
+    [12, "phys earth", "Phys-chem / Earth", "Sandstone pores (Katz–Thompson)", "D<sub>s</sub> 2.57–2.87 †", "claimed ~3–4 †", "SEM + optical · several sandstones", "[E]/[R] (contested)", "Alt.: percolation rejected via conductivity"],
+    [13, "phys", "Phys-chem", "Fracture below process zone", "ζ 0.75–0.8", "1.5–3", "AFM, profilometry · many materials", "[C]", "–"],
+    [14, "phys", "Phys-chem", "Fracture above process zone", "ζ ≈ 0.4", "1.5–3", "Profilometry · sintered beads", "[B]–[C]", "Alt.: LEFM line 0.385 †"],
+    [15, "phys", "Phys-chem", "Fractured steel, slit islands (1984)", "~1.28 †", "n.r.", "Slit island + spectrum", "Superseded ([D]/[R])", "–"],
+    [16, "phys", "Phys-chem", "Porous viscous fingering", "1.62 † ±0.04", "~1–1.5", "Image", "[C]", "Alt.: DLA 1.71"],
+    [17, "phys", "Phys-chem", "Zn electrodeposition", "1.66 † ±0.03", "~1–1.5", "Image", "[C]", "Alt.: DLA"],
+    [18, "phys", "Phys-chem", "3D Cu electrodeposit", "2.43 † ±0.03", "~1", "Weighing", "[C]", "Alt.: 3D DLA 2.50"],
+    [19, "phys", "Phys-chem", "Surface discharge", "≈1.7 †", "~1", "Image", "[C]−", "Alt.: DBM η = 1"],
+    [20, "phys", "Phys-chem", "Liquid-crystal KPZ fronts", "α 0.50(5), β 0.336(11); TW skewness, kurtosis", "~1.2 in time", "Interface imaging · 1 system, 2 geometries", "[B] (top)", "Alt.: exact distributions, parameter-free"],
+    [21, "phys", "Phys-chem", "Paper combustion fronts", "β 0.32 † ±0.04", "1–2", "Front imaging", "[C]", "Alt.: KPZ exponents"],
+    [22, "phys", "Phys-chem", "Coffee-ring deposition", "β 0.5 / 0.37 / 0.68 † ±0.04", "~1", "Imaging · 3 particle shapes", "[C]", "Alt.: class switches with shape"],
+    [23, "phys", "Phys-chem", "Gold films at percolation", "≈1.9 †", "~1–2", "TEM", "[C] ([B] if a 2nd exponent)", "Alt.: 91/48 = 1.896"],
+    [24, "phys", "Phys-chem", "Polymer coils, 3D", "ν 0.58–0.60", "~3 in M (~1.8 in R<sub>g</sub>)", "SANS, light · many", "[B]", "Alt.: 0.5876 theory"],
+    [25, "phys", "Phys-chem", "DNA on membranes, 2D", "ν 0.79 † ±0.04", "~1–1.5", "Fluorescence", "[B] (lower edge)", "Alt.: 3/4 exact"],
+    [26, "phys", "Phys-chem", "Turbulent/non-turbulent interface", "2.36 † (surface) ±0.05", "~1–1.5", "Box counting on laser sheets + 1 · several flows", "[C]", "Alt.: 7/3 vs 8/3"],
+    [27, "phys", "Phys-chem", "GaMnAs at metal–insulator transition", "η 1.2 ±0.3; f(α)", "≤1.4", "STM LDOS maps · 3 dopings", "[C]/[D]", "Alt.: non-interacting theory differs"],
+    [28, "bio", "Biology", "Human airway diameter law", "D³ ∝ tips<sup>0.98</sup> ±0.03", "~1.5", "CT, light-sheet · 42 controls + 796 COPD scans (preprint) [unverified]; 34 mouse lungs", "[C]", "Alt.: shear-stress mechanism"],
+    [29, "bio", "Biology", "Mouse airway skeleton", "1.54–1.67 (3D box), r² 0.994", "1.8", "Micro-CT · 4 strains", "[R]", "Alt.: no"],
+    [30, "bio", "Biology", "Human airway CT", "1.56 → 1.45 (3D box) ±0.07", "voxel to image", "MDCT · 8,135", "[R]", "Alt.: no"],
+    [31, "bio", "Biology", "“Lung D ≈ 1.57 / 2.97”", "–", "–", "–", "Unsourced; [X] if it means the skeleton", "No primary source located"],
+    [32, "bio", "Biology", "Retinal vessels", "≈1.40–1.50 modern; ≈1.7 classic (2D box); pipeline swap 0.04–0.07", "≤ ~1.8", "IRIS, SIVA, VAMPIRE · 14 studies; 3,143", "[R] (replicated association)", "Alt.: no"],
+    [33, "bio", "Biology", "Coronary tree, one human RCA", "No D; α, β, k vary with level", "2.6 (0.01–4 mm)", "Cast morphometry · 2,265 bifurcations", "[X] (strict); [R] (“pseudo-fractal”)", "Alt. tested: failed"],
+    [34, "bio", "Biology", "Tumour vessels (mouse)", "1.89; d<sub>min</sub> 1.10 ±0.04", "1.5 (3–100 px)", "2D box, intravital · n.r.", "[C]", "Alt.: DLA vs invasion percolation"],
+    [35, "bio", "Biology", "Oral epithelial interface", "1.07 → 1.41 ±0.05–0.09", "n.r.", "2D contour · n.r.", "[R]", "Alt.: no"],
+    [36, "bio", "Biology", "Chromatin texture (myeloma)", "2.08–2.18 (pseudo-3D)", "1.5 (1–30 px)", "Grey-level dilation · 67", "[R]", "Alt.: no; bootstrap only"],
+    [37, "bio", "Biology", "Cardiac trabeculation", "Box D", "~1", "UK Biobank CMR · 18,096 + 6,356", "[R]", "Alt.: genetic, MR"],
+    [38, "bio", "Biology", "Trabecular Bone Score", "Variogram slope", "Few pixels", "DXA · 17,809 in 14 cohorts", "[R] (routine clinical)", "–"],
+    [39, "bio", "Biology", "Cortical ribbon", "Box D; ICC 0.77–0.94", "1.2 (1–16 mm)", "T1 MRI · 427", "[R]", "Alt.: no"],
+    [40, "bio", "Biology", "Neurons, 3D (CA1; bipolar)", "1.41; 1.47 ±0.01", "~1", "Confocal, EM box counting · ~100; 453", "Below ladder / [R] (with constraint model)", "Alt.: ~1,600 distorted-neuron comparators"],
+    [41, "bio", "Biology", "<i>B. subtilis</i>, DLA regime", "1.73 ±0.02", "≤1.5", "2D image · n.r.", "[C]", "Alt.: control-parameter diagram"],
+    [42, "bio", "Biology", "Fungal mycelia", "D<sub>M</sub> ≈ 1 → ≈ 2 by species", "24 cm microcosm", "2D box · 6+ species", "[E]", "Alt.: no"],
+    [43, "bio", "Biology", "Shrub roots", "1.27; local slopes vary >25%", "“Too few scales”", "3D digitised · 36 plants", "[X]", "Alt. tested: failed"],
+    [44, "bio", "Biology", "Crop roots (classic)", "1.48–1.58", "1.9 (0.28–21 mm)", "2D box · 7 crops", "[R]", "Alt.: no"],
+    [45, "bio", "Biology", "Cauliflower / broccoli sections", "1.88 / 1.78 ±0.02", "1.2", "2D box · n.r.", "[R]; “2.8” is an extrapolation", "Alt.: no"],
+    [46, "bio", "Biology", "Tree crowns (TLS)", "1.52–1.66", "effective ~1.5–2", "3D point-cloud box · 76 trees", "[R]", "Alt.: no"],
+    [47, "bio", "Ecology", "Forest canopy surfaces", "–", "n.r.", "Airborne LiDAR vs fractal patterns · 9 sites", "[X] (as a fractal claim)", "Alt. tested: 0 of 9 fractal"],
+    [48, "bio", "Ecology", "Reef surfaces", "D within R–D–H, r² > 0.98", "n.r. †", "SfM photogrammetry · hundreds of patches", "[R]", "Alt.: geometric identity"],
+    [49, "bio", "Ecology", "Vegetation profiles (arthropod habitat)", "≈1.3–1.8 †", "~1–1.5 †", "Dividers · n.r. †", "[R] †", "Alt.: no"],
+    [50, "bio", "Ecology", "Animal Lévy foraging", "μ ≈ 2", "–", "Step-length fits · several taxa", "[X] (general claim)", "Alt. tested: failed"],
+    [51, "bio", "Molecular", "Protein surfaces", "2.0–2.6 by definition", "~1 (1.5–15 Å)", "Probe radius · 53 proteins", "[R]/[E]", "Alt.: no"],
+    [52, "bio", "Molecular", "Denatured proteins", "ν 0.598 ±0.028 (95% CI)", "1.8", "SAXS R<sub>g</sub> vs N · 28 proteins", "[B] (lower edge)", "Alt.: SAW theory"],
+    [53, "bio", "Molecular", "Folded proteins", "d<sub>f</sub> ≈ 2.5", "~1.5", "Structures · 200", "[D]", "Alt.: core–shell null"],
+    [54, "bio", "Molecular", "DNA walk correlations", "α ≈ 0.6 [unverified]", "multi-regime", "DFA, spectra · genomes", "[R]; “one scale-free process” [X]", "Alt. tested: patchiness"],
+    [55, "bio", "Molecular", "Chromatin, cohesin-depleted", "P(s) ∝ s<sup>−1</sup>", "2", "Hi-C", "[B]–[C]", "Alt.: polymer models"],
+    [56, "bio", "Molecular", "Chromatin, wild type", "P(s) ∝ s<sup>−1.08</sup>", "1.1", "Hi-C · 2 cell lines", "[D]", "Alt.: extrusion model"],
+    [57, "bio", "Physiology", "HRV DFA α1", "≈1 healthy", "<1 (4–16 beats)", "DFA · post-MI cohorts", "[R]", "Alt.: partly"],
+    [58, "bio", "Physiology", "HRV multifractality", "width 0.16 ± 0.04", "1.5", "WTMM, MFDFA · 18 vs 45", "[E]", "Alt.: phase randomisation only"],
+    [59, "bio", "Physiology", "Gait stride intervals", "α ≈ 0.8–1 †", "~1.5–2 †", "DFA · tens", "[E]", "Alt.: partly"],
+    [60, "bio", "Physiology", "Motor activity", "α1 0.92", "1.9", "DFA · single lab", "[C]", "Alt.: SCN-lesion intervention"],
+    [61, "earth", "Earth", "Coastlines, world median", "≈1.2 (D₂); W. Scotland ±0.04", "~1.8", "Correlation dimension · 11,503 segments", "[R]", "Methods differ by ±0.1"],
+    [62, "earth", "Earth", "Coasts as SLE curves", "κ = 8/3 (D = 4/3); Norway estimators 2.8–7.9", "–", "4 κ estimators · GEBCO", "[X]", "Alt. tested: failed"],
+    [63, "earth", "Earth", "Mainstream sinuosity d<sub>l</sub>", "1.02–1.07 (basin spread)", "~2", "DEM scaling · 21 US basins", "[C] (tied set)", "Relation h = d<sub>l</sub>/(1 + H) verified"],
+    [64, "earth", "Earth", "Horton network dimension", "≈1.8", "–", "ln R<sub>B</sub> / ln R<sub>L</sub>", "[R] (uninformative)", "Equals random null"],
+    [65, "earth", "Earth", "Topography as a single fractal", "2.09 (2D) vs 1.52 (profile)", "band-limited", "Spectra · Arizona; 17 samples", "[X]; per band [R]", "Alt. tested: breaks in 15 of 17"],
+    [66, "earth", "Earth", "Topography, universal multifractal", "α 1.79, C₁ 0.12, H 0.46–0.77; ±45% isotropy", "5.7–7.6 spliced", "4 DEMs · >200 Mpixels", "[C]/[R]", "Monofractal rejected"],
+    [67, "earth", "Earth", "Fault roughness", "H 0.58 / 0.81 ±0.07 / ±0.04", "~9 spliced", "LiDAR, profilometer, maps · 41 patches + 13 traces", "[C] (spliced)", "–"],
+    [68, "earth", "Earth", "Cloud perimeters (individual)", "1.33–1.37 (perimeter–area) ±0.05", "~3", "P–A regression · radar, Landsat, Himawari, GSRMs, LES", "[C]", "Replicated across sensors"],
+    [69, "earth", "Earth", "Cloud field ensemble D<sub>e</sub>", "≈5/3 (satellites 1.78 ±0.09; SAM simulation 1.67 ±0.08)", "~1.3 per curve", "Pixel-size scaling · satellites + models", "[R]", "One group"],
+    [70, "earth", "Earth", "Lightning leaders", "1.08–1.38; estimator spread ~0.2", "single images", "Box, sandbox, correlation · high-speed video", "[E]", "Inconsistent"],
+    [71, "earth", "Earth", "Snowflake aggregates", "d<sub>f</sub> 2.05 (mass) ±0.1", "~1–1.5", "Simulation + aircraft · one group", "[B] (provisional)", "–"],
+    [72, "earth", "Earth", "Single snow crystals", "≈1.7 †", "<1.5", "Box/mass · photographs", "Below ladder †", "–"],
+    [73, "earth", "Earth", "Arctic melt ponds", "1 → 2 crossover near 100 m² †", "~3 in area †", "P–A · aerial photos", "[C] (provisional) †", "Alt.: Ising model"],
+    [74, "earth", "Near space", "Auroral contours", "1.25–1.88 (box), form-dependent", "~2.1", "Box on isolines · TV, Loparskaya", "[E]", "–"],
+    [75, "earth", "Earth", "2D fault networks", "~1.7 (box); D₂ 1.75–1.76 (SAF)", "typically 1", "Box, D₂ · maps", "[R]/[E]", "Box ≈ random synthetic"],
+    [76, "earth", "Earth", "Shallow hypocentres", "D₂ 2.20 ±0.05", "catalogue-limited", "Correlation integral · global catalogues", "[C]; across depth [E]", "Bias analysis"],
+    [77, "earth", "Earth", "Fragments", "D<sub>frag</sub> 1.89–3.06 (number–size), by material", "1–3", "Sieving, counts · many", "[E] (not a set D)", "Some log-normal"],
+    [78, "earth", "Earth", "Slovenian cave lengths", "1.07–1.08 (size exponent); 0.60–1.10 by unit", "~4.3", "Number–length · 7,552 caves", "[E] (not a set D)", "–"],
+    [79, "earth", "Earth", "Lava-flow margins", "ʻaʻā 1.05–1.09; pāhoehoe 1.13–1.23 (divider)", "pooled ~5.1; per flow 1.5–3.7", "Structured walk · 28 Earth + 6 planetary", "[R]/[E]", "Re-examined 2021 [unverified]"],
+    [80, "earth", "Sky", "Galaxy distribution, small scales", "D = 2.1 (conditional density) ±0.05", "1.6", "Counts in spheres · surveys", "[D] (effective local slope)", "Crossover measured"],
+    [81, "earth", "Sky", "Galaxy distribution, homogeneity", "D₂ → 3 above 70–80 h⁻¹ Mpc; <1.7 × 10⁻³", "–", "Counts in spheres · WiggleZ, BOSS", "[B] (analogue); “fractal universe” [X]", "Fractal mocks excluded"],
+    [82, "earth", "Sky", "ISM cloud boundaries", "1.3–1.36 (P–A)", "~1–2 (inferred)", "P–A · HI, CO, dust", "[C]", "Tracer-independent"],
+    [83, "earth", "Sky", "ISM electron-density spectrum", "3D index ≈ 3.7 (Kolmogorov 11/3); ± [unverified]", "6.7; 11 spliced", "Radio propagation · 5 probes", "[C] (segment); [D] (composite)", "–"],
+    [84, "earth", "Sky", "Solar granules, supergranules", "1.0–2 (P–A), cycle- and size-dependent", "–", "P–A · SOHO, Ca II K", "[E]", "Inconsistent"],
+    [85, "earth", "Cities", "Urban boundary (Cardiff 1949)", "1.23–1.29 (divider); method spread 0.18", "≤2.4", "Walk, equipaced polygon · 1 map", "[R]", "–"],
+    [86, "earth", "Cities", "Urban built-up form", "1.4–1.9 (box or mass), rises with infill", "1–1.5", "Box, radial · many cities", "Below ladder / [R]", "No occupancy null; DLA profile falsified"],
+    ["H1", "human", "Human-made", "Pollock poured paintings, distinctive multiscale statistics", "D<sub>D</sub> ≈ 1.0 (1943) to 1.72 (1952); Lévy regime ~2 decades", "Drip 1.1–1.3; Lévy ~2; 3.4 total", "14 vs 51; 189 vs 399 (ML)", "Off-ladder descriptor", "Evidence: strong (descriptive)"],
+    ["H2", "human", "Human-made", "Pollock career rise in D", "as above", "–", "One independent multifractal study", "[R] (trend)", "Evidence: mixed"],
+    ["H3", "human", "Human-made", "Two-regime Lévy mechanism", "–", "–", "–", "Below ladder", "Evidence: weak to mixed"],
+    ["H4", "human", "Human-made", "Fractal criteria alone authenticate", "–", "–", "Adversarial passes and fails", "–", "Evidence: weak (disclaimed by the group)"],
+    ["H5", "human", "Human-made", "Fractal fluency: mid-D preference for statistical fractals", "Peak D ≈ 1.2–1.5", "–", "N 42–443 per study", "Off-ladder", "Evidence: strong as a population trend; weak as universal"],
+    ["H6", "human", "Human-made", "Fractal fluency: physiology (EEG, skin conductance)", "Peak near 1.3–1.4", "–", "n = 24–35", "Off-ladder", "Evidence: weak to mixed"],
+    ["H7", "human", "Human-made", "Gaze trajectories", "D ≈ 1.4–1.5", "Not reported", "n = 6", "Off-ladder", "Evidence: weak"],
+    ["H8", "human", "Human-made", "Fractal electrodes", "Designed H-trees, 4–6 levels", "~1–1.5", "In vitro", "Off-ladder (engineering)", "Evidence: mixed (electrical); untested clinically"],
+    ["H9", "human", "Human-made", "Music, 1/f loudness, pitch, rhythm", "β ≈ 0.4–1.1", "~2–3", "~2,000 pieces; 17 species", "[E]", "Evidence: strong descriptive"],
+    ["H10", "human", "Human-made", "Melodic-interval “fractal geometry”", "–", "–", "Bach, Mozart", "–", "Evidence: weak (reanalysis disputes)"],
+    ["H11", "human", "Human-made", "Film shot lengths", "α = 0.55 (SD 0.25)", "–", "295 films", "[E]/[R]", "Evidence: mixed; weak trend"],
+    ["H12", "human", "Human-made", "Novels, sentence lengths", "β ≈ 0.5", "–", ">100 works", "[E]", "Evidence: mixed"],
+    ["H13", "human", "Human-made", "Painters' brushstroke D with neurodegeneration", "–", "–", "2,092 paintings, 7 artists", "[R]", "Evidence: weak (diagnosis); mixed"],
+    ["H14", "human", "Human-made", "Architecture, façade and plan D", "1.441–1.645 (Robie House, varying with section and grid)", "1–1.5", "625 drawings of 85 houses", "Below ladder", "Evidence: mixed index; weak classifier"],
+    ["H15", "human", "Human-made", "Fractal fluid distributors", "Designed, 3–6 levels", "~1–2", "Industrial", "Off-ladder", "Evidence: strong (works); weak to mixed (self-similarity as cause)"]
+  ];
+
+  function gfmt(s) {
+    var h = s.replace(/\[([A-ERX])\]/g, '<span class="grade" data-g="$1">$1</span>');
+    h = h.replace(/^Off-ladder/, '<span class="offl">Off-ladder</span>').replace(/Below ladder/g, '<span class="offl">Below ladder</span>');
+    return '<span class="gtxt">' + h + "</span>";
+  }
+  function esc(s) { return String(s).replace(/</g, "&lt;").replace(/&lt;(\/?(sub|sup|i))>/g, "<$1>"); }
+
+  var body = $("cat-body");
+  if (body) {
+    body.innerHTML = CAT.map(function (r) {
+      return '<tr data-dom="' + r[1] + '"><td>' + r[0] + '</td><td class="obj">' + esc(r[3]) + '</td><td class="dom">' + r[2] + '</td><td>' + esc(r[4]) + '</td><td class="n">' + esc(r[5]) + '</td><td>' + esc(r[6]) + '</td><td class="gr">' + gfmt(r[7]) + '</td><td>' + esc(r[8]) + '</td></tr>';
+    }).join("");
+  }
+
+  var catSeg = $("cat-seg"), catSearch = $("cat-search"), catCount = $("cat-count");
+  function applyCat() {
+    if (!body) return;
+    var on = catSeg ? catSeg.querySelector('button[aria-pressed="true"]') : null;
+    var v = on ? on.getAttribute("data-value") : "all";
+    var q = catSearch ? catSearch.value.trim().toLowerCase() : "";
+    var shown = 0, rows = body.querySelectorAll("tr");
+    Array.prototype.forEach.call(rows, function (r) {
+      var doms = (r.getAttribute("data-dom") || "").split(" ");
+      var ok = (v === "all" || doms.indexOf(v) !== -1) && (!q || r.textContent.toLowerCase().indexOf(q) !== -1);
+      r.hidden = !ok; if (ok) shown++;
+    });
+    if (catCount) catCount.textContent = "Showing " + shown + " of " + rows.length + " rows";
+  }
+  // Document-level listeners run after site.js's element-level ones, so the domain filter and search combine.
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#cat-seg button")) applyCat(); });
+  document.addEventListener("input", function (e) { if (e.target === catSearch) applyCat(); });
+  applyCat();
+
+  /* ---------------- Facts ---------------- */
+  // [kind, text (first sentence bold), sources [[label, url]], status, grade]
+  var FACTS = [
+    ["records", "The cosmic web is fractal-like, then stops.| Galaxy clustering has a local dimension near 2 (2.1 ± 0.05 on 0.5–20 h⁻¹ Mpc) and becomes uniform, within 1% of 3, by about 350 million light-years.", [["Sylos Labini 2011", "https://ar5iv.labs.arxiv.org/html/1110.4041"], ["Scrimgeour et al. 2012", "https://arxiv.org/abs/1205.6812"]], "Established; light-year conversion in-house", null],
+    ["records", "“The universe is a fractal” failed its test.| WiggleZ excluded any fractal with D₂ < 2.97 above about 80 h⁻¹ Mpc at 99.99% confidence, and BOSS quasars put 3 − D₂ < 0.0017 out to 1,200 h⁻¹ Mpc.", [["Scrimgeour et al. 2012", "https://arxiv.org/abs/1205.6812"], ["Laurent et al. 2016", "https://arxiv.org/pdf/1602.09010"]], "Established", "[B] (analogue)"],
+    ["records", "The big power law in the sky.| Interstellar electron-density fluctuations follow one power law from about 2,000 km to about 70 au (2 × 10⁶–10¹³ m), about 7 decades.", [["Armstrong et al. 1995 abstract", "https://api.openalex.org/works/doi:10.1086/175515"]], "Supported; composite of five radio probes", null],
+    ["records", "Voyager 1 checked it in person.| Outside the heliosphere it measured a Kolmogorov-like density spectrum over about 6.4 decades with one instrument, then a “bulge” near kinetic scales.", [["Lee & Lee 2019", "https://www.nature.com/articles/s41550-018-0650-6"]], "Established (single instrument)", null],
+    ["records", "But “10 or more decades” is a splice.| Armstrong's own abstract reaches it only by adding Faraday-rotation and density-gradient data, and an 11-decade extension matched amplitudes “assuming that the spectrum is Kolmogorov”.", [["OpenAlex", "https://api.openalex.org/works/doi:10.1086/175515"], ["Chepurnov & Lazarian 2010", "https://ar5iv.arxiv.org/html/0905.4413"]], "Spliced composite", "[D] (composite)"],
+    ["records", "Cloud edges have the same wiggliness (D ≈ 1.35) from 1 km to 1,000 km:| three decades of length, six of area. Global weather models reproduce it to within 10%.", [["Lovejoy 1982 abstract", "https://api.openalex.org/works/doi:10.1126/science.216.4542.185"], ["Rees et al. 2024", "https://npg.copernicus.org/articles/31/497/2024/"], ["Christensen & Driver 2021", "https://arxiv.org/abs/2108.08565"]], "Established; D itself via secondary source", "[C]"],
+    ["records", "Faults are rough over nine powers of ten,| from about 50 µm to 50 km. That is the widest geometric scaling range found, joined from lab scans and rupture maps with a gap.", [["Candela et al. 2012", "https://www.ipgp.fr/~klinger/web_Yann/papiers/candela_JGR12.pdf"]], "Supported; spliced", "[C] (spliced)"],
+    ["records", "Earth's topography scales from half a metre to the whole planet| (about 7.6 decades) across more than 200 million elevation pixels, with rougher continents than ocean floor.", [["Gagnon et al. 2006", "https://npg.copernicus.org/articles/13/541/2006/"]], "Supported; single study, 4 DEMs", null],
+    ["method", "A typical “natural fractal” spans only about 1.3 decades,| a magnification of about 20×.", [["Avnir et al. 1998", "https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf"]], "Established (survey; “centred around”, not a published median)", null],
+    ["method", "Almost half the papers never showed the plot.| Of 165 experimental Physical Review fractal papers, only 86 included a log–log plot from which a range could be read.", [["Malcai et al. 1997", "https://qserver.usc.edu/wp-content/uploads/2014/03/Scaling.pdf"]], "Verified; 79 of 165 in-house", null],
+    ["method", "Randomness alone fakes fractals.| Rods scattered at random show a decade of apparent fractal scaling whenever they cover less than 1/11 of a line.", [["Hamburger et al. 1996", "https://arxiv.org/pdf/cond-mat/9604123"]], "Verified", null],
+    ["method", "A smooth ring can “have” any dimension from 1.1 to 1.8.| Box-counting a 16-pixel-wide circle over different one-decade windows gave D = 1.10–1.77, every fit with R² ≥ 0.996.", [["This project's simulation", null]], "In-house simulation", null],
+    ["method", "Algorithms will always find a straight line.| The authors of a leading dimension library warn that their automatic scaling-region finder “will deduce a linear region no matter what”.", [["Datseris et al. 2023", "https://pubs.aip.org/aip/cha/article/33/10/102101/2916352/Estimating-fractal-dimensions-A-comparative-review"]], "Verified", null],
+    ["nature", "Forests are not fractal, and they all fail the same way.| Laser scans of nine Australian forests found no fractal scaling, but very similar deviations from it.", [["Bristol 2024", "https://www.bristol.ac.uk/cabot/news/2024/complexity-trees.html"]], "Press level", "[X] (as a fractal claim)"],
+    ["nature", "Chemistry doesn't matter, speed does.| Gold, silica and plastic colloids form the same two cluster shapes (D ≈ 1.8 if every collision sticks, ≈ 2.1 if sticking is rare).", [["Lin et al. 1989", "https://doi.org/10.1038/339360a0"], ["Sorensen 2001", "https://www.phys.ksu.edu/personal/sor/publications/2001/light.pdf"]], "Verified qualitatively; Lin's digits †", "[B]"],
+    ["nature", "Random matrices in a liquid crystal.| A growing turbulent patch has edge fluctuations whose skewness (0.2241) and kurtosis (0.09345) equal the Tracy–Widom values of random-matrix theory.", [["Takeuchi & Sano 2010", "https://ar5iv.labs.arxiv.org/html/1001.5121"]], "Verified", "[B] (top)"],
+    ["nature", "Gels are fractal only up to where they fill space:| about 1.7 decades at 1% solids, 3.3 decades at 0.01%.", [["Formula after Hasmy & Jullien", "https://arxiv.org/html/cond-mat/9504044"]], "In-house derived", null],
+    ["nature", "Snowflakes are not random fractals.| Their six arms grow in synchrony, and the ratio of growth rates on different crystal faces changes by about a factor of 1,000 with conditions.", [["Libbrecht 2008", "http://www.its.caltech.edu/~atomic/publist/PWJan08libbrecht-plus-cover.pdf"]], "Verified", null],
+    ["nature", "Your coronary artery is “pseudo-fractal”.| One right coronary artery, measured at 2,265 branch points from 4 mm down to 10 µm, repeats its branching pattern but not its proportions.", [["Zamir 1999", "https://pdodds.w3.uvm.edu/files/papers/others/1999/zamir1999a.pdf"]], "Verified", null],
+    ["nature", "Tumour vessels branch like percolation, not like normal vessels:| D ≈ 1.89 (invasion percolation 1.89) against ≈ 1.70 for normal vessels.", [["Baish & Jain 2000", "https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1"]], "Verified; mouse models", "[C]"],
+    ["nature", "Fungi choose their fractal dimension.| Cord-forming honey fungus grows nearly line-like networks (D ≈ 1), Hypholoma fills space (D ≈ 2), and both shift with food supply.", [["Fricker et al. 2017", "https://journals.asm.org/doi/full/10.1128/microbiolspec.funk-0033-2017"]], "Verified", "[E]"],
+    ["human", "Pollock's drip dimension rose from close to 1 (1943) to 1.72 (Blue Poles, 1952),| measured with boxes from 2.08 m down to 0.8 mm.", [["Taylor et al., Plus reprint", "https://plus.maths.org/content/fractal-expressionism"]], "Verified as the group's measurement; one independent confirmation of the trend", null],
+    ["human", "Of 32 “new Pollocks” found in 2003, Taylor's fractal analysis rejected all six he tested,| and Harvard later found in three of the works a paint first marketed in 1986, three decades after Pollock's death.", [["NPR", "https://www.npr.org/transcripts/5230547"], ["Harvard Crimson", "https://www.thecrimson.com/article/2007/2/22/potentially-pollock-more-than-10-years/"]], "Verified", null],
+    ["human", "For designed patterns, two-thirds of people preferred the more complex fractals| and one-third the simpler ones, so there is no single “best” dimension.", [["Robles et al. 2021", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8416160/"]], "Verified; one study", null],
+    ["nature", "Whales, wolves, frogs, crickets and songbirds also produce 1/f patterns:| 17 species, more than 1,000 recordings.", [["Jermyn et al. 2023", "https://www.nature.com/articles/s41598-023-28444-z"]], "Verified", null],
+    ["nature", "China's coastline grows from about 13,800 km to about 21,900 km| when the ruler shrinks from 1 km to 100 m.", [["Ma, Liu & Chen 2016", "https://www.ias.ac.in/public/Volumes/jess/125/08/1615-1621.pdf"]], "Verified", null]
+  ];
+  var KIND = { records: "Records", method: "Method", nature: "Nature", human: "Human-made" };
+  function amp(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var fl = $("fact-list");
+  if (fl) {
+    fl.innerHTML = FACTS.map(function (f, i) {
+      var parts = f[1].split("|"), text = "<strong>" + amp(parts[0]) + "</strong>" + amp(parts.slice(1).join(""));
+      var src = f[2].map(function (s) { return s[1] ? '<a href="' + s[1] + '">' + amp(s[0]) + "</a>" : amp(s[0]); }).join("; ");
+      var st = f[3], cls = /^In-house/.test(st) ? "chip chip--stat" : /^(Press|Spliced)/.test(st) ? "chip chip--warn" : "chip";
+      var g = f[4] ? gfmt(f[4]) : "";
+      return '<article class="fact" data-kind="' + f[0] + '"><p><span class="num muted">' + (i + 1) + '.</span> ' + text + '</p><div class="meta">' + g + '<span class="' + cls + '" style="white-space: normal">' + amp(st) + '</span><span>' + KIND[f[0]] + ' · ' + src + "</span></div></article>";
+    }).join("");
+  }
+
+  /* ---------------- Status markers: wrap †, [unverified], [unrefereed] and (in-house) in compact tags ---------------- */
+  var MK = /†|\[unverified\]|\[unrefereed(?: test)?\]|\(in-house\)/g;
+  function tag(m) {
+    var s = document.createElement("span");
+    if (m === "†") { s.className = "mk mk--dag"; s.title = "Cited from memory; verify before citing"; s.textContent = "†"; }
+    else if (m.indexOf("unverified") !== -1) { s.className = "mk mk--unv"; s.title = "No opened source confirmed this number"; s.textContent = "unverified"; }
+    else if (m.indexOf("unrefereed") !== -1) { s.className = "mk mk--pre"; s.title = "Preprint, not yet peer reviewed"; s.textContent = m.indexOf("test") !== -1 ? "unrefereed test" : "unrefereed"; }
+    else { s.className = "mk mk--ih"; s.title = "Arithmetic or simulation by the project's researchers"; s.textContent = "in-house"; }
+    return s;
+  }
+  (function markers() {
+    var root = document.getElementById("main"); if (!root || !document.createTreeWalker) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || p.closest("script, style, svg, select, option, .mk, title")) return NodeFilter.FILTER_REJECT;
+        MK.lastIndex = 0;
+        return MK.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var t = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      MK.lastIndex = 0;
+      while ((m = MK.exec(t))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+        frag.appendChild(tag(m[0]));
+        last = m.index + m[0].length;
+      }
+      if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

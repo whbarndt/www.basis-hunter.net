@@ -1,0 +1,1741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City sizes and urban form · Scale</title>
+<meta name="description" content="City-size distributions and fractal urban form: Zipf's law across countries, bottom-up city definitions, truncation, history, mechanisms and primate cities; built-up fractal dimensions, DLA and correlated percolation, street networks and transport geometry. Each claim with its exponent convention (ζ, τ, D with method, γ_dual), range in decades, fit method, grade on the benchmark ladder and the report's markers, with a simulation of how the fitted Zipf index of a log-normal system moves with the truncation depth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: Cities, society and conflict, City sizes and urban form subpage. Built only from tokens in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+
+  /* hero */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 { max-width: 22ch; font-size: clamp(2.1rem, 4.6vw, 3.2rem); }
+  .figs.tight .v { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+  .hero-figs { grid-template-columns: minmax(0, 1fr); }
+  .hero-figs > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+
+  /* simulation */
+  .sim { display: grid; gap: var(--s-4); border-top: 3px solid var(--stat); }
+  .sim-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: baseline; justify-content: space-between; }
+  .sim-head .row { gap: var(--s-2); }
+  .sim h2 { font-size: var(--t-lg); font-weight: 600; }
+  .sim h3 { font-size: var(--t-md); font-weight: 600; }
+  .sim .intro { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .sim .ctl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .sim .ctl[hidden] { display: none; }
+  .sim .ctl label, .sim .ctl .lab { font-weight: 600; }
+  .sim output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; font-size: var(--t-sm); }
+  .sim .ctl .seg, .sim .ctl .presets { grid-column: 2 / -1; justify-self: start; }
+  @media (max-width: 520px) { .sim .ctl { grid-template-columns: minmax(0, 1fr) auto; } .sim .ctl label, .sim .ctl .lab, .sim .ctl .seg, .sim .ctl .presets { grid-column: 1 / -1; } }
+  .presets { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); }
+  .presets button { font: 600 var(--t-xs)/1.2 var(--f-ui); color: var(--ink-2); background: var(--paper-3); border: 1px solid var(--rule); border-radius: 999px; padding: 0.35rem 0.6rem; cursor: pointer; }
+  .presets button:hover { border-color: var(--ink-3); color: var(--ink); }
+  .presets button .num { color: var(--ink); }
+  .sim svg { display: block; width: 100%; height: auto; background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); align-items: center; }
+  .key .sw { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+  .key .sw--dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); margin-right: 6px; }
+  .key .sw--fit { background: var(--stat); }
+  .key .sw--band { background: var(--stat-soft); height: 9px; border: 1px solid color-mix(in srgb, var(--stat) 40%, transparent); }
+  .key .sw--ref { background: repeating-linear-gradient(90deg, var(--math) 0 6px, transparent 6px 9px); }
+  .key .sw--thr { background: var(--warn); width: 3px; height: 12px; }
+  .key .sw--bad { background: repeating-linear-gradient(90deg, var(--bad) 0 4px, transparent 4px 7px); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stats > div { display: grid; gap: 2px; border-top: 2px solid var(--rule); padding-top: var(--s-2); min-width: 0; }
+  .stats .s-fit { border-color: var(--stat); }
+  .stats .s-ref { border-color: var(--math); }
+  .stats .s-thr { border-color: var(--warn); }
+  .stats b { font-family: var(--f-mono); color: var(--ink); font-weight: 500; font-size: var(--t-sm); overflow-wrap: anywhere; }
+  .sim .read { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink); line-height: 1.5; min-height: 7.5em; }
+  .sim .read b { font-weight: 600; }
+  .arith { display: grid; gap: var(--s-3); border-top: 1px solid var(--rule); padding-top: var(--s-4); }
+  .fine { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; }
+  .caveat { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: var(--s-3) var(--s-4); border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--t-sm); line-height: 1.5; display: grid; gap: var(--s-2); }
+  .caveat .eyebrow { color: var(--warn); }
+  .caveat ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-1); }
+
+  /* markers carried over from the report */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px;
+        border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; margin-inline: 0.1em; }
+  .mk--none { border-color: color-mix(in srgb, var(--ink) 30%, transparent); color: var(--ink); background: var(--paper-3); white-space: normal; line-height: 1.25; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; white-space: normal; line-height: 1.25; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; white-space: normal; line-height: 1.25; }
+  .mk--rev { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: transparent; border-style: dashed; white-space: normal; line-height: 1.25; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); white-space: normal; line-height: 1.25; }
+  .mk--inf { border-color: var(--ink-3); color: var(--ink-2); background: transparent; border-style: dotted; white-space: normal; line-height: 1.25; }
+  .legend li .mk, .legend li .cat { margin: 0; }
+  .legend.wide li { grid-template-columns: 6.6rem minmax(0, 1fr); }
+  .legend.rungs li { grid-template-columns: 6.4rem minmax(0, 1fr); }
+
+  /* presentation categories, from the report's website notes */
+  .cat { display: inline-block; font: 600 0.68rem/1.3 var(--f-ui); letter-spacing: 0.02em; padding: 0.2rem 0.42rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-3); }
+  .cat[data-c="safe"] { color: var(--stat); background: var(--stat-soft); border-color: color-mix(in srgb, var(--stat) 40%, transparent); }
+  .cat[data-c="caveat"] { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+  .cat[data-c="caution"] { color: var(--bad); background: transparent; border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+  .cat[data-c="excl"] { border-style: dashed; border-color: var(--ink-3); }
+  .gq { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .gq b { color: var(--ink); }
+
+  /* headline strip, "does not show" line, "not power laws" box */
+  .hl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--stat); border-bottom: 1px solid var(--rule); margin-block: var(--s-4); font-size: var(--t-sm); line-height: 1.45; }
+  .hl > div { padding: var(--s-3) var(--s-3) var(--s-3) 0; min-width: 0; display: grid; gap: var(--s-1); align-content: start; }
+  .hl > div + div { padding-left: var(--s-3); border-left: 1px solid var(--rule); }
+  .hl .k { font: 600 var(--t-xs)/1.2 var(--f-ui); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
+  @media (max-width: 760px) { .hl { grid-template-columns: minmax(0, 1fr); } .hl > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
+  .dns { border-left: 3px solid var(--warn); padding: var(--s-2) 0 var(--s-2) var(--s-4); max-width: var(--measure); font-size: var(--t-sm); line-height: 1.5; margin-top: var(--s-4); }
+  .dns b:first-child { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--warn); margin-right: 0.35rem; }
+  .notpl { border: 1px dashed var(--ink-3); border-radius: var(--radius); padding: var(--s-4) var(--s-5); display: grid; gap: var(--s-3); max-width: 52rem; margin-top: var(--s-5); font-size: var(--t-sm); line-height: 1.5; }
+  .notpl ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); }
+  .say { border-left: 3px solid var(--stat); padding: var(--s-2) 0 var(--s-2) var(--s-4); max-width: var(--measure); font-size: var(--t-md); line-height: 1.5; margin-top: var(--s-4); }
+  .say b:first-child { display: block; font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--stat); margin-bottom: var(--s-1); }
+
+  /* tables */
+  .table-wrap table { min-width: 640px; }
+  .t-mid table { min-width: 780px; }
+  .t-wide table { min-width: 980px; }
+  .t-xwide table { min-width: 1480px; }
+  .t-narrow table { min-width: 0; }
+  td.n, th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+  table .lead { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .count { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .sc td:first-child { font-family: var(--f-mono); color: var(--ink-3); white-space: nowrap; }
+  .sc td:nth-child(2) { min-width: 11rem; }
+  .sc td:nth-child(3) { min-width: 7.5rem; }
+  .sc td:nth-child(4), .sc td:nth-child(5), .sc td:nth-child(6) { min-width: 9.5rem; }
+  .sc td:nth-child(7), .sc td:nth-child(8), .sc td:nth-child(9) { min-width: 8.5rem; }
+  .sc td:nth-child(10) { min-width: 7rem; }
+  .gr td:first-child { min-width: 12rem; }
+  .gr td:nth-child(2) { min-width: 7rem; }
+  .cor td:first-child { font-family: var(--f-mono); color: var(--ink-3); min-width: 0; }
+  .cor td { min-width: 12rem; }
+  .gaps td:first-child { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); min-width: 12rem; }
+  .gaps td { min-width: 10rem; }
+  .dir { font-family: var(--f-ui); font-weight: 600; font-size: var(--t-xs); }
+
+  /* prose blocks */
+  .eq { font-family: var(--f-display); font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-style: italic; padding: var(--s-1) 0; overflow-wrap: anywhere; }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+  h3.sub .cat { vertical-align: 0.2em; margin-left: 0.3rem; }
+  h2 .cat { vertical-align: 0.55em; margin-left: 0.3rem; letter-spacing: 0.02em; }
+  .prose h3 + p, .prose h3 + ul { margin-top: var(--s-3); }
+  .card.side { display: grid; gap: var(--s-3); align-content: start; }
+  .side h4 { font: 700 var(--t-sm)/1.3 var(--f-ui); }
+  .side .who { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); font-weight: 600; }
+  .side ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); font-size: var(--t-sm); line-height: 1.5; }
+  .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .side blockquote { margin: 0; padding-left: var(--s-3); border-left: 2px solid var(--rule); font-style: italic; font-size: var(--t-sm); line-height: 1.5; }
+  .block { margin-top: var(--s-5); }
+  .grid-sides { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); margin-top: var(--s-4); }
+
+  /* facts and sources */
+  .sources a { word-break: break-word; }
+  .src-group { column-span: all; font: 700 var(--t-xs)/1.3 var(--f-ui); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); list-style: none; margin: var(--s-4) 0 var(--s-2) -1.2em; }
+  .src-group:first-child { margin-top: 0; }
+  .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s-4); margin-top: var(--s-5); }
+
+  /* additions for this page */
+  .mk--ver { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dotted; white-space: normal; line-height: 1.25; }
+  .key .sw--cur { background: var(--ink-3); height: 2px; }
+  .key .sw--sq { width: 9px; height: 9px; border: 1.5px solid var(--ink); background: transparent; border-radius: 1px; margin-right: 6px; }
+  .key .sw--dia { width: 8px; height: 8px; border: 1.5px solid var(--ink-2); background: var(--paper-3); transform: rotate(45deg); margin-right: 7px; }
+  .key .sw--brk { width: 3px; height: 12px; background: var(--ink-2); }
+  .stats .s-band { border-color: var(--stat); }
+  .stats .s-loc { border-color: var(--ink-3); }
+  .sim .busy { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); min-height: 1.2em; }
+  .chk { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  .tiers td:first-child { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); min-width: 9rem; }
+  .eqline { font-family: var(--f-mono); font-size: 0.92em; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="society" data-page="City sizes and urban form"></header>
+
+<main id="main">
+<!-- HERO -->
+<section class="wrap hero hero--stat" aria-labelledby="page-title">
+<div class="hero-grid">
+<div class="stack">
+<span class="eyebrow">Cities, society and conflict · City sizes and urban form</span>
+<h1 id="page-title">City sizes are heavy-tailed, but Zipf's ζ = 1 is a frame-dependent value, and urban fractal dimensions are fill-dependent <em>indices</em></h1>
+<p class="lede">Two domains from the report on cities, society and conflict. City sizes are heavy-tailed in every country studied, but the Zipf index ζ moves with country, era, city definition and truncation point; its best case, bottom-up clusters in the US and Great Britain, rates C. Built-up fractal dimensions near 1.7 are measured over one to one and a half decades and rise as cities fill in. The firmest results on this page are geometric: total road length grows as √(N·A).</p>
+<p class="small muted ui">Part of the <a href="society.html">Cities, society and conflict</a> section, which holds the full master claim table, the synthesis on definitions and denominators, identifiability and the bridge to fractal biology. Urban scaling and the pace of life are on <a href="society-urban.html">the urban scaling page</a>; wars, terrorism and pandemics on <a href="society-conflict.html">the conflict page</a>. The US city-size debate between Eeckhout, Levy and Malevergne, Pisarenko and Sornette belongs to the Economics report and is on <a href="economics.html#cities">the Economics section page</a>. Content from the research report <i>Cities society and conflict scaling laws</i>.</p>
+<div class="figs tight hero-figs" role="list">
+<div role="listitem"><span class="v">53 of 73</span><span class="k">Countries in which ordinary least squares rejects exact Zipf for cities of at least 10,000 people, 1972–2001; the Hill estimator rejects it in 30 of 73. Soo's OLS mean is ζ = 1.11 (CCDF), range 0.73–1.72. “ζ = 1 universally”: <span class="grade" data-g="X">X</span>; cross-country ζ: <span class="grade" data-g="E">E</span>.</span></div>
+<div role="listitem"><span class="v">ζ 0.97 ± 0.03</span><span class="k">US cities built from census tracts by a clustering algorithm (ℓ = 3 km), above 12,000 people: 1,947 clusters, about three decades of population <span class="mk mk--ih">derived</span>. Great Britain gives 1.07 ± 0.03 above 5,000. Grade <span class="grade" data-g="C">C</span>: no likelihood ratio against a log-normal, and ζ stays within 5% of 1 only for ℓ between 2.5 and 3.5 km.</span></div>
+<div role="listitem"><span class="v">1.42 → 0.86</span><span class="k">ζ of the same 25,359 US Census places of 2000, from the top 135 to the top 12,500 (Fazio and Modica, rank − ½ regression). The cut point alone sets the index. Grade <span class="grade" data-g="E">E</span>.</span></div>
+<div role="listitem"><span class="v">D 1.42 → 1.66</span><span class="k">Box-counting dimension of built-up Lisbon, 1960 to 2004, over about 1.2 decades of box size <span class="mk mk--ih">derived</span>. Beijing's D₀ rose from 1.50 to 1.87 over 1984–2009. In the report's reading, that is what infill predicts <span class="mk mk--inf">writer's inference</span>. “Urban D ≈ 1.7”: <span class="grade" data-g="E">E</span>.</span></div>
+</div>
+</div>
+
+<div class="panel sim" aria-labelledby="sim-h">
+<div class="sim-head">
+<h2 id="sim-h">Truncate a log-normal system of cities and the fitted ζ is whatever the depth dictates, Zipf's 1 included</h2>
+<span class="row"><span class="chip chip--stat">In-site simulation</span><span class="chip chip--warn">Illustration, not data</span></span>
+</div>
+<p class="intro">The report's city-size researcher found that the top of a log-normal “does not ‘always look like Zipf’; it looks like whatever ζ the depth dictates.” Here a seeded system of 25,000 city sizes, the size of the report's Monte Carlo, is drawn from a log-normal of width σ with no Pareto tail at all. Choose how many of the largest cities enter the fit. The upper panel is the rank–size plot with the fitted line; the lower panel follows the fitted ζ across depths, with the spread over 120 seeded systems, and places the report's measured values on the same axes.</p>
+<div class="ctl">
+<label for="sim-s">Log-normal width σ</label>
+<input type="range" id="sim-s" min="1" max="3" step="0.05" value="1.75">
+<output id="sim-s-out" for="sim-s">1.75</output>
+</div>
+<div class="ctl">
+<span class="lab" id="spre-l">σ in the report</span>
+<div class="presets" id="sim-spre" role="group" aria-labelledby="spre-l">
+<button type="button" data-s="1">σ = <span class="num">1</span></button>
+<button type="button" data-s="1.75">σ = <span class="num">1.75</span></button>
+<button type="button" data-s="2">σ = <span class="num">2.0</span></button>
+<button type="button" data-s="2.5">σ = <span class="num">2.5</span></button>
+</div>
+</div>
+<div class="ctl">
+<label for="sim-k">Cities in the fit</label>
+<input type="range" id="sim-k" min="0" max="80" step="1" value="40">
+<output id="sim-k-out" for="sim-k">top 1,000</output>
+</div>
+<div class="ctl">
+<span class="lab" id="kpre-l">Depths in the report</span>
+<div class="presets" id="sim-kpre" role="group" aria-labelledby="kpre-l">
+<button type="button" data-k="20">top <span class="num">20</span></button>
+<button type="button" data-k="135">top <span class="num">135</span></button>
+<button type="button" data-k="1000">top <span class="num">1,000</span></button>
+<button type="button" data-k="2000">top <span class="num">2,000</span></button>
+<button type="button" data-k="12500">top <span class="num">12,500</span></button>
+</div>
+</div>
+<div class="ctl">
+<span class="lab" id="est-l">Estimator</span>
+<div class="seg" id="sim-est" role="group" aria-labelledby="est-l">
+<button type="button" data-e="hill" aria-pressed="true">Hill (maximum likelihood)</button>
+<button type="button" data-e="rank" aria-pressed="false">Rank − ½ regression</button>
+</div>
+</div>
+<div class="ctl">
+<span class="lab">Random seed</span>
+<span class="row"><button type="button" class="btn btn--ghost" id="sim-seed">Draw a new system</button><output id="sim-seed-out">system 1</output></span>
+</div>
+<svg id="sim-svg" viewBox="0 0 560 500" role="img" aria-labelledby="sim-svg-t">
+<title id="sim-svg-t">Upper panel: rank against size on logarithmic axes for one simulated system, with the fitted line over the chosen number of largest cities. Lower panel: the fitted Zipf index against the number of cities in the fit.</title>
+</svg>
+<div class="key" aria-hidden="true">
+<span><span class="sw sw--dot"></span>cities of the drawn system</span>
+<span><span class="sw sw--fit"></span>fitted line; expected fit (Hill) or median fit (rank − ½)</span>
+<span><span class="sw sw--band"></span>middle 95% of fits over 120 systems</span>
+<span><span class="sw sw--cur"></span>this system's fit at every depth</span>
+<span><span class="sw sw--ref"></span>ζ = 1, Zipf</span>
+<span><span class="sw sw--thr"></span>fit depth</span>
+<span><span class="sw sw--sq"></span>US places 2000, Fazio and Modica (data)</span>
+<span><span class="sw sw--dia"></span>~1,000 largest US places, Malevergne et al. (data)</span>
+<span><span class="sw sw--brk"></span>Soo's 73 countries, OLS range (data)</span>
+</div>
+<div class="stats" id="sim-stats" aria-hidden="true"></div>
+<p class="busy" id="sim-busy" aria-live="polite"></p>
+<p class="read" id="sim-read" aria-live="polite">The simulation needs JavaScript. The results it illustrates are set out in the sections below.</p>
+<div class="caveat">
+<span class="eyebrow">What this picture cannot show</span>
+<ul>
+<li>That any real city system is log-normal, or what its σ is. The report states that the σ of the US places distribution “was not verified, so the Malevergne match is a consistency check, not a re-analysis.”</li>
+<li>The features of real data that a one-parameter log-normal lacks. On US places Fazio and Modica find the coefficient “crossing 1.0 in two separate ranges”; the expected simulated fit falls steadily as the depth grows and crosses 1 at most once.</li>
+<li>The effect of the city definition. Bottom-up clusters, administrative places and night-light areas are different populations; the report shows definition and truncation acting together, and this picture holds the definition fixed.</li>
+<li>A formal test. Neither panel is a likelihood-ratio comparison of power law and log-normal; the report finds none in the bottom-up Zipf studies and no global one on gridded data.</li>
+</ul>
+</div>
+<p class="fine"><span class="mk mk--ih">in-site</span> From the report: n = 25,000 log-normal draws and Hill estimates of ζ ≈ 1.8 (top 135) and 1.4 (top 1,000) at σ = 1.75, 1.57 and 1.24 at σ = 2.0, and 1.27 and 0.99 at σ = 2.5 <span class="mk mk--ih">derived; writer-checked</span>; a top-20 Hill 95% interval that includes ζ = 1 in 19–42% of replicates for σ = 1.75–2.0 <span class="mk mk--ih">derived; writer-rerun gave 21% and 40%</span>; the local CCDF slope ζ<sub>loc</sub>(z) = h(z)/σ with h the standard normal hazard, equal to 1 at the top 38%, 10% and 1.6% for σ = 1, 1.75 and 2.5 and within ±20% of 1 over only 0.25–1.2 decades of size <span class="mk mk--ih">derived</span>; the US places values 1.423, 1.322 and 0.864 (rank − ½ regression); Malevergne et al.'s 1.4 ± 0.1 for the ~1,000 largest US places, as the report and the Economics report give it; Soo's OLS range 0.73–1.72 and mean 1.11. The rank − ½ regression is the Gabaix–Ibragimov estimator named in the report. Illustrative and not from the report: the size units (median city = 1), the 120 systems behind the band, the interval ζ̂ ± 1.96 ζ̂/√k, and the expected Hill fit 1/[σ(h(z) − z)], computed here for an unlimited sample. The measured points come from real systems of other sizes and definitions and are placed by their number of cities only. Runs are seeded and repeatable. Fitting with x<sub>min</sub> selection, goodness of fit and likelihood ratios is taught on <a href="foundations-fitting.html#distributions">Fitting and testing</a>; the reflected-growth mechanism behind ζ = 1 is simulated on <a href="foundations-mechanisms.html#growth">Mechanisms</a>.</p>
+<noscript><p class="fine">The simulation needs JavaScript. The page's text and tables do not.</p></noscript>
+</div>
+</div>
+
+<nav class="toc" aria-label="On this page">
+<a href="#markers">Markers and grades</a><a href="#conventions">Conventions</a><a href="#city-sizes">City sizes</a><a href="#zipf">Zipf across countries</a><a href="#bottom-up">Bottom-up cities</a><a href="#truncation">Truncation</a><a href="#history">History</a><a href="#size-mechanisms">Mechanisms</a><a href="#primate">Primate cities</a><a href="#recent">Recent work</a><a href="#urban-form">Urban form</a><a href="#built-up">Built-up D</a><a href="#neurons">Urban and neuronal D</a><a href="#growth-models">DLA and percolation</a><a href="#streets">Street networks</a><a href="#blocks">Block areas</a><a href="#transport">Transport geometry</a><a href="#heat-island">Heights and heat</a><a href="#frames">Definitions and frames</a><a href="#derived">Derived exponents</a><a href="#identifiability">Same exponent, many roads</a><a href="#scorecard">Scorecard</a><a href="#popular">Popular claims</a><a href="#corrections">Corrections</a><a href="#open">Open questions</a><a href="#facts">Facts</a><a href="#sources">Sources</a>
+</nav>
+</section>
+
+<!-- MARKERS -->
+<section class="wrap sec" id="markers" aria-labelledby="markers-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">How to read this page</span><p class="note">Grades, exponent conventions and markers are copied from the report. None is raised.</p><p class="note">The ladder comes from the series report on critical phenomena, shown on <a href="physics.html#grades">Physics of scaling</a>; the fitting standard is on <a href="foundations-fitting.html#checklists">Fitting and testing</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="markers-h">Each claim carries a ladder rung, an exponent convention and the report's markers</h2>
+<p>For each area the report gives the laws, the evidence (data, decades, method), the mechanisms (labelled descriptive, constraint or causal), the grade and what would change it. It asks two questions of every exponent: was it measured over enough range, by a method that could have rejected it, and does anything other than the exponent itself tie it to a mechanism? This page carries two of its seven areas, city sizes and urban form, which are rows 19–44 of its 94-row master claim table.</p>
+</div>
+<div class="two">
+<div class="card">
+<span class="eyebrow">Markers, carried over unchanged</span>
+<ul class="legend wide" style="margin-top: var(--s-4)">
+<li><span><span class="mk mk--dag">†</span></span><span><b>Dagger.</b> “A standard source whose full text was not opened, so its numbers come from abstracts, secondary sources or memory.”</span></li>
+<li><span><span class="mk mk--unv">unverified</span></span><span><b>[unverified].</b> “From background knowledge, an unopened source, or a fetch-tool summary that could not be checked.” Inline flags such as “tool-extracted; verify against Table 3” and “secondary; unverified against the original” are kept in the report's words.</span></li>
+<li><span><span class="mk mk--ih">derived</span></span><span><b>[derived].</b> “Arithmetic by the researchers, the coordinator or the writer from cited numbers. ‘Coordinator-checked’ or ‘writer-checked’ is added where it was re-run.”</span></li>
+<li><span><span class="mk mk--inf">writer's inference</span></span><span><b>Writer's inference.</b> “A conclusion drawn in this synthesis and not stated by any source.”</span></li>
+<li><span><span class="mk mk--pre">preprint</span></span><span><b>Peer-review status</b> “is given for every 2024–2026 item.” Recent peer-reviewed items carry <span class="mk mk--rev">peer-reviewed</span>; preprints and working papers carry this label. The report flags arXiv identifiers dated after mid-2026 “verify”; none of this page's sources has one.</span></li>
+<li><span><span class="mk mk--ver">checked 30 September 2026</span></span><span>The report's own wording for the one item on this page it says was re-read: the dragon-king abstract. The phrase stays attached to exactly that item.</span></li>
+<li><span><span class="mk mk--none">Unflagged in report</span></span><span>The report attaches no marker. It does not say that unmarked values were checked against their sources, so this page does not call them checked. Used on fact cards only.</span></li>
+<li><span><span class="mk mk--ih">in-site</span></span><span>The simulation or a reading made for this page. It illustrates a sourced point and is not evidence for it.</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)"><b>Access limits.</b> “Several researchers met paywalls, CAPTCHAs, rate limits or exhausted search budgets,” so “‘no study found’ means a gap in the search, not proof of absence.”</p>
+</div>
+<div class="card">
+<span class="eyebrow">The series benchmark ladder</span>
+<ul class="legend rungs" style="margin-top: var(--s-4)">
+<li><span><span class="grade" data-g="A">A</span></span><span><b>Precision universality.</b> Three or more asymptotic decades; two or more exponents tied by a relation; corrections fitted; convergence across microscopically different systems.</span></li>
+<li><span><span class="grade" data-g="B">B</span></span><span><b>Class-level confirmation.</b> Multiple signatures, <i>or</i> a parameter-free universal number; class assignment explained microscopically.</span></li>
+<li><span><span class="grade" data-g="C">C</span></span><span><b>Scaling established, class or mechanism contested.</b> A power law or collapse over about 1–3 decades; mechanism disputed.</span></li>
+<li><span><span class="grade" data-g="D">D</span></span><span><b>Effective or pre-asymptotic.</b> Reproducible, but known to differ from any asymptotic value, or a properly fitted index over a limited window.</span></li>
+<li><span><span class="grade" data-g="E">E</span></span><span><b>Non-universal or tunable.</b> The exponent varies continuously with system, definition, method, policy or era.</span></li>
+<li><span><span class="grade" data-g="R">R</span></span><span><b>Empirical regression or descriptive law.</b> No claim to asymptotic universality; usually least squares on log–log axes, with limited model comparison.</span></li>
+<li><span><span class="grade" data-g="X">X</span></span><span><b>Violated or refuted.</b> The claim as stated fails a test.</span></li>
+<li><span><span class="gq"><b>A (model)</b></span></span><span>An exact result inside a model. <b>A (geometry)</b>: an exponent fixed by counting dimensions. Both are written here as plain labels, never as a solid rung-A chip.</span></li>
+<li><span><span class="gq"><b>Not on ladder</b></span></span><span>Thresholds, linear laws, elasticities, shares, model outputs and causal effects that are not exponents. <b>Untested</b>: no fit of the stated form exists. <b>Unestablished</b>: the test has not been run or the evidence cannot bear it.</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)">The ladder “ranks claims by how many independent kinds of evidence they combine. Range matters, but it is neither necessary nor sufficient.” Following the coordinator's instruction, <strong>“a tail with fewer than about 100 events above x<sub>min</sub>, or fitted over fewer than about two decades, is graded no higher than C/D.”</strong> Intermediate grades such as “C/E” are kept where the researchers assigned them. Mechanisms are labelled at three explanation levels: descriptive (a form over a stated range), constraint (the exponent a constraint forces) and causal (an intervention moves the exponent as predicted).</p>
+</div>
+</div>
+
+<div class="two block" id="conventions">
+<div class="card">
+<span class="eyebrow">Exponent conventions on this page</span>
+<ul class="legend wide" style="margin-top: var(--s-4)">
+<li><span><b>ζ</b></span><span>Zipf index for city sizes, a CCDF exponent: P(S &gt; s) ∝ s<sup>−ζ</sup>; <strong>ζ = 1 is Zipf</strong>. A rank–size slope b gives ζ ≈ 1/b; the density exponent is ζ + 1. Berry writes q for ζ.</span></li>
+<li><span><b>Lotka α</b></span><span>MetaZipf's coefficient, which runs in the <strong>opposite direction</strong>: larger means <em>more</em> unequal.</span></li>
+<li><span><b>|q|</b></span><span>Not Berry's q: the Gabaix–Ibragimov curvature statistic of a rank–size fit, compared with a critical value q<sub>c</sub>.</span></li>
+<li><span><b>τ</b></span><span>Density exponent of a size distribution (towns, blocks), P(s) ∝ s<sup>−τ</sup>. Barthelemy and Masucci write α.</span></li>
+<li><span><b>D</b></span><span>Fractal dimension, always with its method: D<sub>box</sub> (box count), D<sub>mass</sub> (radial mass–radius), D₂ (correlation), D<sub>div</sub> (divider on a boundary), D<sub>H</sub> (percolation hull, 7/4), D<sub>e</sub> (accessible external perimeter, 4/3). Beijing's dimension is written D₀, as in the report, and its master-table method is box counting. “Values from different methods are not interchangeable.”</span></li>
+<li><span><b>FD</b></span><span>The single-polygon “FD = 2 ln P / ln S” is a shape index, <strong>not a scaling estimate</strong>.</span></li>
+<li><span><b>γ<sub>dual</sub></b></span><span>Degree exponent of the dual street graph (streets as nodes); Kalapala writes γ or α. <strong>Primal degree is not a power law.</strong></span></li>
+<li><span><b>Lévy α</b></span><span>Index of Verbavatz and Barthelemy's migration shocks, a different quantity from any city-size exponent. In their growth equation, as the report writes it, ζ<sub>i</sub> is not the Zipf index and β is not the urban-scaling β.</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)"><b>Worked conversion</b> <span class="mk mk--ih">derived</span>: “A historical-European CSN density exponent of 2.32–2.53 is ζ = 1.32–1.53.” The ranges on this page are given in linear decades: three decades is a factor of 1,000.</p>
+</div>
+<div class="stack">
+<div class="card">
+<span class="eyebrow">Why conventions matter here</span>
+<p class="small" style="margin-top: var(--s-3)">In the report's words, “the richest source of false disagreement in this domain is a density exponent quoted as a survival exponent, or a rank–size slope quoted as a CCDF index.” On this page a town-size τ ≈ 2 and a city-size ζ ≈ 1 describe the same tail shape (τ = ζ + 1), while MetaZipf's mean of 1.025 is in a convention where larger means more unequal, the reverse of ζ.</p>
+</div>
+<div class="card" id="categories">
+<span class="eyebrow">How each claim is presented, from the report's website notes</span>
+<ul class="legend wide" style="margin-top: var(--s-4)">
+<li><span><span class="cat" data-c="safe">Headline, with caveat</span></span><span>The report's “safe headline examples (with stated caveat)”: stated with convention, decades, data and method, and called “regularities” or “power laws over the observed range”. Here: road length ∝ √(N·A) and subway length ∝ stations, as geometry.</span></li>
+<li><span><span class="cat" data-c="caveat">Caveat required</span></span><span>Carries a “what this does not show” line. Here: bottom-up Zipf (US, GB); urban D (index, fill-dependent); dual street degrees (merge rule); block areas τ ≈ 2 (overloaded).</span></li>
+<li><span><span class="cat" data-c="caution">Cautionary example</span></span><span>Used “to teach conventions, definitions, truncation and second observables”. Here: “Zipf everywhere”; DLA as urban mechanism; primal street power laws.</span></li>
+<li><span><span class="cat" data-c="excl">Not a power law</span></span><span>Appears only in a “regular but not power-law” box. Here: the heat island (logarithmic) and the global single-polygon “FD” (shape index).</span></li>
+</ul>
+<p class="small muted" style="margin-top: var(--s-4)">The website notes name claims, not table rows; matching them to rows of the <a href="#scorecard">scorecard</a> is this page's reading. Rows the notes do not name carry no category.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CITY SIZES OPENER -->
+<section class="wrap sec" id="city-sizes" aria-labelledby="cs-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">City sizes</span><p class="note">Scorecard rows 19–29. All exponents are CCDF indices ζ unless marked.</p><p class="note">The US places debate (Eeckhout, Levy, the UMPU test) is the Economics report's and is on <a href="economics.html#cities">its section page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="cs-h">City sizes are heavy-tailed everywhere; ζ = 1 appears only in coherent, bottom-up systems, and its best case rates C</h2>
+<p>The report extends the Economics report's treatment of US places without repeating it. That report covers Eeckhout's log-normal, Levy's reply, Malevergne, Pisarenko and Sornette's UMPU test (ζ = 1.4 ± 0.1 for the ~1,000 largest places, Zipf accepted only for the top ~20), Ioannides and Skouras (exponents 0.74–1.25 by definition), the Gabaix–Ibragimov rank − ½ estimator, and Gabaix's α = 1/(1 − S<sub>min</sub>/S̄) as the Pareto-mean identity. This page takes the rest: other countries, bottom-up definitions, truncation, history, mechanisms, primate cities and recent work.</p>
+</div>
+<div class="table-wrap t-narrow">
+<table class="gr">
+<thead><tr><th>Claim</th><th>Grade</th><th>Where on this page</th></tr></thead>
+<tbody>
+<tr><td class="lead">Cross-country ζ</td><td><span class="grade" data-g="E">E</span></td><td><a href="#countries">Across countries</a></td></tr>
+<tr><td class="lead">Bottom-up Zipf (US, GB)</td><td><span class="grade" data-g="C">C</span></td><td><a href="#bottom-up">Bottom-up definitions</a></td></tr>
+<tr><td class="lead">Literature mean near 1</td><td><span class="grade" data-g="R">R</span></td><td><a href="#countries">Across countries</a></td></tr>
+<tr><td class="lead">ζ = 1 universal</td><td><span class="grade" data-g="X">X</span></td><td><a href="#countries">Across countries</a></td></tr>
+<tr><td class="lead">Historical Europe</td><td><span class="grade" data-g="E">E</span>, with ζ = 1 throughout history <span class="grade" data-g="X">X</span></td><td><a href="#history">History</a></td></tr>
+<tr><td class="lead">Mechanisms</td><td><span class="grade" data-g="C">C</span> <span class="gq">at best</span></td><td><a href="#size-mechanisms">Mechanisms</a></td></tr>
+<tr><td class="lead">Gabaix's barrier</td><td><span class="gq"><b>A (model)</b></span></td><td><a href="#size-mechanisms">Mechanisms</a></td></tr>
+<tr><td class="lead">“Zipf for the top 20”</td><td><span class="gq"><b>low power</b></span></td><td><a href="#truncation">Truncation</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The report's grade list for city sizes, in its order and wording. Primate cities are graded separately: “outliers against a power-law null, reported; against a log-normal null, untested” (<a href="#primate">below</a>).</p>
+<div class="prose block">
+<p><strong>Three results would change the picture</strong>, in the report's list:</p>
+<ol>
+<li>A harmonized global CSN-plus-LR analysis on GHSL with the clustering parameters pre-registered.</li>
+<li>A power analysis of the false-Zipf rate of CSN/LR for city-typical n and σ, “which is the same missing number the Economics report flags for returns.”</li>
+<li>Out-of-sample prediction of rank churn from independently measured migration-shock parameters in more countries.</li>
+</ol>
+</div>
+<p class="say"><b>What can be said</b>The report's website sentence: “City sizes are heavy-tailed; in integrated national systems defined from the bottom up, the upper tail is close to Zipf (ζ ≈ 1) over about three decades, but the index varies across countries, eras, definitions and truncation points, and log-normal bodies fit administrative data better.”</p>
+</div>
+</div>
+</section>
+
+<!-- ZIPF ACROSS COUNTRIES AND BOTTOM-UP -->
+<section class="wrap sec" id="zipf" aria-labelledby="zipf-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Zipf across countries and bottom-up Zipf</span><p class="note">Scorecard rows 19–22 and 26.</p><p class="note">Soo's and Rozenfeld's fits are rank regressions and Hill estimates, not CSN maximum likelihood with a bootstrap p.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="zipf-h">Exact Zipf is rejected in most countries; the best case for it is bottom-up clustering in the US and Great Britain</h2>
+<p>The meta-analytic mean near 1 hides a spread with a standard deviation of about 0.28, of which about 40% comes from technical choices. Building cities from the bottom up brings ζ close to 1 over about three decades, but with a tuned clustering length and no likelihood ratio against a log-normal.</p>
+</div>
+
+<h3 class="sub" id="countries" style="margin-top: 0">Across countries, ζ is a parameter with a standard deviation of about 0.28 <span class="cat" data-c="caution">Cautionary example: “Zipf everywhere”</span></h3>
+<div class="table-wrap t-wide">
+<table>
+<thead><tr><th>Study</th><th>Data</th><th>Result (ζ, CCDF, unless marked)</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="lead">Soo, 73 countries</td><td>Cities of at least 10,000 people, 1972–2001</td><td>OLS mean 1.11 (range 0.73–1.72), Zipf rejected in 53 of 73. Hill mean 1.17, rejected in 30 of 73; the Hill distribution is <strong>bimodal, with modes near 1.0 and 1.32</strong></td><td><a href="https://legacy.econ.tuwien.ac.at/hanappi/AgeSo/rp/Soo_2005.pdf">Soo 2005</a></td></tr>
+<tr><td class="lead">Soo, agglomerations</td><td>City data replaced by agglomeration data, 26 countries</td><td>Mean lowered by about 0.25–0.3, to 0.87–0.88</td><td><a href="https://legacy.econ.tuwien.ac.at/hanappi/AgeSo/rp/Soo_2005.pdf">Soo 2005</a></td></tr>
+<tr><td class="lead">Soo, determinants</td><td>Cross-country regressions</td><td>Political variables (dictatorship index, timing of independence, war) explain more of the variation than economic geography</td><td><a href="https://legacy.econ.tuwien.ac.at/hanappi/AgeSo/rp/Soo_2005.pdf">Soo 2005</a></td></tr>
+<tr><td class="lead">Nitsch meta-analysis</td><td>515 estimates</td><td>Combined estimate “significantly larger than 1.0”; the circulating “mean ≈ 1.1” is <span class="mk mk--unv">unverified</span></td><td><a href="https://www.econstor.eu/handle/10419/49914">Nitsch 2005</a> <span class="mk mk--dag">†</span></td></tr>
+<tr><td class="lead">MetaZipf</td><td>1,962 estimates from 86 studies</td><td>Mean 1.025 (SD 0.28) <strong>in the Lotka convention, where larger means more unequal</strong>; “40% of the variation of Zipf's coefficients is due to the technical choices”. The earlier preprint reported 11% on fewer estimates; the report says to cite the journal version</td><td><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0183919">Cottineau 2017</a></td></tr>
+<tr><td class="lead">Puente-Ajovín and colleagues</td><td>70 countries, untruncated, MLE</td><td>No distribution dominates by AIC or BIC; three-component mixtures have the fewest rejections</td><td><a href="https://link.springer.com/article/10.1007/s00168-020-01001-6">Puente-Ajovín et al. 2020</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Grades: <span class="grade" data-g="E">E</span> for cross-country ζ; <span class="grade" data-g="R">R</span> for “the literature mean is near 1”; <span class="grade" data-g="X">X</span> for “ζ = 1 universally”. Soo's rejection counts depend on the estimator: OLS rejects in 53 countries and Hill in 30, on the same data.</p>
+
+<h3 class="sub" id="coherence">Cristelli, Batty and Pietronero make the unit of analysis a parameter, with an argument that is conceptual, not a test</h3>
+<div class="prose">
+<p>“A set is Zipfian if there exists an internal coherence among its elements.” France, Italy, Germany and Spain look Zipfian but the EU aggregate does not; US cities look Zipfian but individual states do not (<a href="https://www.nature.com/articles/srep00812">Cristelli et al. 2012</a>). The evidence is visual rank–size plots. The report still draws an important implication: <strong>“the unit of analysis (nation, union, state, globe) is itself a tunable parameter.”</strong> The argument becomes testable if “coherence” is operationalized, for example by migration or trade integration, and shown to predict |ζ − 1| out of sample. The report cites no such test.</p>
+</div>
+
+<h3 class="sub" id="bottom-up">Bottom-up definitions give ζ ≈ 1 over about three decades, with a tuned clustering length <span class="cat" data-c="caveat">Caveat required</span></h3>
+<div class="hl">
+<div><span class="k">Observable</span><span>Population of clusters of populated census tracts (US) or grid cells (GB), joined within a clustering length ℓ.</span></div>
+<div><span class="k">Convention</span><span>ζ, CCDF index; ζ = 1 is Zipf.</span></div>
+<div><span class="k">Range</span><span>US: about 12,000 to 2 × 10⁷ people, about three decades <span class="mk mk--ih">derived</span>.</span></div>
+<div><span class="k">Reads as</span><span><span class="grade" data-g="C">C</span>. Rank OLS with a curvature test; no likelihood ratio against a log-normal.</span></div>
+</div>
+<div class="prose">
+<p><strong>The best case for Zipf is the City Clustering Algorithm (CCA).</strong> Rozenfeld, Rybski, Gabaix and Makse built cities “from the bottom up by clustering populated areas” (<a href="https://www.nber.org/system/files/working_papers/w15409/w15409.pdf">Rozenfeld et al. 2011</a>; <i>AER</i> 101(5):2205).</p>
+</div>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>System</th><th>Data and clustering length</th><th>Threshold</th><th class="n">ζ (CCDF)</th><th>Curvature test</th></tr></thead>
+<tbody>
+<tr><td class="lead">US</td><td>Census-tract points around 2000; ℓ = 3 km; 1,947 clusters holding 171 million people</td><td>12,000 people</td><td class="n">0.97 ± 0.03</td><td>|q| = 0.0291, below the critical 0.0413</td></tr>
+<tr><td class="lead">Great Britain</td><td>A 1991 200 m grid; ℓ = 1 km</td><td>5,000 people</td><td class="n">1.07 ± 0.03</td><td>|q| = 0.0521 against q<sub>c</sub> = 0.0522, a borderline pass</td></tr>
+<tr><td class="lead">US legal places</td><td>25,359 places</td><td>—</td><td class="n">—</td><td>“follow a log-normal distribution rather than a power-law”</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The research brief's “12,000 in both countries” is wrong: the thresholds are 12,000 for the US and 5,000 for Great Britain.</p>
+<div class="prose block">
+<p>Two other bottom-up studies agree on a value near 1. Berry and Okulicz-Kozaryn get q = 0.986–1.009 (Berry's q is ζ) on commuting-based US Economic Areas above 500,000; merging five megalopolitan clusters moves the top-end fit, “which shows how redefining the largest units steers the estimate” (<a href="http://www.complexcity.info/files/2011/12/Berry-Cities-2011.pdf">Berry &amp; Okulicz-Kozaryn</a>). Oliveira and colleagues applied CCA to global gridded population and report ζ̄ = 0.98 (σ² = 0.09) across 145 countries (<a href="https://arxiv.org/html/1711.06332">Oliveira et al. 2018</a>). The report's grade C is for the US and Great Britain; it assigns no separate grade to the 145-country mean.</p>
+</div>
+<div class="grid-sides">
+<div class="card side">
+<span class="who">Rozenfeld, Rybski, Gabaix and Makse</span>
+<h4>Zipf holds once cities are built from the bottom up</h4>
+<p>Clusters of populated areas give ζ = 0.97 ± 0.03 (US) and 1.07 ± 0.03 (GB) and pass the Gabaix–Ibragimov curvature test, while the 25,359 legal US places “follow a log-normal distribution rather than a power-law”.</p>
+</div>
+<div class="card side">
+<span class="who">The report's objections</span>
+<h4>Grade C, for three reasons</h4>
+<ul>
+<li>The estimator is rank OLS with a curvature test, not CSN MLE with a bootstrap p.</li>
+<li>No likelihood ratio against the log-normal or the double Pareto–log-normal (dPLN) was reported above S*.</li>
+<li>ℓ is a free parameter: ζ stays within 5% of 1 only for ℓ in [2.5, 3.5] km in the US.</li>
+</ul>
+<p>S* and ℓ were both chosen in a way that makes the result partly conditional on the target <span class="mk mk--inf">writer's inference</span>.</p>
+</div>
+<div class="card side">
+<span class="who">Where it stands</span>
+<h4>No reply recorded; a remedy proposed</h4>
+<p>The report records no reply from the CCA authors to these objections. It proposes the remedy: “a pre-registered ℓ taken from a percolation-like plateau in cluster number would remove this.” The global test it asks for, CSN plus likelihood ratios on GHSL with pre-registered clustering parameters, has not been found.</p>
+</div>
+</div>
+<p class="dns"><b>What this does not show</b>That Zipf is a property of cities rather than of a clustering length chosen near the value that gives it, that a power law beats a log-normal or dPLN above the threshold (no likelihood ratio was reported), or that the result extends beyond the US and Great Britain at the same grade.</p>
+
+<h3 class="sub" id="natural-cities">Night-light “natural cities” measure areas, not populations</h3>
+<div class="prose">
+<p>Jiang, Yin and Liu's global CSN fit gives a density exponent of about 2.0 (ζ ≈ 1) on about 30,000 night-light clusters per year. The measured size is area in km². The law is “violated” at country level, and the log-normal was not tested (<a href="https://arxiv.org/pdf/1402.2965">Jiang, Yin &amp; Liu 2015</a>). A common citation reads this as global Zipf for city <em>populations</em>; the report corrects it to natural-city areas. Since area and population are related by an allometry, the two exponents are linked by ζ<sub>pop</sub> = ζ<sub>area</sub> × (area–population exponent) <span class="mk mk--ih">derived from the change of variables</span>, so both can equal 1 only if the allometry is linear. Grade <span class="grade" data-g="R">R</span> (scorecard row 26).</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TRUNCATION -->
+<section class="wrap sec" id="truncation" aria-labelledby="tr-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Truncation</span><p class="note">Scorecard rows 23–24. The <a href="#main">simulation at the top of the page</a> runs this section's argument.</p><p class="note">A log-normal's local slope rises with the threshold, so fewer, larger cities give a larger ζ.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="tr-h">On one administrative dataset the cut point alone moves ζ from 1.42 to 0.86, and a log-normal's top returns whatever ζ the depth dictates</h2>
+<p>On administrative data, truncation dominates definition. A reported ζ ≈ 1 from a log-normal parent requires the cut to land at one σ-dependent depth, and conventional frames are chosen by investigators.</p>
+</div>
+<div class="prose">
+<p><strong>Fazio and Modica ran recursive truncation over every cut point of the 25,359 US Census places of 2000.</strong> The coefficient crosses 1.0 in two separate ranges, and “the arbitrary choice of truncation point may, indeed, lead researchers to incorrectly conclude for a specific distribution” (<a href="https://www.gla.ac.uk/media/Media_238147_smxx.pdf">Fazio &amp; Modica 2015</a>). Bee, Riccaboni and Schiavo found that tail-test results for large US cities “are similar to those obtained when the true distribution is lognormal, and largely depend on sample sizes” (<a href="https://ideas.repec.org/a/eee/ecolet/v120y2013i2p232-237.html">Bee, Riccaboni &amp; Schiavo 2013</a>).</p>
+</div>
+<div class="table-wrap t-narrow block" style="max-width: 36rem">
+<table>
+<thead><tr><th>US places 2000, cut</th><th class="n">ζ (CCDF)</th></tr></thead>
+<tbody>
+<tr><td>Top 135</td><td class="n">1.423</td></tr>
+<tr><td>Top 2,000</td><td class="n">1.322</td></tr>
+<tr><td>Top 12,500</td><td class="n">0.864</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Method in the master table: rank − ½ regression with KS, power law against log-normal by cut. Grade <span class="grade" data-g="E">E</span>: “ζ set by cut point.”</p>
+
+<h3 class="sub">The top of a log-normal does not “always look like Zipf”; it looks like whatever ζ the depth dictates</h3>
+<div class="prose">
+<p>The city-size researcher computed the local CCDF slope of a log-normal, ζ<sub>loc</sub>(z) = h(z)/σ, where h is the standard normal hazard. It equals 1 at a depth set by σ: the top 38% for σ = 1, the top 10% for σ = 1.75 and the top 1.6% for σ = 2.5. It stays within ±20% of 1 over only 0.25–1.2 decades of size <span class="mk mk--ih">derived</span>. A Monte Carlo on n = 25,000 log-normal draws gives these Hill estimates <span class="mk mk--ih">derived; writer-checked</span>:</p>
+</div>
+<div class="table-wrap t-narrow block" style="max-width: 40rem">
+<table>
+<thead><tr><th>Log-normal σ</th><th class="n">ζ, top 135</th><th class="n">ζ, top 1,000</th></tr></thead>
+<tbody>
+<tr><td>1.75</td><td class="n">≈ 1.8</td><td class="n">≈ 1.4</td></tr>
+<tr><td>2.0</td><td class="n">1.57</td><td class="n">1.24</td></tr>
+<tr><td>2.5</td><td class="n">1.27</td><td class="n">0.99</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The σ = 1.75 value for the top 1,000 coincides with Malevergne et al.'s 1.4 ± 0.1 for the ~1,000 largest US places. “The σ of the US places distribution was not verified, so the Malevergne match is a consistency check, not a re-analysis.”</p>
+<div class="prose block">
+<p>With only the top 20, a Hill 95% interval includes ζ = 1 in 19–42% of replicates for σ = 1.75–2.0 <span class="mk mk--ih">derived; writer-rerun gave 21% and 40%</span>. The report grades “Zipf for the top 20” as <b>low power</b>.</p>
+<p class="callout callout--warn"><strong>“The precise sense in which truncation manufactures Zipf is this: a reported ζ ≈ 1 from a log-normal parent requires the truncation to have landed near h(z) = σ, and conventional frames (the top 100, cities above 100,000, MSAs) are chosen by investigators.”</strong></p>
+<p>The common citation that “a top-N log-normal sample always looks like ζ ≈ 1” is corrected in the report to “only at a σ-dependent depth; otherwise any ζ” <span class="mk mk--ih">derived; writer-checked</span>. Its remedy is to report ζ against the cut, “exactly as CSN's x<sub>min</sub> scan does”: “a single ‘Zipf holds’ or ‘β = 1.15’ with no cutoff curve is R at best.” Scorecard row 24, the simulation itself, carries the report's marker <b>[d]</b> rather than a rung.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section class="wrap sec" id="history" aria-labelledby="hist-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">History</span><p class="note">Scorecard row 25. González-Val reports CSN density exponents; ζ is the density exponent minus one.</p><p class="note">n<sub>tail</sub> is 106–203 per century, at or above the coordinator's floor of about 100 events. The report gives no range in decades for these fits, the rule's other condition.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="hist-h">History shows emergence, not timelessness: Western Europe 1300–1800 gives ζ ≈ 1.32–1.53, and a power law is rejected in four of six centuries</h2>
+<p>The only CSN-grade long series uses 2,135 cities from Bairoch's data (agglomerations of at least 5,000 at some date). The log-normal was never excluded, and Gibrat's law was “unequivocally rejected”.</p>
+</div>
+<div class="table-wrap t-narrow" style="max-width: 44rem">
+<table>
+<thead><tr><th>Year</th><th class="n">Density exponent</th><th class="n">ζ <span class="mk mk--ih">derived</span></th><th class="n">Power-law p</th></tr></thead>
+<tbody>
+<tr><td>1300</td><td class="n">2.32</td><td class="n">1.32</td><td class="n">0.000</td></tr>
+<tr><td>1400</td><td class="n">2.36</td><td class="n">1.36</td><td class="n">0.006</td></tr>
+<tr><td>1500</td><td class="n">2.53</td><td class="n">1.53</td><td class="n">0.084</td></tr>
+<tr><td>1600</td><td class="n">2.40</td><td class="n">1.40</td><td class="n">0.014</td></tr>
+<tr><td>1700</td><td class="n">2.40</td><td class="n">1.40</td><td class="n">0.732</td></tr>
+<tr><td>1800</td><td class="n">2.36</td><td class="n">1.36</td><td class="n">0.288</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">CSN maximum likelihood, n<sub>tail</sub> 106–203 (<a href="https://mpra.ub.uni-muenchen.de/80475/1/MPRA_paper_80475.pdf">González-Val, MPRA 80475</a>, working paper; later journal version <span class="mk mk--unv">unverified</span>). The ζ column applies the report's worked conversion, density exponent minus one, to each year.</p>
+<div class="prose block">
+<p><strong>Other series point the same way.</strong> Dittmar's Theil estimates show Western Europe converging toward Zipf by about 1700, while Eastern Europe, under the “second serfdom”, deviated through 1750 (<a href="https://eml.berkeley.edu/~webfac/cromer/e211_sp08/dittmar.pdf">Dittmar 2008</a>, working paper). Post-1979 Chinese cities prefer a log-normal (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0166046205000062">Anderson &amp; Ge 2005</a>). Batty's rank clocks show that “macro-stability … can mask a volatile and often turbulent micro-dynamics” (<a href="https://www.nature.com/articles/nature05302">Batty 2006</a> <span class="mk mk--dag">†</span>).</p>
+<p>Spencer's preprint gives a Roman density exponent of 2.09 ± 0.01. In the report's words, “the error is implausibly small for historical data and the fit is not CSN” (<a href="https://arxiv.org/html/2405.02129v1">Spencer 2024</a> <span class="mk mk--pre">unrefereed preprint</span>).</p>
+<p>Grade <span class="grade" data-g="E">E</span> for historical ζ; <span class="grade" data-g="X">X</span> for “ζ = 1 throughout history”.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MECHANISMS -->
+<section class="wrap sec" id="size-mechanisms" aria-labelledby="mech-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Mechanisms</span><p class="note">Scorecard rows 27–28. Gibrat's law and Gabaix's identity are treated for firms on <a href="economics-distribution.html#gibrat">Income, wealth and firms</a>.</p><p class="note">Reflected random growth is simulated on <a href="foundations-mechanisms.html#growth">Mechanisms</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="mech-h">Every mainstream mechanism reaches ζ ≈ 1 by tuning; only evidence outside the size distribution discriminates, and it contradicts Gabaix's growth-variance assumption</h2>
+<p>Seven models reproduce ζ ≈ 1. The tests that can tell them apart use growth variances, migration shocks and rank churn; the one derivation with measured inputs constrains ζ only loosely.</p>
+</div>
+<div class="two">
+<div class="card">
+<span class="eyebrow">Mechanisms that reach ζ ≈ 1 by tuning</span>
+<ul class="small" style="margin: var(--s-3) 0 0; padding-left: 1.1em; display: grid; gap: var(--s-1)">
+<li>Simon's model</li>
+<li>Gabaix's reflected Gibrat, as the Pareto-mean identity</li>
+<li>Giesen and colleagues' dPLN with random city formation (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0094119010000185">Giesen et al. 2010</a> <span class="mk mk--dag">†</span>)</li>
+<li>Duranton's innovation churning</li>
+<li>Rossi-Hansberg–Wright</li>
+<li>Córdoba's restrictions</li>
+<li>Verbavatz–Barthelemy's migration shocks</li>
+</ul>
+</div>
+<div class="card">
+<span class="eyebrow">Gabaix's barrier: an identity</span>
+<p class="small" style="margin-top: var(--s-3)">For a Pareto tail the mean is S̄ = ζS<sub>min</sub>/(ζ − 1), so ζ = 1/(1 − S<sub>min</sub>/S̄), which tends to 1 as the floor becomes negligible against the mean. The report, following the Economics report, calls this an identity: “an identity-based fine-tuning”. Grade <span class="gq"><b>A (model)</b></span>, interpretation. Krugman's 1996 “mystery” is unresolved; the report flags the line it quotes as <span class="mk mk--unv">secondary; unverified against the original</span>.</p>
+</div>
+</div>
+
+<h3 class="sub">The discriminating evidence is outside the distribution</h3>
+<div class="prose">
+<p><strong>Gabaix's size-independent growth variance is contradicted on CCA clusters.</strong> There the standard deviation of growth “decreases as a power-law with city size” (<a href="https://arxiv.org/abs/0808.2202">Rozenfeld et al. 2008</a>; the exponent value is <span class="mk mk--unv">unverified</span>).</p>
+<p><strong>Verbavatz and Barthelemy measured heavy-tailed inter-urban migration shocks.</strong> Their equation, ∂<sub>t</sub>S<sub>i</sub> = η<sub>i</sub>S<sub>i</sub> + D S<sub>i</sub><sup>β</sup> ζ<sub>i</sub>, “keeps a Gaussian multiplicative (Gibrat) term”. Their claim is that Gibrat-only dynamics are insufficient, not that Gibrat is absent (<a href="https://arxiv.org/pdf/2011.09403">Verbavatz &amp; Barthelemy 2020</a>). A common citation, “Gibrat is not needed”, gets this wrong.</p>
+</div>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>Country</th><th class="n">Lévy index α of migration shocks</th><th class="n">Implied ζ = αβ <span class="mk mk--ih">derived</span></th></tr></thead>
+<tbody>
+<tr><td>France</td><td class="n">1.43 ± 0.07</td><td class="n">about 1.1</td></tr>
+<tr><td>US</td><td class="n">1.76 ± 0.07</td><td class="n">about 1.1</td></tr>
+<tr><td>UK</td><td class="n">1.32 ± 0.26</td><td class="n">about 0.9</td></tr>
+<tr><td>Canada</td><td class="n">1.69 ± 0.12</td><td class="n">about 0.85</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The implied ζ assumes the leading asymptotic term is S<sup>−(1+αβ)</sup>. “The β uncertainties of ±0.3–0.5 widen that to roughly 0.3–1.8, and the authors say the asymptote is reached only ‘for unrealistically large city sizes’.” The leading term is on the report's verify list.</p>
+<div class="prose block">
+<p><strong>Rank churn.</strong> The extracted table shows the Lévy model matching France (6.1 against 6.0 in the data) but over-predicting US and UK churn threefold, where Gabaix over-predicts it five- to sixfold <span class="mk mk--unv">tool-extracted; verify against Table 3</span>.</p>
+<p>In the report's assessment the paper is strongest as a measurement (α &lt; 2 migration shocks in four countries) and as a negative claim (“no reason in general to observe Zipf's law”), and weaker as a prediction of ζ. It is “the right structure: a measured migration tail predicts a size distribution and churn. It constrains ζ only loosely.” <strong>Grade <span class="grade" data-g="C">C</span> for any mechanism</strong>; Gabaix's barrier <span class="gq"><b>A (model)</b></span>.</p>
+</div>
+<div class="grid-sides">
+<div class="card side">
+<span class="who">Gabaix</span>
+<h4>Reflected Gibrat growth</h4>
+<p>Size-independent growth with a lower barrier gives ζ = 1/(1 − S<sub>min</sub>/S̄) → 1. The report calls this the Pareto-mean identity and grades it A (model).</p>
+</div>
+<div class="card side">
+<span class="who">Rozenfeld et al. 2008</span>
+<h4>Growth variance depends on size</h4>
+<p>On CCA clusters the standard deviation of growth “decreases as a power-law with city size”, contradicting the size-independent variance that Gabaix's derivation assumes.</p>
+</div>
+<div class="card side">
+<span class="who">Verbavatz and Barthelemy</span>
+<h4>Gibrat alone is insufficient</h4>
+<p>Heavy-tailed migration shocks (Lévy α 1.32–1.76) added to a Gibrat term; “no reason in general to observe Zipf's law”. The report records no reply from Gabaix to either measurement.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRIMATE -->
+<section class="wrap sec" id="primate" aria-labelledby="pr-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Primate cities</span><p class="note">Scorecard row 29. The DK-test and its null are explained on <a href="foundations-fitting.html#dragon-kings">Fitting and testing</a>.</p><p class="note">A king can be an outlier under the wrong null and ordinary under the right one.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="pr-h">The largest city often sits above the fitted tail, and the one formal test runs only against a power-law null</h2>
+<p>London, Paris, and Moscow with St Petersburg register as dragon-kings under a pure power-law null. Whether they would under a log-normal null has not been tested.</p>
+</div>
+<div class="prose">
+<p><strong>Laherrère and Sornette coined the “king effect”</strong> after noting “an outlier, Paris, which is much above the extrapolation” (<a href="https://arxiv.org/pdf/cond-mat/9801293">Laherrère &amp; Sornette 1998</a>). Their “world” kings, China and India, appear to be country populations rather than cities, a point the report flags as an extraction ambiguity.</p>
+<p><strong>The city-size researcher found no quantitative primacy test, but one exists.</strong> The Foundations report records that Pisarenko and Sornette's DK-test, designed so its p-value does not depend on the null exponent, flags London, Paris, and Moscow with St Petersburg as dragon-kings, and records Germany as a true negative (<a href="https://arxiv.org/abs/1104.5156">Pisarenko &amp; Sornette 2012</a>). The abstract confirms London (Great Britain), Moscow and St Petersburg (Russian Federation) and Paris (French agglomerations) as dragon-kings <span class="mk mk--ver">checked 30 September 2026</span>.</p>
+</div>
+<div class="grid-sides">
+<div class="card side">
+<span class="who">Pisarenko and Sornette</span>
+<h4>Capitals are dragon-kings</h4>
+<p>A test whose p-value does not depend on the null exponent flags London, Paris, and Moscow with St Petersburg; Germany is a true negative.</p>
+</div>
+<div class="card side">
+<span class="who">The Foundations report's caveat</span>
+<h4>The verdict depends on the null</h4>
+<p>“The null is a pure power law above a threshold, and if the true body is log-normal, the top city can look like an outlier under the wrong null and be consistent with the right one.” The Cities report applies this caveat “in full”.</p>
+</div>
+<div class="card side">
+<span class="who">Where it stands</span>
+<h4>Conditional</h4>
+<p>“Grade: outliers against a power-law null, reported; against a log-normal null, untested.” The report records no reply from Pisarenko and Sornette to the null caveat and no test of the capitals under a log-normal null.</p>
+</div>
+</div>
+<div class="prose block">
+<p><strong>Primacy correlates with politics</strong> (<a href="https://legacy.econ.tuwien.ac.at/hanappi/AgeSo/rp/Soo_2005.pdf">Soo 2005</a>). In 2015, 12% of 34 Sub-Saharan countries showed “primate city dominance” (ζ &lt; 0.85) (<a href="https://www.sciencedirect.com/science/article/pii/S0305750X25001937">Gomez Osorio &amp; Mykhnenko 2025</a> <span class="mk mk--rev">peer-reviewed</span>). A primate outlier flattens an OLS rank fit and barely moves an MLE on a large tail <span class="mk mk--inf">writer's inference</span>.</p>
+<p>The city-size notes had stated that “no dragon-king test exists for city systems”; the report corrects this, with the abstract re-read on 30 September 2026 and the power-law-null limit kept.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- RECENT -->
+<section class="wrap sec" id="recent" aria-labelledby="rec-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Recent work</span><p class="note">Peer-review status is given for every 2024–2026 item, as the report gives it.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="rec-h">Since 2020 the field has moved to gridded, satellite and Africapolis definitions, and there is still no global likelihood-ratio test</h2>
+<p>ζ is dynamic during urban transitions (<span class="grade" data-g="E">E</span>), and the new studies use bands, rank regressions and spatial corrections rather than formal model comparison.</p>
+</div>
+<div class="table-wrap t-wide">
+<table>
+<thead><tr><th>Study</th><th>Data</th><th>Finding</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td class="lead"><a href="https://www.sciencedirect.com/science/article/pii/S0305750X25001937">Gomez Osorio &amp; Mykhnenko 2025</a></td><td>6,496 African agglomerations; rank − ½ regression</td><td>23 of 34 countries fall in a 0.85–1.15 “Zipf band” in 2015. “The band is not a hypothesis test.”</td><td><span class="mk mk--rev">peer-reviewed</span></td></tr>
+<tr><td class="lead"><a href="https://www.nature.com/articles/s44284-025-00208-y">Xu et al. 2025</a></td><td>African cities since 1950</td><td>“A shift from dispersed to centralized city-size distributions”; super-linear built-up area against population</td><td><span class="mk mk--rev">peer-reviewed</span> <i>Nature Cities</i> 2:327</td></tr>
+<tr><td class="lead"><a href="https://ideas.repec.org/a/bla/jregsc/v61y2021i1p189-211.html">Düben &amp; Krause 2021</a> <span class="mk mk--dag">†</span></td><td>More than 10,000 geospatially defined cities</td><td>Zipf holds for “many but not all” countries</td><td>Journal article</td></tr>
+<tr><td class="lead"><a href="https://arxiv.org/html/2503.22463v2">Bergs &amp; Neumann</a></td><td>OECD countries</td><td>Coefficients of about 0.45–1.47 with spatial corrections</td><td><span class="mk mk--pre">preprint</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">“No peer-reviewed global study applies CSN (x<sub>min</sub>, bootstrap p) plus likelihood ratios against log-normal, dPLN and truncated forms to GHS-UCDB, GHS-SMOD or the Atlas of Urban Expansion.”</p>
+</div>
+</div>
+</section>
+
+<!-- URBAN FORM OPENER -->
+<section class="wrap sec" id="urban-form" aria-labelledby="uf-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Urban form and street networks</span><p class="note">Scorecard rows 30–44. Every D carries its method.</p><p class="note">Statistical fractals across Earth, sky and cities are graded on <a href="fractals-statistical.html#earth">Statistical fractals</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="uf-h">Urban form is fractal only in a limited-range, index sense; its firm results are geometric identities</h2>
+<p>In the report's summary, built-up D spans about 1.4–1.9 and is measured over about 1–1.5 decades; it rises toward 2 as land fills in, and no study reports an occupancy-matched null. DLA is falsified by cities' density profiles; correlated percolation fits town sizes with one fitted parameter; primal street degrees cannot be scale-free; dual-graph tails depend on how segments are merged; and total road length ∝ N<sup>0.5</sup> follows from geometry.</p>
+</div>
+<div class="table-wrap t-mid">
+<table class="gr">
+<thead><tr><th>Claim</th><th>Grade</th><th>One-line rationale (the report's)</th></tr></thead>
+<tbody>
+<tr><td class="lead"><a href="#built-up">Built-up D ≈ 1.7</a></td><td><span class="grade" data-g="E">E</span></td><td>Varies with city, epoch, method and threshold; ≤1.5 decades</td></tr>
+<tr><td class="lead"><a href="#growth-models">DLA as urban mechanism</a></td><td><span class="grade" data-g="X">X</span></td><td>Wrong density profile</td></tr>
+<tr><td class="lead"><a href="#growth-models">Correlated gradient percolation</a></td><td><span class="gq"><b>A (model)</b>; τ ≈ 2</span> <span class="grade" data-g="C">C</span></td><td>Uncorrelated 223/91 rejected; correlation exponent fitted</td></tr>
+<tr><td class="lead"><a href="#streets">Primal degree power law</a></td><td><span class="grade" data-g="X">X</span></td><td>Planarity</td></tr>
+<tr><td class="lead"><a href="#streets">Dual degree γ<sub>dual</sub> 2.0–2.5</a></td><td><span class="grade" data-g="C">C</span>/<span class="grade" data-g="E">E</span></td><td>Merge-rule dependent; Kalapala uses MLE</td></tr>
+<tr><td class="lead"><a href="#blocks">Block-area τ ≈ 1.9–2</a></td><td><span class="grade" data-g="C">C</span>/<span class="grade" data-g="E">E</span></td><td>Milan drifts 1.0 → 1.9</td></tr>
+<tr><td class="lead"><a href="#transport">Total length ∝ N<sup>0.5</sup></a></td><td><span class="gq"><b>A (geometry)</b></span></td><td>ℓ<sub>T</sub> ∝ √(N·A)</td></tr>
+<tr><td class="lead"><a href="#transport">Road length ∝ Pop<sup>0.85</sup></a></td><td><span class="grade" data-g="R">R</span></td><td>Geometric alternatives not excluded</td></tr>
+<tr><td class="lead"><a href="#heat-island">Building height ∝ Pop<sup>0.34</sup></a></td><td><span class="grade" data-g="R">R</span> <span class="gq">(theory</span> <span class="grade" data-g="X">X</span><span class="gq">)</span></td><td>1/6 outside CI</td></tr>
+<tr><td class="lead"><a href="#heat-island">Heat island</a></td><td><span class="grade" data-g="R">R</span><span class="gq">, logarithmic</span></td><td>Not a power law</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The report's grade table for this area, row for row.</p>
+<div class="prose block">
+<p><strong>The decisive tests are cheap with modern data.</strong> Building footprints span about 1 m to 100 km, five decades, and 10 m Sentinel built-up rasters are global. The tests the report lists are local-slope plateaus over three or more decades; ε/s collapse across cities and epochs; same-pipeline DLA, percolation, Eden and Makse surrogates; hull against accessible perimeter on the same boundaries; CSN refits of town and block sizes; and a merge-rule sweep for dual graphs. “None was found.”</p>
+</div>
+<p class="say"><b>What can be said</b>The report's website sentence: “Urban footprints show power-law-like scaling over one to one and a half decades, with fractal dimensions between about 1.4 and 1.9 that rise as cities fill in; these are useful complexity indices, not evidence of a universal fractal growth law.”</p>
+</div>
+</div>
+</section>
+
+<!-- BUILT-UP D -->
+<section class="wrap sec" id="built-up" aria-labelledby="bu-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Built-up D</span><p class="note">Scorecard rows 30, 31 and 44. Windows are in decades of box or chord size.</p><p class="note">How threshold and representation move a box-counting D is simulated on <a href="life-morphology.html#lab">Fractal morphology</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="bu-h">Built-up D ≈ 1.7 is a cross-city average measured over one to one and a half decades, and it rises as land fills in <span class="cat" data-c="caveat">Caveat required</span></h2>
+<p>Measured urban dimensions run from about 1.4 to 1.9 for built-up mass and 1.2 to 1.3 for boundaries, and each well-documented case has a short window, a drift, or both.</p>
+</div>
+<div class="table-wrap t-xwide">
+<table>
+<thead><tr><th>City</th><th>Data and method</th><th class="n">D (method)</th><th>Window</th><th>Note</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td class="lead">Cardiff, 1949 boundary</td><td>Computerized Richardson divider</td><td class="n">D<sub>div</sub> 1.15–1.33, narrowed to 1.23–1.29</td><td>Maximum chord range at most about 2.4 decades; fitted range narrower <span class="mk mk--ih">derived</span></td><td>“Greater irregularity at coarser scales”</td><td><a href="https://paul-longley.com/wp-content/uploads/2009/04/fracta-based-description-of-urban-form-1987.pdf">Batty &amp; Longley 1987</a></td></tr>
+<tr><td class="lead">Taunton</td><td>3,179 developed cells on a 50 m grid</td><td class="n">D<sub>mass</sub> 1.57–1.72; D₂ 1.57–1.64</td><td>Equivalent radius about 32 cells, so at most about 1.5 decades <span class="mk mk--ih">derived</span></td><td>Compared with 10,000-particle DLA clusters at 1.66–1.67</td><td><a href="https://paul-longley.com/wp-content/uploads/2009/04/urban-growth-and-form-1989.pdf">Batty, Longley &amp; Fotheringham 1989</a></td></tr>
+<tr><td class="lead">The DLA benchmark</td><td>Finite 10,000-particle DLA</td><td class="n">Under-reads the asymptotic 1.71 by about 0.05</td><td>—</td><td>The same size as the claimed city–DLA agreement (Turbulence report)</td><td>—</td></tr>
+<tr><td class="lead">Lisbon</td><td>Box counting, five dyadic sizes on 10 m pixels</td><td class="n">D<sub>box</sub> 1.42 (1960) → 1.61 (1990) → 1.66 (2004)</td><td>About 1.2 decades <span class="mk mk--ih">derived</span></td><td>Rises with infill</td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3402843/">Encarnação et al. 2012</a></td></tr>
+<tr><td class="lead">Beijing</td><td>30 m Landsat, 1984–2009</td><td class="n">D₀ 1.50 → 1.87</td><td>About 1.2 decades (master table, for Lisbon and Beijing)</td><td>Follows a logistic curve with “D<sub>max</sub> ≤ d<sub>E</sub> = 2”</td><td><a href="https://arxiv.org/pdf/1608.02053">Chen &amp; Huang, arXiv:1608.02053</a></td></tr>
+<tr><td class="lead">Tel Aviv</td><td>—</td><td class="n">—</td><td>—</td><td>Fractal as a whole only “after 1985”</td><td><a href="https://ideas.repec.org/a/sae/envirb/v27y2000i4p507-519.html">Benguigui et al. 2000</a> <span class="mk mk--dag">†</span></td></tr>
+<tr><td class="lead">Antwerp</td><td>Buildings and roads on the same territory</td><td class="n">Different D</td><td>—</td><td>D “should be used with caution”</td><td><a href="https://journals.sagepub.com/doi/abs/10.1068/b38218">Thomas &amp; Frankhauser 2013</a> <span class="mk mk--dag">†</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">The widely circulated per-city table from Batty and Longley's 1994 book (London about 1.7–1.8, Cardiff about 1.6) could not be opened and is <span class="mk mk--unv">unverified</span>. The 1.7 average rests on a secondary statement: “comparison between cities worldwide lead to an average of D = 1.7” (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3402843/">Encarnação et al. 2012</a>).</p>
+
+<h3 class="sub">The field's own programme names the uncertainties, and no urban study meets the dimension bar</h3>
+<div class="prose">
+<p>Chen's three uncertainties: scaling holds “only within certain scaling ranges”; constant versus variable study area changes the result; and the urban boundary lacks an objective definition (<a href="https://www.mdpi.com/1099-4300/22/9/961">Chen 2020</a>). He proposes local-slope “scaling behavior curves”, in which a non-fractal city “takes on a concave or convex curve”, and finds that Beijing in 2016 “departs from scaling” while Guangzhou does not (<a href="https://arxiv.org/pdf/2112.14032">Chen, arXiv:2112.14032</a>).</p>
+<p>The Morphology report's rule sets the bar: call D a dimension only with a local-slope plateau of at least one decade, preferably two, and otherwise call it a complexity index. <strong>“No urban study located meets that bar together with a bootstrap over grid origins and an occupancy-matched null.”</strong> Urban windows of about 1.2–1.5 decades fit Avnir's survey of physical fractals, where reported windows centre on about 1.3 decades (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998</a>). On the site's wording tiers, a window of one to two decades earns “limited-range fractal” only with a null and a benchmark, so without an occupancy-matched null this page calls urban D a complexity index, as the report does.</p>
+</div>
+
+<h3 class="sub">A rising D tracks rising fill</h3>
+<div class="prose">
+<p>A space-filling process viewed through a fixed window must show D climbing toward 2 as the built-up fraction P approaches 1, and lacunarity at r = 1 equals 1/P (Morphology report). Lisbon's +0.24 over 44 years and Beijing's +0.37 over 25 years are therefore what infill predicts <span class="mk mk--inf">writer's inference, following the fractal-form researcher</span>.</p>
+<p><strong>Grade <span class="grade" data-g="E">E</span> for “urban D ≈ 1.7”; <span class="grade" data-g="R">R</span> for individual measurements.</strong> In the report's words, D is “an occupancy- and time-dependent index, not the dimension of a scale-invariant set.” The single-polygon “FD = 2 ln P/ln S” used for 7,385–16,599 cities in a 2026 global study is “a unit-dependent shape index, not a scaling estimate” (<a href="https://www.nature.com/articles/s43247-026-03393-3">Wang et al. 2026</a> <span class="mk mk--rev">peer-reviewed</span>); it appears in the <a href="#not-power-laws">“regular but not power-law” box</a>.</p>
+</div>
+<p class="dns"><b>What this does not show</b>That cities are scale-invariant sets: no window reaches the one-to-two-decade plateau with a null, D rises with the built-up fraction and differs between buildings and roads, and no study separates structure from fill with an occupancy-matched null.</p>
+
+<h3 class="sub" id="neurons">Urban D is the same kind of number as neuronal D ≈ 1.4</h3>
+<div class="prose">
+<p>The report's bridge to fractal biology, of which this page carries only the urban-D parallel (the full bridge is on <a href="society.html#bridge">the section page</a>): <strong>“Urban D ≈ 1.7 is the same kind of number as neuronal D ≈ 1.4: a reproducible, pipeline-dependent complexity index over about one decade.”</strong> The Neurons report's crossover reading holds that an optimally wired tree looks like a wire below the spacing between its targets and fills space above it, so a D fitted over one decade indexes where the window sits relative to that spacing (see <a href="brain-morphology.html#crossover">the crossover reading</a>). For cities the mean gap between built patches takes the place of branch spacing, and the prediction is that D rises as gaps close. “Lisbon's 1.42 → 1.66 and Beijing's 1.50 → 1.87 track the built-up fraction, as the crossover reading predicts.” Chen's logistic D(t) with D<sub>max</sub> ≤ 2 is the urban counterpart of bipolar-cell D falling from 1.53 to 1.44 as arbor size grows (<a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025</a>).</p>
+</div>
+<div class="grid-sides">
+<div class="card side">
+<span class="who">The Taylor programme's position</span>
+<h4>Limited-range scaling is standard practice</h4>
+<p>Taylor, Micolich and Jonas answered Jones-Smith and Mathur that dismissing limited-range fractals would “eliminate approximately half” of published physical fractal studies (<a href="https://www.nature.com/articles/nature05399">Taylor, Micolich &amp; Jonas 2006</a>). With Avnir's typical window of about 1.3 decades, the report concludes that “on that standard, urban D is as legitimate as most physical D values.” The report gives the reply; it does not quote Jones-Smith and Mathur's own wording.</p>
+</div>
+<div class="card side">
+<span class="who">The crossover reading</span>
+<h4>It translates the fractal reading rather than refuting it</h4>
+<p>“A D that tracks fill fraction is still a useful, reproducible descriptor”, and the Neurons report asks whether D carries information <em>beyond</em> density and size.</p>
+</div>
+<div class="card side">
+<span class="who">What needs support</span>
+<h4>Information beyond fill</h4>
+<p>“A growing, filling system is expected to show a rising D whatever its underlying geometry. The claim that needs support is not ‘cities are fractal’ but ‘urban D carries structural information that fill fraction does not’.”</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GROWTH MODELS -->
+<section class="wrap sec" id="growth-models" aria-labelledby="gm-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">DLA and correlated percolation</span><p class="note">Scorecard rows 32–35. DLA growth is set out on <a href="physics-turbulence.html#growth">Turbulence, noise and growth</a>; percolation's exact 2D theory on <a href="physics-critical.html">Critical phenomena</a>.</p><p class="note">The coastline 4/3 coincidence is on <a href="earth-solid.html#coastlines">Solid Earth</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="gm-h">DLA matched cities' D and fails their density profile; correlated percolation fits town sizes with one fitted parameter</h2>
+<p>This is, in the report's words, “the cleanest case in the domain of a mechanism that matches one exponent and fails a second measurement of the same system.”</p>
+</div>
+
+<h3 class="sub" style="margin-top: 0">DLA is falsified by a second observable <span class="cat" data-c="caution">Cautionary example</span></h3>
+<div class="prose">
+<p>DLA was adopted because its D matched cities. It also predicts a power-law density profile, ρ(r) ∝ r<sup>(D−2)</sup>, which is r<sup>−0.29</sup> for DLA's dimension. Urban densities “have been more commonly fit to an exponential decay”, and DLA grows one dendritic cluster where “a real urban area is formed by a system of central places” (<a href="https://hmakse.ccny.cuny.edu/wp-content/uploads/2015/07/1998_Modelingurbangrowthpatterns.pdf">Makse et al. 1998</a>). <strong>Grade <span class="grade" data-g="X">X</span> for DLA as the mechanism of urban growth; <span class="grade" data-g="R">R</span> as a descriptive analogy.</strong></p>
+</div>
+<div class="grid-sides">
+<div class="card side">
+<span class="who">The DLA comparison</span>
+<h4>Matching dimensions</h4>
+<p>Batty, Longley and Fotheringham set Taunton's D<sub>mass</sub> 1.57–1.72 and D₂ 1.57–1.64 beside 10,000-particle DLA clusters at 1.66–1.67 (<a href="https://paul-longley.com/wp-content/uploads/2009/04/urban-growth-and-form-1989.pdf">1989</a>). The report notes that finite DLA under-reads its asymptotic 1.71 by about 0.05, the size of the claimed agreement.</p>
+</div>
+<div class="card side">
+<span class="who">Makse and colleagues</span>
+<h4>The wrong density profile and the wrong number of centres</h4>
+<p>Urban densities “have been more commonly fit to an exponential decay”, and “a real urban area is formed by a system of central places”. Their alternative is correlated percolation in a density gradient. Batty is a co-author of the 1998 paper, as the report's reference list records.</p>
+</div>
+<div class="card side">
+<span class="who">Where it stands</span>
+<h4>No defence of DLA recorded</h4>
+<p>The report records no reply defending DLA as the mechanism. Its lesson for biology: “a biological DLA claim should be tested on the radial density profile of the same arbor, not only on D.”</p>
+</div>
+</div>
+
+<h3 class="sub">Correlated percolation in a density gradient is better specified, and its uncorrelated limit is rejected</h3>
+<div class="prose">
+<p>Makse, Havlin and Stanley's model makes three testable predictions (<a href="https://www.nature.com/articles/377608a0">Makse, Havlin &amp; Stanley 1995</a> <span class="mk mk--dag">†</span>; <a href="https://hmakse.ccny.cuny.edu/wp-content/uploads/2015/07/1998_Modelingurbangrowthpatterns.pdf">Makse et al. 1998</a>):</p>
+<ul>
+<li>an accessible external perimeter D<sub>e</sub> ≈ 1.33 (uncorrelated) to 1.4 (strongly correlated);</li>
+<li>a frontier mass dimension of 1.89, numerically the 2D percolation value 91/48;</li>
+<li>a town-size exponent τ from 2.45 (uncorrelated) to 2.06 (strongly correlated).</li>
+</ul>
+</div>
+<div class="table-wrap t-narrow block" style="max-width: 40rem">
+<table>
+<thead><tr><th>Town sizes</th><th class="n">τ (density)</th></tr></thead>
+<tbody>
+<tr><td>Berlin 1920, 1945</td><td class="n">≈ 1.98</td></tr>
+<tr><td>London 1981</td><td class="n">1.96</td></tr>
+<tr><td>Great Britain 1981, 1991</td><td class="n">2.03</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Log-binned least squares on bins of 1.2<sup>k</sup>, with no MLE, x<sub>min</sub> or likelihood ratio.</p>
+<div class="prose block">
+<p><strong>The uncorrelated value is τ + σ = 187/91 + 36/91 = 223/91 ≈ 2.45</strong> <span class="mk mk--ih">derived; coordinator-checked</span>: the Fisher exponent plus σ, from integrating the cluster-number scaling function across a gradient. <strong>The data reject it.</strong> The fit to τ ≈ 2 therefore requires strong correlations, “with a correlation exponent that is fitted rather than measured from the same maps.” Grades: <span class="gq"><b>A (model)</b></span> for the model exponents; <span class="grade" data-g="C">C</span> for town-size τ ≈ 2 as an empirical regularity (“reproducible, pre-CSN, mechanism contested”). The frontier dimension 1.89 is “not independently measured on cities”: A (model), untested.</p>
+</div>
+
+<h3 class="sub">The 4/3 against 7/4 test is available and has not been run</h3>
+<div class="prose">
+<p>Makse reports that “values of D<sub>e</sub> between 1.2 and 1.4 are measured” for real urban boundaries. Cardiff's divider 1.23–1.29 lies below both the accessible perimeter (4/3) and the percolation hull (7/4, the gradient-percolation front of Sapoval, Rosso and Gouyet). The Earth report found “at least three independent theories give 4/3” for coastlines and clouds, so 4/3 alone has almost no discriminating power; the hull-versus-accessible-perimeter pair is the discriminating observable. <strong>“No urban study has measured both on the same boundary at two resolutions.”</strong> Boundary D ≈ 4/3 is graded <span class="grade" data-g="R">R</span> (scorecard row 35): one city, hull not measured.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STREETS -->
+<section class="wrap sec" id="streets" aria-labelledby="st-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Street networks</span><p class="note">Scorecard rows 36–39. Primal graph: intersections as nodes, segments as links. Dual graph: streets as nodes, crossings as links.</p><p class="note">The scale-free network dispute in general is on <a href="networks-graphs.html#scale-free">Scale-free networks and growth</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="st-h">Planarity forbids power-law degrees in primal street graphs; dual-graph tails depend on how segments are merged into streets</h2>
+<p>A street map can be drawn two ways. As intersections joined by segments, its degrees are capped by geometry. As streets joined where they cross, it can show heavy tails, but a street is whatever the merge rule says it is.</p>
+</div>
+
+<h3 class="sub" style="margin-top: 0">Primal street graphs are not scale-free, and cannot be <span class="cat" data-c="caution">Cautionary example</span></h3>
+<div class="prose">
+<p>Degrees are peaked, with ⟨k⟩ ≈ 2.4–2.8 and maxima around 5–8. “Most nodes have four neighbors” and “the degree rarely exceeds 5” (<a href="https://arxiv.org/pdf/1010.0302">Barthelemy 2011</a>). Planarity bounds E ≤ 3N − 6, so ⟨k⟩ &lt; 6. London's 163,878 intersections have ⟨k⟩ ≈ 2.44 and k<sub>max</sub> = 8 (<a href="https://ar5iv.arxiv.org/html/0903.5440">Masucci et al. 2009</a>). <strong>Grade <span class="grade" data-g="X">X</span> for any primal power law.</strong></p>
+</div>
+
+<h3 class="sub">Dual graphs show heavy tails whose exponent depends on the merge rule <span class="cat" data-c="caveat">Caveat required</span></h3>
+<div class="prose">
+<p>Barthelemy's review gives 2.0 &lt; γ<sub>dual</sub> &lt; 2.5 for the US, England and Denmark. The best-supported case is Kalapala, Sanwalani, Clauset and Moore: national networks from MapQuest routes, MLE with Monte Carlo KS (p ≥ 0.99), and “nearly three decades of relatively clean scaling” in the US. No likelihood ratio against the log-normal was reported (<a href="https://arxiv.org/html/physics/0510198">Kalapala et al. 2006</a>).</p>
+</div>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>Study</th><th>Merge rule and window</th><th class="n">γ<sub>dual</sub></th><th>Fit</th></tr></thead>
+<tbody>
+<tr><td class="lead">Kalapala et al. 2006, US</td><td>National network from MapQuest routes</td><td class="n">2.4</td><td>MLE, Monte Carlo KS p ≥ 0.99; nearly three decades</td></tr>
+<tr><td class="lead">Kalapala et al. 2006, England</td><td>National network</td><td class="n">2.2</td><td>MLE, Monte Carlo KS</td></tr>
+<tr><td class="lead">Kalapala et al. 2006, Denmark</td><td>National network</td><td class="n">2.4</td><td>MLE, Monte Carlo KS</td></tr>
+<tr><td class="lead">Porta, Crucitti &amp; Latora 2006, Ahmedabad</td><td>Merged by geometric continuity, not by name; one square mile; N = 1,239 streets</td><td class="n">2.5 ± 0.1</td><td>The only city they fit</td></tr>
+<tr><td class="lead">Porta, Crucitti &amp; Latora 2006, San Francisco</td><td>One square mile; N = 34</td><td class="n">—</td><td>For some cities “1 square mile is simply too small to let any order emerge”</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Sources: <a href="https://arxiv.org/html/physics/0510198">Kalapala et al. 2006</a>; <a href="https://webspace.maths.qmul.ac.uk/v.latora/crucitti_dual_853_pa06.pdf">Porta, Crucitti &amp; Latora 2006</a>.</p>
+<div class="prose block">
+<p>A long street's dual degree is roughly its length divided by block spacing, so the dual degree distribution is largely the street-length distribution after a subjective merge <span class="mk mk--inf">writer's inference</span>. Kalapala's model formalizes this as α = 1 + d<sub>p</sub>/d<sub>i</sub>. <strong>“No study sweeps the merge rule (angle threshold, name normalization) and shows γ<sub>dual</sub> is stable.”</strong> Grade <span class="grade" data-g="C">C</span>/<span class="grade" data-g="E">E</span>, with Kalapala at <span class="grade" data-g="C">C</span>.</p>
+</div>
+<p class="dns"><b>What this does not show</b>That γ<sub>dual</sub> is a property of the road network rather than of the rule that merges segments into streets, or that a power law beats a log-normal: Kalapala's MLE fit reported no likelihood ratio, and no study has swept the merge rule.</p>
+
+<h3 class="sub" id="blocks">Block areas cluster near τ ≈ 2, and in Milan the value evolved <span class="cat" data-c="caveat">Caveat required</span></h3>
+<div class="prose">
+<p>Dresden gives about 1.9 (<a href="https://arxiv.org/pdf/1010.0302">Barthelemy 2011</a>) and London about 2 (<a href="https://ar5iv.arxiv.org/html/0903.5440">Masucci et al. 2009</a>). In the Groane area north of Milan, τ = 1.9 ± 0.1 in 2007, <strong>rising from about 1.0 in 1833</strong> as exploration gave way to infill (<a href="https://www.nature.com/articles/srep00296">Strano et al. 2012</a>). The master table lists the method as a histogram. Grade <span class="grade" data-g="C">C</span> across cities; <span class="grade" data-g="E">E</span> within Milan. τ ≈ 2 is also the value of several unrelated mechanisms, which the report calls an overloaded number (<a href="#identifiability">below</a>).</p>
+<p><strong>Segment lengths are cutoff-dominated.</strong> London's segment lengths follow l<sup>−3.36</sup> with exponential cutoffs at 145 m and 2,000 m, so the power-law regime spans at most 1.1 decades <span class="mk mk--ih">derived</span>. Grade <span class="grade" data-g="R">R</span>.</p>
+</div>
+<p class="dns"><b>What this does not show</b>A fixed block-size exponent (Milan's moved from about 1.0 in 1833 to 1.9 in 2007) or a mechanism: τ ≈ 2 is shared with 2D percolation and with Zipf written as a density, the candidate mechanisms for blocks (random density variation, subdivision, leaf-venation optimization) have not been told apart, and the fits are histograms without x<sub>min</sub> selection or likelihood ratios.</p>
+</div>
+</div>
+</section>
+
+<!-- TRANSPORT -->
+<section class="wrap sec" id="transport" aria-labelledby="tp-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Transport geometry</span><p class="note">Scorecard rows 40–41. Road length against population (master-table row 6) belongs to urban scaling and is graded on <a href="society-urban.html">the urban scaling page</a>.</p><p class="note">WBE's network theory is assessed on <a href="life-metabolic.html#networks">Metabolic scaling and networks</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="tp-h">Transport scaling is mostly geometry: total road length grows as √(N·A), and subway length is linear in the number of stations <span class="cat" data-c="safe">Headline, with caveat</span></h2>
+<p>These are the strongest results on the page because they follow from counting dimensions, and the data confirm them. What they test is uniform coverage, not a growth mechanism.</p>
+</div>
+<div class="hl">
+<div><span class="k">Observable</span><span>Total road length ℓ<sub>T</sub> against the number of nodes N in area A; rail and subway length against stations.</span></div>
+<div><span class="k">Convention</span><span>Exponent of a regression of length on N; 0.5 from ℓ<sub>T</sub> ∝ √(N·A).</span></div>
+<div><span class="k">Range</span><span>Not given in decades by the report. Data: “various” (roads); more than 50 rail networks; 138 subways.</span></div>
+<div><span class="k">Reads as</span><span><span class="gq"><b>A (geometry)</b></span>. Fitted by regression.</span></div>
+</div>
+<div class="prose">
+<p><strong>Total road length ∝ N<sup>0.5</sup> is fixed by counting dimensions.</strong> With intersection spacing ℓ₁ ∝ 1/√ρ, total length ℓ<sub>T</sub> ∝ N·ℓ₁ ∝ √(N·A). Barthelemy reports ℓ<sub>T</sub> = μN<sup>β</sup> with β ≈ 0.49 (here β is Barthelemy's symbol, not the urban-scaling exponent), and Milan's growth gives 0.54 (<a href="https://www.nature.com/articles/srep00296">Strano et al. 2012</a>). Barthelemy 2011 is a review; the primary source of 0.49 was not identified. “The data test uniform coverage, not a growth mechanism.”</p>
+<p><strong>Rail and subway lengths are geometry too.</strong> Railway length scales with station number as 0.50 ± 0.08 (R² = 0.87). Subway length is linear in station number (L ≈ 1.13·N<sub>s</sub>) because interstation distance is fixed at about 1.2 km, near a walking scale (<a href="https://arxiv.org/pdf/1407.3915">Louf, Roth &amp; Barthelemy 2014</a>). Both are <span class="gq"><b>A (geometry)</b></span>. Subway branch counts scale roughly as the square root of station numbers, and the claimed “convergence towards a unique network shape” has no reported uncertainties (<a href="https://arxiv.org/abs/1105.5294v3">Roth et al. 2012</a>; the number of networks it covers is on the report's verify list). Grade <span class="grade" data-g="R">R</span>.</p>
+<p><strong>Road length against population cannot separate Bettencourt's 5/6 from geometry.</strong> The US value is 0.849 ± 0.038 (R² = 0.65; whether ± is a standard error or a 95% interval is on the report's verify list). Combining ℓ<sub>T</sub> ∝ √(N·A) with area ∝ Pop<sup>2/3</sup> and node density rising modestly with population gives exponents between about 0.67 and 1 with no interaction theory <span class="mk mk--ih">derived; illustrative</span>. Grade <span class="grade" data-g="R">R</span>, mechanism contested.</p>
+</div>
+<p class="dns"><b>What this does not show</b>A growth law or an optimization principle: the exponents follow from uniform coverage and a fixed spacing, so agreement with data tests geometry, and the report gives no decade range for these fits.</p>
+
+<h3 class="sub">The analogy to vasculature is framing, not shared mechanism</h3>
+<div class="prose">
+<p>Samaniego and Moses used metabolic scaling theory as the template for 425 US cities. They found per-capita road capacity “independent of the spatial extent of cities”, and identified decentralization as the key difference from vascular networks (<a href="https://www.jtlu.org/index.php/jtlu/article/view/29">Samaniego &amp; Moses 2008</a>). The Metabolic report records that WBE's space-filling length rule “fails / indeterminate” in real vasculature (length exponents 0.17–1.40, none equal to 1/3). Urban networks are loopy, decentralized and planar. Bettencourt's 5/6 comes from area-filling plus bounded effort, not from WBE's branching algebra; “the two share the phrase ‘space-filling’ and not much else.” One real commonality: in both, a fixed terminal unit (a capillary, a walking catchment of about 500 m) generates the geometric exponent <span class="mk mk--inf">writer's inference</span>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HEIGHTS AND HEAT -->
+<section class="wrap sec" id="heat-island" aria-labelledby="hi-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Heights and heat</span><p class="note">Scorecard rows 42–44.</p><p class="note">A logarithmic law and a threshold are regularities, not power laws.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="hi-h">Building heights miss the theory's prediction, and the heat island grows with the logarithm of city size, not as a power law</h2>
+<p>Beyond fractals, the report assesses two size relations of urban morphology: one regression whose theoretical value lies outside its interval, and one law that is not a power law at all.</p>
+</div>
+<div class="prose">
+<p><strong>Mean downtown building height scales with population as N<sup>0.34</sup> [0.25, 0.42]</strong> across 12 North American cities (about 4.8 million buildings), with R² = 0.87. <strong>The theory's 1/6 lies outside the interval</strong> (<a href="https://sfi-edu.s3.amazonaws.com/sfi-edu/production/uploads/sfi-com/dev/uploads/filer/9a/59/9a590f1b-b113-4681-b8ea-ee1b076e48df/15-12-045.pdf">Schläpfer, Lee &amp; Bettencourt 2015</a> <span class="mk mk--pre">SFI working paper</span>). The master table gives the population range as more than two decades. Grade <span class="grade" data-g="R">R</span> for the regression; <span class="grade" data-g="X">X</span> for the prediction.</p>
+<p><strong>Surface urban heat-island intensity</strong> across the 5,000 largest European urban clusters “increases with the logarithm of the city size”, by about +0.4 °C per doubling, with R² = 0.34 (<a href="https://www.nature.com/articles/s41598-017-04242-2">Zhou, Rybski &amp; Kropp 2017</a>). That is a logarithmic law, <span class="grade" data-g="R">R</span>, and not a power law. Its D<sub>f</sub> effect (compact is hotter) partly encodes compactness, the same occupancy confound as built-up D.</p>
+</div>
+<div class="notpl" id="not-power-laws">
+<span class="eyebrow">Regular, but not power-law</span>
+<p>The report's website notes exclude these as power laws and allow them only in a box like this one.</p>
+<ul>
+<li><strong>Heat island against city size</strong> <span class="cat" data-c="excl">Not a power law</span>. Logarithmic: about +0.4 °C per doubling across 5,000 European clusters, R² = 0.34. Grade R (not PL).</li>
+<li><strong>Global single-polygon “FD”</strong> <span class="cat" data-c="excl">Not a power law</span>. FD = 2 ln P / ln S on one polygon per city, for 7,385–16,599 cities: “a unit-dependent shape index, not a scaling estimate”. In the report's measurement table it “returns a number for any shape”. Graded “Not a scaling estimate”.</li>
+</ul>
+<p class="small muted">The report's list also excludes the critical community size, effective-distance arrival, Marchetti's constant, Dunbar's 150 and H5N1 chains; those belong to the other society pages and to Networks.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FRAMES -->
+<section class="wrap sec" id="frames" aria-labelledby="fr-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Definitions and frames</span><p class="note">The rows of the report's measurement table that concern city sizes, urban D and street networks. The full table and the minimum reporting standard are on <a href="society.html#measurement">the section page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="fr-h">Definitions, truncation points and fill fractions set these exponents before any city does</h2>
+<p>“A social exponent is a property of a counting system before it is a property of a society.” For city sizes and urban form the counting decisions are where a city ends, where the list is cut, and what pixel size and threshold call land built up.</p>
+</div>
+<div class="table-wrap t-wide">
+<table>
+<thead><tr><th>Mechanism</th><th>Domain</th><th>Direction</th><th>Key evidence</th></tr></thead>
+<tbody>
+<tr><td class="lead">Population cutoff</td><td>City sizes (and urban scaling)</td><td><span class="dir">ζ set by the cut</span></td><td>US places 1.42 → 0.86</td></tr>
+<tr><td class="lead">Top-N truncation of a log-normal</td><td>City sizes</td><td><span class="dir">Manufactures any ζ</span>, including 1 at the right depth</td><td>σ = 1.75: top 135 → 1.8, top 1,000 → 1.4 <span class="mk mk--ih">derived</span></td></tr>
+<tr><td class="lead">Unit of analysis (nation vs union vs state)</td><td>City sizes</td><td><span class="dir">Breaks or makes Zipf</span></td><td>EU aggregate not Zipfian (Cristelli)</td></tr>
+<tr><td class="lead">Clustering length ℓ and threshold S*</td><td>City sizes</td><td><span class="dir">Tunes ζ toward 1</span></td><td>ζ within 5% of 1 only for ℓ 2.5–3.5 km</td></tr>
+<tr><td class="lead">Built-up threshold, resolution, fill fraction</td><td>Urban D</td><td><span class="dir">D rises with fill</span>; lacunarity = 1/P at r = 1</td><td>Lisbon, Beijing drifts; 10 m to 0.93 km pixels across studies</td></tr>
+<tr><td class="lead">Single-polygon perimeter–area “FD”</td><td>Urban D</td><td><span class="dir">Returns a number for any shape</span></td><td>Unit-dependent (Wang et al. 2026)</td></tr>
+<tr><td class="lead">Dual-graph merge rule and window</td><td>Street networks</td><td><span class="dir">Manufactures heavy tails</span>; γ<sub>dual</sub> 2.0–2.5</td><td>Named street vs angle continuity; N = 34 in one square mile</td></tr>
+<tr><td class="lead">Planarity</td><td>Street networks</td><td><span class="dir">Forbids</span> primal power laws</td><td>k ≤ 5–8</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows from the report's table “How definitions, denominators and sampling frames manufacture or distort social power laws”, in its wording. The population-cutoff row is shared with urban scaling, where it also governs whether superlinearity appears.</p>
+<div class="prose block">
+<p><strong>The modifiable areal unit problem appears in three guises.</strong> Urban scaling shows it as definitional sensitivity (on <a href="society-urban.html#definitions">the urban scaling page</a>). City sizes show it in a second guise: Soo's switch from cities to agglomerations lowers ζ by about 0.25–0.3, Rozenfeld's ℓ tunes ζ toward 1, and the Cristelli coherence argument makes the unit of analysis a parameter. Urban fractal dimension shows it in a third: the study area, constant or growing, changes D (Chen), and Tel Aviv is fractal only as a whole and only after 1985. The report's remedy, common to all three: “report the exponent as a surface over a pre-registered grid of definitions, as Arcaute and Cottineau do, not as one number.”</p>
+<p><strong>Cutoffs and truncation: the exponent follows the frame.</strong> For city sizes, truncation dominates definition on administrative data. Zipf “for the top 20” includes ζ = 1 in 19–42% of log-normal draws, and Fazio and Modica's crossing of 1.0 in two separate ranges is the empirical counterpart. The remedy is to report ζ against the cut, as CSN's x<sub>min</sub> scan does.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DERIVED -->
+<section class="wrap sec" id="derived" aria-labelledby="der-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Derived exponents</span><p class="note">The rows of the report's derived-exponents table that concern this page. The full table is on <a href="society.html#derived">the section page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="der-h">The derived numbers that hold here are geometric; the model-exact ones are rejected, untested or need a fitted parameter</h2>
+<p>The report asks of every derived number whether the derivation is independent of the data used to test it, and whether the data confirm it. Across all seven areas, “no social-system derivation has been confirmed by an independent measurement at the precision its authors claim.”</p>
+</div>
+<div class="table-wrap t-xwide">
+<table>
+<thead><tr><th>Result</th><th>Derivation</th><th>Derived value</th><th>Independent of the data?</th><th>Data confirm it?</th><th>Grade</th></tr></thead>
+<tbody>
+<tr><td class="lead">Total road length</td><td>Spacing ℓ₁ ∝ 1/√ρ ⇒ ℓ<sub>T</sub> ∝ √(N·A)</td><td class="n">N<sup>0.5</sup></td><td>Yes (dimension counting)</td><td><strong>Yes:</strong> 0.49 (Barthelemy), 0.54 (Milan)</td><td><span class="gq"><b>A (geometry)</b></span></td></tr>
+<tr><td class="lead">Railway and subway length</td><td>Uniform coverage; fixed interstation spacing</td><td class="n">0.5; 1</td><td>Yes</td><td>Yes: 0.50 ± 0.08; L ≈ 1.13 N<sub>s</sub></td><td><span class="gq"><b>A (geometry)</b></span></td></tr>
+<tr><td class="lead">Makse correlated percolation</td><td>Gradient percolation: τ + σ</td><td class="n">Uncorrelated 223/91 ≈ 2.45 (= 187/91 + 36/91) <span class="mk mk--ih">derived; coordinator-checked</span>; strongly correlated 2.06</td><td>Uncorrelated value yes; correlated value needs a fitted correlation exponent</td><td><strong>Uncorrelated: No</strong> (data ≈ 2.0). Correlated: fits, with one free parameter</td><td><span class="gq"><b>A (model)</b>; uncorrelated</span> <span class="grade" data-g="X">X</span><span class="gq">; correlated</span> <span class="grade" data-g="C">C</span> <span class="gq">(fit)</span></td></tr>
+<tr><td class="lead">Makse frontier dimension</td><td>Percolation 91/48</td><td class="n">1.89</td><td>Yes</td><td>Not independently measured on cities</td><td><span class="gq"><b>A (model)</b>, untested</span></td></tr>
+<tr><td class="lead">DLA density profile</td><td>ρ(r) ∝ r<sup>(D−2)</sup></td><td class="n">r<sup>−0.29</sup></td><td>Yes</td><td><strong>No:</strong> exponential profiles</td><td><span class="grade" data-g="X">X</span></td></tr>
+<tr><td class="lead">Building height</td><td>Theory</td><td class="n">1/6</td><td>Yes</td><td><strong>No:</strong> 0.34 [0.25, 0.42]</td><td><span class="grade" data-g="X">X</span></td></tr>
+<tr><td class="lead">Verbavatz–Barthelemy migration shocks</td><td>Lévy SDE with Gibrat term; leading term S<sup>−(1+αβ)</sup></td><td class="n">ζ = αβ ≈ 0.85–1.1 <span class="mk mk--ih">derived</span> (range ~0.3–1.8 with errors)</td><td>Inputs measured independently</td><td>ζ loosely constrained; churn matched in France only</td><td><span class="grade" data-g="C">C</span></td></tr>
+<tr><td class="lead">Gabaix reflecting barrier</td><td>Pareto mean S̄ = ζS<sub>min</sub>/(ζ − 1)</td><td class="n">ζ = 1/(1 − S<sub>min</sub>/S̄) → 1</td><td>No: an identity (Economics report)</td><td>Identity</td><td><span class="gq"><b>A (model)</b>, interpretation</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows of the report's table “Derived exponents and their tests”, in its wording.</p>
+<div class="prose block">
+<p><strong>“The three strongest derived numbers are geometric.”</strong> Road length ∝ N<sup>0.5</sup> and subway length ∝ stations follow from dimension counting, and they hold. (The third, the sum rule of urban scaling, is on <a href="society-urban.html">the urban scaling page</a>.) Among the model results on this page, 223/91 is rejected, so the fit needs a fitted correlation exponent. “The one derivation with independently measured inputs, Verbavatz–Barthelemy, is the right structure: a measured migration tail predicts a size distribution and churn. It constrains ζ only loosely.”</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- IDENTIFIABILITY -->
+<section class="wrap sec" id="identifiability" aria-labelledby="id-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Same exponent, many roads</span><p class="note">The full identifiability synthesis is on <a href="society.html#identifiability">the section page</a>.</p><p class="note">The report's section on self-organized criticality treats wars, strikes and epidemics; it makes no SOC claim for city sizes or urban form.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="id-h">τ ≈ 2 and 4/3 each arise from several unrelated mechanisms, so only a second observable discriminates, and none has been measured on cities</h2>
+<p>“A CSN-certified social exponent therefore identifies at most ‘log-scale structure over some decades’.” Two of the six numbers the report finds recurring belong to this page.</p>
+</div>
+<div class="two">
+<div class="card">
+<span class="eyebrow">τ ≈ 2 for town sizes and block areas is at once</span>
+<ul class="small" style="margin: var(--s-3) 0 0; padding-left: 1.1em; display: grid; gap: var(--s-1)">
+<li>the 2D percolation Fisher exponent (187/91 ≈ 2.055);</li>
+<li>the strongly correlated gradient-percolation limit (2.06);</li>
+<li>Zipf expressed as a density (1 + ζ with ζ ≈ 1);</li>
+<li>the block-area exponent of street networks (1.9–2.0);</li>
+<li>the Metabolic report's forest-size −2, of which “a −2 slope therefore identifies no mechanism”.</li>
+</ul>
+<p class="small" style="margin-top: var(--s-3)">The Earth report found 187/91 appearing “by accident” for lakes, clouds and fires. “A likelihood ratio between hypotheses that predict the same value is about 1.”</p>
+</div>
+<div class="card">
+<span class="eyebrow">4/3 and 7/4</span>
+<p class="small" style="margin-top: var(--s-3)">4/3 is the accessible perimeter of percolation and gradient percolation, Sapoval's damped-erosion coast and SLE κ = 8/3 (Earth report). It is also Makse's urban D<sub>e</sub>. 7/4 is the percolation hull. <strong>“No urban study has measured both on the same boundary.”</strong></p>
+</div>
+</div>
+<div class="table-wrap t-wide block">
+<table>
+<thead><tr><th>Exponent</th><th>Candidate mechanisms</th><th>Discriminating prediction</th><th>Has it been done?</th></tr></thead>
+<tbody>
+<tr><td class="lead">τ ≈ 2 (towns)</td><td>Correlated gradient percolation; Zipf random growth; hierarchical subdivision</td><td>Measured occupancy correlation exponent predicting τ and D<sub>e</sub>; frontier dimension 1.89; cutoff scaling with gradient</td><td><strong>No</strong></td></tr>
+<tr><td class="lead">τ ≈ 2 (blocks)</td><td>Random density variation; subdivision; leaf-venation optimization</td><td>Block-shape factor distribution at fixed area; τ against infill stage (Milan 1.0 → 1.9)</td><td>Typology yes (Louf &amp; Barthelemy); mechanism test <strong>no</strong></td></tr>
+<tr><td class="lead">γ<sub>dual</sub> 2.0–2.5</td><td>Street-length heterogeneity; hierarchy</td><td>Stability under merge-rule sweep; α = 1 + d<sub>p</sub>/d<sub>i</sub> from measured dimensions</td><td><strong>No</strong></td></tr>
+<tr><td class="lead">D<sub>e</sub> ≈ 4/3 (boundaries)</td><td>Accessible perimeter; damped erosion; SLE</td><td>Hull 7/4 at fine resolution vs 4/3 at coarse on the same boundary</td><td><strong>No</strong></td></tr>
+<tr><td class="lead">ζ ≈ 1 (cities)</td><td>Reflected Gibrat; Simon; dPLN; Lévy migration</td><td>Growth variance against size; rank churn; age–size relation; migration-tail inputs</td><td>Variance <strong>contradicts Gabaix</strong>; churn matches France only</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows of the report's table of discriminating tests that concern this page, in its wording.</p>
+</div>
+</div>
+</section>
+
+<!-- SCORECARD -->
+<section class="wrap sec" id="scorecard" aria-labelledby="sc-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">The scorecard</span><p class="note">Rows 19–44 of the report's 94-row master claim table. The full table is on <a href="society.html#table">the section page</a>.</p><p class="note">“dec” decades; “LS” least squares; “ML” maximum likelihood; “LN” log-normal; “LR” likelihood ratio; “[d]” derived; “ccdf” survival exponent.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="sc-h">Twenty-six claims: nothing empirical rises above C, and the only A labels belong to models and geometry</h2>
+<p>The strongest empirical rows, bottom-up Zipf, town-size τ ≈ 2 and Verbavatz–Barthelemy's mechanism, are C. “A (model)” and “A (geometry)” mark exact results inside a model or fixed by counting dimensions. The table can be filtered by domain or by the way the report's website notes say each claim should be presented.</p>
+</div>
+<div class="controls">
+<div class="seg" id="sc-seg" role="group" aria-label="Filter the scorecard" data-filter-target="#sc-body" data-attr="k">
+<button type="button" data-value="all" aria-pressed="true">All</button>
+<button type="button" data-value="size" aria-pressed="false">City sizes</button>
+<button type="button" data-value="form" aria-pressed="false">Urban form and networks</button>
+<button type="button" data-value="safe" aria-pressed="false">Headline, with caveat</button>
+<button type="button" data-value="caveat" aria-pressed="false">Caveat required</button>
+<button type="button" data-value="caution" aria-pressed="false">Cautionary</button>
+<button type="button" data-value="excl" aria-pressed="false">Not a power law</button>
+</div>
+<input class="search" id="sc-search" type="search" placeholder="Search claims, methods, data" aria-label="Search the scorecard" data-search-target="#sc-table">
+<span class="count" id="sc-count" aria-live="polite"></span>
+</div>
+<div class="table-wrap t-xwide">
+<table class="sc" id="sc-table">
+<thead><tr><th>#</th><th>Claim</th><th>Grade</th><th>Form</th><th>Exponent (convention)</th><th>Data; decades</th><th>Method</th><th>Alternatives tested</th><th>Rationale</th><th>Presented as</th></tr></thead>
+<tbody id="sc-body">
+<tr data-k="size caution"><td>19</td><td class="lead">ζ = 1 universal</td><td><span class="grade" data-g="X">X</span></td><td>Pareto</td><td>1 (ccdf)</td><td>73 countries</td><td>OLS, Hill</td><td>ζ = 1 test</td><td>Rejected 53/73 (OLS), 30/73 (Hill)</td><td><span class="cat" data-c="caution">Cautionary: “Zipf everywhere”</span></td></tr>
+<tr data-k="size none"><td>20</td><td class="lead">Cross-country ζ</td><td><span class="grade" data-g="E">E</span></td><td>Pareto</td><td>0.73–1.72</td><td>Soo; MetaZipf SD 0.28</td><td>OLS, Hill</td><td>—</td><td>~40% of variance technical</td><td>—</td></tr>
+<tr data-k="size none"><td>21</td><td class="lead">Literature mean near 1</td><td><span class="grade" data-g="R">R</span></td><td>Meta</td><td>Lotka 1.025 (opposite direction)</td><td>1,962 estimates</td><td>Meta-regression</td><td>—</td><td>Average over frames</td><td>—</td></tr>
+<tr data-k="size caveat"><td>22</td><td class="lead">Bottom-up Zipf US, GB</td><td><span class="grade" data-g="C">C</span></td><td>Pareto</td><td>0.97 ± 0.03; 1.07 ± 0.03</td><td>CCA; ~3 dec [d]</td><td>Rank OLS + curvature</td><td>Curvature only</td><td>No LR; ℓ tuned; GB borderline</td><td><span class="cat" data-c="caveat">Caveat required</span></td></tr>
+<tr data-k="size none"><td>23</td><td class="lead">US places truncation</td><td><span class="grade" data-g="E">E</span></td><td>Pareto</td><td>1.42 → 0.86</td><td>25,359 places</td><td>Rank − ½, KS</td><td>PL vs LN by cut</td><td>ζ set by cut point</td><td>—</td></tr>
+<tr data-k="size none"><td>24</td><td class="lead">Top-N LN mimics ζ</td><td><span class="gq"><b>[d]</b></span></td><td>Local slope h(z)/σ</td><td>1.8 (top 135), 1.4 (top 1,000) at σ = 1.75</td><td>Simulation</td><td>Hill MC</td><td>—</td><td>Reproduces Malevergne 1.4</td><td>—</td></tr>
+<tr data-k="size none"><td>25</td><td class="lead">Europe 1300–1800</td><td><span class="grade" data-g="E">E</span><span class="gq">; ζ = 1</span> <span class="grade" data-g="X">X</span></td><td>Pareto</td><td>ζ 1.32–1.53</td><td>2,135 cities; n<sub>tail</sub> 106–203</td><td>CSN</td><td>LN indistinguishable</td><td>PL rejected 4/6 centuries</td><td>—</td></tr>
+<tr data-k="size none"><td>26</td><td class="lead">Night-light natural-city areas</td><td><span class="grade" data-g="R">R</span></td><td>Pareto</td><td>ζ ≈ 1 (areas)</td><td>~30,000/yr</td><td>CSN</td><td>None vs LN</td><td>Areas, not populations</td><td>—</td></tr>
+<tr data-k="size none"><td>27</td><td class="lead">Gabaix barrier</td><td><span class="gq"><b>A (model)</b></span></td><td>ζ = 1/(1 − S<sub>min</sub>/S̄)</td><td>→ 1</td><td>Theory</td><td>Theorem</td><td>—</td><td>Pareto-mean identity</td><td>—</td></tr>
+<tr data-k="size none"><td>28</td><td class="lead">Migration-shock mechanism</td><td><span class="grade" data-g="C">C</span></td><td>Lévy SDE</td><td>Lévy α 1.32–1.76; ζ ≈ 0.85–1.1 [d]</td><td>FR, US, UK, CA</td><td>MLE</td><td>Gaussian vs Lévy</td><td>Keeps Gibrat term; churn matches France only</td><td>—</td></tr>
+<tr data-k="size none"><td>29</td><td class="lead">Capitals as dragon-kings</td><td><span class="gq"><b>Conditional</b></span></td><td>DK test</td><td>—</td><td>London, Paris, Moscow</td><td>Pisarenko–Sornette</td><td>PL null only</td><td>Untested vs LN null</td><td>—</td></tr>
+<tr data-k="form caveat"><td>30</td><td class="lead">Built-up D ≈ 1.7</td><td><span class="grade" data-g="E">E</span></td><td>Box, mass</td><td>D 1.4–1.9</td><td>≤1.5 dec</td><td>LS on log–log</td><td>None</td><td>Tracks fill, method, epoch</td><td><span class="cat" data-c="caveat">Caveat required</span></td></tr>
+<tr data-k="form caveat"><td>31</td><td class="lead">Lisbon, Beijing D(t)</td><td><span class="grade" data-g="E">E</span></td><td>Box</td><td>1.42 → 1.66; 1.50 → 1.87</td><td>~1.2 dec</td><td>LS</td><td>Logistic D(t)</td><td>Rises with infill</td><td><span class="cat" data-c="caveat">Caveat required</span></td></tr>
+<tr data-k="form caution"><td>32</td><td class="lead">DLA as urban mechanism</td><td><span class="grade" data-g="X">X</span></td><td>ρ(r) ∝ r<sup>(D−2)</sup></td><td>D ≈ 1.71</td><td>Density profiles</td><td>—</td><td>Exponential profile</td><td>Wrong density profile</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+<tr data-k="form none"><td>33</td><td class="lead">Correlated gradient percolation</td><td><span class="gq"><b>A (model)</b></span></td><td>Model</td><td>D<sub>e</sub> 1.33–1.4; τ 2.45 → 2.06</td><td>Theory</td><td>Analytic/sim</td><td>—</td><td>223/91 uncorrelated [d]</td><td>—</td></tr>
+<tr data-k="form none"><td>34</td><td class="lead">Town-size τ ≈ 2</td><td><span class="grade" data-g="C">C</span></td><td>Power law</td><td>τ 1.96–2.03</td><td>Berlin, London, GB</td><td>Log-binned LS</td><td>None</td><td>Pre-CSN; uncorrelated model rejected</td><td>—</td></tr>
+<tr data-k="form none"><td>35</td><td class="lead">Boundary D ≈ 4/3</td><td><span class="grade" data-g="R">R</span></td><td>Divider</td><td>D<sub>div</sub> 1.23–1.29 (Cardiff)</td><td>≤2.4 dec</td><td>Divider</td><td>—</td><td>One city; hull not measured</td><td>—</td></tr>
+<tr data-k="form caution"><td>36</td><td class="lead">Primal street degree scale-free</td><td><span class="grade" data-g="X">X</span></td><td>Power law</td><td>—</td><td>Many cities</td><td>—</td><td>—</td><td>Planarity caps k</td><td><span class="cat" data-c="caution">Cautionary</span></td></tr>
+<tr data-k="form caveat"><td>37</td><td class="lead">Dual street degree</td><td><span class="grade" data-g="C">C</span>/<span class="grade" data-g="E">E</span></td><td>Power law</td><td>γ<sub>dual</sub> 2.0–2.5</td><td>US, England, Denmark; ~3 dec (US)</td><td>MLE + KS (Kalapala)</td><td>None vs LN</td><td>Merge-rule dependent</td><td><span class="cat" data-c="caveat">Caveat required</span></td></tr>
+<tr data-k="form caveat"><td>38</td><td class="lead">Block areas</td><td><span class="grade" data-g="C">C</span>/<span class="grade" data-g="E">E</span></td><td>Power law</td><td>τ 1.9 ± 0.1; Milan 1.0 → 1.9</td><td>Dresden, London, Milan</td><td>Histogram</td><td>—</td><td>Evolves with infill</td><td><span class="cat" data-c="caveat">Caveat required</span></td></tr>
+<tr data-k="form none"><td>39</td><td class="lead">Segment lengths</td><td><span class="grade" data-g="R">R</span></td><td>PL with cutoffs</td><td>−3.36</td><td>London; 1.1 dec [d]</td><td>Fitted form</td><td>—</td><td>Cutoff-dominated</td><td>—</td></tr>
+<tr data-k="form safe"><td>40</td><td class="lead">Total road length ∝ N<sup>0.5</sup></td><td><span class="gq"><b>A (geometry)</b></span></td><td>Geometry</td><td>0.49–0.54</td><td>Various</td><td>Regression</td><td>—</td><td>ℓ<sub>T</sub> ∝ √(N·A)</td><td><span class="cat" data-c="safe">Headline, with caveat</span></td></tr>
+<tr data-k="form safe"><td>41</td><td class="lead">Rail and subway length</td><td><span class="gq"><b>A (geometry)</b></span></td><td>Geometry</td><td>0.50 ± 0.08; 1</td><td>&gt;50 rail; 138 subways</td><td>Regression</td><td>—</td><td>Fixed spacing</td><td><span class="cat" data-c="safe">Headline, with caveat</span></td></tr>
+<tr data-k="form none"><td>42</td><td class="lead">Building height ∝ N<sup>α</sup></td><td><span class="grade" data-g="R">R</span><span class="gq">; 1/6</span> <span class="grade" data-g="X">X</span></td><td>Regression</td><td>0.34 [0.25, 0.42]</td><td>12 cities; &gt;2 dec</td><td>OLS</td><td>—</td><td>Prediction outside CI</td><td>—</td></tr>
+<tr data-k="form excl"><td>43</td><td class="lead">Heat island vs size</td><td><span class="grade" data-g="R">R</span> <span class="gq">(not PL)</span></td><td>Log law</td><td>+0.4 °C per doubling</td><td>5,000 clusters</td><td>Regression</td><td>—</td><td>R² 0.34</td><td><span class="cat" data-c="excl">Not a power law</span></td></tr>
+<tr data-k="form excl"><td>44</td><td class="lead">Global single-polygon “FD”</td><td><span class="gq"><b>Not a scaling estimate</b></span></td><td>Shape index</td><td>—</td><td>16,599 cities</td><td>Index</td><td>—</td><td>Unit-dependent</td><td><span class="cat" data-c="excl">Not a power law</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows 19–44 of the report's master claim table, columns as in the report, with the presentation category added from its website notes (this page's mapping). Row 29's “Conditional” and row 24's “[d]” are the report's entries in the grade column. In row 21, MetaZipf's Lotka coefficient runs in the opposite direction to ζ.</p>
+</div>
+</div>
+</section>
+
+<!-- POPULAR -->
+<section class="wrap sec" id="popular" aria-labelledby="pop-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Popular claims</span><p class="note">The two rows of the report's fact-check that concern this page. The full list is on <a href="society.html">the section page</a>.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="pop-h">“Cities follow Zipf's law” is half true, and “cities are fractal with D ≈ 1.7” is misleading</h2>
+</div>
+<div class="table-wrap t-wide">
+<table>
+<thead><tr><th>Claim</th><th>Evidence</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td class="lead">“Cities follow Zipf's law”</td><td>Rejected 53/73 countries (OLS); ζ 0.73–1.72; CCA US 0.97, GB 1.07 over ~3 decades; Europe 1300–1800 ζ 1.3–1.5</td><td><strong>Half true.</strong> “Near-Zipf in the upper tail of bottom-up-defined national systems; not universal”</td></tr>
+<tr><td class="lead">“Cities are fractal with D ≈ 1.7”</td><td>D 1.4–1.9; Lisbon 1.42 → 1.66, Beijing 1.50 → 1.87; ≤1.5 decades; no occupancy-matched nulls</td><td><strong>Misleading.</strong> A limited-range complexity index that rises with infill</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">From the report's “Popular claims fact-check”, in its wording.</p>
+</div>
+</div>
+</section>
+
+<!-- CORRECTIONS -->
+<section class="wrap sec" id="corrections" aria-labelledby="cor-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Corrections and checks</span><p class="note">Rows of the report's corrections table, verify list and peer-review table that concern this page. Numbering follows the report.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="cor-h">Common citations in this area misplace journals, thresholds and units, and several values still need checking</h2>
+<p>Each row corrects a common citation or a claim in the research briefs; the correction is the report's.</p>
+</div>
+<div class="table-wrap t-wide">
+<table class="cor">
+<thead><tr><th>#</th><th>Common citation or brief claim</th><th>Correction</th></tr></thead>
+<tbody>
+<tr><td>2</td><td>Soo 2005 in <i>J. Urban Econ.</i> 58:147</td><td><i>Reg. Sci. Urban Econ.</i> 35(3):239–263</td></tr>
+<tr><td>3</td><td>Giesen, Zimmermann &amp; Suedekum 2010 in <i>J. Regional Sci.</i></td><td><i>J. Urban Econ.</i> 68(2):129–137</td></tr>
+<tr><td>4</td><td>Rozenfeld et al. 2011: Zipf above ~12,000 in the US and GB</td><td>12,000 in the US; 5,000 in Great Britain</td></tr>
+<tr><td>5</td><td>Jiang, Yin &amp; Liu 2015: global Zipf for city populations</td><td>Natural-city <em>areas</em> (km²), not populations</td></tr>
+<tr><td>6</td><td>Verbavatz &amp; Barthelemy 2020: “Gibrat is not needed”</td><td>Their equation keeps a Gaussian multiplicative (Gibrat) term; the claim is that it is insufficient</td></tr>
+<tr><td>7</td><td>Louf &amp; Barthelemy 2014 typology in <i>Sci. Rep.</i> 4:5561</td><td><i>J. R. Soc. Interface</i> 11:20140924, doi:10.1098/rsif.2014.0924</td></tr>
+<tr><td>26</td><td>MetaZipf: technical choices explain 11%</td><td>Journal version: ~40% (1,962 estimates, 86 studies); 11% is the earlier preprint</td></tr>
+<tr><td>27</td><td>Nitsch 2005 mean ≈ 1.1; Rosen &amp; Resnick 44 countries, mean 1.14</td><td>Not verified; Nitsch's combined estimate is “significantly larger than 1.0”</td></tr>
+<tr><td>28</td><td>Rossi-Hansberg &amp; Wright: ζ below 1 with scale economies</td><td>Abstract states under-representation of very small and very large cities; the specific claim is unverified</td></tr>
+<tr><td>29</td><td>“A top-N log-normal sample always looks like ζ ≈ 1”</td><td>Only at a σ-dependent depth; otherwise any ζ <span class="mk mk--ih">derived; writer-checked</span></td></tr>
+<tr><td>30</td><td>“No dragon-king test exists for city systems” (city-size notes)</td><td>Pisarenko &amp; Sornette 2012 flag London, Paris, Moscow+St Petersburg (verified against the abstract, 30 Sept 2026); power-law null only</td></tr>
+<tr><td>43</td><td>Barthelemy 2011 as the source of ℓ<sub>T</sub> ∝ N<sup>0.49</sup></td><td>Review; primary source not identified</td></tr>
+<tr><td>44</td><td>Laherrère &amp; Sornette's “kings” China and India as cities</td><td>Appear to be country populations <span class="mk mk--unv">extraction ambiguity</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="sub" id="verify">Verify before citing</h3>
+<div class="prose"><p>Items the report marks [unverified] or † or took from a fetch-tool extraction, for the sources on this page. None is a bold, headline-changing row in the report's list.</p></div>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>Item</th><th>To verify</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td class="lead">Nitsch 2005</td><td>Combined estimate (“≈1.1” unverified)</td><td><i>JUE</i> 57(1):86</td></tr>
+<tr><td class="lead">Rosen &amp; Resnick 1980</td><td>“44 countries, mean 1.14”</td><td><i>JUE</i> 8(2):165</td></tr>
+<tr><td class="lead">Dobkins &amp; Ioannides</td><td>ζ 1.04 (1900) → 0.95 (1990)</td><td>Tufts DP 9916</td></tr>
+<tr><td class="lead">Rozenfeld 2008</td><td>σ(S) exponent</td><td><i>PNAS</i> 105:18702</td></tr>
+<tr><td class="lead">Verbavatz &amp; Barthelemy</td><td>Table 3 churn values; leading term S<sup>−(1+αβ)</sup></td><td><i>Nature</i> 587:397</td></tr>
+<tr><td class="lead">Krugman 1996</td><td>The “I have not found it” quotation</td><td><i>JJIE</i> 10(4):399</td></tr>
+<tr><td class="lead">Laherrère &amp; Sornette 1998</td><td>Whether the “world” kings China and India are countries</td><td><i>EPJ B</i> 2:525</td></tr>
+<tr><td class="lead">Batty &amp; Longley 1994</td><td>Per-city D table (London 1.7–1.8, Cardiff ~1.6)</td><td><i>Fractal Cities</i> chapters</td></tr>
+<tr><td class="lead">Frankhauser 1998; Shen 2002; Benguigui 2000</td><td>D values by method, city and year</td><td>Primary texts</td></tr>
+<tr><td class="lead">Roth et al. 2012</td><td>Number of subway networks (14?)</td><td>JRSI 9:2540</td></tr>
+<tr><td class="lead">Louf &amp; Barthelemy <i>Sci. Rep.</i> 4:5561</td><td>Identity of that paper (not the typology)</td><td>Journal record</td></tr>
+<tr><td class="lead">Bettencourt 2013</td><td>± convention (SE vs 95% CI) on 0.849 ± 0.038 (road length)</td><td><i>Science</i> 340:1438 Fig. 1</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">From the report's “Verify before citing” table. The Dobkins and Ioannides and Rosen and Resnick values appear on this page only here. The Bettencourt row also covers 1.126 ± 0.023, an urban-scaling value.</p>
+
+<h3 class="sub" id="peer-review">Peer-review status of recent and flagged items</h3>
+<div class="table-wrap t-mid block">
+<table>
+<thead><tr><th>Item</th><th>Status as of September 2026</th></tr></thead>
+<tbody>
+<tr><td class="lead">Spencer 2024, arXiv:2405.02129 (city-size Simon variant)</td><td><span class="mk mk--pre">unrefereed preprint</span></td></tr>
+<tr><td class="lead">Gomez Osorio &amp; Mykhnenko 2025, <i>World Development</i> 195:107108</td><td><span class="mk mk--rev">peer-reviewed</span></td></tr>
+<tr><td class="lead">Xu, Zhu, Chen et al. 2025, <i>Nature Cities</i> 2:327–335 (African city sizes)</td><td><span class="mk mk--rev">peer-reviewed</span></td></tr>
+<tr><td class="lead">Wang et al. 2026, <i>Commun. Earth Environ.</i> 7:393 (global “FD”)</td><td><span class="mk mk--rev">peer-reviewed</span></td></tr>
+<tr><td class="lead">Reia, Rao, Barthelemy &amp; Ukkusuri 2025, <i>Nature Cities</i> 2:38–46</td><td><span class="mk mk--rev">peer-reviewed</span> (listed under city sizes in the report's references; its findings are not described in the report's text)</td></tr>
+<tr><td class="lead">Bergs &amp; Neumann, arXiv:2503.22463</td><td><span class="mk mk--pre">preprint</span></td></tr>
+<tr><td class="lead">Schläpfer, Lee &amp; Bettencourt 2015 (building heights), SFI WP 15-12-045 / arXiv:1512.00946</td><td><span class="mk mk--pre">working paper</span></td></tr>
+<tr><td class="lead">Fagundes, Li, Ribeiro &amp; Rybski 2025, <i>Findings</i> (percolation review)</td><td>Journal article (<i>Findings</i>); not described in the report's text</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- OPEN -->
+<section class="wrap sec" id="open" aria-labelledby="open-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Open questions</span><p class="note">The report found no published study for any of these. Several need only public data and the code of a fractal-morphology laboratory.</p></aside>
+<div>
+<div class="sec-head">
+<h2 id="open-h">A global likelihood test on gridded data and a fill audit of urban D are the gaps that would most change these grades</h2>
+</div>
+<div class="table-wrap t-wide">
+<table class="gaps">
+<thead><tr><th>Gap</th><th>What a study would do</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>No MLE + likelihood-ratio global Zipf test on GHSL</td><td>CSN (x<sub>min</sub>, bootstrap p) plus LR against LN, dPLN and truncated PL on GHS-UCDB/SMOD, with pre-registered clustering parameters</td><td>Separates Zipf from truncation and definition artefacts worldwide</td></tr>
+<tr><td>No resolution/threshold audit of urban D across many cities</td><td>Sweep built-up probability thresholds and resolutions (10 m, 30 m, footprints) across hundreds of cities; local-slope plateaus; occupancy-matched nulls</td><td>Decides whether urban D is a dimension or a fill index</td></tr>
+<tr><td>No hull vs accessible perimeter measurement for cities</td><td>Same boundary at two resolutions</td><td>Tests the percolation-class claim with a second exponent</td></tr>
+<tr><td>No merge-rule sweep for dual street graphs</td><td>γ<sub>dual</sub> against angle threshold and naming rule</td><td>Tests construction dependence</td></tr>
+<tr><td>No CSN refit of Makse's town and block areas with a measured correlation exponent</td><td>Two-point occupancy correlation measured, then τ and D<sub>e</sub> predicted</td><td>Turns a one-parameter fit into a prediction</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tcap">Rows of the report's table of open questions that concern this page, in its wording. Its bridge section adds two urban tests with neuron analogues: same-pipeline surrogates (DLA, percolation, Eden and Makse clusters rendered at the map's pixel size and box-counted with the same code) and local-slope collapse against ε/s, with s the mean gap between built patches. “The urban case is the cheapest place to run these tests.”</p>
+</div>
+</div>
+</section>
+
+<!-- FACTS -->
+<section class="wrap sec" id="facts" aria-labelledby="facts-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Facts</span><p class="note">Each card gives the grade of the exact claim it states, the report's marker, and the source.</p></aside>
+<div>
+<div class="sec-head"><h2 id="facts-h">Twenty-eight findings, each with its convention, grade and marker</h2></div>
+<div class="facts" id="fact-list">
+<article class="fact"><p><span class="num muted">1.</span> <strong>Ordinary least squares rejects exact Zipf in 53 of 73 countries; the Hill estimator rejects it in 30 of 73.</strong> Cities of at least 10,000 people, 1972–2001; OLS mean ζ = 1.11 (CCDF), range 0.73–1.72.</p><div class="meta"><span class="grade" data-g="X">X</span><span>for “ζ = 1 universally”</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://legacy.econ.tuwien.ac.at/hanappi/AgeSo/rp/Soo_2005.pdf">Soo 2005</a></span></div></article>
+<article class="fact"><p><span class="num muted">2.</span> <strong>Soo's Hill estimates are bimodal, with modes near 1.0 and 1.32.</strong> Switching from city to agglomeration data in 26 countries lowers the mean by about 0.25–0.3, to 0.87–0.88.</p><div class="meta"><span class="grade" data-g="E">E</span><span>for cross-country ζ</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://legacy.econ.tuwien.ac.at/hanappi/AgeSo/rp/Soo_2005.pdf">Soo 2005</a></span></div></article>
+<article class="fact"><p><span class="num muted">3.</span> <strong>MetaZipf's 1,962 estimates from 86 studies average 1.025 (SD 0.28), and “40% of the variation of Zipf's coefficients is due to the technical choices”.</strong> The mean is in the Lotka convention, where larger means more unequal.</p><div class="meta"><span class="grade" data-g="R">R</span><span>for “the literature mean is near 1”</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0183919">Cottineau 2017</a></span></div></article>
+<article class="fact"><p><span class="num muted">4.</span> <strong>US cities built bottom-up from census tracts give ζ = 0.97 ± 0.03 above 12,000 people; Great Britain gives 1.07 ± 0.03 above 5,000.</strong> 1,947 US clusters with 171 million people, about three decades; but ζ stays within 5% of 1 only for a US clustering length of 2.5–3.5 km.</p><div class="meta"><span class="grade" data-g="C">C</span><span>for bottom-up Zipf (US, GB)</span><span class="mk mk--ih">decades derived</span><span><a href="https://www.nber.org/system/files/working_papers/w15409/w15409.pdf">Rozenfeld et al. 2011</a></span></div></article>
+<article class="fact"><p><span class="num muted">5.</span> <strong>Applying the same clustering algorithm to global gridded population gives ζ̄ = 0.98 (σ² = 0.09) across 145 countries.</strong> The report does not grade this mean separately.</p><div class="meta"><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/html/1711.06332">Oliveira et al. 2018</a></span></div></article>
+<article class="fact"><p><span class="num muted">6.</span> <strong>Night-light “natural cities” give a density exponent of about 2.0 (ζ ≈ 1), but for areas in km², not populations.</strong> About 30,000 clusters per year; the log-normal was not tested.</p><div class="meta"><span class="grade" data-g="R">R</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/1402.2965">Jiang, Yin &amp; Liu 2015</a></span></div></article>
+<article class="fact"><p><span class="num muted">7.</span> <strong>On the 25,359 US Census places of 2000, ζ is 1.423 for the top 135, 1.322 for the top 2,000 and 0.864 for the top 12,500.</strong> The coefficient crosses 1.0 in two separate ranges.</p><div class="meta"><span class="grade" data-g="E">E</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.gla.ac.uk/media/Media_238147_smxx.pdf">Fazio &amp; Modica 2015</a></span></div></article>
+<article class="fact"><p><span class="num muted">8.</span> <strong>The top 1,000 of 25,000 draws from a σ = 1.75 log-normal give a Hill ζ ≈ 1.4; the top 135 give ≈ 1.8.</strong> The first matches Malevergne et al.'s 1.4 ± 0.1 for the ~1,000 largest US places, as a consistency check only.</p><div class="meta"><span class="gq"><b>[d]</b></span><span class="mk mk--ih">derived; writer-checked</span><span>Report's own simulation</span></div></article>
+<article class="fact"><p><span class="num muted">9.</span> <strong>A log-normal's local CCDF slope h(z)/σ equals 1 at the top 38% for σ = 1, the top 10% for σ = 1.75 and the top 1.6% for σ = 2.5.</strong> It stays within ±20% of 1 over only 0.25–1.2 decades of size.</p><div class="meta"><span class="mk mk--ih">derived</span><span>Report's own calculation</span></div></article>
+<article class="fact"><p><span class="num muted">10.</span> <strong>With only the top 20 cities of a log-normal, a Hill 95% interval includes ζ = 1 in 19–42% of replicates for σ = 1.75–2.0.</strong></p><div class="meta"><span class="gq"><b>low power</b> for “Zipf for the top 20”</span><span class="mk mk--ih">derived; writer-rerun gave 21% and 40%</span></div></article>
+<article class="fact"><p><span class="num muted">11.</span> <strong>Western European cities of 1300–1800 give CSN density exponents of 2.32–2.53 (ζ = 1.32–1.53), and a power law is rejected in four of six centuries.</strong> 2,135 cities, n<sub>tail</sub> 106–203; the log-normal was never excluded.</p><div class="meta"><span class="grade" data-g="E">E</span><span>for historical ζ;</span><span class="grade" data-g="X">X</span><span>for ζ = 1 throughout history</span><span class="mk mk--ih">ζ derived</span><span><a href="https://mpra.ub.uni-muenchen.de/80475/1/MPRA_paper_80475.pdf">González-Val</a></span></div></article>
+<article class="fact"><p><span class="num muted">12.</span> <strong>Inter-urban migration shocks are heavy-tailed, with Lévy index 1.43 ± 0.07 in France, 1.76 ± 0.07 in the US, 1.32 ± 0.26 in the UK and 1.69 ± 0.12 in Canada.</strong> The growth equation keeps a Gibrat term; the implied ζ is about 0.85–1.1, widened to roughly 0.3–1.8 by the β uncertainties.</p><div class="meta"><span class="grade" data-g="C">C</span><span>for the mechanism</span><span class="mk mk--ih">implied ζ derived</span><span><a href="https://arxiv.org/pdf/2011.09403">Verbavatz &amp; Barthelemy 2020</a></span></div></article>
+<article class="fact"><p><span class="num muted">13.</span> <strong>The Lévy model matches French rank churn (6.1 against 6.0) but over-predicts US and UK churn threefold; Gabaix's model over-predicts it five- to sixfold.</strong></p><div class="meta"><span class="mk mk--unv">tool-extracted; verify against Table 3</span><span><a href="https://arxiv.org/pdf/2011.09403">Verbavatz &amp; Barthelemy 2020</a></span></div></article>
+<article class="fact"><p><span class="num muted">14.</span> <strong>The DK-test flags London, Paris, and Moscow with St Petersburg as dragon-kings, against a pure power-law null.</strong> Germany is a true negative, as the Foundations report records. The test has not been run against a log-normal null.</p><div class="meta"><span class="gq"><b>Conditional</b></span><span class="mk mk--ver">abstract checked 30 September 2026</span><span><a href="https://arxiv.org/abs/1104.5156">Pisarenko &amp; Sornette 2012</a></span></div></article>
+<article class="fact"><p><span class="num muted">15.</span> <strong>In 2015, 23 of 34 African countries fell in a 0.85–1.15 “Zipf band”, and 12% of 34 Sub-Saharan countries showed “primate city dominance” (ζ &lt; 0.85).</strong> 6,496 agglomerations, rank − ½ regression; the band is not a hypothesis test.</p><div class="meta"><span class="mk mk--rev">peer-reviewed</span><span><a href="https://www.sciencedirect.com/science/article/pii/S0305750X25001937">Gomez Osorio &amp; Mykhnenko 2025</a></span></div></article>
+<article class="fact"><p><span class="num muted">16.</span> <strong>Lisbon's box-counting dimension rose from 1.42 in 1960 to 1.61 in 1990 and 1.66 in 2004.</strong> Five dyadic box sizes on 10 m pixels, about 1.2 decades.</p><div class="meta"><span class="grade" data-g="E">E</span><span>for urban D</span><span class="mk mk--ih">window derived</span><span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3402843/">Encarnação et al. 2012</a></span></div></article>
+<article class="fact"><p><span class="num muted">17.</span> <strong>Beijing's D₀ rose from 1.50 to 1.87 over 1984–2009 on 30 m Landsat imagery, along a logistic curve with D<sub>max</sub> ≤ 2.</strong></p><div class="meta"><span class="grade" data-g="E">E</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/1608.02053">Chen &amp; Huang</a></span></div></article>
+<article class="fact"><p><span class="num muted">18.</span> <strong>Taunton's 3,179 developed cells give D<sub>mass</sub> 1.57–1.72 and D₂ 1.57–1.64, beside DLA clusters at 1.66–1.67.</strong> The mass–radius fit spans at most about 1.5 decades.</p><div class="meta"><span class="grade" data-g="R">R</span><span>for individual measurements</span><span class="mk mk--ih">window derived</span><span><a href="https://paul-longley.com/wp-content/uploads/2009/04/urban-growth-and-form-1989.pdf">Batty, Longley &amp; Fotheringham 1989</a></span></div></article>
+<article class="fact"><p><span class="num muted">19.</span> <strong>DLA predicts a power-law density profile, ρ(r) ∝ r<sup>−0.29</sup>; cities' profiles are exponential.</strong> The model matched D and failed a second observable of the same system.</p><div class="meta"><span class="grade" data-g="X">X</span><span>for DLA as urban mechanism</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://hmakse.ccny.cuny.edu/wp-content/uploads/2015/07/1998_Modelingurbangrowthpatterns.pdf">Makse et al. 1998</a></span></div></article>
+<article class="fact"><p><span class="num muted">20.</span> <strong>Uncorrelated gradient percolation predicts town sizes with τ = 223/91 ≈ 2.45; Berlin, London and Great Britain give τ ≈ 1.96–2.03.</strong> Fitting τ ≈ 2 needs a fitted correlation exponent.</p><div class="meta"><span class="gq"><b>A (model)</b>; uncorrelated</span><span class="grade" data-g="X">X</span><span class="gq">; town-size τ ≈ 2</span><span class="grade" data-g="C">C</span><span class="mk mk--ih">derived; coordinator-checked</span><span><a href="https://hmakse.ccny.cuny.edu/wp-content/uploads/2015/07/1998_Modelingurbangrowthpatterns.pdf">Makse et al. 1998</a></span></div></article>
+<article class="fact"><p><span class="num muted">21.</span> <strong>London's 163,878 street intersections have mean degree ≈ 2.44 and maximum degree 8.</strong> Planarity bounds the mean degree below 6.</p><div class="meta"><span class="grade" data-g="X">X</span><span>for any primal power law</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://ar5iv.arxiv.org/html/0903.5440">Masucci et al. 2009</a></span></div></article>
+<article class="fact"><p><span class="num muted">22.</span> <strong>Dual street graphs give γ<sub>dual</sub> = 2.4 (US), 2.2 (England) and 2.4 (Denmark) by MLE, with nearly three decades of scaling in the US.</strong> No likelihood ratio against a log-normal; the merge rule was never swept.</p><div class="meta"><span class="grade" data-g="C">C</span><span>for Kalapala; dual degree overall</span><span class="grade" data-g="C">C</span>/<span class="grade" data-g="E">E</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/html/physics/0510198">Kalapala et al. 2006</a></span></div></article>
+<article class="fact"><p><span class="num muted">23.</span> <strong>Block areas north of Milan follow τ = 1.9 ± 0.1 in 2007, up from about 1.0 in 1833.</strong> Dresden gives about 1.9 and London about 2.</p><div class="meta"><span class="grade" data-g="E">E</span><span>within Milan;</span><span class="grade" data-g="C">C</span><span>across cities</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.nature.com/articles/srep00296">Strano et al. 2012</a></span></div></article>
+<article class="fact"><p><span class="num muted">24.</span> <strong>Total road length scales as N<sup>0.49</sup> (Barthelemy) and N<sup>0.54</sup> (Milan's growth), as ℓ<sub>T</sub> ∝ √(N·A) requires.</strong> The data test uniform coverage, not a growth mechanism; the primary source of 0.49 was not identified.</p><div class="meta"><span class="gq"><b>A (geometry)</b></span><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.nature.com/articles/srep00296">Strano et al. 2012</a>; <a href="https://arxiv.org/pdf/1010.0302">Barthelemy 2011</a></span></div></article>
+<article class="fact"><p><span class="num muted">25.</span> <strong>Subway length is linear in station number, L ≈ 1.13·N<sub>s</sub>, because stations sit about 1.2 km apart; railway length scales as 0.50 ± 0.08 (R² = 0.87).</strong></p><div class="meta"><span class="gq"><b>A (geometry)</b></span><span class="mk mk--none">Unflagged in report</span><span><a href="https://arxiv.org/pdf/1407.3915">Louf, Roth &amp; Barthelemy 2014</a></span></div></article>
+<article class="fact"><p><span class="num muted">26.</span> <strong>Mean downtown building height scales as N<sup>0.34</sup> [0.25, 0.42] across 12 North American cities and about 4.8 million buildings.</strong> The theory's 1/6 lies outside the interval.</p><div class="meta"><span class="grade" data-g="R">R</span><span>regression;</span><span class="grade" data-g="X">X</span><span>prediction</span><span class="mk mk--pre">SFI working paper</span><span><a href="https://sfi-edu.s3.amazonaws.com/sfi-edu/production/uploads/sfi-com/dev/uploads/filer/9a/59/9a590f1b-b113-4681-b8ea-ee1b076e48df/15-12-045.pdf">Schläpfer, Lee &amp; Bettencourt 2015</a></span></div></article>
+<article class="fact"><p><span class="num muted">27.</span> <strong>Surface heat-island intensity across 5,000 European urban clusters rises with the logarithm of city size, by about +0.4 °C per doubling (R² = 0.34).</strong> A logarithmic law, not a power law.</p><div class="meta"><span class="grade" data-g="R">R</span><span>(not PL)</span><span class="mk mk--none">Unflagged in report</span><span><a href="https://www.nature.com/articles/s41598-017-04242-2">Zhou, Rybski &amp; Kropp 2017</a></span></div></article>
+<article class="fact"><p><span class="num muted">28.</span> <strong>A 2026 global study computed a single-polygon “FD = 2 ln P/ln S” for 7,385–16,599 cities.</strong> It is a unit-dependent shape index that returns a number for any shape, not a scaling estimate.</p><div class="meta"><span class="gq"><b>Not a scaling estimate</b></span><span class="mk mk--rev">peer-reviewed</span><span><a href="https://www.nature.com/articles/s43247-026-03393-3">Wang et al. 2026</a></span></div></article>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SOURCES -->
+<section class="wrap sec" id="sources" aria-labelledby="src-h">
+<div class="sec-grid">
+<aside class="margin"><span class="eyebrow">Sources</span><p class="note">Every link is one the report gives. † marks a source whose full text the report's researchers did not open.</p></aside>
+<div>
+<div class="sec-head"><h2 id="src-h">Sources</h2><p>From the report <i>Cities society and conflict scaling laws</i>. Titles are given as the report's reference list records them; preprints and working papers are labelled.</p></div>
+<ol class="sources">
+<li class="src-group">City sizes</li>
+<li><a href="https://legacy.econ.tuwien.ac.at/hanappi/AgeSo/rp/Soo_2005.pdf">Soo 2005, Zipf's law for cities: a cross-country investigation, <i>Reg. Sci. Urban Econ.</i> 35(3):239–263</a></li>
+<li><a href="https://www.econstor.eu/handle/10419/49914">Nitsch 2005, Zipf zipped, <i>J. Urban Econ.</i> 57(1):86–100</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0183919">Cottineau 2017, MetaZipf, <i>PLoS ONE</i> 12(8):e0183919</a></li>
+<li><a href="https://link.springer.com/article/10.1007/s00168-020-01001-6">Puente-Ajovín, Ramos &amp; Sanz-Gracia 2020, <i>Ann. Reg. Sci.</i> 65:727–741</a></li>
+<li><a href="https://www.nature.com/articles/srep00812">Cristelli, Batty &amp; Pietronero 2012, There is more than a power law in Zipf, <i>Sci. Rep.</i> 2:812</a></li>
+<li><a href="https://www.nber.org/system/files/working_papers/w15409/w15409.pdf">Rozenfeld, Rybski, Gabaix &amp; Makse 2011, The area and population of cities, <i>AER</i> 101(5):2205–2225 (NBER w15409)</a></li>
+<li><a href="http://www.complexcity.info/files/2011/12/Berry-Cities-2011.pdf">Berry &amp; Okulicz-Kozaryn, The city size distribution debate, <i>Cities</i> (volume unverified)</a></li>
+<li><a href="https://arxiv.org/html/1711.06332">Oliveira et al. 2018, <i>R. Soc. Open Sci.</i> 5:180468 (arXiv version)</a></li>
+<li><a href="https://arxiv.org/pdf/1402.2965">Jiang, Yin &amp; Liu 2015, Zipf's law for all the natural cities around the world, <i>IJGIS</i> 29(3) (arXiv version)</a></li>
+<li><a href="https://www.gla.ac.uk/media/Media_238147_smxx.pdf">Fazio &amp; Modica 2015, Pareto or log-normal?, <i>J. Regional Sci.</i> (working-paper PDF)</a></li>
+<li><a href="https://ideas.repec.org/a/eee/ecolet/v120y2013i2p232-237.html">Bee, Riccaboni &amp; Schiavo 2013, The size distribution of US cities: not Pareto, even in the tail, <i>Econ. Lett.</i> 120(2):232–237</a></li>
+<li><a href="https://mpra.ub.uni-muenchen.de/80475/1/MPRA_paper_80475.pdf">González-Val, Historical urban growth in Europe (1300–1800), MPRA 80475 (working paper)</a></li>
+<li><a href="https://eml.berkeley.edu/~webfac/cromer/e211_sp08/dittmar.pdf">Dittmar 2008, Cities, institutions, and growth: the emergence of Zipf's law (working paper)</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0166046205000062">Anderson &amp; Ge 2005, The size distribution of Chinese cities, <i>Reg. Sci. Urban Econ.</i> 35(6):756–776</a></li>
+<li><a href="https://www.nature.com/articles/nature05302">Batty 2006, Rank clocks, <i>Nature</i> 444:592–596</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://arxiv.org/html/2405.02129v1">Spencer 2024, arXiv:2405.02129</a> <span class="mk mk--pre">unrefereed preprint</span></li>
+<li><a href="https://pages.stern.nyu.edu/~xgabaix/papers/zipf.pdf">Gabaix 1999, Zipf's law for cities: an explanation, <i>QJE</i> 114(3):739–767</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0094119010000185">Giesen, Zimmermann &amp; Suedekum 2010, The size distribution across all cities: double Pareto lognormal strikes, <i>J. Urban Econ.</i> 68(2):129–137</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://arxiv.org/abs/0808.2202">Rozenfeld et al. 2008, Laws of population growth, <i>PNAS</i> 105(48):18702 (arXiv version)</a></li>
+<li><a href="https://arxiv.org/pdf/2011.09403">Verbavatz &amp; Barthelemy 2020, The growth equation of cities, <i>Nature</i> 587:397–401 (arXiv version)</a></li>
+<li><a href="https://arxiv.org/pdf/cond-mat/9801293">Laherrère &amp; Sornette 1998, Stretched exponential distributions in nature and economy, <i>EPJ B</i> 2:525–539 (arXiv version)</a></li>
+<li><a href="https://arxiv.org/abs/1104.5156">Pisarenko &amp; Sornette 2012, Robust statistical tests of dragon-kings beyond power law distributions, <i>EPJ ST</i> 205:95–115 (arXiv version)</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S0305750X25001937">Gomez Osorio &amp; Mykhnenko 2025, <i>World Development</i> 195:107108</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://www.nature.com/articles/s44284-025-00208-y">Xu, Zhu, Chen et al. 2025, <i>Nature Cities</i> 2:327–335</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://ideas.repec.org/a/bla/jregsc/v61y2021i1p189-211.html">Düben &amp; Krause 2021, Population, light, and the size distribution of cities, <i>J. Regional Sci.</i> 61(1):189–211</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://arxiv.org/html/2503.22463v2">Bergs &amp; Neumann 2025, arXiv:2503.22463</a> <span class="mk mk--pre">preprint</span></li>
+<li><a href="https://www.nature.com/articles/s44284-024-00170-1">Reia, Rao, Barthelemy &amp; Ukkusuri 2025, <i>Nature Cities</i> 2:38–46</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li class="src-group">Urban form and networks</li>
+<li><a href="https://paul-longley.com/wp-content/uploads/2009/04/fracta-based-description-of-urban-form-1987.pdf">Batty &amp; Longley 1987, Fractal-based description of urban form, <i>Environ. Plann. B</i> 14:123</a></li>
+<li><a href="https://paul-longley.com/wp-content/uploads/2009/04/urban-growth-and-form-1989.pdf">Batty, Longley &amp; Fotheringham 1989, Urban growth and form, <i>Environ. Plann. A</i> 21:1447–1472</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3402843/">Encarnação et al. 2012, Fractal cartography of urban areas, <i>Sci. Rep.</i> 2:527</a></li>
+<li><a href="https://arxiv.org/pdf/1608.02053">Chen &amp; Huang, arXiv:1608.02053 (Beijing, 1984–2009)</a></li>
+<li><a href="https://www.mdpi.com/1099-4300/22/9/961">Chen 2020, <i>Entropy</i> 22:961</a></li>
+<li><a href="https://arxiv.org/pdf/2112.14032">Chen, A study on the curves of scaling behavior of fractal cities, arXiv:2112.14032</a></li>
+<li><a href="https://ideas.repec.org/a/sae/envirb/v27y2000i4p507-519.html">Benguigui, Czamanski, Marinov &amp; Portugali 2000, When and where is a city fractal?, <i>Environ. Plann. B</i> 27:507–519</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://journals.sagepub.com/doi/abs/10.1068/b38218">Thomas &amp; Frankhauser 2013, <i>Environ. Plann. B</i> (Antwerp buildings and roads)</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://www.nature.com/articles/s43247-026-03393-3">Wang et al. 2026, <i>Commun. Earth Environ.</i> 7:393 (global single-polygon “FD”)</a> <span class="mk mk--rev">peer-reviewed</span></li>
+<li><a href="https://www.nature.com/articles/377608a0">Makse, Havlin &amp; Stanley 1995, Modelling urban growth patterns, <i>Nature</i> 377:608–612</a> <span class="mk mk--dag">†</span></li>
+<li><a href="https://hmakse.ccny.cuny.edu/wp-content/uploads/2015/07/1998_Modelingurbangrowthpatterns.pdf">Makse, Andrade, Batty, Havlin &amp; Stanley 1998, Modeling urban growth patterns with correlated percolation, <i>Phys. Rev. E</i> 58:7054</a></li>
+<li><a href="https://arxiv.org/pdf/1010.0302">Barthelemy 2011, Spatial networks, <i>Phys. Rep.</i> 499:1–101 (arXiv version)</a></li>
+<li><a href="https://ar5iv.arxiv.org/html/0903.5440">Masucci, Smith, Crooks &amp; Batty 2009, Random planar graphs and the London street network, <i>EPJ B</i> 71:259 (arXiv version)</a></li>
+<li><a href="https://arxiv.org/html/physics/0510198">Kalapala, Sanwalani, Clauset &amp; Moore 2006, Scale invariance in road networks, <i>Phys. Rev. E</i> 73:026130 (arXiv version)</a></li>
+<li><a href="https://webspace.maths.qmul.ac.uk/v.latora/crucitti_dual_853_pa06.pdf">Porta, Crucitti &amp; Latora 2006, The network analysis of urban streets: a dual approach, <i>Physica A</i> 369:853</a></li>
+<li><a href="https://www.nature.com/articles/srep00296">Strano, Nicosia, Latora, Porta &amp; Barthelemy 2012, Elementary processes governing the evolution of road networks, <i>Sci. Rep.</i> 2:296</a></li>
+<li><a href="https://arxiv.org/pdf/1407.3915">Louf, Roth &amp; Barthelemy 2014, Scaling in transportation networks, <i>PLoS ONE</i> 9:e102007 (arXiv version)</a></li>
+<li><a href="https://arxiv.org/abs/1105.5294v3">Roth, Kang, Batty &amp; Barthelemy 2012, A long-time limit for world subway networks, <i>J. R. Soc. Interface</i> 9:2540 (arXiv version)</a></li>
+<li><a href="https://www.jtlu.org/index.php/jtlu/article/view/29">Samaniego &amp; Moses 2008, Cities as organisms, <i>J. Transport Land Use</i> 1(1)</a></li>
+<li><a href="https://sfi-edu.s3.amazonaws.com/sfi-edu/production/uploads/sfi-com/dev/uploads/filer/9a/59/9a590f1b-b113-4681-b8ea-ee1b076e48df/15-12-045.pdf">Schläpfer, Lee &amp; Bettencourt 2015, Urban skylines, SFI WP 15-12-045</a> <span class="mk mk--pre">working paper</span></li>
+<li><a href="https://www.nature.com/articles/s41598-017-04242-2">Zhou, Rybski &amp; Kropp 2017, The role of city size and urban form in the surface urban heat island, <i>Sci. Rep.</i> 7:4791</a></li>
+<li class="src-group">Series cross-references and fitting standard</li>
+<li><a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998, Is the geometry of nature fractal?</a></li>
+<li><a href="https://www.nature.com/articles/nature05399">Taylor, Micolich &amp; Jonas 2006, reply to Jones-Smith &amp; Mathur, <i>Nature</i></a></li>
+<li><a href="https://www.mdpi.com/2504-3110/9/1/9">Taylor, Brouse &amp; Rowland 2025, <i>Fractal Fract.</i> 9(1):9</a></li>
+<li><a href="https://arxiv.org/pdf/0706.1062">Clauset, Shalizi &amp; Newman 2009, Power-law distributions in empirical data, <i>SIAM Rev.</i> 51:661 (arXiv version)</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="wrap sec" aria-label="Related pages">
+<div class="doors">
+<a class="door door--stat" href="society.html"><h3>Cities, society and conflict</h3><p class="small muted">The full master claim table, the synthesis on definitions and denominators, identifiability, SOC and the bridge to fractal biology.</p><span class="go">Section page →</span></a>
+<a class="door door--stat" href="society-urban.html"><h3>Urban scaling</h3><p class="small muted">Bettencourt's 1.15 and 0.85, how city definitions move them, the 1/6 derivation, and the pace of life.</p><span class="go">Urban scaling →</span></a>
+<a class="door door--stat" href="society-conflict.html"><h3>Wars, terrorism and pandemics</h3><p class="small muted">War sizes and the long peace, terrorism and insurgency tails, and outbreak sizes.</p><span class="go">Conflict and outbreaks →</span></a>
+<a class="door door--stat" href="economics.html#cities"><h3>US city sizes in Economics</h3><p class="small muted">Eeckhout, Levy and the UMPU test that found ζ = 1.4 ± 0.1 for the ~1,000 largest US places.</p><span class="go">Economics →</span></a>
+<a class="door door--math" href="foundations-fitting.html#dragon-kings"><h3>Dragon-kings and their nulls</h3><p class="small muted">Why every outlier test is only as good as its null distribution.</p><span class="go">Fitting and testing →</span></a>
+<a class="door door--stat" href="brain-morphology.html#crossover"><h3>The crossover reading of neuron D</h3><p class="small muted">The wiring argument behind reading urban D like neuronal D.</p><span class="go">Neuron and brain shape →</span></a>
+</div>
+</section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------------- Scorecard row count ---------------- */
+  (function () {
+    var body = $("sc-body"), out = $("sc-count"), seg = $("sc-seg"), search = $("sc-search");
+    if (!body || !out) return;
+    function count() {
+      var rows = body.children, n = 0;
+      for (var i = 0; i < rows.length; i++) { if (!rows[i].hidden) n++; }
+      out.textContent = n + " of " + rows.length + " claims";
+    }
+    function later() { window.setTimeout(count, 0); }
+    if (seg) seg.addEventListener("click", later);
+    if (search) search.addEventListener("input", later);
+    count();
+  })();
+
+  var svg = $("sim-svg");
+  if (!svg) return;
+
+  /* ---------------- Numerics ---------------- */
+  /* seeded generator (mulberry32), so every run is repeatable */
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  /* inverse standard normal CDF (Acklam's rational approximation, relative error below 1.2e-9) */
+  var CA = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  var CB = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  var CC = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  var CD = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  function ninv(p) {
+    var q, r;
+    if (p < 0.02425) {
+      q = Math.sqrt(-2 * Math.log(p));
+      return (((((CC[0] * q + CC[1]) * q + CC[2]) * q + CC[3]) * q + CC[4]) * q + CC[5]) / ((((CD[0] * q + CD[1]) * q + CD[2]) * q + CD[3]) * q + 1);
+    }
+    if (p > 1 - 0.02425) {
+      q = Math.sqrt(-2 * Math.log(1 - p));
+      return -(((((CC[0] * q + CC[1]) * q + CC[2]) * q + CC[3]) * q + CC[4]) * q + CC[5]) / ((((CD[0] * q + CD[1]) * q + CD[2]) * q + CD[3]) * q + 1);
+    }
+    q = p - 0.5; r = q * q;
+    return (((((CA[0] * r + CA[1]) * r + CA[2]) * r + CA[3]) * r + CA[4]) * r + CA[5]) * q / (((((CB[0] * r + CB[1]) * r + CB[2]) * r + CB[3]) * r + CB[4]) * r + 1);
+  }
+  /* log erfc(x) for x >= 0 (Numerical Recipes erfcc, fractional error below 1.2e-7) */
+  function logErfcPos(x) {
+    var t = 1 / (1 + 0.5 * x);
+    return Math.log(t) + (-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+      t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+  }
+  /* log of the upper tail Q(z) = P(Z > z) */
+  function logQ(z) {
+    if (z >= 0) return Math.log(0.5) + logErfcPos(z / Math.SQRT2);
+    return Math.log(1 - 0.5 * Math.exp(logErfcPos(-z / Math.SQRT2)));
+  }
+  /* standard normal hazard h(z) = phi(z) / Q(z) */
+  function hz(z) { return Math.exp(-0.5 * z * z - 0.5 * Math.log(2 * Math.PI) - logQ(z)); }
+  /* bisection for an increasing function f on [lo, hi] */
+  function solveInc(f, target, lo, hi) {
+    for (var i = 0; i < 80; i++) { var m = 0.5 * (lo + hi); if (f(m) < target) lo = m; else hi = m; }
+    return 0.5 * (lo + hi);
+  }
+
+  var N = 25000, NSYS = 120, CHUNK = 20;
+
+  /* depth grid: log-spaced from 20 to 24,000 cities, plus the report's depths */
+  var KS = (function () {
+    var a = [], i, n = 76, lo = Math.log(20), hi = Math.log(24000);
+    for (i = 0; i <= n; i++) a.push(Math.round(Math.exp(lo + (hi - lo) * i / n)));
+    [20, 135, 1000, 2000, 12500].forEach(function (k) { a.push(k); });
+    a.sort(function (x, y) { return x - y; });
+    var u = [];
+    for (i = 0; i < a.length; i++) if (!u.length || u[u.length - 1] !== a[i]) u.push(a[i]);
+    return u;
+  })();
+  var NK = KS.length;
+  function kIndex(k) { var b = 0; for (var i = 0; i < NK; i++) if (Math.abs(KS[i] - k) < Math.abs(KS[b] - k)) b = i; return b; }
+
+  /* one system: N log-sizes in descending order, drawn without sorting from normalized exponential
+     spacings (uniform order statistics), so the largest cities come straight from the upper tail */
+  function system(sigma, seed) {
+    var R = rng(seed), E = new Float64Array(N + 1), tot = 0, i, cum = 0, lx = new Float64Array(N);
+    for (i = 0; i <= N; i++) { E[i] = -Math.log(1 - R()); tot += E[i]; }
+    for (i = 0; i < N; i++) { cum += E[i]; lx[i] = -sigma * ninv(cum / tot); }
+    return lx;
+  }
+  /* Hill estimate (threshold at the (k+1)-th city) and rank - 1/2 regression slope at every grid depth */
+  function fitsAll(lx) {
+    var H = new Float64Array(NK), O = new Float64Array(NK), S = 0, sx = 0, sy = 0, sxx = 0, sxy = 0, j = 0;
+    for (var k = 1; k <= KS[NK - 1]; k++) {
+      var x = lx[k - 1], y = Math.log(k - 0.5);
+      S += x; sx += x; sy += y; sxx += x * x; sxy += x * y;
+      if (k === KS[j]) {
+        H[j] = k / (S - k * lx[k]);
+        var den = k * sxx - sx * sx;
+        O[j] = den > 0 ? -(k * sxy - sx * sy) / den : NaN;
+        j++;
+        if (j >= NK) break;
+      }
+    }
+    return { H: H, O: O };
+  }
+  function rankFit(lx, k) {
+    var sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (var i = 1; i <= k; i++) { var x = lx[i - 1], y = Math.log(i - 0.5); sx += x; sy += y; sxx += x * x; sxy += x * y; }
+    var s = (k * sxy - sx * sy) / (k * sxx - sx * sx);
+    return { z: -s, a: (sy - s * sx) / k };
+  }
+  /* what the Hill fit converges to for an unlimited sample, at upper-tail fraction p */
+  function hillLimit(sigma, p) { var z = -ninv(p); return 1 / (sigma * (hz(z) - z)); }
+  function pct(arr, q) { var s = Array.prototype.slice.call(arr).sort(function (a, b) { return a - b; }); var i = q * (s.length - 1), lo = Math.floor(i), f = i - lo; return lo + 1 < s.length ? s[lo] * (1 - f) + s[lo + 1] * f : s[lo]; }
+
+  /* ---------------- State ---------------- */
+  var st = { sigma: 1.75, ki: kIndex(1000), est: "hill", seed: 1 };
+  var cur = { key: "", lx: null, f: null };
+  var bands = {};          /* sigma key -> band summary */
+  var job = null;
+
+  function skey(s) { return s.toFixed(2); }
+  function ensureCur() {
+    var key = skey(st.sigma) + "|" + st.seed;
+    if (key === cur.key) return;
+    cur.lx = system(st.sigma, st.seed);
+    cur.f = fitsAll(cur.lx);
+    cur.key = key;
+  }
+  /* bands across NSYS seeded systems, computed in chunks so the page stays responsive */
+  function startBand() {
+    var key = skey(st.sigma);
+    if (bands[key] && bands[key].done) return;
+    if (job && job.key === key) return;
+    var sigma = st.sigma, H = [], O = [], j;
+    for (j = 0; j < NK; j++) { H.push(new Float64Array(NSYS)); O.push(new Float64Array(NSYS)); }
+    job = { key: key, r: 0 };
+    var my = job;
+    $("sim-busy").textContent = "Computing the spread over " + NSYS + " systems…";
+    function step() {
+      if (job !== my) return;
+      var end = Math.min(NSYS, my.r + CHUNK);
+      for (; my.r < end; my.r++) {
+        var f = fitsAll(system(sigma, 1000 + my.r));
+        for (j = 0; j < NK; j++) { H[j][my.r] = f.H[j]; O[j][my.r] = f.O[j]; }
+      }
+      if (my.r < NSYS) { window.setTimeout(step, 0); return; }
+      var b = { done: true, hLo: [], hHi: [], hMed: [], oLo: [], oHi: [], oMed: [], inc: [] };
+      for (j = 0; j < NK; j++) {
+        b.hLo.push(pct(H[j], 0.025)); b.hHi.push(pct(H[j], 0.975)); b.hMed.push(pct(H[j], 0.5));
+        b.oLo.push(pct(O[j], 0.025)); b.oHi.push(pct(O[j], 0.975)); b.oMed.push(pct(O[j], 0.5));
+        var c = 0, se = 1.96 / Math.sqrt(KS[j]);
+        for (var r = 0; r < NSYS; r++) { var h = H[j][r]; if (Math.abs(h - 1) <= se * h) c++; }
+        b.inc.push(c);
+      }
+      bands[key] = b;
+      job = null;
+      $("sim-busy").textContent = "";
+      if (skey(st.sigma) === key) render();
+    }
+    window.setTimeout(step, 0);
+  }
+
+  /* ---------------- Formatting ---------------- */
+  var LN10 = Math.LN10;
+  function f2(v) { return v == null || !isFinite(v) ? "n/a" : v.toFixed(2); }
+  function intc(v) { return Math.round(v).toLocaleString("en-US"); }
+  function pctTxt(p) { var v = 100 * p; return (v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2)) + "%"; }
+  var SUP = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+  function pow10(e) { if (e === 0) return "1"; if (e === 1) return "10"; var s = String(e), o = "10"; for (var i = 0; i < s.length; i++) o += SUP[s.charAt(i)] || ""; return o; }
+
+  /* ---------------- Drawing ---------------- */
+  var PL = 58, PR = 470, AT = 16, AB = 214, BT = 270, BB = 450, Y0 = 0.3, Y1 = 3.2;
+  var KX0 = Math.log(20) / LN10, KX1 = Math.log(24000) / LN10;
+  function txt(x, y, t, extra) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="11.5" ' + (extra || 'style="fill: var(--ink-2)"') + '>' + t + '</text>'; }
+  function halo(col) { return 'style="fill: var(' + col + '); stroke: var(--paper-3); stroke-width: 3px; paint-order: stroke"'; }
+  function bx(k) { return PL + (Math.log(k) / LN10 - KX0) / (KX1 - KX0) * (PR - PL); }
+  function by(z) { return BB - (z - Y0) / (Y1 - Y0) * (BB - BT); }
+  function byc(z) { return by(Math.max(Y0 - 0.2, Math.min(Y1 + 0.2, z))); }
+
+  function draw(info) {
+    var lx = cur.lx, k = KS[st.ki], b = bands[skey(st.sigma)];
+    var out = '<title id="sim-svg-t">Upper panel: rank against size on logarithmic axes for one simulated system, with the fitted line over the chosen number of largest cities. Lower panel: the fitted Zipf index against the number of cities in the fit.</title>';
+    out += '<defs><clipPath id="sf-clipA"><rect x="' + PL + '" y="' + AT + '" width="' + (PR - PL + 70) + '" height="' + (AB - AT) + '"/></clipPath>' +
+      '<clipPath id="sf-clipB"><rect x="' + PL + '" y="' + BT + '" width="' + (PR - PL) + '" height="' + (BB - BT) + '"/></clipPath></defs>';
+
+    /* ---- panel A: rank against size ---- */
+    var XR = 540;
+    var xmin = lx[N - 1] / LN10, xmax = lx[0] / LN10;
+    var XL = Math.floor(xmin), XH = Math.ceil(xmax + 1e-9);
+    var YL = 0, YH = Math.log(N) / LN10;
+    function ax(x) { return PL + (x - XL) / (XH - XL) * (XR - PL); }
+    function ay(y) { return AB - (y - YL) / (YH - YL) * (AB - AT); }
+    var e, i;
+    out += '<rect x="' + PL + '" y="' + AT + '" width="' + (XR - PL) + '" height="' + (AB - AT) + '" style="fill: none; stroke: var(--rule)"/>';
+    var step = (XH - XL) > 8 ? 2 : 1;
+    for (e = XL; e <= XH; e += step) {
+      var gx = ax(e);
+      out += '<line x1="' + gx.toFixed(1) + '" x2="' + gx.toFixed(1) + '" y1="' + AT + '" y2="' + AB + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      out += txt(gx - 8, AB + 15, pow10(e));
+    }
+    for (e = 0; e <= 4; e++) {
+      var gy = ay(e);
+      out += '<line x1="' + PL + '" x2="' + XR + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      out += txt(PL - 30, gy + 4, pow10(e));
+    }
+    out += txt(PL + 4, AB + 32, 'city size, relative to the median city (illustrative units)');
+    out += txt(14, AT + 92, 'rank', 'style="fill: var(--ink-2)" transform="rotate(-90 14 ' + (AT + 92) + ')"');
+    /* points: every city in the top 300, then log-spaced ranks */
+    var pts = "", last = 0;
+    for (i = 1; i <= N; i++) {
+      if (i > 300) { var nxt = Math.round(last * 1.03); if (i < nxt) continue; }
+      last = i;
+      pts += '<circle cx="' + ax(lx[i - 1] / LN10).toFixed(1) + '" cy="' + ay(Math.log(i) / LN10).toFixed(1) + '" r="1.5"/>';
+    }
+    out += '<g style="fill: var(--ink-3)" opacity="0.75">' + pts + '</g>';
+    /* threshold, fitted line and Zipf reference over the top k */
+    var xu = lx[k] / LN10, yk = Math.log(k) / LN10, xa = ax(xu), xb = ax(xmax);
+    out += '<line x1="' + xa.toFixed(1) + '" x2="' + xa.toFixed(1) + '" y1="' + AT + '" y2="' + AB + '" style="stroke: var(--warn)" stroke-width="1.6"/>';
+    var zf, line = "";
+    if (st.est === "hill") {
+      zf = cur.f.H[st.ki];
+      line = 'M' + xa.toFixed(1) + ' ' + ay(yk).toFixed(1) + ' L' + xb.toFixed(1) + ' ' + ay(Math.max(-0.2, yk - zf * (xmax - xu))).toFixed(1);
+    } else {
+      var rf = rankFit(lx, k); zf = rf.z;
+      for (i = 0; i <= 40; i++) {
+        var xx = xu + (xmax - xu) * i / 40, rr = Math.exp(rf.a - rf.z * xx * LN10) + 0.5;
+        line += (i ? ' L' : 'M') + ax(xx).toFixed(1) + ' ' + ay(Math.max(-0.2, Math.log(rr) / LN10)).toFixed(1);
+      }
+    }
+    out += '<g clip-path="url(#sf-clipA)">';
+    out += '<path d="M' + xa.toFixed(1) + ' ' + ay(yk).toFixed(1) + ' L' + xb.toFixed(1) + ' ' + ay(yk - (xmax - xu)).toFixed(1) + '" style="stroke: var(--math); fill: none" stroke-width="1.6" stroke-dasharray="6 3"/>';
+    out += '<path d="' + line + '" style="stroke: var(--stat); fill: none" stroke-width="2.4"/>';
+    out += '</g>';
+    out += txt(Math.min(xa + 6, XR - 120), AT + 14, 'top ' + intc(k) + ' cities', halo('--warn'));
+
+    /* ---- panel B: fitted zeta against depth ---- */
+    out += '<rect x="' + PL + '" y="' + BT + '" width="' + (PR - PL) + '" height="' + (BB - BT) + '" style="fill: none; stroke: var(--rule)"/>';
+    [0.5, 1, 1.5, 2, 2.5, 3].forEach(function (v) {
+      var yy = by(v);
+      out += '<line x1="' + PL + '" x2="' + PR + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      out += txt(PL - 28, yy + 4, v.toFixed(1));
+    });
+    [[20, "20"], [100, "100"], [1000, "1,000"], [10000, "10,000"]].forEach(function (t) {
+      var xx = bx(t[0]);
+      out += '<line x1="' + xx.toFixed(1) + '" x2="' + xx.toFixed(1) + '" y1="' + BT + '" y2="' + BB + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      out += txt(xx - 10, BB + 15, t[1]);
+    });
+    out += txt(PL + 4, BB + 32, 'number of largest cities in the fit, k');
+    out += txt(14, BT + 112, 'fitted ζ', 'style="fill: var(--ink-2)" transform="rotate(-90 14 ' + (BT + 112) + ')"');
+    out += '<g clip-path="url(#sf-clipB)">';
+    var j;
+    if (b) {
+      var lo = st.est === "hill" ? b.hLo : b.oLo, hi = st.est === "hill" ? b.hHi : b.oHi, poly = "";
+      for (j = 0; j < NK; j++) poly += (j ? " L" : "M") + bx(KS[j]).toFixed(1) + " " + byc(hi[j]).toFixed(1);
+      for (j = NK - 1; j >= 0; j--) poly += " L" + bx(KS[j]).toFixed(1) + " " + byc(lo[j]).toFixed(1);
+      out += '<path d="' + poly + ' Z" style="fill: var(--stat-soft); stroke: color-mix(in srgb, var(--stat) 40%, transparent)" stroke-width="0.8"/>';
+    }
+    var cl = "";
+    for (j = 0; j < NK; j++) {
+      var cv = st.est === "hill" ? hillLimit(st.sigma, KS[j] / N) : (b ? b.oMed[j] : NaN);
+      if (isFinite(cv)) cl += (cl ? " L" : "M") + bx(KS[j]).toFixed(1) + " " + byc(cv).toFixed(1);
+    }
+    var sc = "";
+    for (j = 0; j < NK; j++) { var sv = st.est === "hill" ? cur.f.H[j] : cur.f.O[j]; sc += (j ? " L" : "M") + bx(KS[j]).toFixed(1) + " " + byc(sv).toFixed(1); }
+    out += '<path d="' + sc + '" style="stroke: var(--ink-3); fill: none" stroke-width="1"/>';
+    if (cl) out += '<path d="' + cl + '" style="stroke: var(--stat); fill: none" stroke-width="2.2"/>';
+    out += '<line x1="' + PL + '" x2="' + PR + '" y1="' + by(1).toFixed(1) + '" y2="' + by(1).toFixed(1) + '" style="stroke: var(--math)" stroke-width="1.6" stroke-dasharray="6 3"/>';
+    out += '</g>';
+    out += txt(PR - 70, by(1) - 5, 'ζ = 1, Zipf', halo('--math'));
+    /* measured values from the report */
+    [[135, 1.423], [2000, 1.322], [12500, 0.864]].forEach(function (p) {
+      var xx = bx(p[0]), yy = by(p[1]);
+      out += '<rect x="' + (xx - 4.5).toFixed(1) + '" y="' + (yy - 4.5).toFixed(1) + '" width="9" height="9" style="fill: var(--paper-3); stroke: var(--ink)" stroke-width="1.6"/>';
+    });
+    out += txt(bx(135) - 22, by(1.423) - 9, 'US places', halo('--ink'));
+    var mx = bx(1000), my = by(1.4);
+    out += '<line x1="' + mx.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y1="' + by(1.5).toFixed(1) + '" y2="' + by(1.3).toFixed(1) + '" style="stroke: var(--ink-2)" stroke-width="1.4"/>';
+    out += '<path d="M' + mx.toFixed(1) + ' ' + (my - 5.5).toFixed(1) + ' L' + (mx + 5.5).toFixed(1) + ' ' + my.toFixed(1) + ' L' + mx.toFixed(1) + ' ' + (my + 5.5).toFixed(1) + ' L' + (mx - 5.5).toFixed(1) + ' ' + my.toFixed(1) + ' Z" style="fill: var(--paper-3); stroke: var(--ink-2)" stroke-width="1.4"/>';
+    /* Soo's cross-country OLS range, outside the depth axis */
+    var sx0 = 504;
+    out += '<line x1="' + sx0 + '" x2="' + sx0 + '" y1="' + by(1.72).toFixed(1) + '" y2="' + by(0.73).toFixed(1) + '" style="stroke: var(--ink-2)" stroke-width="2"/>';
+    out += '<line x1="' + (sx0 - 5) + '" x2="' + (sx0 + 5) + '" y1="' + by(1.72).toFixed(1) + '" y2="' + by(1.72).toFixed(1) + '" style="stroke: var(--ink-2)" stroke-width="1.6"/>';
+    out += '<line x1="' + (sx0 - 5) + '" x2="' + (sx0 + 5) + '" y1="' + by(0.73).toFixed(1) + '" y2="' + by(0.73).toFixed(1) + '" style="stroke: var(--ink-2)" stroke-width="1.6"/>';
+    out += '<line x1="' + (sx0 - 7) + '" x2="' + (sx0 + 7) + '" y1="' + by(1.11).toFixed(1) + '" y2="' + by(1.11).toFixed(1) + '" style="stroke: var(--ink)" stroke-width="2"/>';
+    out += txt(sx0 - 22, by(1.72) - 22, 'Soo,', 'style="fill: var(--ink-2)" font-size="10.5"');
+    out += txt(sx0 - 22, by(1.72) - 9, '73 nations', 'style="fill: var(--ink-2)" font-size="10.5"');
+    /* the current depth and this system's fit */
+    var cx = bx(k);
+    out += '<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + BT + '" y2="' + BB + '" style="stroke: var(--warn)" stroke-width="1.6"/>';
+    var zc = st.est === "hill" ? cur.f.H[st.ki] : cur.f.O[st.ki];
+    if (zc > Y1) {
+      out += '<path d="M' + cx.toFixed(1) + ' ' + (BT + 2) + ' l-6 10 h12 Z" style="fill: var(--stat)"/>';
+      out += txt(cx + 9, BT + 12, 'ζ̂ = ' + f2(zc) + ', off scale', halo('--stat'));
+    } else {
+      if (st.est === "hill") {
+        var seh = 1.96 * zc / Math.sqrt(k);
+        out += '<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + byc(zc + seh).toFixed(1) + '" y2="' + byc(zc - seh).toFixed(1) + '" style="stroke: var(--stat)" stroke-width="2"/>';
+      }
+      out += '<circle cx="' + cx.toFixed(1) + '" cy="' + by(zc).toFixed(1) + '" r="4.5" style="fill: var(--stat); stroke: var(--paper-3)" stroke-width="1.5"/>';
+    }
+    svg.innerHTML = out;
+    return zf;
+  }
+
+  /* ---------------- Read-outs ---------------- */
+  function render() {
+    ensureCur();
+    var k = KS[st.ki], p = k / N, b = bands[skey(st.sigma)];
+    $("sim-s-out").textContent = st.sigma.toFixed(2);
+    $("sim-k-out").textContent = "top " + intc(k);
+    $("sim-seed-out").textContent = "system " + st.seed;
+    var zf = draw();
+    var hill = st.est === "hill";
+    var lim = hillLimit(st.sigma, p);
+    var z = -ninv(p), loc = hz(z) / st.sigma;
+    var zLoc = solveInc(hz, st.sigma, -8, 12), pLoc = Math.exp(logQ(zLoc));
+    var zH = solveInc(function (t) { return -(hz(t) - t); }, -1 / st.sigma, -8, 12), pH = Math.exp(logQ(zH));
+    var z1 = solveInc(hz, 0.8 * st.sigma, -8, 12), z2 = solveInc(hz, 1.2 * st.sigma, -8, 12), dec20 = st.sigma * (z2 - z1) / LN10;
+    var decFit = (cur.lx[0] - cur.lx[k]) / LN10;
+    var lo = b ? (hill ? b.hLo[st.ki] : b.oLo[st.ki]) : null, hi = b ? (hill ? b.hHi[st.ki] : b.oHi[st.ki]) : null;
+    var med = b ? b.oMed[st.ki] : null;
+    var seTxt = hill ? " ± " + f2(1.96 * zf / Math.sqrt(k)) : "";
+    var stats = [
+      ["s-fit", "This system's fit", "ζ̂ = " + f2(zf) + seTxt],
+      ["s-ref", hill ? "Expected Hill fit, unlimited sample" : "Median rank − ½ fit, " + NSYS + " systems", hill ? f2(lim) : (b ? f2(med) : "computing")],
+      ["s-band", "Middle 95% over " + NSYS + " systems", b ? f2(lo) + "–" + f2(hi) : "computing"],
+      ["s-thr", "Hill 95% intervals that include ζ = 1", b ? b.inc[st.ki] + " of " + NSYS : "computing"],
+      ["s-loc", "Local slope at the cut, h(z)/σ", f2(loc) + "; equals 1 at the top " + pctTxt(pLoc)],
+      ["s-loc", "Decades of size spanned by this fit", f2(decFit)]
+    ];
+    $("sim-stats").innerHTML = stats.map(function (s) { return '<div class="' + s[0] + '">' + s[1] + '<b>' + s[2] + '</b></div>'; }).join("");
+
+    var est = hill ? "Hill" : "rank − ½";
+    var head, t;
+    if (!b) {
+      head = "<b>Computing the spread over " + NSYS + " systems.</b> ";
+      t = "The verdict below waits for it, so that one noisy draw cannot decide it. ";
+    } else if (lo <= 1 && hi >= 1) {
+      head = "<b>A Zipf-like value from a log-normal.</b> ";
+      t = "With σ = " + st.sigma.toFixed(2) + " and the top " + intc(k) + " cities (" + pctTxt(p) + " of the system), the middle 95% of " + est + " fits over " + NSYS + " systems runs " + f2(lo) + "–" + f2(hi) + ", which contains ζ = 1. No Pareto tail was drawn. This is the report's point: a reported ζ ≈ 1 from a log-normal parent needs the truncation to land near one σ-dependent depth. ";
+    } else if (lo > 1) {
+      head = "<b>Steeper than Zipf.</b> ";
+      t = "With σ = " + st.sigma.toFixed(2) + " and the top " + intc(k) + " cities, the middle 95% of " + est + " fits over " + NSYS + " systems runs " + f2(lo) + "–" + f2(hi) + ", all above 1. A log-normal's local slope rises with the threshold, so fewer, larger cities give a larger ζ. ";
+    } else {
+      head = "<b>Flatter than Zipf.</b> ";
+      t = "With σ = " + st.sigma.toFixed(2) + " and the top " + intc(k) + " cities, the middle 95% of " + est + " fits over " + NSYS + " systems runs " + f2(lo) + "–" + f2(hi) + ", all below 1. A deep cut reaches into the body of the log-normal, where its slope is shallow. ";
+    }
+    var kH = pH * N;
+    t += "For this σ the expected Hill fit equals 1 at about the top " + (kH >= 1 && kH <= N ? intc(kH) + " cities (" + pctTxt(pH) + ")" : pctTxt(pH)) + ", and the local slope h(z)/σ equals 1 at the top " + pctTxt(pLoc) + "; it stays within ±20% of 1 over " + f2(dec20) + " decades of size.";
+    if (b && Math.abs(st.sigma - 1.75) < 0.051 && k === 1000 && hill) {
+      t += " <b>This is the report's consistency check:</b> the top 1,000 of a σ = 1.75 log-normal give about 1.4, Malevergne et al.'s value for the ~1,000 largest US places. The σ of the US places was not verified, so the match is “a consistency check, not a re-analysis.”";
+    } else if (b && k === 20 && hill) {
+      t += " <b>At the top 20,</b> " + b.inc[st.ki] + " of " + NSYS + " Hill intervals include 1; the report's runs gave 19–42% for σ = 1.75–2.0, and it grades “Zipf for the top 20” as low power.";
+    } else if (!hill && b) {
+      t += " The two estimators give different values on the same cities. On real data the estimator matters too: Soo's OLS rejects exact Zipf in 53 of 73 countries and the Hill estimator in 30.";
+    }
+    $("sim-read").innerHTML = head + t;
+    startBand();
+  }
+
+  /* ---------------- Controls ---------------- */
+  var sS = $("sim-s"), sK = $("sim-k");
+  sK.max = String(NK - 1);
+  sK.value = String(st.ki);
+  sS.value = String(st.sigma);
+  function setSigma(v) { st.sigma = Math.round(v * 20) / 20; sS.value = String(st.sigma); render(); }
+  function setK(i) { st.ki = Math.max(0, Math.min(NK - 1, i)); sK.value = String(st.ki); render(); }
+  sS.addEventListener("input", function () { setSigma(parseFloat(sS.value)); });
+  sK.addEventListener("input", function () { setK(parseInt(sK.value, 10)); });
+  $("sim-spre").addEventListener("click", function (e) { var bt = e.target.closest("button"); if (bt) setSigma(parseFloat(bt.getAttribute("data-s"))); });
+  $("sim-kpre").addEventListener("click", function (e) { var bt = e.target.closest("button"); if (bt) setK(kIndex(parseInt(bt.getAttribute("data-k"), 10))); });
+  $("sim-est").addEventListener("click", function (e) {
+    var bt = e.target.closest("button"); if (!bt) return;
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === bt)); });
+    st.est = bt.getAttribute("data-e"); render();
+  });
+  $("sim-seed").addEventListener("click", function () { st.seed += 1; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

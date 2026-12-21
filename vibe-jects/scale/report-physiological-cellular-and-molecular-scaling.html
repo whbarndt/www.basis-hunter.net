@@ -1,0 +1,2192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report: Physiological, cellular and molecular scaling · Scale</title>
+<meta name="description" content="Crossovers, not fractals, organize physiological scaling">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .report { padding-block: var(--s-7) var(--s-8); }
+  .report .lead-note { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); border-left: 3px solid var(--rule);
+    padding: var(--s-3) var(--s-4); margin-block: var(--s-4) var(--s-6); max-width: 75ch; }
+  .report h1 { font-size: clamp(2rem, 4.4vw, 3rem); max-width: 26ch; }
+  .report h2 { margin-top: var(--s-7); } .report h3 { margin-top: var(--s-5); }
+  .report p, .report li { max-width: 78ch; overflow-wrap: break-word; }
+  .report h1, .report h2, .report h3 { overflow-wrap: break-word; }
+  .report .scroll { overflow-x: auto; margin-block: var(--s-4); }
+  .report table { border-collapse: collapse; font-family: var(--f-ui); font-size: 0.82rem; min-width: 100%; }
+  .report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+  .report th { position: sticky; top: 0; background: var(--paper); }
+  .report a { overflow-wrap: anywhere; }
+  .report .toc { font-family: var(--f-ui); font-size: var(--t-sm); margin-block: var(--s-4); padding-left: 1.6em; }
+  .report .toc a { color: var(--ink-2); }
+  .report code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header" data-section="life" data-page="Research report"></header>
+<main class="wrap report">
+<p class="eyebrow">Research report</p>
+<h1 id="crossovers-not-fractals-organize-physiological-scaling">Crossovers, not fractals, organize physiological scaling</h1><p class="lead-note">The research report behind the site's pages, written by Claude, an AI model, from the sources it cites; its reference list is at the end. AI can get things wrong: check the original source before relying on a claim. Corrections are dated in the report's own corrections table.</p><nav aria-label="Contents"><ol class="toc"><li><a href="#four-verdicts-and-one-verification-flag-grade-every-claim">Four verdicts and one verification flag grade every claim</a></li><li><a href="#heart-rate-1-predicts-death-after-infarction-but-indexes-autonomic-balance-not-fractality">Heart-rate α1 predicts death after infarction but indexes autonomic balance, not fractality</a></li><li><a href="#gait-and-activity-scaling-survive-scrutiny-breathing-cognition-and-channels-mostly-do-not">Gait and activity scaling survive scrutiny; breathing, cognition and channels mostly do not</a></li><li><a href="#two-single-cohort-results-carry-nearly-all-the-prognostic-weight">Two single-cohort results carry nearly all the prognostic weight</a></li><li><a href="#loss-of-complexity-is-a-family-of-measure-specific-claims">Loss of complexity is a family of measure-specific claims</a></li><li><a href="#chromatin-follows-one-two-decade-power-law-and-only-without-cohesin">Chromatin follows one two-decade power law, and only without cohesin</a></li><li><a href="#molecular-noise-obeys-a-derived-crossover-and-networks-are-heavy-tailed-but-rarely-scale-free">Molecular noise obeys a derived crossover, and networks are heavy-tailed but rarely scale-free</a></li><li><a href="#protein-exponents-are-exact-in-theory-and-effective-in-data">Protein exponents are exact in theory and effective in data</a></li><li><a href="#master-claim-scorecard">Master claim scorecard</a></li><li><a href="#most-fractal-findings-are-two-regimes-and-a-crossover">Most "fractal" findings are two regimes and a crossover</a></li><li><a href="#how-part-1c-changes-parts-1a-1b-and-category-5">How Part 1C changes Parts 1A, 1B and Category 5</a></li><li><a href="#category-1-biology-synthesis-what-is-and-is-not-scale-free">Category 1 (Biology) synthesis: what is and is not scale-free</a></li><li><a href="#open-gaps-that-could-become-dissertation-projects">Open gaps that could become dissertation projects</a></li><li><a href="#citation-corrections-and-conflicts-between-the-notes">Citation corrections and conflicts between the notes</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#verify-before-citing">Verify before citing</a></li></ol></nav>
+<p>As of 2026, almost no physiological, cellular or molecular "fractal" claim passes the full standard of a fixed scaling window, spectrum-matched surrogates and a formal comparison against short-memory or log-normal alternatives. Three kinds of result do survive. <strong>Theory-anchored exponents</strong> hold: denatured proteins follow the self-avoiding-walk Flory law (ν = 0.598 ± 0.028 over 1.8 decades of chain length), cohesin-depleted chromosomes show a contact probability P(s) ∝ s^−1 over two decades, and expression noise follows the model-derived law CV² = a/mean + b. <strong>Intervention-anchored changes</strong> hold: atropine collapses heart-rate multifractal width, suprachiasmatic-nucleus (SCN) lesions abolish long-scale activity scaling, metronomes make gait anti-persistent, and cohesin loss erases the P(s) shoulder. <strong>A few empirical risk markers</strong> hold, but inside single cohorts: DFA α1 &lt; 0.75 after myocardial infarction (RR 3.0, 95% CI 2.5–4.2; n = 446) and motor-activity α1 (mortality HR 1.26 per SD; n = 1,275) each rest on one research group, and in the Multi-Ethnic Study of Atherosclerosis (MESA, n = 1,963) α1 predicted nothing. Most other findings are better read as <strong>crossovers between two regimes</strong>: Poisson-to-extrinsic noise, respiratory-to-slow heart-rate dynamics, loop-extrusion-to-crumpled chromatin, core-to-surface protein packing. Their fitted "exponents" depend on where the window sits, and the crossover scale is the real biological parameter. Molecular networks are heavy-tailed but rarely scale-free, and study bias alone can manufacture protein-interaction power laws. The loss-of-complexity hypothesis has narrowed to a measure- and task-specific claim about adaptive capacity, and it partly contradicts critical slowing down. Across all of Biology (Parts 1A–1C), the defensible dissertation posture is to report effective exponents over stated one-to-two-decade windows, model crossovers explicitly, and reserve "fractal" or "scale-free" for claims that beat a null and move under a manipulation.</p>
+<h2 id="four-verdicts-and-one-verification-flag-grade-every-claim">Four verdicts and one verification flag grade every claim</h2>
+<p>The standard applied throughout is the Category 5 master checklist, merged with the Foundations checklists. Five items do most of the work:</p>
+<ul>
+<li><strong>A fixed scaling window.</strong> Choose the window by a local-slope plateau, using a rule fixed in advance, and report the plateau length in decades. A plateau shorter than one decade is not evidence of scaling, because random patterns alone produce one to two decades of apparent scaling (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996</a>).</li>
+<li><strong>Matched nulls.</strong> For time series, use shuffled, IAAFT (spectrum-and-histogram-preserving) and same-length fractional-Gaussian-noise surrogates.</li>
+<li><strong>Comparison against the simplest alternative.</strong> For time series, compare ARMA with ARFIMA, because slopes above 0.5 in detrended fluctuation analysis (DFA) do not imply long-range dependence (<a href="https://npg.copernicus.org/articles/11/495/2004/">Maraun, Rust &amp; Timmer 2004</a>). For distributions, fit by maximum likelihood and test against log-normal, stretched-exponential and cutoff forms with likelihood ratios (<a href="https://arxiv.org/pdf/0706.1062">Clauset, Shalizi &amp; Newman 2009</a>).</li>
+<li><strong>Uncertainty from replication</strong>, not from the regression standard error of a log–log slope.</li>
+<li><strong>Test–retest reliability</strong> for any biomarker.</li>
+</ul>
+<p>Part 1A's three levels of explanation are kept:</p>
+<ul>
+<li><em>descriptive</em>: Y scales as X^α over a stated range;</li>
+<li><em>constraint</em>: α is forced by an identified constraint;</li>
+<li><em>causal</em>: an intervention on a mechanism's parameter moves the exponent as predicted.</li>
+</ul>
+<p>Each claim receives one of four verdicts:</p>
+<ul>
+<li><strong>Robust</strong>: reproducible and either theory-anchored or supported by model comparison.</li>
+<li><strong>Robust but not fractal</strong>: reproducible scaling that is an effective exponent over a short window, a crossover, or a structural signature.</li>
+<li><strong>Contested</strong>: evidence on both sides, or support from one cohort, lab or method only.</li>
+<li><strong>Likely artifact</strong>: the scaling is explained by sampling, preprocessing or a short-memory or log-normal alternative.</li>
+</ul>
+<p>Most primary sources were paywalled, and PubMed, PMC and several publishers blocked automated access during the research. Numbers read from the primary abstract or full text appear without a flag. <strong>Any number marked [unverified] was not re-read from its primary source</strong> and must be checked before it goes into a dissertation. All such numbers are collected in the final table.</p>
+<h2 id="heart-rate-1-predicts-death-after-infarction-but-indexes-autonomic-balance-not-fractality">Heart-rate α1 predicts death after infarction but indexes autonomic balance, not fractality</h2>
+<h3 id="two-robust-contrasts-rest-on-small-shared-datasets">Two robust contrasts rest on small, shared datasets</h3>
+<p>Heart-rate variability (HRV) scaling rests on two empirical regularities. First, 24-hour RR-interval series from healthy adults have a roughly 1/f spectrum at long scales, with a DFA exponent α2 near 1. Second, the short-term exponent α1, fitted over <strong>4–16 beats (0.6 of a decade)</strong>, is higher in healthy people than in congestive heart failure (CHF) or after infarction. Peng and colleagues introduced the two exponents. Their abstract reports "long-range correlations" in health, "a breakdown of this long-range correlation behavior" in CHF, and "a crossover phenomenon" between short- and long-range exponents (<a href="https://pubmed.ncbi.nlm.nih.gov/11538314/">Peng et al. 1995</a>). The group means usually quoted from that paper, healthy α1 ≈ 1.2 and CHF α1 ≈ 0.8 from about a dozen Holter records per group, are <strong>[unverified]</strong>. The 4–16-beat window also lies entirely inside the region where DFA systematically overestimates α even for perfect power-law signals (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8775092/">Carpena, Gómez-Extremera &amp; Bernaola-Galván 2022</a>).</p>
+<p>The multifractality claim is one of the few HRV claims that came with a surrogate control. Ivanov and colleagues used wavelet-transform modulus maxima (WTMM) and reported that the healthy heartbeat is multifractal, that "the multifractal character and nonlinear properties of the healthy heart rate are encoded in the Fourier phases", and that there is "a loss of multifractality" in CHF (<a href="https://www.nature.com/articles/20924">Ivanov et al. 1999</a>). The Fourier-phase statement is effectively a phase-randomisation test. That test controls for linear correlations, but not for heavy-tailed RR distributions from ectopy or for nonlinear static transforms, both of which widen multifractal spectra. Ching and Tsang reproduced the healthy-versus-CHF contrast with structure functions on <strong>18 healthy and 45 CHF PhysioNet records</strong>. Healthy records were multifractal over <strong>32–1,024 beats (1.5 decades)</strong>, while in CHF ζ_p was roughly proportional to p. They also showed that the scale invariance proposed as evidence of a critical, phase-transition-like heart applies to sums of detrended intervals and holds in <strong>both</strong> groups, which undercuts the criticality reading (<a href="https://www.mas.ncl.ac.uk/Yue-Kin.Tsang/paper/PhysRevE_76_041910.pdf">Ching &amp; Tsang 2007</a>; criticality proposal <a href="https://doi.org/10.1103/PhysRevLett.95.058101">Kiyono et al. 2005</a>, content [unverified]). A large-deviation analysis points the same way (<a href="https://link.springer.com/article/10.1007/s00421-003-0915-2">Meyer &amp; Stiedl 2003</a>).</p>
+<p>This is replication across methods, not across cohorts. Nearly all of it uses the same PhysioNet normal-sinus and CHF databases. The multifractal range (32–1,024 beats) also lies outside the α1 window, so "loss of multifractality" and "low α1" are statements about different scales and should not be merged. No independent cohort of more than 500 people testing multifractal width against outcomes was found.</p>
+<h3 id="blockade-sleep-and-posture-move-the-exponents-and-24-hour-2-is-a-mixture">Blockade, sleep and posture move the exponents, and 24-hour α2 is a mixture</h3>
+<p>Pharmacological blockade supplies the causal-level evidence. In groups of <strong>six per arm</strong>, multifractal width D(h) was:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Width D(h)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>0.16 ± 0.04</td>
+</tr>
+<tr>
+<td>Constant routine</td>
+<td>0.18 ± 0.04</td>
+</tr>
+<tr>
+<td>Sympathetic blockade (metoprolol)</td>
+<td><strong>0.08 ± 0.04</strong></td>
+</tr>
+<tr>
+<td>Parasympathetic blockade (atropine)</td>
+<td><strong>0.03 ± 0.03</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The authors conclude that complexity comes from the interplay of the two autonomic branches, not from activity or external stimulation (<a href="https://amaral.northwestern.edu/media/publication_pdfs/Amaral-2001-Phys.Rev.Lett.-86-6026.pdf">Amaral et al. 2001</a>). Atropine also shrinks HRV amplitude and raises heart rate, and lower variance plus relatively heavier measurement noise can narrow a WTMM spectrum on its own. No variance control was reported.</p>
+<p>The 2026 counterpoint is sharp. Nine volunteers were analysed by multifractal multiscale DFA over 9–120 s. There, <strong>atropine increased the degree of multifractality</strong> at short scales, and propranolol lowered coefficients around 50 s (<a href="https://link.springer.com/article/10.1140/epjs/s11734-026-02339-2">Castiglioni et al. 2026</a>). The two studies differ in estimator and scale range, so the defensible reading is that autonomic effects on multifractality are <strong>scale-dependent</strong>. A single h(q) fitted over 16–1,024 beats hides that dependence.</p>
+<p>Short-term α1 responds to autonomic co-activation. In 13 healthy men:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Manipulation</th>
+<th>α1 before</th>
+<th>α1 after</th>
+<th>P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cold face immersion (vagal plus sympathetic co-activation)</td>
+<td>0.85 ± 0.27</td>
+<td><strong>0.67 ± 0.30</strong></td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr>
+<td>Cold hand immersion (sympathetic activation)</td>
+<td>0.77 ± 0.22</td>
+<td><strong>0.97 ± 0.20</strong></td>
+<td>&lt; 0.01</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<a href="https://www.academia.edu/23545803/Physiological_Background_of_the_Loss_of_Fractal_Heart_Rate_Dynamics">Tulppo et al. 2005</a>)</p>
+<p>The supine baselines of 0.77–0.85 sit well below the resting 1.0–1.5 quoted in exercise work (<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2020.550572/full">Gronwald, Rogers &amp; Hoos 2020</a>). α1 is therefore strongly posture- and state-dependent.</p>
+<p>State dependence also undermines α2 as a trait. Long-range correlations are reported to be largely absent in non-REM sleep and retained in REM (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.85.3736">Bunde et al. 2000</a>; α values [unverified]). The DFA exponent carries an endogenous circadian rhythm with a morning peak (<a href="https://www.pnas.org/doi/abs/10.1073/pnas.0408243101">Hu et al. 2004</a>; cohort and phase [unverified]). A 24-hour α2 therefore averages non-stationary regimes. Level shifts and regime switching of exactly this kind are known to mimic long memory (<a href="https://www.mdpi.com/1099-4300/19/9/437">Graves et al. 2017</a>).</p>
+<p>Two proposed deeper mechanisms fail:</p>
+<ul>
+<li><strong>Deterministic chaos.</strong> When the 2009 <em>Chaos</em> challenge released fifteen 24-hour series (five healthy, five CHF, five atrial fibrillation), the eight responses reached no consensus that normal heart rate is chaotic (<a href="https://physionet.org/content/chaos-heart-rate/1.0.0/">PhysioNet</a>; editorial wording [unverified]). A later chaos-decision-tree pipeline classified such recordings as predominantly stochastic (<a href="https://www.nature.com/articles/s42003-019-0715-9">Toker et al. 2020</a>).</li>
+<li><strong>Phenomenological models.</strong> Stochastic-feedback and multiplicative-cascade models of HRV show that the scaling <em>can</em> be produced, not that it <em>must</em> be. None of the models in the notes was compared against an ARMA or multi-timescale Ornstein–Uhlenbeck null on the same data.</li>
+</ul>
+<h3 id="prognosis-rests-on-one-group-and-mesa-found-1-silent">Prognosis rests on one group, and MESA found α1 silent</h3>
+<p>The strongest verified prognostic result comes from the DIAMOND cohort (<a href="https://ntrs.nasa.gov/search.jsp?R=20040141719">Huikuri et al. 2000</a>):</p>
+<ul>
+<li><strong>Population:</strong> 446 post-infarction survivors with ejection fraction ≤ 35%, followed for 685 ± 360 days.</li>
+<li><strong>Events:</strong> 114 deaths (25.6%).</li>
+<li><strong>Result:</strong> α1 &lt; 0.75 predicted mortality with <strong>RR 3.0 (95% CI 2.5–4.2)</strong>.</li>
+<li><strong>Comparison:</strong> α1 was "the most powerful R-R interval variability measure", predicting both arrhythmic and non-arrhythmic cardiac death.</li>
+</ul>
+<p>The 0.75 cut-point was chosen within this cohort. The multivariable-adjusted estimates and C-statistic are <strong>[unverified]</strong>. The supporting studies come from the same Oulu-centred group and use post hoc cut-points of 0.75, 0.85 and 0.90, with numbers <strong>[unverified]</strong>:</p>
+<ul>
+<li>TRACE (<a href="https://pubmed.ncbi.nlm.nih.gov/10190395/">Mäkikallio et al. 1999</a>);</li>
+<li>DIAMOND-CHF (<a href="https://pubmed.ncbi.nlm.nih.gov/11152835/">Mäkikallio et al. 2001</a>);</li>
+<li>an elderly Finnish population sample for sudden death (<a href="https://www.jacc.org/doi/10.1016/S0735-1097(01)01171-8">Mäkikallio et al. 2001</a>);</li>
+<li>unselected post-infarction patients (<a href="https://www.ajconline.org/article/S0002-9149(02)02488-8/abstract">Tapanainen et al. 2002</a>).</li>
+</ul>
+<p>A meta-analysis exists (<a href="https://pubs.aip.org/aip/cha/article-abstract/28/7/072101/386321/">Sen &amp; McGill 2018</a>), but its pooled estimates, study count and heterogeneity are <strong>[unverified]</strong>.</p>
+<p>The independent test went the other way. In MESA (<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2018.01117/full">Costa et al. 2018</a>):</p>
+<ul>
+<li><strong>Cohort:</strong> 1,963 people, followed for 2.97 ± 0.63 years, with 72 cardiovascular events and 21 cardiovascular deaths.</li>
+<li><strong>DFA α1:</strong> "no predictive value" in unadjusted or adjusted models.</li>
+<li><strong>Conventional HRV:</strong> SDNN, rMSSD, pNN50 and HF power were not associated with outcomes either.</li>
+<li><strong>Heart-rate fragmentation predicted outcomes.</strong> The percentage of inflection points (PIP) gave HR 1.43 (1.16–1.76) for events and 1.65 (1.15–2.36) for cardiovascular death.</li>
+</ul>
+<p>The authors' mechanism matters for anyone reading α1 as "fractality". Erratic, non-vagal sinoatrial reversals inflate beat-to-beat variability and <strong>push α1 toward white-noise values</strong>. A low α1 in older people can therefore mean pacemaker instability, not lost fractal organisation.</p>
+<p>The ESC/EHRA position statement (<a href="https://academic.oup.com/europace/article/17/9/1341/627516">Sassi et al. 2015</a>) is understood to rank α1 as the nonlinear index with the most prognostic evidence while declaring no nonlinear index ready for routine risk stratification; that content is <strong>[unverified]</strong>. No verified UK Biobank, Framingham or wearable study of α1 and mortality was found.</p>
+<h3 id="exercise-1-is-an-intensity-index-with-wide-individual-limits">Exercise α1 is an intensity index with wide individual limits</h3>
+<p>During incremental exercise α1 falls from about 1.0–1.5 at rest to <strong>≈0.75 near the first ventilatory threshold (VT1)</strong>, ≈0.5 near VT2 and ≈0.3 at high intensity. It needs about 200 beats in roughly 2-minute windows with the 4–16-beat fit (<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2020.550572/full">Gronwald, Rogers &amp; Hoos 2020</a>).</p>
+<p>The validation study (<a href="https://www.frontiersin.org/articles/10.3389/fphys.2020.596567/full">Rogers et al. 2021</a>):</p>
+<ul>
+<li><strong>Sample:</strong> 15 men.</li>
+<li><strong>Heart rate:</strong> 152 ± 21 bpm at gas-exchange VT1 against 154 ± 20 bpm at α1 = 0.75.</li>
+<li><strong>Agreement:</strong> bias −1.9 ± 5 bpm, limits of agreement −12 to +8 bpm, ICC 0.96.</li>
+<li><strong>Stated limitations:</strong> no women, and artifact effects unexplored.</li>
+</ul>
+<p>Three technical cautions apply:</p>
+<ul>
+<li><strong>Artifacts.</strong> An artifact rate near 5% biases nonlinear indices despite correction (Giles &amp; Draper 2018, as cited in <a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2020.550572/full">Gronwald 2020</a>).</li>
+<li><strong>Software alignment.</strong> Kubios time-varying α1 is "automatically time-shifted with half the size of the chosen sliding window", which misaligns thresholds.</li>
+<li><strong>Regression settings.</strong> The choice of regression start and end points moves thresholds by tens of seconds (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12423231/">Hoos &amp; Gronwald 2025</a>).</li>
+</ul>
+<p>The limits of agreement suit group-level zone estimates and are marginal for individual prescription. Rising breathing rate also moves the respiratory peak through the α1 window during exercise.</p>
+<p>The committee-proof sentence is: <strong>short-term DFA α1 is a validated empirical correlate of autonomic state and, in high-risk post-infarction patients, of mortality; it does not establish that heartbeat dynamics are fractal, multifractal, chaotic or critical.</strong></p>
+<h2 id="gait-and-activity-scaling-survive-scrutiny-breathing-cognition-and-channels-mostly-do-not">Gait and activity scaling survive scrutiny; breathing, cognition and channels mostly do not</h2>
+<h3 id="stride-intervals-are-genuinely-persistent-but-the-exponent-reports-the-task">Stride intervals are genuinely persistent, but the exponent reports the task</h3>
+<p>Stride-interval series from healthy young adults walking freely are persistent, with DFA α ≈ 0.75–0.9. Findings from the original Hausdorff papers:</p>
+<ul>
+<li>About an hour of walking gave α ≈ 0.8, and shuffled surrogates gave ≈0.5 (<a href="https://doi.org/10.1152/jappl.1995.78.1.349">Hausdorff et al. 1995</a>; values [unverified]).</li>
+<li>Persistence held at slow, normal and fast speeds, and <strong>metronome pacing removed it</strong> (<a href="https://journals.physiology.org/doi/abs/10.1152/jappl.1996.80.5.1448">Hausdorff et al. 1996</a>).</li>
+<li>α was lower in elderly people and in Huntington's disease, while stride-time CV did not differ between young and old (<a href="https://pubmed.ncbi.nlm.nih.gov/9029225/">Hausdorff et al. 1997</a>). The group values are roughly 0.87 ± 0.15 (young), 0.68 ± 0.14 (elderly) and 0.60 ± 0.24 (Huntington's), all <strong>[unverified]</strong>.</li>
+</ul>
+<p>Gait is the one physiological rhythm with published ARFIMA-versus-ARMA support. Reanalysing the 1996 data, Delignières and Torre classified most free-walking series as genuinely long-range dependent and metronome-paced series as anti-persistent, not white (<a href="https://pubmed.ncbi.nlm.nih.gov/19228991/">Delignières &amp; Torre 2009</a>; classification percentages [unverified]).</p>
+<p>The meaning of α is where the field moved. On a treadmill, 17 young adults showed persistent stride length and stride time (α ≈ 0.75) but <strong>anti-persistent stride speed (α ≈ 0.40)</strong>. Cross-correlated surrogates that preserved only the length–time relation "fully replicated" all the exponents (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2942973">Dingwell &amp; Cusumano 2010</a>). On this goal-equivalent-manifold view, persistence marks the directions a minimal-intervention controller does <em>not</em> correct. α then reports which variable the task regulates, not whether the system is healthy.</p>
+<p>The same logic explains several cueing effects:</p>
+<ul>
+<li>Auditory cueing makes stride time anti-persistent (<a href="https://doi.org/10.1016/j.humov.2012.05.004">Terrier &amp; Dériaz 2012</a>).</li>
+<li>A 1/f metronome preserves α where an isochronous one does not (<a href="https://doi.org/10.1038/srep05879">Hunt, McGrath &amp; Stergiou 2014</a>).</li>
+<li>Biologically variable cues keep Parkinsonian gait closer to normal α (<a href="https://doi.org/10.1016/j.gaitpost.2016.09.020">Dotov et al. 2017</a>).</li>
+</ul>
+<p>Three mechanisms compete and are not mutually exclusive:</p>
+<ul>
+<li>a correlated random walk on a network of central-pattern-generator states (<a href="https://doi.org/10.1016/S0378-4371(02)01453-X">Ashkenazy et al. 2002</a>, in <em>Physica A</em>);</li>
+<li>a passive-dynamic walker plus noise (<a href="https://doi.org/10.1016/j.physa.2007.02.061">Gates, Su &amp; Dingwell 2007</a>);</li>
+<li>stochastic optimal control.</li>
+</ul>
+<p>Only the control model made and passed a sharp prediction: speed anti-persistent and length and time persistent on a treadmill.</p>
+<p>Two practical limits constrain clinical use. Short series of a few hundred strides give large α error and low power (<a href="https://pubmed.ncbi.nlm.nih.gov/28323871/">Kuznetsov &amp; Rhea 2017</a>), and roughly 500–600 strides are recommended (<a href="https://doi.org/10.1016/j.gaitpost.2009.12.002">Damouras et al. 2010</a>; threshold [unverified]). In Parkinson's disease, stride-time CV, not α, is the more reliable discriminator and fall predictor (<a href="https://doi.org/10.1063/1.3147408">Hausdorff 2009</a>; [unverified] content). No prospective cohort was found in which gait α independently predicts falls with a reported hazard ratio.</p>
+<h3 id="breathing-posture-and-cognition-show-scaling-that-control-or-short-memory-models-reproduce">Breathing, posture and cognition show scaling that control or short-memory models reproduce</h3>
+<p><strong>Breathing.</strong> Interbreath intervals in resting humans show weaker persistence than heart rate, with α ≈ 0.6–0.7, reported lower in elderly men (<a href="https://link.springer.com/article/10.1114/1.1481053">Peng et al. 2002</a>; values [unverified]; see also <a href="https://journals.physiology.org/doi/full/10.1152/japplphysiol.00657.2004">Fadel et al. 2004</a>). The rhythm is heavily entrained by chemoreflex, metabolic and behavioural inputs.</p>
+<p><strong>Lung inflation.</strong> The stronger respiratory power law is mechanical, not temporal. Collapsed dog lungs inflate in discrete volume jumps whose sizes and waiting times are power-law distributed. The model is a cascade of threshold openings on a branching airway tree (<a href="https://doi.org/10.1038/368615a0">Suki et al. 1994</a>; exponents [unverified]). This connects to Part 1A's airway geometry, and should not be conflated with breath-interval scaling.</p>
+<p><strong>Variable ventilation.</strong> The avalanche mechanism motivated "biologically variable" ventilation, which improved oxygenation in pig lung-injury models (<a href="https://pubmed.ncbi.nlm.nih.gov/8912782/">Lefevre et al. 1996</a>; <a href="https://doi.org/10.1164/ajrccm.162.1.9903120">Mutch et al. 2000</a>). Human evidence reached only pilot scale in what was searched (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3629278/">Kowalski et al. 2013</a>). The rationale has shifted from mimicking fractal physiology to recruiting alveoli through a threshold nonlinearity, which is the sounder argument.</p>
+<p><strong>Airway function and weaning.</strong> Fluctuation analysis of twice-daily peak expiratory flow predicted asthma-exacerbation risk (<a href="https://doi.org/10.1038/nature04176">Frey et al. 2005</a>; α values [unverified]). In ICU weaning, reduced breathing variability predicts failure, and those studies use CV or approximate entropy rather than scaling exponents (<a href="https://doi.org/10.1097/01.CCM.0000227175.83575.E9">Wysocki et al. 2006</a>).</p>
+<p><strong>Posture.</strong> Centre-of-pressure trajectories are persistent below about 1 s and anti-persistent above (<a href="https://doi.org/10.1007/BF00229788">Collins &amp; De Luca 1993</a>; exponents and crossover [unverified]). The open-loop/closed-loop reading was challenged as a statistical property of bounded fractional-Brownian-like signals (<a href="https://doi.org/10.1080/00222890309602124">Delignières et al. 2003</a>). The crossover was later reinterpreted as velocity-based intermittent control (<a href="https://doi.org/10.1371/journal.pcbi.1001089">Delignières, Torre &amp; Bernard 2011</a>). The crossover is robust; the two-loop interpretation is not.</p>
+<p><strong>Cognition.</strong> Serial time estimation, tapping and reaction times show 1/f^α spectra with α ≈ 0.5–1 (<a href="https://doi.org/10.1126/science.7892611">Gilden, Thornton &amp; Mallon 1995</a>; [unverified] range). These were read as interaction-dominant, self-organised dynamics (<a href="https://doi.org/10.1037/0096-3445.132.3.331">Van Orden, Holden &amp; Turvey 2003</a>). The decisive methodological reply was maximum-likelihood ARFIMA-versus-ARMA selection: long memory is present in many but not all series, and ARMA(1,1) often fits comparably (<a href="https://doi.org/10.3758/BF03196615">Wagenmakers, Farrell &amp; Ratcliff 2004</a>). The broader point is that the interaction-dominant programme lacks concrete, falsifiable generative models (<a href="https://doi.org/10.1111/j.1756-8765.2011.01164.x">Wagenmakers, van der Maas &amp; Farrell 2012</a>).</p>
+<h3 id="brain-aperiodic-activity-is-a-knee-and-a-tail-not-one-power-law">Brain aperiodic activity is a knee and a tail, not one power law</h3>
+<p>Electrophysiological spectra contain an aperiodic component P(f) ∝ 1/f^χ whose exponent varies by state and region. The main findings:</p>
+<ul>
+<li>The exponent is steeper in slow-wave sleep and embeds nested cross-frequency structure, so it is not a random 1/f process (<a href="https://doi.org/10.1016/j.neuron.2010.04.020">He et al. 2010</a>).</li>
+<li>The ECoG high-frequency exponent is χ ≈ 4 over about 80–500 Hz (<a href="https://doi.org/10.1371/journal.pcbi.1000609">Miller et al. 2009</a>; [unverified]).</li>
+<li>Spectra are flatter with age, and the flattening statistically mediated working-memory decline (<a href="https://doi.org/10.1523/JNEUROSCI.2332-14.2015">Voytek et al. 2015</a>; sample sizes [unverified]).</li>
+</ul>
+<p>The spectrum is now routinely split into offset, exponent, optional knee and Gaussian peaks (<a href="https://doi.org/10.1038/s41593-020-00744-x">Donoghue et al. 2020</a>). The knee frequency defines a neuronal timescale, τ = 1/(2πf_knee) (<a href="https://doi.org/10.7554/eLife.61277">Gao et al. 2020</a>). That makes the canonical "1/f" a Lorentzian with a knee plus a high-frequency tail: a crossover, not a single power law.</p>
+<p>The excitation/inhibition reading, in which a higher E:I ratio flattens the 30–50 Hz slope, has model and pharmacological support (<a href="https://doi.org/10.1016/j.neuroimage.2017.06.078">Gao, Peterson &amp; Voytek 2017</a>). But 1/f can also arise from extracellular filtering without criticality (<a href="https://doi.org/10.1103/PhysRevLett.97.118102">Bédard, Kröger &amp; Destexhe 2006</a>). Fitting range, overlapping peaks, the knee and noise floors all bias the exponent (<a href="https://link.springer.com/article/10.1007/s12021-022-09581-8">Gerster et al. 2022</a>). A 2025 systematic review catalogues clinical associations (<a href="https://onlinelibrary.wiley.com/doi/10.1111/ejn.70255">Donoghue et al. 2025</a>; content not read). The aperiodic exponent is a promising, parameterisation-dependent descriptor, not a validated biomarker or a demonstration of scale-free brain dynamics.</p>
+<h3 id="activity-fractality-has-a-causal-anchor-in-the-scn-and-the-best-prognostic-cohort">Activity fractality has a causal anchor in the SCN and the best prognostic cohort</h3>
+<p>Wrist-activity fluctuations are scale-invariant from minutes to hours, with α ≈ 0.9 that is stable across daily schedules (<a href="https://doi.org/10.1016/j.physa.2004.01.042">Hu et al. 2004</a>; [unverified] value). The evidence climbs to the causal level:</p>
+<ul>
+<li><strong>Lesion.</strong> SCN lesions in rats abolish scale invariance at roughly 4–24 h (<a href="https://doi.org/10.1016/j.neuroscience.2007.03.058">Hu et al. 2007</a>; scales [unverified]).</li>
+<li><strong>Aging and dementia.</strong> Long-scale correlations degrade with age and further in Alzheimer's disease (<a href="https://doi.org/10.1073/pnas.0806087106">Hu et al. 2009</a>).</li>
+<li><strong>Neuropathology.</strong> Antemortem α correlates with post-mortem counts of SCN vasopressin and VIP neurons (<a href="https://doi.org/10.1038/srep02229">Hu et al. 2013</a>).</li>
+</ul>
+<p>The Rush Memory and Aging Project supplies the prognostic cohort (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038816/">Li et al. 2019</a>):</p>
+<ul>
+<li><strong>Cohort:</strong> 1,275 participants, mean age 81.2, followed up to 13 years.</li>
+<li><strong>Exponents:</strong> α1 over 1.25–90 min had mean 0.92 (SD 0.06, range 0.63–1.21). α2 over 2–10 h had mean 0.82 (SD 0.10).</li>
+<li><strong>Hazard ratios per 1-SD lower α1:</strong></li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>HR (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mortality</td>
+<td><strong>1.26 (1.17–1.37)</strong></td>
+</tr>
+<tr>
+<td>Frailty</td>
+<td>1.31 (1.16–1.48)</td>
+</tr>
+<tr>
+<td>ADL disability</td>
+<td>1.25 (1.14–1.36)</td>
+</tr>
+<tr>
+<td>Mobility disability</td>
+<td>1.19 (1.08–1.32)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>α2 was weaker:</strong> mortality HR 1.12 (1.02–1.23).</li>
+<li><strong>Independence:</strong> the associations held independent of total daily activity.</li>
+</ul>
+<p>A lower α2 was also associated with incident Alzheimer's disease in about 1,100 participants (<a href="https://pubmed.ncbi.nlm.nih.gov/29733807/">Li et al. 2018</a>; n and the HR of about 1.3 per SD [unverified]).</p>
+<p>Three caveats temper the result:</p>
+<ul>
+<li><strong>One cohort family and one lab.</strong> All the evidence comes from Rush MAP and the Hu/Li group, and no external replication (UK Biobank, NHANES) was found.</li>
+<li><strong>A small exponent spread.</strong> α1 has an SD of only 0.06, so a "1-SD" contrast is a shift of 0.06 in α, and measurement reliability decides whether the signal is real. No test–retest ICC was found.</li>
+<li><strong>Different scales under one name.</strong> Activity α1 and α2 cover minutes to hours, while HRV α1 and α2 cover beats.</li>
+</ul>
+<h3 id="blood-pressure-and-temperature-scale-but-prognosis-is-thin">Blood pressure and temperature scale, but prognosis is thin</h3>
+<p>Arterial pressure shows 1/f-type fluctuations (<a href="https://doi.org/10.1152/ajprenal.1990.258.5.F1394">Marsh, Osborn &amp; Cowley 1990</a>). Its DFA exponents are scale-dependent and partly autonomically mediated (<a href="https://doi.org/10.1113/jphysiol.2010.196428">Castiglioni et al. 2011</a>; values [unverified]). Reduced complexity of the ICU temperature curve was associated with non-survival in a small single-centre cohort (<a href="https://doi.org/10.1164/rccm.200601-097OC">Varela et al. 2006</a>). No modern large-cohort prognostic study of either signal was found.</p>
+<h3 id="ion-channels-taught-the-field-its-first-model-comparison-lesson">Ion channels taught the field its first model-comparison lesson</h3>
+<p>In 1987 Liebovitch proposed that channel gating follows an effective rate k_eff ∝ t^(1−D), which predicts power-law or stretched-exponential dwell times (<a href="https://doi.org/10.1016/0025-5564(87)90042-4">Liebovitch, Fischbarg &amp; Koniarek 1987</a>). Maximum-likelihood fits to dwell-time distributions from four channels then found that <strong>discrete-state Markov models fit significantly better</strong> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1330394/">McManus et al. 1988</a>). Two further studies agreed (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1330395/">Korn &amp; Horn 1988</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1280626/">Sansom et al. 1989</a>). The physical middle ground is diffusion among many conformational substates, which produces t^(−3/2) tails without a literal fractal mechanism (<a href="https://doi.org/10.1073/pnas.85.5.1503">Millhauser, Salpeter &amp; Oswald 1988</a>). This 1987–1989 episode is the template for the whole field. A straight segment of one to two decades on a log–log histogram did not survive likelihood comparison with a finite mixture of exponentials.</p>
+<p><strong>Mitochondria.</strong> Cardiac mitochondrial networks are a better-grounded cellular example. Whole-cell membrane-potential oscillations emerge when roughly 60% of the lattice crosses a reactive-oxygen threshold, consistent with percolation (<a href="https://doi.org/10.1073/pnas.0307156101">Aon, Cortassa &amp; O'Rourke 2004</a>; fraction [unverified]). Physiological fluctuations are broadband 1/f^β (<a href="https://pubmed.ncbi.nlm.nih.gov/16980364/">Aon et al. 2006</a>; <a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0003624">Aon et al. 2008</a>; β [unverified]). The evidence comes largely from one group.</p>
+<p><strong>Spike trains.</strong> Neural spike trains show Fano and Allan factors that grow as power laws over long counting windows (<a href="https://doi.org/10.1109/10.16460">Teich 1989</a>; <a href="https://doi.org/10.1002/0471754722">Lowen &amp; Teich 2005</a>). Fractal channel kinetics are sufficient to generate such firing (<a href="https://doi.org/10.1103/PhysRevE.59.5970">Lowen, Liebovitch &amp; White 1999</a>), but the actual generator remains underdetermined.</p>
+<h2 id="two-single-cohort-results-carry-nearly-all-the-prognostic-weight">Two single-cohort results carry nearly all the prognostic weight</h2>
+<p>Across all six topics, prognostic evidence exists only for physiological time series. It concentrates in two results. Huikuri's post-infarction α1 (RR 3.0) and Li's activity α1 (HR 1.26 per SD) are the only verified large effects with confidence intervals, and each comes from one research group. MESA is the only large independent test of an HRV scaling index in a general population, and it was null for α1. The postural-sway result (IRR 1.48 by quintile) also sits within one network. Clinical guidelines for falls or frailty screening were not found to recommend any entropy or DFA measure.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Cohort</th>
+<th>n</th>
+<th>Follow-up</th>
+<th>Effect size (95% CI)</th>
+<th>Independent replication?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HRV DFA α1 &lt; 0.75</td>
+<td>DIAMOND, post-MI, EF ≤ 35% (<a href="https://ntrs.nasa.gov/search.jsp?R=20040141719">Huikuri 2000</a>)</td>
+<td>446</td>
+<td>685 ± 360 d</td>
+<td>All-cause mortality RR <strong>3.0 (2.5–4.2)</strong>; cut-point chosen in-sample</td>
+<td>No. Supporting cohorts are from the same Oulu group</td>
+</tr>
+<tr>
+<td>HRV α1</td>
+<td>TRACE, post-MI, low LVEF (<a href="https://pubmed.ncbi.nlm.nih.gov/10190395/">Mäkikallio 1999</a>)</td>
+<td>~159 [unverified]</td>
+<td>[unverified]</td>
+<td>Reduced α1 predicted mortality; RR [unverified]</td>
+<td>Same group</td>
+</tr>
+<tr>
+<td>HRV α1 &lt; 0.90</td>
+<td>DIAMOND-CHF, NYHA III–IV (<a href="https://pubmed.ncbi.nlm.nih.gov/11152835/">Mäkikallio 2001</a>)</td>
+<td>~499 [unverified]</td>
+<td>[unverified]</td>
+<td>RR ≈ 1.4 [unverified]</td>
+<td>Same group</td>
+</tr>
+<tr>
+<td>HRV α1 &lt; 0.75</td>
+<td>Unselected post-AMI (<a href="https://www.ajconline.org/article/S0002-9149(02)02488-8/abstract">Tapanainen 2002</a>)</td>
+<td>~697 [unverified]</td>
+<td>[unverified]</td>
+<td>Adjusted RR ≈ 4 [unverified]</td>
+<td>Same group</td>
+</tr>
+<tr>
+<td>HRV α1</td>
+<td>Random elderly Finnish sample, sudden death (<a href="https://www.jacc.org/doi/10.1016/S0735-1097(01)01171-8">Mäkikallio 2001</a>)</td>
+<td>[unverified]</td>
+<td>[unverified]</td>
+<td>Predicted SCD; numbers [unverified]</td>
+<td>Same group</td>
+</tr>
+<tr>
+<td>HRV α1, pooled</td>
+<td>Meta-analysis (<a href="https://pubs.aip.org/aip/cha/article-abstract/28/7/072101/386321/">Sen &amp; McGill 2018</a>)</td>
+<td>[unverified]</td>
+<td>—</td>
+<td>Pooled HR and I² [unverified]</td>
+<td>Mostly cardiac cohorts [unverified]</td>
+</tr>
+<tr>
+<td>HRV α1</td>
+<td>MESA community cohort (<a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2018.01117/full">Costa 2018</a>)</td>
+<td>1,963</td>
+<td>2.97 ± 0.63 y</td>
+<td><strong>No predictive value</strong>, unadjusted or adjusted</td>
+<td>This <em>is</em> the independent test; null</td>
+</tr>
+<tr>
+<td>Heart-rate fragmentation (PIP)</td>
+<td>MESA (same)</td>
+<td>1,963</td>
+<td>2.97 y</td>
+<td>CV events HR <strong>1.43 (1.16–1.76)</strong>; CV death <strong>1.65 (1.15–2.36)</strong></td>
+<td>Single cohort; later MESA links to AF and brain disease by title only</td>
+</tr>
+<tr>
+<td>Activity DFA α1 (1.25–90 min), per SD lower</td>
+<td>Rush MAP (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038816/">Li 2019</a>)</td>
+<td>1,275</td>
+<td>≤ 13 y (mean 6)</td>
+<td>Mortality HR <strong>1.26 (1.17–1.37)</strong>; frailty 1.31 (1.16–1.48); ADL 1.25 (1.14–1.36)</td>
+<td>No. Rush MAP and Hu/Li lab only</td>
+</tr>
+<tr>
+<td>Activity α2 (2–10 h), per SD lower</td>
+<td>Rush MAP (same)</td>
+<td>1,275</td>
+<td>≤ 13 y</td>
+<td>Mortality HR 1.12 (1.02–1.23)</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Activity α2 → incident Alzheimer's disease</td>
+<td>Rush MAP (<a href="https://pubmed.ncbi.nlm.nih.gov/29733807/">Li 2018</a>)</td>
+<td>~1,100 [unverified]</td>
+<td>[unverified]</td>
+<td>HR ≈ 1.3 per SD [unverified]</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Sway MSE complexity → falls</td>
+<td>MOBILIZE Boston, age ≥ 70 (<a href="https://www.nature.com/articles/s41598-017-03422-4">Zhou 2017</a>)</td>
+<td>738</td>
+<td>48 mo</td>
+<td>Lowest vs highest dual-task quintile IRR <strong>1.48 (1.09–1.99)</strong>; per unit IRR 0.98 (0.96–0.99)</td>
+<td>No. Harvard/Hebrew SeniorLife network only</td>
+</tr>
+<tr>
+<td>Heart-rate MSE → death</td>
+<td>Trauma ICU (<a href="https://pubmed.ncbi.nlm.nih.gov/18725047/">Norris 2008</a>)</td>
+<td>285</td>
+<td>In-hospital</td>
+<td>Reduced MSE predicted death; size [unverified]</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Activity complexity → frailty (cross-sectional)</td>
+<td>Geriatric inpatients (<a href="https://www.medrxiv.org/content/10.1101/2020.12.04.20243121v1.full">Rector et al. preprint</a>)</td>
+<td>121</td>
+<td>None</td>
+<td>β = −0.28 for frailty; results "not all in the expected direction"</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Critical-slowing indicators in self-rated health</td>
+<td>Institutionalised elderly (<a href="https://pubmed.ncbi.nlm.nih.gov/28475664/">Gijzel 2017</a>)</td>
+<td>22</td>
+<td>100 d, cross-sectional</td>
+<td>Variance and cross-correlation higher in frail (p &lt; 0.001); autocorrelation null</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Temperature-curve complexity</td>
+<td>ICU multi-organ failure (<a href="https://doi.org/10.1164/rccm.200601-097OC">Varela 2006</a>)</td>
+<td>Tens [unverified]</td>
+<td>In-hospital</td>
+<td>Lower complexity with non-survival; size [unverified]</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Peak-flow fluctuation analysis</td>
+<td>Asthma (<a href="https://doi.org/10.1038/nature04176">Frey 2005</a>)</td>
+<td>[unverified]</td>
+<td>[unverified]</td>
+<td>Conditional exacerbation risk [unverified]</td>
+<td>Not found</td>
+</tr>
+<tr>
+<td>Gait stride α</td>
+<td>Any</td>
+<td>—</td>
+<td>—</td>
+<td>No prospective hazard ratio found; stride-time CV outperforms α</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Heart-rate characteristics (low variability plus sample entropy)</td>
+<td>Neonatal ICU RCT (<a href="https://doi.org/10.1016/j.jpeds.2011.06.044">Moorman 2011</a>)</td>
+<td>~3,000 [unverified]</td>
+<td>[unverified]</td>
+<td>Reduced mortality [unverified]; complexity-adjacent, not fractal</td>
+<td>[unverified]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two design facts limit every row:</p>
+<ul>
+<li><strong>No external validation of cut-points.</strong> No study reports an externally validated α1 cut-point with a C-statistic or net reclassification over LVEF.</li>
+<li><strong>No reliability data.</strong> None of the activity or sway studies reports the test–retest reliability of the index.</li>
+</ul>
+<p>What is missing is precisely the incremental-validity and reliability layer that Part 1B found missing for every imaging D biomarker except bone texture.</p>
+<h2 id="loss-of-complexity-is-a-family-of-measure-specific-claims">Loss of complexity is a family of measure-specific claims</h2>
+<h3 id="the-founding-claim-fused-non-equivalent-measures">The founding claim fused non-equivalent measures</h3>
+<p>The loss-of-complexity (LOC) hypothesis says that healthy physiological output is multiscale, fractal and long-range correlated, and that aging and disease erode this. It was stated as a general conjecture from a small base of signals, mainly HRV regularity measured by approximate entropy (<a href="https://pubmed.ncbi.nlm.nih.gov/1482430/">Lipsitz &amp; Goldberger 1992</a>; history in <a href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2014.00140/full">Sleimen-Malkoun, Temprado &amp; Hong 2014</a>).</p>
+<p>The 2002 synthesis added a two-way failure scheme (<a href="https://doi.org/10.1073/pnas.012579499">Goldberger et al. 2002</a>; content [unverified] from the paywalled text). Loss can go toward excessive order, such as Cheyne–Stokes periodicity, or toward uncorrelated randomness, such as atrial fibrillation. This made the hypothesis hard to falsify. A rise or a fall in a regularity statistic can each be read as "loss" unless the analyst commits in advance to a measure that separates the two.</p>
+<p>The founding papers also treated fractal dimension, approximate entropy, DFA α near 1, 1/f spectra, multifractal width and later multiscale entropy (MSE) as one construct. <strong>They are not equivalent.</strong> Single-scale entropies are highest for white noise and increase monotonically with irregularity. DFA α ≈ 1 and flat MSE curves are meant to peak between order and randomness.</p>
+<h3 id="task-dynamics-flip-the-sign-and-spectra-explain-part-of-the-rest">Task dynamics flip the sign, and spectra explain part of the rest</h3>
+<p>The main refinement is Vaillancourt and Newell's. The direction of age-related change depends on the system's intrinsic dynamics and the task (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0197458001002470">Vaillancourt &amp; Newell 2002</a>). Older adults showed <em>lower</em> approximate entropy than young adults when holding a constant force, and <em>higher</em> entropy when tracking a sinusoid (<a href="https://journals.physiology.org/doi/full/10.1152/japplphysiol.00244.2004">Vaillancourt, Sosnoff &amp; Newell 2004</a>; direction from the notes, effect sizes [unverified]). Resting EEG complexity is <em>higher</em> in older adults in several studies, and "dedifferentiation" was proposed as a companion concept (<a href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2014.00140/full">Sleimen-Malkoun et al. 2014</a>). A 2026 resting fMRI study of 504 people aged 6–85 found an <strong>inverted U</strong>, with complexity peaking at <strong>23 years (95% CI 21.3–26.4)</strong>. It reported no spectral-power control (<a href="https://www.sciencedirect.com/science/article/pii/S1053811926004003">Wijesinghe et al. 2026</a>).</p>
+<p>The Harvard group now frames complexity as the capacity to adapt. The claim is therefore about adaptive capacity rather than a universal decline (<a href="https://journals.physiology.org/doi/full/10.1152/japplphysiol.00390.2010">Manor et al. 2010</a>). That claim needs within-person manipulation across task demands, not one resting recording.</p>
+<p>The deeper problem is spectral. Standard MSE coarse-graining is a low-pass filter, and a tolerance r fixed from the original series' SD lets changes in total or high-frequency power drive scale-wise entropy. In EEG from 99 adults, <strong>the apparent coarse-scale entropy loss in older adults reflected increased high-frequency power</strong> (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1007885">Kosciessa, Kloosterman &amp; Garrett 2020</a>). Aging reshapes the spectrum of nearly every physiological signal: lower HF-HRV power, slower sway, a flatter EEG slope. Unless an entropy change survives spectrum-matched surrogates and per-scale r, it may just re-describe that spectral change. Pincus designed approximate entropy as a regularity statistic comparable only at fixed m, r and N, not as a complexity measure (<a href="https://doi.org/10.1152/ajpheart.2000.278.6.H2039">Richman &amp; Moorman 2000</a> document its bias). A further critique is that none of the LOC camps has produced a quantitative generative model linking component loss to a predicted MSE or DFA change (<a href="https://doi.org/10.1111/j.1756-8765.2011.01164.x">Wagenmakers, van der Maas &amp; Farrell 2012</a>).</p>
+<p>A Nijmegen inpatient study adds an underused point. Heart rate and physical activity are <strong>effector</strong> variables, not regulated variables, so their complexity need not track the integrity of the controller (<a href="https://www.medrxiv.org/content/10.1101/2020.12.04.20243121v1.full">Rector et al. preprint</a>).</p>
+<h3 id="falls-prediction-is-modest-and-interventions-are-weak-by-intention-to-treat">Falls prediction is modest and interventions are weak by intention-to-treat</h3>
+<p>The best prospective support comes from MOBILIZE Boston (<a href="https://www.nature.com/articles/s41598-017-03422-4">Zhou et al. 2017</a>):</p>
+<ul>
+<li><strong>Cohort:</strong> 738 adults aged 70 or older, with falls recorded on monthly calendars for 48 months.</li>
+<li><strong>Measure:</strong> MSE area of anteroposterior sway.</li>
+<li><strong>Result:</strong> lower complexity predicted more falls (lowest vs highest dual-task quintile IRR 1.48, 1.09–1.99).</li>
+<li><strong>Comparison:</strong> sway speed, area and path length did not predict falls.</li>
+</ul>
+<p>This is the best evidence that complexity is not simply variance in disguise. The analysis did not adjust for spectral shape, however, so a spectral artifact is not excluded. A cross-sectional frailty association comes from the same cohort (<a href="https://doi.org/10.1093/gerona/glp113">Kang et al. 2009</a>; effect sizes [unverified]).</p>
+<p>Interventions that claim to "restore complexity" are weak by current trial standards:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Intervention</th>
+<th>Design and sample</th>
+<th>Complexity result</th>
+<th>Clinical result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tai Chi (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0114731">Wayne et al. 2014</a>)</td>
+<td>Cross-sectional: 27 experts vs 60 naive adults. RCT: 60 adults aged 50–79 (31 Tai Chi, 29 usual care)</td>
+<td>Experts: +6% to +21% sway complexity. RCT: <strong>no group × time interaction by intention-to-treat</strong>; per-protocol gain in one of four conditions (p = 0.029)</td>
+<td>Authors note no multiple-comparison adjustment</td>
+</tr>
+<tr>
+<td>Arm-in-arm walking with young guides (<a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2025.1532700/full">Ezzina et al. 2025</a>)</td>
+<td>Randomised, 20 vs 16</td>
+<td>Stride α 0.76 → 0.90, still 0.83 at 2 months</td>
+<td>Grip strength and fear of falling improved; <strong>6-minute walk, TUG, SPPB and balance did not</strong></td>
+</tr>
+<tr>
+<td>Subsensory vibrating insoles (<a href="https://www.thelancet.com/journals/lancet/article/PIIS0140673603144704/abstract">Priplata et al. 2003</a>)</td>
+<td>Short letter, tens of participants</td>
+<td>Stochastic-resonance mechanism, not "complexity"</td>
+<td>Content and sizes [unverified]</td>
+</tr>
+</tbody>
+</table></div>
+<p>The insole case is partly circular: adding broadband input to a sensorimotor loop can raise entropy measures mechanically. No trial was found that tested whether a complexity change <em>mediates</em> fewer falls, or that was powered for hard outcomes.</p>
+<h3 id="critical-slowing-down-predicts-the-opposite-signature-for-the-same-signal">Critical slowing down predicts the opposite signature for the same signal</h3>
+<p>A separate resilience framework moved into geriatrics from ecology. It uses critical slowing down (CSD) indicators: rising variance, autocorrelation and cross-correlation, and slower recovery after perturbation (<a href="https://www.pnas.org/doi/full/10.1073/pnas.1810630115">Scheffer et al. 2018</a>; <a href="https://journals.lww.com/ccmjournal/abstract/2016/03000/slowing_down_of_recovery_as_generic_risk_marker.18.aspx">Olde Rikkert et al. 2016</a>).</p>
+<p>Its predictions partly contradict LOC. Near a fold bifurcation, CSD predicts higher lag-1 autocorrelation and a redder spectrum, which pushes a DFA exponent <em>up</em> toward the Brownian end. LOC in its 2002 two-way form could call the same observation "excessive regularity". The two frameworks can therefore claim one datum with opposite stories: CSD reads it as a system losing resilience, LOC as a system losing complexity.</p>
+<p>The flagship aging test partly failed CSD's core indicator. In 22 institutionalised older adults rating their health daily for 100 days, frailty went with <strong>higher variance and cross-correlation (p &lt; 0.001) but not with autocorrelation</strong> (<a href="https://pubmed.ncbi.nlm.nih.gov/28475664/">Gijzel et al. 2017</a>). The 121-patient inpatient study found neither framework fully in the expected direction (<a href="https://www.medrxiv.org/content/10.1101/2020.12.04.20243121v1.full">Rector et al. preprint</a>).</p>
+<p>Category 5 supplies the theory needed to adjudicate. At a fold, the correlation time scales as δ^−1/2, not δ^−1. Rising autocorrelation is evidence of a falling recovery rate <em>conditional</em> on a hypothesised bifurcation, not evidence of criticality. And univariate early-warning indicators scored at or below chance on real lake data (<a href="https://www.nature.com/articles/s41467-023-43744-8">O'Brien et al. 2023</a>). The one physiological success, seizure forecasting, came from slow multidien cycles in variance and autocorrelation (<a href="https://www.nature.com/articles/s41467-020-15908-3">Maturana et al. 2020</a>). That places CSD as a marker of slowly varying susceptibility, which is also the most defensible reading of LOC.</p>
+<h3 id="an-adequate-test-would-look-like-this">An adequate test would look like this</h3>
+<p>A test that would satisfy a committee pre-registers one estimator per signal. For example: MSE with SampEn m = 2 and r recomputed at each scale, complexity index = area over scales 2–10; or DFA α over a fixed window. It also pre-states the predicted <em>sign</em> for each signal and task, following Vaillancourt and Newell's fixed-point versus oscillatory distinction. Beyond that, it needs five further elements:</p>
+<ol>
+<li><strong>Spectral and variance controls.</strong> Adjust for total variance, band power and aperiodic slope, and show that the effect survives phase-randomised or IAAFT surrogates as well as shuffles.</li>
+<li><strong>Longitudinal, within-person data.</strong> The key test is whether declining complexity <em>precedes</em> incident frailty, falls or death.</li>
+<li><strong>Incremental validity.</strong> Report ΔC-statistic, calibration and net reclassification over age, frailty index, gait speed, prior falls and sway area.</li>
+<li><strong>Replication and mediation.</strong> Replicate outside the originating network with shared code. Run intention-to-treat RCTs with active controls and pre-specified mediation analysis.</li>
+<li><strong>A joint test of LOC and CSD.</strong> Measure both in the same people, including recovery rate after a standardised perturbation, and pre-specify which should predict which outcome.</li>
+</ol>
+<p>No study meeting even three of these criteria was found.</p>
+<h2 id="chromatin-follows-one-two-decade-power-law-and-only-without-cohesin">Chromatin follows one two-decade power law, and only without cohesin</h2>
+<h3 id="polymer-baselines-give-three-reference-exponents-and-3d_f-exactly">Polymer baselines give three reference exponents, and γ ≠ 3/d_f exactly</h3>
+<p>Chromosome-conformation data report the contact probability P(s) between loci separated by genomic distance s, usually as P(s) ∝ s^−γ. Polymer theory gives three reference cases:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Size scaling</th>
+<th>Fractal dimension</th>
+<th>Contact exponent γ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ideal (Gaussian) chain</td>
+<td>R(s) ∝ s^1/2</td>
+<td>d_f = 2</td>
+<td>3/2</td>
+</tr>
+<tr>
+<td>Equilibrium globule</td>
+<td>Ideal below the confinement scale</td>
+<td>—</td>
+<td>3/2 below confinement, then a plateau</td>
+</tr>
+<tr>
+<td>Crumpled ("fractal") globule</td>
+<td>R(s) ∝ s^1/3</td>
+<td>d_f = 3 (compact, unknotted, hierarchically folded)</td>
+<td>≈ 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The crumpled globule was proposed for collapsing polymers (<a href="https://doi.org/10.1051/jphys:0198800490120209500">Grosberg, Nechaev &amp; Shakhnovich 1988</a>) and applied to DNA in 1993 (<a href="https://doi.org/10.1209/0295-5075/23/5/012">Grosberg et al. 1993</a>). It is a long-lived non-equilibrium state whose stability depends on topology. Simulations found it drifting toward equilibrium statistics when chain crossing is allowed (<a href="https://doi.org/10.1063/1.4807723">Schram, Barkema &amp; Schiessel 2013</a>; conclusions [unverified]). Its crumples interpenetrate substantially (<a href="https://doi.org/10.1039/C4SM02099E">Imakaev et al. 2015</a>). Non-concatenated ring melts put the same R ∝ s^1/3 on an equilibrium footing, but give <strong>γ ≈ 1.05–1.1, not 1</strong> (<a href="https://doi.org/10.1088/0034-4885/77/2/022601">Halverson et al. 2014</a>).</p>
+<p>The mean-field link γ = 3/d_f therefore holds only approximately. It assumes:</p>
+<ul>
+<li>a homogeneous, isotropic chain;</li>
+<li>contact probability proportional to local partner density, with no correlation-hole correction;</li>
+<li>a capture radius much smaller than R(s);</li>
+<li>averaging over heterogeneous cells.</li>
+</ul>
+<p>The 2023 crumpled-polymer analysis restates the large-scale expectation as γ ≈ 1.1 for d_f = 3 (<a href="https://www.biorxiv.org/content/10.1101/2022.02.01.478588v3.full">Polovnikov et al. 2023</a>, published as <em>Phys Rev X</em> 13:041029). <strong>A measured γ ≈ 1.08 is consistent with d_f ≈ 3 but does not prove it.</strong></p>
+<h3 id="wild-type-ps-is-a-shoulder-a-dip-and-a-one-decade-tail">Wild-type P(s) is a shoulder, a dip and a one-decade tail</h3>
+<p>The original Hi-C paper reported <strong>P(s) ∝ s^−1.08 over 0.5–7 Mb (about 1.1 decades) in two cell lines</strong>. It concluded this matched the fractal globule and excluded the equilibrium globule's s^−3/2 (<a href="https://doi.org/10.1126/science.1181369">Lieberman-Aiden et al. 2009</a>; verified in Part 1B). Higher resolution showed about 10,000 loops, mostly anchored at convergent CTCF sites, with a median size near 185 kb (<a href="https://doi.org/10.1016/j.cell.2014.11.021">Rao et al. 2014</a>; counts [unverified]).</p>
+<p><strong>The log-derivative dlogP/dlogs is not flat.</strong> It has a cohesin-dependent shoulder, a flatter local slope of roughly −0.7 to −0.8 at 30–300 kb [unverified], with a peak tied to loop size and a dip whose depth depends on loop density. Above that it settles near −1 to −1.1 at megabase scales. Removing cohesin erases the shoulder and leaves <strong>P(s) ∝ s^−1 over s ≈ 50–5,000 kb, two orders of magnitude</strong> (<a href="https://www.biorxiv.org/content/10.1101/2022.02.01.478588v3.full">Polovnikov et al. 2023</a>). This is the only chromatin power law that meets a two-decade criterion, and it appears only in the loop-free state. Cohesin degradation removes all loop domains within hours while preserving compartments (<a href="https://doi.org/10.1016/j.cell.2017.09.026">Rao et al. 2017</a>; <a href="https://doi.org/10.1038/nature24281">Schwarzer et al. 2017</a>).</p>
+<p>A 2026 analysis turned the dip into a measurement (<a href="https://www.biorxiv.org/content/10.1101/2025.09.04.674214v2">Polovnikov et al. 2026</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/41984826/">PubMed</a>):</p>
+<ul>
+<li><strong>Origin of the dip.</strong> The local minimum in dlogP/dlogs at tens of kb arises only from loops <em>combined with</em> the finite Hi-C capture radius: "Neither loops nor finite detection alone can reproduce this feature."</li>
+<li><strong>Loop density.</strong> Across 16 human and 17 mouse datasets, loop density is <strong>6.3 ± 1.2 loops/Mb</strong>, with mean loop size about 100–120 kb and about 60–70% of the genome inside cohesin loops.</li>
+<li><strong>Cohesin per loop.</strong> 0.98 ± 0.39 cohesins per loop, read as evidence of monomeric extrusion.</li>
+<li><strong>Dose response.</strong> RAD21 titration lowered loop density from about 10 to 4.5 loops/Mb.</li>
+</ul>
+<p>Super-resolution counts of 11–12 loops/Mb are disputed by the authors as clustering artifacts, so the loop count is contested.</p>
+<p>Mitotic chromosomes follow <strong>P(s) ∝ s^−0.5 from about 0.1 to 10 Mb, then drop steeply</strong>, a signature best fitted by a compressed array of consecutive ~80–120 kb loops (<a href="https://doi.org/10.1126/science.1236083">Naumova et al. 2013</a>; [unverified] ranges). Prometaphase adds nested loops around a helical scaffold (<a href="https://doi.org/10.1126/science.aao6135">Gibcus et al. 2018</a>). The exponent is therefore set by active machinery and cell-cycle stage, not by a single equilibrium universality class.</p>
+<h3 id="extrusion-plus-a-crumpled-background-replaces-the-fractal-globule">Extrusion plus a crumpled background replaces the fractal globule</h3>
+<p>Loop extrusion is now established:</p>
+<ul>
+<li><strong>In vitro.</strong> Single-molecule imaging shows DNA loop extrusion by yeast condensin (<a href="https://doi.org/10.1126/science.aar7831">Ganji et al. 2018</a>) and by human cohesin (<a href="https://doi.org/10.1126/science.aaz3418">Davidson et al. 2019</a>; <a href="https://doi.org/10.1126/science.aaz4475">Kim et al. 2019</a>).</li>
+<li><strong>In silico.</strong> Polymer simulations reproduce TADs and the effects of perturbations (<a href="https://doi.org/10.1016/j.celrep.2016.04.085">Fudenberg et al. 2016</a>; <a href="https://doi.org/10.1073/pnas.1518552112">Sanborn et al. 2015</a>).</li>
+<li><strong>Compartments.</strong> Extrusion competes with compartmental segregation (<a href="https://doi.org/10.1073/pnas.1717730115">Nuebler et al. 2018</a>).</li>
+<li><strong>Live cells.</strong> Loops are dynamic: one CTCF loop was fully formed only about 3–6% of the time (<a href="https://doi.org/10.1126/science.abn6583">Gabriele et al. 2022</a>; [unverified]).</li>
+</ul>
+<p>Extrusion alone does not explain the megabase slope or chromosome territories. The 2023 crumpled-polymer-with-loops model resolves this (<a href="https://www.biorxiv.org/content/10.1101/2022.02.01.478588v3.full">Polovnikov et al. 2023</a>):</p>
+<ul>
+<li><strong>Entanglement length.</strong> Loops dilute entanglements and raise the effective entanglement length to <strong>N_e ≈ 700 kb</strong>, so that "at … s ≈ 2 Mb of genomic distance, a chromosome is virtually unentangled."</li>
+<li><strong>Prediction.</strong> R(s) ∝ s^1/2 up to several Mb <em>with</em> loops, against s^1/3 without them.</li>
+</ul>
+<p><strong>The fractal globule survives as a topologically constrained, crumpled background above about 1–2 Mb, not as the 1988 collapse construct.</strong> The sub-megabase shape of P(s) is set by extrusion. The direct imaging test of the s^1/2 versus s^1/3 prediction has not been reported in what was read.</p>
+<h3 id="imaging-d-values-of-2429-hold-for-under-one-decade">Imaging D values of 2.4–2.9 hold for under one decade</h3>
+<p>Imaging yields two distinct "fractal" quantities: chain-contour scaling R(s) ∝ s^ν from tracing, and mass-density scaling M(r) ∝ r^D inside the nucleus. They should not be conflated.</p>
+<p><strong>Contour scaling.</strong> In <em>Drosophila</em>, active, inactive and Polycomb domains each show power-law size scaling with a distinct exponent (<a href="https://doi.org/10.1038/nature16496">Boettiger et al. 2016</a>; exponents [unverified]). Single-cell tracing shows domain-like structures that persist after cohesin depletion, although their preferred boundary positions disappear from the population average (<a href="https://doi.org/10.1126/science.aau1783">Bintu et al. 2018</a>; R(s) exponent not verified).</p>
+<p><strong>Density scaling.</strong> The measured D values:</p>
+<ul>
+<li>A polymer model calibrated to ChromSTEM and PWS data gives ensemble <strong>D ≈ 2.75–2.80 over about 40–120 nm, roughly half a decade</strong>. The authors state explicitly that "contact scaling and density scaling are decoupled" and that D is a within-domain, mesoscopic property (<a href="https://elifesciences.org/articles/97604">Carignano et al. 2024</a>).</li>
+<li>A 2026 review puts nanodomain sizes at 50–200 nm with internal <strong>D_f ≈ 2.4–2.7</strong>. These nanodomains <strong>persist after RAD21 depletion</strong>, with RNA polymerase II and supercoiling as tunable knobs (<a href="https://doi.org/10.1038/s41467-026-71213-5">Vinayak, Lakadamyali &amp; Shenoy 2026</a>).</li>
+<li>Neutron scattering of chicken erythrocyte nuclei showed biphasic behaviour (<a href="https://doi.org/10.1016/j.febslet.2005.01.052">Lebedev et al. 2005</a>; the D ≈ 2.4 and 2.9 values and crossover [unverified]). That q^−3 regime has been reread as a "logarithmic fractal" rather than a fractal globule (<a href="https://doi.org/10.1134/S106377611908017X">Iashina &amp; Grigoriev 2019</a>).</li>
+<li>Inert-tracer FCS gave D ≈ 2.6 in heterochromatin and 2.2 in euchromatin (<a href="https://doi.org/10.1038/emboj.2009.340">Bancaud et al. 2009</a>; values [unverified]).</li>
+<li>In pathology, "chromatin fractal dimension" usually means a 2D box-counting texture of stained nuclei, which is another quantity again (<a href="https://www.tandfonline.com/doi/full/10.1080/14737159.2019.1597707">Metze et al. 2019</a>).</li>
+</ul>
+<p>Consistency across methods is qualitative. Every estimate sits between a random coil (2) and a compact globule (3), but each covers one decade or less, with different definitions. Under Part 1B's rule that a plateau shorter than a decade is not evidence, <strong>"chromatin is a mass fractal with D ≈ 2.4–2.9" is admissible only as an effective descriptor of packing domains.</strong> Nanodomains that survive RAD21 loss match the tracing result that single-cell domains survive cohesin depletion. Both point to transcription, supercoiling and phase separation setting nanometre-scale packing, while extrusion sets the population-averaged kilobase-to-megabase shoulder.</p>
+<h3 id="dna-sequence-correlations-are-compositional-mosaics">DNA sequence correlations are compositional mosaics</h3>
+<p>Purine–pyrimidine "DNA walks" gave fluctuation exponents α ≈ 0.6 for intron-containing genes and ≈ 0.5 for intron-less sequences (<a href="https://doi.org/10.1038/356168a0">Peng et al. 1992</a>; [unverified] values). Spectral analysis found 1/f^β in both coding and noncoding DNA (<a href="https://doi.org/10.1103/PhysRevLett.68.3805">Voss 1992</a>). Patchy composition can mimic long-range correlation (<a href="https://doi.org/10.1126/science.8430316">Karlin &amp; Brendel 1993</a>), and DFA itself was invented to separate patchiness from correlation (<a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.49.1685">Peng et al. 1994</a>).</p>
+<p>The durable picture, synthesised by Arneodo's group, is <strong>multi-regime</strong>:</p>
+<ul>
+<li>nucleosome-positioning signals at about 10–200 bp (<a href="https://doi.org/10.1103/PhysRevLett.86.2471">Audit et al. 2001</a>);</li>
+<li>isochores, repeats and duplication–mutation history at larger scales (<a href="https://doi.org/10.1103/PhysRevLett.94.138103">Messer, Arndt &amp; Lässig 2005</a>);</li>
+<li>replication-associated skew domains at megabase scales (<a href="https://doi.org/10.1016/j.physrep.2010.10.001">Arneodo et al. 2011</a>).</li>
+</ul>
+<p>The scaling is species-specific and fine-structured (<a href="https://link.springer.com/article/10.1007/s00249-009-0489-y">Eur Biophys J 2009</a>). Correlations over roughly 10³–10⁶ bp are real. They are best described as <strong>nested compositional heterogeneity with a partial 1/f^β band, not a single scale-free process</strong>. A telomere-to-telomere genome-wide analysis exists (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13404986/">PMC13404986</a>), but its exponents could not be read.</p>
+<h2 id="molecular-noise-obeys-a-derived-crossover-and-networks-are-heavy-tailed-but-rarely-scale-free">Molecular noise obeys a derived crossover, and networks are heavy-tailed but rarely scale-free</h2>
+<h3 id="the-noise-law-is-two-regimes-joined-at-ab">The noise law is two regimes joined at μ* = a/b</h3>
+<p>The best-supported molecular "scaling law" relates noise to mean abundance μ: <strong>CV² ≈ a/μ + b</strong>. Its two terms come from different experiments:</p>
+<ul>
+<li><strong>Intrinsic and extrinsic noise.</strong> Dual-reporter experiments split noise into an intrinsic part that falls as expression rises and an extrinsic part that dominates at high expression (<a href="https://doi.org/10.1126/science.1070919">Elowitz et al. 2002</a>; <a href="https://doi.org/10.1073/pnas.162041399">Swain, Elowitz &amp; Siggia 2002</a>).</li>
+<li><strong>The 1/μ term in yeast.</strong> Measurements of 43 proteins across 11 conditions found "expression variance was approximately proportional to the mean" (<a href="https://www.nature.com/articles/ng1807">Bar-Even et al. 2006</a>). Flow cytometry of more than 2,500 GFP-tagged strains found noise inversely related to abundance, with quiet translation proteins and noisy stress proteins, suggesting noise is under selection (<a href="https://www.nature.com/articles/nature04785">Newman et al. 2006</a>).</li>
+<li><strong>Both regimes in <em>E. coli</em>.</strong> A 1,018-strain single-molecule library gave gamma-distributed proteins. Noise tracked 1/μ below roughly 10 proteins per cell and flattened to an extrinsic floor near <strong>CV² ≈ 0.1</strong> above it (<a href="https://doi.org/10.1126/science.1188308">Taniguchi et al. 2010</a>; threshold and floor [unverified]).</li>
+<li><strong>The high-expression regime.</strong> Mother-machine data from five promoters spanning about two decades of expression gave Var(c) = A⟨c⟩² with <strong>A = 0.038 ± 0.015</strong>, a Taylor exponent of 2. Normalised distributions collapsed onto one curve, attributed to multiplicative noise from stochastic growth and division (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9233241/">Sassi et al. 2022</a>).</li>
+</ul>
+<p>The mechanistic ladder is unusually complete:</p>
+<ul>
+<li><strong>Birth–death kinetics</strong> give CV² = 1/μ.</li>
+<li><strong>Bursty telegraph kinetics</strong> give CV² = (1 + burst size)/μ, a negative-binomial steady state for mRNA and a gamma distribution for protein (<a href="https://doi.org/10.1016/j.cell.2005.09.031">Golding et al. 2005</a>; <a href="https://doi.org/10.1371/journal.pbio.0040309">Raj et al. 2006</a>).</li>
+<li><strong>Extrinsic parameter variation</strong> gives the constant floor b.</li>
+<li><strong>Growth and division noise</strong> gives Var ∝ μ².</li>
+</ul>
+<p>Burst parameters vary systematically:</p>
+<ul>
+<li>Across about 8,000 human integration sites, weak loci raise output by increasing burst frequency and strong loci by increasing burst size (<a href="https://escholarship.org/uc/item/0ph1j5vm">Dar et al. 2012</a>).</li>
+<li>Across 7,382 genes, core promoters set burst size and enhancers set burst frequency (<a href="https://www.nature.com/articles/s41586-018-0836-1">Larsson et al. 2019</a>).</li>
+</ul>
+<p><strong>Coefficient a</strong> is therefore not constant across genes, which adds scatter and makes the low-expression slope slightly shallower than −1.</p>
+<p><strong>The algebra carries the key committee point.</strong> CV² = a/μ + b is identical to the negative-binomial law Var = aμ + bμ². Its local Taylor exponent is b_eff(μ) = d ln Var / d ln μ = 1 + bμ/(a + bμ) (derived here). This runs smoothly from 1 to 2, crossing 1.5 exactly at μ* = a/b. A log–log fit centred on μ* returns 1.5 by symmetry. With a ≈ 1 and b ≈ 0.1, μ* ≈ 10 molecules, which matches the reported Poisson-to-floor boundary; both inputs are [unverified], so this is a consistency check, not a finding.</p>
+<p>Droplet single-cell RNA-seq counts are well described by negative-binomial sampling, and the zeros are "consistent with common distributional models", not technical dropout (<a href="https://www.nature.com/articles/s41587-019-0379-5">Svensson 2020</a>). The regularised NB model Var = μ + μ²/θ is now standard (<a href="https://doi.org/10.1186/s13059-019-1874-1">Hafemeister &amp; Satija 2019</a>). <strong>A single-cell "Taylor exponent between 1 and 2" is therefore a readout of where genes sit relative to the crossover, not evidence of a scale-invariant mechanism.</strong></p>
+<p>Two further results sharpen the picture:</p>
+<ul>
+<li><strong>Universal distribution shapes.</strong> Protein distributions in bacteria and yeast collapse onto one skewed shape after rescaling by mean and SD (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.108.238105">Salman et al. 2012</a>). Multiplicative processes generically produce such log-normal- or gamma-like shapes, so the collapse says more about noise structure than about criticality.</li>
+<li><strong>Heavy tails need extrinsic variation.</strong> Intrinsic telegraph noise alone cannot produce heavy tails, because the moment-generating function stays defined. Compounding with unbounded extrinsic rate variation can (<a href="https://www.biorxiv.org/content/10.1101/623371v1">Ham, Brackston &amp; Stumpf 2020</a>).</li>
+</ul>
+<h3 id="abundance-distributions-are-log-normal-bodies-with-untested-tails">Abundance distributions are log-normal bodies with untested tails</h3>
+<p>Rank-ordered expression levels were reported to follow Zipf's law, x(r) ∝ r^−1, across tissues and species. That was read as a sign of cells growing "at the edge of instability" (<a href="https://doi.org/10.1103/PhysRevLett.90.088102">Furusawa &amp; Kaneko 2003</a>; <a href="https://doi.org/10.1073/pnas.0306244101">Ueda et al. 2004</a>; exponents [unverified]). Three problems undermine the reading:</p>
+<ul>
+<li><strong>Microarray intensities</strong> were already described as log-normal in the body with a power-law-like upper tail (<a href="https://doi.org/10.1093/bioinformatics/18.4.576">Hoyle et al. 2002</a>).</li>
+<li><strong>Sampling can manufacture the pattern.</strong> Library-size effects distort transcript-abundance distributions (<a href="https://doi.org/10.1093/genetics/161.3.1321">Kuznetsov, Knott &amp; Bonner 2002</a>). In single-cell data, Zipf-, Heaps- and CV²-type laws are largely reproduced by sampling null models (<a href="https://link.aps.org/doi/10.1103/PhysRevE.107.044403">Lazzardi et al. 2023</a>).</li>
+<li><strong>Proteomes look log-normal.</strong> Absolute protein abundances in yeast, <em>E. coli</em> and mouse cells are described as approximately log-normal (<a href="https://doi.org/10.1038/nbt1270">Lu et al. 2007</a>; <a href="https://doi.org/10.1038/nature10098">Schwanhäusser et al. 2011</a>; fits [unverified]).</li>
+</ul>
+<p>Zipf with ζ = 1 on a rank plot corresponds to a density exponent of 2. A wide log-normal also looks straight over two to three decades of rank. No study was found that applied the Clauset–Shalizi–Newman pipeline (fitted x_min, bootstrap goodness of fit, likelihood ratio against log-normal) to transcriptome or proteome abundances. Until one does, "Zipf in gene expression" is heavy-tailed with its power-law status unresolved.</p>
+<p>Gene-family and domain-family sizes are strongly right-skewed. Their exponents depend on the genome (<a href="https://doi.org/10.1093/oxfordjournals.molbev.a025959">Huynen &amp; van Nimwegen 1998</a>). Birth–death–innovation models generate them only <em>asymptotically</em>, and the data fit a generalised Pareto P(i) ∝ (i + a)^−γ (<a href="https://www.nature.com/articles/nature01256">Koonin, Wolf &amp; Karev 2002</a>). An early catalogue listed power-law-like distributions for folds, families, pseudogenes, expression and interaction degree together (<a href="https://doi.org/10.1186/gb-2002-3-8-research0040">Luscombe et al. 2002</a>). This is the log–log-regression era that later tests overturned for networks.</p>
+<h3 id="genome-content-allometry-is-the-most-robust-molecular-power-law">Genome-content allometry is the most robust molecular power law</h3>
+<p>The clearest scale-invariant molecular result is not a distribution but a regression across genomes. Fitting n_c = λg^α to more than 100 genomes, where n_c is the number of genes in a functional category and g is total gene number, gave (<a href="https://arxiv.org/html/physics/0307001">van Nimwegen 2003</a>):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Bacteria α</th>
+<th>Eukaryotes α</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transcription regulators</td>
+<td><strong>1.87 ± 0.13</strong></td>
+<td><strong>1.26 ± 0.10</strong></td>
+</tr>
+<tr>
+<td>Two-component systems</td>
+<td>2.07 ± 0.21</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Metabolic genes</td>
+<td>1.01 ± 0.06</td>
+<td>1.01 ± 0.08</td>
+</tr>
+<tr>
+<td>Cell cycle</td>
+<td>0.47 ± 0.08</td>
+<td>0.79 ± 0.16</td>
+</tr>
+<tr>
+<td>Protein biosynthesis</td>
+<td>0.13 ± 0.02</td>
+<td>0.41 ± 0.15</td>
+</tr>
+</tbody>
+</table></div>
+<p>Archaea spanned too narrow a size range to fit. The proposed mechanism is category-specific duplication-to-deletion rate ratios that are constant across lineages. The exponents were largely conserved across clades and lifestyles, while offsets varied (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0168952509000882">Molina &amp; van Nimwegen 2009</a>, in <em>Trends in Genetics</em>). Later work kept the super-linear regulator scaling and resolved family-specific exponents (<a href="https://academic.oup.com/nar/article/40/2/530/2409064">Grilli et al. 2012</a>; <a href="https://academic.oup.com/nar/article/45/13/7615/3865434">De Lazzari et al. 2017</a>).</p>
+<p>Judged by Part 1A's scaling-relation checklist, two caveats apply:</p>
+<ul>
+<li><strong>Range.</strong> Bacterial gene numbers run from about 500 to 10,000, which is about 1.3 decades.</li>
+<li><strong>Phylogeny.</strong> Non-independence must be handled with PGLS or clade random slopes, and whether the original fits did so is not stated in the notes.</li>
+</ul>
+<p>The result is a robust allometry. It is not a fractal.</p>
+<h3 id="degree-distributions-fail-modern-tests-or-are-manufactured-by-study-bias">Degree distributions fail modern tests or are manufactured by study bias</h3>
+<p>The founding claims were in-degree and out-degree exponents γ ≈ 2.2 in metabolic networks of 43 organisms (<a href="https://doi.org/10.1038/35036627">Jeong et al. 2000</a>; [unverified] values), and γ ≈ 2.4 with an exponential cutoff near k ≈ 20 in yeast protein interactions, with essentiality rising from about 21% to 62% with degree (<a href="https://doi.org/10.1038/35075138">Jeong et al. 2001</a>; [unverified] values). Transcriptional networks were asymmetric from the start: heavy-tailed out-degree, exponential in-degree (<a href="https://doi.org/10.1038/ng873">Guelzim et al. 2002</a>).</p>
+<p><strong>Sampling.</strong> Critiques arrived within five years:</p>
+<ul>
+<li>Subsampling networks that have Poisson or exponential degree distributions at 2005 interactome coverage produces apparent power laws (<a href="https://doi.org/10.1038/nbt1116">Han et al. 2005</a>).</li>
+<li>Subnets of scale-free networks are not themselves scale-free (<a href="https://doi.org/10.1073/pnas.0501179102">Stumpf, Wiuf &amp; May 2005</a>).</li>
+<li>Most published biological networks failed power-law fits (<a href="https://www.liebertpub.com/doi/10.1089/cmb.2006.13.810">Khanin &amp; Wit 2006</a>).</li>
+<li>Hubs, lethality and preferential attachment were labelled "myths" of network biology (<a href="https://doi.org/10.1039/b908681a">Lima-Mendez &amp; van Helden 2009</a>).</li>
+</ul>
+<p><strong>Modern tests.</strong> These are decisive for most classes:</p>
+<ul>
+<li><strong>Broido and Clauset.</strong> Across 928 networks, the log-normal was favoured over the power law 48% of the time against 12%. Among biological networks, <strong>63% were "not scale-free" and 6% met the "strongest" criterion, "primarily metabolic networks"</strong> (<a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019</a>).</li>
+<li><strong>Smith, Kim and Walker.</strong> Across <strong>14,936 network projections from 1,082 genomes and 785 metagenomes</strong>, "no more than a few biochemical networks are any more than super-weakly scale-free", and alternative distributions were favoured in 99% of datasets (<a href="https://www.nature.com/articles/s41598-021-85903-1">Smith, Kim &amp; Walker 2021</a>).</li>
+</ul>
+<p>The difference between 6% and essentially none probably reflects network construction. Which projection is used, and whether currency metabolites are kept, changes hub structure (<a href="https://doi.org/10.1073/pnas.0306458101">Arita 2004</a>).</p>
+<p><strong>Protein interactions.</strong> This is where the disagreement is real:</p>
+<ul>
+<li><strong>For scale-free tails.</strong> Consistent tail-index estimators applied to regularly varying distributions find power-law tails with γ in (2, 3] (<a href="https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.1.033034">Voitalov et al. 2019</a>). Finite-size scaling across about 200 networks finds protein-interaction networks consistent with scale-free behaviour (<a href="https://arxiv.org/abs/1905.09512">Serafino et al. 2021</a>).</li>
+<li><strong>Against.</strong> In IntAct (41,862 studies, 471,693 interactions), <strong>the aggregated network passes a power-law test (p = 0.35) but only about 29% of individual studies do</strong>. Several inputs are themselves power-law distributed: bait usage (α = 3.13) and publications per gene (α = 2.53). Bait usage correlates with degree (r = 0.57), and correcting bait–prey asymmetry turns 9 of 27 power-law studies non-power-law. The authors conclude that "the PL property can emerge from the aggregation of non-PL networks" (<a href="https://elifesciences.org/articles/99951">Blumenthal et al. 2024</a>).</li>
+<li><strong>Systematic maps.</strong> The systematic human binary map HuRI, with 52,569 interactions among 8,275 proteins, found that correlations of degree with essentiality, age and fitness effects are "substantially reduced" once study and expression biases are removed (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7169983">Luck et al. 2020</a>).</li>
+</ul>
+<p><strong>Mechanism.</strong> Duplication–divergence remains the canonical generative mechanism (<a href="https://doi.org/10.1159/000067642">Vázquez et al. 2003</a>; <a href="https://doi.org/10.1016/S0022-5193(03)00028-6">Pastor-Satorras, Smith &amp; Solé 2003</a>). Its exponents depend on parameters, it converges slowly, and it yields a power law only in some regimes (<a href="https://doi.org/10.1103/PhysRevE.71.061911">Ispolatov, Krapivsky &amp; Yuryev 2005</a>). It is therefore compatible with the "not scale-free" verdict too.</p>
+<p><strong>The defensible sentence:</strong> "Molecular networks are heavy-tailed. By the Broido–Clauset standard they are rarely scale-free. Whether the true interactome is scale-free cannot be identified from current, study-biased data."</p>
+<p>Two contrasts complete the molecular picture:</p>
+<ul>
+<li><strong>Metabolic fluxes.</strong> Fluxes are heavy-tailed, with a high-flux backbone carrying most activity (<a href="https://www.nature.com/articles/nature02289">Almaas et al. 2004</a>). The fitted exponent near 1.5 comes from flux-balance optimisation [unverified] and is model-dependent.</li>
+<li><strong>Bacterial growth laws.</strong> The ribosomal proteome fraction rises linearly with growth rate (<a href="https://doi.org/10.1126/science.1192588">Scott et al. 2010</a>). These affine laws are among the most precise quantitative laws in cell physiology.</li>
+</ul>
+<h2 id="protein-exponents-are-exact-in-theory-and-effective-in-data">Protein exponents are exact in theory and effective in data</h2>
+<h3 id="the-denatured-flory-exponent-is-the-benchmark">The denatured Flory exponent is the benchmark</h3>
+<p>Chemically denatured proteins are the cleanest scaling result in this report. SAXS on <strong>28</strong> cross-link-free polypeptides of <strong>8–549 residues (1.8 decades)</strong> gave (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC515087/">Kohn et al. 2004</a>):</p>
+<ul>
+<li><strong>Rg = R₀·N^ν, with ν = 0.598 ± 0.028 (95% CI)</strong> and R₀ = 1.330 Å (95% CI 1.256–1.408). The authors call ν "clearly consistent with" the theoretical self-avoiding-walk value of 0.588.</li>
+<li>Only 2 of the 28 proteins deviated.</li>
+</ul>
+<p>A 2005 correction exists (<a href="https://www.pnas.org/content/102/40/14475.2.full">PNAS 102:14475</a>). The frequently quoted prefactor of 1.927 Å is probably the corrected R₀, with ν unchanged, but <strong>the corrected value is [unverified]</strong>.</p>
+<p>The exponent is necessary but not sufficient evidence of a random coil. Chains with native-like local segments can reproduce ν ≈ 0.59 (<a href="https://www.pnas.org/doi/10.1073/pnas.0404236101">Fitzkee &amp; Rose 2004</a>). This exponent is theory-anchored: the good-solvent universality class predicts it, and the data match within 0.01.</p>
+<p><strong>Intrinsically disordered regions.</strong> These span a sequence-dependent continuum between globule (ν = 1/3) and coil (ν ≈ 0.59):</p>
+<ul>
+<li><strong>SAXS versus FRET.</strong> SAXS whole-profile analysis argued that hydrophobic IDPs stay expanded in water (<a href="https://www.science.org/doi/10.1126/science.aan5774">Riback et al. 2017</a>). This set off an exchange with FRET groups (<a href="https://www.science.org/doi/full/10.1126/science.aar7101">Comment</a>; <a href="https://www.science.org/doi/10.1126/science.aar7949">Response</a>) and a follow-up showing that common fluorophores promote collapse (<a href="https://www.pnas.org/doi/10.1073/pnas.1813038116">Riback et al. 2019</a>).</li>
+<li><strong>Partial reconciliation.</strong> The discrepancy was partly reconciled by noting that size and shape fluctuations decouple in heteropolymers (<a href="https://doi.org/10.1073/pnas.1704692114">Fuertes et al. 2017</a>; content [unverified]).</li>
+<li><strong>Proteome scale.</strong> Coarse-grained simulations of <strong>28,058 human IDRs</strong> found that compaction correlates with function and localisation and is conserved across orthologues (<a href="https://www.nature.com/articles/s41586-023-07004-5">Tesei et al. 2024</a>). The ν distribution, reportedly about 0.35–0.6, is [unverified].</li>
+</ul>
+<p>IDR "ν" values are usually intrachain apparent exponents rather than cross-chain scaling laws.</p>
+<h3 id="folded-04-and-mass-d_f-25-are-one-datum-and-the-core-shell-null-cuts-one-way-only">Folded ν ≈ 0.4 and mass d_f ≈ 2.5 are one datum, and the core-shell null cuts one way only</h3>
+<p><strong>Folded proteins scale with Rg ∝ N^~0.4.</strong> The polymer-theory framing gives 3/5 in good solvent, 1/3 in poor solvent and <strong>about 2/5 under physiological conditions</strong>, read as intermediate solvent quality for heterogeneous sequences (<a href="https://arxiv.org/abs/0711.3679">Hong &amp; Lei 2009</a>, in <em>J Polym Sci B</em>). Across 200 PDB proteins the average mass fractal dimension is <strong>2.5</strong>, and mass scales with Rg with exponent 2.5, implying proteins fill about 75% of the volume inside their surface (<a href="https://link.aps.org/doi/10.1103/PhysRevE.71.011912">Enright &amp; Leitner 2005</a>). Oligomer-specific fits give exponents near 0.38–0.40 (<a href="https://pubmed.ncbi.nlm.nih.gov/27710933/">Tanner 2016</a>; coefficients [unverified]).</p>
+<p>These are one observation, not independent confirmations: N ∝ Rg^(1/0.4) = Rg^2.5. The PDB fits span roughly 1.5 decades of N.</p>
+<p><strong>The core-plus-shell null.</strong> The standard null a committee will raise is a compact core plus a less densely packed surface layer of roughly constant thickness. A toy calculation done for this report (a 4 Å shell at half or 0.7 of core density) shows the null works only for one of the two measurements:</p>
+<ul>
+<li><strong>Within a single protein</strong>, the mass-radius slope M(r) ∝ r^D, fitted from 3 Å to the surface, gives D ≈ 2.82–2.95 for outer radii of 15–30 Å. The slope approaches 3 as radius grows. The core-plus-shell model therefore explains part of a within-protein d_f &lt; 3, though not all the way down to 2.5.</li>
+<li><strong>Across proteins of different size</strong>, the same constant-thickness, lower-density shell occupies a <em>shrinking</em> fraction of larger proteins. Mean density then <em>rises</em> with size, giving N ∝ Rg^3.1–3.2, which means <strong>d_f &gt; 3 and ν &lt; 1/3</strong>.</li>
+</ul>
+<p>The core-plus-shell null therefore <strong>cannot</strong> explain the cross-protein Rg ∝ N^0.4. That requires mean density to fall with size, for example through size-dependent asphericity, multidomain architecture, or voids. Void statistics suggest large proteins are not scaled-up small ones (<a href="https://doi.org/10.1016/S0006-3495(01)75739-6">Liang &amp; Dill 2001</a>; [unverified] numbers).</p>
+<p>This corrects an inference in the research notes. <strong>Neither measurement shows self-similar structure over more than about 1.5 decades.</strong></p>
+<h3 id="surface-and-spectral-dimensions-depend-on-the-definition">Surface and spectral dimensions depend on the definition</h3>
+<p>Surface fractal dimension is an operational descriptor:</p>
+<ul>
+<li><strong>Lewis and Rees.</strong> The original result, D ≈ 2.4 from accessible area versus probe radius, approached 2 at larger probes (<a href="https://www.science.org/doi/10.1126/science.4071040">Lewis &amp; Rees 1985</a>; details [unverified]).</li>
+<li><strong>Goetze and Brickmann.</strong> Cubic yardsticks on 53 proteins gave self-similarity over <strong>1.5–15 Å (one decade)</strong>, with <strong>D = 2.5–2.6 for the contact surface but ≈ 2.0 for the solvent-accessible surface of the same proteins</strong> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1260227/">Goetze &amp; Brickmann 1992</a>).</li>
+<li><strong>Pettit and Bowie.</strong> Binding sites tend to be rougher, but D varies widely (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0022283698924111">Pettit &amp; Bowie 1999</a>; [unverified] content).</li>
+</ul>
+<p><strong>Spectral dimension.</strong> The quantity began as a misidentification:</p>
+<ul>
+<li>Anomalous temperature dependence of heme-iron spin relaxation was read as a protein "fractal dimension" of about 1.3–1.7 (<a href="https://doi.org/10.1103/PhysRevLett.45.1456">Stapleton et al. 1980</a>; [unverified]).</li>
+<li>It was soon argued to be a spectral (fracton) dimension instead (<a href="https://doi.org/10.1103/PhysRevLett.53.1195">Helman, Coniglio &amp; Tsallis 1984</a>; [unverified] content).</li>
+<li>The modern line computes d_f and d_s from elastic network models. It places proteins near the marginal d_s ≈ 2, argued to reconcile stability with flexibility (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.100.208101">Reuveni, Granek &amp; Klafter 2008</a>; <a href="https://www.pnas.org/doi/10.1073/pnas.1002018107">2010</a>; values [unverified]).</li>
+</ul>
+<p>The quantities are distinct: d_f governs mass–radius scaling, d_s governs the low-frequency density of states, and the walk dimension is d_w = 2d_f/d_s. Normal-mode "fractal" regimes span at most about one decade of frequency.</p>
+<h3 id="temporal-power-laws-span-decades-but-not-a-mechanism">Temporal power laws span decades but not a mechanism</h3>
+<p>Protein dynamics give the longest power laws in this report:</p>
+<ul>
+<li><strong>Single molecules.</strong> Single-molecule electron transfer in flavin reductase showed distance fluctuations correlated from about 10⁻⁴ to 1 s (<a href="https://www.science.org/doi/10.1126/science.1086911">Yang et al. 2003</a>; range [unverified]). A power-law memory kernel consistent with fractional Gaussian noise was reported, with H ≈ 0.74 [unverified] (<a href="https://www.researchgate.net/publication/7670577_Observation_of_a_Power-Law_Memory_Kernel_for_Fluctuations_within_a_Single_Protein_Molecule">Min et al. 2005</a>).</li>
+<li><strong>Simulation.</strong> Molecular dynamics of phosphoglycerate kinase found motion "self-similar, non-equilibrium" over thirteen decades, with relaxation times that grow as a power of observation time (<a href="https://www.nature.com/articles/nphys3553">Hu et al. 2016</a>). This is in silico and extrapolated toward protein lifetimes.</li>
+<li><strong>Force spectroscopy.</strong> Unfolding kinetics of ubiquitin show glassy, non-exponential behaviour (<a href="https://www.nature.com/articles/nphys269">Brujić et al. 2006</a>).</li>
+</ul>
+<p>The phenomenology is robust. The mechanism is not identified, because hierarchical energy landscapes, fractal-like structure and continuous-time random-walk trapping all produce the same autocorrelation exponents.</p>
+<h3 id="proteome-wide-distributions-are-heavy-tailed-and-untested">Proteome-wide distributions are heavy-tailed and untested</h3>
+<p>Fold and family occurrence follows "power-law behaviour" reproduced by duplication-with-innovation models (<a href="https://pubmed.ncbi.nlm.nih.gov/11697896/">Qian, Luscombe &amp; Gerstein 2001</a>). Fold and superfamily sizes "follow asymptotic power laws", with an estimate of only about 10,000 folds (<a href="https://www.nature.com/articles/nature01256">Koonin, Wolf &amp; Karev 2002</a>).</p>
+<p>Clustering about 214 million AlphaFold models gave about 2.3 million non-singleton structural clusters (<a href="https://www.nature.com/articles/s41586-023-06510-w">Barrio-Hernandez et al. 2023</a>; counts [unverified]). Whether a power law was fitted is unknown, and any exponent depends on the clustering threshold.</p>
+<p>Protein length distributions are described as roughly log-normal ([unverified]). Folding rates depend on N only as ln k ∝ −N^(1/2 to 2/3), with contact order the stronger predictor ([unverified]; see verification table). None of these distributions has been tested against log-normal alternatives by likelihood.</p>
+<h2 id="master-claim-scorecard">Master claim scorecard</h2>
+<p>The table grades every major claim in the six topics. "Decades" is log₁₀ of the ratio of the largest to smallest scale in the fit. "Surr./MC" records whether surrogates or model comparison against a short-memory or log-normal alternative was done. Verification: <strong>V</strong> = read from the primary abstract or full text; <strong>V-title</strong> = existence confirmed, content from background; <strong>U</strong> = [unverified].</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Claim</th>
+<th>Exponent / value (spread)</th>
+<th>Range (decades)</th>
+<th>n</th>
+<th>Method</th>
+<th>Surr./MC</th>
+<th>Verdict</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HRV</td>
+<td>24-h RR 1/f, α2 ≈ 1 in health</td>
+<td>α2 ≈ 1.0 (SD ≈ 0.1) U</td>
+<td>~2 (≈10²–10⁴ beats) U</td>
+<td>~12 + 12 U</td>
+<td>DFA</td>
+<td>None; sleep/wake and circadian nonstationarity</td>
+<td>Contested (description robust; long memory unproven)</td>
+<td>V abstract (<a href="https://pubmed.ncbi.nlm.nih.gov/11538314/">Peng 1995</a>); numbers U</td>
+</tr>
+<tr>
+<td>HRV</td>
+<td>α1 lower in CHF / post-MI</td>
+<td>Healthy ≈ 1.2 vs CHF ≈ 0.8 U; supine healthy 0.77–0.85</td>
+<td>0.6 (4–16 beats)</td>
+<td>Small</td>
+<td>DFA</td>
+<td>None; inside short-scale bias zone</td>
+<td>Robust but not fractal (autonomic index)</td>
+<td>V (<a href="https://www.academia.edu/23545803/Physiological_Background_of_the_Loss_of_Fractal_Heart_Rate_Dynamics">Tulppo 2005</a>); Peng U</td>
+</tr>
+<tr>
+<td>HRV</td>
+<td>Multifractal in health, lost in CHF</td>
+<td>Width 0.16 ± 0.04 (control)</td>
+<td>1.5 (32–1,024 beats)</td>
+<td>18 vs 45 (PhysioNet)</td>
+<td>WTMM, structure functions</td>
+<td>Phase randomisation only; no IAAFT, shuffle or fGn null</td>
+<td>Contested (method-replicated, cohort-limited)</td>
+<td>V (<a href="https://www.mas.ncl.ac.uk/Yue-Kin.Tsang/paper/PhysRevE_76_041910.pdf">Ching &amp; Tsang 2007</a>)</td>
+</tr>
+<tr>
+<td>HRV</td>
+<td>Blockade collapses multifractality</td>
+<td>0.16 → 0.03 (atropine)</td>
+<td>—</td>
+<td>6 per arm</td>
+<td>WTMM</td>
+<td>No variance control; reversed at 9–120 s in 2026</td>
+<td>Contested (scale-dependent)</td>
+<td>V (<a href="https://amaral.northwestern.edu/media/publication_pdfs/Amaral-2001-Phys.Rev.Lett.-86-6026.pdf">Amaral 2001</a>)</td>
+</tr>
+<tr>
+<td>HRV</td>
+<td>Healthy heart is critical</td>
+<td>—</td>
+<td>—</td>
+<td>63 records</td>
+<td>Increment PDFs</td>
+<td>Counter-analysis: holds in CHF too</td>
+<td>Likely artifact</td>
+<td>V (counter)</td>
+</tr>
+<tr>
+<td>HRV</td>
+<td>Healthy heart is chaotic</td>
+<td>—</td>
+<td>—</td>
+<td>15 series</td>
+<td>Chaos 2009; decision tree</td>
+<td>Surrogates → stochastic</td>
+<td>Likely artifact</td>
+<td>V (<a href="https://www.nature.com/articles/s42003-019-0715-9">Toker 2020</a>)</td>
+</tr>
+<tr>
+<td>HRV</td>
+<td>α1 = 0.75 marks VT1</td>
+<td>Bias −1.9 bpm; LoA −12/+8</td>
+<td>0.6</td>
+<td>15 men</td>
+<td>DFA, 2-min windows</td>
+<td>None</td>
+<td>Robust but not fractal (intensity index)</td>
+<td>V (<a href="https://www.frontiersin.org/articles/10.3389/fphys.2020.596567/full">Rogers 2021</a>)</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>Stride intervals long-range correlated</td>
+<td>α ≈ 0.75–0.9</td>
+<td>~1.5–2 (inferred)</td>
+<td>10–22 per group</td>
+<td>DFA, ARFIMA</td>
+<td>Shuffles; ARFIMA vs ARMA; cross-correlated surrogates</td>
+<td>Robust (LRD supported); meaning contested</td>
+<td>V (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2942973">Dingwell 2010</a>); others U</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>Gait α lower in aging and Huntington's</td>
+<td>0.87 / 0.68 / 0.60 U</td>
+<td>—</td>
+<td>22 / 10 / 17 U</td>
+<td>DFA</td>
+<td>None</td>
+<td>Contested (task-dependent, small n)</td>
+<td>U (<a href="https://pubmed.ncbi.nlm.nih.gov/9029225/">Hausdorff 1997</a>)</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>Treadmill speed anti-persistent</td>
+<td>α ≈ 0.40 vs 0.75</td>
+<td>—</td>
+<td>17</td>
+<td>DFA + surrogates</td>
+<td>Yes</td>
+<td>Robust (control signature)</td>
+<td>V</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>Breath intervals long-range correlated</td>
+<td>α ≈ 0.6–0.7 U</td>
+<td>U</td>
+<td>Small</td>
+<td>DFA</td>
+<td>Limited</td>
+<td>Contested</td>
+<td>U (<a href="https://link.springer.com/article/10.1114/1.1481053">Peng 2002</a>)</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>Lung-inflation avalanches</td>
+<td>Power-law jumps U</td>
+<td>U</td>
+<td>Dog lungs</td>
+<td>Volume steps</td>
+<td>Tree-threshold model</td>
+<td>Robust mechanical power law (not temporal)</td>
+<td>U (<a href="https://doi.org/10.1038/368615a0">Suki 1994</a>)</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>COP persistent→anti-persistent</td>
+<td>Crossover ~1 s U</td>
+<td>~1 per regime</td>
+<td>~25 U</td>
+<td>Diffusion plot</td>
+<td>Artifact argument published</td>
+<td>Robust but not fractal (crossover)</td>
+<td>U</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>1/f in cognition</td>
+<td>α ≈ 0.5–1 U</td>
+<td>U</td>
+<td>Various</td>
+<td>Spectra, ARFIMA</td>
+<td>ARMA often ties</td>
+<td>Contested</td>
+<td>U (<a href="https://doi.org/10.3758/BF03196615">Wagenmakers 2004</a>)</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>Brain aperiodic 1/f^χ</td>
+<td>χ ≈ 4 at 80–500 Hz (ECoG) U; knee</td>
+<td>&lt; 1 per regime</td>
+<td>Tens U</td>
+<td>specparam</td>
+<td>Parameterisation-dependent</td>
+<td>Robust but not fractal (Lorentzian + tail); E/I contested</td>
+<td>U; <a href="https://link.springer.com/article/10.1007/s12021-022-09581-8">Gerster 2022</a></td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>Activity scale invariance</td>
+<td>α1 0.92 (SD 0.06); α2 0.82 (SD 0.10)</td>
+<td>1.9 (1.25–90 min); 0.7 (2–10 h)</td>
+<td>1,275</td>
+<td>DFA</td>
+<td>SCN lesion (intervention); no ARFIMA</td>
+<td>Robust, causally anchored; single lab</td>
+<td>V (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038816/">Li 2019</a>)</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>Fractal ion-channel gating</td>
+<td>k ∝ t^(1−D)</td>
+<td>≤ 1–2</td>
+<td>4 channels</td>
+<td>Dwell-time MLE</td>
+<td>Markov wins by likelihood</td>
+<td>Likely artifact (strong form)</td>
+<td>V-title (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1330394/">McManus 1988</a>)</td>
+</tr>
+<tr>
+<td>Rhythms</td>
+<td>Mitochondrial ΔΨm 1/f near percolation</td>
+<td>β U; ~60% threshold U</td>
+<td>U</td>
+<td>One group</td>
+<td>Imaging, dispersional analysis</td>
+<td>Mechanistic model</td>
+<td>Contested (single group)</td>
+<td>U</td>
+</tr>
+<tr>
+<td>LOC</td>
+<td>Complexity falls universally with age and disease</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>ApEn, MSE, DFA</td>
+<td>Measures non-equivalent; sign flips with task</td>
+<td>Contested (narrowed to adaptive capacity)</td>
+<td>V (<a href="https://www.frontiersin.org/journals/aging-neuroscience/articles/10.3389/fnagi.2014.00140/full">Sleimen-Malkoun 2014</a>)</td>
+</tr>
+<tr>
+<td>LOC</td>
+<td>Sway MSE predicts falls</td>
+<td>IRR 1.48 (1.09–1.99), quintiles</td>
+<td>—</td>
+<td>738</td>
+<td>MSE</td>
+<td>No spectral control</td>
+<td>Robust association, one network</td>
+<td>V (<a href="https://www.nature.com/articles/s41598-017-03422-4">Zhou 2017</a>)</td>
+</tr>
+<tr>
+<td>LOC</td>
+<td>Tai Chi restores complexity</td>
+<td>ITT null</td>
+<td>—</td>
+<td>60</td>
+<td>MSE</td>
+<td>—</td>
+<td>Not supported by ITT</td>
+<td>V (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0114731">Wayne 2014</a>)</td>
+</tr>
+<tr>
+<td>LOC</td>
+<td>Guided walking restores gait α</td>
+<td>0.76 → 0.90</td>
+<td>—</td>
+<td>36</td>
+<td>DFA</td>
+<td>—</td>
+<td>Contested (small; functional tests null)</td>
+<td>V (<a href="https://www.frontiersin.org/journals/network-physiology/articles/10.3389/fnetp.2025.1532700/full">Ezzina 2025</a>)</td>
+</tr>
+<tr>
+<td>LOC</td>
+<td>Brain complexity across the lifespan</td>
+<td>Inverted U, peak 23 y</td>
+<td>—</td>
+<td>504</td>
+<td>fMRI MSE</td>
+<td>Motion control only</td>
+<td>Robust description; contradicts universal loss</td>
+<td>V (<a href="https://www.sciencedirect.com/science/article/pii/S1053811926004003">Wijesinghe 2026</a>)</td>
+</tr>
+<tr>
+<td>LOC</td>
+<td>CSD indicators track frailty</td>
+<td>Variance and cross-correlation up; AR1 null</td>
+<td>—</td>
+<td>22</td>
+<td>Multilevel</td>
+<td>—</td>
+<td>Contested</td>
+<td>V (<a href="https://pubmed.ncbi.nlm.nih.gov/28475664/">Gijzel 2017</a>)</td>
+</tr>
+<tr>
+<td>Chromatin</td>
+<td>Wild-type P(s) ∝ s^−1.08</td>
+<td>1.08</td>
+<td>1.1 (0.5–7 Mb)</td>
+<td>2 cell lines</td>
+<td>Hi-C</td>
+<td>No model selection</td>
+<td>Robust but not fractal (effective, one decade)</td>
+<td>V (Part 1B)</td>
+</tr>
+<tr>
+<td>Chromatin</td>
+<td>Cohesin-depleted P(s) ∝ s^−1</td>
+<td>1.0</td>
+<td>2.0 (50–5,000 kb)</td>
+<td>Several datasets</td>
+<td>Hi-C</td>
+<td>Polymer models</td>
+<td><strong>Robust</strong> (only ≥2-decade case)</td>
+<td>V (<a href="https://www.biorxiv.org/content/10.1101/2022.02.01.478588v3.full">Polovnikov 2023</a>)</td>
+</tr>
+<tr>
+<td>Chromatin</td>
+<td>Fractal globule as the mechanism</td>
+<td>γ = 1 mean-field</td>
+<td>—</td>
+<td>—</td>
+<td>Theory</td>
+<td>Replaced by crumpled + extrusion</td>
+<td>Likely artifact as mechanism; robust as Mb background</td>
+<td>V / U</td>
+</tr>
+<tr>
+<td>Chromatin</td>
+<td>Extrusion shoulder and dip</td>
+<td>6.3 ± 1.2 loops/Mb; loops ~100–120 kb</td>
+<td>&lt; 1</td>
+<td>33 datasets</td>
+<td>Log-derivative + model</td>
+<td>Model-based inference</td>
+<td>Robust but not fractal (structure)</td>
+<td>V (<a href="https://www.biorxiv.org/content/10.1101/2025.09.04.674214v2">Polovnikov 2026</a>)</td>
+</tr>
+<tr>
+<td>Chromatin</td>
+<td>Mitotic P(s) ∝ s^−0.5</td>
+<td>0.5</td>
+<td>~2 (0.1–10 Mb) U</td>
+<td>Several cell types</td>
+<td>Hi-C</td>
+<td>Loop-array model</td>
+<td>Robust but not fractal (loop array)</td>
+<td>U (<a href="https://doi.org/10.1126/science.1236083">Naumova 2013</a>)</td>
+</tr>
+<tr>
+<td>Chromatin</td>
+<td>Nuclear mass fractal D</td>
+<td>2.75–2.80 (40–120 nm); 2.4–2.7 (nanodomains)</td>
+<td>0.5–0.6</td>
+<td>Model; review</td>
+<td>ChromSTEM, PWS, SMLM</td>
+<td>None</td>
+<td>Robust but not fractal (≲1 decade)</td>
+<td>V (<a href="https://elifesciences.org/articles/97604">Carignano 2024</a>; <a href="https://doi.org/10.1038/s41467-026-71213-5">Vinayak 2026</a>)</td>
+</tr>
+<tr>
+<td>Chromatin</td>
+<td>SANS biphasic D</td>
+<td>≈ 2.4 then ≈ 2.9 U</td>
+<td>~1 each U</td>
+<td>Chicken erythrocytes</td>
+<td>SANS</td>
+<td>Rival: logarithmic fractal</td>
+<td>Contested</td>
+<td>U</td>
+</tr>
+<tr>
+<td>Chromatin</td>
+<td>DNA long-range correlations</td>
+<td>α ≈ 0.6 intron-rich U</td>
+<td>~3 (10³–10⁶ bp)</td>
+<td>Genomes</td>
+<td>DNA walk, DFA, wavelets</td>
+<td>Patchiness critique; mosaic models</td>
+<td>Robust but not fractal (compositional, multi-regime)</td>
+<td>U</td>
+</tr>
+<tr>
+<td>Molecular</td>
+<td>CV² = a/μ + b</td>
+<td>Taylor 1 → 2; A = 0.038 ± 0.015</td>
+<td>~2 per regime</td>
+<td>1,018; &gt;2,500; 5 promoters</td>
+<td>Imaging, cytometry</td>
+<td>Model-derived (telegraph, NB)</td>
+<td>Robust but not fractal (crossover)</td>
+<td>V (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9233241/">Sassi 2022</a>; <a href="https://www.nature.com/articles/ng1807">Bar-Even 2006</a>); floor U</td>
+</tr>
+<tr>
+<td>Molecular</td>
+<td>scRNA-seq Taylor b in 1–2</td>
+<td>NB Var = μ + μ²/θ</td>
+<td>—</td>
+<td>Many</td>
+<td>UMI counts</td>
+<td>NB fits</td>
+<td>Likely artifact as a power law</td>
+<td>V (<a href="https://www.nature.com/articles/s41587-019-0379-5">Svensson 2020</a>)</td>
+</tr>
+<tr>
+<td>Molecular</td>
+<td>Zipf in expression</td>
+<td>ζ ≈ 1 U</td>
+<td>2–3 U</td>
+<td>Many</td>
+<td>Rank-plot least squares</td>
+<td>No LR vs log-normal; sampling nulls reproduce</td>
+<td>Contested / likely artifact</td>
+<td>U; <a href="https://link.aps.org/doi/10.1103/PhysRevE.107.044403">Lazzardi 2023</a></td>
+</tr>
+<tr>
+<td>Molecular</td>
+<td>Protein abundance log-normal</td>
+<td>—</td>
+<td>Several</td>
+<td>Thousands</td>
+<td>Mass spec</td>
+<td>—</td>
+<td>Robust (not a power law)</td>
+<td>U</td>
+</tr>
+<tr>
+<td>Molecular</td>
+<td>Regulators ∝ genes^1.87</td>
+<td>1.87 ± 0.13 (bacteria); 1.26 ± 0.10 (eukaryotes)</td>
+<td>~1.3</td>
+<td>&gt;100 genomes</td>
+<td>Regression</td>
+<td>Phylogenetic control unclear</td>
+<td><strong>Robust allometry</strong></td>
+<td>V (<a href="https://arxiv.org/html/physics/0307001">van Nimwegen 2003</a>)</td>
+</tr>
+<tr>
+<td>Molecular</td>
+<td>Metabolic networks scale-free</td>
+<td>γ ≈ 2.2 U</td>
+<td>—</td>
+<td>43 organisms</td>
+<td>Least squares</td>
+<td>6% "strongest" (bio) vs ~0 of 14,936 projections</td>
+<td>Contested / mostly not scale-free</td>
+<td>V (<a href="https://www.nature.com/articles/s41467-019-08746-5">Broido 2019</a>; <a href="https://www.nature.com/articles/s41598-021-85903-1">Smith 2021</a>)</td>
+</tr>
+<tr>
+<td>Molecular</td>
+<td>PPI networks scale-free</td>
+<td>γ ≈ 2.4, cutoff ~20 U</td>
+<td>—</td>
+<td>~1,870 yeast proteins U</td>
+<td>Least squares</td>
+<td>Study-bias aggregation vs finite-size scaling</td>
+<td>Contested</td>
+<td>V (<a href="https://elifesciences.org/articles/99951">Blumenthal 2024</a>; <a href="https://arxiv.org/abs/1905.09512">Serafino 2021</a>)</td>
+</tr>
+<tr>
+<td>Molecular</td>
+<td>Hubs are lethal</td>
+<td>62% vs 21% essential U</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Confounded by study and expression bias</td>
+<td>Likely artifact</td>
+<td>V (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7169983">Luck 2020</a>)</td>
+</tr>
+<tr>
+<td>Molecular</td>
+<td>Metabolic flux power law</td>
+<td>α ≈ 1.5 (FBA) U</td>
+<td>U</td>
+<td>1 model</td>
+<td>FBA</td>
+<td>None</td>
+<td>Contested (model-dependent)</td>
+<td>V qualitative</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>Denatured Rg ∝ N^ν</td>
+<td>ν = 0.598 ± 0.028</td>
+<td>1.8 (8–549)</td>
+<td>28</td>
+<td>SAXS</td>
+<td>Matches SAW theory</td>
+<td><strong>Robust</strong> (theory-anchored)</td>
+<td>V (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC515087/">Kohn 2004</a>)</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>Folded Rg ∝ N^0.4 ≡ d_f 2.5</td>
+<td>d_f 2.5; ν ≈ 0.38–0.40 U</td>
+<td>~1.5</td>
+<td>200</td>
+<td>PDB</td>
+<td>No shape or density null</td>
+<td>Robust but not fractal</td>
+<td>V (<a href="https://link.aps.org/doi/10.1103/PhysRevE.71.011912">Enright &amp; Leitner 2005</a>)</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>IDR ν continuum</td>
+<td>≈ 0.35–0.6 U</td>
+<td>Intrachain</td>
+<td>28,058 (simulated)</td>
+<td>CALVADOS, SAXS, FRET</td>
+<td>SAXS–FRET partly reconciled</td>
+<td>Robust continuum; absolute values contested</td>
+<td>V (<a href="https://www.nature.com/articles/s41586-023-07004-5">Tesei 2024</a>); ν U</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>Surface fractal D</td>
+<td>2.0 (SAS) vs 2.5–2.6 (contact)</td>
+<td>1.0 (1.5–15 Å)</td>
+<td>53</td>
+<td>Yardstick</td>
+<td>—</td>
+<td>Robust but not fractal (operational)</td>
+<td>V (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1260227/">Goetze 1992</a>)</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>Spin-relaxation "fractal dimension"</td>
+<td>≈ 1.3–1.7 U</td>
+<td>U</td>
+<td>Heme proteins</td>
+<td>EPR</td>
+<td>Reinterpreted as d_s</td>
+<td>Likely artifact (as d_f)</td>
+<td>U</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>d_s ≈ 2, marginal stability</td>
+<td>U</td>
+<td>≤ 1 (frequency)</td>
+<td>PDB set</td>
+<td>Elastic network</td>
+<td>Model-based</td>
+<td>Contested</td>
+<td>U</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>Power-law memory in single molecules</td>
+<td>H ≈ 0.74 U; 10⁻⁴–1 s U</td>
+<td>~4</td>
+<td>Few molecules</td>
+<td>Single-molecule FRET/ET</td>
+<td>Several mechanisms fit</td>
+<td>Robust phenomenology; mechanism contested</td>
+<td>V-title</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>Self-similar MD dynamics</td>
+<td>Power-law aging</td>
+<td>13 (in silico)</td>
+<td>1 protein</td>
+<td>MD</td>
+<td>—</td>
+<td>Robust in silico; extrapolated</td>
+<td>V (<a href="https://www.nature.com/articles/nphys3553">Hu 2016</a>)</td>
+</tr>
+<tr>
+<td>Protein</td>
+<td>Fold and family size power laws</td>
+<td>a ≈ 1–2 U</td>
+<td>U</td>
+<td>~20 genomes</td>
+<td>Least squares</td>
+<td>No likelihood test; generalised Pareto better</td>
+<td>Contested (heavy tail)</td>
+<td>V claim</td>
+</tr>
+</tbody>
+</table></div>
+<p>Counting the rows makes the pattern plain:</p>
+<ul>
+<li><strong>Genuine scaling laws with theory or model-comparison support: 4 claims.</strong> These are cohesin-depleted P(s), the denatured Flory exponent, regulator-count allometry, and free-walking stride persistence (supported by ARFIMA comparison). Activity scaling joins them with a causal anchor but only one laboratory.</li>
+<li><strong>Robust but not fractal: 12 rows.</strong> These are reproducible scaling results that are effective exponents, crossovers or structural signatures.</li>
+<li><strong>Contested or likely artifact: most of the remaining rows.</strong> The other "robust" verdicts describe associations, descriptions or phenomenology, not scaling laws.</li>
+</ul>
+<h2 id="most-fractal-findings-are-two-regimes-and-a-crossover">Most "fractal" findings are two regimes and a crossover</h2>
+<p>The most important pattern in Part 1C is structural, not topical. Again and again, what was published as a single scaling exponent is better described as two asymptotic regimes joined at a characteristic scale. A fit whose window spans the join returns an "exponent" anywhere between the two asymptotes. The value depends on where the data sit, not on any scale-free mechanism. <strong>The crossover scale is usually the biologically meaningful parameter, and the fitted exponent is its by-product.</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Phenomenon</th>
+<th>Regime below the crossover</th>
+<th>Regime above</th>
+<th>Crossover scale (the biology)</th>
+<th>What a single fitted exponent does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expression noise</td>
+<td>Poisson or bursty counting, Var ∝ μ</td>
+<td>Extrinsic or growth noise, Var ∝ μ²</td>
+<td>μ* = a/b, roughly 10 molecules in <em>E. coli</em> [unverified inputs]</td>
+<td>Gives any Taylor exponent from 1 to 2; exactly 1.5 when centred on μ*</td>
+</tr>
+<tr>
+<td>Heart rate (DFA)</td>
+<td>α1 over 4–16 beats, dominated by respiratory sinus arrhythmia</td>
+<td>α2 over longer scales, sleep/wake mixture</td>
+<td>~16 beats; the respiratory period sits inside the α1 window</td>
+<td>α1 indexes where HF and LF power fall relative to the window (<a href="https://www.academia.edu/23545803/Physiological_Background_of_the_Loss_of_Fractal_Heart_Rate_Dynamics">Tulppo 2005</a>; <a href="https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2018.01117/full">Costa 2018</a>)</td>
+</tr>
+<tr>
+<td>Motor activity</td>
+<td>α1 over 1.25–90 min</td>
+<td>α2 over 2–10 h, SCN-dependent</td>
+<td>~1.5–2 h (<a href="https://doi.org/10.1073/pnas.0806087106">Hu 2009</a>)</td>
+<td>Two exponents with different prognostic weight (HR 1.26 vs 1.12) (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7038816/">Li 2019</a>)</td>
+</tr>
+<tr>
+<td>Posture</td>
+<td>Persistent sway</td>
+<td>Anti-persistent sway</td>
+<td>~1 s [unverified] (<a href="https://doi.org/10.1007/BF00229788">Collins &amp; De Luca 1993</a>)</td>
+<td>Crossover read as two control loops, or as bounded-signal statistics</td>
+</tr>
+<tr>
+<td>Neural spectra</td>
+<td>Flat below the knee</td>
+<td>1/f^χ tail</td>
+<td>f_knee, which gives a timescale τ = 1/(2πf_knee) (<a href="https://doi.org/10.7554/eLife.61277">Gao 2020</a>)</td>
+<td>A fixed-range slope mixes knee and tail (<a href="https://link.springer.com/article/10.1007/s12021-022-09581-8">Gerster 2022</a>)</td>
+</tr>
+<tr>
+<td>Chromatin P(s)</td>
+<td>Intra-loop and extrusion shoulder (local slope ≈ −0.5 to −0.8 [unverified])</td>
+<td>Crumpled background, γ ≈ 1–1.1</td>
+<td>Loop size ≈ 100–200 kb; N_e ≈ 700 kb; unentangled below ~2 Mb (<a href="https://www.biorxiv.org/content/10.1101/2022.02.01.478588v3.full">Polovnikov 2023</a>)</td>
+<td>"−1.08 over 0.5–7 Mb" averages across the transition</td>
+</tr>
+<tr>
+<td>Chromatin density (SANS)</td>
+<td>D ≈ 2.4 [unverified]</td>
+<td>D ≈ 2.9 [unverified]</td>
+<td>A few hundred nm [unverified] (<a href="https://doi.org/10.1016/j.febslet.2005.01.052">Lebedev 2005</a>)</td>
+<td>"Biphasic fractal", or a logarithmic fractal</td>
+</tr>
+<tr>
+<td>Protein interior</td>
+<td>Dense core, M ∝ r³</td>
+<td>Looser surface shell</td>
+<td>Shell thickness δ</td>
+<td>Within-protein D below 3 (toy calculation: 2.82–2.95); cross-protein density trend needs size-dependent shape instead</td>
+</tr>
+<tr>
+<td>Protein surface</td>
+<td>D ≈ 2.4 at 1–3.5 Å probes [unverified]</td>
+<td>D → 2 at larger probes</td>
+<td>Atomic roughness scale (<a href="https://www.science.org/doi/10.1126/science.4071040">Lewis &amp; Rees 1985</a>)</td>
+<td>D depends on probe window and surface definition (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1260227/">Goetze &amp; Brickmann 1992</a>)</td>
+</tr>
+<tr>
+<td>Ion-channel dwell times</td>
+<td>Fast Markov states</td>
+<td>Slow Markov states</td>
+<td>Each rate constant</td>
+<td>A few log-spaced exponentials mimic a one-to-two-decade power law (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1330394/">McManus 1988</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three mathematical facts make the pattern predictable rather than coincidental.</p>
+<p><strong>First, any smooth join between two power laws produces a sigmoidal local exponent.</strong> For Var = aμ + bμ², the local exponent is 1 + x/(1 + x) with x = μ/μ*. Over a window symmetric in log x, the average is exactly the midpoint of the two asymptotes. Reported Taylor exponents near 1.5, DFA exponents near 1, or chromatin slopes near −0.8 are therefore often midpoints, not universality classes.</p>
+<p><strong>Second, a sum of a few relaxation processes with log-spaced timescales approximates a power law over about as many decades as there are processes</strong> (a standard construction). A superposition of short-memory processes then passes a DFA or log-histogram test over one to two decades (<a href="https://npg.copernicus.org/articles/11/495/2004/">Maraun, Rust &amp; Timmer 2004</a>). This is exactly what Markov channel models, multi-timescale Ornstein–Uhlenbeck models of HRV, and ARMA models of cognition exploit.</p>
+<p><strong>Third, the measurement apparatus can create or move the crossover:</strong></p>
+<ul>
+<li>The Hi-C dip requires the finite capture radius (<a href="https://www.biorxiv.org/content/10.1101/2025.09.04.674214v2">Polovnikov 2026</a>).</li>
+<li>Kubios shifts α1 by half a window (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12423231/">Hoos &amp; Gronwald 2025</a>).</li>
+<li>Fixed-r MSE turns spectral change into "complexity" change (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1007885">Kosciessa 2020</a>).</li>
+<li>Aggregating heterogeneous studies turns non-power-law networks into a power law (<a href="https://elifesciences.org/articles/99951">Blumenthal 2024</a>).</li>
+</ul>
+<p>The practical rule follows: <strong>fit the two-regime model explicitly.</strong> Examples are:</p>
+<ul>
+<li>a negative-binomial or two-term noise model;</li>
+<li>segmented DFA with an estimated crossover and its confidence interval;</li>
+<li>a loop-extrusion-plus-crumpled polymer model;</li>
+<li>a core–shell or shape-corrected packing model.</li>
+</ul>
+<p>Then compare it with the single power law by AIC or BIC, report the crossover scale with uncertainty, and test it by perturbation. The strongest results in this report already have this shape:</p>
+<ul>
+<li>RAD21 titration moved loop density from about 10 to 4.5 loops/Mb.</li>
+<li>Wapl depletion moves the P(s) bump to larger s (<a href="https://doi.org/10.15252/embj.201798083">Gassler et al. 2017</a>; [unverified] detail).</li>
+<li>SCN lesions remove the long-scale activity regime.</li>
+<li>Metronomes flip gait persistence to anti-persistence.</li>
+</ul>
+<p>A dissertation that reports "crossover at s* with CI, moved by manipulation M" is making a stronger, more falsifiable claim than one that reports "fractal exponent α".</p>
+<h2 id="how-part-1c-changes-parts-1a-1b-and-category-5">How Part 1C changes Parts 1A, 1B and Category 5</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part 1C finding</th>
+<th>Earlier report</th>
+<th>How it bears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HRV is stochastic, and α1 is an autonomic index rather than a fractal signature</td>
+<td>Category 5: chaos verdict (Toker) and DFA short-scale bias (Carpena)</td>
+<td>Confirms the Category 5 verdict with clinical data. Adds that α1's prognostic value is population-specific: strong post-infarction, null in MESA.</td>
+</tr>
+<tr>
+<td>Atropine collapses multifractal width (Amaral 2001) but raises short-scale multifractality at 9–120 s (Castiglioni 2026)</td>
+<td>Category 5: MFDFA three-null protocol and scale-resolved h(q)</td>
+<td>Supplies the concrete conflict that justifies Category 5's call for scale-resolved h(q) and three nulls.</td>
+</tr>
+<tr>
+<td>Lyapunov-exponent allometry</td>
+<td>Category 5 and Part 1A: λ ∝ M^−1/6 across chaotic <em>population</em> series (<a href="https://www.nature.com/articles/s41559-022-01787-y">Rogers, Johnson &amp; Munch 2022</a>); heart rate ∝ M^−0.25 and ≈ 4.5 beats per breath with residual exponent −0.01 (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1966/stahl1966a.pdf">Stahl 1967</a>)</td>
+<td>The allometric predictability law belongs to ecological populations, not physiology, because physiological series are not demonstrably chaotic. A cross-species HRV test is still possible. Part 1A's beats-per-breath invariant implies (derived here) that the respiratory period sits at about 4–5 beats in every mammal, inside the 4–16-beat α1 window. So α1 should be respiration-dominated across species, and beat-indexed exponents are comparable across body sizes while time-indexed ones are not. No cross-species HRV scaling study was found.</td>
+</tr>
+<tr>
+<td>Loss of complexity versus critical slowing down</td>
+<td>Category 5: fold correlation time ∝ δ^−1/2; CSD is not criticality; univariate early-warning signals at chance on lakes</td>
+<td>The two frameworks read one datum oppositely: rising autocorrelation is "slowing" for CSD and "breakdown toward Brownian" for LOC. Gijzel's null autocorrelation and Rector's mixed directions put geriatric CSD at the feasibility stage, as Category 5 found for field ecology.</td>
+</tr>
+<tr>
+<td>MSE falls prediction and lifespan MSE lack spectral controls</td>
+<td>Category 5: MSE tracks the spectrum (Kosciessa)</td>
+<td>Zhou 2017 and Wijesinghe 2026 are exposed to exactly this confound. Category 5's "loss of complexity is system- and task-specific" now has direct geriatric evidence (Vaillancourt; Sleimen-Malkoun).</td>
+</tr>
+<tr>
+<td>Chromatin D 2.4–2.9 holds over ≈ 0.5–0.6 decade</td>
+<td>Part 1B cross-tissue table: 3D surfaces cluster at 2.2–2.8, windows centred near 1.3 decades; a plateau under one decade is not evidence</td>
+<td>Chromatin falls in the same band with shorter windows. Part 1B's Hi-C row ("−1.08, read as compact D = 3") needs amending: γ ≠ 3/d_f exactly (ring melts give ≈ 1.1), and contact and density scaling are decoupled (<a href="https://elifesciences.org/articles/97604">Carignano 2024</a>).</td>
+</tr>
+<tr>
+<td>Pathology "chromatin fractal dimension" is 2D texture box counting</td>
+<td>Part 1B: grey-scale estimators need calibration; 8-bit mapping can move D by up to 0.36 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13512524/">Jiang 2026</a>)</td>
+<td>Treat pathology chromatin D values as within-pipeline ranks, not physical dimensions.</td>
+</tr>
+<tr>
+<td>Protein surface D is 2.0 (solvent-accessible) or 2.5–2.6 (contact) over one decade</td>
+<td>Part 1B table listed Lewis &amp; Rees ≈ 2.4 as unverified</td>
+<td>Replace with the verified, method-dependent range (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1260227/">Goetze &amp; Brickmann 1992</a>).</td>
+</tr>
+<tr>
+<td>Lung-inflation avalanches arise from threshold cascades on a branching tree</td>
+<td>Part 1A: airways self-similar for about 10–16 generations</td>
+<td>The avalanche power law sits on a finite tree. Its cutoff should track tree depth, which is testable across species or developmental stages (inference).</td>
+</tr>
+<tr>
+<td>Regulator counts scale as genes^1.87 in bacteria</td>
+<td>Part 1A scaling-relation checklist (PGLS, range, curvature); prokaryote metabolic superlinearity with exponents of 1.66–1.96 (<a href="https://hahana.soest.hawaii.edu/cmoreserver/summercourse/2012/documents/chisholm_06-01-12/Kempes_PNAS-2011.pdf">Kempes et al. 2012</a>)</td>
+<td>This is the same kind of claim as Part 1A's allometries and needs the same checklist. The parallel prokaryote superlinearities are suggestive, but no causal link is claimed.</td>
+</tr>
+<tr>
+<td>Growth laws are affine; noise floors come from growth fluctuations</td>
+<td>Part 1A: cells hold size; organelles scale isometrically; Marshall's warning that a two-fold range makes any curve look straight</td>
+<td>The most precise cellular laws are linear, not power laws. Cell-level scaling claims face the same short-range problem.</td>
+</tr>
+<tr>
+<td>Zipf in expression; network scale-freeness</td>
+<td>Foundations distribution checklist; "Zipf's law is not criticality"; Category 5 finding that Boolean gene-network models are ordered (<a href="https://www.biorxiv.org/content/10.1101/2023.06.30.547297v1.full">Park et al. 2023</a>)</td>
+<td>Furusawa and Kaneko's edge-of-instability reading loses support on both statistical and dynamical grounds.</td>
+</tr>
+<tr>
+<td>Heavy tails from extrinsic compounding (Ham 2020); Var ∝ μ² from multiplicative growth (Sassi 2022)</td>
+<td>Foundations: Gibrat and Kesten multiplicative routes</td>
+<td>Molecular noise instantiates the Foundations growth mechanisms: multiplicative noise gives log-normal bodies, and power-law tails need an extra ingredient.</td>
+</tr>
+<tr>
+<td>Measurement shapes exponents (capture radius, study bias, Kubios, specparam, SAXS versus FRET)</td>
+<td>Part 1B: pipelines, not tissues, set most D values</td>
+<td>Generalises Part 1B's thesis from images to time series, contact maps and interactomes.</td>
+</tr>
+<tr>
+<td>Intervention-anchored results (SCN lesion, atropine, cohesin depletion, metronome)</td>
+<td>Part 1A: three levels of explanation; Category 5: the best-validated results involve a perturbation</td>
+<td>These are Part 1C's only causal-level results. Each moves a <em>crossover</em> or <em>regime</em>, not a universal exponent.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="category-1-biology-synthesis-what-is-and-is-not-scale-free">Category 1 (Biology) synthesis: what is and is not scale-free</h2>
+<p>The three biology reports cover whole-organism allometry and transport networks (1A), fractal morphology and its measurement (1B), and physiological, cellular and molecular scaling (1C). Read together, they support six cross-cutting conclusions.</p>
+<p><strong>1. Biological scaling windows are one to two decades, almost without exception.</strong></p>
+<ul>
+<li><em>Part 1A.</em> Airways are self-similar for about 10–16 generations and vascular trees for about 3–11 levels, roughly 1–3 decades of radius.</li>
+<li><em>Part 1B.</em> Imaging D windows are centred near 1.3 decades.</li>
+<li><em>Part 1C.</em> HRV α1 spans 0.6 decade. Wild-type P(s) spans 1.1 decades, reaching 2.0 only without cohesin. Chromatin density D spans 0.5–0.6 decade. Protein Rg–N spans 1.5–1.8 decades, and surface D one decade.</li>
+<li><em>Exceptions.</em> Windows above two decades are DNA compositional correlations (about 3 decades, multi-regime), single-molecule protein fluctuations (about 4), molecular dynamics (13, in silico), and motor activity across both its regimes.</li>
+</ul>
+<p>At a range of one decade, Part 1A's range–precision rule means exponents differing by 0.1 are barely distinguishable, so much of the historical debate over exact values was underpowered.</p>
+<p><strong>2. Curvature and crossovers are the signal, not the noise.</strong></p>
+<ul>
+<li>Part 1A found mammalian metabolic scaling convex, with the local exponent rising from 0.57 to 0.87 (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010</a>).</li>
+<li>Part 1B found that finite trees give intermediate box-counting slopes whatever their growth rule.</li>
+<li>Part 1C finds crossovers in noise, heart rate, activity, posture, chromatin and proteins.</li>
+</ul>
+<p>Across Category 1, the scale at which a regime changes (a generation, a loop size, a molecule count, a respiratory period) is more reproducible and more interpretable than the exponent on either side.</p>
+<p><strong>3. Heavy-tailed distributions rarely pass modern tests.</strong></p>
+<ul>
+<li>Biological networks are mostly "not scale-free".</li>
+<li>Transcript Zipf laws and family-size power laws have never been tested by likelihood against the log-normal.</li>
+<li>Part 1A found forest size distributions set by demography.</li>
+</ul>
+<p>The default expectation for a biological size or abundance distribution should be a log-normal-like body with a possibly regularly varying tail, established by extreme-value estimators, not a power law.</p>
+<p><strong>4. What survives has a second anchor: theory or intervention.</strong></p>
+<ul>
+<li><em>Theory-anchored:</em> the Flory 0.588 (Kohn's 0.598 ± 0.028), crumpled or ring-melt γ ≈ 1–1.1, the Poisson 1/μ noise term, and Part 1A's Hess–Murray radius rules within flow regimes.</li>
+<li><em>Intervention-anchored:</em> Part 1A's loss of body-mass scaling in cultured fibroblasts; Part 1B's nutrient-controlled colony transitions and post-pneumonectomy shear homeostasis; Part 1C's SCN lesions, autonomic blockade, cohesin depletion and metronome pacing.</li>
+</ul>
+<p>No claim in Category 1 rests securely on a log–log slope alone.</p>
+<p><strong>5. Measurement pipelines set many of the numbers.</strong></p>
+<ul>
+<li>Part 1B showed that segmentation moves D more than disease does.</li>
+<li>Part 1C adds the Hi-C capture radius, interactome study bias, heart-rate software alignment, specparam settings and the SAXS-versus-FRET dye effects.</li>
+</ul>
+<p>Reproducibility therefore requires reporting the pipeline as a first-class variable.</p>
+<p><strong>6. Prognostic value is real, modest, single-cohort, and not evidence of fractality.</strong></p>
+<ul>
+<li>Part 1B found only bone texture in clinical use.</li>
+<li>Part 1C's three verified prognostic results (post-infarction α1, activity α, sway MSE) each come from one group. The only large independent test, MESA, was null for α1.</li>
+</ul>
+<p>A predictive index can be clinically useful without the underlying dynamics being scale-free, and conversely.</p>
+<p><strong>What is and is not scale-free, stated for a committee:</strong></p>
+<ul>
+<li><strong>Scale-free in a defensible sense (over about two decades, with theory):</strong> denatured and good-solvent polymer statistics of proteins, and loop-free chromatin contacts at 50 kb–5 Mb.</li>
+<li><strong>Genuine long-range dependence, confirmed by model comparison in some series:</strong> free-walking stride intervals.</li>
+<li><strong>Robust scaling relations that are not fractal:</strong> allometries of genome content and metabolic rate (curved), noise–mean laws (crossover), and folded-protein packing (effective d_f).</li>
+<li><strong>Scale-dependent descriptors to be reported only with windows:</strong> everything else in the scorecard, including HRV, activity, chromatin density D, surface D and aperiodic neural spectra.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Say</th>
+<th>Do not say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"α1 over 4–16 beats, an empirical index of autonomic state, predicted mortality in post-infarction patients with EF ≤ 35%."</td>
+<td>"Loss of fractal heart-rate dynamics predicts death."</td>
+</tr>
+<tr>
+<td>"Stride-interval fluctuations are long-range dependent (ARFIMA preferred over ARMA) under free walking; the exponent depends on task constraints."</td>
+<td>"Healthy gait is fractal and aging destroys it."</td>
+</tr>
+<tr>
+<td>"Motor-activity fluctuations scale over 1.25–90 min and 2–10 h; the long-scale regime depends on the SCN in rodents."</td>
+<td>"Human behaviour is scale-free."</td>
+</tr>
+<tr>
+<td>"P(s) ∝ s^−1 over 50 kb–5 Mb after cohesin depletion; wild-type P(s) has a loop-extrusion shoulder at ~100–200 kb."</td>
+<td>"Chromatin is a fractal globule."</td>
+</tr>
+<tr>
+<td>"Chromatin mass density scales with an effective D ≈ 2.75 over 40–120 nm within packing domains."</td>
+<td>"The nucleus is a fractal with D = 2.8."</td>
+</tr>
+<tr>
+<td>"Noise follows CV² = a/μ + b, with a crossover at μ* = a/b."</td>
+<td>"Gene expression obeys Taylor's law with exponent 1.5."</td>
+</tr>
+<tr>
+<td>"PPI degree distributions are heavy-tailed; scale-freeness is not identifiable from study-biased data."</td>
+<td>"The interactome is scale-free with γ = 2.4."</td>
+</tr>
+<tr>
+<td>"Folded proteins pack with effective d_f ≈ 2.5 across a 1.5-decade range of N."</td>
+<td>"Proteins are fractals."</td>
+</tr>
+<tr>
+<td>"Complexity index X, with parameters and spectral controls stated, changed with age in task Y."</td>
+<td>"Aging is a loss of complexity."</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open-gaps-that-could-become-dissertation-projects">Open gaps that could become dissertation projects</h2>
+<p>The gaps below are ordered by how directly a fractal-biology dissertation could close them with public data or a single laboratory.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Evidence it is open</th>
+<th>Feasible design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No physiological paper compares ARMA or OU mixtures against ARFIMA or fGn by information criterion and then tests which model's parameters carry prognostic information</td>
+<td>None found in HRV, gait or activity; Category 5 also found none</td>
+<td>Bayesian ARFIMA versus ARMA on PhysioNet RR and gait records. Then ask whether d̂ or the short-memory spectral parameters reproduce the α1–mortality association in any open post-infarction dataset</td>
+</tr>
+<tr>
+<td>α1 cut-points never externally validated with C-statistic or NRI over LVEF; fragmentation never jointly modelled</td>
+<td>Huikuri cut-point in-sample; MESA null</td>
+<td>Re-analyse an open or accessible Holter cohort with α1, PIP and LVEF together; report ΔC and calibration</td>
+</tr>
+<tr>
+<td>Activity-fractality mortality result not replicated outside Rush MAP; α test–retest reliability unknown</td>
+<td>Single lab; SD of α1 = 0.06</td>
+<td>UK Biobank or NHANES accelerometry: DFA over the Li windows with wear-time handling; ICC from repeated weeks; estimate the crossover explicitly</td>
+</tr>
+<tr>
+<td>Healthy-versus-CHF multifractality never tested with three nulls or scale-resolved h(q)</td>
+<td>Amaral 2001 and Castiglioni 2026 conflict; shared PhysioNet cohorts</td>
+<td>Scale-resolved MFDFA on PhysioNet with shuffled, IAAFT and same-length fGn nulls, plus variance-matched controls for the blockade contrast</td>
+</tr>
+<tr>
+<td>LOC tested only without spectral controls; sign rarely pre-registered</td>
+<td>Zhou 2017, Wijesinghe 2026</td>
+<td>Pre-registered re-analysis of sway or HRV MSE with per-scale r and IAAFT surrogates; joint LOC–CSD test with a standardised perturbation-recovery task</td>
+</tr>
+<tr>
+<td>No formal model selection for P(s) across species with local-slope confidence intervals</td>
+<td>None found</td>
+<td>Compare single power law, extrusion-plus-crumpled and block-copolymer models by likelihood on public Hi-C and Micro-C data from yeast to human. Estimate loop density and entanglement crossover with CIs</td>
+</tr>
+<tr>
+<td>The R ∝ s^1/2 (with loops) versus s^1/3 (without) prediction untested by imaging</td>
+<td>Stated gap in PRX 2023</td>
+<td>Chromatin tracing before and after RAD21 degradation at 0.1–5 Mb; bp-to-nm calibration</td>
+</tr>
+<tr>
+<td>Chromatin density D never run through the Part 1B protocol across modalities in one cell type</td>
+<td>Windows ≤ 1 decade; definitions differ</td>
+<td>ChromSTEM, SMLM and SANS or PWS on the same line; local slopes, matched-occupancy nulls, synthetic benchmarks</td>
+</tr>
+<tr>
+<td>No Clauset or Voitalov tests of transcriptome or proteome abundances, gene-family sizes, AlphaFold cluster sizes, or HuRI and BioPlex degrees</td>
+<td>None found</td>
+<td>Apply maximum likelihood with likelihood ratios against log-normal, stretched exponential and cutoff, plus extreme-value tail estimators, with study-bias correction for interactomes</td>
+</tr>
+<tr>
+<td>The noise crossover μ* never mapped systematically</td>
+<td>Taylor exponents reported without the crossover</td>
+<td>Fit two-term NB models to spike-in-calibrated scRNA-seq across tissues and species; report μ* with CIs and test whether it tracks growth rate</td>
+</tr>
+<tr>
+<td>Folded-protein Rg–N and within-protein d_f never re-fitted on the AlphaFold DB with shape and density nulls</td>
+<td>Stated gap</td>
+<td>Extend N to about 10⁴; fit Rg–N with asphericity and domain-count covariates; compare within-protein M(r) with core–shell and void models</td>
+</tr>
+<tr>
+<td>Genome-content allometry never refitted with modern phylogenetic comparative methods</td>
+<td>Original fits predate standard PGLS use</td>
+<td>GTDB-scale regressions with PGLS and within- and across-clade exponents</td>
+</tr>
+<tr>
+<td>Ion-channel long memory never re-adjudicated since 1989</td>
+<td>Only 1988–1989 likelihood comparisons</td>
+<td>Hidden-Markov versus fractional models by BIC on modern single-channel records</td>
+</tr>
+<tr>
+<td>DNA long-range correlations never tested against mosaic nulls on the T2T genome</td>
+<td>T2T paper unread</td>
+<td>DFA and wavelet analysis on T2T-CHM13 against isochore-block-shuffled and duplication-model surrogates</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three and the P(s) row fit together as one coherent chapter: a model-comparison layer for physiological and genomic exponents, whose output is crossover scales with uncertainty rather than single exponents.</p>
+<h2 id="citation-corrections-and-conflicts-between-the-notes">Citation corrections and conflicts between the notes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>As given in the brief or notes</th>
+<th>Correction</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zhou et al. 2017 (sway complexity and falls)</td>
+<td><em>J Gerontol</em></td>
+<td><em>Scientific Reports</em> 7:2924</td>
+<td><a href="https://www.nature.com/articles/s41598-017-03422-4">Sci Rep</a></td>
+</tr>
+<tr>
+<td>Ashkenazy et al. 2002 (gait model)</td>
+<td><em>PRL</em></td>
+<td><em>Physica A</em> 316:662–670</td>
+<td><a href="https://doi.org/10.1016/S0378-4371(02)01453-X">DOI</a></td>
+</tr>
+<tr>
+<td>Hong &amp; Lei 2009 (Rg scaling)</td>
+<td><em>J Phys Condens Matter</em></td>
+<td><em>J Polym Sci B: Polym Phys</em> 47:207</td>
+<td><a href="https://arxiv.org/abs/0711.3679">arXiv</a></td>
+</tr>
+<tr>
+<td>Lebedev et al. 2005 (SANS chromatin)</td>
+<td><em>J Appl Crystallogr</em></td>
+<td><em>FEBS Letters</em> 579:1465</td>
+<td><a href="https://doi.org/10.1016/j.febslet.2005.01.052">DOI</a></td>
+</tr>
+<tr>
+<td>Li Y. et al., Backman lab platform</td>
+<td>2022</td>
+<td><em>Science Advances</em> 7:eabe4310 (2021)</td>
+<td><a href="https://doi.org/10.1126/sciadv.abe4310">DOI</a></td>
+</tr>
+<tr>
+<td>Polovnikov et al. PRX 2023</td>
+<td>"A fractal polymer with loops…" (bioRxiv title)</td>
+<td>Published as "Crumpled Polymer with Loops Recapitulates Key Features of Chromosome Organization", <em>PRX</em> 13:041029</td>
+<td><a href="https://doi.org/10.1103/PhysRevX.13.041029">DOI</a></td>
+</tr>
+<tr>
+<td>Bintu et al. 2018</td>
+<td>Title variant</td>
+<td>"…domains and cooperative <strong>interactions</strong> in single cells"</td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/30361340/">PubMed</a></td>
+</tr>
+<tr>
+<td>Molina &amp; van Nimwegen 2009</td>
+<td><em>PNAS</em></td>
+<td><em>Trends in Genetics</em> 25:243</td>
+<td><a href="https://www.sciencedirect.com/science/article/abs/pii/S0168952509000882">ScienceDirect</a></td>
+</tr>
+<tr>
+<td>Tulppo et al. 2001 (pharmacological modulation of α1)</td>
+<td><em>Am J Physiol</em></td>
+<td><em>Clin Physiol</em> 21:515–523; the related AJP paper is on exercise and tilt [unverified]</td>
+<td><a href="https://onlinelibrary.wiley.com/doi/10.1046/j.1365-2281.2001.00344.x">Wiley</a></td>
+</tr>
+<tr>
+<td>"Hu et al. 2009 PNAS SCN lesion"</td>
+<td>One paper</td>
+<td>Three papers merged. Hu 2009 <em>PNAS</em> is aging and Alzheimer's activity scaling (<a href="https://doi.org/10.1073/pnas.0806087106">DOI</a>). The SCN lesion work is Hu 2007 <em>Neuroscience</em> for activity (<a href="https://doi.org/10.1016/j.neuroscience.2007.03.058">DOI</a>) and Hu 2008 <em>J Biol Rhythms</em> for heart rate (<a href="https://doi.org/10.1177/0748730408316166">DOI</a>; result [unverified]). A separate Hu 2007 <em>PNAS</em> covers activity uncoupled from cardiac rhythm (<a href="https://www.pnas.org/doi/10.1073/pnas.0709957104">PNAS</a>)</td>
+<td>As linked</td>
+</tr>
+<tr>
+<td>Kohn et al. 2004 prefactor</td>
+<td>Rg = 1.927·N^0.598</td>
+<td>Original gives R₀ = 1.330 Å (1.256–1.408). A 2005 correction exists, and 1.927 Å is probably the corrected value [unverified]; ν = 0.598 ± 0.028 is unchanged</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC515087/">PMC</a>; <a href="https://www.pnas.org/content/102/40/14475.2.full">correction</a></td>
+</tr>
+<tr>
+<td>Manor et al. 2010</td>
+<td><em>Aging Clin Exp Res</em></td>
+<td><em>J Appl Physiol</em> 109:1786</td>
+<td><a href="https://journals.physiology.org/doi/full/10.1152/japplphysiol.00390.2010">JAP</a></td>
+</tr>
+<tr>
+<td>Rg = 2.2·N^0.38</td>
+<td>Tanner 2016</td>
+<td>Usually credited to Skolnick et al. 1997; Tanner fits oligomer-specific laws [unverified]</td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/27710933/">Tanner PubMed</a></td>
+</tr>
+<tr>
+<td>Reuveni et al. 2010</td>
+<td><em>PRE</em>, "holo-proteins"</td>
+<td>Not located; the verified 2010 paper is <em>PNAS</em> 107:13696</td>
+<td><a href="https://www.pnas.org/doi/10.1073/pnas.1002018107">PNAS</a></td>
+</tr>
+<tr>
+<td>"Lipsitz 2002 response" to Vaillancourt &amp; Newell</td>
+<td>Single-author</td>
+<td>Most likely the Goldberger, Peng &amp; Lipsitz 2002 commentary in <em>Neurobiol Aging</em></td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/11755014/">PubMed</a></td>
+</tr>
+<tr>
+<td>Goldberger &amp; West 1987, "Fractals in physiology and medicine"</td>
+<td><em>Ann NY Acad Sci</em></td>
+<td>Believed to be <em>Yale J Biol Med</em> 60:421 [unverified]</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Almaas et al. 2004 flux exponent</td>
+<td>≈ 1</td>
+<td>≈ 1.5 for FBA fluxes; ≈ 1 may be the ¹³C value [unverified]</td>
+<td><a href="https://www.nature.com/articles/nature02289">Nature</a></td>
+</tr>
+<tr>
+<td>Galaska et al. 2008</td>
+<td>Not located in the HRV notes</td>
+<td>Category 5 linked it in <em>Ann Noninvasive Electrocardiol</em>; content still [unverified]</td>
+<td><a href="https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1542-474X.2008.00215.x">Wiley</a></td>
+</tr>
+<tr>
+<td>Azevedo &amp; Leroi 2001</td>
+<td>Cited for fluctuation scaling</td>
+<td>Not located; omitted</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>The notes also conflict with each other and with earlier reports at several points:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Conflict</th>
+<th>Positions</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atropine and multifractality</td>
+<td>Amaral 2001: width 0.16 → 0.03 (n = 6, WTMM). Castiglioni 2026: atropine <em>increases</em> multifractality at 9–120 s (n = 9)</td>
+<td>Different estimators and scales. Autonomic effects are scale-dependent; neither supports a single scale-free spectrum</td>
+</tr>
+<tr>
+<td>Resting α1</td>
+<td>Tulppo supine 0.77–0.85 [V]; exercise literature 1.0–1.5 [V]; Peng 24-h ≈ 1.2 [unverified]</td>
+<td>Posture and state dependence, not disagreement. Always report posture, breathing rate and state</td>
+</tr>
+<tr>
+<td>Activity-fractality prognosis</td>
+<td>LOC notes: "may exist but not checked". Rhythm notes: Li 2019 verified</td>
+<td>The rhythm notes win: HR 1.26 (1.17–1.37), n = 1,275</td>
+</tr>
+<tr>
+<td>Lieberman-Aiden 2009 status</td>
+<td>Chromatin notes: training knowledge. Part 1B: verified</td>
+<td>Part 1B's verification stands: −1.08 over 0.5–7 Mb, two cell lines</td>
+</tr>
+<tr>
+<td>Loop density</td>
+<td>Polovnikov 2026: 6.3 ± 1.2 loops/Mb. Super-resolution: 11–12/Mb</td>
+<td>Contested; the Hi-C authors attribute the higher count to clustering</td>
+</tr>
+<tr>
+<td>γ and d_f</td>
+<td>Mean-field γ = 3/d_f versus ring melts at γ ≈ 1.1 for d_f = 3, and Carignano's decoupling</td>
+<td>Treat γ → d_f conversion as approximate; do not infer D from γ</td>
+</tr>
+<tr>
+<td>Metabolic-network scale-freeness</td>
+<td>Broido &amp; Clauset: 6% of biological networks "strongest", mostly metabolic. Smith 2021: essentially none of 14,936</td>
+<td>Projection choice and currency metabolites; state the projection</td>
+</tr>
+<tr>
+<td>PPI scale-freeness</td>
+<td>Serafino and Voitalov: consistent with scale-free. Blumenthal: aggregation artifact</td>
+<td>Unresolved; the defensible claim is "heavy-tailed"</td>
+</tr>
+<tr>
+<td>Core–shell explanation of folded-protein d_f</td>
+<td>Protein notes: core plus low-density shell explains ν ≈ 0.4</td>
+<td>Toy calculation here: the shell lowers <em>within-protein</em> D but <em>raises</em> cross-protein d_f above 3. Cross-protein ν ≈ 0.4 needs size-dependent shape or voids</td>
+</tr>
+<tr>
+<td>Gait length rule</td>
+<td>Category 5: 512–600 strides "commonly cited (unverified)". Rhythm notes: Damouras 2010 recommends ≥ 500–600</td>
+<td>Still [unverified]; Kuznetsov &amp; Rhea 2017 support the direction</td>
+</tr>
+<tr>
+<td>Exercise α1 status</td>
+<td>Category 5: contested (unverified). Rhythm and HRV notes: verified validation and critique numbers</td>
+<td>Now verified: group agreement good; individual limits −12/+8 bpm; software shifts</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conclusion">Conclusion</h2>
+<p>Part 1C shifts the question a fractal biologist should ask. Asking "is this system fractal?" invites a yes that one or two decades of any smooth crossover will supply. The better question is "where are the regime boundaries, what sets them, and what moves them?" Seen that way, the celebrated exponents turn into useful measurements. The 4–16-beat window is a respiratory-coupling readout. The P(s) shoulder is a loop-density assay. The 1.5 Taylor exponent marks the Poisson-to-extrinsic boundary. The protein 2.5 is a packing-density trend. Their prognostic and mechanistic value survives the demotion from "fractal" to "crossover", and it becomes testable, because a crossover scale has units, a mechanism and a knob. The field's own best results (cohesin titration, SCN lesions, autonomic blockade, metronome pacing) were always perturbations of a regime boundary. The fractal vocabulary obscured this.</p>
+<p>For Category 1 as a whole, the implication is that biology is not short of power laws but short of nulls, windows and replications. Every domain examined, from whole-body metabolism to nucleosome packing, yields one to two decades of scaling that bends at a biologically meaningful scale. Every prognostic "fractal" marker rests on one cohort. And no molecular distribution claim has been tested by likelihood against the log-normal. A dissertation that supplies those missing layers is doing the field's most needed work, rather than a technical footnote to it. The layers are explicit crossover models, spectrum-matched surrogates, external cohorts and likelihood tests.</p>
+<h2 id="verify-before-citing">Verify before citing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Number or claim</th>
+<th>Source as given</th>
+<th>Why it matters</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Healthy α1 ≈ 1.2, CHF ≈ 0.8; α2 ≈ 1.0–1.2; cohort sizes</td>
+<td>Peng et al. 1995, <em>Chaos</em> 5:82</td>
+<td>Canonical HRV values</td>
+<td>[unverified]; abstract has no numbers</td>
+</tr>
+<tr>
+<td>Ivanov 1999 cohort sizes and Hölder ranges</td>
+<td><em>Nature</em> 399:461</td>
+<td>Multifractality baseline</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Kiyono 2005 criticality claim</td>
+<td><em>PRL</em> 95:058101</td>
+<td>Target of Ching &amp; Tsang</td>
+<td>Content [unverified]</td>
+</tr>
+<tr>
+<td>Bunde 2000 sleep-stage α values</td>
+<td><em>PRL</em> 85:3736</td>
+<td>α2 as a state mixture</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Hu 2004 circadian α peak and cohort</td>
+<td><em>PNAS</em> 101:18223</td>
+<td>Circadian modulation</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Hu 2008 SCN lesion effect on heart rate</td>
+<td><em>J Biol Rhythms</em> 23:265</td>
+<td>Causal anchor for HR scaling</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>TRACE n ≈ 159; DIAMOND-CHF n ≈ 499, RR ≈ 1.4; Tapanainen n ≈ 697, RR ≈ 4</td>
+<td>Mäkikallio 1999, 2001; Tapanainen 2002</td>
+<td>Prognostic breadth</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Huikuri 2000 adjusted RR and C-statistic</td>
+<td><em>Circulation</em> 101:47</td>
+<td>Independence from LVEF</td>
+<td>[unverified]; only unadjusted RR 3.0 verified</td>
+</tr>
+<tr>
+<td>Sen &amp; McGill 2018 pooled HR, number of studies, I²</td>
+<td><em>Chaos</em> 28:072101</td>
+<td>Only meta-analysis</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>ESC/EHRA 2015 position on nonlinear indices</td>
+<td><em>Europace</em> 17:1341</td>
+<td>Clinical status</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>2024 <em>JACC EP</em> ultra-short-term fluctuation and SCD paper</td>
+<td>DOI 10.1016/j.jacep.2024.04.018</td>
+<td>Modern α1-type evidence</td>
+<td>Content unknown</td>
+</tr>
+<tr>
+<td>Hausdorff 1995/1997 α values and group sizes</td>
+<td><em>J Appl Physiol</em></td>
+<td>Gait LOC evidence</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Delignières &amp; Torre 2009 classification percentages</td>
+<td><em>J Appl Physiol</em> 106:1272</td>
+<td>Only gait ARFIMA test</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Damouras 2010 stride-length rule (≥ 500–600)</td>
+<td><em>Gait &amp; Posture</em> 31:336</td>
+<td>Sample-size planning</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Peng 2002 respiration α and sex effect</td>
+<td><em>Ann Biomed Eng</em> 30:683</td>
+<td>Breathing scaling</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Suki 1994 avalanche exponents</td>
+<td><em>Nature</em> 368:615</td>
+<td>Lung power law</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Collins &amp; De Luca 1993 exponents and crossover</td>
+<td><em>Exp Brain Res</em> 95:308</td>
+<td>Posture crossover</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Gilden 1995 α range; Miller 2009 χ ≈ 4; Voytek 2015 N</td>
+<td>Various</td>
+<td>Cognition and neural spectra</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Li 2018 HR ≈ 1.3 per SD and n ≈ 1,100</td>
+<td><em>Alzheimers Dement</em> 14:1114</td>
+<td>AD prediction</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Aon 2004 ~60% threshold; Aon 2006/2008 β</td>
+<td><em>PNAS</em>; <em>Biophys J</em>; <em>PLoS One</em></td>
+<td>Mitochondrial criticality</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Kang 2009, Norris 2008, Priplata 2003, Lipsitz 2015 effect sizes</td>
+<td>Various</td>
+<td>LOC prognosis and interventions</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Heart-rate-characteristics neonatal RCT (~3,000 infants, mortality reduction)</td>
+<td>Moorman 2011, <em>J Pediatr</em></td>
+<td>Only complexity-adjacent RCT</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Kohn 2004 corrected prefactor (1.927 Å?)</td>
+<td><em>PNAS</em> 102:14475 correction</td>
+<td>Rg–N formula</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Tanner 2016 coefficients; Skolnick 1997 Rg = 2.2·N^0.38</td>
+<td><em>Acta Cryst D</em> 72:1119; <em>J Mol Biol</em> 265:217</td>
+<td>Folded-protein ν</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Tesei 2024 ν distribution; Hofmann 2012 ν range; Fuertes 2017 conclusions</td>
+<td><em>Nature</em>; <em>PNAS</em></td>
+<td>IDR scaling</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Stapleton 1980 d; Reuveni 2008/2010 d_s values</td>
+<td><em>PRL</em>; <em>PNAS</em></td>
+<td>Spectral dimension</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Yang 2003 time range; Min 2005 H ≈ 0.74</td>
+<td><em>Science</em>; <em>PRL</em></td>
+<td>Temporal power laws</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Qian 2001 and Koonin 2002 exponents; AlphaFold cluster counts</td>
+<td><em>J Mol Biol</em>; <em>Nature</em></td>
+<td>Proteome distributions</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Folding-rate scaling ln k ∝ −N^(1/2–2/3); Plaxco contact-order r ≈ 0.8</td>
+<td>Plaxco 1998; Ivankov 2003; Garbuzynskiy 2013</td>
+<td>Kinetics</td>
+<td>[unverified]; no URLs retrieved</td>
+</tr>
+<tr>
+<td>Protein length distributions log-normal</td>
+<td>Zhang 2000; Tiessen 2012</td>
+<td>Proteome shape</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Taniguchi floor CV² ≈ 0.1 and ~10-protein boundary; Newman yeast floor</td>
+<td><em>Science</em> 329:533; <em>Nature</em> 441:840</td>
+<td>μ* estimate</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Jeong 2000 γ ≈ 2.2; Jeong 2001 γ ≈ 2.4, k_c ≈ 20, 21% vs 62%</td>
+<td><em>Nature</em></td>
+<td>Founding network claims</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>BioPlex 3.0 counts; Clauset 2009 metabolic-network verdict</td>
+<td><em>Cell</em> 184:3022; <em>SIAM Rev</em> 51:661</td>
+<td>Network status</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Schwanhäusser 2011 dynamic range ("~7 orders")</td>
+<td><em>Nature</em> 473:337</td>
+<td>Abundance range</td>
+<td>[unverified]; do not cite</td>
+</tr>
+<tr>
+<td>Almaas 2004 flux exponent(s)</td>
+<td><em>Nature</em> 427:839</td>
+<td>Flux tail</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Lieberman-Aiden cell lines and fit details</td>
+<td><em>Science</em> 326:289</td>
+<td>P(s) baseline</td>
+<td>Verified in Part 1B; recheck range if quoted precisely</td>
+</tr>
+<tr>
+<td>Rao 2014 loop count and median size; Naumova 2013 ranges; Gibcus 2018 loop sizes; Gassler 2017 Wapl shift</td>
+<td><em>Cell</em>; <em>Science</em>; <em>EMBO J</em></td>
+<td>Loop structure</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Local slope −0.7 to −0.8 at 30–300 kb</td>
+<td>Chromatin notes</td>
+<td>Shoulder value</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Schram 2013 stability conclusions</td>
+<td><em>J Chem Phys</em> 138:224901</td>
+<td>Fractal-globule stability</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Gabriele 2022 "3–6% looped"</td>
+<td><em>Science</em> 376:496</td>
+<td>Loop dynamics</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Lebedev 2005 D ≈ 2.4/2.9 and crossover; Bancaud 2009 D ≈ 2.6/2.2; Boettiger 2016 exponents</td>
+<td><em>FEBS Lett</em>; <em>EMBO J</em>; <em>Nature</em></td>
+<td>Chromatin D</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Peng 1992 α ≈ 0.6 vs 0.5; Arneodo 1995 H ≈ 0.6; T2T correlation exponents</td>
+<td><em>Nature</em>; <em>PRL</em>; PMC13404986</td>
+<td>DNA correlations</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Glass 2009 editorial conclusion</td>
+<td><em>Chaos</em> 19:028501</td>
+<td>Chaos verdict</td>
+<td>[unverified]</td>
+</tr>
+<tr>
+<td>Toy core–shell calculation (D 2.82–2.95 within; 3.1–3.2 across)</td>
+<td>Computed for this report</td>
+<td>Protein d_f interpretation</td>
+<td>Derived; illustrative parameters (δ = 4 Å, shell density 0.5–0.7)</td>
+</tr>
+<tr>
+<td>α1 respiration-dominated across mammals</td>
+<td>Derived from Part 1A beats-per-breath invariant</td>
+<td>Cross-species HRV prediction</td>
+<td>Derived; untested</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

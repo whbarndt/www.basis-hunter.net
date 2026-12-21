@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mechanisms · Scale</title>
+<meta name="description" content="Where power laws come from and what it takes to say a mechanism caused one: the four mathematical routes, criticality and its evidence ladder, self-organized criticality and its hidden tuning, optimization, growth processes, a mechanism table, and the step from description to cause.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: Foundations / Mechanisms subpage. Built only from tokens in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+
+  /* hero */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 { max-width: 14ch; font-size: clamp(2.3rem, 5.4vw, 3.8rem); }
+
+  /* multiplicative-growth simulator */
+  .sim { display: grid; gap: var(--s-4); border-top: 3px solid var(--math); }
+  .sim-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: baseline; justify-content: space-between; }
+  .sim h2 { font-size: var(--t-lg); font-weight: 600; }
+  .sim .grp { display: grid; gap: var(--s-2); }
+  .sim .grp > .lbl { font-family: var(--f-ui); font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.08em; }
+  .sim .ctl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .sim .ctl label { font-weight: 600; white-space: nowrap; }
+  .sim output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; }
+  @media (max-width: 520px) { .sim .ctl { grid-template-columns: minmax(0, 1fr) auto; } .sim .ctl label { grid-column: 1 / -1; } }
+  .sim svg { display: block; width: 100%; height: auto; background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .seg.wide button { font-family: var(--f-ui); }
+  .stats { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); }
+  .stats b { font-family: var(--f-mono); color: var(--ink); font-weight: 500; }
+  .sim .read { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; min-height: 4.5em; }
+  .sim .read b { color: var(--ink); }
+  .fine { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.45; }
+  .key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); align-items: center; }
+  .key .sw { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+  .key .sw--t1 { background: var(--stat); opacity: 0.3; }
+  .key .sw--t2 { background: var(--stat); opacity: 0.6; }
+  .key .sw--t3 { background: var(--stat); height: 4px; }
+  .key .sw--ref { background: repeating-linear-gradient(90deg, var(--math) 0 5px, transparent 5px 9px); }
+  .caveat { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: var(--s-3) var(--s-4); border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--t-sm); line-height: 1.5; display: grid; gap: var(--s-2); }
+  .caveat .eyebrow { color: var(--warn); }
+
+  /* status markers carried over from the report */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px;
+        border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; margin-inline: 0.1em; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .mk--chk { border-color: color-mix(in srgb, var(--ink) 30%, transparent); color: var(--ink); background: var(--paper-3); }
+  .mk--fix { border-color: color-mix(in srgb, var(--math) 40%, transparent); color: var(--math); background: var(--math-soft); }
+  .mk.long { white-space: normal; line-height: 1.3; vertical-align: baseline; }
+  .legend li .mk { margin: 0; }
+
+  /* universality words: copied from the report */
+  .uw { display: inline-block; font: 600 0.7rem/1.3 var(--f-ui); letter-spacing: 0.01em; padding: 0.18rem 0.42rem; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-3); }
+  .uw[data-u="universal"] { color: var(--math); background: var(--math-soft); border-color: color-mix(in srgb, var(--math) 40%, transparent); }
+  .uw[data-u="pinned"] { color: var(--ink); border-color: var(--ink); }
+  .uw[data-u="tunable"] { color: var(--stat); background: var(--stat-soft); border-color: color-mix(in srgb, var(--stat) 40%, transparent); }
+  .uw[data-u="none"] { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); background: transparent; }
+
+  /* tables */
+  .table-wrap table { min-width: 640px; }
+  .t-mid table { min-width: 760px; }
+  .t-wide table { min-width: 980px; }
+  .t-narrow table { min-width: 0; }
+  td.n, th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.f { font-family: var(--f-mono); font-size: 0.8rem; min-width: 13rem; }
+  td.m { font-family: var(--f-ui); font-weight: 600; min-width: 10rem; }
+  td.u { min-width: 9rem; }
+  td.d { min-width: 16rem; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+  .count { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  tr.rung td:first-child { font: 700 var(--t-md)/1.2 var(--f-mono); }
+  tr.rung--top td { background: color-mix(in srgb, var(--math-soft) 55%, transparent); }
+
+  /* ladder placement grid */
+  .lgrid { display: grid; gap: var(--s-2); font-family: var(--f-ui); font-size: var(--t-xs); border-top: 2px solid var(--ink); padding-top: var(--s-3); }
+  .lgrid .r { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--s-3); align-items: center; }
+  .lgrid .lab { color: var(--ink-2); line-height: 1.35; }
+  .lgrid .lab b { color: var(--ink); font-weight: 600; }
+  .lgrid .cells { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+  .lgrid .c { height: 22px; border-radius: 3px; border: 1px solid var(--rule); background: transparent; display: grid; place-items: center; font: 600 0.66rem/1 var(--f-mono); color: var(--ink-3); }
+  .lgrid .c.on { background: var(--math); border-color: var(--math); color: var(--paper); }
+  .lgrid .c.part { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--math) 55%, transparent) 0 4px, transparent 4px 8px); border-color: var(--math); color: var(--ink); }
+  .lgrid .ax .c { border: 0; height: auto; color: var(--ink-2); }
+  @media (max-width: 560px) { .lgrid .r { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } }
+
+  /* exponent strip: where each mechanism can put alpha */
+  .strip { border-top: 2px solid var(--ink); font-family: var(--f-ui); font-size: var(--t-xs); }
+  .strip .r { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--s-3); align-items: center; padding: 0.42rem 0; border-bottom: 1px solid var(--rule); }
+  .strip .lab { color: var(--ink-2); line-height: 1.35; }
+  .strip .lab b { color: var(--ink); font-weight: 600; font-family: var(--f-mono); }
+  .strip .trk { position: relative; height: 20px; }
+  .strip .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+  .strip .band { position: absolute; top: -6px; bottom: -6px; background: color-mix(in srgb, var(--warn-soft) 70%, transparent); border-inline: 1px dashed var(--warn); }
+  .strip .pt { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; }
+  .strip .pt.u { background: var(--paper-3); border: 2px solid var(--math); }
+  .strip .pt.p { background: var(--ink); border-radius: 2px; }
+  .strip .pt.t { background: var(--stat); width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
+  .strip .bar { position: absolute; top: 50%; height: 10px; margin-top: -5px; border-radius: 5px 0 0 5px; background: linear-gradient(90deg, color-mix(in srgb, var(--stat) 65%, transparent), color-mix(in srgb, var(--stat) 65%, transparent) 85%, transparent); }
+  .strip .grp { padding: 0.4rem 0; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); border-bottom: 1px solid var(--rule); }
+  .strip .ax .trk::before { display: none; }
+  .strip .tick { position: absolute; top: 2px; transform: translateX(-50%); font-family: var(--f-mono); color: var(--ink-2); }
+  @media (max-width: 560px) { .strip .r { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } }
+  .skey { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); align-items: center; margin-top: var(--s-3); }
+  .skey i { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; margin-right: 5px; }
+  .skey .ku { border-radius: 50%; border: 2px solid var(--math); }
+  .skey .kp { background: var(--ink); border-radius: 2px; }
+  .skey .kt { background: color-mix(in srgb, var(--stat) 65%, transparent); border-radius: 5px; width: 20px; height: 9px; }
+  .skey .kb { background: var(--warn-soft); border: 1px dashed var(--warn); width: 20px; }
+
+  /* routes */
+  .routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  @media (max-width: 760px) { .routes { grid-template-columns: minmax(0, 1fr); } }
+  .route { display: grid; gap: var(--s-2); align-content: start; border-top: 3px solid var(--math); padding-top: var(--s-3); min-width: 0; }
+  .route .no { font: 700 var(--t-xs)/1 var(--f-mono); color: var(--math); letter-spacing: 0.06em; }
+  .route h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .route p, .route li { font-size: var(--t-sm); line-height: 1.5; }
+  .route ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-1); }
+  .ut { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  @media (max-width: 900px) { .ut { grid-template-columns: minmax(0, 1fr); } }
+  .ut .card { display: grid; gap: var(--s-2); align-content: start; }
+  .ut ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); font-size: var(--t-sm); line-height: 1.4; }
+  .ut li span { display: block; font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+
+  /* describe / constrain / cause */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); counter-reset: st; }
+  @media (max-width: 900px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+  .steps li { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-3); min-width: 0; position: relative; }
+  .steps li:nth-child(1) { border-top: 4px solid var(--ink-3); }
+  .steps li:nth-child(2) { border-top: 4px solid var(--math); }
+  .steps li:nth-child(3) { border-top: 4px solid var(--stat); }
+  .steps .lv { font: 700 var(--t-xs)/1 var(--f-ui); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); }
+  .steps h3 { font-size: var(--t-lg); }
+  .steps blockquote { margin: 0; padding-left: var(--s-3); border-left: 2px solid var(--rule); font-style: italic; font-size: var(--t-sm); line-height: 1.5; }
+  .steps p { font-size: var(--t-sm); line-height: 1.5; }
+
+  /* misc */
+  .side h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .side .who { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); font-weight: 600; }
+  .side blockquote { margin: 0; padding-left: var(--s-3); border-left: 2px solid var(--rule); font-style: italic; font-size: var(--t-sm); line-height: 1.5; }
+  .side p, .side li { font-size: var(--t-sm); line-height: 1.5; }
+  .side ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); }
+  .card.side { display: grid; gap: var(--s-3); align-content: start; }
+  .card.side.for { border-top: 3px solid var(--stat); }
+  .card.side.against { border-top: 3px solid var(--warn); }
+  .card.side.verdict { border-top: 3px solid var(--ink); }
+  .eq { font-family: var(--f-display); font-size: clamp(1.1rem, 2.4vw, 1.4rem); font-style: italic; padding: var(--s-2) 0; overflow-wrap: anywhere; }
+  .eqs { display: grid; gap: var(--s-1); padding: var(--s-3) var(--s-4); background: var(--paper-2); border-radius: var(--radius); font-family: var(--f-mono); font-size: var(--t-sm); line-height: 1.6; overflow-x: auto; }
+  .fixnote { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; padding: var(--s-2) var(--s-3); border: 1px solid color-mix(in srgb, var(--math) 35%, transparent); border-radius: var(--radius); background: var(--math-soft); max-width: var(--measure); }
+  .fixnote b { color: var(--math); }
+  .fixlist { margin: 0; padding-left: 1.4em; display: grid; gap: var(--s-3); font-size: var(--t-sm); line-height: 1.5; max-width: 54rem; }
+  h3.sub { margin-top: var(--s-7); margin-bottom: var(--s-3); }
+  .figs.tight .v { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+  .door { margin-top: var(--s-5); }
+  .door--found { border-top: 4px solid var(--math); }
+  .door--found .go { color: var(--math); }
+  .sources a { word-break: break-word; }
+  .xl { font-family: var(--f-ui); font-size: var(--t-sm); font-weight: 600; }
+  .prose .tight-list li + li { margin-top: var(--s-1); }
+  .committee { border-left: 3px solid var(--math); padding: var(--s-3) var(--s-4); background: var(--math-soft); border-radius: 0 var(--radius) var(--radius) 0; max-width: var(--measure); }
+  .committee .eyebrow { color: var(--math); display: block; margin-bottom: var(--s-1); }
+  .facts .meta .uw { white-space: normal; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="foundations" data-page="Mechanisms"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hero hero--math" aria-labelledby="page-title">
+    <div class="hero-grid">
+      <div class="stack">
+        <span class="eyebrow">Foundations · Mechanisms</span>
+        <h1 id="page-title">Exponents alone never identify a <em>mechanism</em></h1>
+        <p class="lede">About a dozen named mechanisms produce power laws, and they reduce to about four mathematical routes. Critical points fix exponents through fixed points of coarse-graining. Growth, optimization and mixing set them as ratios of rates or costs that can take almost any value. What separates the mechanisms is never the fitted number. It is what moves when the system size, a control parameter or the mechanism itself is changed.</p>
+        <p class="small muted ui">Part of the <a href="foundations.html">Foundations</a> section. Its companion, <a href="foundations-fitting.html">Fitting and testing</a>, covers estimators, goodness of fit and the three reporting checklists. Content from the research reports <i>Power law foundations and mechanisms</i> (including its fixes pass of 30 September 2026) and <i>Power laws, fractals and chaos</i>.</p>
+        <div class="figs tight" role="list">
+          <div role="listitem"><span class="v">5</span><span class="k">Routes to the mean-field avalanche exponents 3/2 and 2, only one of them a critical point</span></div>
+          <div role="listitem"><span class="v">4–5</span><span class="k">Highest criticality-ladder rungs reached by neuronal avalanches and swarms, in the best cases. Liquid crystals reach rung 7</span></div>
+          <div role="listitem"><span class="v">2</span><span class="k">Growth exponents that are pinned rather than tunable: Barabási–Albert's 3 and Gabaix's 1, each by a special constraint</span></div>
+        </div>
+        <div class="callout callout--math">
+          <p class="small">The report's rule: a rigorously established scaling law <strong>“describes a regularity and constrains the space of mechanisms; it becomes a causal claim only when a named mechanism's preconditions are independently verified and an intervention moves the exponent or the cutoff as that mechanism predicts.”</strong></p>
+        </div>
+      </div>
+
+      <div class="panel sim" aria-labelledby="kes-h">
+        <div class="sim-head">
+          <h2 id="kes-h">Multiplicative growth needs a boundary</h2>
+          <span class="chip chip--math">In-site simulation</span>
+        </div>
+        <div class="grp">
+          <span class="lbl" id="kes-bl">Boundary</span>
+          <div class="seg wide" id="kes-mode" role="group" aria-labelledby="kes-bl">
+            <button type="button" data-v="none" aria-pressed="false">None (pure Gibrat)</button>
+            <button type="button" data-v="floor" aria-pressed="true">Reflecting floor at x = 1</button>
+            <button type="button" data-v="add" aria-pressed="false">Additive term, x → Ax + 1</button>
+          </div>
+        </div>
+        <div class="grp">
+          <span class="lbl" id="kes-dl">Drift of ln x per step</span>
+          <div class="seg wide" id="kes-drift" role="group" aria-labelledby="kes-dl">
+            <button type="button" data-v="fixed" aria-pressed="true">Fixed, m = −0.02</button>
+            <button type="button" data-v="pin" aria-pressed="false">Mean-preserving, m = −σ²/2</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <label for="kes-s">Growth-rate spread σ</label>
+          <input type="range" id="kes-s" min="0.12" max="0.28" step="0.01" value="0.22" aria-describedby="kes-read">
+          <output id="kes-out" for="kes-s">0.22</output>
+        </div>
+        <svg id="kes-svg" viewBox="0 0 560 372" role="img" aria-labelledby="kes-svg-t">
+          <title id="kes-svg-t">Fraction of units larger than x, on log–log axes, at three times, with the tail slope predicted by E[A^μ] = 1</title>
+        </svg>
+        <div class="key" aria-hidden="true">
+          <span><span class="sw sw--t1"></span>t = 150</span>
+          <span><span class="sw sw--t2"></span>t = 500</span>
+          <span><span class="sw sw--t3"></span>t = 1,500 steps</span>
+          <span id="kes-refkey"><span class="sw sw--ref"></span>slope −μ, the root of E[A<sup>μ</sup>] = 1</span>
+        </div>
+        <div class="stats" id="kes-stats" aria-hidden="true"></div>
+        <p class="read" id="kes-read" aria-live="polite">The simulation needs JavaScript. The argument it illustrates is set out in words in the growth section below.</p>
+        <div class="caveat">
+          <span class="eyebrow">What this picture cannot show</span>
+          <p>The tail exponent here is set by the growth-rate distribution, so the same mechanism can produce almost any value. What identifies it is not the slope but its fingerprints: a stationary, ergodic process with no age–size correlation, sizes that can decrease, and growth variance independent of size. Firms fail the last test, with growth-rate spread falling as S<sup>−β</sup>: in the Stanley group's Compustat 1974–93 analysis, β = 0.20 ± 0.03 for sales and 0.18 ± 0.03 for four other size measures (<a href="https://arxiv.org/abs/cond-mat/9702082">Amaral et al. 1997</a> <span class="mk mk--pre">arXiv</span>). The earlier report of the decline across seven decades of sales (<a href="https://www.nature.com/articles/379804a0">Stanley et al. 1996</a>) could not be re-opened <span class="mk mk--unv long">1996 values and range unverified</span>, and the lower end of 0.15 once quoted from it is untraceable. Frey et al. 2019 re-estimate 0.25–0.26 on the same data (Economics report). And the log-normal of pure Gibrat growth can pass for a power law: its local slope, −1 − (ln x − m)/σ², is nearly constant over several decades when σ is 3–5 (Mitzenmacher 2004 <span class="mk mk--dag" title="Cited through its DOI, not re-read">†</span>).</p>
+        </div>
+        <p class="fine"><span class="mk mk--ih">in-site</span> 2,000 units, each multiplied every step by A with ln A drawn from a normal distribution of mean m and standard deviation σ. The random numbers come from a fixed seed and are reused for every setting, so only the boundary, the drift and σ change between runs. The floor reflects ln x at 0; the additive term is the Kesten process x → Ax + 1. Without a boundary every unit drifts toward zero, so sizes are shown relative to the median at each time and only the upper half of the distribution is drawn. The Hill estimate uses the 200 largest units at t = 1,500. P(X &gt; x) is the complementary cumulative distribution, so its slope is the CCDF exponent μ and the density exponent is α = 1 + μ. Values are this simulation's, not data.</p>
+        <noscript><p class="fine">The simulation needs JavaScript. The page's text and tables do not.</p></noscript>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#markers">Markers</a><a href="#routes">Four routes</a><a href="#criticality">Criticality</a><a href="#ladder">Evidence ladder</a><a href="#imitators">Imitators</a><a href="#soc">Self-organized criticality</a><a href="#optimization">Optimization</a><a href="#growth">Growth</a><a href="#mechanism-table">Mechanism table</a><a href="#causation">Describe, constrain, cause</a><a href="#disagreements">Disagreements</a><a href="#facts">Facts</a><a href="#sources">Sources</a>
+    </nav>
+  </section>
+
+  <!-- MARKERS -->
+  <section class="wrap sec" id="markers" aria-labelledby="markers-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">How to read this page</span><p class="note">How to read the site is on the <a href="index.html#read">home page</a>. This report does not grade claims on the A–E ladder. It places criticality claims on rungs 0–7 and calls each exponent universal, pinned or tunable.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="markers-h">Every marker is copied from the report, and every exponent names its convention</h2>
+          <p>Ladder rungs, the words universal, pinned and tunable, and the report's verification markers all appear exactly as the report gives them. Many published disagreements about exponents are really mismatches between conventions, so each exponent on this page says which one it is.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <span class="eyebrow">Verification markers, carried over unchanged</span>
+            <ul class="legend" style="margin-top: var(--s-4)">
+              <li><span><span class="mk mk--chk">checked</span></span><span><b>No mark in the report.</b> In the report's words, “Values without a mark were checked against the cited source during the research.” This page leaves such values unmarked in the prose and labels them “checked” only on fact cards.</span></li>
+              <li><span><span class="mk mk--dag">†</span></span><span><b>Dagger.</b> “A standard result cited through its DOI but not re-read during this research; spot-check before quoting.”</span></li>
+              <li><span><span class="mk mk--unv">unverified</span></span><span><b>(unverified).</b> “A figure the notes recalled from memory or could not pin down.” Variants name the weak part: content unverified, value from memory, from background.</span></li>
+              <li><span><span class="mk mk--pre">preprint</span></span><span><b>Preprint.</b> Not peer reviewed. Other arXiv links are the versions the report read; the report does not mark them as unpublished.</span></li>
+              <li><span><span class="mk mk--ih">derived</span></span><span><b>Derived.</b> The report's own derivation or construction, or this page's conversion between exponent conventions. It inherits the status of its inputs.</span></li>
+              <li><span><span class="mk mk--fix">corrected</span></span><span><b>Corrected.</b> Changed in the report's fixes pass of 30 September 2026.</span></li>
+              <li><span><span class="mk mk--ih">in-site</span></span><span><b>In-site.</b> A simulation run on this page, not a published result.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="eyebrow" style="color: var(--math)">Exponent conventions</span>
+            <ul class="small" style="margin: var(--s-4) 0 0; padding-left: 1.1em; display: grid; gap: var(--s-2); line-height: 1.5">
+              <li><b>Density exponent α:</b> p(x) ∝ x<sup>−α</sup>. Exponents on this page are density exponents unless labelled.</li>
+              <li><b>CCDF exponent</b> (complementary cumulative, P(X &gt; x)): α − 1. <b>Zipf rank–size exponent:</b> 1/(α − 1). <b>Extreme-value tail index:</b> ξ = 1/(α − 1), so α = 1 + 1/ξ.</li>
+              <li>So α = 2 ↔ CCDF slope 1 ↔ Zipf 1 ↔ ξ = 1; α = 3 ↔ ξ = ½, the finite-variance boundary; the avalanche τ ≈ 1.5 ↔ ξ = 2, an infinite mean.</li>
+              <li><b>Avalanches:</b> τ for sizes, α<sub>T</sub> for durations, D for the size dimension (cutoff s<sub>c</sub> ∝ L<sup>D</sup>), and 1/(σνz) for the exponent in ⟨s⟩(T) ∝ T<sup>1/(σνz)</sup>.</li>
+              <li><b>The HOT literature uses cumulative exponents</b>, one less than density exponents. The report's own HOT exponent was off by one until the fixes pass.</li>
+            </ul>
+            <p class="small muted" style="margin-top: var(--s-4)">Convention notes from both reports' “How to read the numbers” (<a href="https://par.nsf.gov/servlets/purl/10202111">Voitalov et al. 2019</a> for the conversions).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUTES -->
+  <section class="wrap sec" id="routes" aria-labelledby="routes-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Four routes</span><p class="note">Yule's 1925 model reappears as Simon's, Price's and Barabási–Albert's (<a href="https://arxiv.org/pdf/physics/0601192">Simkin &amp; Roychowdhury 2011</a>). Stripped of their names, the dozen mechanisms reduce to about four.</p><p class="note">The reduction is the overview report's own synthesis <span class="mk mk--ih">derived</span>, which it says follows directly from the derivations.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="routes-h">About four mathematical routes generate nearly every power law, and whether the exponent is universal or tunable is itself a test</h2>
+          <p>Each route removes every characteristic scale over a window in a different way. Some do it with feedback held at marginal stability; others do it with a purely kinematic transformation that involves no feedback at all.</p>
+        </div>
+        <div class="routes">
+          <div class="route">
+            <span class="no">ROUTE 1</span>
+            <h3>An exponential of an exponential</h3>
+            <p>Let X = e<sup>μT</sup>, with the “age” T exponentially distributed at rate ν. Then P(X &gt; x) = x<sup>−ν/μ</sup>. <strong>The exponent is a ratio of rates, so it is tunable, not universal</strong> (<a href="https://link.aps.org/doi/10.1103/PhysRevE.66.067103">Reed &amp; Hughes 2002</a>). Multiplicative growth with a boundary, the hero simulation, belongs here.</p>
+            <ul>
+              <li><b>Yule's genera:</b> α = 1 + g/s <span class="mk mk--dag">†</span>.</li>
+              <li><b>Miller's monkeys at typewriters:</b> exponentially many words of each length, each exponentially improbable. The random texts fail quantitative tests against real language <span class="mk mk--dag">†</span>.</li>
+              <li><b>Gutenberg–Richter in energy:</b> magnitudes are exponential and energy is exponential in magnitude.</li>
+              <li><b>1/f noise from activated relaxations:</b> τ = τ₀e<sup>E/kT</sup> with roughly uniform E gives p(τ) ∝ 1/τ <span class="mk mk--dag">†</span>.</li>
+              <li><b>No dynamics at all:</b> if y has a nonzero density at 0, x = 1/y has a tail ∝ x<sup>−2</sup> (<a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005</a>).</li>
+            </ul>
+          </div>
+          <div class="route">
+            <span class="no">ROUTE 2</span>
+            <h3>Random-walk first passage and critical branching</h3>
+            <p>An unbiased one-dimensional walk returns to its origin with first-passage density ∝ T<sup>−3/2</sup> <span class="mk mk--dag">†</span>. A Galton–Watson branching process with mean offspring exactly 1 and finite variance has total progeny ∝ s<sup>−3/2</sup> and duration density ∝ t<sup>−2</sup>, whatever the offspring law (Otter 1949 <span class="mk mk--dag">†</span>). Below criticality an exponential cutoff appears; above it the process explodes.</p>
+            <p>The two 3/2 exponents are the same exponent: a standard bijection maps a branching tree onto a random-walk excursion (the notes sketch this rather than source it <span class="mk mk--ih">derived</span>). That shared core is why 3/2 recurs in neural avalanches, epidemic outbreaks near R₀ = 1, mean-field self-organized criticality and on–off intermittency. The <a href="brain-dynamics.html">Brain dynamics page</a> simulates the branching process.</p>
+          </div>
+          <div class="route">
+            <span class="no">ROUTE 3</span>
+            <h3>Fixed points of coarse-graining: criticality and constant-flux cascades</h3>
+            <p>At a continuous transition the correlation length diverges as ξ ∝ |t|<sup>−ν</sup>, and <strong>a power law replaces the exponential e<sup>−r/ξ</sup> because no scale is left</strong> (Stanley 1999 <span class="mk mk--dag">†</span>). Critical points are fixed points of coarse-graining; microscopic details are “irrelevant” and shrink under the flow, so exponents depend only on dimension, symmetry and interaction range (Wilson 1983 <span class="mk mk--dag">†</span>).</p>
+            <p>The catch is that ordinary criticality must be <em>tuned</em>: T = T<sub>c</sub>, p = p<sub>c</sub>. And disorder-driven crackling systems show roughly two decades of power-law scaling well away from the critical point, <strong>so a power law does not certify exact criticality</strong> (Sethna, Dahmen &amp; Myers 2001 <span class="mk mk--dag">†</span>).</p>
+          </div>
+          <div class="route">
+            <span class="no">ROUTE 4</span>
+            <h3>Constrained optimization, or maximum entropy in logarithmic variables</h3>
+            <p>Highly optimized tolerance (HOT) allocates limited resources against common perturbations and gets exponents from the geometry of its constraints (<a href="#optimization">below</a>). Maximizing entropy with ⟨ln x⟩ fixed gives a power law, just as a fixed ⟨x⟩ gives an exponential and a fixed ⟨x²⟩ a Gaussian (<a href="https://arxiv.org/abs/1212.5567">Visser 2013</a>). MaxEnt is descriptive, not causal, unless something explains why ⟨ln x⟩ is the constrained quantity; multiplicative dynamics supplies that reason.</p>
+            <p>Dimensional analysis is a geometric cousin. Barenblatt separates <b>complete similarity</b>, where dimensions fix the exponent (surface/volume 2/3, the Kolmogorov −5/3), from <b>incomplete similarity</b>, whose anomalous exponents only a full solution or the renormalization group can find <span class="mk mk--dag">†</span>.</p>
+          </div>
+        </div>
+        <p class="small" style="margin-top: var(--s-5); max-width: var(--measure)"><strong>Newer and hybrid routes.</strong> Superstatistics, an exponential whose rate is gamma-distributed, integrates to a Pareto tail whose exponent is a heterogeneity parameter <span class="mk mk--dag">†</span>. Sample-space-reducing processes, histories that can only move to “lower” states, give Zipf's law exactly (<a href="#optimization">below</a>). Pomeau–Manneville type-I intermittency near a tangent bifurcation gives power-law laminar phases and 1/f spectra <span class="mk mk--dag">†</span>.</p>
+
+        <h3 class="sub">Universal, pinned or tunable: what sets the exponent</h3>
+        <div class="ut">
+          <div class="card">
+            <span class="uw" data-u="universal" style="justify-self: start">Universal</span>
+            <ul>
+              <li>RG critical point, percolation<span>Dimension, symmetry, interaction range</span></li>
+              <li>Critical branching, first passage<span>Finite offspring variance; d = 1 walk. Exponents 3/2 and 2</span></li>
+              <li>Inverse of a quantity<span>Density nonzero at 0. Exponent 2</span></li>
+              <li>Type-I intermittency<span>Order of tangency z. Universal within class</span></li>
+              <li>K41 turbulence<span>Dimensional analysis of constant flux. Near-universal: −5/3 with small intermittency corrections</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="uw" data-u="pinned" style="justify-self: start">Pinned</span>
+            <ul>
+              <li>Gabaix city growth<span>A normalization constraint pins the Zipf exponent at 1</span></li>
+            </ul>
+            <p class="small muted">“Pinned” means fixed by a constraint that is not a universality class. The fuller table in the <a href="#mechanism-table">mechanism table</a> adds Barabási–Albert's 3, the near-pinned coherent-noise model and least effort, pinned only at a tuned transition.</p>
+          </div>
+          <div class="card">
+            <span class="uw" data-u="tunable" style="justify-self: start">Tunable</span>
+            <ul>
+              <li>Exponential growth × exponential age<span>Ratio of rates ν/μ</span></li>
+              <li>Yule, Simon, Price<span>Innovation rate, offset</span></li>
+              <li>Kesten, Champernowne<span>Root of E[a<sup>μ</sup>] = 1</span></li>
+              <li>HOT<span>Constraint geometry, cost function</span></li>
+              <li>Superstatistics, MaxEnt<span>Heterogeneity shape; Lagrange multiplier</span></li>
+              <li>OFC earthquake model<span>Dissipation fraction</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="committee" style="margin-top: var(--s-5)">
+          <span class="eyebrow">The test</span>
+          <p class="small">“If an exponent drifts with a measurable rate ratio across similar systems, an RG-critical explanation is unlikely. If it stays pinned across very different micro-realizations and obeys scaling relations, a fixed-point explanation gains weight.” (<i>Power laws, fractals and chaos</i>)</p>
+        </div>
+
+        <h3 class="sub">The same law has many causes, so the distribution is the weakest evidence</h3>
+        <div class="two">
+          <div class="prose">
+            <p>Ecological sampling and mixing produce power laws “without complexity” (<a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1461-0248.2005.00738.x">Solow 2005</a>). Truncated log-normals masquerade as power laws (Perline 2005 <span class="mk mk--dag">†</span>). Horton's river laws appear in random networks (Kirchner 1993 <span class="mk mk--dag">†</span>). Non-critical neural models reproduce avalanche exponents <em>and</em> their scaling relations (<a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017</a>).</p>
+          </div>
+          <div>
+            <span class="eyebrow">The overview's evidence hierarchy, strongest first</span>
+            <ol class="small" style="margin: var(--s-3) 0 0; padding-left: 1.3em; display: grid; gap: var(--s-2); line-height: 1.5">
+              <li><strong>Direct measurement of the micro-dynamics the mechanism posits:</strong> the attachment kernel, the growth-rate distribution, the branching ratio.</li>
+              <li><strong>Co-varying predictions:</strong> finite-size scaling with cutoffs that move as L<sup>D</sup>, exponent relations among size, duration and their joint scaling, and collapse of average avalanche shapes.</li>
+              <li><strong>Response to perturbation or tuning.</strong></li>
+              <li><strong>The distributional form alone</strong>, which is weakest.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRITICALITY -->
+  <section class="wrap sec" id="criticality" aria-labelledby="crit-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Criticality</span><p class="note">The renormalization group is the only framework in which “same exponent, same mechanism” is rigorously underwritten.</p><p class="note">The <a href="brain-dynamics.html">Brain dynamics page</a> scores neural avalanche studies against this standard.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="crit-h">Criticality fixes exponents by fixed points, and biology reaches only the middle of its ladder</h2>
+          <p>Near a continuous transition only two fields are relevant, so only two exponents are independent. Measuring two and predicting the rest is a falsifiable test, and it is the bar against which every biological “criticality” claim is implicitly measured.</p>
+        </div>
+
+        <h3 style="margin-bottom: var(--s-3)">Two eigenvalues fix every static exponent</h3>
+        <div class="two">
+          <div class="prose">
+            <p>The singular free energy is a generalized homogeneous function, f<sub>s</sub>(b<sup>y<sub>t</sub></sup>t, b<sup>y<sub>h</sub></sup>h) = b<sup>d</sup>f<sub>s</sub>(t, h) (Widom 1965 and Kadanoff 1966 <span class="mk mk--dag">†</span>). Differentiating gives every static exponent from the two RG eigenvalues and d (textbook derivation <span class="mk mk--dag">†</span>). Eliminating y<sub>t</sub>, y<sub>h</sub> and d yields the Rushbrooke, Widom and Fisher relations, which are therefore exact wherever homogeneity holds.</p>
+            <p>Josephson hyperscaling, dν = 2 − α, needs the extra assumption that ξ is the only relevant length. It fails above the upper critical dimension d<sub>c</sub> = 4, where mean-field values give dν = d/2 ≠ 2 (<a href="https://en.wikipedia.org/wiki/Ising_critical_exponents">Ising critical exponents</a>).</p>
+            <p>Wilson's RG makes the homogeneity derivable. Exponents are eigenvalues of the coarse-graining flow linearized at a fixed point; couplings with negative eigenvalues decay and are “irrelevant”; and the number of relevant directions equals the number of parameters an experimenter must tune, two for an ordinary critical point (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.28.240">Wilson &amp; Fisher 1972</a>; <a href="https://arxiv.org/abs/1312.6861">Kronfeld</a>). The leading irrelevant eigenvalue, <span class="num">ω = 0.82966(9)</span> for 3D Ising, governs corrections to scaling and is why raw fits far from T<sub>c</sub> or in small systems misestimate exponents.</p>
+          </div>
+          <div class="stack">
+            <div class="eqs" aria-label="Exponents from the two RG eigenvalues">
+              <span>α = 2 − d/y<sub>t</sub> &nbsp; β = (d − y<sub>h</sub>)/y<sub>t</sub></span>
+              <span>γ = (2y<sub>h</sub> − d)/y<sub>t</sub> &nbsp; δ = y<sub>h</sub>/(d − y<sub>h</sub>)</span>
+              <span>ν = 1/y<sub>t</sub> &nbsp; η = d + 2 − 2y<sub>h</sub></span>
+              <span style="color: var(--ink-2)">Rushbrooke α + 2β + γ = 2 · Widom γ = β(δ − 1) · Fisher γ = ν(2 − η)</span>
+            </div>
+            <div class="table-wrap t-narrow">
+              <table>
+                <thead><tr><th>Exponent</th><th class="n">2D Ising, exact</th><th class="n">3D Ising, bootstrap</th><th class="n">Mean field</th></tr></thead>
+                <tbody>
+                  <tr><td>α</td><td class="n">0</td><td class="n">0.11009</td><td class="n">0</td></tr>
+                  <tr><td>β</td><td class="n">1/8</td><td class="n">0.32642</td><td class="n">½</td></tr>
+                  <tr><td>γ</td><td class="n">7/4</td><td class="n">1.23708</td><td class="n">1</td></tr>
+                  <tr><td>δ</td><td class="n">15</td><td class="n">4.7898</td><td class="n">3</td></tr>
+                  <tr><td>ν</td><td class="n">1</td><td class="n">0.629971</td><td class="n">½</td></tr>
+                  <tr><td>η</td><td class="n">1/4</td><td class="n">0.0363</td><td class="n">0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tcap">The 2D values satisfy all four relations. The 3D values come from the conformal bootstrap, which assumes only conformal invariance, unitarity and crossing symmetry: Δσ = 0.5181489(10) and Δε = 1.412625(10) give ν = 1/(3 − Δε) and η = 2Δσ − 1, and the relations give the rest, matching tabulated values (<a href="https://arxiv.org/abs/1603.04436">Kos et al. 2016</a>; <a href="https://en.wikipedia.org/wiki/Ising_critical_exponents">Ising critical exponents</a>).</p>
+          </div>
+        </div>
+        <div class="callout callout--warn" style="margin-top: var(--s-5)">
+          <p class="small"><strong>Even physics' best exponent is under scrutiny at the 10⁻³ level.</strong> The Space Shuttle measurement of the superfluid-helium specific heat reached within 2 nK of T<sub>λ</sub> and found <span class="num">α = −0.0127 ± 0.0003</span>, “the most precise tests of theoretical predictions for critical phenomena to date” (<a href="https://arxiv.org/abs/cond-mat/0310163v1">Lipa et al. 2003</a>). The 2020 O(2) bootstrap ν implies α ≈ −0.0152(3) <span class="mk mk--unv long">bootstrap value read only through a commentary</span>, roughly 8σ away, a discrepancy that remains unresolved. The 8σ is the bootstrap authors' own figure (<a href="https://arxiv.org/abs/1912.03324">Chester et al. 2020</a>, abstract) and measures the gap against the experimental error alone; with both error bars combined it is about 6σ <span class="mk mk--ih">derived</span>.</p>
+        </div>
+
+        <h3 class="sub">A universality class is a joint set of constraints, not one number</h3>
+        <div class="prose">
+          <p>A class is fixed by dimension, order-parameter symmetry and number of components, and interaction range; for dynamics also by conservation laws, detailed balance, quenched disorder and absorbing states. Percolation is the geometric class with no Hamiltonian. In 2D its exact values are β = 5/36, γ = 43/18, ν = 4/3, τ = 187/91 ≈ 2.055, σ = 36/91 and d<sub>f</sub> = 91/48 ≈ 1.896; in 3D, τ = 2.189(1) and d<sub>f</sub> = 2.5230(1); mean field (d ≥ 6) gives τ = 5/2 and d<sub>f</sub> = 4 (<a href="https://en.wikipedia.org/wiki/Percolation_critical_exponents">Percolation critical exponents</a>). The relations d<sub>f</sub> = d − β/ν, τ = 1 + d/d<sub>f</sub> (check: 1 + 2·48/91 = 187/91) and σ = 1/(νd<sub>f</sub>), with cluster sizes n<sub>s</sub> ∝ s<sup>−τ</sup>f(s/s<sub>ξ</sub>) and s<sub>ξ</sub> ∝ |p − p<sub>c</sub>|<sup>−1/σ</sup> off criticality, are the practical fingerprint of near-criticality in finite data (Stauffer &amp; Aharony <span class="mk mk--dag">†</span>).</p>
+          <p><strong>A fractal made by a critical process must satisfy three joint constraints</strong>: a size-distribution exponent tied to its dimension by τ = 1 + d/D, a cutoff that moves with the control parameter, and two-point correlations decaying as r<sup>−(d−2+η)</sup>. Fractals from diffusion-limited aggregation, branching morphogenesis or space-filling optimization generally do not obey all three, so the joint set discriminates. One warning: which clusters are fractal depends on the cluster definition. In the 2D Ising model the same-sign clusters at T<sub>c</sub> have d<sub>f</sub> = 187/96 while the Fortuin–Kasteleyn clusters have d<sub>f</sub> = 15/8 = d − β/ν (Stella &amp; Vanderzande <span class="mk mk--dag">†</span>), so a thresholding or connectivity rule can produce a mismatch that has nothing to do with the absence of criticality. The <a href="fractals-statistical.html#mechanisms">Statistical fractals page</a> lists the mechanisms that make natural fractals.</p>
+        </div>
+
+        <h3 class="sub">Directed percolation is the class to expect in biology, and confirming it took 25 years</h3>
+        <div class="two">
+          <div class="prose">
+            <p>The Janssen–Grassberger conjecture places any model with a continuous transition into a unique absorbing state, a positive one-component order parameter, short-range interactions and no extra symmetries, conservation laws or quenched disorder in the directed-percolation (DP) class (<a href="https://arxiv.org/abs/cond-mat/0001070v2">Hinrichsen 2000</a>).</p>
+            <p>Takeuchi and colleagues measured the DSM1–DSM2 transition in electroconvecting liquid crystals and reported “a total of 12 critical exponents, 5 scaling functions, and 8 scaling relations, all in full agreement with those characterizing the DP class in 2+1 dimensions”, for example β = 0.59(4) against 0.583(3) (<a href="https://arxiv.org/abs/0706.4151">Takeuchi et al. 2007</a>; <a href="https://ar5iv.arxiv.org/html/0907.4297">2009</a>). The same system confirmed KPZ interface growth down to the universal Tracy–Widom distribution of height fluctuations, GUE for circular and GOE for flat interfaces (<a href="https://arxiv.org/abs/1001.5121">Takeuchi &amp; Sano 2010</a>; <a href="https://www.nature.com/articles/srep00034">Takeuchi et al. 2011</a>).</p>
+            <p><strong>That is what confirming a universality class means</strong>: a full exponent set with error bars, scaling functions, and the relations among them. The report names bacterial colony fronts, tumour boundaries and culture edges as obvious candidates for the KPZ version of the test.</p>
+          </div>
+          <div class="stack">
+            <div class="table-wrap t-narrow">
+              <table>
+                <thead><tr><th>DP exponent</th><th class="n">1+1 D</th><th class="n">2+1 D</th><th class="n">Mean field, d ≥ 4</th></tr></thead>
+                <tbody>
+                  <tr><td>β</td><td class="n">0.276486(8)</td><td class="n">0.583(3)</td><td class="n">1</td></tr>
+                  <tr><td>ν<sub>⊥</sub></td><td class="n">1.096854(4)</td><td class="n">0.733(8)</td><td class="n">½</td></tr>
+                  <tr><td>ν<sub>∥</sub></td><td class="n">1.733847(6)</td><td class="n">1.295(6)</td><td class="n">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tcap">From <a href="https://en.wikipedia.org/wiki/Directed_percolation">Directed percolation</a>, as cited in the report.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Finite-size scaling replaces “does the power law extend to infinity?”</h3>
+        <div class="prose">
+          <p>In a finite system the correlation length is capped at L. Divergences become maxima whose heights scale as powers of L and whose positions shift as L<sup>−1/ν</sup>, and the Fisher–Barber ansatz Q(t, L) = L<sup>x<sub>Q</sub>/ν</sup>Φ(tL<sup>1/ν</sup>) turns this nuisance into the most powerful detection tool available: curves for different L collapse if and only if T<sub>c</sub>, ν and x<sub>Q</sub> are right (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.28.1516">Fisher &amp; Barber 1972</a>). The Binder cumulant U<sub>L</sub> = 1 − ⟨M⁴⟩/(3⟨M²⟩²) is dimensionless, so curves for different L cross at T<sub>c</sub> without knowledge of any exponent (<a href="https://link.springer.com/article/10.1007/BF01293604">Binder 1981</a>). For avalanches, Muñoz's Colloquium states the recipe: “plotting P(S,N)S<sup>τ</sup> as a function of the rescaled variable S/N should give a unique curve into which all individual curves for different sizes N collapse” for the branching-process class; in general the collapse variable is S/L<sup>D<sub>av</sub></sup> (<a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a>).</p>
+          <ul class="tight-list">
+            <li><strong>A cutoff that does not grow with system size</strong>, a fixed characteristic scale independent of N, is strong evidence against criticality.</li>
+            <li><strong>Dimensionless ratios</strong> such as ⟨S²⟩/⟨S⟩² are the least assumption-laden locators of a critical point, and are underused.</li>
+            <li><strong>Small-system biology will always show “approximate” collapse</strong>, because ω ≈ 0.83 corrections make collapse imperfect at small L even for genuinely critical systems. The discriminating question is whether the residuals shrink systematically with L.</li>
+          </ul>
+          <p>How many system sizes make a collapse convincing has no sourced answer; three sizes spanning a decade is the working practice in the physics examples. The fitting side of collapse is on the <a href="foundations-fitting.html">Fitting and testing page</a>.</p>
+        </div>
+
+        <h3 class="sub" id="absorbing">Absorbing states, quasi-criticality and Griffiths phases are the biological defaults</h3>
+        <div class="prose">
+          <p>The contact process is the prototype absorbing-state transition. Its mean-field exponents “coincide with those of the (Galton–Watson) unbiased branching process”: P(S) ∝ S<sup>−τ</sup> with τ = 3/2, durations with α<sub>T</sub> = 2, activity decaying as t<sup>−1</sup>, and relaxation time and susceptibility both diverging as δ<sup>−1</sup> with δ the distance to criticality (<a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a>). The avalanche relations that stand in for Rushbrooke and Fisher are α<sub>T</sub> = 1 + δ, τ = 1 + δ/(1 + θ + δ) and the crackling-noise relation (α<sub>T</sub> − 1)/(τ − 1) = 1 + θ + δ = 1/(σνz) (Sethna, Dahmen &amp; Myers 2001 <span class="mk mk--dag">†</span>); the mean-field check δ = 1, θ = 0 gives 2, 3/2 and 2. Friedman and colleagues tested this relation and shape collapse in cortical spike avalanches; their exponent values are quoted in the notes only from memory and are omitted.</p>
+        </div>
+        <div class="three" style="margin-top: var(--s-4)">
+          <div class="card side"><span class="who">Does not transfer · 1</span><p><strong>No free energy</strong>, so no specific-heat exponent and no Rushbrooke relation.</p></div>
+          <div class="card side"><span class="who">Does not transfer · 2</span><p><strong>No generic fluctuation–dissipation equality</strong> out of equilibrium, so “large fluctuations” is not automatically “large response”. Response must be measured by perturbing.</p></div>
+          <div class="card side"><span class="who">Does not transfer · 3</span><p><strong>No guaranteed point.</strong> Imperfect conservation and timescale separation drag the system “back and forth around the critical point without sitting exactly at it” (<a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a>), and quenched heterogeneity turns the point into an extended Griffiths phase.</p></div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>In hierarchical-modular networks, synthetic and empirical (human and <i>C. elegans</i> connectomes), “the singular critical point is replaced by an extended critical-like region” where activity decays as power laws with continuously varying exponents across a whole interval of the control parameter (<a href="https://www.nature.com/articles/ncomms3521">Moretti &amp; Muñoz 2013</a>); the physics is rare-region effects (<a href="https://iopscience.iop.org/article/10.1088/0305-4470/39/22/R01">Vojta 2006</a>). Two consequences cut in opposite directions. <strong>A biological exponent that matches no known class is not automatically a new class</strong>; it may be a Griffiths-phase exponent. And <strong>the fine-tuning objection to brain criticality is blunted</strong>, because a region rather than a point provides critical-like function.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LADDER -->
+  <section class="wrap sec" id="ladder" aria-labelledby="ladder-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Evidence ladder</span><p class="note">The ladder is the notes' synthesis of Muñoz's Colloquium, the liquid-crystal experiments and the imitator literature. Each rung must survive the controls listed against it.</p><p class="note">The <a href="brain-dynamics.html#avalanches">Brain dynamics page</a> applies it study by study to neural avalanches.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="ladder-h">Eight rungs separate a straight line from a confirmed class, and almost no biological dataset has passed rung 6</h2>
+          <p>Neuronal avalanches and swarms reach rungs 4–5 in the best cases. The liquid-crystal experiments reach rung 7. Rungs, evidence, controls and sources below are copied from the report.</p>
+        </div>
+        <div class="table-wrap t-mid">
+          <table>
+            <thead><tr><th>Rung</th><th>Evidence</th><th>Required controls</th><th>Sources</th></tr></thead>
+            <tbody>
+              <tr class="rung"><td>0</td><td>A log–log straight line</td><td>None; this is not evidence</td><td><a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a></td></tr>
+              <tr class="rung"><td>1</td><td>A statistically validated power law (MLE, GOF, alternatives, decorrelated N′)</td><td>Checklist 1 (on the <a href="foundations-fitting.html">Fitting and testing page</a>)</td><td><a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>; <a href="https://amaral.northwestern.edu/media/publication_pdfs/2019_PRL_Testing-Statistical-Laws.pdf">Gerlach &amp; Altmann 2019</a></td></tr>
+              <tr class="rung"><td>2</td><td>Exponent matches a named class with the right d, symmetry, conservation and absorbing-state structure</td><td>State the effective dimension and why the class applies; mean-field 3/2 and 2 are non-diagnostic</td><td><a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a></td></tr>
+              <tr class="rung"><td>3</td><td>Two or more independently measured exponents satisfy a scaling relation (crackling relation; τ = 1 + d/D; Fisher/Rushbrooke where a free energy exists)</td><td>Independent surrogates with matched rates must fail the relation</td><td><a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017</a>; <a href="https://www.biorxiv.org/content/10.1101/454934v1.full">Fontenele et al. 2019</a> <span class="mk mk--pre">preprint</span></td></tr>
+              <tr class="rung"><td>4</td><td>Finite-size collapse with cutoff scaling as L<sup>D</sup> and shape collapse of average avalanche profiles</td><td>Residuals shrink with L; subsampling-corrected statistics</td><td><a href="https://arxiv.org/abs/2203.14004">arXiv:2203.14004</a> <span class="mk mk--pre">preprint</span>; <a href="https://www.nature.com/articles/nphys1884">Papanikolaou et al. 2011</a></td></tr>
+              <tr class="rung"><td>5</td><td>Correlation length growing with system size; susceptibility measured as response to a controlled perturbation, diverging with the predicted exponent; critical slowing down / dynamic exponent z</td><td>Variance is not response out of equilibrium</td><td><a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a></td></tr>
+              <tr class="rung"><td>6</td><td>Exclusion of latent-variable, Griffiths and thresholded-noise explanations; exponents shown not to drift continuously with the control parameter</td><td>Condition on or model the driving variable</td><td><a href="https://arxiv.org/abs/1310.0448">Schwab et al. 2014</a>; <a href="https://www.nature.com/articles/ncomms3521">Moretti &amp; Muñoz 2013</a></td></tr>
+              <tr class="rung rung--top"><td>7</td><td>The transition itself observed by tuning a control parameter: order parameter vanishing as δ<sup>β</sup>, cutoff moving as δ<sup>−1/σ</sup>, full exponent set and scaling functions matching a class</td><td>Reproduce on both sides of the transition</td><td><a href="https://ar5iv.arxiv.org/html/0907.4297">Takeuchi et al. 2009</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub">Where the report places the systems it names</h3>
+        <div class="lgrid" role="figure" aria-label="Rungs 0 to 7 reached by the systems the report places on the ladder">
+          <div class="r"><span class="lab"><b>Liquid-crystal directed percolation</b> (Takeuchi et al.): rung 7</span><span class="cells"><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c on">7</span></span></div>
+          <div class="r"><span class="lab"><b>Neuronal avalanches and swarms</b>, best cases: rungs 4–5</span><span class="cells"><span class="c"></span><span class="c"></span><span class="c"></span><span class="c"></span><span class="c part">4</span><span class="c part">5</span><span class="c"></span><span class="c"></span></span></div>
+          <div class="r"><span class="lab"><b>Rat cortex across brain states</b> (Fontenele et al. 2019): rung 3–4 plus a partial rung 7</span><span class="cells"><span class="c"></span><span class="c"></span><span class="c"></span><span class="c part">3</span><span class="c part">4</span><span class="c"></span><span class="c"></span><span class="c part">7</span></span></div>
+          <div class="r ax" aria-hidden="true"><span class="lab">rung</span><span class="cells"><span class="c">0</span><span class="c">1</span><span class="c">2</span><span class="c">3</span><span class="c">4</span><span class="c">5</span><span class="c">6</span><span class="c">7</span></span></div>
+        </div>
+        <p class="tcap">Solid: the rung the report states. Hatched: a range or partial rung as the report words it. Empty cells mean the report states nothing for that rung there, not that the rung was failed.</p>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p><strong>The cortical case shows how the ladder is climbed and where it stalls.</strong> In urethane-anesthetized rats the avalanche exponents “vary continuously” with the coefficient of variation of population spiking, and the crackling relation holds only near an intermediate state ⟨CV⟩* = 1.4 ± 0.2, where τ = 1.52 ± 0.09 and τ<sub>t</sub> = 1.7 ± 0.1, with 1/(σνz) obtained independently from shape collapse (<a href="https://www.biorxiv.org/content/10.1101/454934v1.full">Fontenele et al. 2019</a> <span class="mk mk--pre">preprint</span>; published version reported in the research notes). A control parameter, brain state, moves the system through the relation. The report reads this as criticality as a tuned regime in state space rather than a self-organized attractor. The full neural scorecard is on the <a href="brain-dynamics.html#avalanches">Brain dynamics page</a>.</p>
+        </div>
+
+        <h3 class="sub" id="imitators">Three imitators reproduce every avalanche signature, and Zipf's law is not criticality</h3>
+        <div class="prose">
+          <p>Power laws, exponent relations and even shape collapse arise without a critical point by at least three routes. At mean-field level, critical branching, subcritical branching with a slowly fluctuating rate, a Griffiths phase and a latent-variable mixture all yield τ ≈ 3/2. <strong>The exponent value is not diagnostic; the joint tests in the ladder are.</strong></p>
+        </div>
+        <div class="three" style="margin-top: var(--s-4)">
+          <div class="card side against">
+            <span class="who">Imitator 1 · Non-critical networks</span>
+            <p>Such features “naturally emerge from networks in self-sustained irregular regimes away from criticality”, and replacing units by “independent stochastic surrogates” reproduces “the same power-law statistics, indicating that these are not sufficient to establish criticality” (<a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017</a>).</p>
+          </div>
+          <div class="card side against">
+            <span class="who">Imitator 2 · Latent variables</span>
+            <p>“Zipf-like probability distributions arise naturally if there is an unobserved variable (or variables) that affects the system”, so “no fine-tuning is required” (<a href="https://arxiv.org/abs/1310.0448">Schwab, Nemenman &amp; Mehta 2014</a>). Latent-variable models “can, and sometimes must, give rise to Zipf's law” when the latent distribution is broad enough (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1005110">Aitchison, Corradi &amp; Latham 2016</a>).</p>
+          </div>
+          <div class="card side against">
+            <span class="who">Imitator 3 · Griffiths phases</span>
+            <p>Quenched heterogeneity spreads power laws with continuously varying exponents over a whole region of the control parameter (<a href="https://www.nature.com/articles/ncomms3521">Moretti &amp; Muñoz 2013</a>). An exponent that drifts with the control parameter is the tell, which is why rung 6 asks for exponents that do not drift.</p>
+          </div>
+        </div>
+        <h3 style="margin-top: var(--s-6); margin-bottom: var(--s-3); font-size: var(--t-md); font-family: var(--f-ui)">The maximum-entropy criticality debate, in each side's words</h3>
+        <div class="two">
+          <div class="card side for">
+            <span class="who">The claim · Mora &amp; Bialek 2011</span>
+            <p>Maximum-entropy models built from data on protein families, neurons and flocks “are poised at a very special point in their parameter space—a critical point” (<a href="https://arxiv.org/abs/1012.2242">Mora &amp; Bialek 2011</a>).</p>
+            <p class="small muted">The Bialek group's rebuttals (Meshulam et al. 2019 and related) were not covered in the notes, so the report presents the debate as ongoing.</p>
+          </div>
+          <div class="card side against">
+            <span class="who">The replies · latent-variable school</span>
+            <p>Schwab, Nemenman and Mehta and Aitchison, Corradi and Latham, as quoted above. Muñoz's synthesis: Zipf's law “may emerge rather generically if there is a fluctuating unobserved (hidden) variable that affects the system … even in systems not tuned to criticality” (<a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a>). Morrell, Sederberg and Nemenman extend the point to the coarse-graining “phenomenological RG” signatures in neural data (<a href="https://doi.org/10.1103/PhysRevLett.126.118302">2021</a>); Nicoletti, Suweis and Maritan analyse what that scaling does and does not imply (<a href="https://doi.org/10.1103/PhysRevResearch.2.023144">2020</a>) <span class="mk mk--fix">corrected</span>.</p>
+          </div>
+        </div>
+        <p class="tcap">Corrected 30 September 2026: an earlier version of the report attributed PRR 2:023144 to “Morrell et al. 2020”. Neural criticality in depth, with both sides, is on the <a href="brain-dynamics.html#theory">Brain dynamics page</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOC -->
+  <section class="wrap sec" id="soc" aria-labelledby="soc-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Self-organized criticality</span><p class="note">SOC in its strict form needs a conserved bulk quantity, infinitely slow drive and dissipation only at the boundaries. Muñoz notes that imperfect conservation and timescale separation are “relevant for biological problems”.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="soc-h">Self-organized criticality is an absorbing-state transition with the tuning hidden in the drive</h2>
+          <p>The sandpile class is an ordinary absorbing-state transition. Its control parameter, the conserved grain density ζ, is pushed to its critical value by a feedback loop: drive adds energy only when activity has died, and dissipation removes it only while activity persists.</p>
+        </div>
+        <div class="three">
+          <div class="card side for">
+            <span class="who">The proposal · Bak, Tang &amp; Wiesenfeld 1987 <span class="mk mk--dag">†</span></span>
+            <p>Slowly driven threshold systems self-organize to criticality without tuning. BTW offered this as the common origin of 1/f noise and fractals. (Summarized by the overview report; neither report quotes the paper directly.)</p>
+          </div>
+          <div class="card side against">
+            <span class="who">The hidden-tuning critique · Dickman et al. 2000</span>
+            <blockquote>“SOC is a consequence of slow driving in a system exhibiting an absorbing-state phase transition with a conserved density.”</blockquote>
+            <p>Criticality is recovered exactly in the double limit of vanishing drive h and vanishing boundary dissipation ε with h/ε → 0 (<a href="https://arxiv.org/abs/cond-mat/9910454">Dickman, Muñoz, Vespignani &amp; Zapperi 2000</a>); in mean field the active density is ρ<sub>a</sub> ∝ h/ε (Vespignani &amp; Zapperi <span class="mk mk--dag">†</span>).</p>
+          </div>
+          <div class="card side verdict">
+            <span class="who">The 25-year review · Watkins et al. 2016</span>
+            <p>Sets out to correct “misunderstandings of SOC in fields more remote from its origins”, and notes that SOC “as studied in these fields has sometimes differed significantly from the definition originally given by its creators” (<a href="https://arxiv.org/abs/1504.04991">Watkins et al. 2016</a>).</p>
+          </div>
+        </div>
+        <div class="committee" style="margin-top: var(--s-5)">
+          <span class="eyebrow">The report's reading</span>
+          <p class="small">“The ‘self-tuning’ is real but it is an artefact of imposing those limits, so the existence of SOC models does not license the claim that nature self-tunes without conditions.” Violations of the three conditions produce self-organized quasi-criticality with drifting exponents (Bonachela &amp; Muñoz 2009 <span class="mk mk--dag">†</span>).</p>
+        </div>
+
+        <h3 class="sub">Which models are actually critical is narrower than the folklore</h3>
+        <div class="table-wrap t-mid">
+          <table>
+            <thead><tr><th>Model</th><th>Status in the report</th><th>Key numbers</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td class="m">Stochastic Manna (conserved DP)</td><td>The only class with cleanly established exponents; Manna and BTW “belong to distinct universality classes”</td><td class="n">2D τ = 1.30(1), D = 2.74(6)</td><td><a href="https://arxiv.org/html/cond-mat/0301054">Dickman &amp; Campelo 2003</a></td></tr>
+              <tr><td class="m">Deterministic BTW sandpile</td><td>Multiscaling rather than simple finite-size scaling, so a single BTW τ is ill-defined; the widely quoted “τ ≈ 1.27 for the 2D sandpile” belongs to the Manna class</td><td>—</td><td>Tebaldi, De Menech &amp; Stella 1999 <span class="mk mk--dag">†</span></td></tr>
+              <tr><td class="m">Drossel–Schwabl forest fire</td><td>Not critical over any reachable range</td><td>Lattices up to 65,536² “incompatible with all previous conjectures”; “simple scaling is clearly violated”; only “transient data collapse”, with the percolation density reached only at θ ~ 10³⁷</td><td><a href="https://arxiv.org/abs/cond-mat/0202022v1">Grassberger 2002</a>; <a href="https://arxiv.org/abs/cond-mat/0201306">Pruessner &amp; Jensen 2002</a>; <a href="https://www.frontiersin.org/articles/561778">Palmieri &amp; Jensen 2020</a></td></tr>
+              <tr><td class="m">OFC earthquake model (non-conservative)</td><td>Criticality at best marginal and transient; the paradigm of the unresolved “does SOC need conservation?” question</td><td>—</td><td>de Carvalho &amp; Prado 2000; Wissel &amp; Drossel 2006 <span class="mk mk--dag">†</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">BTW's original motivation, 1/f noise, failed for their own model: the sandpile spectrum is 1/f², not 1/f (Jensen, Christensen &amp; Fogedby 1989 <span class="mk mk--dag">†</span>). The spectral exponent is a class quantity, S(f) ∝ f<sup>−1/(σνz)</sup> at high frequency, about 1.75 for 2D Manna and 2 in mean field (Laurson, Alava &amp; Zapperi 2005 <span class="mk mk--dag">†</span>). The report's pattern: the phenomenon SOC was invented to explain, here and in forest fires and earthquakes, is not produced by the model.</p>
+
+        <h3 class="sub">Experiment sorts SOC by how energy is dissipated</h3>
+        <div class="two">
+          <div class="prose">
+            <p>Round grains do not show SOC; inertia produces large quasi-periodic avalanches (Jaeger, Liu &amp; Nagel 1989 <span class="mk mk--dag">†</span>). Elongated rice does, and the authors conclude that “SOC is not as ‘universal’ and insensitive to the details of a system as was initially supposed”, depending on “the detailed mechanism of energy dissipation” (<a href="https://www.nature.com/articles/379049a0">Frette et al. 1996</a>).</p>
+            <p>The cleanest physical confirmations are Barkhausen noise, with two classes, τ = 1.50 ± 0.05 (long-range dipolar, mean-field-like) and τ = 1.27 ± 0.03 (short-range), matching domain-wall depinning models (Durin &amp; Zapperi 2000 <span class="mk mk--dag">†</span>). The demagnetizing field that keeps the wall at threshold is the same self-tuning logic as the absorbing-state picture (Urbach, Madison &amp; Markert 1995 <span class="mk mk--dag">†</span>). Papanikolaou and colleagues raised the bar from exponents to scaling functions: the average avalanche shape in permalloy films matches theory quantitatively, extending “predictive power of scaling far from the critical point” (<a href="https://www.nature.com/articles/nphys1884">Papanikolaou et al. 2011</a>).</p>
+          </div>
+          <div class="stack">
+            <span class="eyebrow">The report's grading for physical avalanche experiments</span>
+            <div class="table-wrap t-narrow">
+              <table>
+                <thead><tr><th>Test</th><th>Barkhausen, Bean-state films</th><th>Most granular and astrophysical data</th></tr></thead>
+                <tbody>
+                  <tr><td>Power law over two decades</td><td>Pass</td><td>Pass</td></tr>
+                  <tr><td>Finite-size collapse</td><td>Pass</td><td>—</td></tr>
+                  <tr><td>Exponent relations</td><td>Pass</td><td>—</td></tr>
+                  <tr><td>Shape collapse</td><td>Pass</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tcap">The report says the second group passes “only the first”; dashes mean not passed as far as the report states.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Above its upper critical dimension every SOC model is a critical branching process, which is why 3/2 is everywhere</h3>
+        <div class="prose">
+          <p>Every SOC model above its upper critical dimension (d<sub>c</sub> = 4 for the Manna class) reduces to a critical Galton–Watson branching process with τ = 3/2, α<sub>T</sub> = 2, ⟨s⟩(T) ∝ T² and a parabolic mean shape (Alstrøm 1988; Otter 1949 <span class="mk mk--dag">†</span>). The self-organized branching process shows boundary dissipation driving the branching ratio to 1 − O(1/N) (Zapperi, Lauritsen &amp; Stanley 1995 <span class="mk mk--dag">†</span>). So <strong>3/2 and 2 are the generic exponents of any near-critical cascade, not fingerprints of a self-organizing mechanism</strong>.</p>
+          <p>Neuroscience has moved from Beggs and Plenz's mean-field exponents <span class="mk mk--dag">†</span>, through subsampling corrections that place cortex slightly subcritical with a branching parameter near 0.98 (Wilting &amp; Priesemann 2018 <span class="mk mk--dag">†</span>), to Fontenele's state-dependent exponents. The report's consistent reading is <strong>near-critical, tunable dynamics inconsistent with strict SOC</strong>. One more caution: within second-order absorbing-state SOC models the tail can be pure or carry a dragon-king bump depending on drive and dissipation (<a href="https://arxiv.org/abs/2308.02658">PRR 2023</a>), so finite-size collapse can hold for the bulk while a system-spanning bump sits at the cutoff.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPTIMIZATION -->
+  <section class="wrap sec" id="optimization" aria-labelledby="opt-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Optimization and history</span><p class="note">Optimization exponents are fixed by a cost functional and a geometry, not by a class of fluctuations. Small changes in the cost shift them continuously.</p><p class="note">Branching transport networks in organisms are on the <a href="life-metabolic.html#theory">Metabolic scaling page</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="opt-h">Optimization, entropy and history-dependence give tunable exponents with no fluctuations</h2>
+          <p>Highly optimized tolerance, maximum entropy, least effort, sample-space reduction and optimal networks all make power laws without a critical point. Their exponents are set by geometry or a cost, and they predict structure, not critical fluctuations.</p>
+        </div>
+
+        <h3 style="margin-bottom: var(--s-3)">HOT's cumulative exponent is 1 + 1/d, set by geometry</h3>
+        <div class="two">
+          <div class="prose">
+            <p>Event sizes depend on local resource density as A ∝ R<sup>−β</sup>; expected cost J = ∫p(x)A(x)dx is minimized with ∫R dx fixed; and the Lagrangian solution allocates resources in proportion to a power of the hit probability. For d-dimensional regions bounded by (d−1)-dimensional barriers, with loss linear in event size, the local hit probability scales as p ∝ A<sup>−γ</sup> with γ = 1 + 1/d.</p>
+            <p>In 2D that is P<sub>cum</sub>(A) ∝ A<sup>−3/2</sup>, which Carlson and Doyle's optimized 2D forest reproduces numerically (<a href="https://snap.stanford.edu/class/cs224w-readings/carlson99tolerance.pdf">Carlson &amp; Doyle 1999</a>, eqs. 6–7 and Fig. 4d), consistent with Newman, Girvan and Farmer's 2D density s<sup>−5/2</sup>.</p>
+          </div>
+          <div class="stack">
+            <div class="eqs" aria-label="HOT exponents">
+              <span>cumulative: P<sub>cum</sub>(A) ∝ A<sup>−(1 + 1/d)</sup></span>
+              <span>density: p(A) ∝ A<sup>−(2 + 1/d)</sup></span>
+              <span style="color: var(--ink-2)">2D: cumulative 3/2, density 5/2</span>
+            </div>
+            <p class="fixnote"><b>Corrected 30 September 2026.</b> An earlier version of the report gave cumulative 1/d and density 1 + 1/d, an off-by-one error. The corrected value cites Carlson &amp; Doyle 1999, eqs. 6–7 and Fig. 4d. The report's SOC note had also flagged that an automatic summary of the paper was inconsistent about the cumulative and density conventions.</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-4)">
+          <p>Three features distinguish HOT states from critical ones, and each is testable. The lattice forest density sits well above the percolation threshold, with “non-generic, ordered barriers” and “self-dissimilar hierarchies” rather than fractal clusters. The power laws are insensitive to the <em>form</em> of the hit distribution (Gaussian, exponential and Cauchy all work), but the layout is exquisitely tuned to it. And replacing the designed-for Gaussian spark distribution by a uniform one destroys the statistics: the “robust yet fragile” signature of “high efficiency, performance, and robustness to designed-for uncertainties” with “hypersensitivity to design flaws and unanticipated perturbations” (<a href="https://snap.stanford.edu/class/cs224w-readings/carlson99tolerance.pdf">Carlson &amp; Doyle 1999</a>).</p>
+          <p>Newman, Girvan and Farmer solved the 1D HOT forest analytically and showed that for a risk-averse designer, who penalizes variance instead of minimizing expected loss, “the probability of disastrously large events is dramatically lowered”, so the heavy tail comes from risk-neutral optimization specifically (<a href="https://arxiv.org/abs/cond-mat/0202330">Newman, Girvan &amp; Farmer 2002</a>). The exponent also depends on whether resources are dense or sparse (<a href="https://ui.adsabs.harvard.edu/abs/arXiv:physics/0504136">Manning, Carlson &amp; Doyle 2005</a>). <strong>HOT's exponent is tunable even within HOT, which makes it flexible and hard to falsify unless the objective function is independently known.</strong></p>
+        </div>
+
+        <h3 class="sub">HOT and SOC predict different things beyond the exponent</h3>
+        <div class="table-wrap t-mid">
+          <table>
+            <thead><tr><th>Observable</th><th>SOC (Manna class)</th><th>HOT</th></tr></thead>
+            <tbody>
+              <tr><td>What sets the exponent</td><td>The universality class (C-DP), given conservation and h/ε → 0</td><td>Dimension, cost, risk attitude and resource regime</td></tr>
+              <tr><td>Structure</td><td>Fractal clusters at criticality, the contrast Carlson and Doyle draw</td><td>Density ≫ percolation threshold; “non-generic, ordered barriers”; self-dissimilar structure</td></tr>
+              <tr><td>Evidence beyond the fit</td><td>Conserved bulk quantity; drive/dissipation ratio measured; FSS collapse</td><td>Size-independent cutoff; no divergent correlations</td></tr>
+              <tr><td>Change the input</td><td>Exponents invariant under changing drive location but sensitive to drive rate</td><td>Hypersensitivity to change of input distribution</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Columns from the report's mechanism table (<a href="https://arxiv.org/abs/cond-mat/9910454">Dickman et al. 2000</a>; <a href="https://arxiv.org/abs/cond-mat/0202330">Newman, Girvan &amp; Farmer 2002</a>). Neither report quotes a reply from SOC authors to the HOT papers, so the debate is set out here through what each side's models predict. The HOT forest is also the counterpart of the Drossel–Schwabl forest fire, which the SOC section shows is not critical over any reachable range.</p>
+
+        <h3 class="sub">Coherent noise, maximum entropy and least effort make power laws without interactions or with hidden tuning</h3>
+        <div class="two">
+          <div class="prose">
+            <p><strong>Coherent noise.</strong> Non-interacting agents with quenched thresholds hit by a common stress give event sizes with exponent near 2, matching the fossil record better than Bak–Sneppen's ≈ 1.07, with no criticality and no interactions (Newman &amp; Sneppen 1996; Newman 1996 <span class="mk mk--dag">†</span>). Its discriminating observable: event timing tracks the external driver, and events are not spatial cascades.</p>
+            <p><strong>Maximum entropy.</strong> A constraint on ⟨ln x⟩ yields a power law just as one on ⟨x⟩ yields an exponential (Jaynes 1957; Visser 2013). This restates that the geometric mean is fixed; the explanatory burden moves to why the logarithm is the constrained quantity.</p>
+          </div>
+          <div class="prose">
+            <p><strong>Least effort.</strong> Ferrer-i-Cancho and Solé's speaker–hearer energy gives Zipf's exponent 1 only at a sharp transition in the trade-off parameter, at λ* ≈ 0.41 (<a href="https://www.pnas.org/doi/10.1073/pnas.0335980100">PNAS</a>; value read in the authors' <a href="https://upcommons.upc.edu/handle/2117/180245">postprint</a>, Fig. 2). The mechanism is itself a tuned critical point in λ. Random typing gives Zipf-like laws with no optimization (Li 1992 <span class="mk mk--dag">†</span>); animal-communication Zipf slopes come from non-communicative processes and depend on segmentation (Suzuki, Buck &amp; Tyack 2005); and Piantadosi's review finds the frequency distribution underconstraining and proposes testing models by derivative predictions such as frequency–length relations (Piantadosi 2014).</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Sample-space reduction gives Zipf's law from history alone</h3>
+        <div class="prose">
+          <p>A process in which “transitions between states may only occur from higher to lower labels” visits state i with probability exactly i<sup>−1</sup>. Allowing an unrestricted jump with probability 1 − λ gives p(i) ∝ i<sup>−λ</sup>; cascades in which each particle splits into μ copies give exponent μ; and with energy conservation a universal E<sup>−2</sup> emerges independent of μ, recovering Fermi's cosmic-ray spectrum by combinatorics alone (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5593845/">Corominas-Murtra, Hanel &amp; Thurner 2017</a>). <strong>Its distinctive prediction is that the exponent equals the fraction of history-respecting moves</strong>, which can be measured from transition structure independently of the frequency distribution.</p>
+        </div>
+
+        <h3 class="sub">Optimal transport networks are a different kind of explanation from criticality</h3>
+        <div class="two">
+          <div class="prose">
+            <p>Banavar, Maritan and Rinaldo obtain B ∝ M<sup>D/(D+1)</sup>, 3/4 in three dimensions and 2/3 in two, from the volume bound on the most efficient directed network filling a D-dimensional space, without assuming fractality (<a href="https://www.nature.com/articles/20144">Banavar et al. 1999</a>). Optimal channel networks minimizing ΣQ<sup>1/2</sup> reproduce river-basin exponents, and local minima reachable by greedy dynamics give the natural τ ≈ 1.43 and Hack exponent ≈ 0.57 while the global minimum does not (Maritan et al. 1996; Rinaldo et al. 2014 <span class="mk mk--dag">†</span>). Murray's law r₀³ = r₁³ + r₂³ follows from minimizing pumping power plus the cost of blood volume (Murray 1926 <span class="mk mk--dag">†</span>); the exponent shifts toward 2.0–2.3 where flow is turbulent or the cost changes (Sherman 1981 <span class="mk mk--dag">†</span>), and optimal networks flip from trees to loops at cost exponent γ = 1 (Bohn &amp; Magnasco 2007 <span class="mk mk--dag">†</span>).</p>
+          </div>
+          <div class="card side verdict">
+            <span class="who">The kind-difference from criticality, in four lines</span>
+            <ul>
+              <li>Exponents are fixed by the functional and the geometry, not by a class of fluctuations.</li>
+              <li>The optimal state has no critical fluctuations, susceptibility or correlation length, and small perturbations of the cost shift the exponent continuously.</li>
+              <li>They explain static structural laws (allometry, branching ratios, area distributions), not event-size distributions.</li>
+              <li>They predict mean relationships, so finite-size scaling and shape collapse are inapplicable as tests.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROWTH -->
+  <section class="wrap sec" id="growth" aria-labelledby="growth-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Growth processes</span><p class="note">Growth exponents are ratios of rates. The two that are not, Barabási–Albert's 3 and Gabaix's 1, are pinned by special constraints, not by universality.</p><p class="note">The hero simulation runs the Kesten case.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="growth-h">Growth processes give ratio-of-rates exponents, and only linear feedback gives a power law</h2>
+          <p>Yule, Simon, Price and Barabási–Albert are one mechanism repeatedly reinvented (<a href="https://arxiv.org/pdf/physics/0601192">Simkin &amp; Roychowdhury 2011</a>). Multiplicative growth gives a power law only when something repels it from zero. Because all of these give α ≈ 2–3, the tests that tell them apart are time-resolved, not distributional.</p>
+        </div>
+
+        <h3 style="margin-bottom: var(--s-3)">Rich-get-richer is one derivation with different bookkeeping</h3>
+        <div class="two">
+          <div class="prose">
+            <p><strong>Yule's genera.</strong> Species speciate at rate s, so a genus of age τ has expected size e<sup>sτ</sup>; genera are founded at rate g per genus, so extant genera have exponentially distributed ages with density g e<sup>−gτ</sup>. Then P(size &gt; x) = P(τ &gt; ln x/s) = x<sup>−g/s</sup>, so α = 1 + g/s, which lies in (1, 2) when species-level events dominate (Yule 1925 <span class="mk mk--dag">†</span>). This is also the prototype of Reed and Hughes' “exponential growth killed at an exponential time”.</p>
+            <p><strong>Simon</strong> founds a new class with probability a per item: α = 1 + 1/(1 − a) = (2 − a)/(1 − a), always above 2 <span class="mk mk--dag">†</span>. The difference from Yule is bookkeeping: whether new classes arise in proportion to the number of classes or of items. <strong>Price</strong>, with attractiveness k₀ and m citations per paper, gives p<sub>k</sub> ∝ k<sup>−(2 + k₀/m)</sup> <span class="mk mk--dag">†</span>. Dorogovtsev, Mendes and Samukhin's exact solution gives γ = 2 + A/m with the universal relation β(γ − 1) = 1 between the degree-growth exponent and γ (<a href="https://arxiv.org/abs/cond-mat/0004434">Dorogovtsev et al. 2000</a>). <strong>Barabási–Albert</strong> is the special case A = m, hence γ = 3 <span class="mk mk--dag">†</span>.</p>
+          </div>
+          <div class="stack">
+            <div class="callout callout--math"><p class="small"><strong>“The exactly 3 is therefore not universal but a special constraint”</strong>: any A ≠ m moves it continuously through (2, ∞), which is why “the exponent is 2–3” carries little mechanistic information. Exponents below 2, as in Willis's genera or gene families, are impossible under Price/BA bookkeeping and point to Yule-type or Pitman–Yor processes.</p></div>
+            <p class="small"><strong>The kernel is a knife-edge.</strong> The rate equation dN<sub>k</sub>/dt = [A<sub>k−1</sub>N<sub>k−1</sub> − A<sub>k</sub>N<sub>k</sub>]/A(t) + δ<sub>k,1</sub> gives, for the linear kernel, exactly n<sub>k</sub> = 4/[k(k+1)(k+2)] ∝ k<sup>−3</sup>. Asymptotically linear kernels give ν = 1 + μ/a<sub>∞</sub>, which “can be tuned to any value in the range 2 &lt; ν &lt; ∞”; A<sub>k</sub> = k + a gives ν = 3 + a. Sublinear kernels k<sup>γ</sup> with 0 &lt; γ &lt; 1 give stretched exponentials; superlinear kernels give condensation, with one node linking to nearly all others, and for γ &gt; 2 a nonzero chance that the initial node links to all (<a href="https://arxiv.org/html/cond-mat/0005139v2">Krapivsky, Redner &amp; Leyvraz 2000</a>). Any theory claiming preferential attachment must say why the kernel is linear.</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-4)">
+          <p><strong>Measured kernels are the strongest reason to distrust distributional inference.</strong> Π(k) ∝ k<sup>α</sup> with α ≈ 1 for citations and the Internet but α ≈ 0.8 for actor and coauthorship networks (<a href="https://arxiv.org/abs/cond-mat/0104131">Jeong, Néda &amp; Barabási 2003</a>). A later synthesis puts citations and patents at about 1.25 (superlinear) and social networks at 0.8–0.9 (<a href="https://arxiv.org/html/1802.09786v1">Golosovsky 2018</a> <span class="mk mk--pre">arXiv</span>, as given in the Networks report; see <a href="networks-graphs.html#attachment">Networks and graphs</a>). PAFit, the nonparametric maximum-likelihood standard, found “clear evidence for a deviation of the attachment kernel from the popularly assumed log-linear form” in 133 days of Flickr growth, and “a consequential error in Newman's original method” (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0137796">Pham, Sheridan &amp; Shimodaira 2015</a>); its extension separates “rich-get-richer” from “fit-get-richer” (<a href="https://www.nature.com/articles/srep32558">Pham et al. 2016</a>). Adding node fitness gives multiscaling and, below a critical “temperature”, Bose–Einstein condensation onto the fittest node (<a href="https://en.wikipedia.org/wiki/Bianconi%E2%80%93Barab%C3%A1si_model">Bianconi–Barabási model</a>). Field experiments confirm reinforcement but find it concave: arbitrary initial success on Kickstarter raised the share of projects receiving third-party contributions from 39% to 70%, yet a first donation was associated with about $191 of later funding and each additional donation only about $89.57 (<a href="https://www.eui.eu/Documents/DepartmentsCentres/SPS/Profiles/Van-de-Rijt/PNAS-2014-van-de-Rijt-6934-9-11.pdf">van de Rijt et al. 2014</a>). Sublinear reinforcement is the regime that does not produce power laws on its own.</p>
+        </div>
+
+        <h3 class="sub">Gibrat, Kesten and Reed–Hughes: E[A<sup>μ</sup>] = 1 and its two exceptions</h3>
+        <div class="two">
+          <div class="prose">
+            <p>A pure multiplicative process has no stationary distribution: ln X random-walks, so X is log-normal with variance growing as t (Gibrat 1931 <span class="mk mk--dag">†</span>). Four modifications turn the wandering walk into a stationary power law, and they reduce to two exponent formulas.</p>
+            <p><strong>Barrier or reinjection.</strong> With a reflecting lower barrier, or the Kesten process X<sub>t+1</sub> = A<sub>t</sub>X<sub>t</sub> + B<sub>t</sub> with E ln A &lt; 0 but P(A &gt; 1) &gt; 0, the stationary tail is P(X &gt; x) ∝ x<sup>−μ</sup> with μ the positive root of <strong>E[A<sup>μ</sup>] = 1</strong>, independent of B (<a href="https://arxiv.org/abs/cond-mat/9708231">Sornette 1998</a>; Kesten 1973 and Goldie 1991 <span class="mk mk--dag">†</span>). The derivation is one line: for large x, P(X &gt; x) ≈ E[P(X &gt; x/A)], and the ansatz Cx<sup>−μ</sup> gives E[A<sup>μ</sup>] = 1. For log-normal steps, ln A ~ N(m, v) with m &lt; 0, this is μ = 2|m|/v, identical to reflected geometric Brownian motion, so barrier and reinjection are the same mechanism (Sornette &amp; Cont 1997 <span class="mk mk--dag">†</span>).</p>
+            <p><strong>Random killing or observation.</strong> In the Reed–Hughes mechanism, “stochastic processes with exponential growth in expectation are killed (or observed) randomly”, giving a double Pareto whose exponents are the roots of (σ²/2)z² + (μ − σ²/2)z − λ = 0, reducing to λ/μ as σ → 0 (<a href="https://link.aps.org/doi/10.1103/PhysRevE.66.067103">Reed &amp; Hughes 2002</a>; <a href="https://rf.mokslasplius.lt/reed-hughes-mechanism/">simple derivation</a>). An exponentially distributed age, as arises in any exponentially growing population, is the same thing.</p>
+          </div>
+          <div class="stack">
+            <div class="eqs" aria-label="Kesten exponent">
+              <span>X<sub>t+1</sub> = A<sub>t</sub>X<sub>t</sub> + B<sub>t</sub></span>
+              <span>P(X &gt; x) ∝ x<sup>−μ</sup>, E[A<sup>μ</sup>] = 1</span>
+              <span>ln A ~ N(m, v): μ = 2|m|/v</span>
+              <span style="color: var(--ink-2)">Gabaix: m = −σ²/2 ⇒ μ = 1</span>
+            </div>
+            <p class="small"><strong>Gabaix pins a tunable mechanism.</strong> Normalized city shares have a fixed mean, so the drift of ln S is exactly −σ²/2 and the reflected stationary density has rate 2(σ²/2)/σ² = 1. His Proposition 1 gives ζ = 1/(1 − S<sub>min</sub>/S̄) → 1 as the barrier vanishes, and 135 US metropolitan areas give ln Rank = 10.532 − 1.005 ln Size with R² = 0.986 (<a href="https://matthewturner.org/ec1410/readings/Gabaix_QJE_1999.pdf">Gabaix 1999</a>). The hero's “mean-preserving” drift button runs this case.</p>
+          </div>
+        </div>
+        <h3 style="margin-top: var(--s-6); margin-bottom: var(--s-3); font-size: var(--t-md); font-family: var(--f-ui)">Are cities Zipf or log-normal? Each side in its own words</h3>
+        <div class="three">
+          <div class="card side against">
+            <span class="who">Log-normal · Eeckhout 2009</span>
+            <blockquote>“Gibrat's law holds … lognormal size distribution, tail included”</blockquote>
+            <p class="small"><a href="https://www.aeaweb.org/articles?id=10.1257%2Faer.99.4.1676">AER 99(4)</a></p>
+          </div>
+          <div class="card side for">
+            <span class="who">Power-law tail · Levy 2009</span>
+            <p>The top fraction of cities deviates from the log-normal toward a power law (the report's paraphrase; no direct quote given).</p>
+            <p class="small"><a href="https://www.aeaweb.org/articles?id=10.1257%2Faer.99.4.1672">AER 99(4)</a></p>
+          </div>
+          <div class="card side verdict">
+            <span class="who">The report's suggestion</span>
+            <p>The question “remains contested”. A double Pareto-lognormal nests both and is the natural thing to test. A uniformly most powerful unbiased test finds a Pareto tail of exponent 1.4 ± 0.1 only for the ~1,000 largest US cities (<a href="https://arxiv.org/pdf/0909.1281">Malevergne et al. 2011</a>; see the <a href="foundations-fitting.html">fitting page</a>).</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Gene families, genera and domains are this mathematics with three routes</h3>
+        <div class="prose">
+          <p>Exponential age structure (Yule, Reed–Hughes); balanced birth–death–innovation, which produces power laws “when domain duplication and deletion rates remain balanced”, with “selection likely maintain[ing] the necessary balance” (<a href="https://europepmc.org/abstract/MED/12379152">Karev et al. 2002</a>); and Pitman–Yor partitions, where discount d gives cluster sizes decaying as k<sup>−(1+d)</sup> and a number of classes growing as n<sup>d</sup> (Pitman &amp; Yor 1997 <span class="mk mk--dag">†</span>). The Ewens or Chinese-restaurant case d = 0 is the null to keep in mind: it gives a θ/k spectrum that looks like α ≈ 1 over a short range but has a logarithmic number of classes and no heavy tail (Hoppe 1984 <span class="mk mk--dag">†</span>). <strong>The three routes predict different things</strong>: family size correlates with age under the first, sizes fluctuate around a stationary law under the second, and the number of families scales as n<sup>d</sup> under the third.</p>
+        </div>
+
+        <h3 class="sub">Telling growth mechanisms apart needs time-resolved data</h3>
+        <div class="table-wrap t-mid">
+          <table>
+            <thead><tr><th>Test</th><th>Price / Barabási–Albert</th><th>Reed–Hughes, Yule</th><th>Kesten, barrier</th></tr></thead>
+            <tbody>
+              <tr><td class="m">Age–size correlation</td><td>Older is bigger: k<sub>i</sub> ∝ (t/t<sub>i</sub>)<sup>1/(1+k₀/m)</sup></td><td>Monotone in age, with log-normal dispersion growing with age</td><td>None in the stationary state, since trajectories are ergodic</td></tr>
+              <tr><td class="m">Do sizes decrease?</td><td>Never</td><td>Never under Yule</td><td>Yes, as under geometric Brownian motion</td></tr>
+              <tr><td class="m">Growth-rate spread vs size, S<sup>−β</sup></td><td>β = ½ for linear attachment with Poisson-like increments <span class="mk mk--ih long">inference in the notes</span></td><td>—</td><td>Growth variance independent of size (Gibrat β = 0)</td></tr>
+              <tr><td class="m">Kernel from temporal edge data</td><td>Linear</td><td>—</td><td>A null kernel once fitness is controlled points to multiplicative or fitness mechanisms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Firms give β ≈ 0.2, inconsistent with both simple versions (<a href="https://arxiv.org/abs/cond-mat/9702082">Amaral et al. 1997</a>; <a href="https://www.nature.com/articles/379804a0">Stanley et al. 1996</a> <span class="mk mk--unv long">1996 value unverified</span>). Adamic and Huberman's report that web-site age and link count are uncorrelated is the classic rejection of Barabási–Albert on these grounds <span class="mk mk--unv long">content unverified, page blocked</span> (<a href="https://www.science.org/doi/abs/10.1126/science.287.5461.2115a">Science</a>). Monotonicity matters for gene families, where deletions occur, and cities, where decline occurs. Replicated systems are the strongest test, because reinforcement scrambles rankings across replicates (<a href="https://pdodds.w3.uvm.edu/research/papers/salganik2006a/">MusicLab</a>) while independent multiplicative noise does not.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MECHANISM TABLE -->
+  <section class="wrap sec" id="mechanism-table" aria-labelledby="mt-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Mechanism table</span><p class="note">“Universal” means fixed by a universality class; “pinned” means fixed by a constraint that is not a class; “tunable” means a continuous function of rates or costs.</p><p class="note">Exponents are density exponents unless labelled.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="mt-h">Twenty-six mechanisms, and the evidence beyond the fit that tells each one apart</h2>
+          <p>The growth mechanisms all give α ≈ 2–3, so the third and fourth columns carry the information. Cells are copied from the report; the filter groups follow the words in the third column.</p>
+        </div>
+
+        <div class="strip" role="figure" aria-label="Where selected mechanisms can place the density exponent alpha, on an axis from 1 to 4" style="margin-bottom: var(--s-2)">
+          <div class="grp">Universal: one value per class</div>
+          <div class="r"><span class="lab">Critical branching, mean field, τ = <b>3/2</b></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="pt u" style="left: 16.67%"></span></span></div>
+          <div class="r"><span class="lab">2D Manna sandpile, τ = <b>1.30(1)</b></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="pt u" style="left: 10%"></span></span></div>
+          <div class="r"><span class="lab">2D percolation, τ = 187/91 ≈ <b>2.055</b></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="pt u" style="left: 35.17%"></span></span></div>
+          <div class="grp">Pinned by a constraint</div>
+          <div class="r"><span class="lab">Barabási–Albert, γ = <b>3</b></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="pt p" style="left: 66.67%"></span></span></div>
+          <div class="r"><span class="lab">Gabaix, Zipf 1, so α = <b>2</b> <span class="mk mk--ih">derived</span></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="pt p" style="left: 33.33%"></span></span></div>
+          <div class="r"><span class="lab">Coherent noise, τ ≈ <b>2</b> <span class="mk mk--dag">†</span>, near-pinned</span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="pt p" style="left: 33.33%; opacity: 0.55"></span></span></div>
+          <div class="grp">Tunable: a range set by rates or costs</div>
+          <div class="r"><span class="lab">HOT density 2 + 1/d: d = 1, 2, 3 gives <b>3, 5/2, 7/3</b> <span class="mk mk--ih">d = 1, 3 derived</span></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="pt t" style="left: 66.67%"></span><span class="pt t" style="left: 50%"></span><span class="pt t" style="left: 44.44%"></span></span></div>
+          <div class="r"><span class="lab">Price / DMS, γ = 2 + A/m: <b>(2, ∞)</b></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="bar" style="left: 33.33%; right: 0"></span></span></div>
+          <div class="r"><span class="lab">Simon, α = 1 + 1/(1 − a): <b>above 2</b></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="bar" style="left: 33.33%; right: 0"></span></span></div>
+          <div class="r"><span class="lab">Yule, α = 1 + g/s: <b>above 1</b> <span class="mk mk--ih">derived</span></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="bar" style="left: 0; right: 0"></span></span></div>
+          <div class="r"><span class="lab">Kesten, α = 1 + μ: <b>above 1</b> <span class="mk mk--ih">derived</span></span><span class="trk"><span class="band" style="left: 33.33%; width: 33.33%"></span><span class="bar" style="left: 0; right: 0"></span></span></div>
+          <div class="r ax" aria-hidden="true"><span class="lab">density exponent α</span><span class="trk"><span class="tick" style="left: 0%; transform: none">1</span><span class="tick" style="left: 33.33%">2</span><span class="tick" style="left: 66.67%">3</span><span class="tick" style="left: 100%; transform: translateX(-100%)">4</span></span></div>
+        </div>
+        <div class="skey" aria-hidden="true">
+          <span><i class="ku"></i>universal</span><span><i class="kp"></i>pinned</span><span><i class="kt"></i>tunable range, open-ended to the right</span><span><i class="kb"></i>α = 2–3, where most real tails fall</span>
+        </div>
+        <p class="tcap">Gabaix's ζ and the Kesten μ are CCDF exponents, converted with α = 1 + CCDF exponent. Yule's and Kesten's lower bounds follow from positive rates and a positive root μ. The band marks the report's point that “the exponent is 2–3” carries little mechanistic information.</p>
+
+        <div class="controls" style="margin-top: var(--s-6)">
+          <div class="seg" role="group" aria-label="Filter mechanisms by universality" data-filter-target="#mt-body" data-attr="u">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="universal" aria-pressed="false">Universal</button>
+            <button type="button" data-value="pinned" aria-pressed="false">Pinned or fixed</button>
+            <button type="button" data-value="tunable" aria-pressed="false">Tunable</button>
+            <button type="button" data-value="none" aria-pressed="false">No power law</button>
+          </div>
+          <input class="search" type="search" placeholder="Search mechanisms, formulas, tests" aria-label="Search the mechanism table" data-search-target="#mt-table">
+          <span class="count" id="mt-count" aria-live="polite"></span>
+        </div>
+        <div class="table-wrap t-wide">
+          <table id="mt-table">
+            <thead><tr><th>Mechanism</th><th>Exponent formula</th><th>Universal or tunable</th><th>Discriminating evidence beyond the fit</th></tr></thead>
+            <tbody id="mt-body">
+              <tr data-u="universal"><td class="m">Equilibrium critical point (RG)</td><td class="f">α, β, γ, δ, ν, η from two RG eigenvalues; Rushbrooke, Widom, Fisher exact; hyperscaling below d<sub>c</sub> (<a href="https://en.wikipedia.org/wiki/Ising_critical_exponents">Ising critical exponents</a>)</td><td class="u"><span class="uw" data-u="universal">Universal (d, symmetry, range)</span></td><td class="d">Scaling relations among independently measured exponents; Fisher–Barber collapse; Binder crossing; tuning through T<sub>c</sub> (<a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.28.1516">Fisher &amp; Barber 1972</a>)</td></tr>
+              <tr data-u="universal"><td class="m">Percolation</td><td class="f">τ = 1 + d/d<sub>f</sub>; d<sub>f</sub> = d − β/ν; σ = 1/(νd<sub>f</sub>); 2D τ = 187/91, d<sub>f</sub> = 91/48 (<a href="https://en.wikipedia.org/wiki/Percolation_critical_exponents">Percolation critical exponents</a>)</td><td class="u"><span class="uw" data-u="universal">Universal</span></td><td class="d">Joint τ–D–η constraints; cutoff s<sub>ξ</sub> ∝ |p − p<sub>c</sub>|<sup>−1/σ</sup>; cluster definition stated</td></tr>
+              <tr data-u="universal"><td class="m">Directed percolation / contact process</td><td class="f">τ = 1 + δ/(1+θ+δ), α<sub>T</sub> = 1 + δ; MF τ = 3/2, α<sub>T</sub> = 2, χ ∝ δ<sup>−1</sup> (<a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a>)</td><td class="u"><span class="uw" data-u="universal">Universal (DP conjecture conditions)</span></td><td class="d">Crackling relation; collapse P(S,N)S<sup>τ</sup> vs S/N; response to perturbation; absorbing state and no conservation verified</td></tr>
+              <tr data-u="universal"><td class="m">Critical branching (mean field)</td><td class="f">τ = 3/2, α<sub>T</sub> = 2, ⟨s⟩ ∝ T² (Otter 1949 <span class="mk mk--dag">†</span>)</td><td class="u"><span class="uw" data-u="universal">Universal but non-diagnostic (any near-critical cascade)</span></td><td class="d">Branching ratio measured, subsampling-corrected; parabolic shape collapse; cutoff scaling with N</td></tr>
+              <tr data-u="universal"><td class="m">SOC, Manna class</td><td class="f">2D τ = 1.30(1), D = 2.74(6) (<a href="https://arxiv.org/html/cond-mat/0301054">Dickman &amp; Campelo 2003</a>); S(f) ∝ f<sup>−1/(σνz)</sup> <span class="mk mk--dag">†</span></td><td class="u"><span class="uw" data-u="universal">Universal (C-DP class), given conservation and h/ε → 0</span></td><td class="d">Conserved bulk quantity; drive/dissipation ratio measured; FSS collapse; exponents invariant under changing drive location but sensitive to drive rate (<a href="https://arxiv.org/abs/cond-mat/9910454">Dickman et al. 2000</a>)</td></tr>
+              <tr data-u="tunable"><td class="m">Non-conserving SOC (OFC, forest fire, SOqC)</td><td class="f">Exponents drift with dissipation/loading (Bonachela &amp; Muñoz 2009 <span class="mk mk--dag">†</span>)</td><td class="u"><span class="uw" data-u="tunable">Tunable / transient</span></td><td class="d">Exponent drift with dissipation parameter; hovering around, not at, criticality (<a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a>)</td></tr>
+              <tr data-u="tunable"><td class="m">Griffiths phase</td><td class="f">Continuously varying exponents across a region (<a href="https://www.nature.com/articles/ncomms3521">Moretti &amp; Muñoz 2013</a>)</td><td class="u"><span class="uw" data-u="tunable">Tunable (non-universal)</span></td><td class="d">Exponent varies with control parameter; quenched heterogeneity present; rare-region structure</td></tr>
+              <tr data-u="tunable"><td class="m">Latent-variable mixture</td><td class="f">Zipf-like without tuning when the hidden variable is broad (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1005110">Aitchison et al. 2016</a>)</td><td class="u"><span class="uw" data-u="tunable">Tunable by the latent distribution</span></td><td class="d">Conditioning on the driver removes the power law; surrogates with matched rates reproduce it (<a href="https://arxiv.org/abs/1310.0448">Schwab et al. 2014</a>; <a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017</a>)</td></tr>
+              <tr data-u="tunable"><td class="m">HOT</td><td class="f">Cumulative exponent 1 + 1/d (density 2 + 1/d) with linear loss, e.g. 3/2 cumulative in 2D <span class="mk mk--fix long">corrected 30 Sept 2026</span> (<a href="https://snap.stanford.edu/class/cs224w-readings/carlson99tolerance.pdf">Carlson &amp; Doyle 1999</a>)</td><td class="u"><span class="uw" data-u="tunable">Tunable (dimension, cost, risk attitude, resource regime)</span></td><td class="d">Density ≫ percolation threshold; self-dissimilar structure; hypersensitivity to change of input distribution; size-independent cutoff; no divergent correlations (<a href="https://arxiv.org/abs/cond-mat/0202330">Newman, Girvan &amp; Farmer 2002</a>)</td></tr>
+              <tr data-u="pinned"><td class="m">Coherent noise</td><td class="f">τ ≈ 2, weakly dependent on stress distribution (Newman &amp; Sneppen 1996 <span class="mk mk--dag">†</span>)</td><td class="u"><span class="uw" data-u="pinned">Near-pinned, non-critical</span></td><td class="d">Event sizes track an external driver; no spatial cascades; Omori-type aftershocks</td></tr>
+              <tr data-u="tunable"><td class="m">MaxEnt with ⟨ln x⟩ fixed</td><td class="f">α = Lagrange multiplier (Visser 2013)</td><td class="u"><span class="uw" data-u="tunable">Tunable</span></td><td class="d">Not mechanistic; needs a reason why ⟨ln x⟩ is constrained</td></tr>
+              <tr data-u="pinned"><td class="m">Least effort (Ferrer-i-Cancho–Solé)</td><td class="f">Zipf exponent 1 at the transition λ* (λ* ≈ 0.41) (<a href="https://www.pnas.org/doi/10.1073/pnas.0335980100">PNAS</a>; <a href="https://upcommons.upc.edu/handle/2117/180245">postprint</a>)</td><td class="u"><span class="uw" data-u="pinned">Pinned only at a tuned transition</span></td><td class="d">Derivative predictions (frequency–length, vocabulary growth) vs random typing (Piantadosi 2014)</td></tr>
+              <tr data-u="tunable"><td class="m">Sample-space reduction</td><td class="f">p(i) ∝ i<sup>−λ</sup>; cascades exponent μ; E<sup>−2</sup> with energy conservation (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5593845/">Corominas-Murtra et al. 2017</a>)</td><td class="u"><span class="uw" data-u="tunable">Tunable but robust</span></td><td class="d">Fraction of history-respecting moves measured from transition structure</td></tr>
+              <tr data-u="pinned tunable"><td class="m">Optimal transport networks</td><td class="f">B ∝ M<sup>D/(D+1)</sup> (<a href="https://www.nature.com/articles/20144">Banavar et al. 1999</a>); OCN τ ≈ 1.43, h ≈ 0.57 <span class="mk mk--dag">†</span>; Murray exponent 3 → 2.0–2.3 under turbulence <span class="mk mk--dag">†</span></td><td class="u"><span class="uw" data-u="pinned">Fixed by functional and geometry; tunable via cost exponent γ</span></td><td class="d">No fluctuations, susceptibility or correlation length; exponent shifts continuously with cost; static means only; FSS inapplicable</td></tr>
+              <tr data-u="tunable"><td class="m">Yule</td><td class="f">α = 1 + g/s (Yule 1925 <span class="mk mk--dag">†</span>)</td><td class="u"><span class="uw" data-u="tunable">Tunable, can be &lt; 2</span></td><td class="d">Family size correlates with age; sizes never decrease</td></tr>
+              <tr data-u="tunable"><td class="m">Simon</td><td class="f">α = 1 + 1/(1 − a) (Simon 1955 <span class="mk mk--dag">†</span>)</td><td class="u"><span class="uw" data-u="tunable">Tunable, &gt; 2</span></td><td class="d">New-class rate a measured; vocabulary growth</td></tr>
+              <tr data-u="tunable"><td class="m">Price / DMS</td><td class="f">γ = 2 + A/m (<a href="https://arxiv.org/abs/cond-mat/0004434">Dorogovtsev et al. 2000</a>)</td><td class="u"><span class="uw" data-u="tunable">Tunable, &gt; 2</span></td><td class="d">Linear kernel measured; age–degree relation; first-mover advantage</td></tr>
+              <tr data-u="pinned"><td class="m">Barabási–Albert</td><td class="f">γ = 3 = special case A = m (<a href="https://arxiv.org/html/cond-mat/0005139v2">KRL 2000</a>)</td><td class="u"><span class="uw" data-u="pinned">Pinned, not universal</span></td><td class="d">Same as Price; rejected where age and degree are uncorrelated</td></tr>
+              <tr data-u="none"><td class="m">Nonlinear kernel k<sup>γ</sup></td><td class="f">γ &lt; 1 stretched exponential; γ &gt; 1 condensation (<a href="https://arxiv.org/html/cond-mat/0005139v2">KRL 2000</a>)</td><td class="u"><span class="uw" data-u="none">No power law</span></td><td class="d">Kernel estimation (PAFit)</td></tr>
+              <tr data-u="tunable"><td class="m">Fitness (Bianconi–Barabási)</td><td class="f">Multiscaling; condensation below T<sub>BE</sub> (<a href="https://en.wikipedia.org/wiki/Bianconi%E2%80%93Barab%C3%A1si_model">Wikipedia</a>)</td><td class="u"><span class="uw" data-u="tunable">Tunable by ρ(η)</span></td><td class="d">Joint kernel–fitness estimation (<a href="https://www.nature.com/articles/srep32558">Pham et al. 2016</a>)</td></tr>
+              <tr data-u="none"><td class="m">Pure Gibrat</td><td class="f">Log-normal, σ² ∝ t; no power law</td><td class="u"><span class="uw" data-u="none">—</span></td><td class="d">Cohorts of different ages have different widths</td></tr>
+              <tr data-u="tunable"><td class="m">Gibrat + barrier / Kesten</td><td class="f">μ solves E[A<sup>μ</sup>] = 1; μ = 2|m|/v for log-normal steps (<a href="https://arxiv.org/abs/cond-mat/9708231">Sornette 1998</a>)</td><td class="u"><span class="uw" data-u="tunable">Tunable</span></td><td class="d">Stationary, ergodic: no age–size correlation; sizes decrease; growth variance independent of size</td></tr>
+              <tr data-u="pinned"><td class="m">Gabaix</td><td class="f">ζ = 1/(1 − S<sub>min</sub>/S̄) → 1 (<a href="https://matthewturner.org/ec1410/readings/Gabaix_QJE_1999.pdf">Gabaix 1999</a>)</td><td class="u"><span class="uw" data-u="pinned">Pinned by mean-preserving normalization</span></td><td class="d">Zipf only for normalized shares; log-normal body below</td></tr>
+              <tr data-u="tunable"><td class="m">Reed–Hughes</td><td class="f">Roots of (σ²/2)z² + (μ − σ²/2)z − λ = 0; double Pareto (<a href="https://link.aps.org/doi/10.1103/PhysRevE.66.067103">Reed &amp; Hughes 2002</a>)</td><td class="u"><span class="uw" data-u="tunable">Tunable (killing rate / growth rate)</span></td><td class="d">Age distribution exponential; size ∝ e<sup>sτ</sup> with dispersion growing with age; dPlN fits</td></tr>
+              <tr data-u="tunable"><td class="m">Balanced birth–death–innovation</td><td class="f">Power law only when λ = δ; exponent from size offsets (<a href="https://europepmc.org/abstract/MED/12379152">Karev et al. 2002</a>)</td><td class="u"><span class="uw" data-u="tunable">Tunable (offsets)</span></td><td class="d">Per-family birth and death rates measured; stationarity</td></tr>
+              <tr data-u="tunable"><td class="m">Pitman–Yor</td><td class="f">α = 1 + d, classes ∝ n<sup>d</sup> (Pitman &amp; Yor 1997 <span class="mk mk--dag">†</span>)</td><td class="u"><span class="uw" data-u="tunable">Tunable (discount d)</span></td><td class="d">Number of classes vs sample size; d = 0 (Ewens) is the null with no heavy tail</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">The optimal-transport row appears under both “Pinned or fixed” and “Tunable”, because the report words it as both. Pure Gibrat has a dash in the report's third column and appears under “No power law” with the nonlinear kernel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAUSATION -->
+  <section class="wrap sec" id="causation" aria-labelledby="cause-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Describe, constrain, cause</span><p class="note">The philosophy and the statistics deliver the same verdict from opposite ends: a power law is an attractor of many processes, so its presence reveals little.</p><p class="note">The mapping of “nonlinear causation” onto Woodward's vocabulary is the notes' own construction <span class="mk mk--ih">derived</span>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="cause-h">A scaling law describes, then constrains, and only intervention makes it causal</h2>
+          <p>The report recommends three ascending levels of commitment, each with its own evidential burden. A thesis that states which one it is claiming, and pays that burden, has already answered the question a committee will ask.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="lv">Level 1</span>
+            <h3>Describe</h3>
+            <blockquote>“Y scales as X<sup>α</sup> over [a, b], with the power law preferred over log-normal, stretched-exponential and truncated alternatives”</blockquote>
+            <p>The exponent is a summary statistic. Evidence: the fitting and comparison standard on the <a href="foundations-fitting.html">Fitting and testing page</a>.</p>
+          </li>
+          <li>
+            <span class="lv">Level 2</span>
+            <h3>Constrain</h3>
+            <blockquote>“α is what constraint C forces, independently of realizing details,” or “systems S₁…Sₙ share α, consistent with a common class”</blockquote>
+            <p>Non-causal explanation in the Batterman–Reutlinger–Lange sense: why α could not be otherwise given C. Evidence: α invariant under variation of everything but C's inputs, and convergence across microscopically distinct realizations.</p>
+          </li>
+          <li>
+            <span class="lv">Level 3</span>
+            <h3>Cause</h3>
+            <blockquote>“mechanism M with parts P and organization O produces the scaling; intervening on M's parameter θ shifts α, the cutoff or the bump as M predicts”</blockquote>
+            <p>Evidence: Woodward-style intervention, independent verification of M's preconditions (timescale separation for SOC, strong-node failure for cascades, an observable synchronization variable for bubbling), and independent measurement of the posited parts.</p>
+          </li>
+        </ol>
+        <div class="two" style="margin-top: var(--s-5)">
+          <div class="card side for">
+            <span class="who">What upgrades a scaling law to a causal claim</span>
+            <ul>
+              <li>A competing-model test of the tail, including bump versus truncation versus pure power law.</li>
+              <li>A mechanism with independently checkable preconditions.</li>
+              <li>At least one intervention that moves the exponent or cutoff in the predicted direction: on coupling, on dissipation or drive, on node-strength heterogeneity, or on branching geometry.</li>
+              <li>For time-series claims of distinct mechanisms, precursor-based forecasting that succeeds out of sample.</li>
+            </ul>
+          </div>
+          <div class="card side against">
+            <span class="who">What not to say</span>
+            <ul>
+              <li>That the exponent itself is a cause.</li>
+              <li>That macro-scale informativeness demonstrates macro-level causation.</li>
+              <li>That a universal exponent and a specific mechanism are the same kind of explanation. If an exponent is claimed to be universal, the explanatory target is the class and the explanation is expected to be non-causal; if it is claimed to reflect a mechanism, it must be tested by intervening on that mechanism. “Conflating the two is the standard error.”</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub">Universality explains why a value is shared, and says nothing about this system's microphysics</h3>
+        <div class="two">
+          <div class="card side for">
+            <span class="who">Batterman 2000; Batterman &amp; Rice 2014</span>
+            <p>Multiple realizability “is best understood as a kind of universality, where ‘universality’ is used in the technical sense one finds in the physics literature” (<a href="https://philpapers.org/rec/BATMRA">Batterman 2000</a>). Minimal-model explanations work “by demonstrating why a class of systems will all display the same large-scale behavior because the details that distinguish them are irrelevant” (<a href="https://philpapers.org/rec/BATMME-4">Batterman &amp; Rice 2014</a>).</p>
+          </div>
+          <div class="card side verdict">
+            <span class="who">Reutlinger 2014</span>
+            <p>Agrees the explanation is non-causal but locates the reason in the mathematics: “their explanatory power is due to the application of mathematical operations, which do not serve the purpose of representing causal relations”, since no intervention corresponds to the RG transformation (<a href="https://philpapers.org/rec/REUWIT">Reutlinger 2014</a>).</p>
+          </div>
+          <div class="card side against">
+            <span class="who">Lange 2015</span>
+            <p>Objects that the account “cannot explain the apparent explanatory asymmetry of minimal model explanations” and “threatens to collapse into a ‘common features account’” (<a href="https://philpapers.org/rec/LANOMM">Lange 2015</a>).</p>
+          </div>
+          <div class="card side verdict">
+            <span class="who">Frigg on SOC</span>
+            <p>SOC is a family of models rather than a theory, a power law does not discriminate SOC from other generators, and SOC models give at most how-possibly explanations unless independent evidence for slow drive, thresholds and timescale separation is produced <span class="mk mk--unv long">content from the widely reported argument; full text blocked, cited for the general thesis only</span> (<a href="https://philsci-archive.pitt.edu/11217/">PhilSci-Archive</a>).</p>
+          </div>
+        </div>
+        <p class="small" style="margin-top: var(--s-4); max-width: var(--measure)">Whichever side one takes, the report draws the same consequence: to explain an exponent in the RG sense is to exhibit the fixed point whose eigenvalues give that value and to show the system lies in its basin. That explains <em>why this value and why it is shared</em>, and is silent about which microphysics this system has, which is the question biologists actually care about.</p>
+
+        <h3 class="sub">Causal emergence is contested, and coarse-graining that removes noise is not causation</h3>
+        <div class="two">
+          <div class="card side for">
+            <span class="who">For · Hoel and colleagues</span>
+            <p>Effective information compares a maximum-entropy intervention distribution's mutual information with the next state at micro and macro scales (<a href="https://www.pnas.org/doi/10.1073/pnas.1314922110">Hoel, Albantakis &amp; Tononi 2013</a>). “A macro model of a system (a map) can be more informative than a fully detailed model of the system (the territory)” (<a href="https://www.mdpi.com/1099-4300/19/5/188">Hoel 2017</a>), and “informative higher scales are common in simulated and real networks” (<a href="https://arxiv.org/abs/1907.03902">Klein &amp; Hoel 2020</a>). A 2025 reformulation adds an axiomatic notion of causation and a “causal apportioning schema” across scales (<a href="https://arxiv.org/abs/2503.13395">Hoel 2025</a>) <span class="mk mk--pre">preprint</span>.</p>
+          </div>
+          <div class="card side against">
+            <span class="who">Against · Dewhurst; Eberhardt &amp; Lee</span>
+            <p>This supports only “an epistemic form of causal emergence that is not as exciting as it first seems”, resting on “information differences between descriptions rather than demonstrating actual causal relationships at the macro-level” (<a href="https://onlinelibrary.wiley.com/doi/full/10.1002/tht3.489">Dewhurst 2021</a>). “Maximum entropy distributions … are an artificial addition to the analysis of a natural system”, macro-interventions carry “significant ambiguity”, and marginalization and abstraction “fail to commute” (<a href="https://www.mdpi.com/2409-9287/7/2/30">Eberhardt &amp; Lee 2022</a>).</p>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: var(--s-4)">
+          <p>No paper applies either version to allometric or avalanche scaling. The critiques converge on a point a biologist can use directly: <strong>a macro variable that predicts better because it averages out micro noise is epistemically valuable but does not thereby acquire downward causal powers</strong>, and scaling laws that emerge from averaging are exactly of this kind.</p>
+          <p><strong>Nonlinear causation needs no new kind of causation.</strong> Woodward's interventionism (<i>Making Things Happen</i>, 2003; “Causation in biology”, 2010 <span class="mk mk--dag">†</span>) is qualitative, so nonlinearity threatens only the informativeness of a single causal-strength number. Near a critical point or a saddle, dY/dX is enormous in one region of state space and negligible elsewhere. In Woodward's vocabulary the relation has <em>low stability</em> even when it is <em>highly specific</em>, so “small cause, large effect” becomes “a causal relation that is real, specific, but unstable under variation of background conditions” <span class="mk mk--ih long">the notes' construction</span>.</p>
+          <p><strong>Scaling laws as constraints.</strong> Constraint-based explanations “emphasize formal dependencies and generic organizational features that are relatively independent of lower-level changes in causal details” (<a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/1746-8361.12145">Green &amp; Jones 2016</a>); topological explanations explain “without considering mechanisms or causal processes” (<a href="https://philpapers.org/rec/HUNTEA-2">Huneman 2010</a>); network representation can be “an information-compression alternative that avoids combinatorial explosion” (<a href="https://link.springer.com/article/10.1007/s11229-015-0726-0">Rathkopf 2018</a>). Ross adds that the topological/causal distinction “is not clear-cut”: removing a hub is an intervention (<a href="https://link.springer.com/article/10.1007/s11229-020-02685-1">Ross 2021</a>). The bare degree exponent summarizes an undirected count and carries no direction, so it is non-causal even when the network supports causal explanation. Levy and Bechtel hold that abstract network models “can constitute mechanistic explanations when they capture causal structure” (<a href="https://philpapers.org/rec/LEVAAT-4">Levy &amp; Bechtel 2013</a>), which gives the report's pluralist verdict on WBE-type models: mechanistic in their posits, structural in their inference, universalist in their scope.</p>
+        </div>
+        <div class="committee" style="margin-top: var(--s-5)">
+          <span class="eyebrow">The honest default for a living system</span>
+          <p class="small">Not “critical” or “not critical” but <em>near-critical within a scaling region</em>, hovering by homeostatic feedback and broadened by heterogeneity into a Griffiths-like band. The right questions are whether the system lies within |δ|L<sup>1/ν</sup> ≲ 1, what holds it there, and whether the functional advantages predicted for that region are observed. (The report's conclusion.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISAGREEMENTS -->
+  <section class="wrap sec" id="disagreements" aria-labelledby="dis-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Where sources disagree</span><p class="note">The report's six research notes were written by separate researchers. Their mechanism-related conflicts are listed here so that nobody quotes a number without knowing it.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="dis-h">The notes disagree on sandpile exponents most of all, so quote those only with model, size definition and source</h2>
+          <p>The first seven items are the mechanism-related conflicts the report lists; the next two are differences between this report and the earlier overview that a reader of both would meet, and the last is a citation the fixes pass corrected.</p>
+        </div>
+        <ol class="fixlist">
+          <li><strong>Sandpile exponents.</strong> The SOC note gives the 1D Oslo/Manna size exponent as τ ≈ 1.55 from the depinning mapping (Paczuski &amp; Boettcher 1996 <span class="mk mk--dag">†</span>) and also Lübeck's 1D Manna τ ≈ 1.11 <span class="mk mk--unv">from memory</span>. The distribution note reports a 2022 finite-size study proposing τ slightly below 1 for the train and Oslo models, “significantly different from the previous estimate 1.11”, and τ = 1 for the square-lattice sandpile (<a href="https://arxiv.org/abs/2203.14004">arXiv:2203.14004</a> <span class="mk mk--pre">preprint</span>). The SOC note quotes 2D BTW estimates clustering at 1.25–1.29 and a conjectured 6/5 (Priezzhev et al. 1996 <span class="mk mk--dag">†</span>). These cannot all be right as stated; the report says the discrepancies likely reflect different avalanche-size definitions, boundary and driving conventions, and BTW multiscaling. None of the 1D numbers was verified against a fetched table.</li>
+          <li><strong>DP versus Manna in two dimensions.</strong> The criticality note derives 2+1-D directed-percolation avalanche exponents τ ≈ 1.27 and α<sub>T</sub> ≈ 1.45; the SOC note gives the 2D Manna class τ ≈ 1.27–1.30 and α ≈ 1.50, and reports that whether the classes are distinct is contested (<a href="https://arxiv.org/html/cond-mat/0301054">Dickman &amp; Campelo 2003</a>; Mohanty &amp; Dhar 2002 <span class="mk mk--dag">†</span>). With typical biological error bars an exponent near 1.3 does not decide between them.</li>
+          <li><strong>Friedman et al. 2012.</strong> Two notes quote its neuronal exponents from memory with slightly different ranges (τ ≈ 1.7 versus 1.6–1.7) <span class="mk mk--unv">from memory</span>; the report omits the numbers.</li>
+          <li><strong>Yule's symbol convention.</strong> The Simkin–Roychowdhury summary renders the exponent ambiguously (1 + s/g versus 1 + g/s). The self-contained derivation, α = 1 + g/s with g the genus founding rate, should be trusted over the symbol names.</li>
+          <li><strong>HOT's convention.</strong> The SOC note flagged that the automatic summary of Carlson and Doyle 1999 was inconsistent about cumulative versus density exponents. The fixes pass states the convention, citing the paper's eqs. 6–7 and Fig. 4d: cumulative 1 + 1/d, density 2 + 1/d <span class="mk mk--fix long">corrected 30 Sept 2026</span>.</li>
+          <li><strong>Sornette's journal.</strong> The attribution of “Multiplicative processes and power laws” is uncertain between <i>Phys. Rev. E</i> 57, 4811 and <i>Physica A</i> 250, 295; the arXiv record supports the former.</li>
+          <li><strong>Dragon-kings in SOC.</strong> The dragon-king note's finding that SOC models can carry dragon-king bumps (<a href="https://arxiv.org/abs/2308.02658">PRR 2023</a>) does not contradict the SOC note's definition of SOC by non-trivial finite-size scaling, but the SOC note does not mention it: collapse can hold for the bulk while a bump sits at the cutoff.</li>
+          <li><strong>Sample-space reduction, across reports.</strong> The overview flags the SSR formulas as “recalled rather than read from the paper” (citing the 2015 <i>PNAS</i> paper); this report states them from the 2017 paper it read (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5593845/">Corominas-Murtra, Hanel &amp; Thurner 2017</a>). This page uses the 2017 statement.</li>
+          <li><strong>Firm growth, across reports.</strong> The overview gave volatility falling as size<sup>−0.15</sup> with a † marker, and this report β ≈ 0.15–0.20 over seven orders of magnitude of sales without a mark. Both were corrected on 5 Dec 2026: the 0.15 is untraceable, Amaral et al. 1997 give 0.20 ± 0.03 (sales) and 0.18 ± 0.03 (four other measures), and the 1996 abstract could not be opened. This page uses the 1997 values; “seven orders of magnitude” was not re-checked.</li>
+          <li><strong>A citation corrected.</strong> An earlier version attributed PRR 2:023144 to “Morrell et al. 2020”; it is Nicoletti, Suweis and Maritan (<a href="https://doi.org/10.1103/PhysRevResearch.2.023144">2020</a>) <span class="mk mk--fix long">corrected 30 Sept 2026</span>.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Fun facts</span><p class="note">Each fact carries its source and the report's marker. “Checked” means the report leaves it unmarked, which by its convention means it was checked against the cited source.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Fifteen things worth knowing about where power laws come from</h2></div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Filter facts" data-filter-target="#fact-list" data-attr="kind">
+            <button type="button" data-value="all" aria-pressed="true">All</button>
+            <button type="button" data-value="crit" aria-pressed="false">Criticality</button>
+            <button type="button" data-value="soc" aria-pressed="false">SOC</button>
+            <button type="button" data-value="opt" aria-pressed="false">Optimization</button>
+            <button type="button" data-value="growth" aria-pressed="false">Growth</button>
+          </div>
+        </div>
+        <div class="facts" id="fact-list">
+          <article class="fact" data-kind="crit"><p><span class="num muted">1.</span> The 3D Ising exponents now come from the conformal bootstrap, which assumes only conformal invariance, unitarity and crossing symmetry: ν = 0.629971 follows from Δε = 1.412625(10).</p><div class="meta"><span class="mk mk--chk">checked</span><span>Criticality · <a href="https://arxiv.org/abs/1603.04436">Kos et al. 2016</a></span></div></article>
+          <article class="fact" data-kind="crit"><p><span class="num muted">2.</span> A Space Shuttle experiment got within 2 nK of the superfluid transition of helium and measured α = −0.0127 ± 0.0003. A newer bootstrap value sits about 8σ away, measured against the experimental error alone; with both error bars combined the gap is about 6σ (derived).</p><div class="meta"><span class="mk mk--chk">8σ checked</span><span class="mk mk--unv long">bootstrap value secondary</span><span>Criticality · <a href="https://arxiv.org/abs/cond-mat/0310163v1">Lipa et al. 2003</a>; <a href="https://arxiv.org/abs/1912.03324">Chester et al. 2020</a></span></div></article>
+          <article class="fact" data-kind="crit"><p><span class="num muted">3.</span> Directed percolation resisted experiment for 25 years. Electroconvecting liquid crystals then matched it on 12 exponents, 5 scaling functions and 8 scaling relations.</p><div class="meta"><span class="mk mk--chk">checked</span><span>Criticality · <a href="https://ar5iv.arxiv.org/html/0907.4297">Takeuchi et al. 2009</a></span></div></article>
+          <article class="fact" data-kind="crit"><p><span class="num muted">4.</span> In the 2D Ising model at T<sub>c</sub>, same-sign clusters have dimension 187/96 while Fortuin–Kasteleyn clusters have 15/8. The cluster rule changes the fractal.</p><div class="meta"><span class="mk mk--dag">†</span><span>Criticality · Stella &amp; Vanderzande, via the report</span></div></article>
+          <article class="fact" data-kind="crit"><p><span class="num muted">5.</span> Critical branching, subcritical branching with a drifting rate, Griffiths phases and latent-variable mixtures all give an avalanche exponent of about 3/2.</p><div class="meta"><span class="mk mk--chk">checked</span><span>Criticality · <a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018</a></span></div></article>
+          <article class="fact" data-kind="soc"><p><span class="num muted">6.</span> The sandpile was proposed to explain 1/f noise, but its own spectrum is 1/f², not 1/f.</p><div class="meta"><span class="mk mk--dag">†</span><span>SOC · Jensen, Christensen &amp; Fogedby 1989</span></div></article>
+          <article class="fact" data-kind="soc"><p><span class="num muted">7.</span> The Drossel–Schwabl forest-fire model would reach the percolation tree density only at θ ~ 10³⁷. Simulations show only “transient data collapse”.</p><div class="meta"><span class="mk mk--chk">checked</span><span>SOC · <a href="https://www.frontiersin.org/articles/561778">Palmieri &amp; Jensen 2020</a></span></div></article>
+          <article class="fact" data-kind="soc"><p><span class="num muted">8.</span> Piles of elongated rice show self-organized criticality; piles of round grains do not. SOC depends on “the detailed mechanism of energy dissipation”.</p><div class="meta"><span class="mk mk--chk">checked</span><span>SOC · <a href="https://www.nature.com/articles/379049a0">Frette et al. 1996</a>; round grains: Jaeger, Liu &amp; Nagel 1989 <span class="mk mk--dag">†</span></span></div></article>
+          <article class="fact" data-kind="opt"><p><span class="num muted">9.</span> An optimized 2D forest has a cumulative fire-size exponent of 3/2. Swap the designed-for Gaussian spark distribution for a uniform one and the statistics collapse: “robust yet fragile”.</p><div class="meta"><span class="mk mk--chk">checked</span><span class="mk mk--fix long">corrected 30 Sept 2026</span><span>Optimization · <a href="https://snap.stanford.edu/class/cs224w-readings/carlson99tolerance.pdf">Carlson &amp; Doyle 1999</a></span></div></article>
+          <article class="fact" data-kind="opt"><p><span class="num muted">10.</span> A process that can only move to lower-numbered states visits state i with probability exactly 1/i. Add energy conservation and E<sup>−2</sup>, Fermi's cosmic-ray spectrum, appears by combinatorics alone.</p><div class="meta"><span class="mk mk--chk">checked</span><span>Optimization · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5593845/">Corominas-Murtra et al. 2017</a></span></div></article>
+          <article class="fact" data-kind="opt"><p><span class="num muted">11.</span> River networks built by greedy local optimization give the natural exponents τ ≈ 1.43 and Hack ≈ 0.57. The globally optimal network does not.</p><div class="meta"><span class="mk mk--dag">†</span><span>Optimization · Maritan et al. 1996; Rinaldo et al. 2014</span></div></article>
+          <article class="fact" data-kind="growth"><p><span class="num muted">12.</span> Arbitrary early success on Kickstarter raised the share of projects getting third-party contributions from 39% to 70%. Reinforcement was real but concave: about $191 after a first donation, $89.57 per additional one.</p><div class="meta"><span class="mk mk--chk">checked</span><span>Growth · <a href="https://www.eui.eu/Documents/DepartmentsCentres/SPS/Profiles/Van-de-Rijt/PNAS-2014-van-de-Rijt-6934-9-11.pdf">van de Rijt et al. 2014</a></span></div></article>
+          <article class="fact" data-kind="growth"><p><span class="num muted">13.</span> Across 135 US metropolitan areas, ln Rank = 10.532 − 1.005 ln Size, with R² = 0.986: Zipf's exponent 1, pinned by normalization.</p><div class="meta"><span class="mk mk--chk">checked</span><span>Growth · <a href="https://matthewturner.org/ec1410/readings/Gabaix_QJE_1999.pdf">Gabaix 1999</a></span></div></article>
+          <article class="fact" data-kind="growth"><p><span class="num muted">14.</span> Measured attachment kernels are linear (α ≈ 1) for citations and the Internet but sublinear (α ≈ 0.8) for actor and coauthorship networks.</p><div class="meta"><span class="mk mk--chk">checked</span><span>Growth · <a href="https://arxiv.org/abs/cond-mat/0104131">Jeong, Néda &amp; Barabási 2003</a></span></div></article>
+          <article class="fact" data-kind="growth"><p><span class="num muted">15.</span> Firm growth violates Gibrat's law: growth-rate spread falls as size<sup>−β</sup>, β ≈ 0.18–0.20 (± 0.03) in Compustat firms, 1974–93.</p><div class="meta"><span class="mk mk--chk">checked</span><span class="mk mk--unv long">1996 attribution unverified</span><span>Growth · <a href="https://arxiv.org/abs/cond-mat/9702082">Amaral et al. 1997</a>; <a href="https://www.nature.com/articles/379804a0">Stanley et al. 1996</a></span></div></article>
+        </div>
+        <div class="two">
+          <a class="door door--found" href="foundations.html">
+            <span class="eyebrow" style="color: var(--math)">Section main page</span>
+            <h3>Foundations</h3>
+            <p class="small muted">What a power law is, why the exponent is the weakest evidence, and where the two Foundations subpages fit.</p>
+            <span class="go">Open the Foundations section <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="door door--found" href="foundations-fitting.html">
+            <span class="eyebrow" style="color: var(--math)">Companion subpage</span>
+            <h3>Fitting and testing</h3>
+            <p class="small muted">Estimators, goodness of fit, log–log slopes, box-counting, and the three reporting checklists that rung 1 of the ladder relies on.</p>
+            <span class="go">Open fitting and testing <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Full research reports: <i>Power law foundations and mechanisms</i> (26 September 2026, fixes pass 30 September 2026) and <i>Power laws, fractals and chaos</i>. Only links that appear in the reports are listed. Items with † or an unverified marker in the text were not re-read.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://ar5iv.labs.arxiv.org/html/1712.04499">Muñoz 2018, Colloquium on criticality, imitators and finite-size scaling</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Ising_critical_exponents">Ising critical exponents (Wikipedia)</a></li>
+          <li><a href="https://arxiv.org/abs/1603.04436">Kos et al. 2016, conformal bootstrap of the 3D Ising model</a></li>
+          <li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.28.240">Wilson &amp; Fisher 1972, <i>PRL</i></a></li>
+          <li><a href="https://arxiv.org/abs/1312.6861">Kronfeld, memoir of Kenneth Wilson</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0310163v1">Lipa et al. 2003, superfluid helium specific heat in space</a></li>
+          <li><a href="https://arxiv.org/abs/1912.03324">Chester et al. 2020, O(2) bootstrap and the 8σ helium discrepancy (abstract)</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://arxiv.org/abs/1212.5567">Visser 2013, Zipf's law, power laws and maximum entropy, <i>New J. Phys.</i> (arXiv version)</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://www.condmatjclub.org/uploads/2020/01/JCCM_January_2020_02.pdf">Journal Club for Condensed Matter, 2020 commentary on the O(2) discrepancy</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Percolation_critical_exponents">Percolation critical exponents (Wikipedia)</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0001070v2">Hinrichsen 2000, the directed-percolation conjecture</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Directed_percolation">Directed percolation (Wikipedia)</a></li>
+          <li><a href="https://arxiv.org/abs/0706.4151">Takeuchi et al. 2007, directed percolation in liquid crystals</a></li>
+          <li><a href="https://ar5iv.arxiv.org/html/0907.4297">Takeuchi et al. 2009, directed percolation in liquid crystals</a></li>
+          <li><a href="https://arxiv.org/abs/1001.5121">Takeuchi &amp; Sano 2010, KPZ interfaces</a></li>
+          <li><a href="https://www.nature.com/articles/srep00034">Takeuchi et al. 2011, KPZ fluctuations, <i>Sci Rep</i></a></li>
+          <li><a href="https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.28.1516">Fisher &amp; Barber 1972, finite-size scaling, <i>PRL</i></a></li>
+          <li><a href="https://link.springer.com/article/10.1007/BF01293604">Binder 1981, the Binder cumulant</a></li>
+          <li><a href="https://www.nature.com/articles/ncomms3521">Moretti &amp; Muñoz 2013, Griffiths phases, <i>Nat Commun</i></a></li>
+          <li><a href="https://iopscience.iop.org/article/10.1088/0305-4470/39/22/R01">Vojta 2006, rare regions review</a></li>
+          <li><a href="https://arxiv.org/abs/1503.08033">Touboul &amp; Destexhe 2017, power laws without criticality</a></li>
+          <li><a href="https://arxiv.org/abs/1012.2242">Mora &amp; Bialek 2011, maximum-entropy models poised at a critical point</a></li>
+          <li><a href="https://arxiv.org/abs/1310.0448">Schwab, Nemenman &amp; Mehta 2014, Zipf's law without fine-tuning</a></li>
+          <li><a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1005110">Aitchison, Corradi &amp; Latham 2016, Zipf's law from latent variables</a></li>
+          <li><a href="https://doi.org/10.1103/PhysRevLett.126.118302">Morrell, Sederberg &amp; Nemenman 2021, <i>PRL</i></a></li>
+          <li><a href="https://doi.org/10.1103/PhysRevResearch.2.023144">Nicoletti, Suweis &amp; Maritan 2020, phenomenological RG, <i>PRR</i></a></li>
+          <li><a href="https://www.biorxiv.org/content/10.1101/454934v1.full">Fontenele et al. 2019, the crackling relation across cortical states <span class="mk mk--pre">preprint</span></a>; published version reported in the research notes</li>
+          <li><a href="https://arxiv.org/abs/2203.14004">arXiv:2203.14004, a 2022 finite-size study of sandpile avalanches <span class="mk mk--pre">preprint</span></a>; published version reported in the research notes</li>
+          <li><a href="https://www.nature.com/articles/nphys1884">Papanikolaou et al. 2011, avalanche shapes, <i>Nature Physics</i></a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004, fractal and power-law methodology</a></li>
+          <li><a href="https://arxiv.org/pdf/0706.1062">Clauset, Shalizi &amp; Newman 2009, maximum-likelihood power-law fitting</a></li>
+          <li><a href="https://amaral.northwestern.edu/media/publication_pdfs/2019_PRL_Testing-Statistical-Laws.pdf">Gerlach &amp; Altmann 2019, statistical laws and correlated data, <i>PRL</i></a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/9910454">Dickman, Muñoz, Vespignani &amp; Zapperi 2000, SOC as an absorbing-state transition</a></li>
+          <li><a href="https://arxiv.org/abs/1504.04991">Watkins et al. 2016, 25 years of SOC</a></li>
+          <li><a href="https://arxiv.org/html/cond-mat/0301054">Dickman &amp; Campelo 2003, stochastic sandpile exponents</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0202022v1">Grassberger 2002, forest-fire model</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0201306">Pruessner &amp; Jensen 2002, forest-fire model</a></li>
+          <li><a href="https://www.frontiersin.org/articles/561778">Palmieri &amp; Jensen 2020, forest-fire model reassessed, <i>Frontiers</i></a></li>
+          <li><a href="https://www.nature.com/articles/379049a0">Frette et al. 1996, rice piles, <i>Nature</i></a></li>
+          <li><a href="https://arxiv.org/abs/2308.02658"><i>PRR</i> 2023, dragon-kings in absorbing-state SOC models</a></li>
+          <li><a href="https://arxiv.org/abs/1705.10831">Lin et al. 2018, cascades and dragon-kings</a></li>
+          <li><a href="https://snap.stanford.edu/class/cs224w-readings/carlson99tolerance.pdf">Carlson &amp; Doyle 1999, highly optimized tolerance</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0202330">Newman, Girvan &amp; Farmer 2002, optimal design and HOT</a></li>
+          <li><a href="https://ui.adsabs.harvard.edu/abs/arXiv:physics/0504136">Manning, Carlson &amp; Doyle 2005, HOT with dense and sparse resources</a></li>
+          <li><a href="https://www.pnas.org/doi/10.1073/pnas.0335980100">Ferrer-i-Cancho &amp; Solé, least effort and Zipf's law, <i>PNAS</i></a>; <a href="https://upcommons.upc.edu/handle/2117/180245">authors' postprint (UPC Commons)</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5593845/">Corominas-Murtra, Hanel &amp; Thurner 2017, sample-space-reducing cascades</a></li>
+          <li><a href="https://www.nature.com/articles/20144">Banavar, Maritan &amp; Rinaldo 1999, efficient transport networks, <i>Nature</i></a></li>
+          <li><a href="https://arxiv.org/pdf/physics/0601192">Simkin &amp; Roychowdhury 2011, growth models reinvented</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0004434">Dorogovtsev, Mendes &amp; Samukhin 2000, exact solution of growing networks</a></li>
+          <li><a href="https://arxiv.org/html/cond-mat/0005139v2">Krapivsky, Redner &amp; Leyvraz 2000, attachment kernels in growing networks</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Bianconi%E2%80%93Barab%C3%A1si_model">Bianconi–Barabási model (Wikipedia)</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0104131">Jeong, Néda &amp; Barabási 2003, attachment kernels measured from data</a></li>
+          <li><a href="https://arxiv.org/html/1802.09786v1">Golosovsky 2018, kernels across citation, patent and social networks</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0137796">Pham, Sheridan &amp; Shimodaira 2015, PAFit, <i>PLOS One</i></a></li>
+          <li><a href="https://www.nature.com/articles/srep32558">Pham et al. 2016, joint estimation of kernel and fitness, <i>Sci Rep</i></a></li>
+          <li><a href="https://www.eui.eu/Documents/DepartmentsCentres/SPS/Profiles/Van-de-Rijt/PNAS-2014-van-de-Rijt-6934-9-11.pdf">van de Rijt et al. 2014, Kickstarter and other field experiments, <i>PNAS</i></a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/research/papers/salganik2006a/">Salganik, Dodds &amp; Watts 2006, MusicLab</a></li>
+          <li><a href="https://www.nature.com/articles/379804a0">Stanley et al. 1996, scaling of firm growth, <i>Nature</i></a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/9702082">Amaral et al. 1997, firm growth in Compustat 1974–93</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/9708231">Sornette 1998, multiplicative processes and power laws</a></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevE.66.067103">Reed &amp; Hughes 2002, killed exponential growth, <i>PRE</i></a></li>
+          <li><a href="https://rf.mokslasplius.lt/reed-hughes-mechanism/">The Reed–Hughes mechanism, a simple derivation</a></li>
+          <li><a href="https://matthewturner.org/ec1410/readings/Gabaix_QJE_1999.pdf">Gabaix 1999, Zipf's law for cities, <i>QJE</i></a></li>
+          <li><a href="https://www.aeaweb.org/articles?id=10.1257%2Faer.99.4.1676">Eeckhout 2009, <i>AER</i></a></li>
+          <li><a href="https://www.aeaweb.org/articles?id=10.1257%2Faer.99.4.1672">Levy 2009, <i>AER</i></a></li>
+          <li><a href="https://arxiv.org/pdf/0909.1281">Malevergne, Pisarenko &amp; Sornette 2011, Pareto versus log-normal test</a></li>
+          <li><a href="https://europepmc.org/abstract/MED/12379152">Karev et al. 2002, birth–death–innovation models</a></li>
+          <li><a href="https://www.science.org/doi/abs/10.1126/science.287.5461.2115a">Adamic &amp; Huberman, age and links on the web, <i>Science</i> <span class="mk mk--unv">content unverified</span></a></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1461-0248.2005.00738.x">Solow 2005, power laws without complexity</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005, scale invariance and the 1/y route</a></li>
+          <li><a href="https://par.nsf.gov/servlets/purl/10202111">Voitalov et al. 2019, tail-index estimation and exponent conventions</a></li>
+          <li><a href="https://philpapers.org/rec/BATMRA">Batterman 2000, multiple realizability and universality</a></li>
+          <li><a href="https://philpapers.org/rec/BATMME-4">Batterman &amp; Rice 2014, minimal model explanations</a></li>
+          <li><a href="https://philpapers.org/rec/REUWIT">Reutlinger 2014, renormalization-group explanation as non-causal</a></li>
+          <li><a href="https://philpapers.org/rec/LANOMM">Lange 2015, objection to minimal-model accounts</a></li>
+          <li><a href="https://philsci-archive.pitt.edu/11217/">Frigg, on self-organized criticality (PhilSci-Archive) <span class="mk mk--unv long">content from background</span></a></li>
+          <li><a href="https://www.pnas.org/doi/10.1073/pnas.1314922110">Hoel, Albantakis &amp; Tononi 2013, causal emergence, <i>PNAS</i></a></li>
+          <li><a href="https://www.mdpi.com/1099-4300/19/5/188">Hoel 2017, causal capacity of macro models</a></li>
+          <li><a href="https://arxiv.org/abs/1907.03902">Klein &amp; Hoel 2020, informative higher scales in networks</a></li>
+          <li><a href="https://arxiv.org/abs/2503.13395">Hoel 2025, causal emergence reformulated <span class="mk mk--pre">preprint</span></a></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/full/10.1002/tht3.489">Dewhurst 2021, epistemic causal emergence</a></li>
+          <li><a href="https://www.mdpi.com/2409-9287/7/2/30">Eberhardt &amp; Lee 2022, modeling artifacts in causal emergence</a></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/1746-8361.12145">Green &amp; Jones 2016, constraint-based explanation</a></li>
+          <li><a href="https://philpapers.org/rec/HUNTEA-2">Huneman 2010, topological explanations</a></li>
+          <li><a href="https://link.springer.com/article/10.1007/s11229-015-0726-0">Rathkopf 2018, network representation</a></li>
+          <li><a href="https://link.springer.com/article/10.1007/s11229-020-02685-1">Ross 2021, causal and topological explanation</a></li>
+          <li><a href="https://philpapers.org/rec/LEVAAT-4">Levy &amp; Bechtel 2013, abstract network models as mechanistic explanation</a></li>
+        </ol>
+        <p class="tcap" style="margin-top: var(--s-4)">Results marked † on this page (Widom, Kadanoff, Wilson, Otter, Yule, Simon, Price, Barabási–Albert, Kesten, Goldie, Sornette &amp; Cont, Gibrat, Mitzenmacher, Pitman–Yor, Hoppe, Sethna and others) are cited in the report through their DOIs and were not re-read; they are named in the text rather than linked here.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  function pow10(e) { if (e === 0) return "1"; if (e === 1) return "10"; return "10" + String(e).split("").map(function (c) { return SUP[c] || c; }).join(""); }
+  function fx(v, d) { return v.toFixed(d).replace("-", "−"); }
+
+  /* ---------------- Mechanism-table row count ---------------- */
+  var mtBody = $("mt-body"), mtCount = $("mt-count");
+  function countRows() {
+    if (!mtBody || !mtCount) return;
+    var rows = mtBody.querySelectorAll("tr"), shown = 0;
+    Array.prototype.forEach.call(rows, function (r) { if (!r.hidden) shown++; });
+    mtCount.textContent = shown + " of " + rows.length + " mechanisms";
+  }
+  if (mtBody && window.MutationObserver) new MutationObserver(countRows).observe(mtBody, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
+  countRows();
+
+  /* ---------------- Multiplicative growth with and without a boundary (in-site) ---------------- */
+  var N = 2000, T = 1500, SNAP = [150, 500, 1500], SEED = 20261008, K = 200, M_FIXED = -0.02;
+  var Z = null, CACHE = {};
+  var svg = $("kes-svg"), slider = $("kes-s"), out = $("kes-out");
+  if (!svg || !slider) return;
+  var state = { mode: "floor", drift: "fixed" };
+
+  function makeZ() {
+    var r = rng(SEED), n = N * T;
+    Z = new Float32Array(n);
+    for (var i = 0; i < n; i += 2) {
+      var u = r() || 1e-12, v = r(), rr = Math.sqrt(-2 * Math.log(u));
+      Z[i] = rr * Math.cos(2 * Math.PI * v);
+      if (i + 1 < n) Z[i + 1] = rr * Math.sin(2 * Math.PI * v);
+    }
+  }
+  // Returns ln x for every unit, sorted, at each snapshot time.
+  function simulate(mode, sigma, m) {
+    var y = new Float64Array(N), x = new Float64Array(N), snaps = [], idx = 0, si = 0, i, t, q;
+    if (mode === "add") for (i = 0; i < N; i++) x[i] = 1;
+    for (t = 1; t <= T; t++) {
+      if (mode === "none") { for (i = 0; i < N; i++) y[i] += m + sigma * Z[idx++]; }
+      else if (mode === "floor") { for (i = 0; i < N; i++) { q = y[i] + m + sigma * Z[idx++]; y[i] = q < 0 ? -q : q; } }
+      else { for (i = 0; i < N; i++) x[i] = x[i] * Math.exp(m + sigma * Z[idx++]) + 1; }
+      if (t === SNAP[si]) {
+        var s = new Float64Array(N);
+        if (mode === "add") { for (i = 0; i < N; i++) s[i] = Math.log(x[i]); } else s.set(y);
+        s.sort(); snaps.push(s); si++;
+      }
+    }
+    return snaps;
+  }
+  function hill(s, k) { var n = s.length, base = s[n - k - 1], acc = 0; for (var i = n - k; i < n; i++) acc += s[i] - base; return k / acc; }
+  function sd(s) { var n = s.length, mu = 0, v = 0, i; for (i = 0; i < n; i++) mu += s[i]; mu /= n; for (i = 0; i < n; i++) v += (s[i] - mu) * (s[i] - mu); return Math.sqrt(v / n); }
+
+  var PL = 58, PR = 548, PT = 14, PB = 316, X0 = 0, X1 = 8, Y0 = -3.5, Y1 = 0, LN10 = Math.LN10;
+  function px(lx) { return PL + (lx - X0) / (X1 - X0) * (PR - PL); }
+  function py(lp) { return PT + (Y1 - lp) / (Y1 - Y0) * (PB - PT); }
+  var RANKS = (function () { var a = [], last = 0; for (var k = 0; k <= 160; k++) { var j = Math.round(Math.pow(N, k / 160)); if (j > last) { a.push(j); last = j; } } return a; })();
+
+  function frame(mode) {
+    var s = '<title id="kes-svg-t">Fraction of units larger than x, on log–log axes, at three times, with the tail slope predicted by E[A^μ] = 1</title>';
+    s += '<defs><clipPath id="kes-clip"><rect x="' + PL + '" y="' + PT + '" width="' + (PR - PL) + '" height="' + (PB - PT) + '"/></clipPath></defs>';
+    s += '<rect x="' + PL + '" y="' + PT + '" width="' + (PR - PL) + '" height="' + (PB - PT) + '" fill="none" style="stroke: var(--rule)"/>';
+    for (var e = 0; e <= 8; e++) {
+      var x = px(e);
+      s += '<line x1="' + x + '" x2="' + x + '" y1="' + PT + '" y2="' + PB + '" style="stroke: var(--rule)" stroke-width="' + (e % 2 ? 0.4 : 0.7) + '"/>';
+      if (e % 2 === 0) s += '<text x="' + x + '" y="' + (PB + 18) + '" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">' + pow10(e) + '</text>';
+    }
+    for (var f = 0; f >= -3; f--) {
+      var y = py(f);
+      s += '<line x1="' + PL + '" x2="' + PR + '" y1="' + y + '" y2="' + y + '" style="stroke: var(--rule)" stroke-width="0.7"/>';
+      s += '<text x="' + (PL - 6) + '" y="' + (y + 4) + '" font-size="13" text-anchor="end" style="fill: var(--ink-2)">' + pow10(f) + '</text>';
+    }
+    var xl = mode === "none" ? "size relative to the median at each time" : "size x (units start at 1)";
+    s += '<text x="' + ((PL + PR) / 2) + '" y="' + (PB + 40) + '" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">' + xl + '</text>';
+    s += '<text transform="translate(14 ' + ((PT + PB) / 2) + ') rotate(-90)" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">fraction larger, P(X &gt; x)</text>';
+    return s;
+  }
+  function curve(sorted, mode, style, w) {
+    var n = sorted.length, med = sorted[n >> 1], d = "";
+    for (var k = 0; k < RANKS.length; k++) {
+      var j = RANKS[k];
+      if (mode === "none" && j > n / 2) break;
+      var lx = (sorted[n - j] - (mode === "none" ? med : 0)) / LN10, lp = Math.log10(j / n);
+      d += (d ? "L" : "M") + px(lx).toFixed(1) + " " + py(lp).toFixed(1);
+    }
+    return '<path d="' + d + '" fill="none" style="' + style + '" stroke-width="' + w + '" stroke-linejoin="round" clip-path="url(#kes-clip)"/>';
+  }
+
+  function result() {
+    var sigma = parseFloat(slider.value), m = state.drift === "pin" ? -sigma * sigma / 2 : M_FIXED;
+    var key = state.mode + "|" + state.drift + "|" + sigma.toFixed(2);
+    if (!CACHE[key]) CACHE[key] = simulate(state.mode, sigma, m);
+    return { sigma: sigma, m: m, mu: 2 * Math.abs(m) / (sigma * sigma), snaps: CACHE[key] };
+  }
+
+  function draw() {
+    var res = result(), mode = state.mode, s = frame(mode), last = res.snaps[2];
+    var styles = ["stroke: var(--stat); opacity: 0.3", "stroke: var(--stat); opacity: 0.6", "stroke: var(--stat)"];
+    var hl = null;
+    if (mode !== "none") {
+      // reference line of slope -mu: through (1, 1) for the floor, through the Hill threshold for the additive case
+      var ax = 0, ay = 0;
+      if (mode === "add") { ax = last[N - K - 1] / LN10; ay = Math.log10((K + 1) / N); }
+      var xa = ax - (Y1 - ay) / res.mu, xb = ax + (ay - Y0) / res.mu;
+      s += '<line x1="' + px(xa).toFixed(1) + '" y1="' + py(Y1).toFixed(1) + '" x2="' + px(xb).toFixed(1) + '" y2="' + py(Y0).toFixed(1) + '" style="stroke: var(--math)" stroke-width="1.6" stroke-dasharray="6 5" clip-path="url(#kes-clip)"/>';
+      hl = hill(last, K);
+    }
+    for (var i = 0; i < 3; i++) s += curve(res.snaps[i], mode, styles[i], i === 2 ? 3 : 2);
+    if (mode === "none") s += '<text x="' + (PR - 10) + '" y="' + (PT + 22) + '" font-size="13" text-anchor="end" style="fill: var(--warn)">no stationary tail: each snapshot is wider</text>';
+    else s += '<text x="' + (PR - 10) + '" y="' + (PT + 22) + '" font-size="13" text-anchor="end" style="fill: var(--math)">slope −μ = ' + fx(-res.mu, 2) + '</text>';
+    svg.innerHTML = s;
+
+    out.textContent = res.sigma.toFixed(2);
+    slider.setAttribute("aria-valuetext", "sigma = " + res.sigma.toFixed(2));
+    var sds = res.snaps.map(sd);
+    var st = '<span>Drift m <b>' + fx(res.m, 4) + '</b></span>';
+    if (mode === "none") {
+      st += '<span>SD of ln x at t = 150, 500, 1,500 <b>' + sds.map(function (v) { return v.toFixed(2); }).join(", ") + '</b></span>';
+      st += '<span>Median fell by <b>' + (Math.abs(res.snaps[2][N >> 1]) / LN10).toFixed(1) + '</b> decades</span>';
+    } else {
+      st += '<span>Theory μ = 2|m|/σ² <b>' + res.mu.toFixed(2) + '</b></span>';
+      st += '<span>Hill estimate, largest ' + K + ' <b>' + hl.toFixed(2) + '</b></span>';
+      st += '<span>Density exponent α = 1 + μ <b>' + (1 + res.mu).toFixed(2) + '</b></span>';
+    }
+    $("kes-stats").innerHTML = st;
+
+    var txt;
+    if (mode === "none") {
+      txt = "<b>No boundary: pure Gibrat growth.</b> ln x is a random walk, so sizes are log-normal and the spread keeps growing as √t (SD of ln x " + sds[0].toFixed(1) + " → " + sds[2].toFixed(1) + "). Nothing settles, so there is no tail exponent to estimate.";
+      for (var q = 0; q < 3; q++) if (sds[q] >= 3 && sds[q] <= 5) { txt += " At t = " + ["150", "500", "1,500"][q] + " the SD of ln x is " + sds[q].toFixed(1) + ", inside the 3–5 range where a log-normal's local slope stays nearly constant over several decades: a short window of that curve would pass for a power law."; break; }
+    } else {
+      var pinned = state.drift === "pin";
+      var rel = Math.abs(hl - res.mu) / res.mu;
+      txt = mode === "floor"
+        ? "<b>Reflecting floor.</b> The snapshots converge onto one straight tail as the distribution becomes stationary. "
+        : "<b>Additive term, x → Ax + 1.</b> Units never reach zero, and the tail obeys the same E[A<sup>μ</sup>] = 1 as the floor, independent of the additive term: barrier and reinjection are one mechanism. ";
+      txt += "Predicted μ = " + res.mu.toFixed(2) + "; the Hill estimate on the largest " + K + " units is " + hl.toFixed(2) + ".";
+      if (rel > 0.15) txt += " The estimate is off because the power law is asymptotic: the additive term or a slow approach to the stationary state bends the top of the sample.";
+      txt += pinned
+        ? " <b>The drift is pinned at −σ²/2</b>, so μ = 1 whatever σ is: Gabaix's case, where a normalization constraint, not a universality class, fixes the exponent."
+        : " Move σ and the slope moves with it: <b>the exponent is set by the growth-rate distribution, so it is tunable, not universal.</b>";
+    }
+    $("kes-read").innerHTML = txt;
+    $("kes-refkey").hidden = mode === "none";
+  }
+
+  var pending = false;
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { setTimeout(function () { pending = false; draw(); }, 0); });
+  }
+  function bindSeg(id, key) {
+    var seg = $(id);
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      state[key] = b.getAttribute("data-v");
+      schedule();
+    });
+  }
+  bindSeg("kes-mode", "mode");
+  bindSeg("kes-drift", "drift");
+  slider.addEventListener("input", schedule);
+  $("kes-read").textContent = "Running the simulation…";
+  setTimeout(function () { makeZ(); draw(); }, 30);
+})();
+</script>
+</body>
+</html>

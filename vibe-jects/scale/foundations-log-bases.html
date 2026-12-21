@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Log bases and slopes · Scale</title>
+<meta name="description" content="Why a power law has the same slope, its exponent, on a log–log plot in base 10, base 2 or base e: one power law drawn in three bases, a slide-rule of logs, the stretch from one log to another, and the places where the base does matter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: Foundations / Log bases subpage. Built only from tokens in assets/site.css.
+     Adapted from explainers/log_bases.html ("Three logs, one ruler"), decided in task #6. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+
+  /* hero */
+  .hero h1 { max-width: 16ch; font-size: clamp(2.3rem, 5.4vw, 3.8rem); }
+  .hero .intro { display: grid; gap: var(--s-4); max-width: 52rem; }
+
+  /* shared panel look (as on the other Foundations subpages) */
+  .sim { display: grid; gap: var(--s-4); border-top: 3px solid var(--math); }
+  .sim-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: baseline; justify-content: space-between; }
+  .sim h2 { font-size: var(--t-lg); font-weight: 600; }
+  .sim .ctl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .sim .ctl label { font-weight: 600; white-space: nowrap; }
+  .sim output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
+  @media (max-width: 520px) { .sim .ctl { grid-template-columns: minmax(0, 1fr) auto; } .sim .ctl label { grid-column: 1 / -1; } }
+  .sim .read { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; min-height: 3em; }
+  .sim .read b { color: var(--ink); }
+  .ctlrow { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; }
+  .ctlrow .ctl { flex: 1 1 18rem; }
+  .fine { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.45; }
+  .plot { display: block; width: 100%; background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+  @media (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); } }
+
+  /* status marks, as on the other Foundations subpages */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px;
+        border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; margin-inline: 0.1em; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .mk--chk { border-color: color-mix(in srgb, var(--ink) 30%, transparent); color: var(--ink); background: var(--paper-3); }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .legend li .mk { margin: 0; }
+
+  /* small tables */
+  td.n, th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .rd th, .rd td { padding-right: var(--s-3); }
+  .rd th { white-space: normal; }
+  @media (max-width: 600px) { .rd th, .rd td { padding-right: var(--s-2); } .rd { font-size: var(--t-xs); } }
+  .rd td.k { color: var(--math); font-weight: 600; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+
+  /* hero log-log panels */
+  .ll .frame { fill: none; stroke: var(--rule); }
+  .ll .gl { stroke: var(--rule); stroke-width: 1; }
+  .ll .tt { fill: var(--ink-2); font: 400 11px var(--f-mono); }
+  .ll .pt-title { fill: var(--ink); font: 700 13px var(--f-ui); }
+  .ll .axl { fill: var(--ink-2); font: 600 11px var(--f-ui); }
+  .ll .line { stroke: var(--math); stroke-width: 2.5; fill: none; }
+  .ll .fit { stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 6 4; fill: none; }
+  .ll .dot { fill: var(--ink-2); }
+  .ll .tri { fill: var(--math-soft); stroke: var(--ink); stroke-width: 1.2; }
+  .ll .lab { fill: var(--ink); font: 600 11px var(--f-mono); paint-order: stroke; stroke: var(--paper-3); stroke-width: 3px; stroke-linejoin: round; }
+  .ll .slope { fill: var(--math); font: 700 12px var(--f-mono); paint-order: stroke; stroke: var(--paper-3); stroke-width: 3px; stroke-linejoin: round; }
+
+  /* rulers */
+  .rul { height: 400px; touch-action: pan-y; cursor: ew-resize; }
+  @media (max-width: 600px) { .rul { height: 370px; } }
+  .rul .body { fill: var(--paper-2); stroke: var(--rule); }
+  .rul .tk line { stroke: var(--ink); }
+  .rul .lab { fill: var(--ink); font: 600 12px var(--f-mono); text-anchor: middle; paint-order: stroke; stroke: var(--paper-2); stroke-width: 3px; stroke-linejoin: round; }
+  .rul .nm { fill: var(--ink); font: 700 15px var(--f-ui); }
+  .rul .un { fill: var(--ink-2); font: 600 11px var(--f-ui); }
+  .rul .unit { fill: var(--math); }
+  .rul .dist { fill: var(--math); opacity: 0.12; }
+  .rul .hair { stroke: var(--ink); stroke-width: 2; }
+  .rul .hand { fill: var(--ink); }
+  .rul .handt { fill: var(--paper); font: 700 13px var(--f-mono); text-anchor: middle; }
+  .rul .pill { fill: var(--paper-3); stroke: var(--math); stroke-width: 1.5; }
+  .rul .pillt { fill: var(--math); font: 700 12px var(--f-mono); text-anchor: middle; }
+  .rul .brk { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+  .rul .brkt { fill: var(--ink-2); font: 400 12px var(--f-ui); }
+  .num-in { font: 400 var(--t-sm)/1.2 var(--f-mono); width: 7.5em; padding: 0.4rem 0.6rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-3); color: var(--ink); }
+  .pre { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .pre button { font: 600 var(--t-xs)/1 var(--f-ui); color: var(--ink); background: var(--paper-3); border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 0.75rem; min-height: 36px; cursor: pointer; }
+  .pre button:hover { border-color: var(--ink-3); }
+  .lbl { font-family: var(--f-ui); font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.08em; }
+  .field { display: grid; gap: var(--s-2); }
+  .field + .field { margin-top: var(--s-4); }
+  .field .row label { font-family: var(--f-ui); font-size: var(--t-sm); font-weight: 600; }
+  .note-live { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; margin-top: var(--s-3); }
+  .note-live b { color: var(--ink); }
+
+  /* stretch graph */
+  .st { height: 380px; }
+  @media (max-width: 600px) { .st { height: 320px; } }
+  .st .gl { stroke: var(--rule); }
+  .st .g0 { stroke: var(--ink-3); stroke-width: 1.5; }
+  .st .g1 { stroke: var(--ink-3); stroke-dasharray: 4 4; }
+  .st .tt { fill: var(--ink-2); font: 400 12px var(--f-mono); }
+  .st .ref { fill: none; stroke: var(--ink-3); stroke-width: 2; }
+  .st .ref.hit { stroke: var(--ink); stroke-width: 2.6; }
+  .st .cur { fill: none; stroke: var(--math); stroke-width: 3.5; stroke-linejoin: round; }
+  .st .cl { font: 600 12px var(--f-ui); fill: var(--ink-2); paint-order: stroke; stroke: var(--paper-3); stroke-width: 4px; stroke-linejoin: round; }
+  .st .cl.hit { fill: var(--ink); }
+  .st .cl.cur-l { fill: var(--math); }
+  .st .one { fill: var(--ink); }
+  .st .onet { fill: var(--ink); font: 400 12px var(--f-ui); }
+  .kv { font: 500 clamp(1.8rem, 4.5vw, 2.6rem)/1 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--math); }
+  .kmsg { font-size: var(--t-sm); line-height: 1.5; min-height: 4.5em; }
+
+  /* step drawings */
+  .hop svg { display: block; width: 100%; height: auto; margin: var(--s-2) 0; }
+  .hop text { font: 600 16px var(--f-mono); fill: var(--ink); }
+  .hop .ax { stroke: var(--ink); stroke-width: 2; }
+  .hop .arc { stroke: var(--math); stroke-width: 2.5; fill: none; }
+  .hop .arh { fill: var(--math); }
+  .hop .stp { fill: var(--math); }
+  .hop .bar { fill: var(--paper-2); stroke: var(--rule); }
+  .hop .t2 { stroke: var(--math); stroke-width: 2; }
+  .hop .t2t { fill: var(--math); }
+  .hop .t10 { stroke: var(--ink-2); stroke-width: 2; }
+  .hop .t10t { fill: var(--ink-2); }
+  .three > .card { display: grid; gap: var(--s-2); align-content: start; }
+  .three > .card h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .three > .card p { font-size: var(--t-sm); line-height: 1.5; }
+  .eqs { display: grid; gap: var(--s-1); padding: var(--s-3) var(--s-4); background: var(--paper-2); border-radius: var(--radius); font-family: var(--f-mono); font-size: var(--t-sm); line-height: 1.7; overflow-x: auto; }
+  .eqs .why { font-family: var(--f-ui); color: var(--ink-2); font-size: var(--t-xs); margin-left: var(--s-3); }
+  .f { font-family: var(--f-mono); font-size: var(--t-md); white-space: nowrap; }
+  h3.sub { margin-top: var(--s-6); margin-bottom: var(--s-3); }
+
+  /* where the base matters */
+  .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  @media (max-width: 760px) { .cases { grid-template-columns: minmax(0, 1fr); } }
+  .case { display: grid; gap: var(--s-2); align-content: start; border-top: 3px solid var(--warn); padding-top: var(--s-3); min-width: 0; }
+  .case .no { font: 700 var(--t-xs)/1 var(--f-mono); color: var(--warn); letter-spacing: 0.06em; }
+  .case h3 { font-size: var(--t-md); font-family: var(--f-ui); font-weight: 700; }
+  .case p { font-size: var(--t-sm); line-height: 1.5; }
+  .case .eq { font-family: var(--f-mono); font-size: var(--t-sm); background: var(--paper-2); border-radius: var(--radius); padding: var(--s-2) var(--s-3); overflow-x: auto; white-space: nowrap; }
+
+  .door { margin-top: var(--s-5); }
+  .door--found { border-top: 4px solid var(--math); }
+  .door--found .go { color: var(--math); }
+  .sources a { word-break: break-word; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="foundations" data-page="Log bases and slopes"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hero hero--math" aria-labelledby="page-title">
+    <div class="intro">
+      <span class="eyebrow">Foundations · Log bases</span>
+      <h1 id="page-title">A power law has the same slope in <em>every</em> log base</h1>
+      <p class="lede">A power law, y = C·x<sup>−α</sup>, becomes a straight line when both axes are logarithmic. The slope of that line is the exponent, −α. Logs come in several bases: 10, 2 and e are the common ones. The base changes the numbers on the axes. It never changes the slope.</p>
+      <p class="small muted ui">Part of the <a href="foundations.html">Foundations</a> section, beside <a href="foundations-fitting.html">Fitting and testing</a> and <a href="foundations-mechanisms.html">Mechanisms</a>. Every number on this page is plain mathematics, worked out in your browser, unless it carries a mark. The few marked examples come from the research reports listed under <a href="#sources">Sources</a>.</p>
+      <div class="figs" role="list">
+        <div role="listitem"><span class="v">0</span><span class="k">Change in a log–log slope when you switch base, in any power law</span></div>
+        <div role="listitem"><span class="v">3.322</span><span class="k">Doublings in one decade (a factor of 10): log<sub>2</sub> 10</span></div>
+        <div role="listitem"><span class="v">2.303</span><span class="k">Steps of e in one decade: ln 10</span></div>
+      </div>
+    </div>
+
+    <div class="panel sim" aria-labelledby="ll-h">
+      <div class="sim-head">
+        <h2 id="ll-h">One power law, drawn in three bases</h2>
+        <span class="chip chip--math">In-site calculation</span>
+      </div>
+      <div class="ctlrow">
+        <div class="ctl">
+          <label for="ll-a">Exponent α</label>
+          <input type="range" id="ll-a" min="0.5" max="3" step="0.05" value="1.5" aria-describedby="ll-read">
+          <output id="ll-ao" for="ll-a">1.50</output>
+        </div>
+        <div class="seg" id="ll-mode" role="group" aria-label="What to draw">
+          <button type="button" data-v="line" aria-pressed="true">Exact line</button>
+          <button type="button" data-v="pts" aria-pressed="false">Scattered points, fitted</button>
+        </div>
+      </div>
+      <svg class="plot ll" id="ll" role="img" aria-labelledby="ll-t">
+        <title id="ll-t">The power law y = 1000 times x to the minus alpha, on log–log axes in base 10, base 2 and base e, side by side, with a rise-over-run triangle in each</title>
+      </svg>
+      <div class="split">
+        <div class="table-wrap">
+          <table class="rd">
+            <thead><tr><th>Base</th><th class="n">Run, x 10→100</th><th class="n">Rise</th><th class="n">Rise ÷ run</th><th class="n">Height at x = 1</th></tr></thead>
+            <tbody id="ll-rows"></tbody>
+          </table>
+        </div>
+        <div class="stack">
+          <p class="read" id="ll-read" aria-live="polite">The panels need JavaScript. In words: in each base, the run and the rise both change by the same factor, so their ratio, the slope, stays −α.</p>
+          <p class="fine"><span class="mk mk--ih">in-site</span> The curve is y = 1000·x<sup>−α</sup> for x from 1 to 1,000. Each panel uses its own base on both axes, and its tick marks are whole numbers in that base. The triangle spans x = 10 to x = 100 on the exact line. In the scattered mode, 13 points sit at evenly spaced log x, and each y is multiplied by a random factor (log-normal, spread 0.35 in ln y, fixed seed). Each panel then fits its own least-squares line in its own units. Values are this page's, not data. For real data the reports ask for other fits than plain least squares: see <a href="foundations-fitting.html#relations">scaling relations</a> and <a href="foundations-fitting.html#distributions">distributions</a>.</p>
+        </div>
+      </div>
+      <noscript><p class="fine">The panels need JavaScript. The page's text and tables do not.</p></noscript>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#rulers">One ruler</a><a href="#stretch">Stretching a log</a><a href="#why">Why the slope survives</a><a href="#matters">Where the base matters</a><a href="#units">Decades and doublings</a><a href="#sources">Sources</a>
+    </nav>
+  </section>
+
+  <!-- RULERS -->
+  <section class="wrap sec" id="rulers" aria-labelledby="rulers-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">One ruler</span><p class="note">Every reading is computed live as ln x ÷ ln b. The rulers run from x = 0.1 to x = 1,000.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="rulers-h">Every log measures the same distance, in a different unit</h2>
+          <p>Space the numbers on a line so that each “times 10” is the same length. Then the log of x is just the distance from 1 to x. The base picks the unit of length. Base 10 counts steps of ×10. Base 2 counts steps of ×2. Base e counts steps of ×2.718. It is like measuring one table in centimetres and then in inches.</p>
+        </div>
+        <figure class="fig">
+          <svg class="plot rul" id="rul" role="img" aria-label="Five slide-rule scales sharing one logarithmic line: plain numbers, then log base 10, log base 2, ln and a log in a base you choose, with a cursor at x"></svg>
+          <figcaption><b>Drag</b> across the rulers to move the cursor. The shaded band is the distance from 1 to x. Every ruler measures that same band. The coloured bar under each ruler is one unit: the step from 1 to its base.</figcaption>
+        </figure>
+        <div class="two" style="margin-top: var(--s-5)">
+          <div>
+            <div class="field">
+              <div class="row"><label for="rul-xn">Cursor at x = </label> <input class="num-in" type="number" id="rul-xn" min="0.1" max="1000" step="any"></div>
+              <input type="range" id="rul-xr" min="0" max="2000" step="1" aria-label="x, on a logarithmic slider">
+              <div class="pre" id="rul-xp"></div>
+            </div>
+            <div class="field">
+              <div class="row"><label for="rul-br">Your own base b = <output id="rul-bo" class="mono"></output></label></div>
+              <input type="range" id="rul-br" min="0" max="1000" step="1" aria-label="Your own base b">
+              <div class="pre" id="rul-bp"></div>
+            </div>
+          </div>
+          <div>
+            <div class="table-wrap">
+              <table class="rd">
+                <thead><tr><th>Ruler</th><th>One unit is</th><th class="n">Reading at x</th><th class="n">Reading ÷ log<sub>10</sub> x</th></tr></thead>
+                <tbody id="rul-rows"></tbody>
+              </table>
+            </div>
+            <p class="note-live" id="rul-note" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRETCH -->
+  <section class="wrap sec" id="stretch" aria-labelledby="stretch-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">One curve</span><p class="note">Changing the base multiplies a log by a fixed number. That changes the height of the curve and nothing else.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="stretch-h">Stretch one log curve and you get all the others</h2>
+          <p>Take log<sub>10</sub> x and multiply it by a number k. At k = 2.303 it lands exactly on ln x. At k = 3.322 it lands on log<sub>2</sub> x. Any k gives the log of some base.</p>
+        </div>
+        <div class="split">
+          <div class="stack">
+            <div class="kv" id="st-ko" aria-live="polite"></div>
+            <input type="range" id="st-k" min="0.25" max="4" step="0.001" value="1" aria-label="Stretch factor k">
+            <div class="pre" id="st-kp"></div>
+            <p class="kmsg" id="st-km"></p>
+            <div class="row">
+              <span class="lbl" id="st-axl">x axis</span>
+              <div class="seg" role="group" aria-labelledby="st-axl"><button type="button" id="st-lin" aria-pressed="true">Linear</button><button type="button" id="st-lgx" aria-pressed="false">Logarithmic</button></div>
+            </div>
+            <p class="small muted">On a logarithmic x axis every log becomes a straight line through x = 1. The base sets only how steep it is.</p>
+          </div>
+          <svg class="plot st" id="st" role="img" aria-label="Graph of k times log base 10 of x, against log base 2, ln and log base 10"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="wrap sec" id="why" aria-labelledby="why-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Three steps</span><p class="note">The change-of-base rule, and why it leaves a power law's exponent alone.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="why-h">The slope survives because both axes shrink by the same factor</h2>
+          <p>Three small facts about logs are enough. Then one line of algebra shows what happens to a power law.</p>
+        </div>
+        <div class="three">
+          <div class="card hop">
+            <h3>Logs turn multiplying into moving</h3>
+            <svg id="hop1" viewBox="0 0 360 120" aria-hidden="true"></svg>
+            <p>On a log line, multiplying by 10 is always the same step, wherever you start. A log is your position on that line. That is why log(a·b) = log a + log b in every base.</p>
+          </div>
+          <div class="card hop">
+            <h3>The base is the length of one step</h3>
+            <svg id="hop2" viewBox="0 0 360 120" aria-hidden="true"></svg>
+            <p>log<sub>b</sub> x asks how many ×b steps carry 1 to x. log<sub>2</sub> 8 = 3, because 1 → 2 → 4 → 8. A long step (×10) gives a small count. A short step (×2) gives a big one.</p>
+          </div>
+          <div class="card hop">
+            <h3>Changing base is changing units</h3>
+            <svg id="hop3" viewBox="0 0 380 124" aria-hidden="true"></svg>
+            <p>If x = b<sup>y</sup>, take ln of both sides: ln x = y·ln b. So</p>
+            <p class="f">log<sub>b</sub> x = ln x ÷ ln b</p>
+            <p>The factor 1/ln b is a unit conversion, like 2.54 centimetres to the inch. Every log is ln x times a fixed number.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Now apply it to a power law</h3>
+        <div class="prose">
+          <div class="eqs" role="group" aria-label="Derivation">
+            <span>y = C · x<sup>−α</sup></span>
+            <span>ln y = ln C − α · ln x<span class="why">take ln of both sides</span></span>
+            <span>log<sub>b</sub> y = log<sub>b</sub> C − α · log<sub>b</sub> x<span class="why">divide every term by ln b</span></span>
+          </div>
+          <p>Dividing by ln b shrinks the plot's height and its width by the same factor. A slope is height over width, so the factor cancels. The exponent α comes through untouched. Only the intercept, log<sub>b</sub> C, depends on the base.</p>
+          <p>The same is true of a line fitted to data. Least squares divides the spread of the x values and the spread of the y values by the same factor, and the slope it returns does not change at all. The scattered mode of the <a href="#ll-h">panels at the top</a> shows this: the three fitted slopes agree to every digit shown.</p>
+          <p>A fractal dimension is the same kind of number. It is a ratio of two logs, such as log N ÷ log(1/r), so it too has no base. The <a href="#units">Koch curve</a> below is an example.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHERE IT MATTERS -->
+  <section class="wrap sec" id="matters" aria-labelledby="matters-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Where the base matters</span><p class="note">Four cases. Two of the examples come from the research reports.</p>
+        <ul class="legend">
+          <li><span><span class="mk mk--chk">checked</span></span><span>The Foundations report's mark: checked against the cited source during the research.</span></li>
+          <li><span><span class="mk mk--ih">derived</span></span><span>Arithmetic done on this page. It inherits the status of its inputs.</span></li>
+        </ul>
+      </aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="matters-h">The base matters wherever a log stands alone</h2>
+          <p>A log–log slope is a ratio of two logs, and a ratio loses the base. A single log does not. Watch for these four cases.</p>
+        </div>
+        <div class="cases">
+          <div class="case">
+            <span class="no">1</span>
+            <h3>Intercepts and prefactors</h3>
+            <p>Gabaix fitted city sizes across 135 US metropolitan areas. The report quotes his fit in natural logs <span class="mk mk--chk">checked</span>:</p>
+            <p class="eq">ln Rank = 10.532 − 1.005 ln Size</p>
+            <p>In base 10 the same line reads <span class="mk mk--ih">derived</span>:</p>
+            <p class="eq">log<sub>10</sub> Rank = 4.574 − 1.005 log<sub>10</sub> Size</p>
+            <p>The slope, Zipf's exponent, is 1.005 both times. The intercept changes from 10.532 to 4.574 (<a href="https://matthewturner.org/ec1410/readings/Gabaix_QJE_1999.pdf">Gabaix 1999</a>). More on this fit on <a href="foundations-mechanisms.html#growth">Mechanisms</a>.</p>
+          </div>
+          <div class="case">
+            <span class="no">2</span>
+            <h3>Plots with only one log axis</h3>
+            <p>If only one axis is logarithmic, the slope does depend on the base. Earthquake magnitude is an example. The <i>Earth and climate scaling laws</i> report uses the textbook relation log E = 1.5 M + const, in base 10. Each whole step in magnitude then brings 10<sup>1.5</sup> ≈ 31.6 times more energy (<a href="https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity">USGS</a>).</p>
+            <p>Written in natural logs, the same relation has slope 1.5 × 2.303 = 3.45 <span class="mk mk--ih">derived</span>. Both numbers describe the same 31.6-fold step.</p>
+          </div>
+          <div class="case">
+            <span class="no">3</span>
+            <h3>Formulas with a single log</h3>
+            <p>The standard maximum-likelihood estimate of a tail exponent needs natural logs:</p>
+            <p class="eq">α̂ = 1 + n [Σ ln(x<sub>i</sub> / x<sub>min</sub>)]<sup>−1</sup></p>
+            <p>The report takes it from Clauset, Shalizi and Newman (<a href="https://arxiv.org/pdf/0706.1062">CSN 2009, arXiv version</a> <span class="mk mk--pre">arXiv</span>). Put log<sub>10</sub> in place of ln and the formula returns 1 + 2.303 (α̂ − 1) instead. A tail whose correct answer is 2.5 would come out as 4.45 <span class="mk mk--ih">derived</span>.</p>
+          </div>
+          <div class="case">
+            <span class="no">4</span>
+            <h3>Mixed bases on one plot</h3>
+            <p>Both axes must use the same base. Plot log<sub>10</sub> y against ln x and the slope shrinks by a factor of 0.434 (that is log<sub>10</sub> e). Plot ln y against log<sub>10</sub> x and it grows by a factor of 2.303.</p>
+            <p>Plotting software usually hides this. On axes labelled 1, 10, 100, the base is a matter of labels only, and the slope you read off is the same in any base.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNITS -->
+  <section class="wrap sec" id="units" aria-labelledby="units-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Units of range</span><p class="note">This site states every scaling range in decades, that is, in factors of ten.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="units-h">Decades, doublings and e-folds measure the same range</h2>
+          <p>A scaling range is a distance along a log axis, so it too can be counted in any base. Two decades, a factor of 100, is 6.64 doublings or 4.61 steps of e (“e-folds”). The number changes with the unit; the range does not.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <span class="eyebrow">Converting: multiply by one number</span>
+            <div class="table-wrap" style="margin-top: var(--s-4)">
+              <table class="rd">
+                <thead><tr><th>You have</th><th class="n">→ log<sub>10</sub></th><th class="n">→ log<sub>2</sub></th><th class="n">→ ln</th></tr></thead>
+                <tbody>
+                  <tr><td>log<sub>10</sub> x</td><td class="n">1</td><td class="n">× 3.3219</td><td class="n">× 2.3026</td></tr>
+                  <tr><td>log<sub>2</sub> x</td><td class="n">× 0.30103</td><td class="n">1</td><td class="n">× 0.69315</td></tr>
+                  <tr><td>ln x</td><td class="n">× 0.43429</td><td class="n">× 1.4427</td><td class="n">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tcap">Handy to remember: log<sub>10</sub> 2 ≈ 0.301, so 2<sup>10</sup> ≈ 10<sup>3</sup>. Ten doublings are about three decades.</p>
+          </div>
+          <div class="card">
+            <span class="eyebrow">A fractal dimension has no base</span>
+            <p class="small" style="margin-top: var(--s-3)">The Koch curve has dimension D = log 4 ÷ log 3 ≈ 1.2619 <span class="status" data-s="P">P</span> (proved; <i>Mathematical fractals and their geometry</i>). Work it out in any base:</p>
+            <div class="table-wrap" style="margin-top: var(--s-3)">
+              <table class="rd">
+                <thead><tr><th>Base</th><th class="n">log 4</th><th class="n">log 3</th><th class="n">D</th></tr></thead>
+                <tbody>
+                  <tr><td>10</td><td class="n">0.60206</td><td class="n">0.47712</td><td class="n k">1.26186</td></tr>
+                  <tr><td>2</td><td class="n">2</td><td class="n">1.58496</td><td class="n k">1.26186</td></tr>
+                  <tr><td>e</td><td class="n">1.38629</td><td class="n">1.09861</td><td class="n k">1.26186</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tcap">Each step of the Koch construction adds a factor of 3 in scale. That is 0.48 decades, the report's figure, or 1.58 doublings, or 1.10 e-folds.</p>
+          </div>
+        </div>
+        <h3 class="sub">So why keep three bases? Each counts something natural</h3>
+        <div class="table-wrap">
+          <table class="rd">
+            <thead><tr><th>Base</th><th>Counts</th><th>Where this site meets it</th></tr></thead>
+            <tbody>
+              <tr><td>10</td><td>Factors of ten: orders of magnitude</td><td>Scaling ranges in decades; log–log axes labelled 1, 10, 100; earthquake magnitudes</td></tr>
+              <tr><td>2</td><td>Doublings and halvings</td><td>Box-counting with box sizes that halve at each step (“dyadic” boxes)</td></tr>
+              <tr><td>e</td><td>The unit calculus prefers</td><td>Maximum-likelihood formulas, growth rates, and most derivations in the reports</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Why e is “natural”: the slope of ln x is exactly 1/x, while the slope of log<sub>b</sub> x is 1/(x · ln b) and carries the conversion factor along.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Plain mathematics needs no source. The marked examples come from the research reports <i>Power law foundations and mechanisms</i>, <i>Earth and climate scaling laws</i> and <i>Mathematical fractals and their geometry</i>. Only links that appear in those reports are listed.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Sources for the marked examples</h2></div>
+        <ol class="sources">
+          <li><a href="https://matthewturner.org/ec1410/readings/Gabaix_QJE_1999.pdf">Gabaix 1999, Zipf's law for cities</a></li>
+          <li><a href="https://arxiv.org/pdf/0706.1062">Clauset, Shalizi &amp; Newman 2009, power-law distributions in empirical data (arXiv version)</a> <span class="mk mk--pre">arXiv</span></li>
+          <li><a href="https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity">USGS, earthquake magnitude, energy release and shaking intensity</a></li>
+        </ol>
+        <div class="two">
+          <a class="door door--found" href="foundations.html">
+            <span class="eyebrow" style="color: var(--math)">Section main page</span>
+            <h3>Foundations</h3>
+            <p class="small muted">What a power law is, why the exponent is the weakest evidence, and how the Foundations subpages fit together.</p>
+            <span class="go">Open the Foundations section <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="door door--found" href="foundations-fitting.html">
+            <span class="eyebrow" style="color: var(--math)">Companion subpage</span>
+            <h3>Fitting and testing</h3>
+            <p class="small muted">How to fit the slope this page reads: estimators, goodness of fit, and the three reporting checklists.</p>
+            <span class="go">Open fitting and testing <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+  var LN10 = Math.LN10, LN2 = Math.LN2;
+  var MINUS = "\u2212";
+  function $(id) { return document.getElementById(id); }
+  function sgn(v, d) { var s = Math.abs(v).toFixed(d); return (v < 0 && parseFloat(s) !== 0 ? MINUS : "") + s; }
+  function nice(v) { return String(+v.toPrecision(4)); }
+  function pickStep(len, maxTicks) { var c = [1, 2, 5, 10, 20]; for (var i = 0; i < c.length; i++) if (len / c[i] <= maxTicks) return c[i]; return 50; }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function watch(el, fn) { if (window.ResizeObserver) new ResizeObserver(fn).observe(el); else window.addEventListener("resize", fn); }
+
+  /* ---------- 1. hero: one power law in three bases ---------- */
+  (function () {
+    var svg = $("ll"), aIn = $("ll-a"), aOut = $("ll-ao"), rows = $("ll-rows"), read = $("ll-read"), mode = $("ll-mode");
+    var B = [
+      { name: "Base 10", u: LN10, sub: "10", txt: "log\u2081\u2080" },
+      { name: "Base 2", u: LN2, sub: "2", txt: "log\u2082" },
+      { name: "Base e", u: 1, sub: "", txt: "ln" }
+    ];
+    var LNC = Math.log(1000), LXMAX = Math.log(1000), LYMIN = Math.log(1e-7), LYMAX = Math.log(1e3);
+    var NPT = 13, SIG = 0.35, Z = [], R = rng(20261221);
+    for (var i = 0; i < NPT; i++) { var u1 = R() || 1e-12, u2 = R(); Z.push(Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2)); }
+    var alpha = 1.5, pts = false;
+
+    function points() { var o = []; for (var i = 0; i < NPT; i++) { var lx = i * LXMAX / (NPT - 1); o.push([lx, LNC - alpha * lx + SIG * Z[i]]); } return o; }
+    function fit(P, u) {
+      var n = P.length, mx = 0, my = 0, sxx = 0, sxy = 0, k;
+      for (k = 0; k < n; k++) { mx += P[k][0] / u; my += P[k][1] / u; }
+      mx /= n; my /= n;
+      for (k = 0; k < n; k++) { var dx = P[k][0] / u - mx; sxx += dx * dx; sxy += dx * (P[k][1] / u - my); }
+      var s = sxy / sxx; return { s: s, c: my - s * mx };
+    }
+    function axName(b, v) { return b.sub ? 'log<tspan font-size="9" dy="3">' + b.sub + '</tspan><tspan dy="-3"> ' + v + '</tspan>' : "ln " + v; }
+
+    function panel(x0, y0, w, h, b, idx, P, F) {
+      var ml = 46, mr = 10, mt = 22, mb = 32, iw = w - ml - mr, ih = h - mt - mb;
+      var xa = [0, LXMAX / b.u], ya = [LYMIN / b.u, LYMAX / b.u];
+      function X(v) { return x0 + ml + (v - xa[0]) / (xa[1] - xa[0]) * iw; }
+      function Y(v) { return y0 + mt + (ya[1] - v) / (ya[1] - ya[0]) * ih; }
+      var o = '<clipPath id="llc' + idx + '"><rect x="' + (x0 + ml) + '" y="' + (y0 + mt) + '" width="' + iw + '" height="' + ih + '"/></clipPath>';
+      o += '<text class="pt-title" x="' + (x0 + ml) + '" y="' + (y0 + 14) + '">' + b.name + '</text>';
+      var sx = pickStep(xa[1] - xa[0], 5), sy = pickStep(ya[1] - ya[0], 7), t;
+      for (t = Math.ceil(xa[0] / sx) * sx; t <= xa[1] + 1e-9; t += sx) {
+        o += '<line class="gl" x1="' + X(t).toFixed(1) + '" x2="' + X(t).toFixed(1) + '" y1="' + (y0 + mt) + '" y2="' + (y0 + mt + ih) + '"/>';
+        o += '<text class="tt" x="' + X(t).toFixed(1) + '" y="' + (y0 + mt + ih + 13) + '" text-anchor="middle">' + sgn(t, 0) + '</text>';
+      }
+      for (t = Math.ceil(ya[0] / sy) * sy; t <= ya[1] + 1e-9; t += sy) {
+        o += '<line class="gl" x1="' + (x0 + ml) + '" x2="' + (x0 + ml + iw) + '" y1="' + Y(t).toFixed(1) + '" y2="' + Y(t).toFixed(1) + '"/>';
+        o += '<text class="tt" x="' + (x0 + ml - 5) + '" y="' + (Y(t) + 4).toFixed(1) + '" text-anchor="end">' + sgn(t, 0) + '</text>';
+      }
+      o += '<rect class="frame" x="' + (x0 + ml) + '" y="' + (y0 + mt) + '" width="' + iw + '" height="' + ih + '"/>';
+      o += '<text class="axl" x="' + (x0 + ml + iw / 2) + '" y="' + (y0 + h - 4) + '" text-anchor="middle">' + axName(b, "x") + '</text>';
+      var cy = y0 + mt + ih / 2, cx = x0 + 11;
+      o += '<text class="axl" x="' + cx + '" y="' + cy + '" text-anchor="middle" transform="rotate(-90 ' + cx + ' ' + cy + ')">' + axName(b, "y") + '</text>';
+      var g = '<g clip-path="url(#llc' + idx + ')">';
+      // rise-over-run triangle on the exact line, x = 10 to 100
+      var ax = LN10 / b.u, bx = 2 * LN10 / b.u, ay = (LNC - alpha * LN10) / b.u, by = (LNC - 2 * alpha * LN10) / b.u;
+      g += '<path class="tri" d="M' + X(ax).toFixed(1) + ',' + Y(ay).toFixed(1) + 'H' + X(bx).toFixed(1) + 'V' + Y(by).toFixed(1) + 'Z"/>';
+      if (!pts) g += '<line class="line" x1="' + X(0) + '" y1="' + Y(LNC / b.u).toFixed(1) + '" x2="' + X(xa[1]) + '" y2="' + Y((LNC - alpha * LXMAX) / b.u).toFixed(1) + '"/>';
+      else {
+        g += '<line class="line" style="opacity:0.35" x1="' + X(0) + '" y1="' + Y(LNC / b.u).toFixed(1) + '" x2="' + X(xa[1]) + '" y2="' + Y((LNC - alpha * LXMAX) / b.u).toFixed(1) + '"/>';
+        g += '<line class="fit" x1="' + X(0) + '" y1="' + Y(F.c).toFixed(1) + '" x2="' + X(xa[1]) + '" y2="' + Y(F.c + F.s * xa[1]).toFixed(1) + '"/>';
+        P.forEach(function (p) { g += '<circle class="dot" r="2.8" cx="' + X(p[0] / b.u).toFixed(1) + '" cy="' + Y(p[1] / b.u).toFixed(1) + '"/>'; });
+      }
+      g += '</g>';
+      o += g;
+      var run = bx - ax, rise = by - ay;
+      o += '<text class="lab" x="' + ((X(ax) + X(bx)) / 2).toFixed(1) + '" y="' + (Y(ay) - 5).toFixed(1) + '" text-anchor="middle">run ' + run.toFixed(2) + '</text>';
+      var ry = Math.min(Y(by), y0 + mt + ih - 4), my = (Y(ay) + ry) / 2;
+      o += '<text class="lab" x="' + (X(bx) + 5).toFixed(1) + '" y="' + (my + 4).toFixed(1) + '">rise ' + sgn(rise, 2) + '</text>';
+      var sl = pts ? F.s : rise / run;
+      o += '<text class="slope" x="' + (x0 + ml + 6) + '" y="' + (y0 + mt + ih - 8) + '">' + (pts ? "fitted slope " : "slope ") + sgn(sl, 3) + '</text>';
+      return o;
+    }
+
+    function draw() {
+      var W = svg.clientWidth; if (!W) return;
+      var stacked = W < 600, gap = 12, H, o = "", P = pts ? points() : null;
+      var F = B.map(function (b) { return P ? fit(P, b.u) : null; });
+      if (stacked) {
+        var ph = 210; H = 3 * ph + 2 * gap;
+        B.forEach(function (b, i) { o += panel(0, i * (ph + gap), W, ph, b, i, P, F[i]); });
+      } else {
+        var pw = (W - 2 * gap) / 3; H = 330;
+        B.forEach(function (b, i) { o += panel(i * (pw + gap), 0, pw, H, b, i, P, F[i]); });
+      }
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.style.height = H + "px";
+      var title = svg.querySelector("title");
+      svg.innerHTML = o;
+      if (title) svg.insertBefore(title, svg.firstChild);
+      rows.innerHTML = B.map(function (b, i) {
+        var run = LN10 / b.u, rise = -alpha * LN10 / b.u;
+        return '<tr><td>' + (b.sub ? 'log<sub>' + b.sub + '</sub>' : 'ln') + '</td><td class="n">' + run.toFixed(3) + '</td><td class="n">' + sgn(rise, 3) + '</td><td class="n k">' + sgn(rise / run, 3) + '</td><td class="n">' + (LNC / b.u).toFixed(3) + '</td></tr>';
+      }).join("");
+      if (!pts) {
+        read.innerHTML = "In base 10 the run from x = 10 to 100 is 1 unit; in base 2 it is 3.322; in base e, 2.303. The rise changes by the same factor each time. So the slope is <b>" + sgn(-alpha, 2) + "</b> in every panel, and the three pictures are the same picture with different numbers on the axes. Only the height where the line meets x = 1 depends on the base.";
+      } else {
+        read.innerHTML = "Each panel fits its own straight line, in its own units. The three fitted slopes are <b>" + F.map(function (f) { return sgn(f.s, 3); }).join(", ") + "</b>. The scatter pulls the fit away from the true " + sgn(-alpha, 2) + ", but by the same amount in every base.";
+      }
+    }
+    aIn.addEventListener("input", function () { alpha = parseFloat(aIn.value); aOut.textContent = alpha.toFixed(2); draw(); });
+    mode.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      pts = b.getAttribute("data-v") === "pts";
+      Array.prototype.forEach.call(mode.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      draw();
+    });
+    watch(svg, draw);
+    draw();
+  })();
+
+  /* ---------- 2. the rulers ---------- */
+  (function () {
+    var A = Math.log(0.1), Bm = Math.log(1000);
+    var s = $("rul"), xr = $("rul-xr"), xn = $("rul-xn"), br = $("rul-br"), bo = $("rul-bo"), rt = $("rul-rows"), note = $("rul-note");
+    var lx = Math.log(100), lb = Math.log(3), drag = false, geo = null;
+    var BL0 = Math.log(1.1), BL1 = Math.log(20);
+    function fmtX(x) { return x < 10 ? String(+x.toFixed(3)) : x < 100 ? String(+x.toFixed(2)) : String(+x.toFixed(1)); }
+    function bval() { return Math.exp(lb); }
+    function bases() {
+      var bb = nice(+bval().toFixed(2));
+      return [
+        { k: "10", u: LN10, unit: "\u00d710", h: "log<sub>10</sub>" },
+        { k: "2", u: LN2, unit: "\u00d72", h: "log<sub>2</sub>" },
+        { k: "e", u: 1, unit: "\u00d7e (2.718)", h: "ln" },
+        { k: bb, u: lb, unit: "\u00d7" + bb, h: "log<sub>b</sub>", own: true }
+      ];
+    }
+    function svgName(b) { return b.k === "e" ? "ln" : 'log<tspan dy="5" font-size="11">' + b.k + '</tspan>'; }
+    var snaps = [], d, m, q;
+    for (d = -1; d <= 3; d++) for (m = 1; m <= 9; m++) snaps.push(Math.log(m * Math.pow(10, d)));
+    for (q = -3; q <= 9; q++) snaps.push(q * LN2);
+    for (q = -2; q <= 6; q++) snaps.push(q);
+
+    function draw() {
+      var W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+      s.setAttribute("viewBox", "0 0 " + W + " " + H);
+      var nar = W < 560, L = nar ? 60 : 92, Rm = nar ? 18 : 28, top = 50, gap = nar ? 7 : 11, bs = bases(), n = bs.length + 1;
+      var rh = (H - top - 6 - gap * (n - 1)) / n, span = W - L - Rm;
+      function X(l) { return L + (l - A) / (Bm - A) * span; }
+      geo = { L: L, span: span, W: W };
+      var x0 = X(0), cx = X(lx);
+      function tk(x, y, h, w) { return '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + y + '" y2="' + (y + h).toFixed(1) + '" stroke-width="' + w + '"/>'; }
+      var bodies = "", o = "", t = "", i, y;
+      for (i = 0; i < n; i++) { y = top + i * (rh + gap); bodies += '<rect class="body" x="4" y="' + y + '" width="' + (W - 8) + '" height="' + rh.toFixed(1) + '" rx="4"/>'; }
+      y = top;
+      o += '<text class="nm" x="12" y="' + (y + rh * 0.45) + '">x</text>' + (nar ? '' : '<text class="un" x="12" y="' + (y + rh * 0.45 + 16) + '">numbers</text>');
+      for (d = -1; d <= 3; d++) for (m = 1; m <= 9; m++) {
+        var v = m * Math.pow(10, d); if (v > 1000.0001) break;
+        var px = X(Math.log(v));
+        t += tk(px, y, rh * (m === 1 ? 0.5 : m === 5 ? 0.36 : 0.24), m === 1 ? 1.8 : 1);
+        if (m === 1 || (!nar && (m === 2 || m === 5))) o += '<text class="lab" x="' + px.toFixed(1) + '" y="' + (y + rh * 0.5 + 16) + '">' + nice(v) + '</text>';
+      }
+      bs.forEach(function (b, j) {
+        var yy = top + (j + 1) * (rh + gap), u = b.u, sp = u / (Bm - A) * span;
+        o += '<text class="nm" x="12" y="' + (yy + rh * 0.45) + '">' + svgName(b) + '</text><text class="un" x="12" y="' + (yy + rh * 0.45 + 17) + '">' + (nar ? b.unit.split(" ")[0] : "unit " + b.unit.split(" ")[0]) + '</text>';
+        var st = [1, 2, 5, 10, 20, 50, 100].filter(function (qq) { return sp * qq >= (nar ? 26 : 30); })[0] || 200;
+        var kmin = Math.ceil(A / u - 1e-9), kmax = Math.floor(Bm / u + 1e-9);
+        var minor = sp >= 70 ? 10 : sp >= 26 ? 2 : 0, k;
+        if (minor) for (k = Math.ceil(A / u * minor); k <= Math.floor(Bm / u * minor); k++) { if (k % minor) t += tk(X(k / minor * u), yy, rh * (minor === 10 && k % 5 ? 0.16 : 0.26), 1); }
+        for (k = kmin; k <= kmax; k++) {
+          var lab = k % st === 0; if (!lab && sp < 4) continue;
+          var ppx = X(k * u);
+          t += tk(ppx, yy, rh * (lab ? 0.5 : 0.34), lab ? 1.8 : 1);
+          if (lab) o += '<text class="lab" x="' + ppx.toFixed(1) + '" y="' + (yy + rh * 0.5 + 16) + '">' + sgn(k, 0) + '</text>';
+        }
+        o += '<rect class="unit" x="' + Math.min(x0, X(u)).toFixed(1) + '" y="' + (yy + rh - 8).toFixed(1) + '" width="' + Math.max(2, Math.abs(X(u) - x0)).toFixed(1) + '" height="6" rx="1"/>';
+      });
+      var bl = Math.min(x0, cx), bw = Math.abs(cx - x0), extra = "";
+      extra += '<rect class="dist" x="' + bl.toFixed(1) + '" y="' + top + '" width="' + bw.toFixed(1) + '" height="' + (H - top - 6).toFixed(1) + '"/>';
+      if (bw > 3) extra += '<path class="brk" d="M' + x0.toFixed(1) + ',' + (top - 4) + 'v-8M' + x0.toFixed(1) + ',' + (top - 8) + 'H' + cx.toFixed(1) + 'M' + cx.toFixed(1) + ',' + (top - 4) + 'v-8"/>';
+      if (bw > 70) extra += '<text class="brkt" x="' + x0.toFixed(1) + '" y="' + (top - 14) + '" text-anchor="' + (cx >= x0 ? "end" : "start") + '" dx="' + (cx >= x0 ? -5 : 5) + '">from 1</text>';
+      extra += '<line class="hair" x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + (top - 2) + '" y2="' + (H - 4) + '"/>';
+      var hl = "x = " + fmtX(Math.exp(lx)), hw = hl.length * 4.2 + 12;
+      var hx = Math.max(hw, Math.min(W - hw, cx));
+      extra += '<rect class="hand" x="' + (hx - hw).toFixed(1) + '" y="4" width="' + (2 * hw).toFixed(1) + '" height="26" rx="13"/><text class="handt" x="' + hx.toFixed(1) + '" y="22">' + hl + '</text>';
+      bs.forEach(function (b, j) {
+        var yy = top + (j + 1) * (rh + gap), txt = sgn(lx / b.u, 3), w = txt.length * 7.6 + 12, right = cx + 8 + w < W - 8;
+        var ppx = right ? cx + 6 : cx - 6 - w, ppy = yy + rh - 34;
+        extra += '<rect class="pill" x="' + ppx.toFixed(1) + '" y="' + ppy.toFixed(1) + '" width="' + w.toFixed(1) + '" height="22" rx="4"/><text class="pillt" x="' + (ppx + w / 2).toFixed(1) + '" y="' + (ppy + 15.5).toFixed(1) + '">' + txt + '</text>';
+      });
+      // order: ruler bodies, ticks, labels, then the band, cursor and readings on top
+      s.innerHTML = bodies + '<g class="tk">' + t + '</g>' + o + extra;
+    }
+
+    function update(src) {
+      draw();
+      if (src !== "range") xr.value = Math.round((lx - A) / (Bm - A) * 2000);
+      if (src !== "num") xn.value = fmtX(Math.exp(lx));
+      br.value = Math.round((lb - BL0) / (BL1 - BL0) * 1000);
+      bo.textContent = nice(+bval().toFixed(2));
+      var one = Math.abs(lx) < 1e-9, r10 = lx / LN10;
+      rt.innerHTML = bases().map(function (b) {
+        return '<tr><td>' + b.h + (b.own ? ' <span class="muted">(b = ' + b.k + ')</span>' : '') + '</td><td>' + b.unit + '</td><td class="n">' + sgn(lx / b.u, 3) + '</td><td class="n k">' + (one ? "\u2014" : sgn((lx / b.u) / r10, 4)) + '</td></tr>';
+      }).join("");
+      var xs = fmtX(Math.exp(lx));
+      note.innerHTML = one ? "At x = 1 the band has no length, so every log reads 0, in any unit."
+        : "The band from 1 to " + xs + " has one length. It reads " + sgn(r10, 3) + " in \u00d710 steps and " + sgn(lx / LN2, 3) + " in \u00d72 steps, because a \u00d72 step is shorter. Move x anywhere: the readings change, but <b>the last column never does</b>. That fixed ratio is the whole difference between the bases."
+          + (lx < 0 ? " Left of 1 the distance runs backwards, so every log is negative." : "");
+    }
+    function setFromPx(px) {
+      var l = A + (px - geo.L) / geo.span * (Bm - A); l = Math.max(A, Math.min(Bm, l));
+      var near = snaps.reduce(function (a, c) { return Math.abs(c - l) < Math.abs(a - l) ? c : a; }, snaps[0]);
+      if (Math.abs(near - l) / (Bm - A) * geo.span < 5) l = near;
+      lx = l; update();
+    }
+    s.addEventListener("pointerdown", function (e) { if (!geo) return; drag = true; s.setPointerCapture(e.pointerId); setFromPx(e.clientX - s.getBoundingClientRect().left); });
+    s.addEventListener("pointermove", function (e) { if (drag) setFromPx(e.clientX - s.getBoundingClientRect().left); });
+    s.addEventListener("pointerup", function () { drag = false; });
+    s.addEventListener("pointercancel", function () { drag = false; });
+    xr.addEventListener("input", function () { lx = A + xr.value / 2000 * (Bm - A); update("range"); });
+    xn.addEventListener("input", function () { var v = parseFloat(xn.value); if (v >= 0.1 && v <= 1000) { lx = Math.log(v); update("num"); } });
+    br.addEventListener("input", function () { lb = BL0 + br.value / 1000 * (BL1 - BL0); update(); });
+    $("rul-xp").innerHTML = [["0.5", 0.5], ["2", 2], ["e", Math.E], ["8", 8], ["10", 10], ["100", 100], ["1000", 1000]].map(function (p) { return '<button type="button" data-v="' + p[1] + '">x = ' + p[0] + '</button>'; }).join("");
+    $("rul-xp").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { lx = Math.log(+b.getAttribute("data-v")); update(); } });
+    $("rul-bp").innerHTML = [3, 4, 16].map(function (v) { return '<button type="button" data-v="' + v + '">b = ' + v + '</button>'; }).join("");
+    $("rul-bp").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { lb = Math.log(+b.getAttribute("data-v")); update(); } });
+    watch(s, draw);
+    update();
+  })();
+
+  /* ---------- 3. the stretch graph ---------- */
+  (function () {
+    var A = Math.log(0.1), Bm = Math.log(1000);
+    var g = $("st"), kr = $("st-k"), ko = $("st-ko"), km = $("st-km"), kp = $("st-kp"), lin = $("st-lin"), lgx = $("st-lgx");
+    var k = 1, logx = false;
+    var refs = [
+      { n: "log\u2081\u2080 x", u: LN10, dash: "7 5", t: 1 },
+      { n: "ln x", u: 1, dash: "2 4", t: LN10 },
+      { n: "log\u2082 x", u: LN2, dash: "12 4 2 4", t: LN10 / LN2 }
+    ];
+    function draw() {
+      var W = g.clientWidth, H = g.clientHeight; if (!W || !H) return;
+      g.setAttribute("viewBox", "0 0 " + W + " " + H);
+      var nar = W < 520, ml = 40, mr = nar ? 64 : 80, mt = 16, mb = 34, pw = W - ml - mr, ph = H - mt - mb;
+      var xa = logx ? [A, Bm] : [0, 16], ya = logx ? [-4, 10] : [-3, 5];
+      function X(v) { return ml + ((logx ? Math.log(v) : v) - xa[0]) / (xa[1] - xa[0]) * pw; }
+      function Y(y) { return mt + (ya[1] - y) / (ya[1] - ya[0]) * ph; }
+      var o = '<defs><clipPath id="stc"><rect x="' + ml + '" y="' + mt + '" width="' + pw + '" height="' + ph + '"/></clipPath></defs>';
+      var ys = ph < 260 ? 2 : 1, y;
+      for (y = ya[0]; y <= ya[1]; y++) { if (y % ys) continue; o += '<line class="' + (y === 0 ? "g0" : "gl") + '" x1="' + ml + '" x2="' + (ml + pw) + '" y1="' + Y(y).toFixed(1) + '" y2="' + Y(y).toFixed(1) + '"/><text class="tt" x="' + (ml - 8) + '" y="' + (Y(y) + 4).toFixed(1) + '" text-anchor="end">' + sgn(y, 0) + '</text>'; }
+      var xt = logx ? [0.1, 1, 10, 100, 1000] : (nar ? [0, 4, 8, 12, 16] : [0, 2, 4, 6, 8, 10, 12, 14, 16]);
+      xt.forEach(function (v) { o += '<text class="tt" x="' + X(v).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + v + '</text>'; });
+      o += '<line class="g1" x1="' + X(1).toFixed(1) + '" x2="' + X(1).toFixed(1) + '" y1="' + mt + '" y2="' + (mt + ph) + '"/>';
+      function path(f) {
+        var dd = "";
+        for (var i = 0; i <= 400; i++) {
+          var tt = i / 400, v = logx ? Math.exp(xa[0] + tt * (xa[1] - xa[0])) : Math.max(0.0005, xa[0] + tt * (xa[1] - xa[0]));
+          var yy = Math.max(ya[0] - 2, Math.min(ya[1] + 2, f(v)));
+          dd += (dd ? "L" : "M") + X(v).toFixed(1) + "," + Y(yy).toFixed(1);
+        }
+        return dd;
+      }
+      var vend = logx ? 1000 : 16, used = [];
+      refs.forEach(function (r) {
+        var hit = Math.abs(r.t - k) < 0.006;
+        o += '<path clip-path="url(#stc)" class="ref' + (hit ? " hit" : "") + '" stroke-dasharray="' + r.dash + '" d="' + path(function (v) { return Math.log(v) / r.u; }) + '"/>';
+        var yy = Math.min(mt + ph - 4, Math.max(mt + 10, Y(Math.log(vend) / r.u))); used.push(yy);
+        o += '<text class="cl' + (hit ? " hit" : "") + '" x="' + (ml + pw + 8) + '" y="' + (yy + 4).toFixed(1) + '">' + r.n + '</text>';
+      });
+      o += '<path clip-path="url(#stc)" class="cur" d="' + path(function (v) { return k * Math.log(v) / LN10; }) + '"/>';
+      var my = Y(k * Math.log(vend) / LN10);
+      if (my >= mt && my <= mt + ph) {
+        var guard = 0;
+        while (used.some(function (u) { return Math.abs(u - my) < 15; }) && guard++ < 40) my -= 4;
+        o += '<text class="cl cur-l" x="' + (ml + pw + 8) + '" y="' + (my + 4).toFixed(1) + '">k\u00b7log\u2081\u2080 x</text>';
+      }
+      o += '<circle class="one" cx="' + X(1).toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="5"/><text class="onet" x="' + (X(1) + 10).toFixed(1) + '" y="' + (Y(0) + 20).toFixed(1) + '">all are 0 at x = 1</text>';
+      g.innerHTML = o;
+    }
+    var targets = [[1, "This is log<sub>10</sub> x itself."], [LN10, "Exactly ln x: k = ln 10 = 2.3026."], [LN10 / LN2, "Exactly log<sub>2</sub> x: k = log<sub>2</sub> 10 = 3.3219."]];
+    function setK(v) {
+      k = v; kr.value = v; ko.textContent = "k = " + v.toFixed(3);
+      var hit = targets.filter(function (t) { return Math.abs(t[0] - v) < 0.006; })[0];
+      var b = Math.pow(10, 1 / v);
+      km.innerHTML = (hit ? "<b>" + hit[1] + "</b> " : "") + "Any k gives some base: k\u00b7log<sub>10</sub> x = log<sub>b</sub> x with b = 10<sup>1/k</sup> = " + (b < 1e4 ? nice(b) : b.toExponential(2)) + ".";
+      draw();
+    }
+    kr.addEventListener("input", function () { setK(+kr.value); });
+    kp.innerHTML = [["log\u2081\u2080 (k = 1)", 1], ["ln (k = 2.303)", LN10], ["log\u2082 (k = 3.322)", LN10 / LN2]].map(function (p) { return '<button type="button" data-v="' + p[1] + '">' + p[0] + '</button>'; }).join("");
+    var still = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: true };
+    kp.addEventListener("click", function (e) {
+      var bt = e.target.closest("button"); if (!bt) return;
+      var v = +bt.getAttribute("data-v");
+      if (still.matches) { setK(v); return; }
+      var k0 = k, t0 = performance.now();
+      function step(now) { var t = Math.min(1, (now - t0) / 650), q = 1 - Math.pow(1 - t, 3); setK(k0 + (v - k0) * q); if (t < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+    function setAx(v) { logx = v; lin.setAttribute("aria-pressed", String(!v)); lgx.setAttribute("aria-pressed", String(v)); draw(); }
+    lin.addEventListener("click", function () { setAx(false); });
+    lgx.addEventListener("click", function () { setAx(true); });
+    watch(g, draw);
+    setK(1);
+  })();
+
+  /* ---------- 4. the step drawings ---------- */
+  (function () {
+    function hops(id, labels, step) {
+      var el = $(id), x0 = 30, dx = 300 / (labels.length - 1);
+      var o = '<line class="ax" x1="20" x2="340" y1="78" y2="78"/>';
+      labels.forEach(function (t, i) {
+        var x = x0 + i * dx;
+        o += '<line class="ax" x1="' + x + '" x2="' + x + '" y1="70" y2="86"/><text x="' + x + '" y="108" text-anchor="middle">' + t + '</text>';
+        if (i) o += '<path class="arc" d="M' + (x - dx + 6) + ',68 Q' + (x - dx / 2) + ',20 ' + (x - 6) + ',68"/><path class="arh" d="M' + (x - 6) + ',68 l-9,-4 l3,-7z"/><text class="stp" x="' + (x - dx / 2) + '" y="36" text-anchor="middle">' + step + '</text>';
+      });
+      el.innerHTML = o;
+    }
+    hops("hop1", ["1", "10", "100", "1000"], "\u00d710");
+    hops("hop2", ["1", "2", "4", "8"], "\u00d72");
+    var el = $("hop3"), x0 = 20, len = 300, u2 = len / 3, u10 = u2 * LN10 / LN2, o = "", i;
+    o += '<rect class="bar" x="' + x0 + '" y="48" width="' + len + '" height="14" rx="2"/><text x="' + (x0 + len + 6) + '" y="60">8</text>';
+    for (i = 0; i <= 3; i++) o += '<line class="t2" x1="' + (x0 + i * u2) + '" x2="' + (x0 + i * u2) + '" y1="30" y2="48"/><text class="t2t" x="' + (x0 + i * u2) + '" y="24" text-anchor="middle">' + i + '</text>';
+    for (i = 0; i * 0.25 * u10 <= len + 1; i++) o += '<line class="t10" x1="' + (x0 + i * 0.25 * u10) + '" x2="' + (x0 + i * 0.25 * u10) + '" y1="62" y2="80"/><text class="t10t" x="' + (x0 + i * 0.25 * u10) + '" y="98" text-anchor="middle">' + (i * 0.25) + '</text>';
+    o += '<text class="t10t" x="' + (x0 + len) + '" y="118" text-anchor="end">log\u2081\u2080 8 = 0.903</text><text class="t2t" x="' + (x0 + len + 6) + '" y="38">log\u2082</text>';
+    el.innerHTML = o;
+  })();
+})();
+</script>
+</body>
+</html>

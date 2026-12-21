@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Report: Metabolic scaling and transport networks · Scale</title>
+<meta name="description" content="Curvature and finite networks dethrone the three-quarter law">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .report { padding-block: var(--s-7) var(--s-8); }
+  .report .lead-note { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); border-left: 3px solid var(--rule);
+    padding: var(--s-3) var(--s-4); margin-block: var(--s-4) var(--s-6); max-width: 75ch; }
+  .report h1 { font-size: clamp(2rem, 4.4vw, 3rem); max-width: 26ch; }
+  .report h2 { margin-top: var(--s-7); } .report h3 { margin-top: var(--s-5); }
+  .report p, .report li { max-width: 78ch; overflow-wrap: break-word; }
+  .report h1, .report h2, .report h3 { overflow-wrap: break-word; }
+  .report .scroll { overflow-x: auto; margin-block: var(--s-4); }
+  .report table { border-collapse: collapse; font-family: var(--f-ui); font-size: 0.82rem; min-width: 100%; }
+  .report th, .report td { border-bottom: 1px solid var(--rule); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+  .report th { position: sticky; top: 0; background: var(--paper); }
+  .report a { overflow-wrap: anywhere; }
+  .report .toc { font-family: var(--f-ui); font-size: var(--t-sm); margin-block: var(--s-4); padding-left: 1.6em; }
+  .report .toc a { color: var(--ink-2); }
+  .report code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header" data-section="life" data-page="Research report"></header>
+<main class="wrap report">
+<p class="eyebrow">Research report</p>
+<h1 id="curvature-and-finite-networks-dethrone-the-three-quarter-law">Curvature and finite networks dethrone the three-quarter law</h1><p class="lead-note">The research report behind the site's pages, written by Claude, an AI model, from the sources it cites; its reference list is at the end. AI can get things wrong: check the original source before relying on a claim. Corrections are dated in the report's own corrections table.</p><nav aria-label="Contents"><ol class="toc"><li><a href="#three-standards-decide-what-each-claim-is-worth">Three standards decide what each claim is worth</a></li><li><a href="#metabolic-rate-scales-between-two-thirds-and-one-depending-on-who-when-and-how">Metabolic rate scales between two-thirds and one, depending on who, when and how</a></li><li><a href="#the-fractal-network-derivation-survives-as-algebra-not-as-biology">The fractal-network derivation survives as algebra, not as biology</a></li><li><a href="#real-branching-networks-are-self-similar-for-about-ten-to-sixteen-generations">Real branching networks are self-similar for about ten to sixteen generations</a></li><li><a href="#cells-hold-their-size-while-their-metabolic-rate-is-pushed-down-from-outside">Cells hold their size while their metabolic rate is pushed down from outside</a></li><li><a href="#a-billion-heartbeats-holds-for-non-primate-placentals-within-a-factor-of-15">A billion heartbeats holds for non-primate placentals within a factor of 1.5</a></li><li><a href="#trees-obey-metabolic-allometry-individually-forests-follow-demography">Trees obey metabolic allometry individually, forests follow demography</a></li><li><a href="#only-curvature-simpson-structure-and-a-few-mechanism-tests-pass-the-full-checklist">Only curvature, Simpson structure and a few mechanism tests pass the full checklist</a></li><li><a href="#veritasiums-video-gets-the-arithmetic-right-and-the-universality-wrong">Veritasium's video gets the arithmetic right and the universality wrong</a></li><li><a href="#where-the-research-notes-disagree-and-which-citations-were-wrong">Where the research notes disagree, and which citations were wrong</a></li><li><a href="#study-designs-that-a-fractal-measurer-can-run">Study designs that a fractal measurer can run</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#verify-before-citing">Verify before citing</a></li></ol></nav>
+<p>As of 2026, no universal metabolic exponent exists. The branching-network theory built to explain 3/4 holds as asymptotic algebra, but real bodies do not satisfy it. For mammalian basal metabolic rate (BMR), published exponents run from <strong>0.67 to about 0.76</strong>. Where an estimate falls depends on how the data were screened, temperature-corrected, binned, fitted and phylogenetically controlled. The log–log relation is <strong>convex</strong>: the local exponent rises from about <strong>0.57 in small mammals to 0.87 in large ones</strong> across 637 species (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010</a>). The exponent also depends on metabolic state, from 0.65 for cold-induced maximum to 0.87 for exercise maximum (<a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">White &amp; Seymour 2005</a>). Across 3,965 eukaryote species the slope is <strong>0.96</strong>, near-isometric, even though many groups scale sublinearly internally (<a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019</a>). Plant respiration bends the other way, from about 1 in seedlings to about 0.8 in giant trees (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/mori2010a.pdf">Mori et al. 2010</a>).</p>
+<p>The West–Brown–Enquist (WBE) model gives exactly 3/4 only with infinitely many branching levels. With realistic network sizes it predicts <strong>0.81</strong>, which lies outside every empirical confidence interval, and it predicts curvature of the wrong sign; its own sympathizers showed this (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000171">Savage et al. 2008</a>). Direct measurements of lungs, arteries and trees support the WBE radius rules regime by regime. They reject its symmetry and space-filling length rules. They also show genuine self-similarity over roughly <strong>10–16 airway generations</strong> and <strong>3–11 vascular levels</strong>, about 1–3 decades of radius, not the 25–34 levels the finite model assumes.</p>
+<p>Life-history and cell-level results point the same way. The "billion heartbeats" regularity holds only for non-primate placental mammals, within a factor of about 1.5. Per-cell metabolic rate falls with body mass less steeply than network theory requires, and the fall disappears in culture. Forest size distributions follow demography and light competition, not network space-filling.</p>
+<p>Judged against the standards set out below, almost every result here is a strong <em>descriptive</em> claim. A handful reach the <em>constraint</em> level, and no transport-network explanation of the exponent has reached the <em>causal</em> level.</p>
+<h2 id="three-standards-decide-what-each-claim-is-worth">Three standards decide what each claim is worth</h2>
+<p>This report grades claims against three instruments carried over from the earlier Foundations work. Each is restated here so the report stands alone.</p>
+<p><strong>The scaling-relation checklist</strong> asks eight things of any fitted exponent:</p>
+<ul>
+<li>the line-fitting method and its purpose, reporting both ordinary least squares (OLS) and standardized major axis (SMA) with confidence intervals, since |b_SMA| = |b_OLS|/|r| (<a href="https://mathcs.holycross.edu/~little/MONT201718/envmodbackup/Warton_et_al-2006-Biological_Reviews.pdf">Warton et al. 2006</a>);</li>
+<li>the error structure;</li>
+<li>non-independence, handled with phylogenetic generalized least squares (PGLS) or random slopes by group, with within- and across-group exponents both reported;</li>
+<li>curvature, tested by comparing linear, quadratic and segmented models and reporting the local exponent at a stated reference mass;</li>
+<li>range, with at least two decades, n, and the SE implied by range and n (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>);</li>
+<li>a slope test appropriate to the estimator;</li>
+<li>data collapse, where a second variable exists;</li>
+<li>a residual runs test rather than R².</li>
+</ul>
+<p><strong>The fractal-dimension checklist</strong> asks:</p>
+<ul>
+<li>which dimension and which representation were used;</li>
+<li>the scale window, with a local-slope plot and its plateau length (a plateau shorter than a decade is not evidence);</li>
+<li>a null model with matched occupancy, because random patterns show one to two decades of apparent scaling (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996</a>);</li>
+<li>benchmarking on synthetic fractals, because roughly 10% residual bias is expected even with good practice (<a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato et al. 2000</a>);</li>
+<li>uncertainty from replication across objects, not from the regression SE.</li>
+</ul>
+<p><strong>The three levels of explanation</strong> separate:</p>
+<ul>
+<li><em>descriptive</em> claims: Y scales as X^α over a stated range, with the power law preferred over alternatives;</li>
+<li><em>constraint</em> claims: α is what constraint C forces, shown by α staying invariant while everything but C's inputs varies;</li>
+<li><em>causal</em> claims: a mechanism with independently verified preconditions, where an intervention on its parameter moves the exponent as predicted.</li>
+</ul>
+<p>Verification flags from the research notes are kept visible throughout. Several publishers (PNAS, Wiley, the Royal Society, Science, APS, PubMed) blocked automated access. Any number marked <strong>[unverified]</strong> was not re-read from its primary source this session. Every such number also appears in the consolidated table at the end.</p>
+<h2 id="metabolic-rate-scales-between-two-thirds-and-one-depending-on-who-when-and-how">Metabolic rate scales between two-thirds and one, depending on who, when and how</h2>
+<h3 id="the-34-began-as-a-13-species-fit-then-was-rounded-and-voted-in">The 3/4 began as a 13-species fit, then was rounded and voted in</h3>
+<p>The canonical exponent rests on small, taxonomically narrow datasets. Kleiber's 1932 analysis used <strong>13 species, mostly domestic mammals and a few birds, spanning 3.7 decades of mass</strong>, and gave b = 0.74. Brody's 1945 compilation gave <strong>0.731 ± 0.011</strong> over <strong>69 species and 5.4 decades</strong> (<a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">White &amp; Seymour 2005</a>). The attribution of the 69 species to Brody 1945 should be checked against that review's table. White and Seymour argue that "the widespread use and acceptance of Kleiber's exponent can probably be attributed to a remarkably tight regression fit," an r² of about 0.999 on 13 points (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC153045">White &amp; Seymour 2003</a>).</p>
+<p>Kleiber's 1947 recommendation of W^0.75 as "metabolic body size" was partly a convenience rounding. A 1964 energy-metabolism symposium then adopted kg^0.75 as the animal-nutrition standard by vote. The vote is described in reviews, but its wording and tally are <strong>[unverified]</strong>.</p>
+<p>Hemmingsen's 1960 extension to unicells drew three parallel 0.75 lines across 18 orders of magnitude, for unicells, ectotherms and endotherms (<a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">White &amp; Seymour 2005</a>). The notes record that the common slope was largely assumed rather than estimated per group <strong>[unverified]</strong>.</p>
+<p>Against the checklist, Kleiber's fit fails on almost every item: n, range, phylogeny, curvature and error model. Its r² is exactly the kind of statistic the checklist says to ignore.</p>
+<h3 id="mammal-bmr-lands-anywhere-from-067-to-076-because-the-relation-is-curved">Mammal BMR lands anywhere from 0.67 to 0.76 because the relation is curved</h3>
+<p>Five analytical choices move the mammalian BMR exponent:</p>
+<ol>
+<li><strong>Screening for true basal conditions.</strong> Excluding ruminants and other large herbivores that are hard to make post-absorptive matters. Including them "both inflates b and increases variation around the calculated trendline" (<a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">White &amp; Seymour 2005</a>).</li>
+<li><strong>Temperature correction.</strong></li>
+<li><strong>Binning versus species-level points.</strong></li>
+<li><strong>Phylogenetic control.</strong></li>
+<li><strong>Linear versus quadratic model form.</strong></li>
+</ol>
+<p>White and Seymour cut 619 species in 19 orders to 469, excluding Artiodactyla, Macropodidae, Lagomorpha and Soricidae. They normalized to 36.2 °C with Q10 = 3. The result was <strong>0.67 overall, 0.68 across species and 0.65 across orders</strong>. These values differ from 3/4 but not from 2/3 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC153045">White &amp; Seymour 2003</a>).</p>
+<p>Savage et al. 2004 averaged within equal log-mass bins, which up-weights the sparse large-mass tail. They recovered about 0.737, against about 0.71 for raw data, on about 626 species <strong>[both values unverified]</strong>.</p>
+<p>Phylogenetically informed analyses usually land between the two classic values:</p>
+<ul>
+<li>White, Blackburn and Seymour 2009 report about 0.72 and reject both 2/3 and 3/4 (title confirmed; value <strong>[unverified]</strong>).</li>
+<li>Capellini, Venditti and Barton 2010 report about 0.71 for both BMR and field metabolic rate (FMR) <strong>[unverified]</strong>.</li>
+<li>Sieg et al. 2009 report 0.67–0.75 depending on regression model <strong>[unverified]</strong>.</li>
+</ul>
+<p>Isaac and Carbone's meta-regression concluded that most of the controversy is methodological. The record is confirmed; its content is <strong>[unverified]</strong>.</p>
+<p>Curvature resolves the dispute rather than adjudicating it. Kolokotrones, Savage, Deeds and Fontana fitted log B = b₀ + b₁ log M + b₂ (log M)² + b_T/T to 637 species from McNab's compilation, 447 of which had body temperatures. They found the relation "not a pure power law, even after accounting for body temperature." They also found that "data sets with fewer large mammals tend to exhibit smaller exponents than ones weighting large mammals more heavily." The local exponent rises from about <strong>0.57 to 0.87</strong> across the range, and the Arrhenius term gives an effective activation energy of <strong>21.9 ± 3.2 kcal/mol</strong>, about 0.95 eV (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010</a>).</p>
+<p><strong>The two research notes quote different coefficients from this paper, and both are right for different model specifications:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>b₁ (linear)</th>
+<th>b₂ (quadratic)</th>
+<th>P for b₂</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Without the temperature term (637 species)</td>
+<td>0.5400 (SE 0.0295)</td>
+<td><strong>0.0322 (SE 0.0053)</strong></td>
+<td>9 × 10⁻¹⁰</td>
+</tr>
+<tr>
+<td>With temperature, 447 species with body temperature</td>
+<td>0.537 (SE 0.031)</td>
+<td><strong>0.0294 (SE 0.0057)</strong></td>
+<td>2.6 × 10⁻⁷</td>
+</tr>
+</tbody>
+</table></div>
+<p>The pairing follows the Foundations notes' reading of the same PDF. Confirm it against the paper's Table 1 before quoting either number.</p>
+<p>MacKay's comment adds a caveat that matters for comparing papers. Once a quadratic term is fitted, b₁ depends on the mass unit and centering (<a href="https://fontana.hms.harvard.edu/sites/fontana.hms.harvard.edu/files/documents/jtb.mackay.pdf">MacKay 2011</a>). So Kolokotrones' 0.54 and Bueno and López-Urrutia's 0.73 are not comparable numbers.</p>
+<p>Bueno and López-Urrutia fitted quadratic models with PGLS to 746 mammal BMR species (β₂ = 0.0123, P &lt; 10⁻¹²) and 116 FMR species (β₂ = 0.0337). Curvature survived phylogenetic correction at λ = 0.55–0.96. Residuals from BMR compilations built by different authors correlated at only <strong>r² = 0.462</strong>, a warning that inter-compilation measurement noise is large (<a href="https://www.frontiersin.org/articles/111811">Bueno &amp; López-Urrutia 2014</a>).</p>
+<p>The defensible committee sentence is that mammalian BMR scales between 2/3 and 3/4 depending on sample and model, with significant among-clade heterogeneity and log–log convexity. Any single exponent is a weighted average of local slopes, and the mass distribution of the sample sets the weights.</p>
+<h3 id="activity-temperature-and-lineage-move-the-exponent-by-about-02">Activity, temperature and lineage move the exponent by about ±0.2</h3>
+<p>"Metabolic rate" is not one variable. In mammals (<a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">White &amp; Seymour 2005</a>):</p>
+<ul>
+<li>exercise-induced maximum scales at <strong>0.87 ± 0.05</strong>;</li>
+<li>FMR at <strong>0.73 ± 0.04</strong>;</li>
+<li>thermoneutral resting rate at 0.712 ± 0.013;</li>
+<li>true BMR at <strong>0.686 ± 0.014</strong>;</li>
+<li>cold-induced summit metabolism at <strong>0.65 ± 0.05</strong>.</li>
+</ul>
+<p>Weibel et al. 2004 attribute the steep maximal exponent to muscle mitochondrial volume, which scales similarly. That places the limit in the muscle rather than in a delivery network (about 0.872 across 34 species, <strong>[unverified]</strong> for n).</p>
+<p>Glazier's metabolic-level boundaries hypothesis (MLBH) organizes this pattern:</p>
+<ul>
+<li>At rest, b falls from about 1 at low metabolic level (volume-limited maintenance) toward 2/3 at high level (surface-limited exchange).</li>
+<li>Under activity, b rises back toward 1.</li>
+<li>The hypothesis is described in Glazier 2005 and 2010; the paper content is <strong>[unverified]</strong> here.</li>
+</ul>
+<p>His 2005 review reports intraspecific exponents of about 0.5 to above 1 across animals <strong>[unverified]</strong>.</p>
+<p>Ectotherms generally scale more steeply than endotherm BMR, but all of the following values are <strong>[unverified]</strong>:</p>
+<ul>
+<li>teleost fish about 0.79 (69 species);</li>
+<li>insects 0.75–0.82;</li>
+<li>reptiles 0.76–0.80;</li>
+<li>amphibians about 0.8–0.9.</li>
+</ul>
+<p>Ecology modulates exponents directly. Amphipods living with fish predators have lower exponents than those in predator-free sites (<a href="https://meeg.org/wp-content/uploads/2023/06/white-and-marshall-jeb-2023.pdf">White &amp; Marshall 2023</a>).</p>
+<p>White et al. 2022 compiled intraspecific, largely ontogenetic exponents. The mean was <strong>0.743 ± 0.017 (95% CI 0.699–0.777)</strong>, and about 90% of exponents were below 1 (<a href="http://www.bio.vu.nl/thb/deb/deblab/course/DEB2023/WhitAlto2022.pdf">White et al. 2022</a>). A central tendency near 3/4 with a broad, taxon-structured spread is thus compatible with Glazier's variability. The claim that this compilation spans "&gt;10,000 species" is implausible for intraspecific exponents and is <strong>[unverified]</strong>.</p>
+<p>Temperature does not separate cleanly from mass. The metabolic theory of ecology (MTE) writes B ∝ M^(3/4) e^(−E/kT) with E ≈ 0.6–0.7 eV (Gillooly et al. 2001, <strong>[unverified]</strong>). Dell, Pawar and Savage found E right-skewed across roughly 1,000 thermal responses, with a median of about 0.55 eV and a mean of about 0.65 eV <strong>[numbers unverified]</strong>. Kolokotrones' within-mammal E of about 0.95 eV is far above the MTE value. Body temperature covaries with lineage and ecology, so a cross-species "E" absorbs evolutionary covariation rather than measuring enzyme kinetics. That supports Clarke's critique of a universal temperature dependence.</p>
+<h3 id="across-all-eukaryotes-the-slope-is-096-and-bacteria-scale-superlinearly">Across all eukaryotes the slope is 0.96, and bacteria scale superlinearly</h3>
+<p>The "molecules to whales" 3/4 claim of West, Woodruff and Brown 2002 is contradicted by the modern cross-life data. Hatton et al. fitted <strong>3,965 eukaryote species across about 20 decades</strong> by OLS, with RMA giving similar results and ectotherms normalized to 20 °C. They obtained <strong>b = 0.96 ± 0.006</strong>, reporting that "metabolism scales near 3/4 within some major groups … but … across all taxa, metabolism scales near isometrically." Their interpretation is that "groups are staggered to remain within energetic limits" (<a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019</a>).</p>
+<p>The same compilation, 22,761 measurements in total, found growth scaling at <strong>0.74 both within and across groups</strong>. That led the authors to argue that metabolism adjusts to growth rather than controlling it (<a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019</a>). The within-group metabolic exponents and their CIs remain <strong>[unverified]</strong>.</p>
+<p>DeLong et al. 2010 report non-parallel regimes (<a href="https://www.pnas.org/doi/10.1073/pnas.1007783107">DeLong et al. 2010</a>):</p>
+<ul>
+<li>prokaryotes superlinear, about 1.7–2.0;</li>
+<li>protists about linear;</li>
+<li>metazoans sublinear.</li>
+</ul>
+<p>The ranges are confirmed through secondary sources that cite them. The point estimates (about 1.96 active and 1.72 basal for prokaryotes, about 1.06 for protists, about 0.79 for metazoans) are <strong>[unverified]</strong>.</p>
+<p>Field data support prokaryote superlinearity. Size-fractionated Atlantic picoplankton respiration gives <strong>β = 1.67 ± 0.19</strong>, but only over 0.2–0.8 µm diameter, about 1.8 decades of volume (<a href="https://www.nature.com/articles/ismej2015203">García et al. 2016</a>). That is below the two-decade guideline. Makarieva et al. 2008 report mean mass-specific rates within a roughly 30-fold band (0.3–9 W kg⁻¹) across about 3,006 species <strong>[unverified]</strong>.</p>
+<p>The "universal" 3/4 was always a between-group construct, fitted through group centroids with assumed parallel slopes. Network models that predict it apply, at most, within some metazoan clades.</p>
+<h3 id="plants-run-from-isometric-seedlings-to-08-in-giant-trees">Plants run from isometric seedlings to 0.8 in giant trees</h3>
+<p>Reich et al. 2006 found whole-plant respiration scaling roughly isometrically with mass in about 500 seedlings and saplings of 43 species, and isometrically with plant nitrogen in every dataset (<a href="https://www.nature.com/articles/nature04282">Reich et al. 2006</a>).</p>
+<p>Mori et al. 2010 spanned seedlings to 240-year-old trees: <strong>271 whole plants of 64 species</strong>, chambered with roots, over nine orders of magnitude of mass. A single power law gave <strong>0.844 (95% CI 0.824–0.863)</strong>. A mixed-power model fitted better (AIC 366.33, against 372.12 for the power law and 369.18 for a quadratic). Its local slope falls from 1.408 in the smallest plants to <strong>0.805 ± 0.018</strong> in large ones (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/mori2010a.pdf">Mori et al. 2010</a>). The authors attribute the bend to allocation shifting from leaves to non-respiring wood.</p>
+<p>Plants are therefore <strong>concave</strong> (the slope falls with size), while mammals are <strong>convex</strong> (the slope rises with size). Any network theory has to accommodate both signs.</p>
+<p>Two details affect how strong the Mori result is. The mixed-power model beats the quadratic by only about 2.9 AIC units. And "nine orders of magnitude" is the paper's own figure, although the quoted mass range of 10⁻⁶ to 10⁴ kg would be ten.</p>
+<h3 id="exponents-by-taxon-and-metabolic-level">Exponents by taxon and metabolic level</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Taxon / level</th>
+<th>Exponent (CI or SE)</th>
+<th>n</th>
+<th>Mass range</th>
+<th>Method</th>
+<th>Phylogenetic control</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mammals + birds (Kleiber 1932)</td>
+<td>0.74</td>
+<td>13 spp.</td>
+<td>3.7 decades</td>
+<td>OLS</td>
+<td>No</td>
+<td>Verified via <a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">review</a></td>
+</tr>
+<tr>
+<td>Mammals (Brody 1945)</td>
+<td>0.731 ± 0.011</td>
+<td>69 spp.</td>
+<td>5.4 decades</td>
+<td>OLS</td>
+<td>No</td>
+<td>Verified via review; attribution to check</td>
+</tr>
+<tr>
+<td>Mammal BMR, temperature-corrected</td>
+<td>0.67 (all); 0.68 species / 0.65 orders (screened)</td>
+<td>619 → 469</td>
+<td>~5 decades</td>
+<td>OLS; Q10 = 3 to 36.2 °C</td>
+<td>Nested ANOVA by order</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC153045">Verified</a></td>
+</tr>
+<tr>
+<td>Mammal true BMR / thermoneutral RMR / FMR</td>
+<td>0.686 ± 0.014 / 0.712 ± 0.013 / 0.73 ± 0.04</td>
+<td>compiled</td>
+<td>~5–6 decades</td>
+<td>OLS</td>
+<td>No</td>
+<td><a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">Verified</a></td>
+</tr>
+<tr>
+<td>Mammal exercise max / cold-induced max</td>
+<td>0.87 ± 0.05 / 0.65 ± 0.05</td>
+<td>compiled</td>
+<td>—</td>
+<td>OLS</td>
+<td>No</td>
+<td>Verified (same source)</td>
+</tr>
+<tr>
+<td>Mammal BMR, log-binned (Savage 2004)</td>
+<td>~0.737 (raw ~0.71)</td>
+<td>~626</td>
+<td>~5–6 decades</td>
+<td>OLS on bins</td>
+<td>No</td>
+<td><strong>[unverified]</strong></td>
+</tr>
+<tr>
+<td>Mammal BMR, PGLS (White et al. 2009; Capellini 2010; Sieg 2009)</td>
+<td>~0.72; ~0.71; 0.67–0.75</td>
+<td>~695; ~580; &gt;600</td>
+<td>~5–6 decades</td>
+<td>PGLS / Bayesian</td>
+<td>Yes</td>
+<td><strong>[unverified]</strong></td>
+</tr>
+<tr>
+<td>Mammal BMR, quadratic (Kolokotrones 2010)</td>
+<td>local 0.57 → 0.87; b₂ above</td>
+<td>637 (447 with T_b)</td>
+<td>~6 decades</td>
+<td>OLS + PGLS check</td>
+<td>Yes (check)</td>
+<td><a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Verified</a></td>
+</tr>
+<tr>
+<td>Mammal BMR / FMR, quadratic</td>
+<td>β₁ 0.7301, β₂ 0.0123 / β₁ 0.7371, β₂ 0.0337</td>
+<td>746 / 116</td>
+<td>~6 decades</td>
+<td>Quadratic OLS + PGLS</td>
+<td>Yes, λ 0.55–0.96</td>
+<td><a href="https://www.frontiersin.org/articles/111811">Verified</a></td>
+</tr>
+<tr>
+<td>Mammal / bird BMR within orders</td>
+<td>0.67–0.77 / 0.59–0.89</td>
+<td>6 / 8 orders</td>
+<td>within order</td>
+<td>OLS by order</td>
+<td>Order-level</td>
+<td><a href="https://perso.liris.cnrs.fr/guillaume.beslon/modsyscom/Master_Systemes_Complexes_files/Kozlowski2003-Proc%20Natl%20Acad%20Sci%20USA.pdf">Verified as extracted</a></td>
+</tr>
+<tr>
+<td>Bird BMR (general)</td>
+<td>~0.64–0.68</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>[unverified]</strong></td>
+</tr>
+<tr>
+<td>Galliform bird BMR</td>
+<td>0.827 (0.703–0.973)</td>
+<td>5 spp.</td>
+<td>&lt;2 decades</td>
+<td>—</td>
+<td>—</td>
+<td><a href="https://journals.biologists.com/bio/article/7/4/bio029603/1742/Concerted-evolution-of-body-mass-and-cell-size">Verified</a></td>
+</tr>
+<tr>
+<td>Eyelid geckos SMR</td>
+<td>0.565 (0.389–0.742)</td>
+<td>14 taxa</td>
+<td>~1.5 decades</td>
+<td>Conventional + phylogenetic</td>
+<td>Yes</td>
+<td><a href="https://www.journals.uchicago.edu/doi/full/10.1086/603610">Verified</a></td>
+</tr>
+<tr>
+<td>Fish / insects / reptiles / amphibians (resting)</td>
+<td>~0.79 / 0.75–0.82 / 0.76–0.80 / 0.8–0.9</td>
+<td>69 fish; others —</td>
+<td>—</td>
+<td>—</td>
+<td>Mixed</td>
+<td><strong>[unverified]</strong></td>
+</tr>
+<tr>
+<td>Intraspecific, mostly ontogenetic</td>
+<td>mean 0.743 (0.699–0.777)</td>
+<td>species count unclear</td>
+<td>within species</td>
+<td>Compilation</td>
+<td>—</td>
+<td><a href="http://www.bio.vu.nl/thb/deb/deblab/course/DEB2023/WhitAlto2022.pdf">Verified</a></td>
+</tr>
+<tr>
+<td>Ontogenetic (Moses 2008)</td>
+<td>0.70 (narrow ranges); 0.79 (≥100× range); fish 0.80</td>
+<td>496 studies</td>
+<td>within species</td>
+<td>—</td>
+<td>—</td>
+<td><a href="https://www.sci.muni.cz/botany/nekola/nekola%20pdf/amnat-171-632-645.pdf">Verified from PDF</a></td>
+</tr>
+<tr>
+<td>All eukaryotes</td>
+<td>0.96 ± 0.006</td>
+<td>3,965 spp.</td>
+<td>~20 decades</td>
+<td>OLS (RMA similar); 20 °C normalization</td>
+<td>No</td>
+<td><a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Verified</a></td>
+</tr>
+<tr>
+<td>Prokaryotes / protists / metazoans</td>
+<td>~1.7–2.0 / ~1 / &lt;1</td>
+<td>—</td>
+<td>several decades</td>
+<td>OLS</td>
+<td>No</td>
+<td>Ranges verified via <a href="https://www.nature.com/articles/ismej2015203">García 2016</a>; points <strong>[unverified]</strong></td>
+</tr>
+<tr>
+<td>Marine picoplankton</td>
+<td>1.67 ± 0.19</td>
+<td>transect</td>
+<td>~1.8 decades (volume)</td>
+<td>Size-fractionated</td>
+<td>No</td>
+<td><a href="https://www.nature.com/articles/ismej2015203">Verified</a></td>
+</tr>
+<tr>
+<td>Plant seedlings/saplings</td>
+<td>≈ 1</td>
+<td>~500 plants, 43 spp.</td>
+<td>small plants</td>
+<td>See supplement</td>
+<td>No</td>
+<td><a href="https://www.nature.com/articles/nature04282">Verified, abstract</a></td>
+</tr>
+<tr>
+<td>Whole plants, seedling to giant tree</td>
+<td>single 0.844 (0.824–0.863); local 1.408 → 0.805 ± 0.018</td>
+<td>271 plants, 64 spp.</td>
+<td>9 decades</td>
+<td>Mixed-power, AIC</td>
+<td>No</td>
+<td><a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/mori2010a.pdf">Verified</a></td>
+</tr>
+<tr>
+<td>Plant annual production (not respiration)</td>
+<td>all 0.763 ± 0.003; trees 0.791 ± 0.03</td>
+<td>387 spp.</td>
+<td>~20 decades</td>
+<td>RMA</td>
+<td>No</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC30241">Verified</a></td>
+</tr>
+<tr>
+<td>Metazoan cross-species average (preprint)</td>
+<td>0.87; bootstrap 0.82 (0.73–0.97)</td>
+<td>—</td>
+<td>—</td>
+<td>Bootstrap</td>
+<td>—</td>
+<td><a href="https://www.biorxiv.org/content/10.1101/2025.11.06.686202v1.full">Preprint</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-fractal-network-derivation-survives-as-algebra-not-as-biology">The fractal-network derivation survives as algebra, not as biology</h2>
+<h3 id="where-34-comes-from-in-wbe-and-why-it-needs-infinitely-many-levels">Where 3/4 comes from in WBE, and why it needs infinitely many levels</h3>
+<p>Savage, Deeds and Fontana formalize WBE as eight assumptions (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000171">Savage et al. 2008</a>):</p>
+<ol>
+<li>network determination;</li>
+<li>hierarchy;</li>
+<li>equivalent vessels within a level;</li>
+<li>constant branching ratio n;</li>
+<li>space-filling;</li>
+<li>energy minimization;</li>
+<li>invariant capillaries;</li>
+<li>a specified exchange surface.</li>
+</ol>
+<p>The scale factors follow from these:</p>
+<ul>
+<li>Space-filling sets the length ratio <strong>γ = n^(−1/3)</strong>.</li>
+<li>In large pulsatile vessels, impedance matching requires area-preserving branching, <strong>β = n^(−1/2)</strong>.</li>
+<li>In small Poiseuille vessels, minimum dissipation gives Murray's cube rule, <strong>β = n^(−1/3)</strong>.</li>
+<li>The switch occurs at a fixed number of levels counted back from the capillaries.</li>
+</ul>
+<p>The key algebra is short. Blood volume is V_b = V_cap · N_c · Σ_j (nβ²γ)^(−j), where N_c = n^N is the capillary count. For area-preserving levels, nβ²γ = n^(−1/3), so the sum grows as N_c^(1/3) and V_b ∝ N_c^(4/3). Poiseuille levels have nβ²γ = 1 and add only a subleading term ∝ N_c. Two closures finish the derivation: V_b ∝ M, and B ∝ N_c (each capillary supplies a fixed flux). Together they give N_c ∝ M^(3/4).</p>
+<p>The 3/4 appears only when the leading term of the geometric series is kept and the finite-N and Poiseuille corrections are dropped. Savage et al. therefore state that "the 3/4 exponent only holds exactly in the limit of organisms of infinite size" (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000171">Savage et al. 2008</a>).</p>
+<p>The 1999 "fourth dimension" variant takes a different route. It drops hydrodynamics and argues that hierarchical networks let exchange surface scale as though the organism had an extra dimension, giving B ∝ M^(d/(d+1)). The plant variant pairs area-preserving external branching with tapered conduits that make hydraulic resistance independent of path length. Both are summarized from background knowledge; the Science and Nature texts could not be re-read.</p>
+<p>For a fractals audience, the point is that WBE's exponent is an <strong>asymptotic property of a truncated self-similar sum</strong>. The fractal is cut off at the aorta above, and by invariant capillaries plus a fixed-depth Poiseuille zone below. With realistic parameters over the shrew-to-whale range, the finite model gives <strong>0.81</strong>, which "is not within the 95% confidence intervals for any exponents determined from empirical data." It also bends the wrong way: "the measured scaling exponent tends to increase with body mass … [convex curvature,] opposite to what we observe in the WBE model" (<a href="https://fontana.hms.harvard.edu/sites/fontana.hms.harvard.edu/files/documents/finite_size_scaling.combined.pdf">Savage et al. 2008</a>). Pure cases bracket the problem. An all-area-preserving network gives a finite-size exponent below 0.75. An all-Poiseuille network creeps toward 1. Moving the transition level spreads predictions continuously over 0.75–1.0.</p>
+<p>One correction to the framing of the research brief: <strong>finite-size WBE predicts an exponent above 3/4 with concave curvature and steeper slopes in small mammals.</strong> It does not predict "convex curvature and an exponent below 3/4 in small mammals." The data show that pattern, and the model does not. Kolokotrones et al. note that modified variants can produce convex curvature, for example a transition level that scales with N. That adds a free parameter and makes the framework less falsifiable (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010</a>).</p>
+<h3 id="critics-and-friends-converged-on-the-same-failure">Critics and friends converged on the same failure</h3>
+<p>Dodds, Rothman and Weitz treated 2/3 as the null hypothesis. Re-analysing mammal and bird data, they found "little evidence for rejecting α = 2/3 in favor of α = 3/4," along with "a possible breakdown in scaling for larger masses reflected in a systematic increase in α" (<a href="https://arxiv.org/abs/physics/0007096">Dodds et al. 2001</a>). That was an early sighting of the convexity Kolokotrones later quantified.</p>
+<p>Kozłowski and Konarzewski 2004 attacked the closures. If invariant terminal units each supply a fixed tissue volume, their number should scale as M¹, so N_c ∝ M^(3/4) requires capillaries to serve growing volumes. Brown, West and Enquist 2005 replied that capillary density falls as M^(−1/4) and that invariance applies to the capillary, not its service volume. The rejoinder maintained the circularity charge (<a href="https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/j.1365-2435.2005.01021.x">Kozłowski &amp; Konarzewski 2005</a>). Etienne, Apol and Olff 2006 re-derived the result transparently (<a href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/j.1365-2435.2006.01136.x">Wiley</a>). Chaui-Berlinck 2006 and Painter 2005 added critiques. The content of all of these was summarized from background knowledge and is <strong>[unverified]</strong> because Wiley blocked access.</p>
+<p>The dispute now has three layers:</p>
+<ul>
+<li><strong>The algebra is correct</strong>, asymptotically.</li>
+<li><strong>The consistency of the closures is still argued.</strong></li>
+<li><strong>Empirical adequacy fails</strong>, and WBE-affiliated authors made that case.</li>
+</ul>
+<h3 id="banavars-bound-makes-34-a-ceiling-and-23-a-floor">Banavar's bound makes 3/4 a ceiling and 2/3 a floor</h3>
+<p>Banavar, Maritan and Rinaldo 1999 showed that any directed, loopless network supplying L^d sites from a source holds a minimum in-transit volume ∝ L^(d+1). If B ∝ L^d and M ∝ that volume, then B ∝ M^(d/(d+1)), with no fractality or hydrodynamics required. This summary is from background knowledge; the Nature text was not re-read.</p>
+<p>The 2010 version, co-authored by Brown of WBE, restores geometric similarity and makes the result a bound: "the exponent is 2/3 if velocity of flow remains constant, but can attain a maximum value of 3/4 if velocity scales with its maximum exponent, 1/12. Quarter-power scaling can arise even when there is no underlying fractality." The derivation runs as follows. Service-volume size is l_s ∝ (M/B)^(1/3), velocity is v ∝ l_s, inventory is ∝ B·L/v ∝ M, and L ∝ M^(1/3); together these give B ∝ M^(3/4) at the ceiling.</p>
+<p>The paper also identifies an internal WBE inconsistency: capillary length is treated as both invariant and proportional to service-volume radius. The proposed fix is blood velocity ∝ M^(1/12) and aorta length ∝ M^(1/3), in place of WBE's M^0 and M^(1/4) (<a href="https://pdodds.w3.uvm.edu/research/papers/others/2010/banavar2010a.pdf">Banavar et al. 2010</a>).</p>
+<p>This is a <em>constraint</em>-level result in the Foundations sense: it says why supply-limited exponents cannot exceed 3/4. Two things limit it:</p>
+<ul>
+<li>It cannot account for the exponents above 3/4 that ectotherms, maximal states and plant seedlings show.</li>
+<li>Its sharpest discriminating prediction, v ∝ M^(1/12) versus M^0, has no located test.</li>
+</ul>
+<h3 id="surface-energy-budget-cell-size-and-life-history-theories-predict-a-range">Surface, energy-budget, cell-size and life-history theories predict a range</h3>
+<p>The non-network theories mostly predict <strong>variable exponents bounded by about 2/3 and 1</strong>, which matches the empirical spread better than a universal 3/4 does. Glazier sorts them into four families: surface area (about 2/3), resource transport (about 3/4), system composition and resource demand. He concludes that "no one existing theoretical approach is likely to be sufficient." He also argues that "the cardiovascular system and its rate of oxygen supply to metabolizing cells seem to be functions of metabolic rate more than vice versa" (<a href="https://www.mdpi.com/2079-8954/2/4/451">Glazier 2014</a>).</p>
+<p>The individual families work as follows:</p>
+<ul>
+<li><strong>Dynamic Energy Budget (DEB) theory</strong> writes respiration as a weighted sum of surface-limited assimilation (V^(2/3)) and volume-proportional maintenance. It predicts ontogenetic curvature and interspecific values near 3/4 from how reserve density scales (<a href="https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2656.12085">Maino et al. 2014</a>; content <strong>[unverified]</strong>).</li>
+<li><strong>The heat-dissipation limit</strong> caps endotherm expenditure by surface heat loss (Speakman and Król 2010; fitted 0.63–0.72 <strong>[unverified]</strong>).</li>
+<li><strong>Generalized surface-area theory</strong> shows that fractal, shape-shifting and internalized surfaces can raise surface exponents anywhere up to 1 or above (Okie 2013, <strong>[unverified]</strong>).</li>
+<li><strong>Cell-size theory</strong> predicts b = 1 when growth adds cells and about 2/3 when growth enlarges them. Across 6 mammalian and 8 avian orders, within-order metabolic slopes correlated negatively with genome-size slopes (mammals r = −0.83, birds r = −0.72) (<a href="https://perso.liris.cnrs.fr/guillaume.beslon/modsyscom/Master_Systemes_Complexes_files/Kozlowski2003-Proc%20Natl%20Acad%20Sci%20USA.pdf">Kozłowski et al. 2003</a>).</li>
+<li><strong>The allometric cascade</strong> writes B = a Σ c_i M^(b_i). WBE and Banavar groups criticized it as mathematically ill-posed. Its authors replied that single-cause models "are based on the assumption that whole-body metabolism in animals is exclusively supply-limited" (<a href="https://www.nature.com/articles/421714a">Darveau et al. 2003 reply</a>).</li>
+<li><strong>Life-history optimization</strong> has a 1997 and a 2022 version. Kozłowski and Weiner 1997 argued interspecific allometries are by-products of optimal body sizes <strong>[unverified]</strong>. White et al. 2022 found that optimizing allocation among maintenance, growth, reproduction, digestion and activity "yields the observed allometries of metazoan life," with an optimal exponent "almost always allometric and fall[ing] within the range of observed data," and that "no single component drives another" (<a href="http://www.bio.vu.nl/thb/deb/deblab/course/DEB2023/WhitAlto2022.pdf">White et al. 2022</a>). That paper drew Technical Comments and a Response (<a href="https://www.science.org/doi/10.1126/science.ade9521">Comment</a>; <a href="https://www.science.org/doi/10.1126/science.ade6084">Comment</a>; <a href="https://www.science.org/doi/10.1126/science.adf5188">Response</a>). The commenters and their arguments could not be retrieved, so the theory must not be presented as uncontested.</li>
+<li><strong>2026 entries</strong> include Glazier's "The multi-mechanistic basis of metabolic scaling" (<a href="https://zslpublications.onlinelibrary.wiley.com/doi/10.1111/jzo.70123">J Zool</a>) and Loehle's "Metabolic scaling is demand driven" (<a href="https://zslpublications.onlinelibrary.wiley.com/doi/10.1111/jzo.70079">J Zool</a>). Only their titles were confirmed.</li>
+</ul>
+<h3 id="discriminating-tests-favour-surface-and-demand-over-supply">Discriminating tests favour surface and demand over supply</h3>
+<p>The best-known discriminating design uses pelagic invertebrates that change shape during growth, which decouples surface-area scaling from mass. Surface theory predicts that b tracks the surface exponent. Transport theory predicts roughly 3/4 or the opposite dependence. Hirst, Glazier and Atkinson 2014 report the surface-theory pattern across roughly 90 species (<a href="https://onlinelibrary.wiley.com/doi/10.1111/ele.12334">Ecol Lett</a>; n and statistics <strong>[unverified]</strong>). This is the committee's template for a decisive test: two theories making <strong>opposite-signed predictions for one covariate</strong>. Its limit is that these animals lack the closed vascular systems WBE claims as its domain.</p>
+<p>Harrison argues from insect data that resting metabolism is not supply-limited. His evidence is size-invariant critical PO₂, and he favours demand-side explanations (<a href="https://journals.physiology.org/doi/full/10.1152/ajpregu.00165.2018">Harrison 2018</a>; content <strong>[unverified]</strong>).</p>
+<p>The strongest new evidence is Snelling et al. 2026 in <em>Nature</em>. Using TEM stereology on 1,320 micrographs of flight muscle from <strong>44 insect species in 10 orders</strong>, analysed by PGLS, they found that tracheolar volume fraction rises only <strong>1.8-fold over a 10,000-fold mass range</strong> and typically stays at or below 1% of muscle. They conclude that diffusive O₂ supply does not constrain insect gigantism (<a href="https://www.nature.com/articles/s41586-026-10291-3">Snelling et al. 2026</a>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Theory</th>
+<th>Core step</th>
+<th>Predicted b</th>
+<th>Decisive evidence</th>
+<th>2026 status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canonical WBE</td>
+<td>V_b ∝ N_c^(4/3) as N → ∞; V_b ∝ M; B ∝ N_c</td>
+<td>3/4 (asymptotic)</td>
+<td>Finite-size 0.81 and concave, against convex data</td>
+<td>Falsified as a quantitative universal law; framework survives with added parameters</td>
+</tr>
+<tr>
+<td>Asymmetric / data-driven WBE (Brummer 2017, 2021)</td>
+<td>Measured β̄, γ̄, asymmetry</td>
+<td>Variable, often &gt;3/4</td>
+<td>Mammal radii more area-increasing than assumed</td>
+<td>Alive; no longer predicts a universal value</td>
+</tr>
+<tr>
+<td>Banavar bound</td>
+<td>In-transit volume ≥ L^(d+1)</td>
+<td>2/3 ≤ b ≤ 3/4</td>
+<td>v ∝ M^(1/12) untested</td>
+<td>Mathematically robust bound; empirically underdetermined</td>
+</tr>
+<tr>
+<td>Surface area (classic, Okie, heat dissipation)</td>
+<td>Exchange across surfaces</td>
+<td>2/3 to ≥1 with shape change</td>
+<td>Shape-shifting test favours it</td>
+<td>Viable</td>
+</tr>
+<tr>
+<td>DEB</td>
+<td>Surface assimilation + volume maintenance</td>
+<td>2/3–1, curved</td>
+<td>Fits ontogeny; flexible</td>
+<td>Viable; many parameters</td>
+</tr>
+<tr>
+<td>MLBH</td>
+<td>Level-dependent surface vs volume limits</td>
+<td>2/3–1; V-shaped with level</td>
+<td>Metabolic-level ordering in mammals</td>
+<td>Viable</td>
+</tr>
+<tr>
+<td>Cell size</td>
+<td>Cell enlargement vs addition</td>
+<td>2/3–1</td>
+<td>Genome/cell-size correlations in some clades</td>
+<td>Viable with mixed clade support</td>
+</tr>
+<tr>
+<td>Allometric cascade</td>
+<td>Σ c_i M^(b_i)</td>
+<td>Variable</td>
+<td>Form criticized</td>
+<td>Idea absorbed into multi-mechanism views</td>
+</tr>
+<tr>
+<td>Life-history optimization</td>
+<td>Maximize lifetime reproduction</td>
+<td>Optimum near observed ~0.75</td>
+<td>Matches intraspecific mean</td>
+<td>Viable, prominent, hard to falsify, formally contested</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="real-branching-networks-are-self-similar-for-about-ten-to-sixteen-generations">Real branching networks are self-similar for about ten to sixteen generations</h2>
+<h3 id="lungs-follow-hessmurray-for-the-conducting-tree-then-change-design">Lungs follow Hess–Murray for the conducting tree, then change design</h3>
+<p>The human bronchial tree has <strong>23–26 dichotomous generations</strong>. The Hess–Murray homothety ratio is h = 2^(−1/3) ≈ 0.79 (<a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1">Mederacke et al. 2026 preprint</a>).</p>
+<p>Classic morphometry fits that ratio only part of the way. Weibel and Gomez's data follow the 2^(1/3) rule for about the <strong>first 10 generations</strong> and deviate progressively after that. Miller's 1893 data give a Murray exponent of 2.71, and Hooper's 79 observations give 2.95 (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1981/sherman1981a.pdf">Sherman 1981</a>).</p>
+<p>Mauroy, Filoche, Weibel and Sapoval analysed generations 6–16. Near the physical optimum, small calibre changes cause disproportionate changes in resistance, so the real tree carries a "safety factor." They suggest "bronchial malfunction related to asthma is a necessary consequence of the optimized efficiency" (<a href="https://www.nature.com/articles/nature02287">Mauroy et al. 2004</a>). The measured h in that window, recalled as about 0.85, is <strong>[unverified]</strong>. The research brief's "0.79/2^(−1/3)" is a typo: the optimum is 2^(−1/3) itself.</p>
+<p>The strongest current test is Mederacke, Iber and colleagues in <em>Cell Systems</em>, published 12 August 2026. In adult human lungs, D³ scales with the number of downstream tips with exponent <strong>0.98 ± 0.03</strong>. That is Murray's cube law with flow proportional to terminal units. Samples were 34 embryonic mouse lungs by light-sheet imaging, plus human CT from 42 controls and 796 COPD scans. The proposed developmental mechanism adjusts diameter to equalize wall shear stress and wall thickness to equalize hoop stress (<a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1">preprint</a>; <a href="https://bsse.ethz.ch/news-and-events/d-bsse-news/2026/08/from-the-fractal-structure-of-the-lungs-to-diagnosing-pulmonary-disease.html">ETH news</a>). The ETH release says "&gt;500 COPD patients and 40+ healthy," which conflicts with the preprint's 796 scans; check the final version. CT resolves only the upper generations, so the acinus is untested.</p>
+<p>This result comes closest in this literature to the <em>causal</em> level. It names a mechanism (shear-stress homeostasis) whose precondition can be measured independently of the exponent.</p>
+<p>Two further caveats apply to the lung literature:</p>
+<ul>
+<li>West, Bhargava and Goldberger 1986 claimed a power law with log-periodic modulation rather than Weibel's exponential (<a href="https://pubmed.ncbi.nlm.nih.gov/3957825/">PubMed</a>; content <strong>[unverified]</strong>). A 1990 paper argues that ordering by generation versus by Horsfield/Strahler order changes the apparent functional form (<a href="https://journals.physiology.org/doi/abs/10.1152/jappl.1990.68.2.457">APS</a>; title only).</li>
+<li>Published airway fractal dimensions of about 2.7–2.9 (3-D) and 1.5–1.7 (2-D projections) had no primary source retrieved and are <strong>[unverified]</strong>.</li>
+</ul>
+<h3 id="arteries-switch-from-area-preserving-to-murray-like-as-wbe-assumed-but-asymmetrically">Arteries switch from area-preserving to Murray-like, as WBE assumed, but asymmetrically</h3>
+<p>Murray's rule holds well in mid-sized and small vessels:</p>
+<ul>
+<li>Sherman's re-analysis of Mall's dog-intestine data across 16 vessel ranks gives m = <strong>2.984</strong> overall and 2.972 for arteries alone, with R² = 0.971–0.998.</li>
+<li>Estimates generally "fall mostly in the range of 2.7–3.0."</li>
+<li>The largest vessels differ: "the largest vessels tend to maintain a constant total cross-sectional area, so that Murray's law is not followed in the most immediate branchings of the aorta, the pulmonary trunk, the venae cavae" (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1981/sherman1981a.pdf">Sherman 1981</a>).</li>
+</ul>
+<p>Huo and Kassab compiled 18 cast-based trees: pig coronaries, pulmonary trees from four species, and several microvascular beds. They found a flow–diameter exponent of <strong>2.62 ± 0.65</strong>, against their predicted 7/3 and Murray's 3 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3223633">Huo &amp; Kassab 2012</a>). That SD cannot separate 7/3 from 3, and pooling mixes the two flow regimes.</p>
+<p>Newberry, Ennis and Savage used automated MR angiography of 20 human head-and-torso scans: 3,015 segments, 1,240 retained after quality control, 1,473 junctions and <strong>3–10 levels over 0.6–6.8 mm radius (about one decade)</strong>. For the radius exponent a in β = n^(−a), they obtained <strong>0.49 ± 0.03 (conservation-based), 0.43 ± 0.03 (ratio), 0.30 ± 0.04 (distribution) and 0.41 ± 0.02 (regression)</strong>. Two estimators sit near area preservation (a = 1/2) and reject Murray at these sizes. The length exponents were 1.40, 0.17, 0.73 and 0.94; all pairs differ significantly and none matches space-filling's 1/3. Branching was pervasively asymmetric: only <strong>82%</strong> of junctions had all child radii smaller than the parent, and only <strong>35%</strong> had all child lengths shorter (<a href="https://arxiv.org/pdf/1509.02824">Newberry et al. 2015</a>).</p>
+<p>Brummer et al. applied machine learning to 58 networks with about 8,000 vessels and limbs. Radius ratios discriminated between network types, while length features performed no better than chance. Mammalian branching was more area-increasing than area-preserving theory assumes: the reported β̄ ≈ 1.0 against a theoretical ≈ 0.794, and the definition of β̄ should be checked in the paper. They suggest "transitions in blood flow type from pulsatile to non-pulsatile may occur across a greater range of branching generations," and note that asymmetry "increases the predicted values of metabolic scaling exponents" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7879751/">Brummer et al. 2021</a>). Correcting the geometry therefore pushes the prediction toward 1, not back to 3/4.</p>
+<p>Against the scaling checklist, the Newberry estimates fail the range criterion (one decade of radius). They also show estimator dependence large enough (a from 0.30 to 0.49) that no single number should be quoted without its method.</p>
+<h3 id="plants-pair-area-preserving-branches-with-tapering-pipes">Plants pair area-preserving branches with tapering pipes</h3>
+<p>Leonardo's rule (daughter cross-sectional area equals parent area, Δ ≈ 2) holds at the branch scale. Measured values span <strong>1.8 &lt; Δ &lt; 2.3</strong> across many species. Eloy derives 1.93–2.21 from a self-similar skeleton with constant wind-fracture probability (<a href="https://www.irphe.fr/~eloy/assets/pdf/PRL2011.pdf">Eloy 2011</a>). Minamino and Tateno found uniform-stress models beat elastic similarity in <em>Fagus</em> and <em>Abies</em>, using 34 and 79 branch points (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0093535">Minamino &amp; Tateno 2014</a>). Evolutionary simulations produce node area ratios of 0.94–0.985, against an empirical range of 0.90–1.05 in five species (<a href="https://www.nature.com/articles/s41467-017-00995-6">Eloy et al. 2017</a>).</p>
+<p>Bentley et al. measured about <strong>7,100 nodes in nine trees of five species</strong>. They confirmed area preservation, but node-level and whole-tree exponents differed significantly, which violates symmetric branching. Length scaling was far more variable than radius scaling, and implied metabolic exponents fell below 3/4, at about 0.45–0.67 as extracted (<a href="https://lps16.esa.int/posterfiles/paper1134/Bentley%20et%20al.%20-%202013.pdf">Bentley et al. 2013</a>; confirm the range in Table 2).</p>
+<p>A 2024 laser-scanning preprint found conductance exponents clustered at area preservation. It also found that "all average node-level measurements of branch length scaling deviate from the WBE prediction for space-filling." Even so, the cleaned data give a whole-tree θ = <strong>0.754 [0.742, 0.766]</strong>, against 0.862 from uncleaned data (<a href="https://www.biorxiv.org/content/10.1101/2024.07.25.605048v1">bioRxiv 2024</a>). That is the closest measured match to 3/4 in any real network in these notes. It comes from a preprint whose authorship is unconfirmed.</p>
+<p>Inside the wood the pipes are not area-preserving. Vessels widen from tip to base roughly as a power law of path length, with "very rapid widening toward the tips and nearly constant diameter toward the base." WBE requires a taper exponent of at least about 1/6 (<a href="https://link.springer.com/article/10.1007/s40725-017-0049-0">Olson et al. review 2017</a>). <strong>The notes conflict on the Olson et al. 2014 exponent</strong> (<a href="https://onlinelibrary.wiley.com/doi/10.1111/ele.12302">Ecol Lett</a>). The 2017 review describes the across-species value as "near 0.2." The network researcher recalls the across-species basal vessel-diameter-versus-stem-length exponent as about 0.4–0.5, with about 0.2 being the within-stem tip-to-base value (Anfodillo et al. 2006, <strong>[unverified]</strong>). The two may describe different quantities, within-stem versus across-species. Resolve this from the paper before citing either.</p>
+<p>Kelps have no xylem, yet show photosynthetic area ∝ M^0.78±0.09 and blade ∝ holdfast^0.85 (<a href="https://www3.botany.ubc.ca/martone/Starko%20&amp;%20Martone%202016%20New%20Phytologist.pdf">Starko &amp; Martone 2016</a>). That weakens the claim that vascular network geometry is necessary for 3/4-like allocation.</p>
+<h3 id="tracheae-leaf-veins-and-slime-moulds-break-the-tree-assumption-or-the-supply-assumption">Tracheae, leaf veins and slime moulds break the tree assumption or the supply assumption</h3>
+<p>Leaf veins, retinal capillary beds and <em>Physarum</em> are loopy, not trees. Under a steady load, optimal networks are trees when the cost exponent γ &lt; 1. Damage resilience and fluctuating loads instead produce nested loops, and fluctuations replace the sharp transition with a crossover near γ ≈ 0.5 (<a href="https://ar5iv.arxiv.org/html/0906.0006">Katifori et al. 2010</a>).</p>
+<p>For insect tracheae, Kaiser et al. 2007 reported hypermetric tracheal volume in the legs of four beetle species, at the leg-orifice bottleneck (<a href="https://www.pnas.org/doi/10.1073/pnas.0611544104">PNAS</a>; exponent of about 1.3 <strong>[unverified]</strong>). Snelling et al. 2026 report near-invariant terminal tracheoles in flight muscle across 44 species. The two studies measure different network levels, so the careful statement is "hypermetric at bottlenecks, near-invariant at terminal exchange units." The Snelling result supports WBE's invariant-terminal-unit premise while refuting oxygen supply as the constraint on body size.</p>
+<h3 id="scorecard-wbe-assumptions-against-measurement">Scorecard: WBE assumptions against measurement</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>WBE assumption</th>
+<th>WBE value</th>
+<th>What measurement shows</th>
+<th>Verdict</th>
+<th>Meets checklist?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loopless hierarchical tree</td>
+<td>Tree</td>
+<td>Leaf veins, retinal beds, <em>Physarum</em> are loopy (<a href="https://ar5iv.arxiv.org/html/0906.0006">Katifori 2010</a>)</td>
+<td>Fails outside arterial/airway trees</td>
+<td>Descriptive, topological</td>
+</tr>
+<tr>
+<td>Symmetric branching</td>
+<td>Equal daughters</td>
+<td>82% / 35% of junctions have all child radii / lengths smaller (<a href="https://arxiv.org/pdf/1509.02824">Newberry 2015</a>); plants more asymmetric (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7879751/">Brummer 2021</a>); node ≠ whole-tree exponents (<a href="https://lps16.esa.int/posterfiles/paper1134/Bentley%20et%20al.%20-%202013.pdf">Bentley 2013</a>)</td>
+<td><strong>Fails</strong></td>
+<td>Yes (large n)</td>
+</tr>
+<tr>
+<td>Area-preserving radii in large vessels</td>
+<td>a = 1/2</td>
+<td>a = 0.43–0.49 (two of four estimators) in 0.6–6.8 mm arteries; aorta and pulmonary trunk area-preserving (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1981/sherman1981a.pdf">Sherman 1981</a>); tree branches Δ 1.8–2.3</td>
+<td><strong>Survives</strong> (regime-specific)</td>
+<td>Range ~1 decade; estimator-dependent</td>
+</tr>
+<tr>
+<td>Murray (cube) radii in small vessels</td>
+<td>a = 1/3</td>
+<td>m = 2.7–3.0 (Sherman); pooled 2.62 ± 0.65 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3223633">Huo &amp; Kassab</a>); airways D³ ∝ tips^0.98 ± 0.03</td>
+<td><strong>Survives approximately</strong></td>
+<td>Compiled casts; regimes pooled</td>
+</tr>
+<tr>
+<td>Fixed pulsatile→Poiseuille crossover</td>
+<td>Fixed depth from capillaries</td>
+<td>Mammals more area-increasing over more generations (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7879751/">Brummer 2021</a>); crossover never directly measured</td>
+<td><strong>Unmeasured</strong>; the key free parameter for curvature</td>
+<td>No data</td>
+</tr>
+<tr>
+<td>Space-filling lengths</td>
+<td>γ = n^(−1/3)</td>
+<td>Length exponents 0.17–1.40, none = 1/3 (Newberry); no discriminating power (Brummer); node-level deviation in trees (2024 preprint)</td>
+<td><strong>Fails / indeterminate</strong></td>
+<td>Estimators disagree</td>
+</tr>
+<tr>
+<td>Invariant terminal units</td>
+<td>Capillary size ∝ M^0</td>
+<td>"No systematic trend" (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000171">Savage 2008</a>); RBC volume exponent 0 (−0.02, 0.03), n = 74 (<a href="https://people.clas.ufl.edu/gillooly/files/cell_size_PNAS_2007.pdf">Savage 2007</a>); tracheoles 1.8× over 10⁴× mass (<a href="https://www.nature.com/articles/s41586-026-10291-3">Snelling 2026</a>)</td>
+<td><strong>Plausible</strong>, thinly documented for capillaries</td>
+<td>Capillary regression not examined</td>
+</tr>
+<tr>
+<td>Energy minimization</td>
+<td>Optimal network</td>
+<td>Lungs sit deliberately off-optimum (<a href="https://www.nature.com/articles/nature02287">Mauroy 2004</a>); WBE splices two different optimality criteria</td>
+<td><strong>Partial</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Many levels (N → ∞)</td>
+<td>Infinite</td>
+<td>Finite N gives 0.81 (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000171">Savage 2008</a>); measured windows 10–16 generations (lung), 3–10 levels (MRA)</td>
+<td><strong>Fails</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Capillary velocity invariant</td>
+<td>v ∝ M^0</td>
+<td>Banavar predicts M^(1/12); no test located</td>
+<td><strong>Untested</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Plant xylem taper</td>
+<td>Taper exponent ≥ ~1/6</td>
+<td>Tip-to-base widening ~0.2 within stems; across-species value conflicted</td>
+<td><strong>Survives qualitatively</strong></td>
+<td>Conflict unresolved</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-many-generations-of-genuine-self-similarity-exist">How many generations of genuine self-similarity exist</h3>
+<p>The honest count is short:</p>
+<ul>
+<li><strong>Human airways.</strong> Hess–Murray homothety holds for about 10 generations by classic morphometry and is modelled over generations 6–16. That is 2^(−10/3) to 2^(−16/3) in diameter, about 1.0–1.6 decades, out of 23–26 generations; the acinus follows a different, diffusion-dominated design.</li>
+<li><strong>Human arteries by MRA.</strong> 3–10 levels and one decade of radius (<a href="https://arxiv.org/pdf/1509.02824">Newberry 2015</a>).</li>
+<li><strong>Coronary casts.</strong> About 10–11 Strahler orders from 8 µm capillaries to millimetre arteries, roughly three decades (order counts <strong>[unverified]</strong>).</li>
+<li><strong>Box-counting fits of tumour and normal vasculature.</strong> About 1.5 decades (<a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000</a>).</li>
+<li><strong>Trees.</strong> Plausibly 5–10 branch orders (an inference from the notes, not a measured count).</li>
+</ul>
+<p>The finite WBE model assumes networks of roughly 25 levels in shrews to 34 in large mammals. The absolute counts depend on the assumed branching ratio and should be checked against the paper (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000171">Savage et al. 2008</a>). <strong>No study has measured a single mammalian network continuously from aorta or trachea to capillary or alveolus.</strong> The full-depth scaling window WBE needs has never been observed.</p>
+<p>Against the fractal-dimension checklist, the classic vascular D values fare poorly. Retinal D is 1.63 ± 0.05 for arteries and 1.71 ± 0.07 for veins, against 1.68 for diffusion-limited aggregation (<a href="https://www.nature.com/articles/eye199033">Mainster 1990</a>). Tumour D is 1.89 against 1.70 for normal vessels (<a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain 2000</a>). The notes record no local-slope plateau, matched-occupancy null or synthetic benchmark for either. Later work finds that retinal D is strongly confounded by vessel density (<a href="https://pubmed.ncbi.nlm.nih.gov/26268475/">PubMed 26268475</a>; title only). These are descriptive, comparative numbers that are valid only within a protocol.</p>
+<h2 id="cells-hold-their-size-while-their-metabolic-rate-is-pushed-down-from-outside">Cells hold their size while their metabolic rate is pushed down from outside</h2>
+<p>Savage et al. 2007 state the logical constraint: "average cell volume and average cellular metabolic rate cannot both remain constant with changes in body size." Across mammals most cell types are size-invariant (<a href="https://people.clas.ufl.edu/gillooly/files/cell_size_PNAS_2007.pdf">Savage et al. 2007</a>):</p>
+<ul>
+<li>erythrocytes, exponent <strong>0 (−0.02, 0.03; n = 74)</strong>;</li>
+<li>hepatocytes −0.03 (n = 9);</li>
+<li>fibroblasts 0 (n = 9);</li>
+<li>lung endothelial and type II cells 0 (n = 10).</li>
+</ul>
+<p>The main exceptions are neurons and adipocytes:</p>
+<ul>
+<li>Purkinje neurons 0.18 (0.14, 0.23; n = 19);</li>
+<li>cerebellar granule neurons 0.14;</li>
+<li>abdominal adipocytes 0.13 (n = 53).</li>
+</ul>
+<p>Cell numbers in lung tissue scale at 0.95–1.08, so <strong>cell number, not cell size, carries most mammalian mass scaling.</strong> Only the erythrocyte estimate meets the checklist on n. Most tissues have 9–10 species with CIs of ±0.05–0.1, so a true exponent of 0.05–0.08 cannot be excluded.</p>
+<p>Narrow-clade studies push back on invariance:</p>
+<ul>
+<li><strong>Rodents and galliform birds.</strong> Larger species "consistently evolved larger cells for five cell types … and evolved smaller hepatocytes." Cell-size PC1 correlates with mass at r = 0.97 in 5 galliforms and 0.84 in 6 rodents (<a href="https://journals.biologists.com/bio/article/7/4/bio029603/1742/Concerted-evolution-of-body-mass-and-cell-size">Czarnoleski et al. 2018</a>).</li>
+<li><strong>Eyelid geckos (14 taxa, 3–100 g).</strong> Erythrocyte area scales with a shallow exponent of 0.07 (r = 0.78). SMR scales at 0.565 (0.389–0.742), and mass-specific SMR falls with erythrocyte size in both phylogenetic and conventional analyses. Genome size does not correlate with RBC size (r = 0.22, P = 0.43) (<a href="https://www.journals.uchicago.edu/doi/full/10.1086/603610">Starostová et al. 2009</a>). That result undercuts a strict genome → cell size → metabolism chain.</li>
+</ul>
+<p>Glazier's review concludes that cell size explains "some (but not all)" variation, and that endotherms as a whole do not follow cell-size predictions (<a href="https://www.mdpi.com/2079-7737/11/8/1106">Glazier 2022, <em>Biology</em></a>).</p>
+<p>If cells are invariant and B ∝ M^(3/4), per-cell rate in vivo must scale as <strong>M^(−1/4)</strong>. Measured proxies go in that direction but more shallowly (<a href="https://people.clas.ufl.edu/gillooly/files/cell_size_PNAS_2007.pdf">Savage et al. 2007</a>):</p>
+<ul>
+<li>isolated hepatocytes about <strong>M^(−0.18)</strong>;</li>
+<li>tissue slices −0.07 to −0.17;</li>
+<li>mitochondrial inner-membrane area −0.07 to −0.24.</li>
+</ul>
+<p>Proton leak "decreases with increasing body mass in mammals" (<a href="https://www.nature.com/articles/362628a0">Porter &amp; Brand 1993</a>). That supports the membrane-pacemaker idea as a proximate mechanism.</p>
+<p>Fibroblasts cultured under common conditions lose body-mass dependence entirely. That is the result of Brown, Gratton and Stuart 2007: about 10 species, mouse to horse, as recalled (<a href="https://journals.physiology.org/doi/full/10.1152/ajpregu.00568.2006">APS</a>; details <strong>[unverified]</strong>). West, Woodruff and Brown 2002 predicted exactly this convergence, not Savage et al. 2007, whose extracted text contains no culture data.</p>
+<p>This is an intervention-type result: remove the systemic milieu and the scaling disappears. It shows that cellular rate is set from outside the cell. It does not discriminate network geometry from hormonal or thermal control, so it supports the WBE family only at the constraint level.</p>
+<p>Unicells and organelles constrain organism-level theory in two further ways.</p>
+<p><em>First, prokaryote superlinearity.</em> Kempes, Dutkiewicz and Follows partition energy between growth and maintenance. They use exponents of 1.66–1.96 for prokaryotes and 0.79–0.80 for eukaryotes, and note that within-species <em>E. coli</em> estimates span 0.57–3.0. The model predicts a minimum prokaryote mass of <strong>1.59 × 10⁻¹⁴ g</strong>, against <em>Mycoplasma</em> at 1.2–4 × 10⁻¹⁴ g. It predicts a maximum unicellular eukaryote of <strong>3.89 × 10⁻⁵ g</strong>, read as the threshold for multicellularity (<a href="https://hahana.soest.hawaii.edu/cmoreserver/summercourse/2012/documents/chisholm_06-01-12/Kempes_PNAS-2011.pdf">Kempes et al. 2012</a>). The sequence superlinear → linear → sublinear is the strongest cell-level argument that sublinearity arises with multicellular organization. Hatton's near-isometric eukaryote envelope contests the sharp protist break.</p>
+<p><em>Second, organelles within a cell type scale mostly isometrically, by mechanisms unrelated to fractal supply.</em></p>
+<ul>
+<li>Fission-yeast nuclear volume stays at about <strong>8%</strong> of cell volume across a 35-fold size range, unchanged by a 16-fold increase in DNA (<a href="https://d-nb.info/120498672X/34">Cantwell &amp; Nurse 2019</a>).</li>
+<li>Across a <strong>100-fold</strong> cell-volume range in <em>Aureobasidium pullulans</em>, log–log slopes are 1.0 for mitochondria, 0.96 for ER, 1.1 for vacuole membrane and <strong>0.75 for peroxisomes</strong> (<a href="https://www.biorxiv.org/content/10.64898/2026.05.13.724986v1">Wirshing &amp; Lew 2026 preprint</a>).</li>
+</ul>
+<p>The peroxisome's 0.75 is numerically coincident with Kleiber's exponent. It comes from one organism over two decades and has no mechanistic connection to it.</p>
+<p>Marshall's warning is the checklist in miniature: "In most cases, cell size can only vary over about a two-fold range. Over such a restricted range of variation on one axis, almost any curve will be approximately a straight line on the plot." The mechanisms he lists are limiting pools, relative growth, demand-driven synthesis, size sensing and programming (<a href="https://escholarship.org/uc/item/5d68j0f7">Marshall 2020</a>). Limiting-pool models predict saturating curves, S = S_max·V/(V + K), whose local log–log slope runs from 1 down to 0. An apparent sublinear power law over a two-fold range is likely a segment of such a curve.</p>
+<p>WBE-type arguments therefore apply, if anywhere, above the cell.</p>
+<h2 id="a-billion-heartbeats-holds-for-non-primate-placentals-within-a-factor-of-15">A billion heartbeats holds for non-primate placentals within a factor of 1.5</h2>
+<p>Short physiological rates scale tightly. Stahl's mammal allometries give heart rate at <strong>−0.25 (N = 447, r = 0.88)</strong> and respiratory rate at <strong>−0.26 (N = 692, r = 0.91)</strong>. Their ratio, about <strong>4.5 beats per breath</strong>, carries a residual mass exponent of only −0.01 (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1966/stahl1966a.pdf">Stahl 1967</a>). The ratio is the best-supported dimensionless invariant in this area, because both quantities are rates measured on the same scale. The commonly quoted coefficients (241·M^(−0.25) bpm) are <strong>[unverified]</strong>, and the fit is pooled OLS with no CI or phylogeny in the fetched text.</p>
+<p>Lifespan scales more shallowly and more variably. AnAge-type data give mammalian maximum lifespan ∝ <strong>M^0.153 (n = 856, r² = 0.66)</strong> excluding cetaceans, and birds ∝ <strong>M^0.218 (n = 518)</strong> (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2288695">de Magalhães et al. 2007</a>). Speakman's review gives a range of 0.15–0.3 (<a href="https://ouci.dntb.gov.ua/en/works/4wkY5gm4/">Speakman 2005</a>). Lindstedt and Calder's "nearly parallel" M^(1/4) scaling of biological times (<a href="https://www.journals.uchicago.edu/doi/10.1086/412080">1981</a>) therefore holds only loosely.</p>
+<p>Adding the verified exponents, −0.25 + 0.153, gives lifetime beats ∝ <strong>M^(−0.097)</strong>. That is a predicted <strong>3.8-fold decline</strong> across six decades of mass (computed here). The bird exponent gives about −0.03. Illustrative totals from the two equations are 3.3 × 10⁹ at 2 g, 1.2 × 10⁹ at 70 kg and 5.8 × 10⁸ at 100 t. These rely on the unverified heart-rate coefficient and mix datasets.</p>
+<p>The number itself traces to Levine's 1997 editorial, which gives <strong>7.3 ± 5.6 × 10⁸ beats per lifetime</strong>. That is a coefficient of variation of about 77%, with life expectancy taken from handbooks and no species count stated (<a href="https://ecowin.org/pdf/documents/Levine%201997%20mammalian%20heartrate.pdf">Levine 1997</a>). Zhang and Zhang re-plot 15 species with a range of 10⁸ to 3 × 10⁹ (<a href="https://jontalle.web.engr.illinois.edu/uploads/410-NS.F22/HeartRateLifespanMortality.08.pdf">Zhang &amp; Zhang 2009</a>).</p>
+<p>The only large dataset is a single-author, unreviewed 2026 preprint of 230 species using AnAge maximum lifespans (<a href="https://arxiv.org/html/2604.27856">Taye 2026</a>). Non-primate placentals centre on log₁₀ N = <strong>8.994 ± 0.159 dex</strong>, about 10⁹ within a factor of 1.44. Clade offsets are large:</p>
+<ul>
+<li>primates ×2.41;</li>
+<li>birds ×3.42;</li>
+<li>torpor-corrected bats ×3.52;</li>
+<li>dive-corrected cetaceans ×0.64.</li>
+</ul>
+<p>A one-way ANOVA across clades gives F = 81.2. Phylogenetic independent contrasts across 112 endotherms give a slope of log heart rate on log lifespan of <strong>−0.99 ± 0.04</strong>. So the invariant holds as a within-clade slope, and breaks as between-clade intercept shifts.</p>
+<p>This is the correct test design under Nee et al.'s critique. Their critique is that "invariants" appear when "life-history variables have been regressed against themselves" (<a href="https://ora.ox.ac.uk/objects/uuid:c46fe8e2-e012-4239-bd6f-54c98c276a7a">Nee et al. 2005</a>). Plotting heart rate × lifespan against mass shrinks the apparent spread. Regressing log heart rate on log lifespan and reporting residual variance does not.</p>
+<p>Definitions move the answer by factors of two to three. Maximum recorded lifespan roughly doubles or triples the count relative to median or expected lifespan. That explains why Levine's life-expectancy figure sits below the preprint's 10⁹ baseline. Heart-rate state matters as much. The Etruscan shrew rests at <strong>835 ± 107 bpm</strong> at 22 °C, with a mean maximum of 1,093 and a peak of <strong>1,511</strong> (<a href="https://journals.biologists.com/jeb/article/199/12/2579/7135/Heart-and-Respiratory-Rates-and-Their-Significance">Jürgens et al. 1996</a>). A single tagged blue whale ranged from 2 bpm on dives to 25–37 at the surface (<a href="https://www.pnas.org/doi/10.1073/pnas.1914273116">Goldbogen et al. 2019</a>).</p>
+<p>The rate-of-living explanation fails its causal test. With phylogenetic contrasts, residual BMR does not correlate with longevity in mammals (p = 0.68, n = 300) or birds (p = 0.99, n = 167). The authors conclude that "the evolution of longevity in eutherians has been by and large independent of metabolic rate" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2288695">de Magalhães et al. 2007</a>). Across 1,368 birds and mammals, flight is "the most important factor enabling longer lifespan," which fits reduced extrinsic mortality (<a href="https://research-portal.st-andrews.ac.uk/en/publications/ecology-and-mode-of-life-explain-lifespan-variation-in-birds-and-/">Healy et al. 2014</a>). Using daily energy expenditure rather than BMR, lifetime energy per gram is not mass-independent (<a href="https://ouci.dntb.gov.ua/en/works/4wkY5gm4/">Speakman 2005</a>).</p>
+<p>Natural mortality has better statistical support than any heartbeat invariant. McCoy and Gillooly found mortality scaling at <strong>M^(−0.25) (95% CI −0.26 to −0.24)</strong> across 1,535 plants and animals, with temperature correction. With the slope imposed, R² is 36% in birds, and the fits use no phylogenetic method (<a href="https://people.clas.ufl.edu/gillooly/files/predicting_mortality.pdf">McCoy &amp; Gillooly 2008</a>). Ontogenetic growth-model fits give exponents of 0.70 over narrow mass ranges and 0.79 over ranges of 100-fold or more, across 496 studies (<a href="https://www.sci.muni.cz/botany/nekola/nekola%20pdf/amnat-171-632-645.pdf">Moses et al. 2008</a>).</p>
+<h2 id="trees-obey-metabolic-allometry-individually-forests-follow-demography">Trees obey metabolic allometry individually, forests follow demography</h2>
+<p>Across 387 plant species over about 20 decades, annual production scales at <strong>0.763 ± 0.003 (r² = 0.996)</strong> by reduced major axis. For trees alone it is <strong>0.791 ± 0.03 (r² = 0.705)</strong>, a CI that excludes 0.75 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC30241">Niklas &amp; Enquist 2001</a>). The near-perfect r² is a product of range, which is exactly the Foundations checklist's warning, and only RMA is reported.</p>
+<p>Height–diameter allometry is curved and climate-dependent. The pantropical model is ln H = 0.893 − E + 0.760 ln D − 0.0340 (ln D)². Its local slope falls from about 0.60 at D = 10 cm to about 0.45 at D = 100 cm (computed here), crossing below McMahon's elastic-similarity 2/3. Biomass behaves almost like wood density times cylinder volume: AGB = 0.0673 (ρD²H)^0.976 across <strong>4,004 harvested trees</strong> at 58 sites, with a tree-level CV of 56.5% (<a href="https://stri-sites.si.edu/docs/publications/pdfs/Chave-et-al_2014_GlobChangeBio-new_biomass_equations.pdf">Chave et al. 2014</a>).</p>
+<p>Whole-tree mass growth increased continuously with size in 87% of 403 species (673,046 trees). A 100-cm tree adds about 103 kg of aboveground dry mass per year (<a href="https://andrewsforest.oregonstate.edu/pubs/pdf/pub4835.pdf">Stephenson et al. 2014</a>). That supports MST qualitatively, but it is not a test of 3/4. Diameter-growth tests are the ones that reject dD/dt ∝ D^(1/3): Muller-Landau et al. 2006a on tropical plots and Russo, Wiser and Coomes 2007 on New Zealand plots (<a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1461-0248.2007.01079.x">Russo et al.</a>; exponents <strong>[unverified]</strong>).</p>
+<p>The forest-structure theory of West, Enquist and Brown 2009 predicts stem density n(D) ∝ D^(−2) for a steady-state, space-filling forest. The derivation is summarized from background knowledge because the PNAS text was blocked. Its companion paper reports good fits for mid-sized trees and deviations in the largest size classes, attributed to "other sources of mortality" (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2678479">Enquist et al. 2009</a>).</p>
+<p>The decisive test meets the power-law distribution checklist in full. Muller-Landau et al. analysed <strong>14 CTFS plots with more than 2 million stems</strong> by maximum likelihood, comparing exponential, power, Weibull and quasi-Weibull forms by AIC (<a href="https://repository.si.edu/bitstream/handle/10088/4196/Muller-Landau_et_al_2006-2.pdf">Muller-Landau et al. 2006b</a>):</p>
+<ul>
+<li>The −2 power law was "unequivocally rejected."</li>
+<li>Fitted exponents ranged 1.04–2.13 for all trees, <strong>0.75–2.05 below 20 cm</strong> and <strong>2.42–3.68 at 20 cm and above</strong>.</li>
+<li>Quasi-Weibull won in 24 of 27 datasets.</li>
+<li>A demographic-equilibrium model built from observed growth and mortality captured the curvature in 20 of 23, although its predicted parameters correlated only moderately with fitted ones (r² = 0.30–0.68).</li>
+</ul>
+<p>Disturbance history keeps New Zealand stands off −2 (<a href="https://onlinelibrary.wiley.com/doi/abs/10.1046/j.1461-0248.2003.00520.x">Coomes et al. 2003</a>; details <strong>[unverified]</strong>). Deer browsing and species heterogeneity do the same in a temperate ForestGEO plot (<a href="https://forestgeo.si.edu/size-related-scaling-tree-form-and-function-mixed-age-forest-0">Anderson-Teixeira et al. 2015</a>).</p>
+<p>A near −2 power law does appear in the understory. Farrior et al. explain it by light competition. Two-dimensional crown space-filling by the tallest trees relegates losers to the understory, whose power-law exponent "depends on only the crown area-to-diameter allometry exponent" (<a href="https://collaborate.princeton.edu/en/publications/dominance-of-the-suppressed-power-law-size-structure-in-tropical-">Farrior et al. 2016</a>; formula and fitted BCI value <strong>[unverified]</strong>). That is a mechanism with an independently measurable precondition, the crown-area exponent, which places it at the constraint-to-causal boundary.</p>
+<p>At least three model families produce roughly −2 segments: network space-filling, demographic equilibrium, and canopy/understory light competition. A −2 slope therefore identifies no mechanism.</p>
+<p>The newest theory is a hybrid. An August 2026 preprint combines metabolic ontogeny, Beer–Lambert shading, competition mortality and dispersal. It predicts two power-law regimes with resource-controlled, non-universal exponents, but reports no fits (<a href="https://arxiv.org/html/2608.11918">Grilletta et al. 2026</a>). Remote sensing now treats the Pareto exponent as site-variable: remote-sensing α tracks field α with slope 1.12 (0.47–1.75) across 23 NEON sites (<a href="https://harvardforest1.fas.harvard.edu/publications/pdfs/Eichenwald_GEB_2025.pdf">Eichenwald et al. 2025</a>). LiDAR cannot see the occluded understory, so these methods infer it by assuming a truncated Pareto. That is circular if the aim is to test for power-law structure.</p>
+<p>Simini et al.'s finite-size-scaling collapse of tree-size distributions under a maximum-size cutoff (<a href="https://www.pnas.org/doi/abs/10.1073/pnas.1000137107">PNAS 2010</a>; details <strong>[unverified]</strong>) is the framing closest to the Foundations standard. It treats the power law as a scaling function with a cutoff rather than an infinite law.</p>
+<h2 id="only-curvature-simpson-structure-and-a-few-mechanism-tests-pass-the-full-checklist">Only curvature, Simpson structure and a few mechanism tests pass the full checklist</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Checklist items met</th>
+<th>Items missing</th>
+<th>Highest level earned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mammal BMR is convex, local exponent 0.57 → 0.87 (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones</a>)</td>
+<td>Curvature tested; temperature term; n = 637 over ~6 decades; PGLS check</td>
+<td>SMA not reported; b₁ depends on mass centering; inter-compilation noise (r² 0.46)</td>
+<td><strong>Descriptive, strong</strong></td>
+</tr>
+<tr>
+<td>Mammal BMR ≈ 2/3 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC153045">White &amp; Seymour 2003</a>)</td>
+<td>Screening; temperature normalization; taxonomic nesting; CIs</td>
+<td>No PGLS; no curvature test; OLS only</td>
+<td>Descriptive; its 2/3-vs-3/4 test is ill-posed given curvature</td>
+</tr>
+<tr>
+<td>Metabolic-level ordering, 0.65 → 0.87 (<a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">White &amp; Seymour 2005</a>)</td>
+<td>CIs; many species</td>
+<td>Different species per level; no phylogeny</td>
+<td>Descriptive; consistent with MLBH as a constraint</td>
+</tr>
+<tr>
+<td>Within ~3/4 versus across 0.96 (<a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton</a>)</td>
+<td>Within and across both; OLS and RMA; 20 decades; n = 3,965</td>
+<td>No phylogenetic mixed model reported; within-group CIs unverified</td>
+<td>Descriptive; establishes Simpson structure</td>
+</tr>
+<tr>
+<td>Plant respiration mixed-power (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/mori2010a.pdf">Mori</a>)</td>
+<td>Three forms compared by AIC; 9 decades; CIs</td>
+<td>No phylogeny; ΔAIC over quadratic only ~2.9</td>
+<td>Descriptive, strong for curvature</td>
+</tr>
+<tr>
+<td>Plant production 3/4 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC30241">Niklas &amp; Enquist</a>)</td>
+<td>RMA with CI; 20 decades</td>
+<td>Range-inflated r²; no phylogeny, curvature or OLS; trees-only CI excludes 3/4</td>
+<td>Descriptive envelope only</td>
+</tr>
+<tr>
+<td>Heart rate −1/4 (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1966/stahl1966a.pdf">Stahl</a>)</td>
+<td>Large n; r reported</td>
+<td>No CI fetched; pooled OLS; no phylogeny</td>
+<td>Descriptive, moderate</td>
+</tr>
+<tr>
+<td>Lifetime-beat invariance (<a href="https://arxiv.org/html/2604.27856">Taye preprint</a>)</td>
+<td>PIC slope; bootstrap (BCa) CIs; clade ANOVA</td>
+<td>Unreviewed, single author</td>
+<td>Descriptive within clades; fails across clades</td>
+</tr>
+<tr>
+<td>Rate-of-living (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2288695">de Magalhães</a>)</td>
+<td>PIC; n = 300 / 167</td>
+<td>—</td>
+<td><strong>Causal claim tested and rejected</strong></td>
+</tr>
+<tr>
+<td>Cell-size invariance (<a href="https://people.clas.ufl.edu/gillooly/files/cell_size_PNAS_2007.pdf">Savage 2007</a>)</td>
+<td>CIs per tissue</td>
+<td>n = 9–10 for most tissues; no phylogeny</td>
+<td>Descriptive; robust only for RBCs</td>
+</tr>
+<tr>
+<td>Culture abolishes cell-rate scaling (Brown 2007)</td>
+<td>An intervention</td>
+<td>Details unverified; not specific to networks</td>
+<td>Constraint (systemic control), non-discriminating</td>
+</tr>
+<tr>
+<td>Area-preservation in large arteries (<a href="https://arxiv.org/pdf/1509.02824">Newberry</a>)</td>
+<td>Four estimators; 1,240 segments</td>
+<td>1 decade; estimators span 0.30–0.49</td>
+<td>Descriptive, fails range criterion</td>
+</tr>
+<tr>
+<td>Airway D³ ∝ tips^0.98 (<a href="https://www.biorxiv.org/content/10.1101/2025.01.13.632436v1">Mederacke</a>)</td>
+<td>CI; large n; mechanism with measurable precondition</td>
+<td>Upper generations only</td>
+<td><strong>Approaches causal</strong></td>
+</tr>
+<tr>
+<td>Retinal / tumour vessel D (<a href="https://www.nature.com/articles/eye199033">Mainster</a>; <a href="https://aacrjournals.org/cancerres/article/60/14/3683/506426/Fractals-and-Cancer1">Baish &amp; Jain</a>)</td>
+<td>SDs reported</td>
+<td>No plateau, null or benchmark in notes; ~1.5 decades</td>
+<td>Descriptive, protocol-bound</td>
+</tr>
+<tr>
+<td>Tree-size −2 rejected (<a href="https://repository.si.edu/bitstream/handle/10088/4196/Muller-Landau_et_al_2006-2.pdf">Muller-Landau</a>)</td>
+<td>MLE; four alternatives; AIC; &gt;2M stems</td>
+<td>—</td>
+<td><strong>Meets the distribution checklist</strong></td>
+</tr>
+<tr>
+<td>Understory law from light competition (<a href="https://collaborate.princeton.edu/en/publications/dominance-of-the-suppressed-power-law-size-structure-in-tropical-">Farrior</a>)</td>
+<td>Mechanism with independent precondition</td>
+<td>Formula and fit unverified</td>
+<td>Constraint / causal candidate</td>
+</tr>
+<tr>
+<td>Shape-shifting test (<a href="https://onlinelibrary.wiley.com/doi/10.1111/ele.12334">Hirst</a>)</td>
+<td>Opposite-sign predictions</td>
+<td>Statistics unverified</td>
+<td>Constraint, discriminating</td>
+</tr>
+<tr>
+<td>Tracheolar supply (<a href="https://www.nature.com/articles/s41586-026-10291-3">Snelling</a>)</td>
+<td>PGLS; 44 species; 4 decades</td>
+<td>Fossil extrapolation</td>
+<td><strong>Precondition test that rejects a supply constraint</strong></td>
+</tr>
+<tr>
+<td>WBE as cause of 3/4</td>
+<td>Algebra</td>
+<td>Symmetry and γ preconditions fail; no intervention</td>
+<td>Neither constraint nor causal established</td>
+</tr>
+<tr>
+<td>Banavar bound (<a href="https://pdodds.w3.uvm.edu/research/papers/others/2010/banavar2010a.pdf">2010</a>)</td>
+<td>Mathematical bound</td>
+<td>v ∝ M^(1/12) untested</td>
+<td>Constraint (theoretical)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="veritasiums-video-gets-the-arithmetic-right-and-the-universality-wrong">Veritasium's video gets the arithmetic right and the universality wrong</h2>
+<p>Veritasium's "Why does every mammal get 1 billion heartbeats in their life?" (<a href="https://youtu.be/tL9Lw250spc">YouTube, July 2026</a>; <a href="https://www.realclearscience.com/video/2026/07/27/why_does_every_mammal_get_1_billion_heartbeats_1196667.html">listing</a>) closely follows Geoffrey West's framing. It deserves credit for including critics: Dodds, Banavar, the 1964 vote, curvature, and a split community. The core narrative still treats a descriptive regularity as a causal law.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Video claim</th>
+<th>Verdict</th>
+<th>What the research shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2:00</td>
+<td>Nearly all mammals get ~10⁹ heartbeats; humans ~3 × 10⁹</td>
+<td><strong>Partly true</strong></td>
+<td>Non-primate placentals ~10⁹ within ×1.44; bats ×3.5, primates ×2.4, cetaceans ×0.64 (<a href="https://arxiv.org/html/2604.27856">Taye preprint</a>); Levine's own figure 7.3 ± 5.6 × 10⁸ (<a href="https://ecowin.org/pdf/documents/Levine%201997%20mammalian%20heartrate.pdf">Levine 1997</a>)</td>
+</tr>
+<tr>
+<td>4:45</td>
+<td>Surface law, 1838, B ∝ M^(2/3)</td>
+<td>Historically right</td>
+<td>Sarrus &amp; Rameaux proposed it; Rubner measured dogs (<a href="https://en.wikipedia.org/wiki/Kleiber%27s_law">Wikipedia summary</a>; primary texts <strong>[unverified]</strong>)</td>
+</tr>
+<tr>
+<td>8:13</td>
+<td>Kleiber 1932, dove to steer, slope ≈ 3/4</td>
+<td><strong>True, but thin</strong></td>
+<td>13 species over 3.7 decades gave 0.74 (<a href="https://journals.biologists.com/jeb/article/208/9/1611/9373/Allometric-scaling-of-mammalian-metabolism">White &amp; Seymour 2005</a>); 150 g to 680 kg is 3.66 decades, matching</td>
+</tr>
+<tr>
+<td>9:13</td>
+<td>Birds, reptiles and fish share the slope with different intercepts; &gt;25 orders to molecules</td>
+<td><strong>False as stated</strong></td>
+<td>Parallel lines were assumed by Hemmingsen; across eukaryotes b = 0.96 (<a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton</a>); prokaryotes superlinear; the video itself later says birds ~2/3</td>
+</tr>
+<tr>
+<td>10:50</td>
+<td>Quarter-power family: heart −1/4, lifespan +1/4</td>
+<td><strong>Half true</strong></td>
+<td>Heart −0.25 and breathing −0.26 (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1966/stahl1966a.pdf">Stahl</a>); lifespan 0.153 in mammals, 0.218 in birds (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2288695">de Magalhães</a>)</td>
+</tr>
+<tr>
+<td>13:35–15:15</td>
+<td>WBE premises; area-preserving large vessels, Poiseuille small vessels</td>
+<td><strong>Accurate summary</strong> of the model</td>
+<td>Radius rules survive regime-wise; symmetry and space-filling lengths fail (<a href="https://arxiv.org/pdf/1509.02824">Newberry</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7879751/">Brummer</a>)</td>
+</tr>
+<tr>
+<td>17:45</td>
+<td>"Fourth dimension" gives B ∝ M^(3/4)</td>
+<td><strong>Omits the key caveat</strong></td>
+<td>Exact only as N → ∞; finite networks give 0.81 and the wrong curvature (<a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1000171">Savage 2008</a>)</td>
+</tr>
+<tr>
+<td>18:44</td>
+<td>Aorta radius predicted 0.375 vs observed 0.36; lung area 0.92 vs 0.95</td>
+<td><strong>Not checked</strong></td>
+<td>From West's book; no primary source retrieved</td>
+</tr>
+<tr>
+<td>20:00</td>
+<td>Shrew ~1,200 bpm; elephant ~30 bpm</td>
+<td><strong>Shrew overstated</strong></td>
+<td>Resting 835 ± 107, mean maximum 1,093, peak 1,511 (<a href="https://journals.biologists.com/jeb/article/199/12/2579/7135/Heart-and-Respiratory-Rates-and-Their-Significance">Jürgens 1996</a>); elephant <strong>[unverified]</strong></td>
+</tr>
+<tr>
+<td>21:00</td>
+<td>Lifespan ∝ M/B because of accumulated metabolic damage</td>
+<td><strong>Not supported</strong></td>
+<td>No residual BMR–longevity link after phylogenetic control (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2288695">de Magalhães</a>); flight and low extrinsic mortality predict longevity (<a href="https://research-portal.st-andrews.ac.uk/en/publications/ecology-and-mode-of-life-explain-lifespan-variation-in-birds-and-/">Healy 2014</a>)</td>
+</tr>
+<tr>
+<td>22:00</td>
+<td>Shrew 1,200 × 1.5 yr ≈ 9.5 × 10⁸</td>
+<td><strong>Inflated by the rate chosen</strong></td>
+<td>At the resting 835 bpm it is ~6.6 × 10⁸ (computed); lifespan definition moves totals 2–3×</td>
+</tr>
+<tr>
+<td>23:20</td>
+<td>Humans rose from ~1 to ~3 billion beats through sanitation</td>
+<td><strong>Conflates two things</strong></td>
+<td>1841 England and Wales life expectancy was 40.2 / 42.3 years, depressed by infant deaths (<a href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/articles/mortalityinenglandandwales/pastandprojectedtrendsinaveragelifespan">ONS</a>); even 40 years at 70 bpm is ~1.5 × 10⁹; human maximum lifespan is ~4.5× the mammalian allometric prediction, an evolved primate trait</td>
+</tr>
+<tr>
+<td>30:20</td>
+<td>Dodds' critique; 3/4 adopted by a 29–0 vote</td>
+<td><strong>Vote real, tally unverified</strong></td>
+<td>Adoption by vote is described in reviews; the 29–0 count is <strong>[unverified]</strong></td>
+</tr>
+<tr>
+<td>31:16</td>
+<td>391 mammal species: large ~3/4, small ~2/3, so curvature</td>
+<td><strong>Right idea, wrong numbers</strong></td>
+<td>No dataset of 391 appears in the notes; Kolokotrones used 637 species with local exponents of 0.57 → 0.87</td>
+</tr>
+</tbody>
+</table></div>
+<p>The urban-scaling segment (25:30–29:57) lies outside Biology Part 1A and is not assessed here. The Tusko LSD dose (297 mg) is <strong>[unverified]</strong> in these notes.</p>
+<p>The video is correct as arithmetic: 2^0.75 = 1.68 and 100^0.75 = 31.6. It is also a fair summary of what WBE assumes. Its causal chain (fractal network → 3/4 → heart rate −1/4 → lifespan +1/4 → invariant heartbeats → damage) fails at three links:</p>
+<ul>
+<li>the network does not give 3/4 at finite size;</li>
+<li>lifespan does not scale at +1/4;</li>
+<li>metabolic rate does not predict lifespan once phylogeny is controlled.</li>
+</ul>
+<h2 id="where-the-research-notes-disagree-and-which-citations-were-wrong">Where the research notes disagree, and which citations were wrong</h2>
+<p>Several conflicts between notes are resolvable.</p>
+<p><em>Kolokotrones coefficients.</em> The two quoted values of b₂ (0.0322 ± 0.0053 and 0.0294 ± 0.0057) almost certainly belong to the models without and with the body-temperature term respectively, as tabulated earlier. Neither is wrong, but they must not be mixed.</p>
+<p><em>Hatton on protists.</em> The cell-scaling note recalled Hatton et al. as showing metabolism near 3/4 across eukaryotes including protists. The verified text says <strong>metabolism is 0.96 across eukaryotes and growth is 0.74</strong>. The recollection conflated growth with metabolism.</p>
+<p><em>Finite-size WBE.</em> The research brief's framing had the sign and direction reversed, as corrected above.</p>
+<p><em>Insect tracheae.</em> Kaiser 2007 and Snelling 2026 measure different network levels. They can both stand.</p>
+<p>Other conflicts remain open:</p>
+<ul>
+<li>The <strong>Olson 2014 across-species taper exponent</strong>: "near 0.2" versus about 0.4–0.5.</li>
+<li><strong>Mederacke's sample</strong>: 796 COPD scans versus "&gt;500 patients."</li>
+<li><strong>Corrected 5 Dec 2026, Mederacke's publication date:</strong> the journal record (Crossref, doi:10.1016/j.cels.2026.101704) gives <em>Cell Systems</em> 17(8):101704, August 2026, with no day; "12 August 2026" (line 270) is the date of the ETH news release. Scans are not patients, so the two cohort figures may both hold; the final text is still unread (cell.com 403).</li>
+<li><strong>Mori's mass range</strong>: nine decades versus a quoted 10⁻⁶–10⁴ kg.</li>
+<li><strong>White et al. 2022's species count</strong>: the "&gt;10,000" figure is implausible.</li>
+<li><strong>Brody 1945's 69 species</strong>: an attribution made by the summarizer.</li>
+<li><strong>Savage 2008's absolute level counts</strong> (25 versus 34), which depend on the assumed n.</li>
+<li><strong>Brummer's β̄ ≈ 1.0 versus 0.794</strong>, where the parameter's definition needs checking.</li>
+<li><strong>The Science Technical Comments on White et al. 2022.</strong> One note lists two Comments (ade6084, ade9521) plus a Response; the other lists ade9521 and an <a href="https://osf.io/n65xd/">OSF comment</a>.</li>
+<li><strong>Two DOI discrepancies.</strong> The notes give the same DOI (10.1111/j.0269-8463.2004.00856.x) to both Savage et al. 2004 and Kozłowski &amp; Konarzewski 2004, and at most one can be right. Dodds et al. 2001 appears as both jtbi.2001.2238 and jtbi.2000.2238.</li>
+</ul>
+<p>The researchers found these citation errors in the brief or common usage:</p>
+<ul>
+<li>Glazier's "Variable metabolic scaling breaks the law" (2022) is in <strong><em>Proc R Soc B</em></strong>, not <em>Biology</em> (<a href="https://royalsocietypublishing.org/doi/10.1098/rspb.2022.1605">record</a>). The confusion likely arises because Glazier's 2022 "How metabolic rate relates to cell size" <em>is</em> in <em>Biology</em>.</li>
+<li>Capellini et al. 2010 is probably in <strong><em>Ecology</em></strong> 91:2783, not <em>Am Nat</em> <strong>[unverified]</strong>.</li>
+<li>The Mori et al. 2010 DOI is <strong>10.1073/pnas.0902554107</strong>, not 10.1073/pnas.1002498107 (<a href="https://www.pnas.org/doi/10.1073/pnas.0902554107">PNAS</a>).</li>
+<li>Chan &amp; Marshall 2010 is in <strong><em>Organogenesis</em></strong> 6:88–96 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2901812">PMC</a>). Their <em>Science</em> paper is from 2012.</li>
+<li>Kempes, Dutkiewicz &amp; Follows is <strong><em>PNAS</em> 2012</strong>; the 2011 date is the Early Edition.</li>
+<li>Starostová et al. 2009 is in <strong><em>Am Nat</em></strong>, not <em>JEB</em>.</li>
+<li>The 2020 Kozłowski synthesis is in <strong><em>Biol Rev</em></strong> 95:1393, not <em>Proc R Soc B</em>.</li>
+<li>No "Kempes 2019, drivers of bacterial maximal growth rate" was found. The nearest is Kempes et al. 2017 <em>Front Microbiol</em> on maintenance.</li>
+<li>Niklas &amp; Enquist 2001's DOI is <strong>10.1073/pnas.041590298</strong>.</li>
+<li>Anderson-Teixeira et al. 2015 is in <strong><em>Functional Ecology</em></strong>, not <em>Ecol Lett</em>.</li>
+<li>"Russo 2007" is Russo, Wiser &amp; Coomes.</li>
+<li>Mauroy's optimum is 2^(−1/3), not "0.79/2^(−1/3)."</li>
+<li>The Olson 2021 <em>New Phytol</em> paper named in the brief could not be located.</li>
+</ul>
+<h2 id="study-designs-that-a-fractal-measurer-can-run">Study designs that a fractal measurer can run</h2>
+<p><strong>Measure the crossover, not the exponent.</strong> The single most consequential unmeasured quantity is where the pulsatile-to-Poiseuille transition sits and how it scales with body size. Its scaling decides the sign of predicted curvature (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010</a>).</p>
+<p>A feasible design has four parts:</p>
+<ul>
+<li>Corrosion casts or micro-CT of a homologous arterial tree (e.g., the renal or mesenteric bed) across 8–12 mammal species spanning at least four decades of mass.</li>
+<li>Radius-exponent estimation by all four of Newberry's estimators, per generation.</li>
+<li>A segmented regression locating the breakpoint from area-preserving to Murray-like branching.</li>
+<li>A PGLS regression of breakpoint depth on log mass.</li>
+</ul>
+<p>WBE predicts a fixed depth from the capillaries. The "proportional transition" variant predicts depth ∝ N. The result would pre-register the curvature sign before anyone fits metabolic data.</p>
+<p><strong>Run one network end to end.</strong> No study has followed a single mammalian network from trunk to terminal unit. Combining light-sheet or synchrotron imaging of one small-mammal lung or kidney with CT of the same organ would give the first full-depth local-slope plot of radius and length against generation. The whole-network test is whether a plateau in d log r / d log n exists and how many generations it spans. The generation-by-generation fractal-checklist items would be applied throughout: a local slope, a null built from randomized asymmetric trees with matched segment counts, and benchmarking on synthetic trees imaged at the same voxel size.</p>
+<p><strong>Test a co-varying prediction rather than b.</strong> Blood velocity separates WBE (M^0) from Banavar (M^(1/12)). A 1/12 exponent needs precision: from the Foundations range–n formula, SE ≈ 3.46σ/(R√n). With σ = 0.1 log units over six decades, detecting 0.083 against 0 at 3 SE needs n of roughly 50 species. That is achievable from Doppler or phase-contrast MRI literature compilations with PGLS. Capillary density ∝ M^(−1/4), which Brown, West and Enquist's reply requires, can be tested the same way from existing histology.</p>
+<p><strong>Manipulate supply independently of demand, within an individual.</strong> Supply-limited theories predict that larger animals have smaller oxygen safety margins, so hypoxia or hyperoxia responses should depend on size. Demand theories predict no such dependence (<a href="https://journals.physiology.org/doi/full/10.1152/ajpregu.00165.2018">Harrison 2018</a>). An ontogenetic series in a species with measurable network geometry (zebrafish, <em>Xenopus</em> or a shape-shifting invertebrate) could pair micro-CT of the gill or vascular tree with respirometry at three O₂ tensions. That would give the Foundations "causal" level: an intervention that should move the exponent if and only if the network is limiting.</p>
+<p><strong>Replicate the shape-shifting logic with fractal surfaces.</strong> Okie's generalized surface theory says fractal exchange surfaces can raise the surface exponent to 1. Measuring the box-counting or mass–radius dimension of gill or lung exchange surfaces across ontogeny, under the full fractal checklist, gives a surface-exponent covariate. Surface theory predicts a positive relation between that covariate and b; transport theory does not. This is an opposite-sign design in the Hirst mould, applied to organisms with closed networks.</p>
+<p><strong>Report every exponent in the full format.</strong> For any scaling result in the dissertation, report:</p>
+<ul>
+<li>n, decades of mass and metabolic state;</li>
+<li>temperature treatment;</li>
+<li>OLS and SMA slopes;</li>
+<li>PGLS with λ;</li>
+<li>linear versus quadratic versus segmented model comparison, with the local exponent at a stated reference mass and centering;</li>
+<li>leave-one-order-out estimates.</li>
+</ul>
+<p>Within mammals, the gap between 0.67 and 0.75 is fully accounted for by these choices plus curvature. A new exponent without them adds noise to a debate that is already mostly methodological.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>The research has changed what the question is. Four decades of "2/3 or 3/4?" were largely an argument about sample composition, fitted to a curve that is not a line. The field's live question is now what produces the <em>distribution</em> of exponents: why intraspecific slopes cluster near 0.74, why cross-life slopes approach 1, and why plants bend one way and mammals the other.</p>
+<p>Transport-network geometry survives as a real constraint on radius scaling within each flow regime. It has lost its claim to be <em>the</em> cause of metabolic scaling, for three reasons:</p>
+<ul>
+<li>the exponent it predicts at biological sizes is wrong;</li>
+<li>the self-similarity it requires extends over a few decades, not dozens of generations;</li>
+<li>the precondition tests that could have rescued it point to demand, surface and life-history explanations.</li>
+</ul>
+<p>For someone who measures biological fractals, the implication is concrete. The scarce and valuable data are no longer metabolic exponents. They are generation-resolved geometry across body sizes: where the flow regime switches, how long the self-similar window actually is, and how asymmetry distributes across levels. Those quantities, measured to the fractal-dimension checklist and tied to a manipulation, are what could move network theory from a descriptive analogy back to a testable mechanism.</p>
+<h2 id="verify-before-citing">Verify before citing</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Number or claim</th>
+<th>Source as given in the notes</th>
+<th>Why it matters</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kolokotrones b₂ pairing: 0.0322 ± 0.0053 (no temperature term) vs 0.0294 ± 0.0057 (with temperature)</td>
+<td>Kolokotrones et al. 2010, Table 1</td>
+<td>Central curvature evidence; two notes quote different values</td>
+<td>Pairing inferred; check the table</td>
+</tr>
+<tr>
+<td>1964 vote adopting kg^0.75, "29–0"</td>
+<td>EAAP symposium proceedings (Blaxter 1965); the video</td>
+<td>The convention's origin</td>
+<td>Vote described in reviews; tally unverified</td>
+</tr>
+<tr>
+<td>Heusner 1982: intraspecific slope ≈ 0.67, interspecific 0.75 from intercept shifts</td>
+<td>Respir Physiol 48:1–12</td>
+<td>Simpson-type origin of 3/4</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Savage 2004: binned 0.737, raw 0.71, 626 species</td>
+<td>Funct Ecol 18:257</td>
+<td>Binning effect on the exponent</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>PGLS mammal exponents: ~0.72 (White 2009), ~0.71 (Capellini 2010), 0.67–0.75 (Sieg 2009); McNab ≈ 0.72</td>
+<td>Evolution 63; Ecology 91; Am Nat 174; CBPA 151</td>
+<td>The phylogenetic consensus band</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Bird BMR 0.64–0.68</td>
+<td>McKechnie &amp; Wolf 2004; White et al. 2007</td>
+<td>Endotherm contrast</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Fish 0.79 (69 spp.), insects 0.75–0.82, reptiles 0.76–0.80, amphibians 0.8–0.9</td>
+<td>Clarke &amp; Johnston 1999; Chown 2007; Andrews &amp; Pough 1985</td>
+<td>Ectotherm row of the exponent table</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>VO₂max 0.872, 34 species</td>
+<td>Weibel et al. 2004</td>
+<td>Muscle versus network limitation</td>
+<td>0.87 verified via review; n unverified</td>
+</tr>
+<tr>
+<td>Glazier 2005 ranges (intraspecific 0.5 to &gt;1)</td>
+<td>Biol Rev 80:611</td>
+<td>Scope of variation</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>DeLong point estimates (≈1.96 / 1.72; 1.06; 0.79)</td>
+<td>PNAS 107:12941</td>
+<td>Unicell transitions</td>
+<td>Ranges verified; points unverified</td>
+</tr>
+<tr>
+<td>Makarieva: 0.3–9 W kg⁻¹, ~3,006 species</td>
+<td>PNAS 105:16994</td>
+<td>Cross-life isometry</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Gillooly E ≈ 0.6–0.7 eV; Dell median 0.55, mean 0.65 eV</td>
+<td>Science 293; PNAS 108</td>
+<td>Universal temperature dependence</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>White et al. 2022 "&gt;10,000 species"</td>
+<td>Science 377, Methods</td>
+<td>Scale of the intraspecific compilation</td>
+<td>Implausible; unverified</td>
+</tr>
+<tr>
+<td>Hatton within-group metabolic exponents and CIs</td>
+<td>PNAS 116</td>
+<td>Within-group side of the Simpson structure</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Heat-dissipation-limit exponents 0.63–0.72</td>
+<td>Speakman &amp; Król 2010</td>
+<td>Surface-limit theory</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Hirst 2014: ~90 species, statistics</td>
+<td>Ecol Lett 17</td>
+<td>The best discriminating test</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Mauroy measured h ≈ 0.85</td>
+<td>Nature 427, Fig. 1</td>
+<td>Size of the lung safety margin</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Sapoval acinar crossover length Λ</td>
+<td>PNAS 99:10411</td>
+<td>Acinar design scale</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Airway D ≈ 2.7–2.9 (3-D), 1.5–1.7 (2-D)</td>
+<td>No primary source</td>
+<td>Common lung-fractal claim</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>West 1986 power-law-plus-harmonic airway fit</td>
+<td>J Appl Physiol 60</td>
+<td>Renormalization claim</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Kassab 1993: 11 / 10 Strahler orders</td>
+<td>Am J Physiol 265</td>
+<td>Length of the vascular window</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Mederacke final sample (796 scans vs &gt;500 patients)</td>
+<td>Cell Systems 2026</td>
+<td>Sample size of the best Murray test</td>
+<td>Conflicting</td>
+</tr>
+<tr>
+<td>Kaiser 2007 tracheal exponent ≈ 1.3</td>
+<td>PNAS 104:13198</td>
+<td>Bottleneck hypermetry</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Olson 2014 across-species taper (0.2 vs 0.4–0.5); Anfodillo 2006 ≈ 0.2</td>
+<td>Ecol Lett 17; New Phytol 169</td>
+<td>The WBE plant taper assumption</td>
+<td>Conflicting</td>
+</tr>
+<tr>
+<td>Bentley 2013 implied exponents 0.45–0.67</td>
+<td>Ecol Lett 16, Table 2</td>
+<td>Real-tree prediction vs 3/4</td>
+<td>As extracted; confirm</td>
+</tr>
+<tr>
+<td>Brummer β̄ ≈ 1.0 vs 0.794</td>
+<td>J R Soc Interface 18</td>
+<td>Area-increasing mammal radii</td>
+<td>Definition to confirm</td>
+</tr>
+<tr>
+<td>Savage 2008: ~25 (shrew) vs ~34 (large mammal) levels</td>
+<td>PLoS Comput Biol 4</td>
+<td>Required depth of self-similarity</td>
+<td>Depends on n; confirm</td>
+</tr>
+<tr>
+<td>Stahl coefficients 241·M^(−0.25), 53.5·M^(−0.26)</td>
+<td>J Appl Physiol 22</td>
+<td>All lifetime-beat computations</td>
+<td>Exponents verified; coefficients not</td>
+</tr>
+<tr>
+<td>Elephant heart rate ~30 bpm</td>
+<td>No source retrieved</td>
+<td>Video arithmetic</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Gestation ~M^0.25, maturity ~M^0.27, generation time ~M^0.25–0.27</td>
+<td>Calder; Peters; Blueweiss 1978</td>
+<td>"All times scale alike"</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Levine 1997 DOI</td>
+<td>JACC 30:1104</td>
+<td>Origin of the heartbeat number</td>
+<td>DOI unverified</td>
+</tr>
+<tr>
+<td>Brown et al. 2007: ~10 species of cultured fibroblasts</td>
+<td>AJP Regul 292</td>
+<td>Culture-convergence test</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Porter &amp; Brand hepatocytes, ~9 species</td>
+<td>AJP 269</td>
+<td>Per-cell rate −0.18</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Paumgartner membrane D (inner mitochondrial membrane 2.09, ER 2.72)</td>
+<td>J Microsc 121</td>
+<td>Classic cell-level fractal claim</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Wühr spindle plateau ~60 µm</td>
+<td>Curr Biol 18</td>
+<td>Saturating organelle scaling</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Enquist &amp; Niklas 2002: leaf ∝ stem^(3/4), stem ∝ root^1</td>
+<td>Science 295</td>
+<td>Allocation "rules"</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Enquist &amp; Niklas 2001: N ∝ D^(−2) in Gentry plots</td>
+<td>Nature 410</td>
+<td>Original −2 support</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>WEB 2009 mortality ∝ D^(−2/3)</td>
+<td>PNAS 106:7040</td>
+<td>Forest-theory prediction</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Farrior 2016 understory exponent formula and BCI fit</td>
+<td>Science 351</td>
+<td>Light-competition mechanism</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Muller-Landau 2006a growth and height results</td>
+<td>Ecol Lett 9:575</td>
+<td>Rejection of D^(1/3)</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Koch 2004 maximum tree height 122–130 m</td>
+<td>Nature 428</td>
+<td>Hydraulic limit</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Tallo: 498,838 trees, 5,163 species</td>
+<td>Glob Change Biol 28</td>
+<td>Allometry database scale</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Lutz 2018: largest 1% of stems hold ~50% of biomass</td>
+<td>Glob Ecol Biogeogr 27</td>
+<td>Heavy upper tail</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Video: aorta 0.36 vs 3/8; lung area 0.95 vs 11/12</td>
+<td>West, <em>Scale</em> (2017)</td>
+<td>WBE "26 predictions" claim</td>
+<td>Unverified</td>
+</tr>
+<tr>
+<td>Tusko LSD dose 297 mg</td>
+<td>West &amp; Pierce 1962</td>
+<td>Video opening</td>
+<td>Unverified</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

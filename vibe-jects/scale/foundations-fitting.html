@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fitting and testing · Scale</title>
+<meta name="description" content="How to fit and test a power-law distribution, a scaling relation or a fractal dimension honestly: sample size, range in decades, the choice of x_min, cutoffs, likelihood-ratio tests, regression bias, curvature, box-counting error budgets, null patterns, dragon-king tests and three reporting checklists, with an in-site simulation of maximum likelihood against least squares.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* Page-specific: Foundations, Fitting and testing subpage. Built only from tokens in assets/site.css. */
+  :root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+
+  /* hero */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: var(--s-6); align-items: start; }
+  @media (max-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 { max-width: 15ch; font-size: clamp(2.3rem, 5.4vw, 3.8rem); }
+  .figs.tight .v { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+  .hero-figs { grid-template-columns: minmax(0, 1fr); }
+  .hero-figs > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+
+  /* fitting simulator */
+  .sim { display: grid; gap: var(--s-4); border-top: 3px solid var(--stat); }
+  .sim-head { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: baseline; justify-content: space-between; }
+  .sim h2 { font-size: var(--t-lg); font-weight: 600; }
+  .sim .intro { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .sim .ctl { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .sim .ctl label, .sim .ctl .lab { font-weight: 600; }
+  .sim output { font-family: var(--f-mono); font-variant-numeric: tabular-nums; min-width: 7ch; text-align: right; font-size: var(--t-sm); }
+  @media (max-width: 520px) { .sim .ctl { grid-template-columns: minmax(0, 1fr) auto; } .sim .ctl label, .sim .ctl .lab { grid-column: 1 / -1; } }
+  .sim .ctl .seg { grid-column: 2 / -1; justify-self: start; }
+  @media (max-width: 520px) { .sim .ctl .seg { grid-column: 1 / -1; } }
+  .presets button { font-family: var(--f-mono); }
+  .sim svg { display: block; width: 100%; height: auto; background: var(--paper-3); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); align-items: center; }
+  .key .sw { display: inline-block; width: 22px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+  .key .sw--gen { background: repeating-linear-gradient(90deg, var(--math) 0 4px, transparent 4px 7px); }
+  .key .sw--mle { background: var(--stat); height: 4px; }
+  .key .sw--ls { background: repeating-linear-gradient(90deg, var(--bad) 0 7px, transparent 7px 10px); }
+  .key .dt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .key .dt--tail { background: var(--stat); }
+  .key .dt--body { border: 1.5px solid var(--ink-3); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3) var(--s-4); font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); }
+  @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stats > div { display: grid; gap: 2px; border-top: 2px solid var(--rule); padding-top: var(--s-2); min-width: 0; }
+  .stats .s-mle { border-color: var(--stat); }
+  .stats .s-ls { border-color: var(--bad); }
+  .stats b { font-family: var(--f-mono); color: var(--ink); font-weight: 500; font-size: var(--t-sm); overflow-wrap: anywhere; }
+  .sim .read { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink); line-height: 1.5; min-height: 4.5em; }
+  .sim .read b { font-weight: 600; }
+  .rep { display: grid; gap: var(--s-2); }
+  .rep[hidden] { display: none; }
+  .rep p { font-family: var(--f-ui); font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  .fine { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; }
+  .caveat { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: var(--s-3) var(--s-4); border-radius: 0 var(--radius) var(--radius) 0; font-size: var(--t-sm); line-height: 1.5; display: grid; gap: var(--s-2); }
+  .caveat .eyebrow { color: var(--warn); }
+  .caveat ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-1); }
+
+  /* markers carried over from the reports */
+  .mk { display: inline-block; font: 600 0.64rem/1 var(--f-mono); letter-spacing: 0.02em; padding: 0.16rem 0.3rem; border-radius: 3px;
+        border: 1px solid var(--rule); color: var(--ink-2); background: var(--paper-2); vertical-align: 0.12em; white-space: nowrap; margin-inline: 0.1em; }
+  .mk--dag { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: var(--warn-soft); padding-inline: 0.28rem; }
+  .mk--unv { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; }
+  .mk--pre { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--warn); background: transparent; border-style: dashed; }
+  .mk--ih { border-color: color-mix(in srgb, var(--stat) 40%, transparent); color: var(--stat); background: var(--stat-soft); }
+  .mk--syn { border-color: var(--ink-3); color: var(--ink-2); background: transparent; border-style: dotted; }
+  .legend li .mk { margin: 0; }
+  .legend.wide li { grid-template-columns: 6.2rem minmax(0, 1fr); }
+
+  /* tables */
+  .table-wrap table { min-width: 640px; }
+  .t-mid table { min-width: 760px; }
+  .t-wide table { min-width: 900px; }
+  .t-narrow table { min-width: 0; }
+  td.n, th.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+  .tcap { font-family: var(--f-ui); font-size: var(--t-xs); color: var(--ink-2); margin-top: var(--s-2); max-width: var(--measure); line-height: 1.5; }
+  table .lead { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); }
+  .ck td:first-child { font-weight: 600; font-family: var(--f-ui); font-size: var(--t-sm); min-width: 9rem; }
+  .ck td:nth-child(2) { min-width: 18rem; }
+  .ck td:nth-child(3) { min-width: 14rem; color: var(--ink-2); }
+  .ck-block + .ck-block { margin-top: var(--s-7); }
+  .ck-block h3 { margin-bottom: var(--s-3); }
+
+  /* prose blocks */
+  .eq { font-family: var(--f-display); font-size: clamp(1.1rem, 2.4vw, 1.35rem); font-style: italic; padding: var(--s-1) 0; overflow-wrap: anywhere; }
+  .prose h3 + p, .prose h3 + ul { margin-top: var(--s-3); }
+  .card.side { display: grid; gap: var(--s-3); align-content: start; }
+  .side h4 { font: 700 var(--t-sm)/1.3 var(--f-ui); }
+  .side .who { font-family: var(--f-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); font-weight: 600; }
+  .side ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s-2); font-size: var(--t-sm); line-height: 1.5; }
+  .side p { font-size: var(--t-sm); line-height: 1.5; }
+  .verdict { margin-top: var(--s-4); }
+  .block { margin-top: var(--s-6); }
+  .xlink { font-family: var(--f-ui); font-size: var(--t-sm); font-weight: 600; }
+
+  /* facts and sources */
+  .sources a { word-break: break-word; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="site-header" data-section="foundations" data-page="Fitting and testing"></header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="wrap hero hero--stat" aria-labelledby="page-title">
+    <div class="hero-grid">
+      <div class="stack">
+        <span class="eyebrow">Foundations · Fitting and testing</span>
+        <h1 id="page-title">A fitted exponent is the <em>weakest</em> evidence in a scaling claim</h1>
+        <p class="lede">What carries the information is what surrounds the exponent: the cutoffs, the range in decades, the effective sample size, the error model, the curvature, the plateau in a local slope, and the null the claim was tested against. This page sets out how to fit and test a size distribution, a scaling relation and a fractal dimension, and ends with three reporting checklists.</p>
+        <p class="small muted ui">Part of the <a href="foundations.html">Foundations</a> section. The mechanisms that generate power laws are on <a href="foundations-mechanisms.html">Mechanisms</a>. Content from the research report <i>Power law foundations and mechanisms</i>, with the classic re-tests from the overview report <i>Power laws, fractals and chaos</i>. The home page's <a href="index.html">power law against log-normal comparison</a> and the site's <a href="fractals-statistical.html#standard">fractal standard</a> are not repeated here.</p>
+        <div class="figs tight hero-figs" role="list">
+          <div role="listitem"><span class="v">≈ 50</span><span class="k">Tail points for a usable maximum-likelihood exponent: the rule of thumb of Clauset, Shalizi and Newman</span></div>
+          <div role="listitem"><span class="v">≈ 1,000</span><span class="k">Tail points before the lower cutoff x<sub>min</sub> can be recovered reliably by their method</span></div>
+          <div role="listitem"><span class="v">≥ 2 decades</span><span class="k">Range, with precision set by sample size and range together, not by either alone</span></div>
+        </div>
+      </div>
+
+      <div class="panel sim" aria-labelledby="sim-h">
+        <div class="sim-head">
+          <h2 id="sim-h">Fit one tail two ways, then test it</h2>
+          <span class="chip chip--stat">In-site simulation</span>
+        </div>
+        <p class="intro">Draw a sample from a known distribution, choose x<sub>min</sub>, and compare the maximum-likelihood exponent with a least-squares line through a log-binned histogram. The panel also runs the two comparisons the report recommends: a Vuong ratio against a log-normal, and a nested test against a power law with an exponential cutoff.</p>
+        <div class="ctl">
+          <span class="lab" id="gen-l">Generator</span>
+          <div class="seg" id="gen" role="group" aria-labelledby="gen-l">
+            <button type="button" data-k="pl" aria-pressed="true">Power law</button>
+            <button type="button" data-k="ln" aria-pressed="false">Log-normal</button>
+            <button type="button" data-k="co" aria-pressed="false">With cutoff</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <label for="sim-n">Sample size n</label>
+          <input type="range" id="sim-n" min="1.7" max="5" step="0.05" value="3">
+          <output id="sim-n-out" for="sim-n">1,000</output>
+        </div>
+        <div class="ctl">
+          <span class="lab" id="pre-l">Presets</span>
+          <div class="seg presets" id="sim-pre" role="group" aria-labelledby="pre-l">
+            <button type="button" data-n="2" aria-pressed="false">100</button>
+            <button type="button" data-n="3" aria-pressed="true">1,000</button>
+            <button type="button" data-n="4" aria-pressed="false">10⁴</button>
+            <button type="button" data-n="5" aria-pressed="false">10⁵</button>
+          </div>
+        </div>
+        <div class="ctl">
+          <label for="sim-x">x<sub>min</sub></label>
+          <input type="range" id="sim-x" min="0" max="3" step="0.05" value="0">
+          <output id="sim-x-out" for="sim-x">1</output>
+        </div>
+        <svg id="sim-svg" viewBox="0 0 560 360" role="img" aria-labelledby="sim-svg-t">
+          <title id="sim-svg-t">Log-binned probability density of the simulated sample on log–log axes, with the generator's true density, the maximum-likelihood fit and the least-squares fit above x_min</title>
+        </svg>
+        <div class="key" aria-hidden="true">
+          <span><span class="dt dt--tail"></span>bins at or above x<sub>min</sub></span>
+          <span><span class="dt dt--body"></span>bins below x<sub>min</sub></span>
+          <span><span class="sw sw--gen"></span>true density</span>
+          <span><span class="sw sw--mle"></span>maximum likelihood</span>
+          <span><span class="sw sw--ls"></span>least squares on log bins</span>
+        </div>
+        <div class="stats" id="sim-stats" aria-hidden="true"></div>
+        <p class="read" id="sim-read" aria-live="polite">The simulation needs JavaScript. The numbers it illustrates are set out in the sections below.</p>
+        <div class="row">
+          <button class="btn btn--ghost" id="sim-ks" type="button"><span>Choose x<sub>min</sub> by KS distance</span></button>
+          <button class="btn btn--ghost" id="sim-new" type="button">New sample</button>
+          <button class="btn btn--ghost" id="sim-rep" type="button">Repeat many samples</button>
+        </div>
+        <div class="rep" id="rep" hidden>
+          <svg id="rep-svg" viewBox="0 0 560 130" role="img" aria-labelledby="rep-svg-t">
+            <title id="rep-svg-t">Exponent estimates from repeated samples: maximum likelihood in one row, least squares in the other, against the generator's exponent</title>
+          </svg>
+          <p id="rep-read" aria-live="polite"></p>
+        </div>
+        <div class="caveat">
+          <span class="eyebrow">What this picture cannot show</span>
+          <ul>
+            <li>No bootstrap goodness-of-fit p is computed. The recipe needs about 2,500 synthetic datasets for two-decimal accuracy and rejects the power law at p ≤ 0.1 (<a href="https://arxiv.org/abs/0706.1062">CSN 2009</a>). A large p would only fail to rule a power law out.</li>
+            <li>The draws are independent and continuous. Real avalanches, branches and cells are correlated, which makes the standard tests over-reject (<a href="https://amaral.northwestern.edu/media/publication_pdfs/2019_PRL_Testing-Statistical-Laws.pdf">Gerlach &amp; Altmann 2019</a>).</li>
+            <li>The measured benchmark for regression bias is discrete: for γ = 2.5 and 10,000 samples, full log–log regression returned 1.590, log-binned regression 1.777, and maximum likelihood 2.500 (σ = 0.017, against 0.045 for the best graphical method) (<a href="https://arxiv.org/pdf/cond-mat/0402322">Goldstein, Morris &amp; Yen 2004</a>). The simulation's data are continuous, so its least-squares bias need not match those numbers; use it to see the direction and spread, not the size.</li>
+          </ul>
+        </div>
+        <p class="fine"><span class="mk mk--ih">in-site</span> All three generators draw values of at least 1. Power law: p(x) ∝ x<sup>−2.5</sup>. Log-normal: ln x normal with μ = −5 and σ = 2, kept only above x = 1, chosen so its fitted exponent sits near 2.5. With cutoff: p(x) ∝ x<sup>−2.5</sup> e<sup>−x/100</sup>. Seeds are fixed, so every visitor sees the same samples. Maximum likelihood uses the continuous estimator α̂ = 1 + n[Σ ln(x<sub>i</sub>/x<sub>min</sub>)]<sup>−1</sup> with standard error (α̂ − 1)/√n. Least squares fits log density against log bin centre over five bins per decade from x<sub>min</sub>, dropping empty bins. The log-normal comparison fits a log-normal truncated at x<sub>min</sub> by maximum likelihood and reports the normalized ratio R/(σ√n) with p = erfc(|R|/(√2 σ√n)); the cutoff comparison is a likelihood-ratio test with one degree of freedom. A p below 0.05 is read as decisive, following the report. KS selection scans up to 100 candidate values that leave at least 10 tail points. Repeats hold x<sub>min</sub> fixed and use up to 200 samples, fewer at large n.</p>
+        <noscript><p class="fine">The simulator needs JavaScript. The page's text and tables do not.</p></noscript>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#markers">Markers</a><a href="#conventions">Conventions</a><a href="#distributions">Distributions</a><a href="#relations">Scaling relations</a><a href="#dimensions">Fractal dimensions</a><a href="#dragon-kings">Dragon-kings</a><a href="#checklists">Checklists</a><a href="#open">Open items</a><a href="#facts">Facts</a><a href="#sources">Sources</a>
+    </nav>
+  </section>
+
+  <!-- MARKERS -->
+  <section class="wrap sec" id="markers" aria-labelledby="markers-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">How to read this page</span><p class="note">This page grades methods, not phenomena. Its claims carry the reports' verification markers, unchanged.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="markers-h">Every number carries the report's own verification marker</h2>
+          <p>The Foundations reports mark how each value was checked. The markers are copied as written; none is upgraded.</p>
+        </div>
+        <div class="two">
+          <div class="card">
+            <span class="eyebrow">Verification markers, from the reports</span>
+            <ul class="legend wide" style="margin-top: var(--s-4)">
+              <li><span><span class="mk">unmarked</span></span><span>The report says values without a mark “were checked against the cited source during the research.”</span></li>
+              <li><span><span class="mk mk--dag">†</span></span><span>A standard result cited through its DOI but not re-read during the research. Spot-check before quoting.</span></li>
+              <li><span><span class="mk mk--unv">unverified</span></span><span>A figure the notes recalled from memory or could not pin down, or a source whose content came from background only. The report omits several such numbers.</span></li>
+              <li><span><span class="mk mk--ih">derived</span></span><span>The research notes' own arithmetic or planning rule, not a quoted result.</span></li>
+              <li><span><span class="mk mk--syn">synthesis</span></span><span>The notes' synthesis of several sources, not a published standard.</span></li>
+              <li><span><span class="mk mk--pre">preprint</span></span><span>Cited in the report only by an arXiv identifier, with no authors or journal. Other arXiv-linked papers are marked “arXiv version” in the sources.</span></li>
+              <li><span><span class="mk mk--ih">in-site</span></span><span>A simulation made for this page. It illustrates a sourced point and is not evidence for it.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="eyebrow">Wording tiers for fractal claims, from <a href="fractals-statistical.html#standard">the site standard</a></span>
+            <ul class="legend wide" style="margin-top: var(--s-4)">
+              <li><span><b>&lt; 1 decade</b></span><span>“Complexity index”, with the window stated.</span></li>
+              <li><span><b>1–2 decades</b></span><span>“Limited-range fractal”, only with a null and a benchmark.</span></li>
+              <li><span><b>≥ 2 decades</b></span><span>“Fractal”, only with a passed null.</span></li>
+            </ul>
+            <p class="small muted" style="margin-top: var(--s-4)">The tiers are the site's rule. They follow from the methods below: the report concludes that a plateau in the local slope shorter than a decade is not evidence of fractality, and random patterns can mimic scaling over one to two decades (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>; <a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996</a>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONVENTIONS -->
+  <section class="wrap sec" id="conventions" aria-labelledby="conv-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Conventions</span><p class="note">Both reports warn that many published disagreements about exponents are mismatches of convention.</p><p class="note">The four kinds of power law, and the question to ask of each, are on the <a href="index.html#read">home page</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="conv-h">One tail has four exponents, and ±1 errors are the commonest disagreement</h2>
+          <p>Exponents on this page follow the density convention p(x) ∝ x<sup>−α</sup> unless labelled. The other three conventions are functions of α (<a href="https://par.nsf.gov/servlets/purl/10202111">Voitalov et al. 2019</a>, as given in the Foundations report).</p>
+        </div>
+        <div class="table-wrap t-narrow" style="max-width: 46rem">
+          <table>
+            <thead><tr><th>Convention</th><th>Exponent</th><th class="n">α = 2</th><th class="n">α = 3</th><th class="n">τ ≈ 1.5</th></tr></thead>
+            <tbody>
+              <tr><td class="lead">Probability density</td><td>α</td><td class="n">2</td><td class="n">3</td><td class="n">1.5</td></tr>
+              <tr><td class="lead">Complementary CDF</td><td>α − 1</td><td class="n">1</td><td class="n">2</td><td class="n">0.5</td></tr>
+              <tr><td class="lead">Zipf rank–size</td><td>1/(α − 1)</td><td class="n">1</td><td class="n">½</td><td class="n">2</td></tr>
+              <tr><td class="lead">Extreme-value tail index</td><td>ξ = 1/(α − 1)</td><td class="n">1</td><td class="n">½ (finite-variance boundary)</td><td class="n">2 (infinite mean)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">The α = 2, α = 3 and τ ≈ 1.5 correspondences for ξ, and α = 2 for the CCDF and Zipf, are stated in the report; the remaining cells are the same formulas applied. The HOT literature uses cumulative exponents, one less than density exponents.</p>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p><strong>The exponent matters more than whether the fit is exact.</strong> For p(x) ∝ x<sup>−α</sup>, the m-th moment exists only when m &lt; α − 1, so the mean diverges for α ≤ 2 and the variance for α ≤ 3. The largest of n observations grows roughly as n<sup>1/(α−1)</sup>, so sample means never settle (<a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005</a>). Sums of such variables converge to Lévy-stable laws rather than Gaussians (<a href="https://doi.org/10.1016/S0370-1573(00)00070-3">Metzler &amp; Klafter 2000</a> <span class="mk mk--dag">†</span>).</p>
+          <p><strong>Ask first whether the tail is heavy at all.</strong> Stumpf and Porter note that power laws “emerge naturally” when heavy-tailed variables are summed, so finding one is “less remarkable” than it looks; they advise establishing a heavy tail before trying to confirm a power-law fit (<a href="https://people.maths.ox.ac.uk/porterm/papers/critical.pdf">Stumpf &amp; Porter 2012</a>). Taleb makes the same point for applied statistics: under fat tails, sample variances, correlations and R² become unreliable (<a href="https://arxiv.org/abs/2001.10488">Taleb 2020</a> <span class="mk mk--unv">arXiv ID unverified</span>).</p>
+          <p><strong>Two working definitions compete.</strong> A pure power law above x<sub>min</sub> is what the Clauset–Shalizi–Newman recipe tests. Regular variation, P(X &gt; x) = x<sup>−(α−1)</sup>ℓ(x) with ℓ slowly varying, allows any deviation at finite x while keeping the tail exponent identifiable, and Voitalov and colleagues argue it should be the working definition (<a href="https://arxiv.org/abs/1811.02071">Voitalov et al. 2019</a>). Which definition a number answers changes the number, as the next section shows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISTRIBUTIONS -->
+  <section class="wrap sec" id="distributions" aria-labelledby="dist-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Size distributions</span><p class="note">p(x) ∝ x<sup>−α</sup> for x ≥ x<sub>min</sub>. The simulation at the top of the page illustrates the sample-size, x<sub>min</sub> and regression points.</p><p class="note">Reporting checklist: <a href="#checklist-distribution">for a distribution claim</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="dist-h">Fifty points give an exponent, a thousand give a cutoff, and decades give precision</h2>
+          <p>Below those thresholds a power law, a log-normal and an exponential cannot be told apart by goodness of fit. Above about 10⁵ points every real dataset is rejected, because no natural tail is pure.</p>
+        </div>
+        <div class="prose">
+          <h3>The recipe: maximum likelihood, a chosen x<sub>min</sub>, a bootstrap and a comparison</h3>
+          <p>The modern standard is the recipe of Clauset, Shalizi and Newman (<a href="https://arxiv.org/abs/0706.1062">CSN 2009</a>):</p>
+          <ol>
+            <li>Estimate α by maximum likelihood. For continuous data, α̂ = 1 + n[Σ ln(x<sub>i</sub>/x<sub>min</sub>)]<sup>−1</sup>, with standard error (α̂ − 1)/√n.</li>
+            <li>Choose x<sub>min</sub> by minimizing the Kolmogorov–Smirnov (KS) distance between the data above x<sub>min</sub> and the fitted model.</li>
+            <li>Test plausibility with a semi-parametric bootstrap. About 2,500 synthetic datasets give two-decimal accuracy, and the power law is rejected if <strong>p ≤ 0.1</strong>.</li>
+            <li>Compare against alternatives (log-normal, exponential, stretched exponential, power law with cutoff) with Vuong's likelihood-ratio test.</li>
+          </ol>
+          <p>CSN give three reasons why least squares on log–log histograms fails: its errors are not Gaussian, it gives high R² for data that are not power laws, and the fitted line generally violates normalization (<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>). <strong>A large p-value does not prove a power law; it only fails to rule one out.</strong> Open implementations exist in Python (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085777">Alstott et al. 2014</a>) and R (<a href="https://www.jstatsoft.org/article/view/v064i02">Gillespie 2015</a>). The Python <code>powerlaw</code> package deliberately favours relative likelihood comparisons over the bootstrap goodness-of-fit test.</p>
+
+          <h3>Sample size: about 50 tail points for α̂, about 1,000 for x<sub>min</sub></h3>
+          <p>The standard error (α̂ − 1)/√n carries a positive O(1/n) correction. Bias decays as 1/n and statistical error as 1/√n, and <strong>n ≳ 50 tail points</strong> is the authors' rule of thumb for a usable α̂. Recovering x<sub>min</sub> by KS-minimization is harder: “good results can be achieved provided we have about 1000 or more observations” in the power-law portion (<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>).</p>
+          <ul>
+            <li><strong>Goodness of fit at small n.</strong> At n = 100, synthetic power-law, log-normal and exponential samples all return p &gt; 0.1, so nothing is discriminated.</li>
+            <li><strong>Likelihood ratios at small n.</strong> Read by sign alone, without its p-value, the normalized ratio misclassifies near 50% of the time at small n. Requiring p &lt; 0.05 on the ratio brings the error to “a few parts per thousand.” At n = 10⁵ the power law and log-normal separate cleanly; at n = 100–1,000 they do not.</li>
+            <li><strong>A planning rule</strong> <span class="mk mk--ih">derived</span>. Inverting the standard error, ±0.1 on α̂ at α = 2.5 needs n<sub>tail</sub> ≈ ((α − 1)/0.1)² = 225, and ±0.05 needs about 900, which lands on the same “about 1000” as the x<sub>min</sub> heuristic. The notes derived this rather than quoting it.</li>
+          </ul>
+
+          <h3>Range: a few points over many decades beat many points over one</h3>
+          <p>For a power law truncated to [a, b] with r = a/b, Deluca and Corral give the exact standard deviation of the exponent:</p>
+          <p class="eq">σ = N<sup>−1/2</sup> [1/(α−1)² − r<sup>α−1</sup> ln²r / (1 − r<sup>α−1</sup>)²]<sup>−1/2</sup></p>
+          <p>It reduces to (α − 1)/√N as r → 0 and blows up as the range shrinks toward r → 1. Their examples make the trade-off concrete (<a href="https://arxiv.org/pdf/1212.5828">Deluca &amp; Corral 2013</a>):</p>
+        </div>
+        <div class="table-wrap t-narrow" style="margin-top: var(--s-4); max-width: 50rem">
+          <table>
+            <thead><tr><th>Dataset</th><th class="n">n</th><th>Range</th><th>Exponent</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td class="lead">Radionuclide half-lives</td><td class="n">143</td><td>about 8 decades</td><td class="n">α = 1.089 ± 0.007</td><td><a href="https://arxiv.org/pdf/1212.5828">Deluca &amp; Corral 2013</a></td></tr>
+              <tr><td class="lead">Italian forest fires</td><td class="n">51</td><td>less than 1 decade</td><td class="n">α = 2.880 ± 0.277</td><td><a href="https://arxiv.org/pdf/1212.5828">Deluca &amp; Corral 2013</a></td></tr>
+              <tr><td class="lead">California earthquakes</td><td class="n">2,883</td><td>5.89 decades</td><td class="n">β = 1.655 ± 0.04</td><td><a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019</a></td></tr>
+              <tr><td class="lead">Ocean rainfall clusters</td><td class="n">1,273,883</td><td>2.0 decades</td><td class="n">β = 1.721 ± 0.03</td><td><a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tcap">Both Deluca–Corral examples pass their goodness-of-fit test. β is Corral and González's symbol for the exponent. Their accepted geoscience fits span 1.5 to 6 decades. The report gives these ranges in decades only, without physical units.</p>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>Corral and González add two diagnostics worth adopting verbatim. First, “a trend of β as a function of a or b is an indication of a spurious power law.” Second, the <strong>data-abundance paradox</strong>: more than five million rainfall events let the test “detect the smallest differences,” so a visually straight line is rejected (<a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019</a>). Klaus, Yu and Plenz met the same paradox with roughly 53,000 neuronal avalanches per culture: “with large enough sample size, the deviation from a power law … will eventually result in the rejection” (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3102672/">Klaus et al. 2011</a>). <strong>A large-n rejection therefore means “the tail is not pure,” which is always true, not “there is no scaling.”</strong></p>
+          <p>The overview report found no sourced power analysis for power law against log-normal at a given number of decades. That gap is now partly closed: the Deluca–Corral formula is the closest thing to a decades-against-precision law for distributions, and CSN's Figure 5.2 is the only published power curve, for the log-normal alternative only. No fetched source gives power curves against stretched-exponential or cutoff alternatives, and the maximum-entropy Pareto-versus-lognormal test of Bee, Riccaboni and Schiavo was accessible only as an abstract (<a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.84.026104">APS abstract</a>). The general rule for converting a physical ratio into decades is on <a href="fractals-statistical.html#decades">Statistical fractals</a>.</p>
+
+          <h3>Choosing x<sub>min</sub> is a selection effect, and KS-minimization is contested</h3>
+          <p>The same data pick x<sub>min</sub> and estimate α, so the (α − 1)/√n error is optimistic. The disagreement is over how much that matters and what to use instead.</p>
+        </div>
+        <div class="two" style="margin-top: var(--s-4)">
+          <div class="card side">
+            <span class="who">The method's authors and its Python implementers</span>
+            <h4>KS-minimization beats the alternative they tested</h4>
+            <ul>
+              <li>Clauset, Shalizi and Newman compared KS-minimization with a BIC-based choice, which “displays a tendency to underestimate x<sub>min</sub>” (<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>).</li>
+              <li>They state that good results need about 1,000 or more observations in the power-law portion.</li>
+              <li>The <code>powerlaw</code> package authors concede two points a thesis should state: “when x<sub>min</sub> is optimized, fitted alpha exhibits systematic bias,” and the KS distance “is not statistically valid for discrete data” (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085777">Alstott et al. 2014</a>).</li>
+            </ul>
+          </div>
+          <div class="card side">
+            <span class="who">Three critical groups</span>
+            <h4>It can miss a true power law and does not extend to truncated tails</h4>
+            <ul>
+              <li>Deluca and Corral found that CSN “fails to detect the existence of a power law for data simulated with a power-law tail,” by placing x<sub>min</sub> below the true scaling region, and that extending KS-minimization to an upper cutoff is “highly unstable.” Their replacement scans (a, b) on a grid and keeps the widest b/a with a Monte Carlo p &gt; 0.20 (<a href="https://arxiv.org/pdf/1212.5828">Deluca &amp; Corral 2013</a>).</li>
+              <li>Corral and González add that KS-minimization “cannot be extended to truncated power-law distributions,” and bootstrap (a, b, β) jointly with 100 resamples (<a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019</a>).</li>
+              <li>Voitalov and colleagues show the estimator is consistent only for “pristine” power laws and performs “significantly worse” with a slowly varying factor, as in preferential-attachment degree distributions (<a href="https://par.nsf.gov/servlets/purl/10202111">Voitalov et al. 2019</a>).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="prose verdict">
+          <p><strong>Where the report lands.</strong> KS-minimization has no optimality proof. The remedy for its selection bias is the nonparametric bootstrap over x<sub>min</sub> and α (Clauset's plvar, the poweRlaw bootstrap, or the Corral–González resampling; <a href="https://aaronclauset.github.io/powerlaws/">Clauset code page</a>). No mainstream package implements the Voitalov estimators or the Deluca–Corral (a, b) scan; those need the authors' code.</p>
+
+          <h3>The extreme-value school uses the same estimator and chooses the threshold differently</h3>
+          <p>Hill's estimator on the k largest order statistics is algebraically CSN's continuous MLE with x<sub>min</sub> set to the (k+1)th largest value. The two schools differ only in how k is chosen and whether a pure power law above the threshold is assumed. Danielsson and colleagues choose k by a double bootstrap that minimizes asymptotic mean squared error; at n = 2000 they recover γ = 1 for Student-t(1) as 1.004 (SE 0.106) (<a href="https://riskresearch.org/files/DanielssonHaanPengVries2001.pdf">Danielsson et al. 2001</a>).</p>
+          <p>Voitalov and colleagues use that bootstrap with three consistent estimators (Hill, moments, kernel) and abandon hypothesis testing, because the slowly varying function ℓ has infinitely many degrees of freedom, so “hypothesis testing is simply impossible.” They classify by tail index: ξ ≤ 0 is not a power law; all ξ̂ &gt; ¼ (α &lt; 5) is a power law; all ξ̂ &gt; ½ (α &lt; 3) has a divergent second moment, with ¼ “selected conservatively to minimize false positives.” On 115 KONECT networks, <strong>49% of undirected networks are power-law</strong> by this criterion, against the <strong>4% “strongest evidence”</strong> Broido and Clauset found with the CSN pipeline on 928 network datasets (<a href="https://par.nsf.gov/servlets/purl/10202111">Voitalov et al. 2019</a>; <a href="https://arxiv.org/abs/1801.03400">Broido &amp; Clauset 2019</a>). The report calls that factor of twelve definitional, not empirical. For biological tails, where slowly varying corrections are expected, it advises reporting both and saying which definition each number answers.</p>
+
+          <h3>The scale-free network dispute turns on definitions</h3>
+          <p>The overview report sets out both sides. The Networks section covers the dispute in full on its <a href="networks-graphs.html#scale-free">graphs page</a>.</p>
+        </div>
+        <div class="two" style="margin-top: var(--s-4)">
+          <div class="card side">
+            <span class="who">Broido and Clauset</span>
+            <h4>Scale-free networks are rare</h4>
+            <p>Applying the CSN machinery to 928 network datasets, they found <strong>only about 4%</strong> with the strongest evidence of scale-free degree distributions; social networks are “at best weakly scale free,” and a handful of technological and biological networks qualify as strongly scale-free. The log-normal fit as well or better in most comparisons (<a href="https://www.nature.com/articles/s41467-019-08746-5">Broido &amp; Clauset 2019</a>).</p>
+            <p class="small muted">The published tiers are verbatim in the full text: 49% of the 928 datasets are Not Scale Free; 29%, 19%, 10% and 4% reach Weakest, Weak, Strong and Strongest, nested categories rather than exclusive bands; the log-normal is favoured in 48%. The “52% weakest” figure belongs to the first arXiv version, and the Foundations report's “about 1000” is the abstract's rounding of 928 (both reports corrected 5 Dec 2026).</p>
+          </div>
+          <div class="card side">
+            <span class="who">The replies</span>
+            <h4>The strict test asks for purity nature never has</h4>
+            <ul>
+              <li>Voitalov et al., using regular variation and consistent extreme-value estimators, conclude scale-free networks are “substantially more prevalent than previously believed,” and say the strict test demands “power laws of pristine purity” (<a href="https://arxiv.org/abs/1811.02071">Voitalov et al. 2019</a>).</li>
+              <li>Artico et al. build a modified KS test that handles dependence and tail sensitivity and classify almost 65% of the tested networks (those where the test has at least 80% power) as power-law; failing to reject a power law is not confirmation (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/">Artico et al. 2020</a>).</li>
+              <li>Barabási's reply, a blog post rather than a peer-reviewed paper, argues that theory predicts power laws with cutoffs and corrections and that the five-tier scheme is arbitrary (<a href="https://uploads-ssl.webflow.com/58bcae2c9d6c401e73a26fed/5aa01d3e24eebb000199a0a2_loveisallyouneed.pdf">Barabási 2018</a>).</li>
+              <li>Holme reframes the dispute as “statistical” against “emergent” scale-freeness and gives both a legitimate role (<a href="https://www.nature.com/articles/s41467-019-09038-8">Holme 2019</a>).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="prose verdict">
+          <p><strong>The overview's verdict</strong> is that the answer depends on definitions: a pure power law above x<sub>min</sub> or a regularly varying tail, a plausibility test or a likelihood preference. A rigorous review reports the debate rather than picking a winner. Neither report records a reply from Broido and Clauset to these critiques.</p>
+
+          <h3>Truncation and cutoffs are the biological case</h3>
+          <p>When a physical upper bound exists, the doubly truncated likelihood is the estimator of record. Deluca and Corral give the per-datum log-likelihood ℓ(α) = ln[(α−1)/(1 − r<sup>α−1</sup>)] − α ln(g/a), with g the geometric mean of the data (<a href="https://arxiv.org/pdf/1212.5828">Deluca &amp; Corral 2013</a>). Hanel and colleagues give a bounded-support discrete estimator that “works for all exponents,” including α ≤ 1 where the CSN estimator is undefined. Their simulations show CSN “works brilliantly” only for exponents between about 1.5 and 3.5 and is severely biased near 1. The word-frequency exponent of <i>A Tale of Two Cities</i>, λ* ≈ 1.04, “could never reliably be obtained” with CSN, and least squares has a mean-square error “two orders of magnitude” larger than their estimator (<a href="https://arxiv.org/pdf/1609.05357">Hanel et al. 2017</a>).</p>
+          <p>Cutoffs are common. <strong>Nine of CSN's 24 datasets</strong>, including forest fires, solar flares and earthquakes, are better described by a power law with cutoff; CSN's own phrase is “almost a dozen”, and a tenth, surnames, favours the cutoff only weakly (<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>). Corral and González find that global earthquakes need a double power law, while California alone is untruncated over 5.89 decades (<a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019</a>).</p>
+          <p><strong>The strongest inference available to a biologist is the collapse across system sizes.</strong> A 2022 finite-size study of sandpile avalanches states the ansatz P(s) = s<sup>−τ</sup> f(s/L<sup>D</sup>) and argues that data collapse “provides stronger evidence for criticality than power-law fits alone.” It also shows that P(s) at fixed s “may decrease on increasing the system size,” so a neglected cutoff biases the apparent exponent (<a href="https://arxiv.org/abs/2203.14004">arXiv:2203.14004</a> <span class="mk mk--pre">preprint</span>). Klaus et al. did exactly this for neuronal avalanches: s<sub>min</sub> = 1, s<sub>max</sub> = electrode count (27–91), rescaled distributions collapsing with sharp cutoffs at s/N = 1, and both the power law and the power law with exponential cutoff fitting “significantly better” than exponential, log-normal or gamma (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3102672/">Klaus et al. 2011</a>). No fetched source says how many system sizes make a collapse convincing; three sizes spanning a decade is the working practice in the physics examples. How collapse is used to test criticality is on <a href="foundations-mechanisms.html">Mechanisms</a> and, for neural data, on <a href="brain-dynamics.html#avalanches">Brain dynamics</a>.</p>
+
+          <h3>A likelihood ratio says which fit is better, not whether either is good</h3>
+          <p>The Vuong-type normalized ratio R/(σ√n), with p = erfc(|R|/(√2 σ√n)), is informative only when its p is small. For the nested pair, a pure power law inside a power law with cutoff, a χ² test with one degree of freedom applies (<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>). Corral and González put the rule sharply: “a likelihood ratio test does not tell us if any of the two fits is good or bad, rather, it yields which one of the two options has higher likelihood” (<a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019</a>).</p>
+          <p>For the log-normal pair there is something better. Malevergne, Pisarenko and Sornette show that Pareto against truncated log-normal has a uniformly most powerful unbiased (UMPU) test: on log-sizes it becomes exponential against truncated normal, with the clipped coefficient of variation ĉ = min(1, c) as statistic. Applied to US cities, it finds a Pareto tail with <strong>exponent 1.4 ± 0.1 only for the ~1,000 largest cities</strong> (on the same scale as Zipf's exponent, not the density α), rejecting Zipf's exponent 1 at 95% for all ranks beyond 20 (<a href="https://arxiv.org/pdf/0909.1281">Malevergne et al. 2011</a>). That test exists only for the log-normal pair. For stretched-exponential and cutoff alternatives the Vuong ratio remains the default, and <code>powerlaw</code>'s distribution_compare auto-detects nesting (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085777">Alstott et al. 2014</a>).</p>
+
+          <h3>Graphical fits are biased, and correlated data over-reject</h3>
+          <p><strong>Regression is not merely imprecise but biased.</strong> For a discrete power law with γ = 2.5 and 10,000 samples, full log–log regression returns 1.590 (36% bias), log-binned regression 1.777 (29% bias), and maximum likelihood 2.500 with σ = 0.017, against 0.045 for the best graphical method (<a href="https://arxiv.org/pdf/cond-mat/0402322">Goldstein, Morris &amp; Yen 2004</a>). Klaus et al. found log-binned least squares agreeing with maximum likelihood on ~10⁴–10⁵ clean, truncated avalanches, which shows the bias becomes negligible only where it no longer matters (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3102672/">Klaus et al. 2011</a>).</p>
+          <p><strong>Correlations make standard recipes over-reject.</strong> Gerlach and Altmann show that “standard maximum-likelihood recipes lead to false rejections of statistical laws in the presence of correlations,” because the effective number of independent observations is N′ = N/τ, with τ the autocorrelation decay time. Zipf's law in <i>Ulysses</i> (N = 264,971 tokens) is rejected at full size but “uncertain” after decorrelation; correlated data give a peaked distribution of small p-values where decorrelated data give the flat distribution a valid test must produce (<a href="https://amaral.northwestern.edu/media/publication_pdfs/2019_PRL_Testing-Statistical-Laws.pdf">Gerlach &amp; Altmann 2019</a>). Avalanche sizes from one recording, branch lengths from one tree and cells from one animal are correlated in exactly this way, so the τ-based correction, or a shuffle-and-undersample null, belongs in the pipeline before any p-value is quoted.</p>
+          <p><strong>Software defaults matter enough to report.</strong> igraph sets the number of bootstrap trials to 0.25/precision², the CSN “(1/4)ε⁻²” rule, and describes x<sub>min</sub> as chosen by largest KS p-value rather than smallest KS distance, a wording the notes flag as needing a check against the plfit source (<a href="https://r.igraph.org/reference/fit_power_law.html">igraph docs</a>) <span class="mk mk--unv">wording to check</span>.</p>
+
+          <h3>The 24 classic datasets: most celebrated power laws are only plausible tails</h3>
+          <p>Applied to 24 classic heavy-tailed datasets, the CSN recipe was humbling (<a href="https://wiki.santafe.edu/images/6/66/CSN_07_PowerlawDistributionsInEmpiricalData_arxiv.pdf">CSN 2009</a>, as summarized in the overview report).</p>
+          <ul>
+            <li><strong>The pure power law was ruled out for 7:</strong> HTTP transfer sizes, earthquakes, web links, forest fires, Forbes-400 wealth, web hits and metabolic-network degree. The other 17 were merely “consistent.”</li>
+            <li>Only word frequencies in <i>Moby Dick</i> earned “good” support (α̂ = 1.95, p = 0.49), confirmed in CSN's Tables 6.1–6.3 (arXiv version, read 5 Dec 2026); even there the log-normal is not excluded (likelihood ratio 0.395, p = 0.69).</li>
+            <li>The log-normal “is not ruled out for any of our data sets, save the HTTP connections. In every case it is a plausible alternative.” CSN conclude that no test is likely to separate the two “unless we have an extremely large data set.”</li>
+          </ul>
+          <p>The reason is structural. A log-normal's log-density is a parabola in ln x, and with large σ it is nearly straight over any realistic window. Small changes to a generative model flip one into the other (<a href="https://projecteuclid.org/journals/internet-mathematics/volume-1/issue-2/A-Brief-History-of-Generative-Models-for-Power-Law-and/im/1089229510.full">Mitzenmacher 2004</a>); the growth mechanisms behind that flip are on <a href="foundations-mechanisms.html">Mechanisms</a>. The simulation's log-normal generator shows the consequence: at n = 1,000 and the default x<sub>min</sub>, the ratio test usually cannot tell it from a power law, though the cutoff test often flags curvature; at n = 10⁵ both tests reject the pure power law.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCALING RELATIONS -->
+  <section class="wrap sec" id="relations" aria-labelledby="rel-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Scaling relations</span><p class="note">y ∝ x<sup>β</sup> between two measured variables, as in allometry. The worked biological case, mammal metabolic curvature, is on <a href="life-metabolic.html#mammals">Metabolic scaling</a>.</p><p class="note">Reporting checklist: <a href="#checklist-relation">for a scaling-relation claim</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="rel-h">A log–log slope is a hypothesis about error structure, independence and curvature</h2>
+          <p>Fitting y ∝ x<sup>β</sup> raises four questions the distribution literature does not: which line, on which scale, with which independence structure, and whether a line at all.</p>
+        </div>
+        <div class="prose">
+          <h3>Which line: two camps disagree, and the arithmetic reconciles them</h3>
+        </div>
+        <div class="two" style="margin-top: var(--s-4)">
+          <div class="card side">
+            <span class="who">Warton and colleagues</span>
+            <h4>Choose the line by the purpose of the fit</h4>
+            <ul>
+              <li>“If the statistic of primary interest is the slope, then MA or SMA is appropriate rather than linear regression”; OLS is for predicting Y from X.</li>
+              <li>Because “equation error will invariably be present,” partitioning error between axes is arbitrary, so “in allometry, you should not use information about measurement error to choose between MA, SMA and related methods.”</li>
+              <li>They supply the exact one-sample slope test, a likelihood-ratio test for a common slope across groups, and McArdle's rule: if attenuation by p/(1−p), with p the fraction of X variance that is measurement error, does not change conclusions, ignore it (<a href="https://mathcs.holycross.edu/~little/MONT201718/envmodbackup/Warton_et_al-2006-Biological_Reviews.pdf">Warton et al. 2006</a>). The maintained implementation is smatr 3 (<a href="https://github.com/traitecoevo/smatr">GitHub traitecoevo/smatr</a>).</li>
+            </ul>
+          </div>
+          <div class="card side">
+            <span class="who">Kilmer and Rodríguez</span>
+            <h4>OLS attenuation is small, and SMA confounds slope with scatter</h4>
+            <ul>
+              <li>OLS attenuation depends only on measurement error in x. Across five published datasets that error was under 5% of total x variance, about 5% slope attenuation.</li>
+              <li>Because the RMA slope equals sd(y)/sd(x) regardless of correlation, RMA “may confound steepness … with dispersion of data” and can misclassify negative allometry as isometry (<a href="https://www.preferencefunctions.org/wp-content/uploads/Kilmer-Rodriguez-2017JEB.pdf">Kilmer &amp; Rodríguez 2017</a>).</li>
+              <li>Smith's earlier critique makes the same point, but its full text was not accessible (<a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/ajpa.21090">Wiley</a>) <span class="mk mk--unv">content unverified</span>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="prose verdict">
+          <p><strong>The reconciling practice is arithmetic:</strong> |b<sub>SMA</sub>| = |b<sub>OLS</sub>|/|r|, so with r = 0.9 SMA is about 11% steeper and with r = 0.7 about 43% steeper. Report both; if they disagree materially, the exponent is not well determined by the data. Choose x as the more precisely measured variable, because only x-error attenuates.</p>
+
+          <h3>Which scale: decide the error model by AICc</h3>
+          <p>Log-transforming and then fitting OLS assumes multiplicative log-normal error; nonlinear least squares on the arithmetic scale assumes additive normal error, and “for a single data set, both assumptions cannot be correct.” Xiao and colleagues recommend deciding by AICc (nonlinear if ΔAICc ≤ −2, log-linear if ≥ 2, model-average between). Over <strong>471 biological datasets, 68.6% favoured log-normal error, 16.6% normal and 14.8% were ambiguous</strong>, so most published log-transform analyses are defensible (<a href="https://mhooten.github.io/publications/Xiao_etal_Ecology_2011.pdf">Xiao et al. 2011</a>). The Packard–Boardman against Kerkhoff–Enquist exchange over the same issue is documented only from background in the notes <span class="mk mk--unv">content unverified</span>. Back-transformed predictions from a log fit are medians, not means, and need a smearing correction; the report calls that standard statistics, not a sourced result.</p>
+
+          <h3>Which independence structure: species are not independent draws</h3>
+          <p>Phylogenetic independent contrasts and PGLS with an estimated Pagel's λ are the standard tools (<a href="https://doi.org/10.1086/284325">Felsenstein 1985</a> <span class="mk mk--dag">†</span>; <a href="https://doi.org/10.1038/44766">Pagel 1999</a> <span class="mk mk--dag">†</span>). PGLS with λ estimated by maximum likelihood nests OLS (λ = 0) and contrasts (λ = 1), so reporting λ with its CI is the minimal standard. Hatton et al.'s compilation of 22,761 measurements gives exponents “near 3/4 within some major groups” and 0.96 across all eukaryotes (<a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019</a>). A mixed model with random slopes by group separates the two levels:</p>
+          <p class="eq">log y<sub>ij</sub> = (a + a<sub>j</sub>) + (β + b<sub>j</sub>) log x<sub>ij</sub> + ε<sub>ij</sub></p>
+          <p>The across-group β is “law-like” only if the variance of b<sub>j</sub> is small; otherwise it is partly an artefact of group means. The exact exponents and CIs from White &amp; Seymour, Capellini et al. and Isaac &amp; Carbone could not be confirmed from fetched text and are not quoted.</p>
+
+          <h3>Whether a line at all: test curvature, because R² cannot</h3>
+          <p>Kolokotrones and colleagues fit log₁₀B = b₀ + b₁ log₁₀M + b₂(log₁₀M)² + b<sub>T</sub>/T to 637 mammal species over about six decades of body mass and found <strong>b₂ = 0.0294 (SE 0.0057, P = 2.6 × 10⁻⁷)</strong> with temperature correction, and P = 9.0 × 10⁻¹⁰ without. The quadratic adds only about 0.3% explained variance, yet removes systematic residual structure at both mass extremes, and the local exponent rises from 0.57 to 0.87 across the range (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010</a>).</p>
+          <ul>
+            <li>A test of β = 3/4 against 2/3 is ill-posed unless the linear model has survived comparison with quadratic and segmented alternatives and inspection of binned residuals.</li>
+            <li>Once a quadratic is fitted, the linear coefficient depends on the mass unit, so log x must be centred or the reference mass stated (MacKay's comment, <a href="https://fontana.hms.harvard.edu/sites/fontana.hms.harvard.edu/files/documents/jtb.mackay.pdf">Fontana lab PDF</a>).</li>
+            <li>Segmented regression with estimated breakpoints (Muggeo's <code>segmented</code> <span class="mk mk--dag">†</span>) is the tool when a biologically motivated crossover is expected.</li>
+            <li><strong>R² is not a linearity criterion.</strong> Gonzato and colleagues report that y = x² on log axes yields R² = 0.936, and that a residual runs test needs about 15 or more points (<a href="https://academic.oup.com/gji/article/132/2/275/671597">Gonzato, Mulargia &amp; Marzocchi 1998</a>).</li>
+          </ul>
+
+          <h3>Range and leverage: precision scales as 1/(R√n)</h3>
+          <p>From OLS theory, Var(β̂) = σ²/Σ(log x<sub>i</sub> − mean)², so n points spread uniformly over R decades give</p>
+          <p class="eq">SE(β̂) ≈ 3.46 σ / (R √n)</p>
+          <p><span class="mk mk--ih">derived</span> With residual SD 0.15 log units, n = 100 and R = 3 decades, SE is about 0.017, enough to separate 0.67 from 0.75 (a 5-SE difference). At R = 1 decade the SE triples to about 0.052 and the hypotheses are barely distinguishable. The report labels this a derived guideline, not a sourced result. Leverage concentrates at the ends of log x, so a handful of whales or shrews can shift β by several hundredths; leave-one-order-out exponents and Cook's distance belong in the supplement.</p>
+          <p><strong>The decades surveys are sobering.</strong> Avnir et al. found 96 <i>Physical Review</i> fractal papers (1990–1996) with scaling ranges centred on about 1.3 decades, mostly between 0.5 and 2 (<a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998</a>). Halley et al. note that “many of the power laws observed in the literature span less than two orders of magnitude” and that relationships “spanning more than three orders of magnitude are very rare, in any branch of science,” and treat under two decades as problematic (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>). Stumpf and Porter's two decades is the widely cited heuristic (<a href="https://people.maths.ox.ac.uk/porterm/papers/critical.pdf">Stumpf &amp; Porter 2012</a>). <strong>None of these is a formal criterion;</strong> the SE formula is what makes them quantitative.</p>
+
+          <h3>Data collapse checks the whole functional form, not a slope</h3>
+          <p>Bhattacharjee and Seno define a collapse measure P<sub>b</sub> that sums, over overlapping regions only, the absolute differences between each rescaled dataset and an interpolant of the others. P<sub>b</sub> = 0 for perfect collapse, exponents come from minimizing it, and errors from the curvature at the minimum. On exactly solvable models they recover (d, c) = (1, −1) as (0.997 ± 0.04, −0.98 ± 0.06) and (0.5, −1) as (0.5 ± 0.03, −0.945 ± 0.02) (<a href="https://www.iopb.res.in/~somen/SMB_papers/smb_seno_jpa34.pdf">Bhattacharjee &amp; Seno 2001</a>). In biology it applies whenever a second controlling variable exists, such as ontogenetic trajectories across species of different asymptotic mass: plot y/x<sup>β</sup> against t/x<sup>γ</sup> and minimize P<sub>b</sub> jointly. A good slope with a bad collapse points to hidden covariates. No biological application of the measure was found.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRACTAL DIMENSIONS -->
+  <section class="wrap sec" id="dimensions" aria-labelledby="dim-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Fractal dimensions</span><p class="note">N(ε) ∝ ε<sup>−D</sup> over a stated window. An interactive box count of a plain ring is on the <a href="fractals.html#standard">main Fractals page</a>; a vessel-image pipeline simulation is on <a href="life-morphology.html#lab">Fractal morphology</a>.</p><p class="note">Reporting checklist: <a href="#checklist-dimension">for a fractal-dimension claim</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="dim-h">Box-counting always returns a number; a dimension needs a plateau and a null</h2>
+          <p>Every finite object gives a slope. What makes the slope a dimension is a plateau in the local slope over a stated window, a null pattern that fails to produce it, and a benchmark that shows the pipeline recovers known values.</p>
+        </div>
+        <div class="prose">
+          <h3>“The” fractal dimension is a family</h3>
+          <p>For exactly self-similar sets the Hausdorff, box-counting and similarity dimensions coincide. In general D<sub>H</sub> ≤ D<sub>B</sub>, and the generalized dimensions D<sub>q</sub> are non-increasing in q, so D₀ (box) ≥ D₁ (information) ≥ D₂ (correlation), with equality only for a uniform measure (textbook results <span class="mk mk--dag">†</span>: Falconer's <i>Fractal Geometry</i>; <a href="https://doi.org/10.1016/0167-2789(83)90235-X">Hentschel &amp; Procaccia 1983</a>; <a href="https://doi.org/10.1103/PhysRevA.33.1141">Halsey et al. 1986</a>). Two consequences follow. From data one always measures a box or correlation dimension over a stated range, so claiming a “Hausdorff dimension” from data is a category error. And D₀ = D₁ = D₂ within error is itself a testable monofractality claim; its failure is the signature of multifractality.</p>
+
+          <h3>Box-counting has a measured error budget of about ten percent</h3>
+          <p>Gonzato, Mulargia and Ciccotti quantified the pitfalls on ideal fractals (<a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato et al. 2000</a>):</p>
+        </div>
+        <div class="table-wrap t-narrow" style="margin-top: var(--s-4); max-width: 46rem">
+          <table>
+            <thead><tr><th>Source of error</th><th>Bias in D</th></tr></thead>
+            <tbody>
+              <tr><td class="lead">Grid origin</td><td class="n">up to −9%</td></tr>
+              <tr><td class="lead">Orientation, for lines</td><td class="n">+6 to +8%</td></tr>
+              <tr><td class="lead">Line thickness, lines 1–50 pixels thick</td><td class="n">+38% on average, up to +50%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <p>Their protocol: at least 15–20 box sizes, an initial box that is a power of 2, lines vectorized or thinned to one pixel, the bounding box zoomed to the object, at least 20 random grid placements, and a 0.8–0.9 correction for residual positive bias. With all of that, “estimates … accurate to about 10 per cent are effectively possible,” but “a residual bias of 10 per cent should always be expected.” Their earlier paper recovers the Koch curve as 1.2712 ± 0.0112 against the exact 1.2618 with computerized counting at ≥ 2048² virtual resolution (<a href="https://academic.oup.com/gji/article/132/2/275/671597">Gonzato et al. 1998</a>). Boxes whose size does not divide the image leave partial boxes at the border, and non-integer ε adds its own error (<a href="https://www.sciencedirect.com/science/article/abs/pii/S003132039700054X">Buczkowski et al. 1998</a>). <strong>Absolute D differences below about 0.1 between labs or protocols are uninterpretable</strong> without calibration on synthetic fractals rendered at the same pixel size.</p>
+
+          <h3>The window and the null: even an elephant looks linear on log–log axes</h3>
+          <p>Halley and colleagues set the scale window and the null (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>):</p>
+          <ul>
+            <li>The largest box must be “(much) less than half the set's diameter” and the smallest “(much) greater than the minimum inter-point separation.”</li>
+            <li>Box-counting is “very sensitive to the amount of area occupied … at the finest scale,” saturating to D = 2 or depleting to D = 0.</li>
+            <li>Random disc sprinkling “may exhibit apparently fractal behaviour over up to two orders of magnitude.”</li>
+            <li>Poisson measurement noise makes low-D objects (D &lt; 1.2) show “an apparent dimension of 1.35 … with a remarkable degree of consistency.”</li>
+            <li>Because the same object is measured at every scale, log–log regression violates independence, constant variance and normality, so “any pattern, fractal or not, will give a gratifyingly high R²” and “even an elephant appears linear if plotted on log–log axes.”</li>
+          </ul>
+          <p>Their remedies are scale-specific local slopes, Monte Carlo confidence intervals, a Monte Carlo test of scale independence, and shifted-grid replicates. Hamburger, Biham and Avnir showed the same for randomly placed spheres in one to three dimensions: apparent power-law scaling “between one and two orders of magnitude” between physical cutoffs, with a density-dependent, non-universal D, so “apparent fractal behavior observed experimentally over a limited range may often have its origin in underlying randomness” (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996</a>).</p>
+          <p><strong>The curvature at both ends of a box-count plot is structural, not noise.</strong> N(ε) → 1 as ε approaches the diameter and saturates at the pixel count below the resolution, so the plot is sigmoidal and a full-range regression always underestimates the central slope. A local-slope plot, d log N/d log ε against log ε, is the only honest display, and a plateau shorter than a decade is not evidence of fractality. How the site applies this, with the survey numbers given exactly, is on <a href="fractals-statistical.html#standard">Statistical fractals</a>.</p>
+
+          <h3>Sample size and estimator choice set limits of their own</h3>
+          <ul>
+            <li><strong>Points.</strong> Kenkel's probability model for box-counting on finite point samples finds required sample sizes “one to many orders of magnitude greater” than typical, growing exponentially with D, with a tenfold increase in sampling for each added decade of scaling range; estimates become unreliable once box counts exceed about one tenth of the sample (<a href="https://link.springer.com/article/10.1556/ComEc.14.2013.2.4">Kenkel 2013</a>).</li>
+            <li><strong>Time series.</strong> A correlation dimension D₂ estimated over a decade “cannot exceed the value 2 log₁₀N,” so reaching that bound is evidence of nothing (<a href="https://www.sciencedirect.com/science/article/abs/pii/016727899290023G">Eckmann &amp; Ruelle 1992</a>).</li>
+            <li><strong>Self-affine records.</strong> The relevant quantity is the Hurst exponent, with D = 2 − H for a profile. Comparing box-count, Hall–Wood, periodogram, wavelet, variogram and madogram estimators, Gneiting, Ševčíková and Percival recommend the madogram as the best trade-off of efficiency and robustness, in the R package fractaldim. Box-counting a self-affine graph mixes a local D = 2 − H regime with a global D = 1 regime and is not recommended (<a href="https://arxiv.org/abs/1101.1444">Gneiting et al. 2012</a>).</li>
+            <li><strong>Signal class first.</strong> Eke and colleagues require classifying a physiological series as fractional Gaussian noise or fractional Brownian motion before any estimator is applied, because each estimator is valid for one class only (<a href="https://iopscience.iop.org/article/10.1088/0967-3334/23/1/201">IOP</a>) <span class="mk mk--unv">citation verified, content from background</span>.</li>
+          </ul>
+
+          <h3>Lacunarity and multifractal spectra extend D but are more fragile</h3>
+          <p>Gliding-box lacunarity Λ(r) = ⟨M²⟩/⟨M⟩² separates patterns with identical D (<a href="https://link.aps.org/doi/10.1103/PhysRevE.53.5461">Plotnick et al. 1996</a>), and Karperien, Ahammer and Jelinek find that “patterns indistinguishable by their DB are often distinguishable by Λ or vice versa” (<a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2013.00003/full">Karperien et al. 2013</a>). But Halley et al. count at least six lacunarity algorithms with “surprisingly little agreement between them.” For multifractal spectra of measures on images, the Chhabra–Jensen direct method computes α(q) and f(q) as slopes, avoiding the numerically unstable Legendre transform (<a href="https://link.aps.org/doi/10.1103/PhysRevLett.62.1327">Chhabra &amp; Jensen 1989</a>). For nonstationary series, MF-DFA separates multifractality from long-range correlations from that from a broad probability density by shuffling: the shuffled series keeps only the latter (<a href="https://arxiv.org/abs/physics/0202070">Kantelhardt et al. 2002</a>). Negative q amplifies boxes with tiny measure, so f(α) widths from small images are dominated by background noise: restrict q to a modest range, require each moment's linearity range to overlap, and compare Δα with shuffled or surrogate images. <strong>No fetched source gives a standard error or hypothesis test for Δα or for lacunarity curves;</strong> inference rests on replication across objects.</p>
+
+          <h3>For cells, the representation matters as much as the estimator</h3>
+          <p>On 192 cat retinal ganglion cells, four box-counting implementations plus dilation, mass–radius and cumulative-intersection methods gave “different but consistent numerical values,” strongly correlated (p ≤ 0.001). Binary silhouettes gave significantly higher D than outlines or skeletons (p = 0.001), skeletons lowest, and dilation and cumulative intersection classified cell types best (65.3% and 62%). The authors' conclusion is the right scope for any cellular claim: “comparison of measurements of different profiles using the same measurement method may be useful and valid even if an exact numeric value of the dimension is not realised in practice” (<a href="https://www.academia.edu/21002185/Neurons_and_fractals_how_reliable_and_useful_are_calculations_of_fractal_dimensions">Jelinek &amp; Fernandez 1998</a>).</p>
+          <p>Karperien et al. report microglial D<sub>B</sub> of 1.0–2.0, with hyper-ramified cells peaking near 1.42, affected by branch length and diameter, staining, magnification, resolution, focal depth and culture conditions. They recommend benchmarking software on synthetic patterns of known D<sub>B</sub> matched in size, resolution and pixel density, warning that “measured DBs are not entirely independent of imaging protocols” (<a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2013.00003/full">Karperien et al. 2013</a>). Panico and Sterling's argument that retinal neurons and vessels are space-filling over a limited range rather than fractal (<a href="https://onlinelibrary.wiley.com/doi/10.1002/cne.903610311">Wiley</a>) <span class="mk mk--unv">content from background, page blocked</span> belongs beside Halley's elephant in any section justifying local-slope plots and null models. A projected arbor's D is not the arbor's D, so 3D box-counting on confocal stacks is required when the claim is about 3D structure. Neuron dimensions in depth are on <a href="brain-morphology.html#dimensions">Neuron and brain shape</a>; the image-pipeline protocol for tissues is on <a href="life-morphology.html#protocol">Fractal morphology</a>.</p>
+
+          <h3>Uncertainty comes from replication, never from the regression</h3>
+          <p>The regression SE of the log–log slope is not a valid SE, because the points are not independent. Valid uncertainty comes from replication over independent objects, from Monte Carlo over grid placements, or from calibration on synthetic objects of known D at the same resolution. Group comparisons should treat each object's D as one observation in a mixed model, with animal as a random effect and image area fraction as a covariate, since D correlates with occupancy. Bootstrapping by resampling scales is invalid because scales are not exchangeable; bootstrap over objects or grid placements.</p>
+          <p><span class="mk mk--ih">derived</span> A rough power calculation the notes built from illustrative, unsourced between-cell SDs of 0.03–0.05 suggests about 16 cells per group to detect a difference of 0.05 at α = 0.05 and power 0.8, before clustering. The report says the numbers are placeholders and the design logic is not. No published power analysis for group comparisons of D in histology was found.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRAGON-KINGS -->
+  <section class="wrap sec" id="dragon-kings" aria-labelledby="dk-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Dragon-kings</span><p class="note">The statistical half of the claim is a fitting problem and lives here. The mechanisms that may produce dragon-kings are on <a href="foundations-mechanisms.html">Mechanisms</a>.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="dk-h">Dragon-kings are a third tail outcome, and every test is only as good as its null</h2>
+          <p>A tail can run regularly varying to the largest observation, fall short of the extrapolation, or overshoot it with a bump. Each outcome has a different mechanistic reading, and telling them apart depends on the null distribution.</p>
+        </div>
+        <div class="prose">
+          <h3>The concept, as its proponents state it</h3>
+          <p>Sornette's dragon-king is “a meaningful outlier … found to coexist with power laws in the distributions of event sizes,” produced by a distinct mechanism “often associated with a neighborhood of what can be called equivalently a phase transition, a bifurcation, a catastrophe (in the sense of Rene Thom), or a tipping point.” He gives six claimed examples: city sizes, acoustic emissions in material failure, turbulence velocity increments, financial drawdowns, epileptic seizure energies and earthquake energies (<a href="https://arxiv.org/abs/0907.4290">Sornette 2009</a>). The concept is set against Taleb's black swan: Yukalov and Sornette state that dragon-kings “are distinguishable by abnormal sizes with potentially knowable precursors, whereas black swans represent unknowable, immeasurable risks” (<a href="https://ar5iv.arxiv.org/html/1205.1364">Yukalov &amp; Sornette 2012</a>).</p>
+          <p>Operationally it is a two-part claim. The statistical part says the top events are inconsistent with the fitted tail of the rest; the mechanistic part says a distinct amplifying process produced them. <strong>Only the first is testable with distribution data.</strong></p>
+        </div>
+        <div class="table-wrap t-narrow" style="margin-top: var(--s-4); max-width: 50rem">
+          <table>
+            <thead><tr><th>Tail outcome</th><th>Extreme events, against the pure extrapolation</th></tr></thead>
+            <tbody>
+              <tr><td class="lead">Regularly varying</td><td>Power-law-like to the largest observation</td></tr>
+              <tr><td class="lead">Truncated (tempered)</td><td>Fewer extreme events; finite-size or cost-limited</td></tr>
+              <tr><td class="lead">Bump (dragon-king)</td><td>More extreme events than the extrapolation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="prose" style="margin-top: var(--s-5)">
+          <h3>Three test families, one shared weakness</h3>
+          <p>All three reduce to outlier detection in an exponential sample after log-transforming Pareto data.</p>
+          <ul>
+            <li><strong>The DK-test</strong> of Pisarenko and Sornette is designed so its p-value does not depend on the null exponent. Applied to cities, London, Paris, and Moscow with St Petersburg register as dragon-kings, and Germany is a documented true negative (<a href="https://arxiv.org/abs/1104.5156">Pisarenko &amp; Sornette 2012</a>).</li>
+            <li><strong>Pointwise confidence bands</strong> on the empirical distribution function, built by Janczura and Weron from the CLT, give the report's “honest” verdicts: US catastrophe losses 1990–2004 “are not dragon kings, ‘merely’ black swans”; for 1,543 NASDAQ drawdowns “heavier-tailed distributions fit better; dragon kings are model-dependent”; German electricity spot prices show outliers only at night, while nearly all Australian daytime hours deviate (<a href="https://ar5iv.arxiv.org/html/1102.3712">Janczura &amp; Weron 2012</a>).</li>
+            <li><strong>Ratio statistics with inward sequential testing</strong> address masking under multiple outliers (<a href="https://arxiv.org/abs/1507.08689">Wheatley &amp; Sornette 2015</a>).</li>
+          </ul>
+          <p><strong>The structural weakness is shared:</strong> the null is a pure power law above a threshold. If the true bulk is truncated, log-normal or stretched-exponential, the top events can look like dragon-kings under the wrong null and be consistent with the right one. A positive test is evidence against the specific power-law null, not evidence for a distinct mechanism. For scaling-relation estimation, Cabrera-Arnau and Bishop add a practical result: in 1,000 synthetic samples of 500 cities, dragon-king cities that obey the same scaling law leave exponent estimates unbiased whatever the estimator, while cities that deviate from the law “have the most significant effect,” with Poisson regression especially sensitive and negative-binomial regression more robust (<a href="https://www.nature.com/articles/s41598-020-77232-6">Cabrera-Arnau &amp; Bishop 2020</a>).</p>
+
+          <h3>A laboratory existence proof, and no field validation</h3>
+          <p>In two unidirectionally coupled chaotic circuits, intermediate desynchronization events “follow approximately a power-law distribution” with exponent −2.0 ± 0.1, and a “substantial and significant peak” sits above it. The peak's probability mass “approximately equals the integral of the extended power law's tail.” Events are preceded by drops of the synchronization variable below 0.50. Occasional proportional feedback, perturbations of 3% of system size applied 1.5% of the time and averaging 0.05% of system size, leaves “largest events and all dragon-kings … entirely suppressed” while small events are unaffected (<a href="https://www.arxiv.org/pdf/1301.0244">Cavalcante et al. 2013</a>). Three lessons transfer: one deterministic mechanism can produce both a power-law bulk and a distinct extreme peak; the peak takes probability from the tail; and forecasting and control are possible only when the slow variable is observable, which most natural systems lack.</p>
+          <p>Beyond the laboratory, the report found no independent out-of-sample validation of dragon-king forecasting in field data. The log-periodic forecasting record is asserted in Sornette's own work, and the 2012 volume's introduction concedes the field “remains a very delicate and difficult field” (<a href="https://arxiv.org/abs/1205.1002">Sornette &amp; Ouillon 2012</a>). Cascade, sandpile and synchronization models that produce bumps (<a href="https://arxiv.org/abs/1705.10831">Lin et al. 2018</a>; <a href="https://arxiv.org/abs/2308.02658">PRR 2023</a>; <a href="https://arxiv.org/abs/0712.3929">Osorio et al. 2010</a>) are discussed on <a href="foundations-mechanisms.html">Mechanisms</a>.</p>
+          <div class="callout callout--warn">
+            <p><strong>The report's safest wording.</strong> Dragon-kings are a documented possibility whose detection requires a validated null and whose mechanistic interpretation requires evidence beyond the size distribution. Report “top-k events inconsistent with the fitted [null] tail at level p,” then hypothesize.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLISTS -->
+  <section class="wrap sec" id="checklists" aria-labelledby="ck-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Reporting checklists</span><p class="note">The three tables are the report's checklists, condensed only in wording. Sources are those the report gives for each row.</p><p class="note">The <a href="life-metabolic.html#checklist">Metabolic scaling checklist</a> applies the relation checklist to the biological record.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="ck-h">Three checklists make one demand: expose what a competing mechanism would predict differently</h2>
+          <p>For distributions that means the cutoffs, the range, the effective sample size and the collapse across sizes; for scaling relations, the error model, the nesting structure and the curvature; for fractal dimensions, the plateau in the local slope, the matched null and the calibration bias. Each checklist is <span class="mk mk--syn">synthesis</span> of the sources in its rows.</p>
+        </div>
+
+        <div class="ck-block" id="checklist-distribution">
+          <h3>1. A power-law distribution claim</h3>
+          <div class="table-wrap t-wide">
+            <table class="ck">
+              <thead><tr><th>Item</th><th>What to report</th><th>Why (source)</th></tr></thead>
+              <tbody>
+                <tr><td>Convention</td><td>Which exponent: density α, CCDF α−1, Zipf 1/(α−1), or ξ</td><td>±1 errors are the commonest “disagreement” (<a href="https://par.nsf.gov/servlets/purl/10202111">Voitalov et al. 2019</a>)</td></tr>
+                <tr><td>Sample</td><td>n, n<sub>tail</sub>, and N′ = N/τ after correlation correction</td><td>n ≳ 50 for α̂, ~1000 for x<sub>min</sub>; correlations inflate rejections (<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>; <a href="https://amaral.northwestern.edu/media/publication_pdfs/2019_PRL_Testing-Statistical-Laws.pdf">Gerlach &amp; Altmann 2019</a>)</td></tr>
+                <tr><td>Cutoffs</td><td>x<sub>min</sub> (and b if truncated) with bootstrap CI; r = a/b; decades = log₁₀(b/a)</td><td>Accepted fits span 1.5–6 decades; SE grows as range shrinks (<a href="https://arxiv.org/pdf/1212.5828">Deluca &amp; Corral 2013</a>; <a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019</a>)</td></tr>
+                <tr><td>Estimator</td><td>MLE, discrete or continuous stated; a truncated or bounded-support estimator if a physical bound exists or α̂ ≲ 1.5; never a log–log slope</td><td>29–36% bias for regression (<a href="https://arxiv.org/pdf/cond-mat/0402322">Goldstein et al. 2004</a>); CSN valid only for 1.5 ≲ α ≲ 3.5 (<a href="https://arxiv.org/pdf/1609.05357">Hanel et al. 2017</a>)</td></tr>
+                <tr><td>Uncertainty</td><td>α̂ ± SE with the method named: untruncated formula, truncated formula, or bootstrap over x<sub>min</sub> and α</td><td>Optimizing x<sub>min</sub> biases α̂ (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085777">Alstott et al. 2014</a>)</td></tr>
+                <tr><td>Stability</td><td>The exponent shows no trend with a or b</td><td>A trend indicates a spurious power law (<a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019</a>)</td></tr>
+                <tr><td>Goodness of fit</td><td>KS p with the number of synthetic sets and Monte Carlo precision; reject at p ≤ 0.1; read large-n rejections as impurity, not absence</td><td>(<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3102672/">Klaus et al. 2011</a>)</td></tr>
+                <tr><td>Alternatives</td><td>Table of log-normal, exponential, stretched exponential and cutoff: log-likelihood, R, p, nested flag; UMPU test for the log-normal pair where applicable</td><td>(<a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a>; <a href="https://arxiv.org/pdf/0909.1281">Malevergne et al. 2011</a>)</td></tr>
+                <tr><td>EVT cross-check</td><td>ξ̂ from Hill, moments and kernel estimators with double-bootstrap k; class by ξ &gt; ¼, ξ &gt; ½</td><td>Regular variation is the honest definition for biological tails (<a href="https://par.nsf.gov/servlets/purl/10202111">Voitalov et al. 2019</a>)</td></tr>
+                <tr><td>Finite size</td><td>Collapse of P(s)s<sup>τ</sup> against s/L<sup>D</sup> across ≥ 3 system sizes when size varies</td><td>Stronger evidence than any single fit (<a href="https://arxiv.org/abs/2203.14004">arXiv:2203.14004</a> <span class="mk mk--pre">preprint</span>)</td></tr>
+                <tr><td>Software</td><td>Package, version, x<sub>min</sub> method, discrete approximation, p-value precision, nested flag</td><td>Defaults differ (<a href="https://r.igraph.org/reference/fit_power_law.html">igraph docs</a>)</td></tr>
+                <tr><td>Mechanism</td><td>The generating mechanism the claim is meant to test</td><td>Fit alone is insufficient (<a href="https://people.maths.ox.ac.uk/porterm/papers/critical.pdf">Stumpf &amp; Porter 2012</a>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ck-block" id="checklist-relation">
+          <h3>2. A scaling-relation claim</h3>
+          <div class="table-wrap t-wide">
+            <table class="ck">
+              <thead><tr><th>Item</th><th>What to report</th><th>Why (source)</th></tr></thead>
+              <tbody>
+                <tr><td>Line-fitting method and purpose</td><td>OLS (prediction) and SMA/MA (law-like slope) both, with CIs; r; which variable is x and its measurement-error fraction</td><td>The two camps disagree; |b<sub>SMA</sub>| = |b<sub>OLS</sub>|/|r| (<a href="https://mathcs.holycross.edu/~little/MONT201718/envmodbackup/Warton_et_al-2006-Biological_Reviews.pdf">Warton et al. 2006</a>; <a href="https://www.preferencefunctions.org/wp-content/uploads/Kilmer-Rodriguez-2017JEB.pdf">Kilmer &amp; Rodríguez 2017</a>)</td></tr>
+                <tr><td>Error structure</td><td>Log-linear or nonlinear chosen by AICc; model-average if ambiguous; smearing correction for back-transformed means</td><td>Both assumptions cannot hold (<a href="https://mhooten.github.io/publications/Xiao_etal_Ecology_2011.pdf">Xiao et al. 2011</a>)</td></tr>
+                <tr><td>Non-independence</td><td>PGLS with λ and CI, or a mixed model with group-level random slopes; within- and across-group exponents both</td><td>An across-group β can be a Simpson-type artefact (<a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019</a>)</td></tr>
+                <tr><td>Curvature</td><td>Linear, quadratic and segmented compared by AICc/BIC; binned residual plot; local exponent β(x) at a stated reference x if the quadratic wins; centring of log x</td><td>+0.3% R² can be P ~ 10⁻⁹ (<a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010</a>)</td></tr>
+                <tr><td>Range</td><td>Decades of x; n; SE from the range–n formula; leave-one-order-out exponents; Cook's D</td><td>Precision ∝ 1/(R√n); ≥ 2 decades (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>)</td></tr>
+                <tr><td>Theory test</td><td>A one-sample slope test appropriate to the estimator (smatr for SMA), never an OLS t-test on an SMA slope</td><td>(<a href="https://mathcs.holycross.edu/~little/MONT201718/envmodbackup/Warton_et_al-2006-Biological_Reviews.pdf">Warton et al. 2006</a>)</td></tr>
+                <tr><td>Collapse</td><td>Where a second variable exists, a P<sub>b</sub>-minimized collapse with exponents and CIs</td><td>Tests the functional form (<a href="https://www.iopb.res.in/~somen/SMB_papers/smb_seno_jpa34.pdf">Bhattacharjee &amp; Seno 2001</a>)</td></tr>
+                <tr><td>Linearity criterion</td><td>Residual runs test (≥ 15 points), not R²</td><td>R² = 0.936 for y = x² (<a href="https://academic.oup.com/gji/article/132/2/275/671597">Gonzato et al. 1998</a>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ck-block" id="checklist-dimension">
+          <h3>3. A fractal-dimension claim</h3>
+          <div class="table-wrap t-wide">
+            <table class="ck">
+              <thead><tr><th>Item</th><th>What to report</th><th>Why (source)</th></tr></thead>
+              <tbody>
+                <tr><td>Which dimension</td><td>Box, correlation, mass–radius, H (with D = 2 − H only for fBm graphs), D<sub>q</sub> or f(α); estimator and software version</td><td>Different dimensions differ (<a href="https://arxiv.org/abs/1101.1444">Gneiting et al. 2012</a>)</td></tr>
+                <tr><td>Representation</td><td>Filled, outline or skeleton; segmentation rule applied blind; magnification, pixel size in µm, image dimensions; 2D projection or 3D</td><td>Silhouettes &gt; outlines &gt; skeletons (<a href="https://www.academia.edu/21002185/Neurons_and_fractals_how_reliable_and_useful_are_calculations_of_fractal_dimensions">Jelinek &amp; Fernandez 1998</a>)</td></tr>
+                <tr><td>Scale window</td><td>ε<sub>min</sub>, ε<sub>max</sub>, decades, number of scales (≥ 15–20); ε<sub>max</sub> ≪ diameter/2, ε<sub>min</sub> ≫ pixel or inter-point scale; range rule fixed in advance</td><td>(<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>; <a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato et al. 2000</a>)</td></tr>
+                <tr><td>Grid handling</td><td>≥ 20 grid origins averaged; 1-pixel thinning for lines; power-of-2 initial box; border handling; bias correction stated</td><td>−9% origin, +38–50% thickness (<a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato et al. 2000</a>; <a href="https://www.sciencedirect.com/science/article/abs/pii/S003132039700054X">Buczkowski et al. 1998</a>)</td></tr>
+                <tr><td>Local-slope plot</td><td>Shown, with the plateau length in decades</td><td>Full-range regression always underestimates (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>)</td></tr>
+                <tr><td>Null model</td><td>D of a Poisson/CSR or random-disc pattern with matched occupancy and window; phase-randomized surrogate for images</td><td>Randomness gives 1–2 decades of apparent scaling (<a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger et al. 1996</a>)</td></tr>
+                <tr><td>Benchmark</td><td>Pipeline run on synthetic fractals of known D at the same resolution; recovered D reported</td><td>10% residual bias expected (<a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato et al. 2000</a>; <a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2013.00003/full">Karperien et al. 2013</a>)</td></tr>
+                <tr><td>Uncertainty</td><td>Object-level CI from replication; Monte Carlo over grid placements; never the regression SE</td><td>Points are not independent (<a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a>)</td></tr>
+                <tr><td>Sample adequacy</td><td>Points against D and range (box counts &lt; N/10); for D₂ from series, N against 2 log₁₀N</td><td>(<a href="https://link.springer.com/article/10.1556/ComEc.14.2013.2.4">Kenkel 2013</a>; <a href="https://www.sciencedirect.com/science/article/abs/pii/016727899290023G">Eckmann &amp; Ruelle 1992</a>)</td></tr>
+                <tr><td>Companions</td><td>Lacunarity with the algorithm named; for multifractals, the q-range, per-q linearity range and shuffled-surrogate Δα</td><td>(<a href="https://link.aps.org/doi/10.1103/PhysRevE.53.5461">Plotnick et al. 1996</a>; <a href="https://arxiv.org/abs/physics/0202070">Kantelhardt et al. 2002</a>)</td></tr>
+                <tr><td>Time series</td><td>fGn/fBm class determined first; madogram, DFA or dispersional estimator named</td><td>(<a href="https://iopscience.iop.org/article/10.1088/0967-3334/23/1/201">Eke et al. 2002</a>; <a href="https://arxiv.org/abs/1101.1444">Gneiting et al. 2012</a>)</td></tr>
+                <tr><td>Group comparisons</td><td>Mixed model with nesting; sensitivity of the difference to threshold and range choice; raw box-count tables and code deposited</td><td>No community standard exists; the report calls this row a synthesis</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ck-block" id="checklist-overview">
+          <h3>The overview report's one-line standard, including spectra</h3>
+          <div class="table-wrap t-wide">
+            <table class="ck">
+              <thead><tr><th>Claim type</th><th>Estimator</th><th>Must report</th><th>Null or alternative</th></tr></thead>
+              <tbody>
+                <tr><td>Distribution (tail)</td><td>MLE with KS-selected x<sub>min</sub>; discrete or continuous likelihood stated</td><td>α̂ ± s.e., x<sub>min</sub>, n<sub>tail</sub>, decades above x<sub>min</sub>, bootstrap p</td><td>Log-normal, stretched exponential, power law with cutoff (likelihood ratios with p)</td></tr>
+                <tr><td>Scaling relation y ∝ x<sup>β</sup></td><td>SMA/MA or measurement-error-corrected fit; phylogenetic control for species</td><td>Range of x in decades, bootstrap CI, test for curvature (quadratic term or local slopes)</td><td>Curved (quadratic-in-log) model; within- against across-group fits</td></tr>
+                <tr><td>Fractal dimension</td><td>Box, mass or correlation dimension; D<sub>q</sub> or f(α) for heterogeneous measures</td><td>Scale window, local-slope plot showing a plateau, CI</td><td>Randomized or non-fractal patterns with matched density and cutoffs</td></tr>
+                <tr><td>Spectrum or correlations</td><td>Spectral, wavelet, DFA, Hurst estimators</td><td>Frequency range, crossovers</td><td>Superposed Lorentzians, non-stationarity, short-memory models</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="tcap">From <i>Power laws, fractals and chaos</i>, which calls it “a synthesis of these sources” <span class="mk mk--syn">synthesis</span>. The deeper Foundations checklists above refine the first three rows; for instance, they treat KS-selected x<sub>min</sub> as contested and add the extreme-value cross-check.</p>
+        </div>
+
+        <div class="callout callout--stat block">
+          <p><strong>What a fit alone licenses.</strong> The report's descriptive level of commitment reads: “Y scales as X^α over [a, b], with the power law preferred over log-normal, stretched-exponential and truncated alternatives”; the exponent is then a summary statistic. Constraint and causal claims carry further burdens, set out on <a href="foundations-mechanisms.html">Mechanisms</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN ITEMS -->
+  <section class="wrap sec" id="open" aria-labelledby="open-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Open items and cautions</span><p class="note">Gaps the report names, and places where its notes disagree on a point this page uses.</p></aside>
+      <div>
+        <div class="sec-head">
+          <h2 id="open-h">Several basic questions about testing have no sourced answer yet</h2>
+        </div>
+        <div class="two">
+          <div class="card side">
+            <span class="who">Gaps the report names</span>
+            <ul>
+              <li>No fetched source gives power curves against stretched-exponential or cutoff alternatives; CSN's Figure 5.2 covers the log-normal only.</li>
+              <li>No fetched source says how many system sizes, or what range of L, makes a finite-size collapse convincing.</li>
+              <li>No mainstream package implements the Voitalov estimators or the Deluca–Corral (a, b) scan.</li>
+              <li>No biological application of the Bhattacharjee–Seno collapse measure was found.</li>
+              <li>No standard error or hypothesis test was found for Δα or for lacunarity curves.</li>
+              <li>No published power analysis for group comparisons of D in histology was found.</li>
+              <li>No independent out-of-sample validation of dragon-king forecasting in field data was found.</li>
+            </ul>
+          </div>
+          <div class="card side">
+            <span class="who">Cautions before quoting</span>
+            <ul>
+              <li><strong>Halley's decades.</strong> Resolved 5 Dec 2026: Halley et al. call fewer than two decades “clearly problematic” and note that more than three are “very rare, in any branch of science”; they set no three-decade minimum. The overview report's “at least three decades” was a misreading, now corrected.</li>
+              <li><strong>CSN's “only one good” dataset</strong>: resolved 5 Dec 2026, confirmed in CSN's Tables 6.1–6.3 (arXiv version).</li>
+              <li><strong>Broido and Clauset's tier percentages</strong>: resolved 5 Dec 2026; the published percentages are verbatim in the full text (above). Keep them apart from the first arXiv version's.</li>
+              <li><strong>igraph's description of x<sub>min</sub> selection</strong> needs checking against the plfit source.</li>
+              <li><strong>None of the “decades” rules is a formal statistical criterion.</strong> Stumpf and Porter's two decades and the site's wording tiers are heuristics; the range–n SE formula is what makes them quantitative.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="wrap sec" id="facts" aria-labelledby="facts-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Facts</span><p class="note">Each fact carries its source and the report's marker. “Unmarked in report” means the report gives the value without a flag, which by its own convention means it was checked against the cited source during the research.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="facts-h">Fourteen things worth knowing before fitting a power law</h2></div>
+        <div class="facts">
+          <article class="fact"><p><span class="num muted">1.</span> <strong>A hundred points cannot tell three distributions apart.</strong> At n = 100, synthetic power-law, log-normal and exponential samples all pass the goodness-of-fit test with p &gt; 0.1.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://arxiv.org/pdf/0706.1062">CSN 2009</a></span></div></article>
+          <article class="fact"><p><span class="num muted">2.</span> <strong>Range beats sample size.</strong> 143 radionuclide half-lives over about 8 decades give α = 1.089 ± 0.007; 51 Italian forest fires over less than a decade give 2.880 ± 0.277.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://arxiv.org/pdf/1212.5828">Deluca &amp; Corral 2013</a></span></div></article>
+          <article class="fact"><p><span class="num muted">3.</span> <strong>Regression is biased, not just noisy.</strong> For a discrete power law with γ = 2.5, full log–log regression returned 1.590 and log-binned regression 1.777; maximum likelihood returned 2.500.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://arxiv.org/pdf/cond-mat/0402322">Goldstein, Morris &amp; Yen 2004</a></span></div></article>
+          <article class="fact"><p><span class="num muted">4.</span> <strong>Too much data rejects a straight line.</strong> More than five million rainfall events let the test “detect the smallest differences,” so a visually straight line is rejected.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019</a></span></div></article>
+          <article class="fact"><p><span class="num muted">5.</span> <strong>4% or 49% scale-free, by definition.</strong> The CSN pipeline finds 4% of networks with the strongest evidence; regular variation with consistent estimators finds 49% of undirected KONECT networks power-law.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://arxiv.org/abs/1801.03400">Broido &amp; Clauset 2019</a>; <a href="https://par.nsf.gov/servlets/purl/10202111">Voitalov et al. 2019</a></span></div></article>
+          <article class="fact"><p><span class="num muted">6.</span> <strong>Hill and CSN use the same estimator.</strong> Hill's estimator on the k largest values is algebraically CSN's continuous MLE with x<sub>min</sub> set to the (k+1)th largest value.</p><div class="meta"><span class="chip">Report’s own statement, no citation</span><span><a href="#distributions">Distributions</a></span></div></article>
+          <article class="fact"><p><span class="num muted">7.</span> <strong>Correlation fakes a rejection.</strong> Zipf's law in <i>Ulysses</i> (264,971 tokens) is rejected at full size but “uncertain” after decorrelation.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://amaral.northwestern.edu/media/publication_pdfs/2019_PRL_Testing-Statistical-Laws.pdf">Gerlach &amp; Altmann 2019</a></span></div></article>
+          <article class="fact"><p><span class="num muted">8.</span> <strong>A parabola scores R² = 0.936.</strong> y = x² plotted on log axes and fitted with a straight line gives R² = 0.936; a residual runs test needs about 15 points.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://academic.oup.com/gji/article/132/2/275/671597">Gonzato, Mulargia &amp; Marzocchi 1998</a></span></div></article>
+          <article class="fact"><p><span class="num muted">9.</span> <strong>0.3% of variance, P = 2.6 × 10⁻⁷.</strong> A quadratic term in mammal metabolic scaling adds about 0.3% explained variance yet is highly significant, and the local exponent rises from 0.57 to 0.87.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010</a></span></div></article>
+          <article class="fact"><p><span class="num muted">10.</span> <strong>The choice of line moves the exponent.</strong> SMA slope = OLS slope / |r|, so at r = 0.7 the SMA exponent is about 43% steeper than the OLS one.</p><div class="meta"><span class="chip">Arithmetic in report</span><span><a href="https://mathcs.holycross.edu/~little/MONT201718/envmodbackup/Warton_et_al-2006-Biological_Reviews.pdf">Warton et al. 2006</a></span></div></article>
+          <article class="fact"><p><span class="num muted">11.</span> <strong>Thick lines inflate D by more than a third.</strong> Box-counting lines 1–50 pixels thick biases D by +38% on average and up to +50%.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato et al. 2000</a></span></div></article>
+          <article class="fact"><p><span class="num muted">12.</span> <strong>Noise has a dimension of 1.35.</strong> Poisson measurement noise makes low-D objects (D &lt; 1.2) show an apparent dimension of 1.35 “with a remarkable degree of consistency.”</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004</a></span></div></article>
+          <article class="fact"><p><span class="num muted">13.</span> <strong>Some catastrophes are “merely” black swans.</strong> Under pointwise confidence bands, US catastrophe losses 1990–2004 are not dragon-kings, and NASDAQ dragon-kings are model-dependent.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://ar5iv.arxiv.org/html/1102.3712">Janczura &amp; Weron 2012</a></span></div></article>
+          <article class="fact"><p><span class="num muted">14.</span> <strong>Dragon-kings suppressed in the lab.</strong> In coupled chaotic circuits, perturbations averaging 0.05% of system size removed the largest events and all dragon-kings, leaving small events unaffected.</p><div class="meta"><span class="chip">Checked (unmarked in report)</span><span><a href="https://www.arxiv.org/pdf/1301.0244">Cavalcante et al. 2013</a></span></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="wrap sec" id="sources" aria-labelledby="src-h">
+    <div class="sec-grid">
+      <aside class="margin"><span class="eyebrow">Sources</span><p class="note">Full research reports: <i>Power law foundations and mechanisms</i> and <i>Power laws, fractals and chaos</i>. Links are those given in the reports; arXiv versions are named as such.</p></aside>
+      <div>
+        <div class="sec-head"><h2 id="src-h">Key sources for this page</h2></div>
+        <ol class="sources">
+          <li><a href="https://arxiv.org/pdf/0706.1062">Clauset, Shalizi &amp; Newman 2009, maximum-likelihood fitting and testing of power laws (arXiv version)</a>; also <a href="https://arxiv.org/abs/0706.1062">arXiv abstract</a> and <a href="https://wiki.santafe.edu/images/6/66/CSN_07_PowerlawDistributionsInEmpiricalData_arxiv.pdf">Santa Fe Institute copy</a></li>
+          <li><a href="https://aaronclauset.github.io/powerlaws/">Clauset, power-law code page</a></li>
+          <li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0085777">Alstott et al. 2014, the Python powerlaw package</a></li>
+          <li><a href="https://www.jstatsoft.org/article/view/v064i02">Gillespie 2015, the R poweRlaw package</a></li>
+          <li><a href="https://r.igraph.org/reference/fit_power_law.html">igraph documentation, fit_power_law</a></li>
+          <li><a href="https://arxiv.org/pdf/1212.5828">Deluca &amp; Corral 2013, truncated power-law fitting and its precision (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/pdf/1810.07868">Corral &amp; González 2019, power-law fitting in geoscience (arXiv version)</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3102672/">Klaus, Yu &amp; Plenz 2011, statistics of neuronal avalanches</a></li>
+          <li><a href="https://journals.aps.org/pre/abstract/10.1103/PhysRevE.84.026104">Bee, Riccaboni &amp; Schiavo, maximum-entropy Pareto against log-normal test (abstract only)</a></li>
+          <li><a href="https://par.nsf.gov/servlets/purl/10202111">Voitalov et al. 2019, regular variation and consistent tail estimators</a>; also <a href="https://arxiv.org/abs/1811.02071">arXiv version</a></li>
+          <li><a href="https://riskresearch.org/files/DanielssonHaanPengVries2001.pdf">Danielsson et al. 2001, double-bootstrap choice of k</a></li>
+          <li><a href="https://arxiv.org/abs/1801.03400">Broido &amp; Clauset 2019, scale-free networks (arXiv version)</a>; also <a href="https://www.nature.com/articles/s41467-019-08746-5"><i>Nature Communications</i> version</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7544363/">Artico et al. 2020, a modified KS test for networks</a></li>
+          <li><a href="https://uploads-ssl.webflow.com/58bcae2c9d6c401e73a26fed/5aa01d3e24eebb000199a0a2_loveisallyouneed.pdf">Barabási 2018, reply to Broido &amp; Clauset (blog post, not peer reviewed)</a></li>
+          <li><a href="https://www.nature.com/articles/s41467-019-09038-8">Holme 2019, commentary on the scale-free dispute</a></li>
+          <li><a href="https://arxiv.org/pdf/1609.05357">Hanel et al. 2017, bounded-support estimator for small exponents (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/abs/2203.14004">arXiv:2203.14004, finite-size scaling of sandpile avalanches (preprint)</a></li>
+          <li><a href="https://arxiv.org/pdf/0909.1281">Malevergne, Pisarenko &amp; Sornette 2011, UMPU test of Pareto against log-normal (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/pdf/cond-mat/0402322">Goldstein, Morris &amp; Yen 2004, bias of graphical exponent estimates (arXiv version)</a></li>
+          <li><a href="https://amaral.northwestern.edu/media/publication_pdfs/2019_PRL_Testing-Statistical-Laws.pdf">Gerlach &amp; Altmann 2019, testing statistical laws with correlated data</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/0412004">Newman 2005, power laws and heavy tails (arXiv version)</a></li>
+          <li><a href="https://people.maths.ox.ac.uk/porterm/papers/critical.pdf">Stumpf &amp; Porter 2012, a critical view of power laws</a></li>
+          <li><a href="https://arxiv.org/abs/2001.10488">Taleb 2020, preasymptotics (arXiv; ID flagged unverified)</a></li>
+          <li><a href="https://doi.org/10.1016/S0370-1573(00)00070-3">Metzler &amp; Klafter 2000, generalized central limit theorem (†)</a></li>
+          <li><a href="https://projecteuclid.org/journals/internet-mathematics/volume-1/issue-2/A-Brief-History-of-Generative-Models-for-Power-Law-and/im/1089229510.full">Mitzenmacher 2004, generative models for power laws and log-normals</a></li>
+          <li><a href="https://mathcs.holycross.edu/~little/MONT201718/envmodbackup/Warton_et_al-2006-Biological_Reviews.pdf">Warton et al. 2006, line fitting for allometry</a></li>
+          <li><a href="https://github.com/traitecoevo/smatr">smatr 3, GitHub traitecoevo/smatr</a></li>
+          <li><a href="https://www.preferencefunctions.org/wp-content/uploads/Kilmer-Rodriguez-2017JEB.pdf">Kilmer &amp; Rodríguez 2017, OLS against RMA in allometry</a></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/ajpa.21090">Smith, critique of RMA (content unverified)</a></li>
+          <li><a href="https://mhooten.github.io/publications/Xiao_etal_Ecology_2011.pdf">Xiao et al. 2011, log-linear against nonlinear fitting</a></li>
+          <li><a href="https://doi.org/10.1086/284325">Felsenstein 1985, phylogenetic independent contrasts (†)</a></li>
+          <li><a href="https://doi.org/10.1038/44766">Pagel 1999, phylogenetic signal λ (†)</a></li>
+          <li><a href="https://earthsystemdynamics.org/wp-content/uploads/2022/11/Hatton-PNAS-2019-Linking-scaling-laws.pdf">Hatton et al. 2019, within- and across-group metabolic exponents</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/2010/kolokotrones2010a.pdf">Kolokotrones et al. 2010, curvature in mammal metabolic scaling</a></li>
+          <li><a href="https://fontana.hms.harvard.edu/sites/fontana.hms.harvard.edu/files/documents/jtb.mackay.pdf">MacKay, comment on centring in curved allometry (Fontana lab PDF)</a></li>
+          <li><a href="https://academic.oup.com/gji/article/132/2/275/671597">Gonzato, Mulargia &amp; Marzocchi 1998, R², runs tests and the Koch benchmark</a></li>
+          <li><a href="https://www.iopb.res.in/~somen/SMB_papers/smb_seno_jpa34.pdf">Bhattacharjee &amp; Seno 2001, a measure of data collapse</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/files/papers/others/1998/avnir1998a.pdf">Avnir et al. 1998, survey of experimental fractal claims</a></li>
+          <li><a href="https://pdodds.w3.uvm.edu/teaching/courses/2009-08UVM-300/docs/others/2004/halley2004.pdf">Halley et al. 2004, fractal methodology in ecology</a></li>
+          <li><a href="https://doi.org/10.1016/0167-2789(83)90235-X">Hentschel &amp; Procaccia 1983, generalized dimensions (†)</a></li>
+          <li><a href="https://doi.org/10.1103/PhysRevA.33.1141">Halsey et al. 1986, multifractal spectra (†)</a></li>
+          <li><a href="https://ciccotti.espci.fr/sites/ciccotti.espci.fr/IMG/pdf/NewVSBC.pdf">Gonzato, Mulargia &amp; Ciccotti 2000, box-counting error budget</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S003132039700054X">Buczkowski et al. 1998, border and box-size effects</a></li>
+          <li><a href="https://arxiv.org/abs/cond-mat/9604123">Hamburger, Biham &amp; Avnir 1996, apparent scaling from randomly placed objects (arXiv version)</a></li>
+          <li><a href="https://link.springer.com/article/10.1556/ComEc.14.2013.2.4">Kenkel 2013, sample size for box-counting</a></li>
+          <li><a href="https://www.sciencedirect.com/science/article/abs/pii/016727899290023G">Eckmann &amp; Ruelle 1992, the 2 log₁₀N bound on D₂</a></li>
+          <li><a href="https://arxiv.org/abs/1101.1444">Gneiting, Ševčíková &amp; Percival 2012, estimators of fractal dimension (arXiv version)</a></li>
+          <li><a href="https://iopscience.iop.org/article/10.1088/0967-3334/23/1/201">Eke et al. 2002, signal classification before estimation (content from background)</a></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevE.53.5461">Plotnick et al. 1996, lacunarity</a></li>
+          <li><a href="https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2013.00003/full">Karperien, Ahammer &amp; Jelinek 2013, microglial D and lacunarity</a></li>
+          <li><a href="https://link.aps.org/doi/10.1103/PhysRevLett.62.1327">Chhabra &amp; Jensen 1989, direct multifractal spectra</a></li>
+          <li><a href="https://arxiv.org/abs/physics/0202070">Kantelhardt et al. 2002, MF-DFA (arXiv version)</a></li>
+          <li><a href="https://www.academia.edu/21002185/Neurons_and_fractals_how_reliable_and_useful_are_calculations_of_fractal_dimensions">Jelinek &amp; Fernandez 1998, reliability of neuron fractal dimensions</a></li>
+          <li><a href="https://onlinelibrary.wiley.com/doi/10.1002/cne.903610311">Panico &amp; Sterling, retinal neurons and vessels as space-filling (content from background)</a></li>
+          <li><a href="https://arxiv.org/abs/0907.4290">Sornette 2009, dragon-kings (arXiv version)</a></li>
+          <li><a href="https://ar5iv.arxiv.org/html/1205.1364">Yukalov &amp; Sornette 2012, dragon-kings and black swans (ar5iv)</a></li>
+          <li><a href="https://arxiv.org/abs/1104.5156">Pisarenko &amp; Sornette 2012, the DK-test (arXiv version)</a></li>
+          <li><a href="https://ar5iv.arxiv.org/html/1102.3712">Janczura &amp; Weron 2012, confidence bands for dragon-king detection (ar5iv)</a></li>
+          <li><a href="https://arxiv.org/abs/1507.08689">Wheatley &amp; Sornette 2015, sequential outlier tests (arXiv version)</a></li>
+          <li><a href="https://www.nature.com/articles/s41598-020-77232-6">Cabrera-Arnau &amp; Bishop 2020, dragon-king cities and urban scaling estimates</a></li>
+          <li><a href="https://www.arxiv.org/pdf/1301.0244">Cavalcante et al. 2013, predicting and suppressing dragon-kings in coupled circuits (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/abs/1205.1002">Sornette &amp; Ouillon 2012, introduction to the dragon-king volume (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/abs/1705.10831">Lin et al. 2018, cascade model with strong nodes (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/abs/2308.02658"><i>Phys. Rev. Research</i> 2023, dragon-kings in absorbing-state SOC models (arXiv version)</a></li>
+          <li><a href="https://arxiv.org/abs/0712.3929">Osorio et al. 2010, seizures and earthquakes (arXiv version)</a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------------- Random numbers (seeded) ---------------- */
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function normal(r) { var u = r() || 1e-12, v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  // standard normal truncated to z >= a, by an exponential proposal for large a
+  function tnorm(a, r) {
+    if (a < 0.3) { for (;;) { var z = normal(r); if (z >= a) return z; } }
+    var lam = (a + Math.sqrt(a * a + 4)) / 2;
+    for (;;) { var zz = a - Math.log(r() || 1e-12) / lam; if (r() <= Math.exp(-(zz - lam) * (zz - lam) / 2)) return zz; }
+  }
+
+  /* ---------------- Generators: all draw x >= 1 ---------------- */
+  var ALPHA = 2.5, LN_MU = -5, LN_SIG = 2, XC = 100;
+  var GEN = {
+    pl: function (r) { return Math.pow(1 - r(), -1 / (ALPHA - 1)); },
+    ln: function (r) { return Math.exp(LN_MU + LN_SIG * tnorm(-LN_MU / LN_SIG, r)); },
+    co: function (r) { for (;;) { var x = Math.pow(1 - r(), -1 / (ALPHA - 1)); if (r() < Math.exp(-(x - 1) / XC)) return x; } }
+  };
+  var KIND_OFF = { pl: 0, ln: 1, co: 2 };
+  function sample(kind, n, seed) {
+    var r = rng(seed), g = GEN[kind], a = new Float64Array(n);
+    for (var i = 0; i < n; i++) a[i] = g(r);
+    a.sort();
+    return a;
+  }
+
+  /* ---------------- Special functions ---------------- */
+  function logErfc(x) {
+    var z = Math.abs(x), t = 1 / (1 + 0.5 * z);
+    var e = -z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277))))))));
+    return x >= 0 ? Math.log(t) + e : Math.log(2 - t * Math.exp(e));
+  }
+  function erfc(x) { return Math.exp(logErfc(x)); }
+  function logQ(z) { return logErfc(z / Math.SQRT2) - Math.LN2; }
+  function lower(a, v) { var lo = 0, hi = a.length; while (lo < hi) { var m = (lo + hi) >> 1; if (a[m] < v) lo = m + 1; else hi = m; } return lo; }
+
+  /* ---------------- Estimators and tests ---------------- */
+  function mle(a, i0, xmin) {
+    var n = a.length - i0, s = 0;
+    for (var i = i0; i < a.length; i++) s += Math.log(a[i] / xmin);
+    var al = s > 0 ? 1 + n / s : NaN;
+    return { n: n, alpha: al, se: (al - 1) / Math.sqrt(n) };
+  }
+  function ksD(a, i0, xmin, al) {
+    var n = a.length - i0, d = 0;
+    for (var i = i0; i < a.length; i++) {
+      var F = 1 - Math.pow(a[i] / xmin, 1 - al), k = i - i0;
+      var d1 = Math.abs((k + 1) / n - F), d2 = Math.abs(k / n - F);
+      if (d1 > d) d = d1;
+      if (d2 > d) d = d2;
+    }
+    return d;
+  }
+  function ksXmin(a, minTail, ncand) {
+    var best = null, last = -1, top = a.length - minTail;
+    if (top < 0) return null;
+    for (var c = 0; c < ncand; c++) {
+      var i0 = Math.floor(top * c / (ncand - 1));
+      while (i0 > 0 && a[i0 - 1] === a[i0]) i0--;
+      if (i0 === last) continue;
+      last = i0;
+      var xm = a[i0], f = mle(a, i0, xm);
+      if (!isFinite(f.alpha)) continue;
+      var d = ksD(a, i0, xm, f.alpha);
+      if (!best || d < best.d) best = { d: d, xmin: xm };
+    }
+    return best;
+  }
+  var BPD = 5;
+  function lsFit(a, i0, xmin) {
+    var n = a.length - i0, xmax = a[a.length - 1];
+    var nb = Math.max(1, Math.ceil(Math.log10(xmax / xmin) * BPD + 1e-9));
+    var cnt = new Float64Array(nb + 1);
+    for (var i = i0; i < a.length; i++) { var b = Math.floor(Math.log10(a[i] / xmin) * BPD); if (b > nb) b = nb; cnt[b]++; }
+    var X = [], Y = [];
+    for (var k = 0; k <= nb; k++) if (cnt[k] > 0) {
+      var lo = xmin * Math.pow(10, k / BPD), hi = xmin * Math.pow(10, (k + 1) / BPD);
+      X.push(Math.log10(Math.sqrt(lo * hi)));
+      Y.push(Math.log10(cnt[k] / (n * (hi - lo))));
+    }
+    var m = X.length;
+    if (m < 2) return null;
+    var mx = 0, my = 0, j;
+    for (j = 0; j < m; j++) { mx += X[j]; my += Y[j]; }
+    mx /= m; my /= m;
+    var sxx = 0, sxy = 0, syy = 0;
+    for (j = 0; j < m; j++) { var dx = X[j] - mx, dy = Y[j] - my; sxx += dx * dx; sxy += dx * dy; syy += dy * dy; }
+    if (sxx <= 0) return null;
+    var sl = sxy / sxx;
+    return { alpha: -sl, b: my - sl * mx, r2: syy > 0 ? sxy * sxy / (sxx * syy) : 1, m: m };
+  }
+  function nm(f, x0, step) {
+    var P = [x0.slice(), [x0[0] + step, x0[1]], [x0[0], x0[1] + step]], F = P.map(f);
+    for (var it = 0; it < 400; it++) {
+      var o = [0, 1, 2].sort(function (i, j) { return F[i] - F[j]; });
+      P = o.map(function (i) { return P[i]; });
+      F = o.map(function (i) { return F[i]; });
+      if (it > 20 && Math.abs(F[2] - F[0]) < 1e-10 * (1 + Math.abs(F[0]))) break;
+      var c = [(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2];
+      var xr = [2 * c[0] - P[2][0], 2 * c[1] - P[2][1]], fr = f(xr);
+      if (fr < F[0]) {
+        var xe = [3 * c[0] - 2 * P[2][0], 3 * c[1] - 2 * P[2][1]], fe = f(xe);
+        if (fe < fr) { P[2] = xe; F[2] = fe; } else { P[2] = xr; F[2] = fr; }
+      } else if (fr < F[1]) { P[2] = xr; F[2] = fr; }
+      else {
+        var xc = [(c[0] + P[2][0]) / 2, (c[1] + P[2][1]) / 2], fc = f(xc);
+        if (fc < F[2]) { P[2] = xc; F[2] = fc; }
+        else { for (var k = 1; k < 3; k++) { P[k] = [(P[0][0] + P[k][0]) / 2, (P[0][1] + P[k][1]) / 2]; F[k] = f(P[k]); } }
+      }
+    }
+    return { x: P[0], f: F[0] };
+  }
+  // log-normal truncated at xmin, fitted by maximum likelihood over (mu, ln sigma)
+  function lnFit(a, i0, xmin) {
+    var n = a.length - i0, S1 = 0, S2 = 0, L0 = Math.log(xmin);
+    for (var i = i0; i < a.length; i++) { var l = Math.log(a[i]); S1 += l; S2 += l * l; }
+    function nll(p) {
+      var mu = p[0], sg = Math.exp(p[1]);
+      if (p[1] < -4 || p[1] > 4 || mu < L0 - 80 || mu > L0 + 40) return 1e300;
+      var q = (S2 - 2 * mu * S1 + n * mu * mu) / (2 * sg * sg);
+      return S1 + n * Math.log(sg) + n * 0.5 * Math.log(2 * Math.PI) + q + n * logQ((L0 - mu) / sg);
+    }
+    var m0 = S1 / n, v0 = Math.max(1e-6, S2 / n - m0 * m0), best = null;
+    [[m0, 0.5 * Math.log(v0)], [L0 - 2, Math.log(2)], [L0 - 10, Math.log(4)]].forEach(function (s) {
+      var r = nm(nll, s, 0.5);
+      if (!best || r.f < best.f) best = r;
+    });
+    return { mu: best.x[0], sigma: Math.exp(best.x[1]) };
+  }
+  // normalized log-likelihood ratio, power law against truncated log-normal
+  function vuong(a, i0, xmin, al, ln) {
+    var n = a.length - i0, L0 = Math.log(xmin), sg = ln.sigma;
+    var c1 = Math.log(al - 1) - L0, c2 = -Math.log(sg) - 0.5 * Math.log(2 * Math.PI) - logQ((L0 - ln.mu) / sg);
+    var d = new Float64Array(n), R = 0, s2 = 0, i;
+    for (i = 0; i < n; i++) {
+      var lx = Math.log(a[i0 + i]);
+      d[i] = (c1 - al * (lx - L0)) - (c2 - lx - (lx - ln.mu) * (lx - ln.mu) / (2 * sg * sg));
+      R += d[i];
+    }
+    var mean = R / n;
+    for (i = 0; i < n; i++) s2 += (d[i] - mean) * (d[i] - mean);
+    var sd = Math.sqrt(s2 / n);
+    if (!(sd > 0)) return { R: R, z: 0, p: 1 };
+    return { R: R, z: R / (sd * Math.sqrt(n)), p: erfc(Math.abs(R) / (Math.SQRT2 * sd * Math.sqrt(n))) };
+  }
+  // ln of the integral from xmin to infinity of x^-al e^(-lam x), by x = xmin e^t and Simpson's rule
+  function logZco(al, lam, xmin) {
+    var u = lam * xmin, T = Math.min(80, Math.max(2, Math.log(60 / u) + 1)), K = 400, h = T / K, mx = -1e300, v = new Float64Array(K + 1), k;
+    for (k = 0; k <= K; k++) { var t = k * h; v[k] = (1 - al) * t - u * Math.exp(t); if (v[k] > mx) mx = v[k]; }
+    var s = 0;
+    for (k = 0; k <= K; k++) s += (k === 0 || k === K ? 1 : (k % 2 ? 4 : 2)) * Math.exp(v[k] - mx);
+    return (1 - al) * Math.log(xmin) + mx + Math.log(s * h / 3);
+  }
+  // power law with exponential cutoff, nested likelihood-ratio test against the pure power law
+  function coFit(a, i0, xmin, alPL) {
+    var n = a.length - i0, SL = 0, SX = 0;
+    for (var i = i0; i < a.length; i++) { SL += Math.log(a[i]); SX += a[i]; }
+    function nll(p) {
+      var al = p[0], lam = Math.exp(p[1]) / xmin;
+      if (al < 0.5 || al > 8 || p[1] < -25 || p[1] > 6) return 1e300;
+      return al * SL + lam * SX + n * logZco(al, lam, xmin);
+    }
+    var a0 = Math.min(7.5, Math.max(1.05, alPL)), best = null;
+    [[a0, -12], [Math.max(0.6, a0 - 0.3), -4], [Math.max(0.6, a0 - 0.8), -2]].forEach(function (s) {
+      var r = nm(nll, s, 0.4);
+      if (!best || r.f < best.f) best = r;
+    });
+    var llPL = n * Math.log((alPL - 1) / xmin) - alPL * (SL - n * Math.log(xmin));
+    var stat = Math.max(0, 2 * (-best.f - llPL));
+    return { stat: stat, p: erfc(Math.sqrt(stat / 2)), xc: xmin / Math.exp(best.x[1]) };
+  }
+
+  /* ---------------- Formatting ---------------- */
+  var SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  function pow10(e) { if (e === 0) return "1"; if (e === 1) return "10"; return "10" + String(e).split("").map(function (c) { return SUP[c] || c; }).join(""); }
+  function minus(s) { return String(s).replace(/-/g, "−"); }
+  function f2(x, d) { return minus(x.toFixed(d)); }
+  function fmtInt(n) { return Math.round(n).toLocaleString("en-US"); }
+  function fmtX(x) { return x < 10 ? x.toFixed(2) : x < 100 ? x.toFixed(1) : fmtInt(x); }
+  function fmtA(m) { var d = m.se < 0.01 ? 3 : 2; return f2(m.alpha, d) + " ± " + m.se.toFixed(d); }
+  function pTxt(p) { var f = fmtP(p); return f.charAt(0) === "<" ? "p " + f : "p = " + f; }
+  function fmtP(p) { if (!(p >= 0)) return "–"; if (p < 0.001) return "< 0.001"; if (p < 0.01) return p.toFixed(3); return p.toFixed(2); }
+
+  /* ---------------- State ---------------- */
+  var state = { kind: "pl", logn: 3, lxmin: 0, ks: null, seedIx: 1 };
+  var cache = { key: "", a: null };
+  var KIND_NAME = { pl: "a pure power law with α = 2.5", ln: "a log-normal, not a power law", co: "a power law with α = 2.5 and an exponential cutoff near x = 100" };
+  function nNow() { return Math.round(Math.pow(10, state.logn)); }
+  function sampleKey() { return state.kind + "|" + nNow() + "|" + state.seedIx; }
+  function getSample() {
+    var key = sampleKey();
+    if (cache.key !== key) { cache.key = key; cache.a = sample(state.kind, nNow(), 20261008 + 7919 * state.seedIx + 104729 * KIND_OFF[state.kind]); }
+    return cache.a;
+  }
+  function xminNow() { return state.ks && state.ks.key === sampleKey() ? state.ks.xmin : Math.pow(10, state.lxmin); }
+
+  function compute() {
+    var a = getSample(), n = a.length, xmin = xminNow(), i0 = lower(a, xmin), nt = n - i0, res = { a: a, n: n, xmin: xmin, i0: i0, nt: nt };
+    if (nt >= 2) {
+      res.mle = mle(a, i0, xmin);
+      res.ls = lsFit(a, i0, xmin);
+      res.dec = Math.log10(a[n - 1] / xmin);
+      if (nt >= 10 && isFinite(res.mle.alpha)) {
+        res.ln = lnFit(a, i0, xmin);
+        res.v = vuong(a, i0, xmin, res.mle.alpha, res.ln);
+        res.co = coFit(a, i0, xmin, res.mle.alpha);
+      }
+    }
+    return res;
+  }
+
+  /* ---------------- Main plot ---------------- */
+  var PL = 58, PR = 548, PT = 14, PB = 316, X0 = 0, X1 = 5, Y0 = -10, Y1 = 1;
+  function px(lx) { return PL + (lx - X0) / (X1 - X0) * (PR - PL); }
+  function py(ly) { return PT + (Y1 - ly) / (Y1 - Y0) * (PB - PT); }
+  var LOGZ_CO = null;
+  function trueLogDensity(kind, x) {
+    var lx = Math.log(x);
+    if (kind === "pl") return Math.log(ALPHA - 1) - ALPHA * lx;
+    if (kind === "ln") { var z = (lx - LN_MU) / LN_SIG; return -0.5 * z * z - 0.5 * Math.log(2 * Math.PI) - Math.log(LN_SIG) - lx - logQ(-LN_MU / LN_SIG); }
+    if (LOGZ_CO === null) LOGZ_CO = logZco(ALPHA, 1 / XC, 1);
+    return -ALPHA * lx - x / XC - LOGZ_CO;
+  }
+  function pathFrom(fn, lx0, lx1, steps) {
+    var d = "", on = false;
+    for (var k = 0; k <= steps; k++) {
+      var lx = lx0 + (lx1 - lx0) * k / steps, ly = fn(Math.pow(10, lx));
+      if (!isFinite(ly) || ly < Y0 || ly > Y1 + 0.5) { on = false; continue; }
+      d += (on ? "L" : "M") + px(lx).toFixed(1) + " " + py(Math.min(Y1, ly)).toFixed(1);
+      on = true;
+    }
+    return d;
+  }
+  function frame() {
+    var s = '<title id="sim-svg-t">Log-binned probability density of the simulated sample on log–log axes, with the generator\'s true density, the maximum-likelihood fit and the least-squares fit above x_min</title>';
+    s += '<rect x="' + PL + '" y="' + PT + '" width="' + (PR - PL) + '" height="' + (PB - PT) + '" fill="none" style="stroke: var(--rule)"/>';
+    for (var e = X0; e <= X1; e++) {
+      var x = px(e);
+      s += '<line x1="' + x + '" x2="' + x + '" y1="' + PT + '" y2="' + PB + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      s += '<text x="' + x + '" y="' + (PB + 18) + '" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">' + pow10(e) + '</text>';
+    }
+    for (var f = 0; f >= Y0; f -= 2) {
+      var y = py(f);
+      s += '<line x1="' + PL + '" x2="' + PR + '" y1="' + y + '" y2="' + y + '" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      s += '<text x="' + (PL - 6) + '" y="' + (y + 4) + '" font-size="13" text-anchor="end" style="fill: var(--ink-2)">' + pow10(f) + '</text>';
+    }
+    s += '<text x="' + ((PL + PR) / 2) + '" y="' + (PB + 38) + '" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">value x</text>';
+    s += '<text transform="translate(14 ' + ((PT + PB) / 2) + ') rotate(-90)" font-size="13" text-anchor="middle" style="fill: var(--ink-2)">probability density p(x)</text>';
+    return s;
+  }
+  function drawPlot(res) {
+    var s = frame(), a = res.a, n = res.n, xmin = res.xmin, step = Math.pow(10, 1 / BPD);
+    // bin edges aligned on xmin, down to 1 and up past the maximum
+    var edges = [xmin], e = xmin;
+    while (e > 1) { e /= step; edges.unshift(Math.max(1, e)); }
+    e = xmin;
+    while (e <= a[n - 1]) { e *= step; edges.push(e); }
+    var j = 0, dots = "";
+    for (var k = 0; k + 1 < edges.length; k++) {
+      var lo = edges[k], hi = edges[k + 1], c = 0;
+      while (j < n && a[j] < hi) { if (a[j] >= lo) c++; j++; }
+      if (!c || hi <= lo) continue;
+      var lx = Math.log10(Math.sqrt(lo * hi)), ly = Math.log10(c / (n * (hi - lo)));
+      if (ly < Y0 || lx > X1) continue;
+      var tail = lo >= xmin * 0.999999;
+      dots += tail
+        ? '<circle cx="' + px(lx).toFixed(1) + '" cy="' + py(ly).toFixed(1) + '" r="3.6" style="fill: var(--stat)"/>'
+        : '<circle cx="' + px(lx).toFixed(1) + '" cy="' + py(ly).toFixed(1) + '" r="3.4" fill="none" style="stroke: var(--ink-3)" stroke-width="1.4"/>';
+    }
+    // true density
+    var kind = state.kind;
+    s += '<path d="' + pathFrom(function (x) { return trueLogDensity(kind, x) / Math.LN10; }, 0, X1, 160) + '" fill="none" style="stroke: var(--math)" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.85"/>';
+    // x_min marker
+    var xl = px(Math.log10(xmin));
+    s += '<line x1="' + xl + '" x2="' + xl + '" y1="' + PT + '" y2="' + PB + '" style="stroke: var(--ink)" stroke-width="1.2" stroke-dasharray="2 3"/>';
+    s += '<text x="' + (xl + 5) + '" y="' + (PB - 8) + '" font-size="12" style="fill: var(--ink)">x<tspan font-size="9" dy="3">min</tspan></text>';
+    s += dots;
+    if (res.mle && isFinite(res.mle.alpha)) {
+      var lfrac = Math.log10(res.nt / n), al = res.mle.alpha, lxm = Math.log10(xmin), lxe = Math.min(X1, Math.log10(a[n - 1]));
+      s += '<path d="' + pathFrom(function (x) { return lfrac + Math.log10((al - 1) / xmin) - al * (Math.log10(x) - lxm); }, lxm, lxe, 40) + '" fill="none" style="stroke: var(--stat)" stroke-width="2.6"/>';
+      if (res.ls) {
+        var ls = res.ls;
+        s += '<path d="' + pathFrom(function (x) { return lfrac + ls.b - ls.alpha * Math.log10(x); }, lxm, lxe, 40) + '" fill="none" style="stroke: var(--bad)" stroke-width="2.2" stroke-dasharray="8 4"/>';
+      }
+    }
+    $("sim-svg").innerHTML = s;
+  }
+
+  /* ---------------- Readouts ---------------- */
+  function stat(cls, k, v) { return '<div class="' + cls + '"><span>' + k + '</span><b>' + v + '</b></div>'; }
+  function drawStats(res) {
+    var h = "";
+    h += stat("", "Tail points", fmtInt(res.nt) + " of " + fmtInt(res.n));
+    h += stat("", "Decades above x<sub>min</sub>", res.dec != null ? f2(res.dec, 2) : "–");
+    h += stat("s-mle", "Maximum likelihood α̂", res.mle && isFinite(res.mle.alpha) ? fmtA(res.mle) : "–");
+    h += stat("s-ls", "Least squares (R²)", res.ls ? f2(res.ls.alpha, 2) + " (" + res.ls.r2.toFixed(3) + ")" : "–");
+    h += stat("", "Against log-normal: z, p", res.v ? f2(res.v.z, 2) + ", " + fmtP(res.v.p) : "–");
+    h += stat("", "Against cutoff: 2ΔlnL, p", res.co ? res.co.stat.toFixed(1) + ", " + fmtP(res.co.p) : "–");
+    $("sim-stats").innerHTML = h;
+  }
+  function drawRead(res) {
+    var t = [];
+    if (res.nt < 2 || !res.mle || !isFinite(res.mle.alpha)) {
+      $("sim-read").innerHTML = "Too few points above x<sub>min</sub> to fit anything. Lower x<sub>min</sub> or raise n.";
+      return;
+    }
+    if (state.ks && state.ks.key === sampleKey()) t.push("KS-minimization chose x<sub>min</sub> = " + fmtX(res.xmin) + ", leaving " + fmtInt(res.nt) + " tail points" + (res.nt < 1000 ? ", fewer than the roughly 1,000 the method needs to recover x<sub>min</sub> reliably." : "."));
+    if (res.nt < 50) t.push("<b>Only " + fmtInt(res.nt) + " tail points</b>, below the rule of thumb of about 50 for a usable exponent.");
+    t.push("Maximum likelihood gives α̂ = <b>" + fmtA(res.mle) + "</b>" + (res.ls ? "; least squares on the log bins gives <b>" + f2(res.ls.alpha, 2) + "</b> with R² = " + res.ls.r2.toFixed(3) + "." : "."));
+    if (res.v) {
+      if (res.v.p >= 0.05) t.push("Against a log-normal the ratio is not significant (" + pTxt(res.v.p) + "), so <b>the data cannot tell the two apart</b>.");
+      else if (res.v.z > 0) t.push("The power law is <b>favoured over a log-normal</b> (" + pTxt(res.v.p) + ").");
+      else t.push("A <b>log-normal is favoured</b> over the power law (" + pTxt(res.v.p) + ").");
+    }
+    if (res.co) {
+      if (res.co.p < 0.05) t.push("A power law with exponential cutoff is <b>favoured over the pure power law</b> (" + pTxt(res.co.p) + ").");
+      else t.push("There is no significant evidence for a cutoff (" + pTxt(res.co.p) + ").");
+    }
+    t.push("The generator is " + KIND_NAME[state.kind] + ".");
+    $("sim-read").innerHTML = t.join(" ");
+  }
+
+  /* ---------------- Repeated samples ---------------- */
+  function drawRep(kind, n, xmin, mles, lss) {
+    var A0 = 1.5, A1 = 3.5, L = 58, Rr = 548;
+    function ax(v) { return L + (Math.min(A1, Math.max(A0, v)) - A0) / (A1 - A0) * (Rr - L); }
+    var s = '<title id="rep-svg-t">Exponent estimates from repeated samples: maximum likelihood in one row, least squares in the other, against the generator\'s exponent</title>';
+    for (var v = A0; v <= A1 + 1e-9; v += 0.5) {
+      s += '<line x1="' + ax(v) + '" x2="' + ax(v) + '" y1="12" y2="98" style="stroke: var(--rule)" stroke-width="0.6"/>';
+      s += '<text x="' + ax(v) + '" y="116" font-size="12" text-anchor="middle" style="fill: var(--ink-2)">' + v.toFixed(1) + '</text>';
+    }
+    if (kind !== "ln") s += '<line x1="' + ax(ALPHA) + '" x2="' + ax(ALPHA) + '" y1="8" y2="100" style="stroke: var(--math)" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    function row(vals, y, col, label) {
+      var r = rng(4242 + y), out = '<text x="' + (L - 6) + '" y="' + (y + 4) + '" font-size="12" text-anchor="end" style="fill: var(--ink-2)">' + label + '</text>';
+      vals.forEach(function (q) { out += '<circle cx="' + ax(q).toFixed(1) + '" cy="' + (y + (r() - 0.5) * 18).toFixed(1) + '" r="2.6" style="fill: ' + col + '" opacity="0.55"/>'; });
+      var m = mean(vals);
+      out += '<line x1="' + ax(m) + '" x2="' + ax(m) + '" y1="' + (y - 14) + '" y2="' + (y + 14) + '" style="stroke: var(--ink)" stroke-width="2.4"/>';
+      return out;
+    }
+    s += row(mles, 34, "var(--stat)", "MLE") + row(lss, 76, "var(--bad)", "LS");
+    $("rep-svg").innerHTML = s;
+  }
+  function mean(v) { var s = 0; v.forEach(function (x) { s += x; }); return v.length ? s / v.length : NaN; }
+  function sd(v) { var m = mean(v), s = 0; v.forEach(function (x) { s += (x - m) * (x - m); }); return v.length > 1 ? Math.sqrt(s / (v.length - 1)) : NaN; }
+  function runRep() {
+    var kind = state.kind, n = nNow(), xmin = xminNow();
+    var reps = Math.max(10, Math.min(200, Math.floor(1.5e6 / n))), mles = [], lss = [], skipped = 0;
+    for (var r = 0; r < reps; r++) {
+      var a = sample(kind, n, 900001 + 31 * r + 104729 * KIND_OFF[kind]), i0 = lower(a, xmin);
+      if (a.length - i0 < 2) { skipped++; continue; }
+      var m = mle(a, i0, xmin), l = lsFit(a, i0, xmin);
+      if (!isFinite(m.alpha) || !l) { skipped++; continue; }
+      mles.push(m.alpha); lss.push(l.alpha);
+    }
+    $("rep").hidden = false;
+    if (!mles.length) { $("rep-svg").innerHTML = ""; $("rep-read").innerHTML = "No repeat left enough points above this x<sub>min</sub> to fit."; return; }
+    drawRep(kind, n, xmin, mles, lss);
+    var txt = mles.length + " samples of n = " + fmtInt(n) + " with x<sub>min</sub> = " + fmtX(xmin) + (skipped ? " (" + skipped + " skipped for too few tail points)" : "") + ". Maximum likelihood: mean <b>" + f2(mean(mles), 3) + "</b>, SD " + sd(mles).toFixed(3) + ". Least squares: mean <b>" + f2(mean(lss), 3) + "</b>, SD " + sd(lss).toFixed(3) + ". ";
+    txt += kind === "ln" ? "The generator has no true α, so neither estimator has a right answer; both still return a confident-looking number." : "The dashed line marks the generator's α = 2.5; vertical bars mark each estimator's mean.";
+    $("rep-read").innerHTML = txt;
+  }
+
+  /* ---------------- Wiring ---------------- */
+  var pending = false;
+  function redraw() {
+    pending = false;
+    $("sim-n-out").textContent = fmtInt(nNow());
+    $("sim-x-out").textContent = fmtX(xminNow());
+    var res = compute();
+    drawPlot(res); drawStats(res); drawRead(res);
+  }
+  function schedule() { if (!pending) { pending = true; requestAnimationFrame(redraw); } }
+  function hideRep() { $("rep").hidden = true; }
+  function syncPresets() {
+    Array.prototype.forEach.call($("sim-pre").querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(Math.abs(parseFloat(b.getAttribute("data-n")) - state.logn) < 1e-9)); });
+  }
+  $("gen").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    state.kind = b.getAttribute("data-k"); state.ks = null;
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    hideRep(); schedule();
+  });
+  $("sim-n").addEventListener("input", function () { state.logn = parseFloat(this.value); state.ks = null; syncPresets(); hideRep(); schedule(); });
+  $("sim-pre").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    state.logn = parseFloat(b.getAttribute("data-n")); $("sim-n").value = String(state.logn); state.ks = null;
+    syncPresets(); hideRep(); schedule();
+  });
+  $("sim-x").addEventListener("input", function () { state.lxmin = parseFloat(this.value); state.ks = null; hideRep(); schedule(); });
+  $("sim-new").addEventListener("click", function () { state.seedIx++; state.ks = null; hideRep(); schedule(); });
+  $("sim-ks").addEventListener("click", function () {
+    var btn = this;
+    $("sim-read").innerHTML = "Scanning candidate x<sub>min</sub> values…";
+    btn.disabled = true;
+    setTimeout(function () {
+      var a = getSample(), best = ksXmin(a, 10, 100);
+      btn.disabled = false;
+      if (!best) { $("sim-read").innerHTML = "The sample is too small to scan for x<sub>min</sub>."; return; }
+      state.ks = { key: sampleKey(), xmin: best.xmin };
+      var lv = Math.log10(best.xmin);
+      $("sim-x").value = String(Math.min(3, Math.max(0, lv)));
+      hideRep(); redraw();
+    }, 20);
+  });
+  $("sim-rep").addEventListener("click", function () {
+    var btn = this;
+    btn.disabled = true;
+    $("rep").hidden = false;
+    $("rep-read").textContent = "Drawing repeated samples…";
+    setTimeout(function () { runRep(); btn.disabled = false; }, 20);
+  });
+  redraw();
+})();
+</script>
+</body>
+</html>
