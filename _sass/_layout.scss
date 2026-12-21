@@ -64,10 +64,12 @@
   flex-basis: 100%;
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  flex-wrap: wrap;                      // six items: on a phone they wrap rather than run off the edge (2026-12-20)
+  gap: 0 var(--space-1);
   margin-left: calc(-1 * var(--space-3));
 
   a {
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
