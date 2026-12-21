@@ -1,0 +1,179 @@
+// The news pages. The markup is written by dossier_project/dossier/news_page.py.
+
+.news {
+  // Headlines read as headlines; the underline comes on hover and focus.
+  .news-top h3 a,
+  .news-topic a {
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+  }
+
+  .meta {
+    font-size: var(--text-xs);
+  }
+}
+
+// The week's top articles: a tinted strip, the first article largest ----
+
+.news-top {
+  padding-block: var(--space-7);
+  background: var(--bg-subtle);
+
+  ol {
+    list-style: none;
+    counter-reset: top;
+    margin-top: var(--space-5);
+    padding: 0;
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+  }
+
+  li {
+    counter-increment: top;
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    align-content: start;
+
+    &::before {
+      content: counter(top);
+      grid-row: 1 / span 2;
+      font-size: var(--text-xl);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--accent);
+    }
+  }
+
+  h3 {
+    font-size: var(--text-md);
+    line-height: 1.3;
+  }
+
+  li .meta {
+    margin-top: var(--space-1);
+  }
+}
+
+@media (min-width: 60rem) {
+  .news-top ol {
+    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .news-top li:first-child {
+    grid-row: 1 / span 2;
+    grid-template-columns: 3.5rem 1fr;
+    grid-template-rows: auto 1fr;
+
+    &::before {
+      font-size: 3.5rem;
+      line-height: 0.85;
+    }
+
+    h3 {
+      font-size: 1.875rem;
+      line-height: 1.2;
+    }
+  }
+}
+
+// The day, by topic: the heading in the margin, stories in columns -----
+
+.news-date {
+  padding-top: var(--space-7);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+.news-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin-top: var(--space-4);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+.news-group {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+  scroll-margin-top: var(--space-4);
+
+  h2 {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-lg);
+  }
+
+  h3 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-base);
+    color: var(--accent);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+}
+
+.news-topic {
+  margin-bottom: var(--space-6);
+
+  li {
+    line-height: 1.4;
+    break-inside: avoid;
+
+    & + li {
+      margin-top: var(--space-4);
+    }
+  }
+
+  .meta {
+    display: block;
+    margin-top: 0.15rem;
+  }
+}
+
+.news-earlier li + li {
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 60rem) {
+  .news-group {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: var(--space-6);
+
+    > div {
+      column-count: 2;
+      column-gap: var(--space-7);
+    }
+  }
+
+  .news-topic h3 {
+    break-after: avoid;
+  }
+
+  .news-earlier {
+    column-count: 2;
+    column-gap: var(--space-7);
+  }
+}
+
+.news-day > .meta {
+  max-width: var(--prose);
+  margin-top: var(--space-6);
+}
