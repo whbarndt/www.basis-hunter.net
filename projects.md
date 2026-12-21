@@ -1,24 +1,22 @@
 ---
 layout: page
 title: Projects
-eyebrow: Portfolio
 description: Academic, professional, and personal projects, with papers, posters, and slides where I have them.
 permalink: /projects/
 ---
 
 For a succinct look at my academic and professional background, my CV is the place to start. If you have questions about any of these projects, feel free to reach out.
 
-[Curriculum vitae (PDF)](/assets/William_Hunter_Barndt_CV.pdf){: .btn .btn--primary} [Email me](mailto:whbarndt@protonmail.com){: .btn .btn--secondary} [LinkedIn](https://www.linkedin.com/in/whbarndt/){: .btn .btn--secondary}
-{: .cluster}
+[Curriculum vitae (PDF)](/assets/William_Hunter_Barndt_CV.pdf) [Email me](mailto:whbarndt@protonmail.com) [LinkedIn](https://www.linkedin.com/in/whbarndt/)
+{: .links}
 
-<div class="toc" markdown="1">
 On this page
 
 1. [Computer science degree projects](#computer-science-degree-projects)
 2. [Physics degree projects](#physics-degree-projects)
 3. [Professional projects](#professional-projects)
 4. [Personal projects](#personal-projects)
-</div>
+
 
 ## Computer Science Degree Projects
 
@@ -30,8 +28,8 @@ Fall 2020
 
 Created a Modern OpenGL particle system in C++ to learn more about the computer graphics pipeline.
 
-[See GitHub](https://github.com/whbarndt/ParticleSystemDemoOpenGL){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/whbarndt/ParticleSystemDemoOpenGL)
+{: .links}
 
 ### Tic-Tac-Toe GOFAI GUI Game
 Spring 2021
@@ -39,8 +37,8 @@ Spring 2021
 
 Created a Tic Tac Toe game in C++ using the Raylib library. You play against an A.I. that uses either a Minimax or a Monte Carlo Tree Search (MCTS) algorithm. You can also watch two A.I.'s play one another.
 
-[See GitHub](https://github.com/whbarndt/TicTacToeRaylib){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/whbarndt/TicTacToeRaylib)
+{: .links}
 
 ### Web-Based Blackjack Game
 Spring 2021
@@ -48,8 +46,8 @@ Spring 2021
 
 Created a simple static website with simple graphics to play Blackjack, made with HTML/CSS and JavaScript.
 
-[See GitHub](https://github.com/whbarndt/web-based-blackjack){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/whbarndt/web-based-blackjack)
+{: .links}
 
 ### Parallelized OpenGL Particle System Simulation
 Fall 2021
@@ -57,8 +55,8 @@ Fall 2021
 
 Took the original OpenGL particle system project and parallelized the particle physics using CUDA and OpenMP.
 
-[See fork on GitHub](https://github.com/whbarndt/ParticleSystemDemoOpenGL/tree/parallelization-cuda-openmp){: .btn .btn--secondary}
-{: .cluster}
+[See fork on GitHub](https://github.com/whbarndt/ParticleSystemDemoOpenGL/tree/parallelization-cuda-openmp)
+{: .links}
 
 ### MacGyvered a Roomba to Scream when it Ran Into Walls...
 Fall 2021
@@ -66,8 +64,8 @@ Fall 2021
 
 Learned how to interface with a Roomba and programmed it to "scream" whenever it ran into the wall with its bumper sensor. Really funny, read my Medium article about it...
 
-[Read the Medium post](https://medium.com/@whbarndt/silence-of-the-roombas-f13be61aa797){: .btn .btn--secondary}
-{: .cluster}
+[Read the Medium post](https://medium.com/@whbarndt/silence-of-the-roombas-f13be61aa797)
+{: .links}
 
 ### Created a Simple Unix Shell
 Spring 2022
@@ -75,8 +73,8 @@ Spring 2022
 
 Created a simple custom Unix shell with basic Bash command compatibilities and a few custom commands.
 
-[See GitHub](https://github.com/whbarndt/hesh){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/whbarndt/hesh)
+{: .links}
 
 ### Matplotlib Wrapper Library: Wrapplotlib
 Fall 2022
@@ -84,19 +82,22 @@ Fall 2022
 
 Started a wrapper library for Python's Matplotlib library to simplify usability with it and be able to use default parameters.
 
-[See GitHub](https://github.com/whbarndt/wrapplotlib){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/whbarndt/wrapplotlib)
+{: .links}
 
 ### Capstone Project: Deep Learning for Forest Fire Detection
 Spring 2023
 {: .meta}
 
+![The web app: an uploaded photo of snowy forest, labelled Image has Fire](/assets/img/work/fire-detector.jpg){: width="1026" height="1050" loading="lazy"}
+{: .figure}
+
 Created a web app that allows for upload and test of images on if there is a fire in an image and where the fire is, using a variety of deep learning architectures and the TensorFlow library.
 
 Download the computer science capstone project presentation and the paper (before publication edits) below:
 
-[See GitHub](https://github.com/akdasUAF/ForestFireDetection){: .btn .btn--secondary} [Download slides (PPTX)](/assets/Forest_Fire_Detection_through_Deep_Learning_Formal_Presentation.pptx){: .btn .btn--secondary} [Download paper (PDF, pre-publication)](/assets/Forest_Fire_Detection_using_Deep_Learning.pdf){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/akdasUAF/ForestFireDetection) [Download slides (PPTX)](/assets/Forest_Fire_Detection_through_Deep_Learning_Formal_Presentation.pptx) [Download paper (PDF, pre-publication)](/assets/Forest_Fire_Detection_using_Deep_Learning.pdf)
+{: .links}
 
 ## Physics Degree Projects
 
@@ -114,10 +115,13 @@ Fall 2019 – Fall 2022
 Fall 2019 – Fall 2021
 {: .meta}
 
+![Diagram of the corona discharge setup from the project proposal](/assets/img/work/corona-setup.jpg){: width="925" height="678" loading="lazy"}
+{: .figure}
+
 As a part of the UAA Plasma Lab, I helped research the properties of the corona discharge under a magnetic field. I created simulations and models using the COMSOL software so that it would be possible to compare to our in-person corona discharge setup. I was awarded the 2020 Alaska Space Grant Apprenticeship (ASGA) to work on this project.
 
-[Download ASGA project proposal (PDF)](/assets/ASGA-WHB.pdf){: .btn .btn--secondary}
-{: .cluster}
+[Download ASGA project proposal (PDF)](/assets/ASGA-WHB.pdf)
+{: .links}
 
 #### Other Smaller Projects
 Fall 2021 – Fall 2022
@@ -131,8 +135,8 @@ Spring 2021
 
 Created a 1-D plasma Alfvén wave simulation in Python to gain a better understanding of the physical and mathematical principles that govern magnetohydrodynamic (MHD) systems, as well as understanding how to work with programming partial differential equations in systems.
 
-[See GitHub](https://github.com/whbarndt/MHD-Alfven-Wave-1D-Sim){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/whbarndt/MHD-Alfven-Wave-1D-Sim)
+{: .links}
 
 ### Jupyter Notebook of Symbolic Legendre Function (and Other Differential Equation Solutions) Generation
 Fall 2022
@@ -140,17 +144,20 @@ Fall 2022
 
 Created a Jupyter Notebook in Python to easily generate Legendre polynomials and other types of differential equation solutions (Bessel, Laguerre, and more) using SymPy.
 
-[See GitHub](https://github.com/whbarndt/physics-classes-notebooks){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/whbarndt/physics-classes-notebooks)
+{: .links}
 
 ### Capstone Project: Investigating the Performance of a Semi-Professional Magnetometer for Space Weather Research: 13 Years of Measurements from a Backyard in Anchorage
 Fall 2022 – Spring 2023
 {: .meta}
 
+![Bar chart from the paper comparing two magnetometers by year, with the sunspot number behind](/assets/img/work/magnetometer.jpg){: width="1100" height="733" loading="lazy"}
+{: .figure}
+
 See my paper published in the Journal of the Society of Amateur Radio Astronomers (Sept–Oct issue) and the slides from my physics capstone presentation below:
 
-[See GitHub](https://github.com/whbarndt/samIII-magnetometer-data-analysis){: .btn .btn--secondary} [Download slides (PPTX)](/assets/Investigating_the_Performance_of_a_Semi-Professional_Magnetometer.pptx){: .btn .btn--secondary} [Download publication (PDF)](/assets/PHYS_F400_Capstone_Report_Reeve2.pdf){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/whbarndt/samIII-magnetometer-data-analysis) [Download slides (PPTX)](/assets/Investigating_the_Performance_of_a_Semi-Professional_Magnetometer.pptx) [Download publication (PDF)](/assets/PHYS_F400_Capstone_Report_Reeve2.pdf)
+{: .links}
 
 ## Professional Projects
 
@@ -158,10 +165,13 @@ See my paper published in the Journal of the Society of Amateur Radio Astronomer
 Summer 2021 – Fall 2022
 {: .meta}
 
+![The AMS 2023 poster](/assets/img/work/snow-poster.jpg){: width="1300" height="813" loading="lazy"}
+{: .figure}
+
 See the poster I presented at AMS 2023:
 
-[Download poster (PDF)](/assets/new-poster_draft-ams2023_post_con_fixes.pdf){: .btn .btn--secondary}
-{: .cluster}
+[Download poster (PDF)](/assets/new-poster_draft-ams2023_post_con_fixes.pdf)
+{: .links}
 
 ### Snow Hydrology: The Study of Snow's Role in the Water Cycle
 July 2023 – <!-- TODO: add the end date of the ARM associate mentor role -->
@@ -179,5 +189,5 @@ Aug 2023 – <!-- TODO: add an end date, or change to "present" if this is still
 
 See my GitHub for the project's progress:
 
-[See GitHub](https://github.com/whbarndt/atus-analysis){: .btn .btn--secondary}
-{: .cluster}
+[See GitHub](https://github.com/whbarndt/atus-analysis)
+{: .links}

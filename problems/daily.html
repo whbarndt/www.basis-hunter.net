@@ -6,12 +6,14 @@ permalink: /problems/daily/
 ---
 {%- assign weeks = site.categories.daily -%}
 {%- assign current = weeks | first -%}
-<div class="container container--prose prose potw potw-index">
-  <header>
+<div class="band">
+  <div class="container band__copy">
     <p class="eyebrow"><a href="{{ '/problems/' | relative_url }}">Problems</a> &middot; every day</p>
     <h1>Daily problems</h1>
     <p class="lead">One short problem a day, a few minutes each: a derivative, an integral, an expansion, an estimate. The answer is folded under each one; open it when you have yours.</p>
-  </header>
+  </div>
+</div>
+<div class="container prose potw potw-index">
 
   {%- if current %}
   <h2>This week</h2>

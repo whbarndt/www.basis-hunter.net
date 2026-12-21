@@ -2,14 +2,22 @@
 # Files live in assets/img/. Captions are optional; edit or blank them freely.
 
 - src: /assets/img/aurora.jpg
+  width: 1400
+  height: 1050
   alt: Green aurora curling over a house at night
   caption: Aurora, Alaska
-- src: /assets/img/snowmachine.jpg
-  alt: View over snowmachine handlebars toward snowy hills and spruce
-  caption: Snowmachine trail, Alaska
 - src: /assets/img/lava-rock.jpg
+  width: 1050
+  height: 1400
   alt: Hunter sitting on a lava rock outcrop above the ocean
   caption: Lava rock, ocean
+- src: /assets/img/snowmachine.jpg
+  width: 1400
+  height: 1050
+  alt: View over snowmachine handlebars toward snowy hills and spruce
+  caption: Snowmachine trail, Alaska
 - src: /assets/img/dog.jpg
+  width: 960
+  height: 1280
   alt: A curly brown dog with a snow-covered snout in the back seat of a car
   caption: Snow-day copilot

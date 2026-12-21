@@ -1,6 +1,8 @@
 # Projects highlighted on the home page. The full list lives in projects.md.
 
 - title: Deep learning for forest fire detection
+  image: /assets/img/work/fire-detector.jpg
+  image_alt: "The web app: an uploaded photo of snowy forest, labelled Image has Fire"
   year: "2023"
   context: Computer science capstone, UAF
   blurb: A web app that flags whether and where a fire appears in an uploaded image, built on several deep learning architectures in TensorFlow.
@@ -12,6 +14,8 @@
       url: /assets/Forest_Fire_Detection_using_Deep_Learning.pdf
 
 - title: Thirteen years of backyard magnetometer data
+  image: /assets/img/work/magnetometer.jpg
+  image_alt: "Bar chart from the paper comparing two magnetometers by year, with the sunspot number behind"
   year: "2023"
   context: Physics capstone, UAF · published in the Journal of the Society of Amateur Radio Astronomers
   blurb: Evaluated how well a semi-professional magnetometer in Anchorage tracks space weather against professional instruments, using 13 years of measurements.
@@ -23,6 +27,8 @@
       url: /assets/PHYS_F400_Capstone_Report_Reeve2.pdf
 
 - title: Remotely sensed snowpack in the Chena Basin
+  image: /assets/img/work/snow-poster.jpg
+  image_alt: "The AMS 2023 poster"
   year: "2021–2023"
   context: Research poster, AMS 2023
   blurb: A historical assessment of snow depletion in Alaska's Chena Basin from remote sensing data, presented at the American Meteorological Society annual meeting.
@@ -32,6 +38,8 @@
       url: /assets/new-poster_draft-ams2023_post_con_fixes.pdf
 
 - title: Corona discharge under a magnetic field
+  image: /assets/img/work/corona-setup.jpg
+  image_alt: "Diagram of the corona discharge setup from the project proposal"
   year: "2019–2021"
   context: UAA Plasma Physics Lab · 2020 Alaska Space Grant Apprenticeship
   blurb: COMSOL models of corona discharge in a magnetic field, built to compare against the lab's bench experiment.

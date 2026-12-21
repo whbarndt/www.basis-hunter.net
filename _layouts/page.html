@@ -1,8 +1,8 @@
 ---
 layout: default
 ---
-<article class="container container--prose prose">
-  <header>
+<div class="band">
+  <div class="container band__copy">
     {%- if page.eyebrow %}
     <p class="eyebrow">{{ page.eyebrow }}</p>
     {%- endif %}
@@ -10,6 +10,8 @@ layout: default
     {%- if page.description %}
     <p class="lead">{{ page.description }}</p>
     {%- endif %}
-  </header>
+  </div>
+</div>
+<article class="container prose">
   {{ content }}
 </article>

@@ -5,12 +5,14 @@ layout: default
 One week of daily problems. The posts in _posts/*-daily-<week>.md are written by
 ~/Desktop/Prob_of_the_week/code/potw.py render; edit the problems there, not here.
 {%- endcomment -%}
-<article class="container container--prose prose potw">
-  <header>
+<div class="band">
+  <div class="container band__copy">
     <p class="eyebrow"><a href="{{ '/problems/daily/' | relative_url }}">Daily problems</a></p>
     <h1>{{ page.title }}</h1>
     <p class="lead">One short problem a day. Each answer is folded away: open it when you have yours.</p>
-  </header>
+  </div>
+</div>
+<article class="container prose potw">
 
   {{ content }}
 

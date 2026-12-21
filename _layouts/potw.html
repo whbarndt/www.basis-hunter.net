@@ -5,8 +5,8 @@ layout: default
 One Problem of the Week. The posts in _posts/*-potw-NN.md are written by
 ~/Desktop/Prob_of_the_week/code/potw.py render; edit the problem there, not here.
 {%- endcomment -%}
-<article class="container container--prose prose potw">
-  <header>
+<div class="band">
+  <div class="container band__copy">
     <p class="eyebrow"><a href="{{ '/problems/weekly/' | relative_url }}">Problem of the Week</a> &middot; #{{ page.potw.number }}</p>
     <h1>{{ page.title }}</h1>
     {%- if page.description %}
@@ -20,7 +20,9 @@ One Problem of the Week. The posts in _posts/*-potw-NN.md are written by
     {%- if page.potw.citation %}
     <p class="potw__source">{{ page.potw.citation }}</p>
     {%- endif %}
-  </header>
+  </div>
+</div>
+<article class="container prose potw">
 
   {{ content }}
 

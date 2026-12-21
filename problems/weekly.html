@@ -6,30 +6,28 @@ permalink: /problems/weekly/
 ---
 {%- assign problems = site.categories.potw -%}
 {%- assign current = problems | first -%}
-<div class="container container--prose prose potw-index">
-  <header>
+<div class="band">
+  <div class="container band__copy">
     <p class="eyebrow"><a href="{{ '/problems/' | relative_url }}">Problems</a> &middot; every Monday</p>
     <h1>Problem of the Week</h1>
     <p class="lead">One physics problem a week, on a topic drawn from the textbooks on my shelf. Each comes with hints you can open one at a time, a worksheet to print or write on, and a full solution once the week is over.</p>
-  </header>
+  </div>
+</div>
+<div class="container prose potw-index">
 
   {%- if current %}
   <h2>This week</h2>
-  <article class="card">
-    <p class="meta">#{{ current.potw.number }} &middot; week of {{ current.date | date: "%-d %B %Y" }}{% if current.potw.subsubject %} &middot; {{ current.potw.subsubject | replace: "_", " " }}{% endif %}</p>
-    <div class="card__body">
       <h3><a href="{{ current.url | relative_url }}">{{ current.title }}</a></h3>
+    <p class="meta">#{{ current.potw.number }} &middot; week of {{ current.date | date: "%-d %B %Y" }}{% if current.potw.subsubject %} &middot; {{ current.potw.subsubject | replace: "_", " " }}{% endif %}</p>
       {%- if current.description %}
       <p>{{ current.description }}</p>
       {%- endif %}
-    </div>
-    <div class="cluster">
-      <a class="btn btn--primary" href="{{ current.url | relative_url }}">Open the problem</a>
+    <p class="links">
+      <a href="{{ current.url | relative_url }}">Open the problem</a>
       {%- if current.potw.worksheet %}
-      <a class="btn btn--secondary" href="{{ current.potw.worksheet | relative_url }}">Worksheet (PDF)</a>
+      <a href="{{ current.potw.worksheet | relative_url }}">Worksheet (PDF)</a>
       {%- endif %}
-    </div>
-  </article>
+    </p>
   {%- else %}
   <p>The first problem goes up soon.</p>
   {%- endif %}

@@ -1,0 +1,14 @@
+# The Vibe-jects shown on the home page. Titles are those on /vibe-jects/.
+
+- title: "Order & Chaos"
+  subtitle: Jordan Peterson's ideas, mapped
+  url: /vibe-jects/order-and-chaos/
+  image: /assets/img/work/order-and-chaos.jpg
+- title: Scale
+  subtitle: Power laws and fractals across the sciences
+  url: /vibe-jects/scale/
+  image: /assets/img/work/scale.jpg
+- title: What Note Comes Next?
+  subtitle: Melodic interval statistics
+  url: /vibe-jects/what-note-comes-next/
+  image: /assets/img/work/what-note.jpg
