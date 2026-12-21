@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Peterson idea analyses</title>
+<meta name="claude:search" content="A map of Peterson's ideas as circles inside big ideas, sized by how often each comes up in talks and books; choose one to read it, its quotes and what it connects to. Below it, analyses as bar charts: how often, talk by talk, which ideas connect and come up together, how sure the speaker sounds, which thinkers and stories are cited, and where the ideas pull against each other. Every figure opens onto the moments in the talks behind it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#5c5c5c,#a6a6a6);--line:light-dark(#e3e3e3,#333);--bar:light-dark(#257de0,#338ced);--acc:light-dark(#f47230,#e76624);--bk:light-dark(#1f8f63,#3bb583);--hover:light-dark(#f2f6fb,#22282f);--zero:light-dark(#f3f3f3,#242424)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:36px max(16px,4vw) 72px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);max-width:21ch}h2{font-size:clamp(25px,3.4vw,32px);margin-top:64px;max-width:26ch}h3{font-size:25px;margin:4px 0 8px}
+h4{font:600 15px Inter,system-ui,sans-serif;margin:20px 0 4px}
+p{max-width:68ch;margin:12px 0}.soft,small{color:var(--soft);font-size:14.5px}small{display:block;font-size:13.5px;line-height:1.35}
+a{color:inherit;text-decoration-color:var(--bar);text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start;padding:0}
+:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+nav{display:flex;gap:4px 20px;margin:20px 0 0;padding-bottom:6px;white-space:nowrap}nav a{flex:none;font-size:15px;min-height:44px;display:flex;align-items:center}
+.figs{display:flex;flex-wrap:wrap;gap:10px 32px;margin:22px 0 4px;color:var(--soft);font-size:14.5px}
+.figs b{display:block;font:500 28px/1 Newsreader,Georgia,serif;color:var(--ink)}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 40px;margin-top:20px;align-items:start}
+@media(min-width:900px){.atlas{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+#map{display:block;width:100%;touch-action:manipulation}#map circle{cursor:pointer}
+.g{fill:var(--zero);stroke:var(--line)}.g.on{stroke:var(--ink);stroke-width:2}.g.ln{stroke:var(--acc);stroke-width:2}
+.leaf{fill:var(--bar);stroke:var(--bg);stroke-width:2}.leaf.on{fill:var(--ink)}.leaf.ln{fill:var(--acc)}
+.wire{stroke:var(--acc);stroke-width:1.5;pointer-events:none}
+#map text{font:600 13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:8px}.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;font-size:15px}
+.lk,.more{text-decoration:underline;text-decoration-color:var(--bar);text-underline-offset:3px}.more{min-height:44px}
+.in{list-style:none;padding:0;margin:0}.in li{padding:6px 0;border-top:1px solid var(--line)}
+blockquote{margin:12px 0;padding-left:14px;border-left:2px solid var(--line);font-size:15px}
+.pick{display:flex;flex-wrap:wrap;gap:8px 24px;margin:24px 0 12px}
+.pick div{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px}
+.pick button{min-height:44px;padding:8px 14px;border-radius:7px;font-size:15px}
+.pick [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.idea>button{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:0 16px;align-items:center;width:100%;min-height:34px;padding:4px 6px;border-radius:6px}
+.idea>button:hover{background:var(--hover)}
+.track{position:relative;display:flex;align-items:center;gap:8px;font-size:14px;font-variant-numeric:tabular-nums}
+.track i{display:block;height:16px;background:var(--bar);border-radius:0 4px 4px 0;flex:none}
+.duo{display:grid;gap:3px}.duo .track{white-space:nowrap}.duo .track i{height:11px}.bk i,.grid .bk{--bar:var(--bk)}
+.tag{display:block;color:var(--soft);font-size:13.5px}
+.from li{margin:.6em 0}
+.track b{position:absolute;top:-3px;bottom:-3px;border-left:1.5px dashed var(--soft)}
+.open{border-block:1px solid var(--line);margin:4px 0 16px;padding:14px 6px 18px}
+ol{list-style:none;padding:0;margin:0}ol li{padding:10px 0;border-top:1px solid var(--line);max-width:80ch}
+q{display:block;color:var(--soft);font-size:15px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px}
+.grid th{font-weight:400;text-align:start;padding:0 10px 0 0;min-width:130px;max-width:220px;line-height:1.2}
+.grid td{padding:1px}.grid i{display:block;width:22px;height:24px;border-radius:3px;background:var(--zero)}
+.grid thead th{min-width:0;padding:0;font-size:13px;color:var(--soft);white-space:nowrap;max-width:24px;overflow:visible;vertical-align:bottom;height:24px}
+.nums td,.nums th{padding:6px 12px 6px 0;text-align:start;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pair{margin:16px 0}.beam{position:relative;height:16px;margin-top:4px}.beam i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:0 4px 4px 0}
+.beam b{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--ink)}
+.thirds{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:8px 12px;align-items:end;max-width:760px}
+.thirds i{display:block;height:14px;background:var(--bar);border-radius:0 4px 4px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 40px}@media(min-width:900px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}.two .idea>button{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ten{border-top:1px solid var(--line);padding:6px 0}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13.5px;line-height:1.4;padding:7px 10px;border-radius:6px;max-width:280px;z-index:9;white-space:pre-line}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-decoration-color:var(--bar)}
+@media(max-width:600px){.idea>button{grid-template-columns:minmax(0,1fr);padding-block:8px}.thirds{font-size:13.5px}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap"><style>:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#11141a;--ink:#efe5cf;--soft:#b3a993;--line:#2c2a26;--bar:#c9a24f;--acc:#e8704f;--bk:#8fd3b6;--hover:#1a1f28;--zero:#1a1d24}body{font-family:'EB Garamond',Georgia,serif;font-size:18px}h1,h2,h3,h4,.figs b{font-family:'IM Fell English',Georgia,serif;font-weight:400}a{color:#d9b45a}</style><link rel="stylesheet" href="style.css"></head><body><header><nav><a class="home" href="https://www.basis-hunter.net/vibe-jects/"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M20 2 A9 9 0 0 1 20 20 A9 9 0 0 0 20 38 A18 18 0 0 1 20 2 Z" fill="#e8704f"/><circle cx="20" cy="11" r="2.4" fill="#11141a"/><circle cx="20" cy="29" r="2.4" fill="#e8704f"/></svg>basis-hunter.net <span>· Vibe-jects</span></a>
+<span class="pages"><a href="index.html">Start here</a><a href="map.html" aria-current=page>The map</a><a href="stories.html">Stories</a><a href="ideas.html">All ideas</a><a href="sources.html">Sources</a><a href="about.html">How it was made</a></span></nav></header>
+<main>
+<h1 id="head"></h1>
+<p id="lead"></p>
+<div class="figs" id="figs"></div>
+<div class="atlas" id="atlas">
+ <div><svg id="map" role="group" aria-label="Map of the ideas"></svg>
+  <div class="key soft"><button class="btn" id="out" hidden>Back to all ideas</button><span id="hint"></span><span><i style="background:var(--ink)"></i>chosen</span><span><i style="background:var(--acc)"></i>connected to it</span></div></div>
+ <div id="panel"></div>
+</div>
+<div hidden><nav class="scroll" aria-label="Sections"><a href="#often">How often</a><a href="#talks">One by one</a><a href="#hubs">Connections</a><a href="#together">Together</a><a href="#sure">How sure</a><a href="#people">Thinkers</a><a href="#stories">Stories</a><a href="#tensions">Tensions</a><a href="#years">Over the years</a><a href="#method">Method</a></nav>
+
+<h2 id="often">How often each idea comes up</h2>
+<div class="pick"><div id="level" role="group" aria-label="Which ideas"></div><div id="period" role="group" aria-label="Which talks and books"></div></div>
+<p class="soft" id="note"></p>
+<div id="bars"></div>
+
+<h2 id="talks">The same ideas, one talk and book at a time</h2>
+<p>Each column is one talk<span id="bookcols"></span>, in order of time. The darker the square, the more of it the idea runs through. <span id="span"></span></p>
+<div class="scroll"><table class="grid" id="grid"></table></div>
+<details><summary>The same as numbers</summary><div class="scroll"><table class="nums" id="numbers"></table></div></details>
+
+<h2 id="hubs">What the other ideas connect to</h2>
+<p id="hubtext"></p>
+<div id="hubbars"></div>
+
+<h2 id="together">Which ideas come up together</h2>
+<p id="pairtext"></p>
+<div id="pairs"></div>
+<p class="soft" id="pairnote"></p>
+<h4>Where in a talk they come</h4>
+<p id="thirdtext"></p>
+<div class="thirds" id="thirds"></div>
+
+<h2 id="sure">How sure the claims sound</h2>
+<p id="suretext"></p>
+<div class="two"><div><h4>Most tentative</h4><div id="unsure"></div></div><div><h4>Most flatly stated</h4><div id="flat"></div></div></div>
+<p class="soft">The dashed mark is the usual rate. Ideas with fewer than 10 claims are left out.</p>
+<details><summary id="allsurehead"></summary><div id="allsure"></div></details>
+
+<h2 id="people">Whose thinking is cited</h2>
+<p id="peopletext"></p>
+<div id="peoplebars"></div>
+
+<h2 id="stories">The stories told again and again</h2>
+<p id="storytext"></p>
+<div id="storybars"></div>
+
+<h2 id="tensions">Where the ideas pull against each other</h2>
+<p id="tentext"></p>
+<div id="selfsaid"></div>
+<h4 id="notedhead"></h4>
+<p class="soft" id="notednote"></p>
+<div id="noted"></div>
+
+<h2 id="years">What changed over the years</h2>
+<p id="yearstext"></p>
+<div id="yearchanged"></div>
+<h4 id="yearmuchhead"></h4>
+<p class="soft" id="yearmuchnote"></p>
+<div id="yearmuch"></div>
+
+<h2 id="method">How this was made</h2>
+<p id="how"></p>
+<p id="how2"></p>
+</div></main><div id="tip" hidden></div>
+<script src="map-data.js"></script>
+<script>{
+const D=window.DATA,$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),pct=x=>Math.round(100*x)+'%',num=n=>n.toLocaleString('en');
+const bigs=D.ideas.map((x,i)=>i).filter(i=>D.ideas[i].big<0),small=D.ideas.map((x,i)=>i).filter(i=>D.ideas[i].big>=0),nm=i=>esc(D.ideas[i].name),who=esc(D.surname);
+const R=D.claims.map(([id,idea,also,talk,part,sec,own,whose,claim,quote,how,kind,credit,section,page,limit,story])=>({id,idea,also,talk,part,sec,own,whose,claim,quote,how,kind,credit,section,page,limit,story})),byId=new Map(R.map(r=>[r.id,r]));
+const clock=s=>`${Math.floor(s/3600)}:${String(Math.floor(s/60)%60).padStart(2,0)}:${String(s%60).padStart(2,0)}`;
+const all=D.talks.map((_,i)=>i),everything=new Set(all),spoken=all.filter(i=>!D.talks[i].book),written=all.filter(i=>D.talks[i].book),both=spoken.length>0&&written.length>0;
+const units=[...new Set(D.talks.map(t=>t.unit))].map(u=>all.filter(i=>D.talks[i].unit===u)),many=(n,w)=>`${num(n)} ${w}${n===1?'':'s'}`;
+// "5 talks and 2 books", for a set of talks and chapters
+const sources=set=>{const t=new Set,b=new Set;for(const k of set)(D.talks[k].book?b:t).add(D.talks[k].unit);return[t.size?many(t.size,'talk'):'',b.size?many(b.size,'book'):''].filter(Boolean).join(' and ')||'no talks'};
+const groups=k=>[...new Set(D.talks.map(t=>k(t)))].map(v=>[v,all.filter(i=>k(D.talks[i])===v)]);
+const of=i=>D.ideas[i].big<0?r=>r.idea>=0&&D.ideas[r.idea].big===i||r.story>=0&&D.ideas[r.story].big===i:r=>r.idea===i||r.also===i||r.story===i;
+function often(i,talks){const s=new Set,t=new Set,f=of(i);for(const r of R)if(r.own&&talks.has(r.talk)&&f(r)){s.add(r.talk+'/'+r.part);t.add(r.talk)}
+  let n=0;for(const k of talks)n+=D.talks[k].parts;return{share:n?s.size/n:0,parts:s.size,of:n,talks:t}}
+const overall=new Map(D.ideas.map((_,i)=>[i,often(i,everything)])),inTalks=new Map(D.ideas.map((_,i)=>[i,often(i,new Set(spoken))])),inBooks=new Map(D.ideas.map((_,i)=>[i,often(i,new Set(written))]));
+const source=r=>{const t=D.talks[r.talk];if(t.book)return`<cite>${esc(t.book)}</cite>, ${r.section?`“${esc(r.section)}”, `:''}${r.page?`p. ${esc(r.page)}`:'no page number'} <span class="soft">${esc(t.date)}</span>`;return`<a href="https://youtu.be/${esc(t.id)}?t=${r.sec}">${esc(t.title)}, at ${clock(r.sec)}</a> <span class="soft">${esc(t.date)}</span>`};
+// over the years: what is said about an idea, and how much, by period (labels.py); faded is never disbelief
+const per=(D.periods||[]).map(p=>p[1]===p[2]?`${p[1]}`:`${p[1]} to ${p[2]}`),lateFrom=D.periods&&D.periods.length?D.periods.at(-1)[1]:'';
+const saysWord=k=>({same:'Says the same','cannot tell':'Cannot tell',changed:'Changed','taken back':'Taken back','changed: took back the earlier view':'Changed: an earlier view taken back'})[k]||k;
+const muchWord=k=>({rising:'Talked about more',faded:'Talked about less',steady:'Talked about as much','cannot tell':'How much: cannot tell'})[k]||k;
+const shownYears=y=>y.show.map(id=>byId.get(id)).filter(Boolean).map(r=>`<blockquote>${label(r)}“${esc(r.quote)}”<br>${source(r)}</blockquote>`).join('');
+function overYears(n){const y=n.years;if(!y)return'';
+  const says={same:`What ${who} says about it is the same in every period it comes up in.`,'cannot tell':`Too few of ${who}’s claims on it in two periods to tell whether what ${who} says changed.`}[y.says]||'';
+  const much={rising:`${who} talks about it more since ${lateFrom} than before.`,faded:`${who} talks about it less since ${lateFrom} than before. That is not the same as no longer believing it.`,steady:`${who} talks about it about as much since ${lateFrom} as before.`,'cannot tell':`Whether ${who} talks about it more or less over the years cannot be told from what was read.`}[y.much];
+  return`<h4>Over the years</h4><p><span class="tag">${saysWord(y.says)}</span>${says}${y.why?` <span class="soft">Claude’s reading:</span> ${esc(y.why)}`:''}</p>${shownYears(y)}<p class="soft"><span class="tag">${muchWord(y.much)}</span>${much}</p>`}
+// where an idea comes from: what it rests on, looked up, and read beside the claims (sources.py)
+const fitWord={matches:'Matches the source',further:'Goes further than the source',disputed:'Disputed in the field',none:'No source found by our search',cannot_tell:'Found, too little of it read to tell',unread:'Found, not read',differ:'The two readings differ',unconfirmed:'Found, citation not confirmed'};
+const restWord={finding:'Research',thinker:'Thinker',book:'Book',scripture:'Bible'};
+function fromWhere(n){const f=n.sources;if(!f||!f.length)return'';
+  const one=x=>`<li><span class="tag">${restWord[x.kind]} · ${x.label==='none'&&(x.kind==='thinker'||x.kind==='book')?'Not found in the library catalogue':fitWord[x.label]||''}${x.labels.length?' ('+x.labels.map(l=>(fitWord[l]||l).toLowerCase()).join('; ')+')':''}${x.named?'':` · not named by ${who}`}</span>${esc(x.what)}${x.who&&x.kind!=='finding'?` <span class="soft">${esc(x.who)}</span>`:''}${x.url?`<br><a href="${esc(x.url)}">${esc(x.title)}</a>${x.authors?' <span class="soft">'+esc(x.authors.split(',').slice(0,2).join(',')+(x.authors.split(',').length>2?' and others':''))+'</span>':''}${x.year?' <span class="soft">'+x.year+'</span>':''}`:''}${x.why?`<br><span class="soft">Claude’s reading:</span> ${esc(x.why)}`:''}</li>`;
+  const first=f.slice(0,6),rest=f.slice(6);
+  return`<h4>Where it comes from</h4><p class="soft">What the idea rests on, named by an AI from ${who}’s claims and then looked up in catalogues; nothing is cited from memory. Research is read from its abstract, a Bible passage from the King James text, each twice. On a Bible passage, “goes further” is what an interpretation does. Thinkers and books are found in a library catalogue, not read.</p><ul class="from">${first.map(one).join('')}</ul>${rest.length?`<details><summary>${rest.length} more</summary><ul class="from">${rest.map(one).join('')}</ul></details>`:''}`}
+const tensionName=t=>({contradiction:'A contradiction',emphasis:'A change of emphasis',own_paradox:`A paradox ${who} names`})[t.kind]||'A tension';
+// what kind of statement it is, where it is not simply put forward as their own
+const label=r=>!r.own?'':r.kind===2?`<span class="tag">What ${who} thinks the story means${r.credit?': '+esc(r.credit):''}</span>`:r.kind===1&&r.credit?`<span class="tag">Taken up from: ${esc(r.credit)}</span>`:'';
+// where they hold back right after: the claim is never shown without it
+const limit=r=>r.limit?`<span class="tag">Right after, ${who} sets a limit: ${esc(r.limit)}</span>`:'';
+const place=(r,note='')=>`<li>${label(r)}${note}${r.own?'':`<span class="soft">${r.whose?'Perhaps or certainly the view of '+esc(r.whose):'Not clearly '+who+'’s own view'}, so not counted: </span>`}${esc(r.claim)}${limit(r)}<q>${esc(r.quote)}</q>${source(r)}</li>`;
+const list=(x,shown,note)=>`<ol>${x.slice(0,shown).map(r=>place(r,note?note(r):'')).join('')}</ol>${x.length>shown?`<button class="more" data-more>Show more of the ${x.length}</button>`:''}`;
+const verb={leads_to:['lead to','leads to'],protects_from:['protect from','protects from'],requires:['require','requires'],gives_reason_for:['give a reason for','gives a reason for'],conflicts_with:['work against','works against'],example_of:['are examples of','is an example of'],stands_for:['stand for','stands for'],is:['come down to','comes down to'],part_of:['are part of','is part of']};
+const linksOf=i=>D.links.filter(l=>l[0]===i||l[2]===i);
+// a list of rows with a bar each; a row opens onto what is behind its number
+function block(el,items,room=56){let open=-1,shown=12;const draw=()=>{
+  el.innerHTML=items.map((x,n)=>`<div class="idea"><button data-n="${n}" aria-expanded="${open===n}"${x.tip?` data-tip="${esc(x.tip)}"`:''}><span>${x.label}${x.sub?`<small>${x.sub}</small>`:''}</span><span class="track">${x.ref==null?'':`<b style="left:calc((100% - ${room}px)*${x.ref})"></b>`}<i style="width:calc((100% - ${room}px)*${x.w})"></i>${x.text}</span></button>${open===n?`<div class="open">${x.body(shown)}</div>`:''}</div>`).join('');
+  for(const b of el.querySelectorAll('button[data-n]'))b.onclick=()=>{open=open===+b.dataset.n?-1:+b.dataset.n;shown=12;draw();el.querySelector(`button[data-n="${b.dataset.n}"]`).focus()};
+  const m=el.querySelector('[data-more]');if(m)m.onclick=()=>{shown+=40;draw()}};draw()}
+
+// ---- the head
+const top=bigs.map(i=>[i,overall.get(i)]).sort((a,b)=>b[1].share-a[1].share);
+$('head').textContent=`${D.surname} comes back most to one idea: ${D.ideas[top[0][0]].name.replace(/^./,c=>c.toLowerCase())}`;
+$('lead').textContent=`${D.ideas[top[0][0]].says} It comes up more than any other idea in ${who}’s ${both?'talks and books':written.length?'books':'talks'}. On the map, each circle is an idea; the more often it comes up, the larger it is. Choose a big idea to look inside it, then an idea to read it.`;
+$('figs').innerHTML=[[small.length,'ideas in '+bigs.length+' big ones'],[D.links.length,'connections '+who+' draws'] ].map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join('');
+
+// ---- the map
+const deg=new Map();for(const[a,rel,b]of D.links)for(const[x,y,dir]of[[a,b,'out'],[b,a,'in']]){const d=deg.get(x)||{others:new Set,roles:{},n:0};d.others.add(y);d.n++;d.roles[dir+':'+rel]=(d.roles[dir+':'+rel]||0)+1;deg.set(x,d)}
+const hubs=[...deg].sort((p,q)=>q[1].n-p[1].n);
+let chosen=hubs.length?hubs[0][0]:top[0][0],focus=null,every=false,shownP=12,allLinks=false;
+const svg=$('map'),groupOf=i=>D.ideas[i].big<0?i:D.ideas[i].big;
+const wrap=(s,max)=>{const out=[''];for(const w of s.split(' ')){const t=(out.at(-1)+' '+w).trim();if(t.length>max&&out.at(-1))out.push(w);else out[out.length-1]=t}return out};
+function drawMap(){const W=svg.clientWidth;if(!W)return;
+  const v=focus===null?[.5,.5,.5]:[D.ideas[focus].at[0],D.ideas[focus].at[1],D.ideas[focus].at[2]*1.04],k=W/(2*v[2]),P=i=>{const a=D.ideas[i].at;return[(a[0]-v[0])*k+W/2,(a[1]-v[1])*k+W/2,a[2]*k]};
+  const near=new Set(linksOf(chosen).map(l=>l[0]===chosen?l[2]:l[0])),cls=i=>i===chosen?' on':near.has(i)?' ln':'',tip=i=>esc(D.ideas[i].name);
+  svg.setAttribute('viewBox',`0 0 ${W} ${W}`);svg.style.height=W+'px';
+  let h='',t='';
+  for(const i of bigs){const[x,y,r]=P(i);h+=`<circle class="g${cls(i)}" data-i="${i}" data-tip="${tip(i)}" cx="${x}" cy="${y}" r="${r}"${focus===null?` tabindex="0" role="button" aria-label="${nm(i)}"`:''}/>`;
+    if(focus===null){const L=wrap(D.ideas[i].name,Math.max(9,Math.floor(2*r/7.6)));t+=`<text text-anchor="middle" y="${y-(L.length-1)*7.5+4}">${L.map((l,a)=>`<tspan x="${x}"${a?' dy="15"':''}>${esc(l)}</tspan>`).join('')}</text>`}}
+  for(const i of small){const[x,y,r]=P(i),inside=D.ideas[i].big===focus;h+=`<circle class="leaf${cls(i)}" data-i="${i}" data-tip="${tip(i)}" cx="${x}" cy="${y}" r="${Math.max(r-1,1.5)}"${inside?` tabindex="0" role="button" aria-label="${nm(i)}"`:''}/>`;
+    if(inside&&r>=36){const L=wrap(D.ideas[i].name,Math.max(8,Math.floor(2*r/7.4)));t+=`<text text-anchor="middle" y="${y-(L.length-1)*7.5+4}">${L.map((l,a)=>`<tspan x="${x}"${a?' dy="15"':''}>${esc(l)}</tspan>`).join('')}</text>`}}
+  const c=P(chosen);for(const j of near){const p=P(j);h+=`<line class="wire" x1="${c[0]}" y1="${c[1]}" x2="${p[0]}" y2="${p[1]}"/>`}
+  svg.innerHTML=h+t;$('out').hidden=focus===null;$('hint').textContent=focus===null?'':`Inside “${D.ideas[focus].name}”.`}
+function drawPanel(){const i=chosen,n=D.ideas[i],isBig=n.big<0,h=overall.get(i),L=linksOf(i),s=D.sure.find(x=>x.idea===i),x=R.filter(of(i));
+  let o=`<p class="soft" style="margin:0">${isBig?'Big idea':`In “<button class="lk" data-go="${n.big}">${nm(n.big)}</button>”`}</p><h3>${nm(i)}</h3><p>${esc(n.says)}</p>`;
+  if(isBig)o+=`<h4>The ideas inside it</h4><ul class="in">${small.filter(j=>D.ideas[j].big===i).sort((a,b)=>overall.get(b).share-overall.get(a).share).map(j=>`<li><button class="lk" data-go="${j}">${nm(j)}</button></li>`).join('')}</ul>`;
+  else{o+=`<p>${n.text.map(esc).join(' ')}</p>${n.example?`<p><b>An example.</b> ${esc(n.example)}</p>`:''}`;
+    o+=n.quotes.slice(0,2).map(id=>byId.get(id)).filter(Boolean).map(r=>`<blockquote>${label(r)}“${esc(r.quote)}”<br>${limit(r)}${source(r)}</blockquote>`).join('')}
+  const own=x.filter(r=>r.own),tally=f=>{const c=new Map;for(const r of own){const k=f(r);if(k)c.set(k,(c.get(k)||0)+1)}return[...c].sort((a,b)=>b[1]-a[1])},said=c=>c.map(([k,n])=>`${esc(k)} (${n})`).join(', ');
+  const t=inTalks.get(i),b=inBooks.get(i),books=tally(r=>D.talks[r.talk].book),from=tally(r=>r.kind===1&&r.credit),tales=own.filter(r=>r.kind===2).length;
+  o+=from.length?`<p class="soft">Ideas taken up from: ${from.slice(0,5).map(([k])=>esc(k)).join(', ')}${from.length>5?' and others':''}.</p>`:'';
+  if(L.length)o+=`<h4>${who} connects it to</h4><ul class="in">${L.slice(0,allLinks?99:6).map(([a,rel,b,id])=>`<li>${a===i?`<span class="soft">It ${verb[rel][1]}</span> <button class="lk" data-go="${b}">${nm(b)}</button>`:`<button class="lk" data-go="${a}">${nm(a)}</button> <span class="soft">${verb[rel][1]} it</span>`}${byId.get(id)?`<small>${source(byId.get(id))}</small>`:''}</li>`).join('')}</ul>${L.length>6&&!allLinks?`<button class="more" id="morelinks">Show all ${L.length} connections</button> `:''}${focus===null?'':`<button class="more" id="whole">See them on the whole map</button>`}`;
+  if(n.tension)o+=`<p><b>${tensionName(n.tension)}.</b> ${esc(n.tension.text)}</p>`;
+  if(!isBig)o+=overYears(n)+fromWhere(n);
+  o+=`<p><button class="more" id="every" aria-expanded="${every}">${every?'Hide':'Show'} every place it is said (${x.length})</button></p>${every?list(x,shownP):''}`;
+  $('panel').innerHTML=o}
+const render=()=>{drawMap();drawPanel()},go=i=>{chosen=i;focus=groupOf(i);every=allLinks=false;shownP=12;render()};
+svg.onclick=e=>{const t=e.target.closest('[data-i]');if(!t){if(focus!==null){focus=null;render()}return}
+  const i=+t.dataset.i,g=groupOf(i);if(focus!==g){focus=g;chosen=g}else chosen=i;every=allLinks=false;shownP=12;render();svg.querySelector(`[data-i="${chosen}"]`)?.focus()};
+svg.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.i){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}else if(e.key==='Escape'&&focus!==null){focus=null;render()}};
+$('out').onclick=()=>{focus=null;render()};
+$('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)go(+b.dataset.go);else if(b.id==='whole'){focus=null;drawMap();$('atlas').scrollIntoView({block:'nearest'})}else if(b.id==='every'){every=!every;drawPanel()}else if(b.id==='morelinks'){allLinks=true;drawPanel()}else if('more'in b.dataset){shownP+=40;drawPanel()}};
+const ro=new ResizeObserver(drawMap);ro.observe(svg);render();
+
+// ---- how often
+const years=groups(t=>t.date.slice(0,4)).map(([y,x])=>[y,x.filter(i=>!D.talks[i].book)]).filter(g=>g[1].length>2),courses=groups(t=>t.course),periods=[[both?'Everything':written.length?'All books':'All talks',all],...(both?[['All talks',spoken]]:[]),...(courses.length>1?courses.filter(c=>!D.talks[c[1][0]].book):[]),...(years.length>1?years:[]),...(both?[['All books',written]]:[]),...(courses.length>1?courses.filter(c=>D.talks[c[1][0]].book):[])];
+let level='big',inside=null,period=0,open=null,shown=12;
+function draw(){
+  const talks=new Set(periods[period][1]),split=both&&period===0,onlyBooks=[...talks].every(k=>D.talks[k].book),rows=(level==='big'?bigs:inside===null?small:small.filter(i=>D.ideas[i].big===inside)).map(i=>[i,often(i,talks),split?[inTalks.get(i),inBooks.get(i)]:null]).filter(x=>x[1].parts).sort((a,b)=>b[1].share-a[1].share);
+  $('level').innerHTML=[['big',`${bigs.length} big ideas`],['small',`All ${small.length} ideas`]].map(([k,t])=>`<button id="l-${k}" aria-pressed="${level===k&&inside===null}">${t}</button>`).join('')+(inside===null?'':`<button id="l-in" aria-pressed="true">Inside “${nm(inside)}”</button>`);
+  $('period').innerHTML=periods.map(([t],i)=>`<button id="p-${i}" aria-pressed="${period===i}">${esc(t)}</button>`).join('');
+  $('l-big').onclick=()=>{level='big';inside=open=null;draw()};$('l-small').onclick=()=>{level='small';inside=open=null;draw()};
+  periods.forEach((_,i)=>$('p-'+i).onclick=()=>{period=i;draw()});
+  $('note').textContent=`Share of ${num(rows[0]?.[1].of||0)} stretches of about 3,500 words${onlyBooks?'':' (some 20 minutes of talk)'}, in ${sources(talks)}, in which the idea comes up.${split?' The upper bar is the share of the stretches of talk, the lower one of the stretches of the books.':''} ${level==='big'?'Choose a big idea to see the ideas inside it.':'Choose an idea to see every place it is said.'}`;
+  const max=Math.max(...rows.map(x=>split?Math.max(x[2][0].share,x[2][1].share):x[1].share)),bar=(h,c,w)=>`<span class="track${c}"><i style="width:calc((100% - ${w?104:48}px)*${h.share/max})"></i>${pct(h.share)}${w}</span>`;
+  $('bars').innerHTML=rows.map(([i,h,two])=>`<div class="idea"><button id="i-${i}" aria-expanded="${open===i}" data-tip="${esc(D.ideas[i].says+'\n'+h.parts+' of '+h.of+' stretches, in '+sources(h.talks))}"><span>${nm(i)}</span>${two?`<span class="duo">${bar(two[0],'',' in talks')}${bar(two[1],' bk',' in books')}</span>`:bar(h,onlyBooks?' bk':'','')}</button>${open===i?`<div class="open"><p style="margin-top:0">${esc(D.ideas[i].says)}</p>${list(R.filter(r=>talks.has(r.talk)&&of(i)(r)),shown)}</div>`:''}</div>`).join('');
+  for(const[i]of rows)$('i-'+i).onclick=()=>{if(level==='big'){level='small';inside=i;open=null}else{open=open===i?null:i;shown=12}draw();$('i-'+i)?.focus()};
+  const m=$('bars').querySelector('[data-more]');if(m)m.onclick=()=>{shown+=40;draw()}}
+draw();
+
+// ---- talk by talk
+const order=top.map(x=>x[0]),cell=order.map(i=>units.map(u=>often(i,new Set(u)))),col=units.map(u=>({...D.talks[u[0]],title:D.talks[u[0]].book||D.talks[u[0]].title})),month=d=>d.length<5?d:new Date(d+'T12:00').toLocaleDateString('en',{month:'short',year:'2-digit'});let last='',lastk=-9;
+$('grid').innerHTML=`<thead><tr><th></th>${col.map((t,k)=>{const m=month(t.date),show=m!==last&&k-lastk>=3;if(show){lastk=k;last=m}return`<th>${show?m:''}</th>`}).join('')}</tr></thead>`+order.map((i,a)=>`<tr><th>${nm(i)}</th>${cell[a].map((h,k)=>`<td${col[k].book?' class="bk"':''} data-tip="${esc(D.ideas[i].name+'\n'+col[k].title+', '+col[k].date+'\n'+h.parts+' of '+h.of+' stretches')}"><i style="${h.parts?`background:color-mix(in oklab,var(--bar) ${Math.round(18+82*h.share)}%,var(--bg))`:''}"></i></td>`).join('')}</tr>`).join('');
+$('numbers').innerHTML=`<thead><tr><th>${both?'Talk or book':written.length?'Book':'Talk'}</th><th>Date</th>${order.map(i=>`<th>${nm(i)}</th>`).join('')}</tr></thead>`+col.map((t,k)=>`<tr><td>${esc(t.title)}</td><td>${esc(t.date)}</td>${cell.map(r=>`<td>${pct(r[k].share)}</td>`).join('')}</tr>`).join('');
+const months=Math.round((new Date(col.at(-1).date)-new Date(col[0].date))/2.63e9),year=t=>t.date.slice(0,4);$('bookcols').textContent=both?' (blue) or one book (green)':written.length?' or one book':'';
+$('span').textContent=months<36?`They cover ${months} months, too short to show whether the views changed; differences here mostly follow what each one is about.`:`They run from ${year(col[0])} to ${year(col.at(-1))}, but a difference need not be a change of mind: it also follows what each one is about.`;
+
+// ---- connections
+const role=d=>{const[k,n]=Object.entries(d.roles).sort((a,b)=>b[1]-a[1])[0],[dir,rel]=k.split(':');return{k,n,text:dir==='in'?`${n} times, other ideas ${verb[rel][0]} it`:`${n} times, it ${verb[rel][1]} other ideas`,what:dir==='in'?`what other ideas ${verb[rel][0]}`:null}};
+if(hubs.length>1){const[a,b]=hubs,touch=D.links.filter(l=>[l[0],l[2]].some(x=>x===a[0]||x===b[0])).length,ra=role(a[1]),rb=role(b[1]);
+  $('hubtext').textContent=`${D.links.length} connections between ideas were found in ${D.surname}'s own words, each one checked against the passage. ${pct(touch/D.links.length)} of them involve one of two ideas: “${D.ideas[a[0]].name}” and “${D.ideas[b[0]].name}”.${ra.k===rb.k&&ra.what?` Both are mostly ${ra.what}.`:''} The bars count each idea's connections.`;
+  block($('hubbars'),hubs.slice(0,12).map(([i,d])=>({label:nm(i),sub:esc(role(d).text),w:d.n/hubs[0][1].n,text:d.n,tip:`${d.n} connections to ${d.others.size} other ideas`,body:n=>`<ol>${linksOf(i).slice(0,n+40).map(([x,rel,y,id])=>{const r=byId.get(id);return`<li>“${nm(x)}” <span class="soft">${verb[rel][1]}</span> “${nm(y)}”${r?`<q>${esc(r.quote)}</q>${source(r)}`:''}</li>`}).join('')}</ol>`})))}
+else $('hubtext').textContent='No connections between ideas have been found yet.';
+
+// ---- together, and where in a talk
+const solid=D.pairs.filter(p=>p.fdr<.05),maybe=D.pairs.filter(p=>p.fdr>=.05&&p.fdr<.2),most=Math.max(...[...solid,...maybe].map(p=>p.near),1);
+$('pairtext').textContent=`${written.length?'This looks at the talks only, since a book has no minutes. ':''}${num(D.tried)} pairs of ideas were tried. ${solid.length?`${solid.length===1?'One pair comes':solid.length+' pairs come'} up within ten minutes of each other clearly more often than chance would bring about.`:'None comes up together clearly more often than chance.'} ${maybe.length?`The other ${maybe.length} below are likely, but one or two of them could be luck.`:''} The dashed mark is what chance alone would give.`;
+$('pairs').innerHTML=[...solid,...maybe].map(p=>`<div class="pair" data-tip="${esc(`Near each other ${p.near} times, in ${p.talks} talks. Chance would give ${p.expected.toFixed(1)}.`)}"><div>${nm(p.a)} <span class="soft">and</span> ${nm(p.b)}${p.fdr<.05?' <b>(clear)</b>':''} <span class="soft">${p.near} times, ${p.expected.toFixed(1)} by chance</span></div><div class="beam"><i style="width:${100*p.near/most}%"></i><b style="left:${100*p.expected/most}%"></b></div></div>`).join('');
+$('pairnote').textContent=(D.ordered?`In ${D.ordered} pairs one idea reliably comes first.`:'No pair showed a reliable order, where one idea tends to come before the other.')+(D.bigpairs?'':` Between the ${bigs.length} big ideas there is no pattern beyond chance.`);
+const lean=D.where.filter(w=>w.fdr<.1).sort((a,b)=>b.thirds[0]-a.thirds[0]);
+$('thirdtext').textContent=lean.length?`${lean.length} of the ${D.where.length} big ideas lean towards one end of a talk; the others are spread about evenly. The bars show how an idea's moments divide over the first, middle and last third.`:'None of the big ideas leans towards one end of a talk more than chance allows.';
+$('thirds').innerHTML=lean.length?`<span></span><span class="soft">First third</span><span class="soft">Middle</span><span class="soft">Last third</span>`+lean.map(w=>`<span>${nm(w.idea)}</span>`+w.thirds.map(x=>`<span class="track"><i style="width:${110*x}%"></i>${pct(x)}</span>`).join('')).join(''):'';
+
+// ---- how sure
+const S=[...D.sure].sort((a,b)=>b.share-a.share),hi=S.length?S[0].share:1,clearUp=S.filter(s=>s.fdr<.05&&s.share>D.usual),clearDown=S.filter(s=>s.fdr<.05&&s.share<D.usual),tag=['Stated outright','Hedged','Hangs on an “if”'];
+const sureRow=s=>({label:nm(s.idea),sub:`${s.n} claims${s.fdr<.05?' · clearly unlike the usual rate':s.fdr<.2?' · likely unlike the usual rate':''}`,w:s.share/hi,ref:D.usual/hi,text:pct(s.share),tip:`${Math.round(s.share*s.n)} of ${s.n} claims hedged`,body:n=>list(R.filter(r=>r.own&&of(s.idea)(r)).sort((a,b)=>(b.how>0)-(a.how>0)),n,r=>`<span class="soft">${tag[r.how]}: </span>`)});
+$('suretext').textContent=`${D.surname} hedges ${pct(D.usual)} of the claims: “I think”, “it seems”, “maybe”, or an “if”.${both?` In the talks it is ${pct(D.usualin[0])}, in the books ${pct(D.usualin[1])}.`:''} ${clearUp.length?`${clearUp.length===1?'One idea is':clearUp.length+' ideas are'} clearly more tentative than that: ${clearUp.map(s=>'“'+D.ideas[s.idea].name+'”').join(' and ')}.`:'No idea is clearly more tentative than that.'} ${clearDown.length?`${clearDown.length} ${clearDown.length===1?'is':'are'} clearly stated more flatly.`:'At the other end, several ideas are never or hardly ever hedged, but with so few claims each that could be luck.'}`;
+block($('unsure'),S.slice(0,8).map(sureRow));block($('flat'),S.slice(-8).reverse().map(sureRow));$('allsurehead').textContent=`All ${S.length} ideas with 10 claims or more`;block($('allsure'),S.map(sureRow));
+
+// ---- whose thinking
+const mainIdeas=said=>{const c=new Map;for(const[id]of said){const r=byId.get(id);if(r&&r.idea>=0)c.set(r.idea,(c.get(r.idea)||0)+1)}return[...c].sort((a,b)=>b[1]-a[1])},talksOf=said=>sources(new Set(said.map(([id])=>byId.get(id)?.talk).filter(k=>k!=null)));
+const mention=(said,n)=>{const f=new Map(said);return list(said.map(([id])=>byId.get(id)).filter(Boolean),n,r=>f.get(r.id)?`<span class="soft">For ${esc(f.get(r.id))}: </span>`:'')};
+if(D.people.length){const p=D.people,t=p.slice().sort((a,b)=>b.told.length-a.told.length)[0];
+  $('peopletext').textContent=`${p[0].name} is named in ${p[0].said.length} of ${D.surname}'s own claims, more than anyone else${p[1]?`, then ${p[1].name} (${p[1].said.length})${p[2]?` and ${p[2].name} (${p[2].said.length})`:''}`:''}.${t.told.length?` On top of that, ${t.told.length} claims lay out ${t.name}'s views without making them ${D.surname}'s own.`:''} A name shows who is credited in the passage, not where an idea first came from.`;
+  block($('peoplebars'),p.map(x=>{const m=mainIdeas(x.said);return{label:esc(x.name),sub:`${talksOf(x.said)}${x.told.length?` · ${x.told.length} more claims only lay out their view`:''}`,w:x.said.length/p[0].said.length,text:x.said.length,body:n=>`${m.length?`<p style="margin-top:0">Named most for: ${m.slice(0,4).map(([i,c])=>`${nm(i)} <span class="soft">(${c})</span>`).join(', ')}.</p>`:''}${mention(x.said,n)}`}}))}
+else $('peopletext').textContent='The names have not been sorted yet.';
+
+// ---- stories
+if(D.stories.length){const s=D.stories.map(x=>({...x,ideas:mainIdeas(x.said)})),wide=s.slice().sort((a,b)=>b.ideas.length-a.ideas.length)[0];
+  $('storytext').textContent=`${s[0].name} is the story told most: in ${s[0].said.length} claims across ${talksOf(s[0].said)} talks. ${wide.name} is put to the most uses: its ${wide.said.length} claims fall under ${wide.ideas.length} different ideas. Open a story to see what it is used for.`;
+  block($('storybars'),s.map(x=>({label:esc(x.name),sub:`${talksOf(x.said)} · used for ${x.ideas.length} different ideas`,w:x.said.length/s[0].said.length,text:x.said.length,body:n=>`<p style="margin-top:0">Used for: ${x.ideas.map(([i,c])=>`${nm(i)} <span class="soft">(${c})</span>`).join(', ')}.</p>${mention(x.said,n)}`})))}
+else $('storytext').textContent='The stories have not been sorted yet.';
+
+// ---- tensions
+const weight=t=>['contradiction','emphasis','own_paradox'].indexOf(t.kind)+1||4;
+const self=new Map;for(const[a,rel,b,id]of D.links)if(rel==='conflicts_with'){const k=[a,b].sort().join('/');self.set(k,[...(self.get(k)||[]),id])}
+const noted=D.ideas.map((n,i)=>[i,n.tension]).filter(x=>x[1]).map(([i,t])=>({i,t,from:t.from.map(id=>byId.get(id)).filter(Boolean)})).sort((a,b)=>weight(a.t)-weight(b.t)||new Set(b.from.map(r=>r.talk)).size-new Set(a.from.map(r=>r.talk)).size);
+$('tentext').textContent=`${self.size?`In ${self.size} places ${D.surname} says outright that one idea works against another.`:''} ${noted.length?`In ${noted.length} more, the AI reader found statements under one idea that pull in two directions.`:''}`;
+$('selfsaid').innerHTML=[...self].map(([k,ids])=>{const[a,b]=k.split('/').map(Number);return`<div class="ten"><p>“${nm(a)}” <span class="soft">works against</span> “${nm(b)}”</p><details><summary>${ids.length===1?'The passage':'The '+ids.length+' passages'}</summary><ol>${ids.map(id=>byId.get(id)).filter(Boolean).map(r=>place(r)).join('')}</ol></details></div>`}).join('');
+$('notedhead').textContent=noted.length?'Found by the AI reader':'';
+$('notednote').textContent=noted.length?'These are the reader’s observations, not his words. Each was read again beside the words around its statements, and left out where those settle it. Contradictions come first; each rests on the statements listed under it.':'';
+$('noted').innerHTML=noted.map(({i,t,from})=>`<div class="ten"><p><span class="tag">${tensionName(t)}</span><b>${nm(i)}.</b> ${esc(t.text)}</p><details><summary>The ${from.length===1?'statement':from.length+' statements'} it rests on</summary><ol>${from.map(r=>place(r)).join('')}</ol></details></div>`).join('');
+
+// ---- over the years
+{const lab=small.filter(i=>D.ideas[i].years),Y=i=>D.ideas[i].years,cnt=k=>lab.filter(i=>Y(i).says===k).length,ch=lab.filter(i=>!['same','cannot tell'].includes(Y(i).says)),C=D.yearchecks||{};
+ const ideaBtn=i=>`<button class="lk" data-go="${i}">${nm(i)}</button>`;
+ if(lab.length){
+  $('yearstext').textContent=`For each idea, ${who}’s claims from ${per.join(', ')} were set side by side, with years, titles and names hidden, and an AI was asked which of them ${who} could not hold both of. What it named was read again beside the words around each, then by Claude. ${cnt('same')} ideas say the same throughout, ${ch.length} changed, and ${cnt('cannot tell')} have too few claims in two periods to tell. Changes that ${who} describes, found by searching the words for the ways people say they changed their mind, are counted too.${C.planted?` As a test, ${C.planted} invented opposites were slipped into the lists; it named ${C.caught} of them.`:''} A change spread over two different ideas is not seen this way.`;
+  $('yearchanged').innerHTML=ch.map(i=>`<div class="ten"><p><span class="tag">${saysWord(Y(i).says)}</span>${ideaBtn(i)}. <span class="soft">Claude’s reading:</span> ${esc(Y(i).why||'')}</p><details><summary>${Y(i).show.length==1?'The passage':`The ${Y(i).show.length} passages, oldest first`}</summary>${shownYears(Y(i))}</details></div>`).join('');
+  const up=lab.filter(i=>Y(i).much==='rising'),down=lab.filter(i=>Y(i).much==='faded');
+  $('yearmuchhead').textContent='Talked about more, and less';
+  $('yearmuchnote').textContent=`Each idea's share of all ${who}’s claims since ${lateFrom}, against before. ${up.length} rise, ${down.length} fall, ${lab.filter(i=>Y(i).much==='steady').length} stay level; for ${lab.filter(i=>Y(i).much==='cannot tell').length} it cannot be told. The older talks read were chosen because they are about religion, and the later ones are mostly two books and tour talks, so part of this is what was read, not what ${who} says. Talked about less is never the same as no longer believed.`;
+  const row=i=>`<li>${ideaBtn(i)} <span class="soft">${Y(i).counts.map((c,k)=>`${per[k]}: ${c}`).join(', ')}</span></li>`;
+  $('yearmuch').innerHTML=`<h4>More since ${lateFrom}</h4><ul class="in">${up.map(row).join('')}</ul><h4>Less since ${lateFrom}</h4><ul class="in">${down.map(row).join('')}</ul>`;
+  for(const id of['yearchanged','yearmuch'])$(id).onclick=e=>{const b=e.target.closest('button[data-go]');if(b){go(+b.dataset.go);$('atlas').scrollIntoView({block:'start'})}};
+ }else $('yearstext').textContent='Not worked out for this map.';}
+
+$('how').textContent=`An AI model read every ${both?'talk and book':written.length?'book':'talk'} in stretches of about 3,500 words and wrote down the claims that matter, each with the words that say it; code checked that every quote is in the ${both?'transcript or book':written.length?'book':'transcript'} word for word. A second reading checked each claim against its quote. Then each was judged again on one question, whether the view is ${D.surname}'s own${D.twice?`; ${D.twice>=.99*R.length?'':`for ${num(D.twice)} of the ${num(R.length)} claims `}two different models did so separately, and only views both call ${D.surname}'s own are counted`:''}. An idea taken up from someone else counts as ${D.surname}'s own and keeps the name of its source; what ${D.surname} thinks a story means is marked as that. The claims were then grouped into ideas. ${D.unplaced} claims fitted no idea and are left out.`;
+$('how2').textContent=`A repeated point was written down once per stretch, so “how often” counts the stretches an idea comes up in, not every mention. A connection is kept only where a passage states it and a second reading, beside the passage, agreed; about one in twenty may still be loose. Chance levels come from shuffling: each idea's moments are slid round the talk by a random amount, ${num(D.rounds)} times, and hedges are shuffled among the claims of the same talk. Explanations and tensions are the AI's wording, resting on the claims they cite. Quotes are cut to 25 words.`;
+
+const tip=$('tip');addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]');tip.hidden=!t;if(t){tip.textContent=t.dataset.tip;tip.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(e.clientY+tip.offsetHeight+24>innerHeight?e.clientY-tip.offsetHeight-12:e.clientY+18)+'px'}});
+addEventListener('claude:export',e=>e.detail.setRows('#bars',R.filter(r=>r.idea>=0).map(r=>({Idea:D.ideas[r.idea].name,Story:r.story>=0?D.ideas[r.story].name:'',Claim:r.claim,Quote:r.quote,Source:D.talks[r.talk].title,Date:D.talks[r.talk].date,Kind:r.own?['Own point','Taken up from someone','What a story means'][r.kind]??'':'Not counted','Credited to':r.credit??'',Limit:r.limit??'',Section:r.section??'',Page:r.page??'',Link:D.talks[r.talk].book?'':`https://youtu.be/${D.talks[r.talk].id}?t=${r.sec}`}))));
+}</script></body></html>

@@ -360,7 +360,7 @@
       "last_done": null,
       "tags": [],
       "created": "2026-12-20T16:01:39-07:00",
-      "updated": "2026-12-20T23:43:01-07:00",
+      "updated": "2026-12-21T00:24:01-07:00",
       "log": [
         {
           "at": "2026-12-20T16:01:39-07:00",
@@ -378,6 +378,12 @@
           "by": "claude",
           "event": "note",
           "note": "The user, 2026-12-20: put Order & Chaos (Jordan_Peterson's website version) on basis-hunter.net. Done locally: Vibe-Coded in the menu after Projects, vibe-coded/index.md lists it, scripts/sync_vibe_coded.sh copies data/peterson/site byte for byte (not the analysis version; CREDITS.md left out), menu wraps on phones. Built and screenshotted at 360, 400 and 1280 px. Scale and What Note Comes Next still wait on draft/scale-music-pages. Waiting for the user's approval of the tab text and their word to push."
+        },
+        {
+          "at": "2026-12-21T00:24:01-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "The user, 2026-12-21: the tab is called Vibe-jects (was Vibe-Coded); folder vibe-jects/, script scripts/sync_vibe_jects.sh. The user liked the tab text ('That sounds great!'); push still waits for their word."
         }
       ]
     }
