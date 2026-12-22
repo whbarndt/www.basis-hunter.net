@@ -187,3 +187,17 @@
   max-width: var(--prose);
   margin-top: var(--space-6);
 }
+
+// The research pages (dossier_project/dossier/research_page.py) use the news
+// look: a paper's title as the headline, then who wrote it and a summary.
+.research-works {
+  li > a {
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+}
