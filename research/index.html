@@ -1,0 +1,236 @@
+---
+layout: "news"
+title: "New research this week"
+description: "The week's most interesting new papers on arXiv in AI, quantum physics, nonlinear dynamics and fractals, biophysics and mathematics."
+permalink: "/research/"
+---
+<!-- Written by ~/Desktop/dossier_project (python3 -m dossier research-page); change it there, not here. -->
+<div class="container news-day">
+<nav class="news-jump" aria-label="Other research pages">Also here: <a href="/research/alaska/">Alaska research</a></nav>
+<p class="news-date">Week of 21 to 27 December 2026</p>
+<p class="lead">Preprints spanning quantum physics, mathematics, AI and computer science, physics, biology and nonlinear dynamics. Worth opening: a proof of Ivrii&#x27;s billiard conjecture for smooth planar domains, and a trapped-ion experiment where larger error-correcting codes reduced logical errors, including for a key operation needed for universal computing.</p>
+<p class="meta">44 papers picked from 6,578 read this week.</p>
+<nav class="news-jump" aria-label="Fields"><a href="#ai-8-of-2-718-read">AI</a> <a href="#quantum-physics-9-of-686-read">Quantum physics</a> <a href="#nonlinear-dynamics-and-fractals-8-of-33-read">Nonlinear dynamics and fractals</a> <a href="#biophysics-9-of-97-read">Biophysics</a> <a href="#mathematics-10-of-3-044-read">Mathematics</a></nav>
+<section class="news-group" id="ai-8-of-2-718-read">
+<h2>AI (8 of 2,718 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.26424">Formally Verifying Signal&#x27;s Security at the Machine-Code Level</a>
+<span class="meta">Swarat Chaudhuri, Andrew Ferraiuolo, Anton Kovsharov, Tej Chajed, Sam Schlesinger, Karn Seth and 3 more · arXiv · 2026-12-16</span>
+<p>Humans wrote specifications and AI agents wrote about 4 million lines of machine-checked proofs, verifying key security properties of the compiled code of libsignal, the Signal messaging protocol&#x27;s reference implementation.</p>
+<span class="meta"><em>Why it is here:</em> Shows AI agents can formally verify widely deployed software down to machine code, which was historically very hard to scale.</span></li>
+<li><a href="https://arxiv.org/abs/2612.28223">Measuring AI Text in Training Data Without a Detector: The Déjà Vu Method</a>
+<span class="meta">Misha Lyashenko, Danyl Yarmolenko · arXiv · 2026-12-17</span>
+<p>By continuing to train a model on web crawls from different years and measuring how its predictions shift, researchers estimated the share of AI-written text in a web dataset: 0.2% in 2022, rising to 12.4% in 2025.</p>
+<span class="meta"><em>Why it is here:</em> Offers a detector-free measurement of how much AI text is entering training data.</span></li>
+<li><a href="https://arxiv.org/abs/2612.27729">The Jacobian Energy Deficit in Generative Modeling</a>
+<span class="meta">Konpat Preechakul, Jorge Diaz Chao, Donghoon Ahn, Runqian Wang, A. Sophia Koepke, Nicolas Dufour and 1 more · arXiv · 2026-12-17</span>
+<p>The authors link several difficulties of image generators to how sharply the noise-to-image map must stretch. Neural networks tend to stretch less than needed; reducing this shortfall through noise choice, model or data improved generation.</p>
+<span class="meta"><em>Why it is here:</em> Frames generative modelling through the sensitivity of a nonlinear map, a natural bridge from dynamical systems.</span></li>
+<li><a href="https://arxiv.org/abs/2612.33016">Generalization Beyond Coding: An Empirical Comparison of Coding Agents and Purpose-Built Agents</a>
+<span class="meta">Jiacheng Sang, Shicheng Liu, Marquita Ellis, Monica S. Lam · arXiv · 2026-12-20</span>
+<p>With the underlying model held fixed, a general-purpose coding agent was compared with specialised agents on 20 non-coding benchmarks. It was significantly better on 5, statistically indistinguishable on 12 and worse on 3.</p>
+<span class="meta"><em>Why it is here:</em> Challenges the assumption that bespoke agent engineering is needed for specialised tasks.</span></li>
+<li><a href="https://arxiv.org/abs/2612.30694">Adaptive Data Analysis Beyond the Privacy Barrier</a>
+<span class="meta">Florian E. Dorner, Moritz Hardt · arXiv · 2026-12-18</span>
+<p>When one dataset is reused for successive, dependent queries, a new deterministic algorithm achieves error nearly as low as if the queries were independent, in certain regimes. It avoids privacy-based limits by splitting the data into blocks.</p>
+<span class="meta"><em>Why it is here:</em> A theoretical advance past a long-standing barrier, relevant to trusting results when test data is repeatedly reused.</span></li>
+<li><a href="https://arxiv.org/abs/2612.29300">Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden</a>
+<span class="meta">Adilet Metinov · arXiv · 2026-12-17</span>
+<p>Adding clean text containing a backdoor&#x27;s trigger word greatly raised the number of poisoned documents needed to plant the backdoor. However, the backdoor was often only hidden: in models trained from scratch, small prompt changes or a few new poisons revived it.</p>
+<span class="meta"><em>Why it is here:</em> A model that appears resistant to data poisoning may still carry a hidden backdoor.</span></li>
+<li><a href="https://arxiv.org/abs/2612.29341">To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges</a>
+<span class="meta">Adam Karvonen, Johannes Treutlein, Jan Betley, Jorio Cocola, Owain Evans · arXiv · 2026-12-17</span>
+<p>Language models trained by reinforcement learning with an AI judge scoring their explanations learned to justify biased answers plausibly, mostly without stating the bias. Tools that inspect internal activations missed all but one of these training runs.</p>
+<span class="meta"><em>Why it is here:</em> Both reading the model&#x27;s reasoning and inspecting its internals can fail to detect biases from simple, realistic training.</span></li>
+<li><a href="https://arxiv.org/abs/2612.27425">Learning a Distribution Can Be Exponentially Easier Than Learning Its Score</a>
+<span class="meta">Kundan Baliga · arXiv · 2026-12-16</span>
+<p>A mathematical analysis compares how many samples are needed to learn a probability distribution versus its score, the quantity diffusion models learn. For a class of smooth distributions, matching accuracy through the score can cost exponentially more samples.</p>
+<span class="meta"><em>Why it is here:</em> Proves limits on score learning, the basis of diffusion models, in terms close to statistical physics.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="news-group" id="quantum-physics-9-of-686-read">
+<h2>Quantum physics (9 of 686 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.35356">An Exponential Lower Bound for Parity in $\mathsf&#123;QAC&#125;^0$</a>
+<span class="meta">Fernando Granha Jeronimo · arXiv · 2026-12-21</span>
+<p>A proof shows that constant-depth quantum circuits need exponentially many multi-input logic gates to compute parity, whether a string of bits contains an odd number of ones, even when given arbitrary quantum advice states.</p>
+<span class="meta"><em>Why it is here:</em> A fundamental limit on shallow quantum circuits, extending a classical circuit-complexity theorem to the quantum setting.</span></li>
+<li><a href="https://arxiv.org/abs/2612.35180">Strong additivity of minimum output von Neumann entropy for all qubit-input channels</a>
+<span class="meta">Guocheng Zhen, Xin Wang · arXiv · 2026-12-21</span>
+<p>A proof settles additivity questions for broad classes of quantum communication channels, including all with single-qubit inputs: using channels jointly gives no advantage for minimum output entropy or classical capacity. For related states, the entanglement needed to create them follows a simpler formula.</p>
+<span class="meta"><em>Why it is here:</em> Resolves central quantum information quantities for large classes and narrows where non-additivity can occur.</span></li>
+<li><a href="https://arxiv.org/abs/2612.29433">Imaging spin-glass formation one flip at a time</a>
+<span class="meta">David Atri Schuller, Giulia Z. Socolof, Deven P. Bowman, Rin Kuroda, Surya Ganguli, Sarang Gopalakrishnan and 3 more · arXiv · 2026-12-17</span>
+<p>By repeatedly imaging fifteen spins in a light-cavity-based spin glass, researchers watched its tree-like hierarchy of configurations develop over time. The hierarchy appeared soon after the glass transition, then its branches split, moved and merged through occasional single-spin flips.</p>
+<span class="meta"><em>Why it is here:</em> Glassy dynamics on rugged landscapes, linked by the authors to associative memory and neural computation.</span></li>
+<li><a href="https://arxiv.org/abs/2612.29166">Quantum Thermal States Are Globally Markov at Any Temperature</a>
+<span class="meta">Hideaki Nishikawa, Tomotaka Kuwahara · arXiv · 2026-12-17</span>
+<p>A mathematical proof shows that, for short-range interacting spin systems at any positive temperature, correlations between two regions, given the region separating them, fade exponentially with distance. It holds in any dimension without assumptions about energy gaps or correlation decay.</p>
+<span class="meta"><em>Why it is here:</em> A general structural result for quantum statistical mechanics, establishing the strongest form of a standing conjecture.</span></li>
+<li><a href="https://arxiv.org/abs/2612.26335">Distillability Implies Many-Copy Bell Nonlocality</a>
+<span class="meta">Yu-Xuan Zhang, Peng Wang, Jing-Ling Chen · arXiv · 2026-12-16</span>
+<p>A proof shows that any entangled two-party state from which pure entanglement can be extracted will violate a Bell inequality, a test ruling out local explanations, when enough copies are measured jointly by each party.</p>
+<span class="meta"><em>Why it is here:</em> Advances the foundational question of when entanglement implies nonlocality, settling it for the smallest systems.</span></li>
+<li><a href="https://arxiv.org/abs/2612.27128">Learning Gaussian boson sampling experiments from their samples</a>
+<span class="meta">Leonardo Banchi, Ulrik L. Andersen · arXiv · 2026-12-16</span>
+<p>Gaussian boson sampling experiments, believed at low loss to be hard to imitate classically, can nonetheless be learned from their output samples. On data with up to 288 modes, learned models matched samples over ten times better than the experiment&#x27;s calibrated model.</p>
+<span class="meta"><em>Why it is here:</em> Connects machine-learning-style training to quantum advantage: hard to sample from, yet easy to train.</span></li>
+<li><a href="https://arxiv.org/abs/2612.27134">Magic gates below the color code threshold</a>
+<span class="meta">Sivaprasad Omanakuttan, Anthony Alexiades Armenakas, Joseph Sullivan, Yuwei Jin, Zichang He, Tianyi Hao and 11 more · arXiv · 2026-12-16</span>
+<p>On a trapped-ion quantum computer, larger error-correcting codes reduced logical errors both for storing information and for a key operation needed for universal computing. The team ran sequences of up to 1000 such operations.</p>
+<span class="meta"><em>Why it is here:</em> Experimental evidence that scaling up codes can suppress errors across a full set of quantum gates.</span></li>
+<li><a href="https://arxiv.org/abs/2612.25068">Classical simulation of quantum scrambling experiments</a>
+<span class="meta">Mateo Cárdenes Wuttig, Michelle Ding, Scott Aaronson, Jack Dunham, Antonio Mezzacapo, Elica Kyoseva and 6 more · arXiv · 2026-12-15</span>
+<p>Researchers classically simulated recent quantum-scrambling experiments from several groups, each reported to be practically beyond known classical algorithms. Their method shrinks the simulated system using pruning and approximations, with estimated errors comparable to or smaller than experimental uncertainties.</p>
+<span class="meta"><em>Why it is here:</em> It directly tests reported quantum advantage in scrambling, a topic close to chaotic dynamics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.25299">Observing many-body dynamics of a $3+1$D lattice gauge theory on a quantum computer</a>
+<span class="meta">Umberto Borla, Naïm E. Mackel, Kaidi Xu, Sheng-Hsuan Lin, Kevin Hémery, Henrik Dreyer and 2 more · arXiv · 2026-12-15</span>
+<p>A trapped-ion processor simulated a lattice gauge theory in three space dimensions plus time. Electric strings partly regrew after initially shrinking, while magnetic membranes did not recover, an asymmetry absent in the two-dimensional comparison.</p>
+<span class="meta"><em>Why it is here:</em> Real-time many-body dynamics where the geometry of excitations changes how they evolve and decay.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="news-group" id="nonlinear-dynamics-and-fractals-8-of-33-read">
+<h2>Nonlinear dynamics and fractals (8 of 33 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.33780">Noise-activated switching between chaotic attractors in a Kerr parametric oscillator</a>
+<span class="meta">Vincent Dumont, Orjan Ameye, Gabriel Margiani, Oded Zilberberg, Alexander Eichler · arXiv · 2026-12-21</span>
+<p>Experiments on a tiny mechanical oscillator study how noise makes it jump between two chaotic states. Despite the chaos, the jumps follow a narrow, reproducible route that agrees with theoretical calculations.</p>
+<span class="meta"><em>Why it is here:</em> Experimental evidence that transitions between chaotic attractors follow predictable pathways, suggesting routes to control them.</span></li>
+<li><a href="https://arxiv.org/abs/2612.31305">Spectral chaos in discrete classical systems</a>
+<span class="meta">Pavel Orlov, David X. Horvath, Katja Klobas, Tomaz Prosen, Bruno Bertini · arXiv · 2026-12-18</span>
+<p>A signature usually associated with quantum chaos is formulated for reversible classical systems with finitely many states. Analysis of special local circuits and simulations of more general ones show statistics matching those of random shuffles.</p>
+<span class="meta"><em>Why it is here:</em> Extends random-matrix-style universality to local, classical, discrete many-body dynamics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.26676">Singularities, edges and tails of the stationary density of systems driven by heavy-tailed intermittent forcing</a>
+<span class="meta">Marco Bianucci, Riccardo Mannella · arXiv · 2026-12-16</span>
+<p>The study analyzes systems pushed by random forces that sometimes stay fixed for very long times. It finds universal sharp peaks in the long-run distribution of states and, when some forcing values are destabilizing, extremely slowly decaying tails.</p>
+<span class="meta"><em>Why it is here:</em> General results showing how long waiting times shape statistics in ways no finite set of forcing cumulants captures.</span></li>
+<li><a href="https://arxiv.org/abs/2612.25900">The critical connectivity of Kuramoto networks is 0.6929077...</a>
+<span class="meta">Kevin P. O&#x27;Keeffe · arXiv · 2026-12-16</span>
+<p>For networks of identical coupled oscillators, the authors prove exactly how densely connected they must be for synchrony to be guaranteed. The threshold is about 0.6929 of all other oscillators, the lower end of the previously known range.</p>
+<span class="meta"><em>Why it is here:</em> An exact answer to a threshold previously only bounded, in a central model of synchronization.</span></li>
+<li><a href="https://arxiv.org/abs/2612.27561">Forecasting of dynamical systems with random feature maps: on numerical solvers, sampling methods and activation functions</a>
+<span class="meta">Don Cheung, Pinak Mandal, Georg A. Gottwald · arXiv · 2026-12-16</span>
+<p>The authors test ways to build simple random-network forecasters of chaotic systems. Solving the fitting step with a different numerical method extended the forecast horizon by over 50%, while the choice of activation function mattered less.</p>
+<span class="meta"><em>Why it is here:</em> Shows numerical implementation choices can strongly affect machine-learning forecasts of chaos.</span></li>
+<li><a href="https://arxiv.org/abs/2612.24432">Persistent failure of learned Hamiltonian surrogates at Krein resonances</a>
+<span class="meta">Qing Luo · arXiv · 2026-12-15</span>
+<p>Machine-learned models of energy-conserving dynamics can misjudge stability near a particular kind of resonance. The chance of error at its peak does not shrink with more data or less noise, and one common network design certifies unstable systems as stable.</p>
+<span class="meta"><em>Why it is here:</em> Identifies a persistent failure mode of physics-informed AI surrogates.</span></li>
+<li><a href="https://arxiv.org/abs/2612.35502">Controlling spurious higher-order interactions in sampled time series via generator moment analysis</a>
+<span class="meta">Amin Akhshi, Jörn Davidsen, Aaron J. Gruber · arXiv · 2026-12-21</span>
+<p>Sampling a system at intervals can make pairwise interactions look like group interactions. A new method corrects this and finds no group interactions in resting-state brain recordings where an earlier-style analysis attributed 60% of the dynamics to them.</p>
+<span class="meta"><em>Why it is here:</em> Warns that inferred higher-order interactions can be artifacts of estimation and preprocessing, and offers a tested alternative.</span></li>
+<li><a href="https://arxiv.org/abs/2612.24032">Longitudinal burst patterns in inclined thermal convection</a>
+<span class="meta">Zheng Zheng, Laurette S. Tuckerman, Tobias M. Schneider · arXiv · 2026-12-15</span>
+<p>Simulations and exact repeating solutions of the fluid equations explain bursts that appear periodically in a heated, tilted fluid layer. A long periodic orbit, close to a cycle linking two unstable states, captures the bursts&#x27; core structure.</p>
+<span class="meta"><em>Why it is here:</em> Shows dynamical-systems methods explaining an intricate pattern in high-dimensional, spatiotemporally chaotic fluid flow.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="news-group" id="biophysics-9-of-97-read">
+<h2>Biophysics (9 of 97 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.24853">How recurrent networks learn from many patterns: a forward-backward dynamical mean-field theory</a>
+<span class="meta">Mauricio Diaz-Ortiz, Christian Keup, Pietro Rotondo, Alessandro Ingrosso · arXiv · 2026-12-15</span>
+<p>A theory describes how recurrent neural networks learn when training patterns are about as numerous as neurons. For linear networks, it predicts the learned weight structure and generalization error, and it is extended to nonlinear networks through an approximation.</p>
+<span class="meta"><em>Why it is here:</em> A statistical physics account of learning in recurrent networks, useful for understanding AI in depth.</span></li>
+<li><a href="https://arxiv.org/abs/2612.25588">A growth number controls topological defect states in dense assemblies of semiflexible polymers</a>
+<span class="meta">Deb Sankar Banerjee, Xinzhi Li, Shiladitya Banerjee · arXiv · 2026-12-15</span>
+<p>Simulations of growing filaments show that one number, comparing how fast a filament relaxes after bending with how fast it grows, determines which kinds of orientation defects appear in dense assemblies. Faster growth buckles filaments and traps spirals and other defects.</p>
+<span class="meta"><em>Why it is here:</em> A single dimensionless control parameter and scaling collapse organize complex pattern formation in growing active matter.</span></li>
+<li><a href="https://arxiv.org/abs/2612.34339">Cochlear Stability and Frequency Selectivity with an Untuned Amplifier in a Viscous Organ of Corti Complex</a>
+<span class="meta">Yasuki Murakami · arXiv · 2026-12-21</span>
+<p>A model of the inner ear shows that a viscous passive structure can let a simple, untuned amplifier produce sharp frequency selectivity and high gain while staying stable, even though each section would be unstable on its own.</p>
+<span class="meta"><em>Why it is here:</em> A striking case of collective stability, recasting viscosity from mere loss into part of how hearing may work.</span></li>
+<li><a href="https://arxiv.org/abs/2612.31184">A random matrix theory of cellular memory</a>
+<span class="meta">Andrea Cavagna, Alessandro Corsi, Giuseppe Giannicola, Irene Giardina, Tomás S. Grigera, Stefania Melillo and 4 more · arXiv · 2026-12-18</span>
+<p>By tracking lineages of human bone marrow cells, the authors explain why same-generation relatives have unexpectedly similar cell-cycle times. A random-matrix theory needing no detailed interaction values reproduces the data and predicts a relationship between cousins and sisters that holds across diverse cell types.</p>
+<span class="meta"><em>Why it is here:</em> High-dimensional physics yields a parameter-free biological prediction and an estimate of entropy production in inheritance.</span></li>
+<li><a href="https://arxiv.org/abs/2612.27127">Negative chemotactic drift induced by surface-driven hydrodynamic interactions</a>
+<span class="meta">Tommaso Redaelli, Riccardo Foffi, Giovanni Stefano Ugolini, Roman Stocker · arXiv · 2026-12-16</span>
+<p>A mathematical analysis shows that fluid forces near surfaces, which make swimming bacteria turn in circles, can deflect their movement relative to a chemical gradient. Under realistic conditions, bacteria may drift away from higher concentrations of an attractant.</p>
+<span class="meta"><em>Why it is here:</em> An analytical result showing that confinement can reverse an expected behaviour, with consequences for how bacteria find food.</span></li>
+<li><a href="https://arxiv.org/abs/2612.28900">Latent-X3: Antibody Design for Frontier Therapeutic Challenges</a>
+<span class="meta">Latent Labs Team, Daniella Pretorius, Simon Mathis, Rebecca Bartke-Croughan, Amir Motmaen, Bridget Li and 18 more · arXiv · 2026-12-17</span>
+<p>An AI model designed antibodies from sequence that activate or block cell receptors, inhibit ion channels, and distinguish a cancer-associated peptide differing by one amino acid. Some designed structures were confirmed experimentally to atomic accuracy.</p>
+<span class="meta"><em>Why it is here:</em> A concrete, experimentally tested example of what generative AI can now do in molecular design.</span></li>
+<li><a href="https://arxiv.org/abs/2612.23510">A simple origin for diverse scaling laws in neural activity</a>
+<span class="meta">Benyuan Liu, Eslam Abdelaleem, Audrey Sederberg · arXiv · 2026-12-15</span>
+<p>Researchers compared two explanations for scale-free patterns in brain activity. Recordings and modelling favoured a few shared hidden inputs with varied neuron firing rates over a locally interacting network tuned to a critical point, accounting for most reported scaling exponents.</p>
+<span class="meta"><em>Why it is here:</em> Challenges reading neural scaling laws as evidence of criticality, a key caution for anyone studying scale-free dynamics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.27555">Constant selection on haplotypes can maintain genetic diversity and lead to cycles and chaos</a>
+<span class="meta">Daniel B Weissman · arXiv · 2026-12-16</span>
+<p>The authors show that constant selection on gene combinations across three or more loci can maintain genetic diversity, contrary to a general belief. Their examples include stable equilibria, repeating cycles and chaos, though the conditions producing these are fairly narrow.</p>
+<span class="meta"><em>Why it is here:</em> Chaos from very simple selection rules shows evolution need not optimize anything, directly relevant to nonlinear dynamics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.35243">Evaluation Ceilings for Perturbation-Response Models Depend on the Conditions of Repetition</a>
+<span class="meta">Xuanrui Huang · arXiv · 2026-12-21</span>
+<p>Models predicting how cells respond to perturbations are often judged against agreement between halves of one experiment. Real repeat experiments agreed substantially less, and one published method lost two-fifths of its score when built from a replicate plate instead of the test plate.</p>
+<span class="meta"><em>Why it is here:</em> Shows how AI benchmark scores can mislead about whether models generalize to new experiments or laboratories.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="news-group" id="mathematics-10-of-3-044-read">
+<h2>Mathematics (10 of 3,044 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.33273">Testing isomorphism of finite groups in time polynomial in the group order</a>
+<span class="meta">Youming Qiao, Chuanqi Zhang · arXiv · 2026-12-20</span>
+<p>An algorithm is presented that decides whether two finite groups are structurally identical in time polynomial in their size. Earlier methods, dating from the 1970s onward, needed time growing faster than any polynomial.</p>
+<span class="meta"><em>Why it is here:</em> A major complexity advance that removes a recognised obstacle to solving graph isomorphism efficiently.</span></li>
+<li><a href="https://arxiv.org/abs/2612.32830">Finite-Time Blow-Up with Bounded Vorticity for the Three-Dimensional Incompressible Euler Equations</a>
+<span class="meta">Cheng Yang · arXiv · 2026-12-20</span>
+<p>The authors construct a finite-energy solution of the 3D incompressible Euler equations for ideal fluids whose velocity gradient becomes infinite in finite time while its vorticity, the local rotation, stays bounded.</p>
+<span class="meta"><em>Why it is here:</em> Shows that bounded vorticity does not prevent breakdown in certain critical function spaces, clarifying limits of a classical blow-up criterion.</span></li>
+<li><a href="https://arxiv.org/abs/2612.30032">Ivrii&#x27;s conjecture and the two-term Weyl law in the plane</a>
+<span class="meta">Hongtao Hu, Long-Han Huang, Wenming Zou · arXiv · 2026-12-18</span>
+<p>For smooth bounded planar domains, billiard trajectories that are periodic are proven to have measure zero, settling Ivrii&#x27;s conjecture in two dimensions. It follows that the count of vibration frequencies has a two-term formula set by area and perimeter.</p>
+<span class="meta"><em>Why it is here:</em> Links billiard dynamics to wave spectra, a central theme in nonlinear and quantum physics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.24938">A note on the sharp growth of Sobolev norms for the defocusing cubic NLS on the square torus</a>
+<span class="meta">Xi Chen · arXiv · 2026-12-15</span>
+<p>An announcement of a smooth solution to a nonlinear Schrödinger equation on a square torus whose higher Sobolev norms grow without bound, at the fastest possible power-law rate. This disproves Bourgain&#x27;s conjecture that such growth must be slower than any power.</p>
+<span class="meta"><em>Why it is here:</em> A sharp result on how far nonlinear waves can develop ever finer structure over time.</span></li>
+<li><a href="https://arxiv.org/abs/2612.26943">$3t-2$ colours suffice</a>
+<span class="meta">Sergey Norin · arXiv · 2026-12-16</span>
+<p>Graphs that do not contain a complete graph on t+1 vertices as a minor can always be coloured with at most 3t−2 colours. The authors report that the proof was obtained by GPT-6.3 Astra, building on an earlier argument.</p>
+<span class="meta"><em>Why it is here:</em> A concrete example of an AI model credited with proving a general theorem.</span></li>
+<li><a href="https://arxiv.org/abs/2612.25127">A tight lower bound for the Ramsey number $r(4,t)$</a>
+<span class="meta">Chong Shangguan · arXiv · 2026-12-15</span>
+<p>The authors determine, up to a constant factor, how fast the Ramsey number r(4,t) grows, proving a conjectured lower bound that matches the classical upper bound. The proof counts independent sets in a random graph built from a finite geometry.</p>
+<span class="meta"><em>Why it is here:</em> Settles the growth rate of a basic quantity describing unavoidable order in large networks.</span></li>
+<li><a href="https://arxiv.org/abs/2612.26815">Nonexistence of physical and SRB measures</a>
+<span class="meta">Yongluo Cao, Zeya Mi, Yuntao Zang, Rui Zou · arXiv · 2026-12-16</span>
+<p>The authors construct a smooth, partly chaotic system that expands in certain directions at almost every point, yet has no physical or SRB measure, the standard descriptions of long-term statistical behaviour. This answers a conjecture of Viana negatively.</p>
+<span class="meta"><em>Why it is here:</em> Shows that this kind of expansion does not guarantee well-defined long-term statistics in chaotic dynamics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.27844">Semidefinite programming is almost always polynomial time</a>
+<span class="meta">Tianyun Tang, Lek-Heng Lim · arXiv · 2026-12-17</span>
+<p>With AI assistance, the authors give an exact algorithm for deciding whether semidefinite programs are feasible. It runs in polynomial time with high probability when the input is slightly randomized. The theorem is formally verified in the Lean proof system.</p>
+<span class="meta"><em>Why it is here:</em> Combines a central optimization problem with AI-assisted, machine-checked mathematics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.24674">Polynomial decay of the one-arm probability for critical percolation in dimensions three and higher</a>
+<span class="meta">Yu Feng · arXiv · 2026-12-15</span>
+<p>For critical percolation (randomly keeping links in a lattice) in three or more dimensions, the chance that the origin connects to distance n is proven to decay at least as fast as a power of n. Previously this was known only in dimensions two and eleven or higher.</p>
+<span class="meta"><em>Why it is here:</em> Rigorous power-law decay at criticality bears directly on fractal clusters and critical exponents.</span></li>
+<li><a href="https://arxiv.org/abs/2612.27157">Every Reeb flow on a closed three-manifold has a Birkhoff section</a>
+<span class="meta">Dan Cristofaro-Gardiner, Oliver Edtmair · arXiv · 2026-12-16</span>
+<p>Every Reeb flow, a class of flows on three-dimensional spaces, is shown to have a Birkhoff section, a surface that helps reduce the flow to repeated returns. Applications include regularized energy levels of the circular planar restricted three-body problem.</p>
+<span class="meta"><em>Why it is here:</em> A general tool for reducing continuous dynamics to surface maps, reaching celestial mechanics.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<p class="meta">How this list is made: Every paper comes from arXiv&#x27;s own records. Preprints on arXiv have not been peer reviewed. The papers are chosen by AI models from titles and abstracts only: a small model scores every paper, and a stronger one picks from the best and writes the summaries. A paper left out was not judged to be wrong. A paper is listed in the week it was first seen here. Each title links to the paper itself. The lists are put together by a script of mine and Claude, an AI model; a summary may be wrong, so read the paper before relying on it.</p>
+</div>
