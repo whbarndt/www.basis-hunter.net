@@ -138,5 +138,10 @@ It is the website https://www.basis-hunter.net, and it is public on GitHub.
   (headlines, outlets and links only; the summaries stay in the private email), commits only
   `news/` and pushes `master`, under the same rule (the user approved the page, its text and the
   daily push on 2026-12-21). The top menu links `/news/` (2026-12-21).
+- **`research/` is written by the dossier too** (`python3 -m dossier research-page`, from the weekly files of
+  `~/Desktop/research_aggregator`): `/research/` is the week's picked papers in the user's fields, `/research/alaska/`
+  new research from Alaska's universities (there "just for now", the user, 2026-12-22), each week kept at its own
+  address. Same rule as `news/`: only that folder, and it refuses when this checkout holds unpushed commits (the user
+  approved the pages, the menu item and the weekly update on 2026-12-22). The top menu links `/research/`.
 - **`archive/` is the January 2024 version of the site**, a static snapshot of what was live on
   2026-11-29. It is not built from templates; leave it as it is.
