@@ -6,27 +6,27 @@
    Every color is a token; components never use literal colors. */
 
 :root {
-  --paper: #F2F4F3;
-  --paper-2: #E6EBE9;
-  --paper-3: #FBFCFB;
-  --ink: #14202A;
-  --ink-2: #4B5964;
-  --ink-3: #6E7B84;
-  --rule: #C9D2CF;
-  --math: #3A40C2;
-  --math-soft: #E2E3F7;
-  --stat: #12705C;
-  --stat-soft: #DCEEE7;
-  --warn: #9A5A12;
-  --warn-soft: #F4E8D6;
-  --bad: #A23B3B;
-  --link: #2A44A8;
-  --focus: #3A40C2;
+  --paper: #FFFFFF;
+  --paper-2: #EDF3EE;
+  --paper-3: #F7FAF8;
+  --ink: #17201D;
+  --ink-2: #4D5954;
+  --ink-3: #5F6C66;
+  --rule: #CDD8D1;
+  --math: #5A3FC0;
+  --math-soft: #E9E4FA;
+  --stat: #17633F;
+  --stat-soft: #D5EADC;
+  --warn: #85600A;
+  --warn-soft: #F6E9D2;
+  --bad: #B0214A;
+  --link: #3D3AA8;
+  --focus: #5A3FC0;
 
-  --f-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --f-body: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --f-ui: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --f-display: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-body: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-ui: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Source Code Pro", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem;
   --t-xs: 0.78rem; --t-sm: 0.875rem; --t-md: 1.0625rem; --t-lg: 1.25rem; --t-xl: 1.6rem; --t-2xl: 2.2rem; --t-3xl: clamp(2.6rem, 6.5vw, 4.6rem);
@@ -37,18 +37,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0E1418; --paper-2: #162027; --paper-3: #121A1F;
-    --ink: #E2E8EB; --ink-2: #A3B0B8; --ink-3: #82909A; --rule: #2A363E;
-    --math: #A2A7FF; --math-soft: #22264A; --stat: #52C9A7; --stat-soft: #123329;
-    --warn: #E3A75E; --warn-soft: #3A2A14; --bad: #F08A8A; --link: #9DB2FF; --focus: #A2A7FF;
+    --paper: #121917; --paper-2: #1C2825; --paper-3: #161F1C;
+    --ink: #E4E9E5; --ink-2: #A3AFA9; --ink-3: #84918B; --rule: #33423D;
+    --math: #B9ADFF; --math-soft: #2B2452; --stat: #86CFA0; --stat-soft: #234236;
+    --warn: #E6B06A; --warn-soft: #3B2C14; --bad: #F2A097; --link: #B5B8FF; --focus: #B9ADFF;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0E1418; --paper-2: #162027; --paper-3: #121A1F;
-  --ink: #E2E8EB; --ink-2: #A3B0B8; --ink-3: #82909A; --rule: #2A363E;
-  --math: #A2A7FF; --math-soft: #22264A; --stat: #52C9A7; --stat-soft: #123329;
-  --warn: #E3A75E; --warn-soft: #3A2A14; --bad: #F08A8A; --link: #9DB2FF; --focus: #A2A7FF;
+  --paper: #121917; --paper-2: #1C2825; --paper-3: #161F1C;
+  --ink: #E4E9E5; --ink-2: #A3AFA9; --ink-3: #84918B; --rule: #33423D;
+  --math: #B9ADFF; --math-soft: #2B2452; --stat: #86CFA0; --stat-soft: #234236;
+  --warn: #E6B06A; --warn-soft: #3B2C14; --bad: #F2A097; --link: #B5B8FF; --focus: #B9ADFF;
   color-scheme: dark;
 }
 
@@ -67,6 +67,10 @@ a:hover { text-decoration-thickness: 2px; }
 ::selection { background: var(--math-soft); }
 h1, h2, h3, h4 { font-family: var(--f-display); font-weight: 500; line-height: 1.15; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
 h1 { font-size: var(--t-3xl); font-weight: 400; letter-spacing: -0.025em; }
+/* a headline that is a long sentence: site.js marks it (over 70 characters "1", over 110 "2") where that makes
+   it smaller than the page's own h1 size. :root lifts these above the pages' ".hero h1" rules. */
+:root h1[data-long="1"] { font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: -0.02em; }
+:root h1[data-long="2"] { font-size: clamp(1.85rem, 3.9vw, 2.9rem); letter-spacing: -0.015em; line-height: 1.2; }
 h2 { font-size: var(--t-2xl); }
 h3 { font-size: var(--t-lg); font-weight: 600; }
 p { margin: 0; }
@@ -116,6 +120,12 @@ main { display: block; }
 .site-header .back:hover { color: var(--ink); text-decoration: underline; }
 @media (max-width: 600px) { .site-header .back span { display: none; } }
 @media (max-width: 600px) { .crumb-root { display: none; } .wordmark span { display: none; } }
+/* phones: the breadcrumb gets its own row under the bar, so the page's name is not cut off */
+@media (max-width: 600px) {
+  .site-header .bar { flex-wrap: wrap; row-gap: 0; }
+  .crumbs { order: 9; flex: 1 0 100%; padding-bottom: 0.5rem; margin-top: -0.25rem; }
+  .crumbs:empty { display: none; }
+}
 .nav-toggle {
   font: 600 var(--t-sm)/1 var(--f-ui); color: var(--ink); background: transparent; border: 1px solid var(--rule);
   border-radius: 999px; padding: 0.55rem 0.9rem; cursor: pointer; display: inline-flex; gap: 0.45rem; align-items: center;
@@ -218,6 +228,16 @@ caption { caption-side: bottom; text-align: left; padding-top: var(--s-2); font-
 
 /* filter controls */
 .controls { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; margin-bottom: var(--s-4); font-family: var(--f-ui); }
+/* phones: the filter rows above a chart, folded behind one button by site.js (foldFilters) */
+.filter-fold { font-family: var(--f-ui); margin-bottom: var(--s-3); }
+.filter-fold > summary {
+  display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; list-style: none; font-weight: 600; font-size: var(--t-sm);
+  border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 0.9rem; color: var(--ink); max-width: 100%;
+}
+.filter-fold > summary::-webkit-details-marker { display: none; }
+.filter-fold > summary::after { content: "\25BE"; color: var(--ink-2); }
+.filter-fold[open] > summary { margin-bottom: var(--s-3); }
+.filter-fold[open] > summary::after { content: "\25B4"; }
 .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; flex-wrap: wrap; }
 .seg button {
   font: 600 var(--t-xs)/1 var(--f-ui); letter-spacing: 0.03em; color: var(--ink-2); background: transparent; border: 0;

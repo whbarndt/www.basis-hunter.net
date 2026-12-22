@@ -7,7 +7,7 @@
 <meta name="description" content="Scale collects the power laws and fractals reported across the sciences and grades each one by the strength of its evidence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <style>
   /* Home page. Shared tokens and components live in assets/site.css. */
@@ -325,9 +325,11 @@
   (function () {
     var host = document.getElementById("section-cards"); if (!host || !window.PL_SITE) return;
     var order = window.PL_SITE.sections.slice().sort(function (a, b) { return (b.status === "live") - (a.status === "live"); });
+    // A Live badge says something only while some section is still in preparation.
+    var allLive = order.every(function (s) { return s.status === "live" && s.href; });
     host.innerHTML = order.map(function (s) {
       var f = FIND[s.id] || ["", ""], live = s.status === "live" && s.href;
-      var state = live ? '<span class="state state--live" style="margin:0">Live</span>' : '<span class="state state--soon" style="margin:0">In preparation</span>';
+      var state = live ? (allLive ? "" : '<span class="state state--live" style="margin:0">Live</span>') : '<span class="state state--soon" style="margin:0">In preparation</span>';
       var inner = '<div class="top"><h3>' + s.title + '</h3>' + state + '</div><p class="finding">' + f[0] + '</p><p class="covers">' + f[1] + '</p>' + (live ? '<span class="go">Open ' + s.title + ' →</span>' : "");
       return live ? '<a class="sec-card live" href="' + s.href + '">' + inner + '</a>' : '<div class="sec-card soon">' + inner + '</div>';
     }).join("");

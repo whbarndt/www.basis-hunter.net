@@ -166,11 +166,13 @@
   }
 
   function buildFooter(f) {
+    // A Live badge says something only while some section is still in preparation.
+    var allLive = SITE.sections.every(function (s) { return s.status === "live"; });
     var items = SITE.sections.map(function (s) {
       var live = s.status === "live";
       var head = live && s.href ? '<a class="t" href="' + esc(s.href) + '">' + esc(s.title) + '</a>' : '<span class="t">' + esc(s.title) + '</span>';
       var sub = (s.pages || []).map(function (p) { return '<a href="' + esc(p.href) + '">' + esc(p.title) + '</a>'; }).join("");
-      var st = live ? '<span class="state state--live" style="margin-left:0;justify-self:start">Live</span>' : '<span class="state state--soon" style="margin-left:0;justify-self:start">In preparation</span>';
+      var st = live ? (allLive ? "" : '<span class="state state--live" style="margin-left:0;justify-self:start">Live</span>') : '<span class="state state--soon" style="margin-left:0;justify-self:start">In preparation</span>';
       return '<li>' + head + st + sub + '</li>';
     }).join("");
     f.innerHTML =
@@ -250,11 +252,56 @@
     });
   }
 
+  // A headline that is a long sentence is set smaller (site.css, h1[data-long]), never larger:
+  // where the page's own size is already below the rule's, the headline is left as it is.
+  function markLongHeadline() {
+    var h1 = document.querySelector("h1"); if (!h1) return;
+    var n = h1.textContent.replace(/\s+/g, " ").trim().length;
+    if (n <= 70) return;
+    var own = parseFloat(window.getComputedStyle(h1).fontSize);
+    h1.setAttribute("data-long", n > 110 ? "2" : "1");
+    if (parseFloat(window.getComputedStyle(h1).fontSize) >= own) h1.removeAttribute("data-long");
+  }
+
+  // Phones: the rows of filters above a chart (each a .flab label and its buttons) fold behind one
+  // Filter button that names the filters in use. The rows only move; their buttons keep working.
+  function foldFilters() {
+    if (!window.matchMedia || !window.matchMedia("(max-width: 600px)").matches) return;
+    var groups = [];
+    Array.prototype.forEach.call(document.querySelectorAll(".flab"), function (lab) {
+      if (lab.closest(".filter-fold")) return;
+      var box = lab.parentElement, items;
+      if (box.classList.contains("frow")) { items = [box]; box = box.parentElement; }
+      else { items = [lab]; if (lab.nextElementSibling) items.push(lab.nextElementSibling); }
+      var g = groups.filter(function (x) { return x.box === box; })[0];
+      if (!g) { g = { box: box, items: [] }; groups.push(g); }
+      items.forEach(function (it) { if (g.items.indexOf(it) === -1) g.items.push(it); });
+    });
+    groups.forEach(function (g) {
+      var fold = document.createElement("details"), sum = document.createElement("summary");
+      fold.className = "filter-fold";
+      fold.appendChild(sum);
+      g.box.insertBefore(fold, g.items[0]);
+      g.items.forEach(function (it) { fold.appendChild(it); });
+      function name() {
+        var on = Array.prototype.filter.call(fold.querySelectorAll('button[aria-pressed="true"]'), function (b) {
+          return ["all", "any", ""].indexOf((b.getAttribute("data-value") || "").toLowerCase()) === -1;
+        });
+        sum.textContent = on.length ? "Filter: " + on.map(function (b) { return b.textContent.trim(); }).join(", ") : "Filter";
+      }
+      fold.addEventListener("click", function () { setTimeout(name, 0); });
+      name();
+    });
+  }
+
   function init() {
     var h = document.getElementById("site-header"); if (h) buildHeader(h);
     var f = document.getElementById("site-footer"); if (f) buildFooter(f);
+    markLongHeadline();
     linkReports();
     initSegs(); initSearch();
+    foldFilters();
+    window.addEventListener("load", foldFilters);   // rows a page script adds after this one
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
