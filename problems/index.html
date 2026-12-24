@@ -1,24 +1,28 @@
 ---
 layout: default
-title: Problems
+title: Problems!
 description: Physics and maths problems to work through, starting with one longer problem every week, with hints and a full solution.
 permalink: /problems/
 ---
 {%- assign current = site.categories.potw | first -%}
-<div class="band">
+<div class="band{% if page.art %} band--art{% endif %}">
+  {%- include band-art.html %}
   <div class="container band__copy">
-    <h1>Problems</h1>
-    <p class="lead">Problems I set myself to stay sharp, posted here so that anyone can try them.</p>
+    <h1>Problems!</h1>
+    <p class="lead">Physics, math, and conceptual problems I have generated for fun and staying sharp. Please try them out and let me know what you think! Answers are included with each problem (but try not to cheat!).</p>
   </div>
 </div>
 <div class="container prose potw-index">
 
   <h2><a href="{{ '/problems/weekly/' | relative_url }}">Problem of the Week</a></h2>
-  <p>One longer problem a week, in guided parts, with hints, a worksheet to write on, and a full solution once the week is over.</p>
+  <p>This problem is a longer problem with a worksheet as the first part, to teach you or remind you about the ideas behind the problem, then a slightly harder problem like that of a homework or exam problem.</p>
   {%- if current %}
   <p>This week: <a href="{{ current.url | relative_url }}">{{ current.title }}</a></p>
   {%- endif %}
 
-  <h2><a href="{{ '/problems/daily/' | relative_url }}">Daily problems</a></h2>
-  <p>Short exercises that take a few minutes: a derivative, an integral, an expansion, an estimate. The answer is a click away.</p>
+  <h2><a href="{{ '/problems/daily/' | relative_url }}">Daily Problems</a></h2>
+  <p>Fun, short exercises that take a few minutes: could be a derivative, an integral, an expansion, an estimate, or a conceptual problem.</p>
+
+  <h2>Get the new ones</h2>
+  <p>Follow the <a href="{{ '/problems/feed.xml' | relative_url }}">RSS feed</a> in any feed reader, and each new problem of the week and set of daily problems shows up there.</p>
 </div>

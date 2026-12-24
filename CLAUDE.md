@@ -143,5 +143,16 @@ It is the website https://www.basis-hunter.net, and it is public on GitHub.
   new research from Alaska's universities (there "just for now", the user, 2026-12-22), each week kept at its own
   address. Same rule as `news/`: only that folder, and it refuses when this checkout holds unpushed commits (the user
   approved the pages, the menu item and the weekly update on 2026-12-22). The top menu links `/research/`.
+- **Each section has its own look** (the user, 2026-12-24): `_config.yml` `defaults` give a path its `skin` (chalkboard,
+  newspaper, library, laboratory), `art` (a drawing in `assets/img/art/`) and `disclaimer`; `_sass/_skins.scss` holds the
+  colours, light and dark. The drawings are made by `scripts/draw_art.py` (needs matplotlib:
+  `~/Desktop/Finance_Bot/.venv/bin/python scripts/draw_art.py`); change them there, not in the SVG files.
+- **The small print is one file**, `_includes/disclaimer.html`, put after the content by the layout. The generators do not
+  write it. The address in it is `support_email` in `_config.yml`.
+- **`problems/feed.xml` is the RSS feed.** It announces a week of daily problems but never holds their text, since the
+  days to come are still in it.
+- **The tutoring form** opens the visitor's email app with the request filled in while `formspree_id` in `_config.yml` is
+  the placeholder, and sends through Formspree once a real ID is there.
+- **The CV is not on the site** (the user, 2026-12-24). Do not put it back or link it.
 - **`archive/` is the January 2024 version of the site**, a static snapshot of what was live on
-  2026-11-29. It is not built from templates; leave it as it is.
+  2026-11-29. It is not built from templates; leave it as it is (one change: its CV link went on 2026-12-24).

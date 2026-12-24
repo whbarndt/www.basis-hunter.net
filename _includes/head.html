@@ -15,6 +15,9 @@
     })();
   </script>
   {% seo %}
+  {%- if page.skin == "chalkboard" %}
+  <link rel="alternate" type="application/rss+xml" title="Problems" href="{{ '/problems/feed.xml' | relative_url }}">
+  {%- endif %}
   <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

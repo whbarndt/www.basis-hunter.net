@@ -1,49 +1,37 @@
-# Projects highlighted on the home page. The full list lives in projects.md.
+# Projects shown on the home page: only the most recent and important ones (the user, 2026-12-24).
+# The full list lives in projects.md. `wide: true` gives a project a full row with its `figures`.
 
-- title: Deep learning for forest fire detection
-  image: /assets/img/work/fire-detector.jpg
-  image_alt: "The web app: an uploaded photo of snowy forest, labelled Image has Fire"
-  year: "2023"
-  context: Computer science capstone, UAF
-  blurb: A web app that flags whether and where a fire appears in an uploaded image, built on several deep learning architectures in TensorFlow.
-  tags: [Python, TensorFlow, Deep learning]
+- title: Aletheia force portraits
+  image: /assets/img/work/force-portrait.jpg
+  image_alt: "A runner's force portrait: glowing loops on black, drawn over and over, stride after stride"
+  width: 1160
+  height: 725
+  year: "Summer 2025 to present"
+  context: PhD research, Richard Taylor Lab, University of Oregon
+  blurb: "Studying the fractal geometry of how people run. A small sensor records the acceleration of the body in three directions, and each run traces a looping shape, its force portrait. This is a real one, seen from above."
   links:
-    - label: GitHub
-      url: https://github.com/akdasUAF/ForestFireDetection
-    - label: Paper (PDF)
-      url: /assets/Forest_Fire_Detection_using_Deep_Learning.pdf
+    - label: More about it
+      url: /projects/#aletheia-force-portraits
 
-- title: Thirteen years of backyard magnetometer data
-  image: /assets/img/work/magnetometer.jpg
-  image_alt: "Bar chart from the paper comparing two magnetometers by year, with the sunspot number behind"
-  year: "2023"
-  context: Physics capstone, UAF · published in the Journal of the Society of Amateur Radio Astronomers
-  blurb: Evaluated how well a semi-professional magnetometer in Anchorage tracks space weather against professional instruments, using 13 years of measurements.
-  tags: [Space weather, Data analysis, Python]
+- title: Mentoring snow instruments for ARM
+  wide: true
+  year: "2023 to June 2026"
+  context: U.S. Department of Energy, Atmospheric Radiation Measurement (ARM) program
+  blurb: Processing and analyzing snow and weather data from the instruments at ARM's North Slope of Alaska site, as an associate instrument mentor.
+  credit: "Plots: ARM Data Quality Office, 15 to 23 June 2026."
+  figures:
+    - image: /assets/img/work/arm-snow-sensors.png
+      alt: "Time series from nine snow sensors over eight days; most lines rise together, then level off"
+      caption: "Snow sensors: the distance down to the snow, which grows as it melts"
+    - image: /assets/img/work/arm-wind-blowing-snow.png
+      alt: "Time series of wind in three directions and of blowing snow at two stations"
+      caption: Wind and blowing snow
+    - image: /assets/img/work/arm-precipitation.png
+      alt: "Time series of particle counts and accumulated precipitation at three stations"
+      caption: Precipitation
+    - image: /assets/img/work/arm-gauge-temperature.png
+      alt: "Time series of air temperature and the fluid level in a weighing precipitation gauge"
+      caption: Air temperature and a weighing precipitation gauge
   links:
-    - label: GitHub
-      url: https://github.com/whbarndt/samIII-magnetometer-data-analysis
-    - label: Publication (PDF)
-      url: /assets/PHYS_F400_Capstone_Report_Reeve2.pdf
-
-- title: Remotely sensed snowpack in the Chena Basin
-  image: /assets/img/work/snow-poster.jpg
-  image_alt: "The AMS 2023 poster"
-  year: "2021–2023"
-  context: Research poster, AMS 2023
-  blurb: A historical assessment of snow depletion in Alaska's Chena Basin from remote sensing data, presented at the American Meteorological Society annual meeting.
-  tags: [Remote sensing, Snow hydrology, GIS]
-  links:
-    - label: Poster (PDF)
-      url: /assets/new-poster_draft-ams2023_post_con_fixes.pdf
-
-- title: Corona discharge under a magnetic field
-  image: /assets/img/work/corona-setup.jpg
-  image_alt: "Diagram of the corona discharge setup from the project proposal"
-  year: "2019–2021"
-  context: UAA Plasma Physics Lab · 2020 Alaska Space Grant Apprenticeship
-  blurb: COMSOL models of corona discharge in a magnetic field, built to compare against the lab's bench experiment.
-  tags: [Plasma physics, COMSOL, Simulation]
-  links:
-    - label: Proposal (PDF)
-      url: /assets/ASGA-WHB.pdf
+    - label: More about it
+      url: /projects/#snow-hydrology-the-study-of-snows-role-in-the-water-cycle

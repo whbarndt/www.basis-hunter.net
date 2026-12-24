@@ -9,6 +9,8 @@ baseurl: ""
 lang: en
 timezone: America/Los_Angeles
 email: whbarndt@protonmail.com
+# Where readers report mistakes (the disclaimer at the bottom of the generated pages).
+support_email: support@basis-hunter.net
 
 author:
   name: William Hunter Barndt
@@ -46,9 +48,6 @@ nav:
     url: /vibe-jects/
   - title: Tutoring
     url: /tutoring/
-  - title: CV
-    url: /assets/William_Hunter_Barndt_CV.pdf
-    external: true
 
 # Build settings --------------------------------------------------------
 markdown: kramdown
@@ -72,11 +71,33 @@ defaults:
       path: "archive"
     values:
       sitemap: false
+  # Each section's look (_sass/_skins.scss), the drawing in its title band (made by
+  # scripts/draw_art.py) and which notes _includes/disclaimer.html shows at the bottom.
+  - scope:
+      path: "problems"
+    values: {skin: chalkboard, art: /assets/img/art/chalk.svg, disclaimer: problems}
+  - scope:
+      path: ""
+      type: posts
+    values: {skin: chalkboard, disclaimer: problems}
+  - scope:
+      path: "news"
+    values: {skin: newspaper, art: /assets/img/art/newspapers.svg, disclaimer: sources}
+  - scope:
+      path: "writers"
+    values: {skin: library, art: /assets/img/art/book-and-pen.svg, disclaimer: sources}
+  - scope:
+      path: "research"
+    values: {skin: laboratory, art: /assets/img/art/laboratory.svg, disclaimer: sources}
+  - scope:
+      path: "vibe-jects"
+    values: {disclaimer: projects}
 exclude:
   - README.md
   - CLAUDE.md
   - claude_log
   - .tasks
+  - scripts
   - assets/pictures
   - Gemfile
   - Gemfile.lock

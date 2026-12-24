@@ -1,0 +1,15 @@
+{%- comment -%}
+The small print at the bottom of every page made with AI. Which sentences show depends on
+`disclaimer` in _config.yml: sources (news, writers, research), problems or projects.
+{%- endcomment -%}
+<section class="fineprint container" aria-label="Disclaimer">
+  {%- if page.disclaimer == "sources" %}
+  <p>My scripts read only public feeds and pages, never past a login or paywall, and I aim to follow the rules each site sets for programs.</p>
+  <p>The choices and summaries here are made with Claude, an AI model, and can get things wrong. Check the original, which is always linked, before relying on one.</p>
+  {%- elsif page.disclaimer == "problems" %}
+  <p>These problems and their answers are written with Claude, an AI model, and can get things wrong.</p>
+  {%- else %}
+  <p>These projects are made with Claude, an AI model, and can get things wrong.</p>
+  {%- endif %}
+  <p>If you found a mistake or a bug, please email me an exact description of what went wrong: <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a>.</p>
+</section>
