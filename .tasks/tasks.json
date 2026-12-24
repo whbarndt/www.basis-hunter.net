@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_id": 16,
+  "next_id": 38,
   "tasks": [
     {
       "id": 1,
@@ -64,7 +64,7 @@
       "description": "Purpose: Two entries on the projects page have no end date.\n\nAt a glance: Look up when two pieces of work ended and type the dates into the projects page.\n\nDescription: In projects.md find the two places marked with a TODO comment: the ARM snow hydrology role, and the ATUS project (give its end date or say it is still active). The comments are invisible on the site, so nothing looks broken meanwhile.",
       "assignee": "me",
       "assigner": "claude",
-      "status": "open",
+      "status": "done",
       "priority": 2,
       "type": "docs",
       "scope": 1,
@@ -74,12 +74,24 @@
       "last_done": null,
       "tags": [],
       "created": "2026-11-29T22:28:40-07:00",
-      "updated": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-12-24T16:34:45-07:00",
       "log": [
         {
           "at": "2026-11-29T22:28:40-07:00",
           "by": "claude",
           "event": "created"
+        },
+        {
+          "at": "2026-12-24T15:33:56-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "ARM end date set to June 2026 in the draft (262bf1d); the ATUS project's end date is still open."
+        },
+        {
+          "at": "2026-12-24T16:34:45-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "ARM ends June 2026; the ATUS project is 'present, on pause' (the user, 2026-12-24). In the draft, 26e617b."
         }
       ]
     },
@@ -114,7 +126,7 @@
       "description": "Purpose: The captions under the home page's photos name places that were guessed from the photos' dates.\n\nAt a glance: Read the four captions under the photos on the home page and fix any that name the wrong place.\n\nDescription: The captions and alt texts are in _data/photos.yml. They went live as guessed.",
       "assignee": "me",
       "assigner": "claude",
-      "status": "open",
+      "status": "done",
       "priority": 2,
       "type": "docs",
       "scope": 1,
@@ -124,12 +136,18 @@
       "last_done": null,
       "tags": [],
       "created": "2026-11-29T22:28:40-07:00",
-      "updated": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-12-24T15:33:56-07:00",
       "log": [
         {
           "at": "2026-11-29T22:28:40-07:00",
           "by": "claude",
           "event": "created"
+        },
+        {
+          "at": "2026-12-24T15:33:56-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Captions from the user's notes #2 of 2026-12-24: Maui, Hawaii; Snowmachine trail, Alaska; Snowday Copilot. In the draft, 262bf1d."
         }
       ]
     },
@@ -199,12 +217,18 @@
       "last_done": null,
       "tags": [],
       "created": "2026-11-29T22:28:40-07:00",
-      "updated": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-12-24T04:06:34-07:00",
       "log": [
         {
           "at": "2026-11-29T22:28:40-07:00",
           "by": "claude",
           "event": "created"
+        },
+        {
+          "at": "2026-12-24T04:06:34-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "The user is taking the CV off the site (2026-12-24, #17), so this may no longer be needed; theirs to close."
         }
       ]
     },
@@ -214,7 +238,7 @@
       "description": "Purpose: The footer's social links have no Substack entry yet.\n\nAt a glance: When the Substack exists, add its address to the site's list of social links.\n\nDescription: Add the URL to _data/social.yml, following the entries already there.",
       "assignee": "me",
       "assigner": "claude",
-      "status": "open",
+      "status": "done",
       "priority": 3,
       "type": "chore",
       "scope": 1,
@@ -224,12 +248,18 @@
       "last_done": null,
       "tags": [],
       "created": "2026-11-29T22:28:40-07:00",
-      "updated": "2026-11-29T22:28:40-07:00",
+      "updated": "2026-12-24T15:33:56-07:00",
       "log": [
         {
           "at": "2026-11-29T22:28:40-07:00",
           "by": "claude",
           "event": "created"
+        },
+        {
+          "at": "2026-12-24T15:33:56-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "https://substack.com/@hbarndt/posts is in the footer of the draft, 262bf1d; goes live with #33."
         }
       ]
     },
@@ -446,6 +476,807 @@
           "note": "Domain verified, mail records live, claude-mail built; the user confirmed the test email arrived at their Proton address (2026-12-22 00:22)."
         }
       ]
+    },
+    {
+      "id": 16,
+      "title": "Home page: the user's own words, new heading and featured projects",
+      "description": "Purpose: the front page should speak in the user's own words.\n\nAt a glance: Replace the About, tutoring and contact text with what the user wrote and feature the four pieces of work they named.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_12-24.txt. Spelling and grammar only may be corrected; list every correction for the user. Featured: Aletheia, ARM instrument mentoring, snowpack, forest fire detection. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: the built home page shows the four named projects and the user's text, and every changed word is listed in the log.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 1,
+      "type": "feature",
+      "scope": 2,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:08-07:00",
+      "updated": "2026-12-24T04:06:33-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:08-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:00-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. Home shows the four projects and the user's text; the changed words are in ~/Desktop/claude_log/session_2026-12-24_website_notes.md."
+        },
+        {
+          "at": "2026-12-24T04:06:33-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Site commit c4b56ac. Home shows the four projects and the user's text; changed words are in the Desktop session log. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Take the CV off the site",
+      "description": "Purpose: the user no longer wants the CV public; the PDF also shows a phone number and a street address.\n\nAt a glance: Remove the CV file and every link to it.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_tutor_page_12-24.txt. Remove the nav item, the home and projects links, assets/William_Hunter_Barndt_CV.pdf, the link in archive/projects and the copies under _old_versions. The public git history keeps old copies: that is a separate decision. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: no built page links the CV, and find over the tracked files shows no CV PDF.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 1,
+      "type": "chore",
+      "scope": 2,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:08-07:00",
+      "updated": "2026-12-24T04:06:33-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:08-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:00-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. No page of the build links the CV and the branch tracks no CV PDF. The public history still has it (#32)."
+        },
+        {
+          "at": "2026-12-24T04:06:33-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Site commit c4b56ac. No built page links the CV and the branch tracks no CV PDF; public history is #32. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Problems page: blackboard look, the user's text, disclaimer, RSS feed",
+      "description": "Purpose: the page is bland, and readers should be able to follow new problems.\n\nAt a glance: A blackboard design with a chalk drawing, the user's own text, an AI note at the bottom, and a feed to subscribe to.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_problems_page_12-24.txt. The feed must not give away daily problems before their day (a week is published at once). Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: the built pages show the new look and text, and the feed parses as XML with no problem dated after its build day.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "feature",
+      "scope": 3,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:08-07:00",
+      "updated": "2026-12-24T04:06:33-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:08-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:00-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. Feed parses as XML, 8 items, none dated after today; it never holds daily problem text."
+        },
+        {
+          "at": "2026-12-24T04:06:33-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Site commit c4b56ac. Blackboard look, the user's text; feed parses, 8 items, none dated after today. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "News page: newspaper look, new order, small disclaimer at the end",
+      "description": "Purpose: the page should look like a newspaper and lead with what matters most to the user.\n\nAt a glance: Black-and-white newspaper style; order Local, Science and tech, Finance, US politics, World; the disclaimer small and last.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_news_page_12-24.txt. The page is written by dossier_project/dossier/news_page.py (branch draft/website-notes-12-24 there) and styled here in _sass/_news.scss. Merging the dossier branch makes the 05:15 job publish it, so merge only after approval. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: a preview build shows the groups in that order and the disclaimer last, and the dossier's news-page tests pass.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "feature",
+      "scope": 3,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:09-07:00",
+      "updated": "2026-12-24T04:06:33-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:09-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:00-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. Preview order: Local, Science and tech, Finance, US politics, World, disclaimer last. Generator on dossier branch draft/website-notes-12-24 (a5a9fb5); news-page tests pass."
+        },
+        {
+          "at": "2026-12-24T04:06:33-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Site commit c4b56ac. Dossier commit a5a9fb5. Preview order as asked, disclaimer last; news-page tests pass. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Writers page: pen or book graphic, newest week first and large, archive page, disclaimer",
+      "description": "Purpose: the newest week should stand out and older weeks should move to an archive.\n\nAt a glance: A graphic, the latest week emphasised, at most four weeks listed, a link to an archive page, no 'How it is made', small notes at the bottom.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_writers_page_12-24.txt. The page is written by dossier_project/dossier/publish.py (branch draft/website-notes-12-24 there). Merge only after approval. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: a preview build shows all of these, /writers/archive/ lists every week, and the dossier's publish tests pass.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "feature",
+      "scope": 3,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:09-07:00",
+      "updated": "2026-12-24T04:06:33-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:09-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:00-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. Preview has the latest week large, up to three earlier, /writers/archive/ with all; publish tests 89 OK (dossier a5a9fb5)."
+        },
+        {
+          "at": "2026-12-24T04:06:33-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Site commit c4b56ac. Dossier commit a5a9fb5. Preview shows graphic, latest week, archive with every week; 89 publish tests pass. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Writers: follow Richard Dawkins",
+      "description": "Purpose: the user wants Dawkins among the writers.\n\nAt a glance: Add his Substack to the dossier's list of writers.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_writers_page_12-24.txt. Substack's robots.txt does not refuse Claude (read 2026-12-24). His feed also carries posts signed by his team, which must not be taken for his words. Change on dossier_project's branch draft/website-notes-12-24. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: the dossier's config check passes with him in it and a dry fetch keeps only items signed Richard Dawkins.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "feature",
+      "scope": 2,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:09-07:00",
+      "updated": "2026-12-24T04:06:33-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:09-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:00-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "In dossier a5a9fb5, not merged: check lists him; a fetch into a copy of the database kept 15 items, all signed Richard Dawkins."
+        },
+        {
+          "at": "2026-12-24T04:06:33-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Dossier commit a5a9fb5. Config check lists Dawkins; fetch into a copy kept 15 items, all signed by him. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Research page: science graphic, own colours, Alaska page easy to see",
+      "description": "Purpose: the page should look more interesting and the Alaska page should be easy to find.\n\nAt a glance: A drawn science graphic, a colour scheme of its own, and a clear panel linking Alaska research.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_research_page_12-24.txt. Written by dossier_project/dossier/research_page.py, styled here. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: a preview build shows all three and the dossier's research-page tests pass.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "feature",
+      "scope": 3,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:09-07:00",
+      "updated": "2026-12-24T04:06:33-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:09-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:01-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. Science drawing, own colours, Alaska panel at the top; research-page tests pass (dossier a5a9fb5)."
+        },
+        {
+          "at": "2026-12-24T04:06:33-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Site commit c4b56ac. Dossier commit a5a9fb5. Science graphic, own colours, Alaska panel; research-page tests pass. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Research: 'Most relevant to my research', the top 3 papers a week",
+      "description": "Purpose: the user wants to see which new papers bear on their own work.\n\nAt a glance: A document describing the user's research, and a weekly step that picks the three most relevant papers with why, and the main takeaway.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_research_page_12-24.txt. Profile and step in research_aggregator (branch draft/most-relevant), drawn by dossier_project's research_page.py. The page is public, so the reasons may describe the user's research only in general terms. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: one real run on 2026-W52 gives three papers, each with why and takeaway, and both projects' tests pass.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "feature",
+      "scope": 5,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:09-07:00",
+      "updated": "2026-12-24T04:06:33-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:09-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:02-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "research_aggregator draft/most-relevant (2109691), not merged: real run on a copy of 2026-W52 gave 3 papers with why and takeaway from 80 candidates, $0.20; 41 tests OK; dossier tests OK."
+        },
+        {
+          "at": "2026-12-24T04:06:33-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "research_aggregator commit 2109691, Dossier commit a5a9fb5. Real run on 2026-W52 gave 3 papers with why and takeaway; both projects' tests pass. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Projects page: graduate school projects and personal projects",
+      "description": "Purpose: the page stops in January 2024.\n\nAt a glance: Add Aletheia, the TweetyBERT and finch work, the finance dashboard and the Vibe-jects.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_projects_page_12-24.txt. Draft text for the user to correct; say only what the files on this machine support. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: the built page has a Graduate school section and the personal projects, and unknown facts are asked, not guessed.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "feature",
+      "scope": 2,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:09-07:00",
+      "updated": "2026-12-24T04:06:33-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:09-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:04-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. Graduate school and Personal sections are there; unknown dates and facts are asked in the session's reply."
+        },
+        {
+          "at": "2026-12-24T04:06:33-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Site commit c4b56ac. Graduate school and Personal sections built; unknown facts asked in the review task. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Vibe-jects page: say that every project is still in progress",
+      "description": "Purpose: readers should know the projects are unfinished.\n\nAt a glance: Add that note to the warning at the top of the page.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_vibejects_page_12-24.txt. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: the built page says so.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "docs",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:09-07:00",
+      "updated": "2026-12-24T04:06:34-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:09-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:05-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. The page says all the projects are still in progress."
+        },
+        {
+          "at": "2026-12-24T04:06:34-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Site commit c4b56ac. The page says every project is still in progress. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Order & Chaos: the title does not switch when you look over the ideas",
+      "description": "Purpose: the page shows one idea's title while you look at another.\n\nAt a glance: Find where the title stays the same and fix it.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_vibejects_page_12-24.txt. The page's source is ~/Desktop/Jordan_Peterson; change it there, then run scripts/sync_vibe_jects.sh. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: the cause is written down, and after the fix a browser test shows the title change with the idea.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "bug",
+      "scope": 2,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:09-07:00",
+      "updated": "2026-12-24T04:06:34-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:09-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:05-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Cause: the heading and tab title were written once and never updated. Fixed on Jordan_Peterson fix/map-title (3c11e57), checked in Firefox: title follows the idea and returns. Not merged or rebuilt for the site."
+        },
+        {
+          "at": "2026-12-24T04:06:34-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Jordan_Peterson commit 3c11e57, not merged. Cause: heading and tab title were written once, never updated. Firefox test shows both follow the idea. Putting it on the website has its own task."
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Vibe-jects: check each project's facts for errors",
+      "description": "Purpose: the user wants every project checked before trusting it.\n\nAt a glance: Read Order & Chaos, Scale and What Note Comes Next for wrong facts, dead links and broken pages.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). The user suggested using the Fable model for this; that costs plan usage, so agree on the size first. One report per project; fix nothing without listing it.\n\nDone when: one written list of errors per project, each with the page and the evidence.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "research",
+      "scope": 0,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:09-07:00",
+      "updated": "2026-12-24T03:46:05-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:09-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:05-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Not started: it means a large read of three projects, and the user suggested Fable, whose use needs their go."
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Tutoring form: make it deliver requests",
+      "description": "Purpose: the form cannot send anything yet.\n\nAt a glance: Give the form a real place to post to and test it.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_tutor_page_12-24.txt. Waits for task #1 (the user makes the form; needs their account). Until then the draft shows a prepared email instead of a form that fails.\n\nDone when: a test request sent from the live page arrives in the user's inbox.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 1,
+      "type": "feature",
+      "scope": 2,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:10-07:00",
+      "updated": "2026-12-24T03:46:05-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:10-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:05-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. Until a form service exists the form opens the visitor's email app with the request filled in (checked in Firefox). Needs a Formspree ID (#1) to deliver by itself."
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Website security: audit and hardening",
+      "description": "Purpose: the user does not want the site hacked, spammed or knocked over.\n\nAt a glance: Check what can go wrong with this site, fix what the code can fix, and list what only the user can switch on.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_tutor_page_12-24.txt. The site is static on GitHub Pages; the risks are the accounts (GitHub, domain), form spam and third-party scripts. Report in claude_log/ (not public). Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: a report with each risk, what was done, and the steps left for the user.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "research",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:10-07:00",
+      "updated": "2026-12-24T03:46:05-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:10-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:05-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Report with each risk, its state and the user's steps: claude_log/security_report_2026-12-24.md. No attack or load test was run."
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "title": "One shared disclaimer at the bottom of the relevant pages",
+      "description": "Purpose: every page made with AI should carry the same small note.\n\nAt a glance: One include with the rules-of-the-sites note, the AI note and the address for reporting errors, support@basis-hunter.net.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_writers_page_12-24.txt. One file, _includes/disclaimer.html, used by Problems, News, Writers, Research and Vibe-jects. Work on the branch draft/site-notes-12-24 (worktree .claude/worktrees/site-notes-12-24); nothing goes live before the user approves it.\n\nDone when: all five built pages show it, small and last.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "feature",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:10-07:00",
+      "updated": "2026-12-24T04:06:34-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:10-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T03:46:05-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. _includes/disclaimer.html on every news, writers, research and problems page of the preview (32 pages checked, none missing), and a projects version on Vibe-jects."
+        },
+        {
+          "at": "2026-12-24T04:06:34-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Site commit c4b56ac. _includes/disclaimer.html, small and last, on all the sections' pages in the preview. Draft only: not live until #33 publishes it."
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "title": "Decide: email subscriptions for new problems",
+      "description": "Purpose: the user would like people to get the problems by email.\n\nAt a glance: Choose whether to add email sign-up, and with which service.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_problems_page_12-24.txt. The RSS feed is built (see the Problems task). Email needs a service that keeps readers' addresses: Substack (the user already has one), or a feed-to-email service such as Buttondown. Claude suggests posting through the Substack first.\n\nDone when: a choice is logged here.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 3,
+      "type": "decision",
+      "scope": 0,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:10-07:00",
+      "updated": "2026-12-24T03:27:10-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:10-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Decide: remove the CV from the repository's public history",
+      "description": "Purpose: the site's repository is public, so old copies of the CV with phone and address stay downloadable after the file is removed.\n\nAt a glance: Choose whether to rewrite the repository's history to erase it.\n\nDescription: Rewriting needs a force push of master and breaks existing clones and worktrees; the scheduled jobs that push to this repository must be paused meanwhile. GitHub may keep cached copies until its support clears them. Alternative: leave it.\n\nDone when: a choice is logged here.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 1,
+      "type": "decision",
+      "scope": 0,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "notes-12-24"
+      ],
+      "created": "2026-12-24T03:27:10-07:00",
+      "updated": "2026-12-24T03:27:10-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T03:27:10-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "title": "Publish the website-notes drafts, in order, once the user approves",
+      "description": "Purpose: put the approved drafts live without breaking the automatic jobs.\n\nAt a glance: four draft branches become the live site, in a fixed order.\n\nDescription: only on the user's word, given for each push. 1) personal-website: push the waiting board commit 7560d7d (the news job refuses until then), merge draft/site-notes-12-24, build, commit the board, push master. 2) dossier_project: merge draft/website-notes-12-24 only after the site is live, since its next run publishes. 3) research_aggregator: merge draft/most-relevant. Then stop the preview servers on port 4021. To undo: git revert the merge in that repository and push the site.\n\nDone when: www.basis-hunter.net shows the new Home, News, Writers and Research pages, and the next morning's news run ends ok in ~/.local/state/dossier/run.log.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "chore",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-12-24T04:06:32-07:00",
+      "updated": "2026-12-24T16:48:10-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T04:06:32-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T15:33:56-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Step 1's push of 7560d7d is already done (2026-12-24 04:12). The site draft is now at 262bf1d."
+        },
+        {
+          "at": "2026-12-24T15:36:07-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "A second preview server without caching runs on 100.90.200.14:4022 (.claude/worktrees/preview_server.py); stop it too when publishing."
+        },
+        {
+          "at": "2026-12-24T16:34:45-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Drafts now at 26e617b (site) and 235771c (dossier: Digest titles). Preview: port 4022."
+        },
+        {
+          "at": "2026-12-24T16:36:04-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "The dossier draft is now 518df87: main merged in (two small conflicts), tests pass. All three merge cleanly at 16:4x on 2026-12-24; the dossier's queue runner keeps changing main, so check again before publishing."
+        },
+        {
+          "at": "2026-12-24T16:45:35-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Drafts: site 2d13390, dossier 20b791c (Weekly Writer's Digest; projects most recent first). The user says it all looks great; the push itself waits for their word."
+        },
+        {
+          "at": "2026-12-24T16:48:10-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Site draft now 798de9a (finance dashboard 2024 to present, after Vibe-jects)."
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "title": "Review the website draft and answer its open questions",
+      "description": "Purpose: nothing goes live before the user approves the text.\n\nAt a glance: click through the preview, say what to change, answer a few facts.\n\nDescription: preview http://100.90.200.14:4021/ (Tailscale on). Read the disclaimers, the new Projects entries and the spelling fixes listed in ~/Desktop/claude_log/session_2026-12-24_website_notes.md. Answer: does support@basis-hunter.net exist; GINA student programmer two or three years; Aletheia start and ARM end dates; what was done with TweetyBERT and the finch data, and when; is the finance dashboard Finance_Bot; may Aletheia be described publicly. The Substack address is #9, Formspree #1, email subscriptions #31, the CV in git history #32.\n\nDone when: each question has an answer and the user has said which pages may go live.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "docs",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-12-24T04:06:32-07:00",
+      "updated": "2026-12-24T16:45:35-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T04:06:32-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-24T15:33:56-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Answered in website_update_#2_12-24.txt: support@ works; GINA two years; Aletheia since summer 2025; ARM to June 2026; Aletheia public only in general terms; TweetyBERT summer 2025; the finance dashboard is not Finance_Bot. Front page redone in 262bf1d. Still open: the user's approval of the pages."
+        },
+        {
+          "at": "2026-12-24T16:34:45-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "The user approved the bio changes, publishing the force portrait, the snow sensor caption and the TweetyBERT entry (2026-12-24). Notes #3 are in the preview. Open: approval of the rest, the name Writers Digest."
+        },
+        {
+          "at": "2026-12-24T16:45:35-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "The user, 2026-12-24: 'Otherwise I think this all looks great!' Name settled: Weekly Writer's Digest."
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "title": "Order & Chaos: put the title fix on the website",
+      "description": "Purpose: the title fix is in the code but not in the published map.\n\nAt a glance: rebuild the map and copy it to the site.\n\nDescription: merge fix/map-title (3c11e57) in Jordan_Peterson, rebuild the counts page and the site, run scripts/sync_vibe_jects.sh here, and compare with the live copy first: main's counts.html is newer than the published build, so other changes (left-out book quotes) come with it. Show the user those before publishing.\n\nDone when: a browser test on the website's copy shows heading and tab title change with the idea, and every other difference is listed.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "bug",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-12-24T04:06:32-07:00",
+      "updated": "2026-12-24T04:06:32-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T04:06:32-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "title": "Switch on the account protections the security report lists",
+      "description": "Purpose: the accounts are the realistic way into the site.\n\nAt a glance: a few settings at GitHub and the domain registrar.\n\nDescription: from claude_log/security_report_2026-12-24.md. GitHub: two-factor login, review of SSH keys and tokens, secret scanning, push protection and Dependabot. Registrar: two-factor login, transfer lock, DNSSEC, and GitHub's four A records so that basis-hunter.net without www opens. Claude can walk through each step.\n\nDone when: each setting is on or was refused with a reason, and http://basis-hunter.net/ opens the site.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "chore",
+      "scope": 0,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-12-24T04:06:32-07:00",
+      "updated": "2026-12-24T04:06:32-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T04:06:32-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "title": "ARM project: swap in the better time series plot from the Mac",
+      "description": "Purpose: the home page's ARM row uses example plots until the user has a better one.\n\nAt a glance: copy one good instrument plot from the Mac and put it on the website.\n\nDescription: the user said on 2026-12-24 that they can get it in about two weeks. Copy it to ~/Desktop/arm_mentor_media/, then Claude replaces the figures in _data/featured.yml and the plot in projects.md.\n\nDone when: the home page's ARM row shows the new plot.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "proposed",
+      "priority": 2,
+      "type": "chore",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-12-24T15:33:56-07:00",
+      "updated": "2026-12-24T15:33:56-07:00",
+      "log": [
+        {
+          "at": "2026-12-24T15:33:56-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ],
+      "not_before": "2027-01-07"
     }
   ]
 }
