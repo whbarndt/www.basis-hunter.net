@@ -164,11 +164,14 @@ faq:
   </dl>
 </section>
 
+{%- comment -%} Until _config.yml holds a real Formspree ID the form prepares an email instead of failing. {%- endcomment -%}
+{%- assign formspree = true -%}
+{%- if site.formspree_id == nil or site.formspree_id contains "REPLACE" -%}{%- assign formspree = false -%}{%- endif %}
 <section class="container section section--margin" id="request">
   <h2>Tell me what you're working on</h2>
   <p class="measure">I read every request myself and reply by email, usually within two days. Nothing is booked until we've confirmed a time together.</p>
 
-  <form class="form measure" action="https://formspree.io/f/{{ site.formspree_id }}" method="post" data-request-form>
+  <form class="form measure" {% if formspree %}action="https://formspree.io/f/{{ site.formspree_id }}"{% else %}action="mailto:{{ site.email }}?subject=Tutoring%20request" enctype="text/plain" data-by-email="{{ site.email }}"{% endif %} method="post" data-request-form>
     <div class="form__row">
       <div class="field">
         <label for="name">Name</label>
@@ -248,7 +251,7 @@ faq:
     <input type="hidden" name="_subject" value="New tutoring request via basis-hunter.net">
 
     <div class="form__footer">
-      <button class="btn" type="submit">Send request</button>
+      <button class="btn" type="submit">{% if formspree %}Send request{% else %}Write the email{% endif %}</button>
       <span>Prefer email? <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
     </div>
     <p class="form-error" data-form-error hidden></p>
@@ -274,6 +277,23 @@ faq:
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       error.hidden = true;
+      var address = form.getAttribute("data-by-email");
+      if (address) {                        // no form service yet: open the visitor's own email app
+        if (form.elements._gotcha.value) return;
+        var lines = [];
+        form.querySelectorAll("input[id], select, textarea").forEach(function (field) {
+          if (field.name === "_gotcha" || !field.value) return;
+          var label = form.querySelector('label[for="' + field.id + '"]').firstChild.textContent.trim();
+          lines.push(label + ": " + field.value);
+        });
+        window.location.href = "mailto:" + address + "?subject=" + encodeURIComponent("Tutoring request") +
+          "&body=" + encodeURIComponent(lines.join("\r\n\r\n"));
+        success.querySelector("h3").textContent = "Almost done";
+        successText.textContent = "Your email app should now show the request, ready to send. If nothing opened, write to " + address + ".";
+        success.hidden = false;
+        success.scrollIntoView({ block: "nearest" });
+        return;
+      }
       button.disabled = true;
       var data = new FormData(form);
 

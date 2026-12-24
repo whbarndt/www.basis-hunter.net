@@ -5,18 +5,141 @@ description: Academic, professional, and personal projects, with papers, posters
 permalink: /projects/
 ---
 
-For a succinct look at my academic and professional background, my CV is the place to start. If you have questions about any of these projects, feel free to reach out.
+If you have questions about any of these projects, feel free to reach out.
 
-[Curriculum vitae (PDF)](/assets/William_Hunter_Barndt_CV.pdf) [Email me](mailto:whbarndt@protonmail.com) [LinkedIn](https://www.linkedin.com/in/whbarndt/)
+[Email me](mailto:whbarndt@protonmail.com) [LinkedIn](https://www.linkedin.com/in/whbarndt/)
 {: .links}
 
 On this page
 
-1. [Computer science degree projects](#computer-science-degree-projects)
-2. [Physics degree projects](#physics-degree-projects)
+1. [Graduate school projects](#graduate-school-projects)
+2. [Personal projects](#personal-projects)
 3. [Professional projects](#professional-projects)
-4. [Personal projects](#personal-projects)
+4. [Physics degree projects](#physics-degree-projects)
+5. [Computer science degree projects](#computer-science-degree-projects)
 
+## Graduate School Projects
+
+### Aletheia Force Portraits
+2024 – present <!-- TODO (Hunter): the start date is a guess -->
+{: .meta}
+
+![Drawing of a force portrait: a looping curve that nearly repeats itself, stride after stride](/assets/img/art/force-portrait.svg){: width="800" height="500" loading="lazy"}
+{: .figure}
+
+My main project in the Richard Taylor Lab at the University of Oregon. A small sensor worn at the waist records the acceleration of the body in three directions while someone runs or walks on a treadmill. Plotted against each other, the three directions trace a looping shape, the force portrait. I measure the fractal dimension of that shape, how much it varies from stride to stride, and how far those numbers can be trusted. A paper on the methods is in progress. The picture above is a drawing, not a recording.
+
+### Finch Song and TweetyBERT
+<!-- TODO (Hunter): dates, the group you did this with, and what you did with the finch data -->
+Work with finch song data and [TweetyBERT](https://github.com/georgevenven/tweety_bert), a model that learns the units of birdsong from recordings without being given labels.
+
+## Personal Projects
+
+### Personal Finance Analysis Dashboard
+2026
+{: .meta}
+
+A dashboard and set of Python tools I use to analyse markets and test trading ideas on past data before risking anything on them. It is private.
+
+### Vibe-jects
+2026
+{: .meta}
+
+Side projects I made with Claude, an AI model. All of them are still in progress.
+
+{% for project in site.data.vibejects %}- [{{ project.title }}]({{ project.url }}): {{ project.subtitle }}
+{% endfor %}
+
+### How Do Americans Use Their Time? A Systematic Investigation using the American Time Use Survey (ATUS)
+Aug 2023 – <!-- TODO: add an end date, or change to "present" if this is still active -->
+{: .meta}
+
+See my GitHub for the project's progress:
+
+[See GitHub](https://github.com/whbarndt/atus-analysis)
+{: .links}
+
+## Professional Projects
+
+### Historical Remotely Sensed Snowpack Assessment of the Chena Basin in Alaska During the Snow Depletion Period
+Summer 2021 – Fall 2022
+{: .meta}
+
+![The AMS 2023 poster](/assets/img/work/snow-poster.jpg){: width="1300" height="813" loading="lazy"}
+{: .figure}
+
+See the poster I presented at AMS 2023:
+
+[Download poster (PDF)](/assets/new-poster_draft-ams2023_post_con_fixes.pdf)
+{: .links}
+
+### Snow Hydrology: The Study of Snow's Role in the Water Cycle
+July 2023 – <!-- TODO: add the end date of the ARM associate mentor role -->
+{: .meta}
+
+I worked as an Associate Mentor with the [Department of Energy, Atmospheric Radiation Measurement (ARM) Program](https://www.arm.gov), helping process and analyze data from the North Slope of Alaska research facility. You can find the instruments I helped mentor [here](https://www.arm.gov/connect-with-arm/organization/instrument-mentors/list).
+
+The goals of this project were to understand the operational capacities of each instrument and analyze their use scientifically. My project advisors and I also wanted to create a schema combining the information from each instrument, to identify the different types of snow events that occur in the North Slope of Alaska environment and help study what a snow season looks like up in the North.
+
+## Physics Degree Projects
+
+### Analysis of Simulated IceTop Detector Data to Study the Behavior of Snow Attenuation on Cosmic Ray Signals in the Detector
+Fall 2018 – Spring 2019
+{: .meta}
+
+Undergraduate research with Dr. Katherine Rawlins at the University of Alaska Anchorage, analyzing simulated IceTop data to understand how snow cover attenuates cosmic-ray signals in the detector.
+
+### Plasma Physics Lab, University of Alaska Anchorage
+Fall 2019 – Fall 2022
+{: .meta}
+
+#### Studying the Properties of the Corona Discharge Phenomena under a Magnetic Field
+Fall 2019 – Fall 2021
+{: .meta}
+
+![Diagram of the corona discharge setup from the project proposal](/assets/img/work/corona-setup.jpg){: width="925" height="678" loading="lazy"}
+{: .figure}
+
+As a part of the UAA Plasma Lab, I helped research the properties of the corona discharge under a magnetic field. I created simulations and models using the COMSOL software so that it would be possible to compare to our in-person corona discharge setup. I was awarded the 2020 Alaska Space Grant Apprenticeship (ASGA) to work on this project.
+
+[Download ASGA project proposal (PDF)](/assets/ASGA-WHB.pdf)
+{: .links}
+
+#### Other Smaller Projects
+Fall 2021 – Fall 2022
+{: .meta}
+
+In the latter part of my time at the Plasma Physics Lab, I worked further on COMSOL models, however, started pursuing other model creations in VSim to expand research on the plasma discharge conditions and started assisting in the Multi-Pole Plasma Trap project in the lab.
+
+### 1D Alfvén Wave Magnetohydrodynamic Simulation
+Spring 2021
+{: .meta}
+
+Created a 1-D plasma Alfvén wave simulation in Python to gain a better understanding of the physical and mathematical principles that govern magnetohydrodynamic (MHD) systems, as well as understanding how to work with programming partial differential equations in systems.
+
+[See GitHub](https://github.com/whbarndt/MHD-Alfven-Wave-1D-Sim)
+{: .links}
+
+### Jupyter Notebook of Symbolic Legendre Function (and Other Differential Equation Solutions) Generation
+Fall 2022
+{: .meta}
+
+Created a Jupyter Notebook in Python to easily generate Legendre polynomials and other types of differential equation solutions (Bessel, Laguerre, and more) using SymPy.
+
+[See GitHub](https://github.com/whbarndt/physics-classes-notebooks)
+{: .links}
+
+### Capstone Project: Investigating the Performance of a Semi-Professional Magnetometer for Space Weather Research: 13 Years of Measurements from a Backyard in Anchorage
+Fall 2022 – Spring 2023
+{: .meta}
+
+![Bar chart from the paper comparing two magnetometers by year, with the sunspot number behind](/assets/img/work/magnetometer.jpg){: width="1100" height="733" loading="lazy"}
+{: .figure}
+
+See my paper published in the Journal of the Society of Amateur Radio Astronomers (Sept–Oct issue) and the slides from my physics capstone presentation below:
+
+[See GitHub](https://github.com/whbarndt/samIII-magnetometer-data-analysis) [Download slides (PPTX)](/assets/Investigating_the_Performance_of_a_Semi-Professional_Magnetometer.pptx) [Download publication (PDF)](/assets/PHYS_F400_Capstone_Report_Reeve2.pdf)
+{: .links}
 
 ## Computer Science Degree Projects
 
@@ -97,97 +220,4 @@ Created a web app that allows for upload and test of images on if there is a fir
 Download the computer science capstone project presentation and the paper (before publication edits) below:
 
 [See GitHub](https://github.com/akdasUAF/ForestFireDetection) [Download slides (PPTX)](/assets/Forest_Fire_Detection_through_Deep_Learning_Formal_Presentation.pptx) [Download paper (PDF, pre-publication)](/assets/Forest_Fire_Detection_using_Deep_Learning.pdf)
-{: .links}
-
-## Physics Degree Projects
-
-### Analysis of Simulated IceTop Detector Data to Study the Behavior of Snow Attenuation on Cosmic Ray Signals in the Detector
-Fall 2018 – Spring 2019
-{: .meta}
-
-Undergraduate research with Dr. Katherine Rawlins at the University of Alaska Anchorage, analyzing simulated IceTop data to understand how snow cover attenuates cosmic-ray signals in the detector.
-
-### Plasma Physics Lab, University of Alaska Anchorage
-Fall 2019 – Fall 2022
-{: .meta}
-
-#### Studying the Properties of the Corona Discharge Phenomena under a Magnetic Field
-Fall 2019 – Fall 2021
-{: .meta}
-
-![Diagram of the corona discharge setup from the project proposal](/assets/img/work/corona-setup.jpg){: width="925" height="678" loading="lazy"}
-{: .figure}
-
-As a part of the UAA Plasma Lab, I helped research the properties of the corona discharge under a magnetic field. I created simulations and models using the COMSOL software so that it would be possible to compare to our in-person corona discharge setup. I was awarded the 2020 Alaska Space Grant Apprenticeship (ASGA) to work on this project.
-
-[Download ASGA project proposal (PDF)](/assets/ASGA-WHB.pdf)
-{: .links}
-
-#### Other Smaller Projects
-Fall 2021 – Fall 2022
-{: .meta}
-
-In the latter part of my time at the Plasma Physics Lab, I worked further on COMSOL models, however, started pursuing other model creations in VSim to expand research on the plasma discharge conditions and started assisting in the Multi-Pole Plasma Trap project in the lab.
-
-### 1D Alfvén Wave Magnetohydrodynamic Simulation
-Spring 2021
-{: .meta}
-
-Created a 1-D plasma Alfvén wave simulation in Python to gain a better understanding of the physical and mathematical principles that govern magnetohydrodynamic (MHD) systems, as well as understanding how to work with programming partial differential equations in systems.
-
-[See GitHub](https://github.com/whbarndt/MHD-Alfven-Wave-1D-Sim)
-{: .links}
-
-### Jupyter Notebook of Symbolic Legendre Function (and Other Differential Equation Solutions) Generation
-Fall 2022
-{: .meta}
-
-Created a Jupyter Notebook in Python to easily generate Legendre polynomials and other types of differential equation solutions (Bessel, Laguerre, and more) using SymPy.
-
-[See GitHub](https://github.com/whbarndt/physics-classes-notebooks)
-{: .links}
-
-### Capstone Project: Investigating the Performance of a Semi-Professional Magnetometer for Space Weather Research: 13 Years of Measurements from a Backyard in Anchorage
-Fall 2022 – Spring 2023
-{: .meta}
-
-![Bar chart from the paper comparing two magnetometers by year, with the sunspot number behind](/assets/img/work/magnetometer.jpg){: width="1100" height="733" loading="lazy"}
-{: .figure}
-
-See my paper published in the Journal of the Society of Amateur Radio Astronomers (Sept–Oct issue) and the slides from my physics capstone presentation below:
-
-[See GitHub](https://github.com/whbarndt/samIII-magnetometer-data-analysis) [Download slides (PPTX)](/assets/Investigating_the_Performance_of_a_Semi-Professional_Magnetometer.pptx) [Download publication (PDF)](/assets/PHYS_F400_Capstone_Report_Reeve2.pdf)
-{: .links}
-
-## Professional Projects
-
-### Historical Remotely Sensed Snowpack Assessment of the Chena Basin in Alaska During the Snow Depletion Period
-Summer 2021 – Fall 2022
-{: .meta}
-
-![The AMS 2023 poster](/assets/img/work/snow-poster.jpg){: width="1300" height="813" loading="lazy"}
-{: .figure}
-
-See the poster I presented at AMS 2023:
-
-[Download poster (PDF)](/assets/new-poster_draft-ams2023_post_con_fixes.pdf)
-{: .links}
-
-### Snow Hydrology: The Study of Snow's Role in the Water Cycle
-July 2023 – <!-- TODO: add the end date of the ARM associate mentor role -->
-{: .meta}
-
-I worked as an Associate Mentor with the [Department of Energy, Atmospheric Radiation Measurement (ARM) Program](https://www.arm.gov), helping process and analyze data from the North Slope of Alaska research facility. You can find the instruments I helped mentor [here](https://www.arm.gov/connect-with-arm/organization/instrument-mentors/list).
-
-The goals of this project were to understand the operational capacities of each instrument and analyze their use scientifically. My project advisors and I also wanted to create a schema combining the information from each instrument, to identify the different types of snow events that occur in the North Slope of Alaska environment and help study what a snow season looks like up in the North.
-
-## Personal Projects
-
-### How Do Americans Use Their Time? A Systematic Investigation using the American Time Use Survey (ATUS)
-Aug 2023 – <!-- TODO: add an end date, or change to "present" if this is still active -->
-{: .meta}
-
-See my GitHub for the project's progress:
-
-[See GitHub](https://github.com/whbarndt/atus-analysis)
 {: .links}

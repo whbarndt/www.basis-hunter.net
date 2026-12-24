@@ -1,11 +1,14 @@
 <!doctype html>
 <html lang="{{ site.lang | default: 'en' }}">
 {% include head.html %}
-<body>
+<body{% if page.skin %} class="skin-{{ page.skin }}"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
   {% include nav.html %}
   <main id="main">
     {{ content }}
+    {%- if page.disclaimer %}
+    {% include disclaimer.html %}
+    {%- endif %}
   </main>
   {% include footer.html %}
 </body>

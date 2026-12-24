@@ -5,7 +5,8 @@ layout: default
 The news pages. news/*.html are written by ~/Desktop/dossier_project
 (python3 -m dossier news-page); edit them there, not here. Styles: _sass/_news.scss.
 {%- endcomment -%}
-<div class="band">
+<div class="band{% if page.art %} band--art{% endif %}">
+  {%- include band-art.html %}
   <div class="container band__copy">
     {%- if page.eyebrow %}
     <p class="eyebrow">{{ page.eyebrow }}</p>

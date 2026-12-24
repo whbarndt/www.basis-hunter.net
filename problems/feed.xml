@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /problems/feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+New problems, for feed readers. A week of daily problems is published at once and the page holds
+back the days to come, so an entry here only announces the week and never carries a problem.
+{%- endcomment %}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Problems, by Hunter Barndt</title>
+<link>{{ '/problems/' | absolute_url }}</link>
+<atom:link href="{{ '/problems/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+<description>A longer physics problem every week and a short one every day.</description>
+<language>en</language>
+{%- for post in site.posts limit: 20 %}
+<item>
+<title>{% if post.potw %}Problem of the Week #{{ post.potw.number }}: {% endif %}{{ post.title | xml_escape }}</title>
+<link>{{ post.url | absolute_url }}</link>
+<guid isPermaLink="true">{{ post.url | absolute_url }}</guid>
+<pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+<description>{% if post.potw %}{{ post.description | default: post.title | xml_escape }}{% else %}Seven short problems, one a day from Monday to Sunday.{% endif %}</description>
+</item>
+{%- endfor %}
+</channel>
+</rss>

@@ -13,7 +13,6 @@ permalink: /
     <p class="links">
       <a href="{{ '/projects/' | relative_url }}">See my work</a>
       <a href="{{ '/tutoring/' | relative_url }}">Tutoring in Eugene</a>
-      <a href="{{ '/assets/William_Hunter_Barndt_CV.pdf' | relative_url }}">CV (PDF)</a>
     </p>
   </div>
 </div>
@@ -25,9 +24,9 @@ permalink: /
   <img src="{{ headshot.path | relative_url }}" alt="Hunter Barndt" width="800" height="800">
   {%- endif %}
   <div class="measure stack">
-    <p>I'm a physics PhD student at the University of Oregon. Since 2024 I've also been a graduate teaching assistant in the physics department, running intro physics tutorials and labs.</p>
-    <p>Before Oregon I earned a B.S. in Physics (Computational) and a B.S. in Computer Science at the University of Alaska Fairbanks, graduating cum laude in 2023. Along the way I worked as a geophysical research scientist with the Geographic Information Network of Alaska at UAF's Geophysical Institute, wrote research code for snow and space-weather groups, built plasma simulations at the University of Alaska Anchorage, and tutored physics there.</p>
-    <p>This site's name comes from an old bio of mine, "hunting for the basis vectors of the universe." It is still a fair description of how I like to work: find the few simple pieces that everything else is built from.</p>
+    <p>Hello! My name is Hunter Barndt. I am a graduate student at the University of Oregon and a part of the Richard Taylor Lab, studying fractals and non-linear dynamics in biological systems. Since 2024 I've also been a graduate teaching assistant in the physics department, running labs, tutorials, and the occasional lecture.</p>
+    <p>Before I started my graduate program at UO, I worked at GINA (Geographic Information Network of Alaska) at the Geophysical Institute at the University of Alaska Fairbanks, one year as a geophysical research scientist and three years as a student programmer while pursuing my B.S. in Physics (Computational) and B.S. in Computer Science. I worked on various research projects during my undergrad career as well: working with a space-weather group analyzing magnetometer data, building plasma simulations in COMSOL, analyzing cosmic ray data from IceTop, and more.</p>
+    <p>This site's name stems from a principle I like to use when looking at things in the world, and an old bio of mine, "hunting for the basis vectors of the universe". Essentially, looking for the simplest, most practical pieces that everything else is built on. I think this helps with my curiosity with things.</p>
   </div>
   {%- if site.data.photos.size > 0 %}
   </div>
@@ -46,7 +45,7 @@ permalink: /
 
 <section class="container section" id="work">
   <h2>Projects and research</h2>
-  <p class="measure">A few pieces from my degrees and research jobs. The <a href="{{ '/projects/' | relative_url }}">full project list</a> has the rest, with papers, posters, and slides.</p>
+  <p class="measure">A few pieces of my research and professional work. The <a href="{{ '/projects/' | relative_url }}">full project list</a> has the rest, with papers, posters, and slides.</p>
   <ul class="works">
     {%- for project in site.data.featured %}
     <li>
@@ -109,14 +108,14 @@ permalink: /
 
 <section class="tint" id="tutoring">
   <div class="container">
-  <h2>Physics, math, and computer science help in Eugene</h2>
-  <p class="measure">One-on-one sessions for high-school and university students, in person on or near the University of Oregon campus. I TA intro physics at UO, hold degrees in both physics and computer science, and can also show you how to use AI tools like Claude to study more effectively.</p>
+  <h2>Physics, math, computer science, and AI tooling help in Eugene</h2>
+  <p class="measure">One-on-one sessions for high-school and university students, in Eugene or on the UO campus. I have TA'd both intro and undergraduate physics classes at UO.</p>
   <p class="links"><a href="{{ '/tutoring/#request' | relative_url }}">Request a session</a></p>
   </div>
 </section>
 
 <section class="container section" id="contact">
-  <h2>Get in touch</h2>
-  <p class="measure">Email is the fastest way to reach me, whether it's about research, a project, or tutoring.</p>
+  <h2>Get in touch!</h2>
+  <p class="measure">If you have any questions, comments, or concerns, whether it's about research, a project, or tutoring, email me!</p>
   <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
 </section>
