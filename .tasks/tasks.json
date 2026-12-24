@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_id": 15,
+  "next_id": 16,
   "tasks": [
     {
       "id": 1,
@@ -350,7 +350,7 @@
       "description": "Purpose: the user wants their side projects made with Claude (the Jordan Peterson idea map, Scale, What Note Comes Next) together under their own tab, beside Projects (the user, 2026-12-20).\n\nAt a glance: a new item in the site's top menu opens a page listing those projects, each with a short description and a link to its pages, which are copied into the site as they are.\n\nDescription: add a nav entry in _config.yml next to Projects and a page that lists the projects; the tab's name and every line of text are drafted by Claude and approved by the user before anything is pushed. Bring the pages in the way the draft branch draft/scale-music-pages does (scripts/sync_side_projects.sh copies each project's finished static pages byte for byte); that branch, waiting since 2026-12-05, holds Scale and What Note Comes Next and would be merged into this. The Jordan Peterson pages come from that project (its task #5). Build locally with the commands in CLAUDE.md and look at it in headless Firefox at phone and desktop width. Push only when the user says.\n\nDone when: (1) the local build shows the tab in the menu and its page lists each project with a working link, at phone and desktop width (screenshots); (2) the user has approved the tab's name and text; (3) after the user says to push, https://www.basis-hunter.net shows the tab.",
       "assignee": "claude",
       "assigner": "claude",
-      "status": "proposed",
+      "status": "open",
       "priority": 2,
       "type": "feature",
       "scope": 3,
@@ -360,7 +360,7 @@
       "last_done": null,
       "tags": [],
       "created": "2026-12-20T16:01:39-07:00",
-      "updated": "2026-12-21T00:24:01-07:00",
+      "updated": "2026-12-22T13:39:04-07:00",
       "log": [
         {
           "at": "2026-12-20T16:01:39-07:00",
@@ -384,6 +384,66 @@
           "by": "claude",
           "event": "note",
           "note": "The user, 2026-12-21: the tab is called Vibe-jects (was Vibe-Coded); folder vibe-jects/, script scripts/sync_vibe_jects.sh. The user liked the tab text ('That sounds great!'); push still waits for their word."
+        },
+        {
+          "at": "2026-12-21T02:56:02-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Pushed 2026-12-21 (b3da854, 035736f, ccb99ee, split by site after a single 21 MB push was cut off twice): Scale and What Note Comes Next live under /vibe-jects/, with the approved disclaimer."
+        },
+        {
+          "at": "2026-12-22T13:39:04-07:00",
+          "by": "me",
+          "event": "accepted"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Verify basis-hunter.net in Proton and finish the claude@ email setup",
+      "description": "Purpose: Claude gets an email address of its own on the site's domain, and every email it sends waits for the user's approval.\n\nAt a glance: get Proton to accept the domain, copy its mail records into the domain's DNS, create the address and a sending token.\n\nDescription: 1. Proton, Settings, Domain names, Review next to basis-hunter.net (not .com), Verify tab, Next; the new code was already live in public DNS on 2026-12-21 at 23:28. 2. Add the address claude under Addresses. 3. Copy the MX (2), SPF (1), DKIM (3) and DMARC (1) records from Proton into Squarespace's DNS page; leave the www record alone, it runs the website. 4. Settings, IMAP/SMTP, SMTP tokens, Generate token for the claude address; save it with the command in the Desktop session log session_2026-12-21_claude_own_email, never in a chat or in this public repository. 5. Delete the basis-hunter.com entry in Proton. 6. Tell Claude in a Desktop session: it checks the records and builds the send command.\n\nDone when: Proton shows basis-hunter.net as verified with MX, SPF, DKIM and DMARC accepted, and a test email the user approved has arrived from the claude address.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 1,
+      "type": "chore",
+      "scope": 0,
+      "model": null,
+      "due": "2026-12-22",
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-12-21T23:29:12-07:00",
+      "updated": "2026-12-22T00:22:40-07:00",
+      "log": [
+        {
+          "at": "2026-12-21T23:29:12-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-21T23:59:32-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Proton verified basis-hunter.net on 2026-12-21 (the user, 23:59). Left: address, MX, SPF, DKIM, DMARC, token, test email."
+        },
+        {
+          "at": "2026-12-22T00:13:17-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "MX, SPF, three DKIM and DMARC records are live and correct (checked at the nameserver 2026-12-22 00:13); the .com entry is deleted. Left: claude address if not made, token saved, send command, test email."
+        },
+        {
+          "at": "2026-12-22T00:19:05-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Token saved, Proton login works, send command built (~/.local/bin/claude-mail). Left: the user approves the test email and it arrives."
+        },
+        {
+          "at": "2026-12-22T00:22:40-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Domain verified, mail records live, claude-mail built; the user confirmed the test email arrived at their Proton address (2026-12-22 00:22)."
         }
       ]
     }
