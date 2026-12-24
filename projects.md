@@ -37,12 +37,6 @@ I analyzed finch song with [TweetyBERT](https://github.com/georgevenven/tweety_b
 
 ## Personal Projects
 
-### Personal Finance Analysis Dashboard
-2026
-{: .meta}
-
-My own code for analyzing my personal finances, with a dashboard to see the results. It is private.
-
 ### Vibe-jects
 2026
 {: .meta}
@@ -51,6 +45,12 @@ Side projects I made with Claude, an AI model. All of them are still in progress
 
 {% for project in site.data.vibejects %}- [{{ project.title }}]({{ project.url }}): {{ project.subtitle }}
 {% endfor %}
+
+### Personal Finance Analysis Dashboard
+2024 – present
+{: .meta}
+
+My own code for analyzing my personal finances, with a dashboard to see the results. It is private.
 
 ### How Do Americans Use Their Time? A Systematic Investigation using the American Time Use Survey (ATUS)
 Aug 2023 – present, on pause
