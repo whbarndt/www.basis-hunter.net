@@ -21,17 +21,19 @@ On this page
 ## Graduate School Projects
 
 ### Aletheia Force Portraits
-2024 – present <!-- TODO (Hunter): the start date is a guess -->
+Summer 2025 – present
 {: .meta}
 
-![Drawing of a force portrait: a looping curve that nearly repeats itself, stride after stride](/assets/img/art/force-portrait.svg){: width="800" height="500" loading="lazy"}
+![A runner's force portrait: glowing loops on black, drawn over and over, stride after stride](/assets/img/work/force-portrait.jpg){: width="1158" height="724" loading="lazy"}
 {: .figure}
 
-My main project in the Richard Taylor Lab at the University of Oregon. A small sensor worn at the waist records the acceleration of the body in three directions while someone runs or walks on a treadmill. Plotted against each other, the three directions trace a looping shape, the force portrait. I measure the fractal dimension of that shape, how much it varies from stride to stride, and how far those numbers can be trusted. A paper on the methods is in progress. The picture above is a drawing, not a recording.
+My main project in the Richard Taylor Lab at the University of Oregon. A small sensor records the acceleration of the body in three directions while someone runs. Plotted against each other, the three directions trace a looping shape, the force portrait, and I study its fractal geometry. The picture is a real force portrait, seen from above; it is brighter where the path passes more often.
 
 ### Finch Song and TweetyBERT
-<!-- TODO (Hunter): dates, the group you did this with, and what you did with the finch data -->
-Work with finch song data and [TweetyBERT](https://github.com/georgevenven/tweety_bert), a model that learns the units of birdsong from recordings without being given labels.
+Summer 2025
+{: .meta}
+
+I analyzed finch song with [TweetyBERT](https://github.com/georgevenven/tweety_bert), a model that learns the units of birdsong from recordings without being given labels. I made a UMAP, a two-dimensional map, of what the model had learned, and compared it with the one for canary song, which is much more complex.
 
 ## Personal Projects
 
@@ -39,7 +41,7 @@ Work with finch song data and [TweetyBERT](https://github.com/georgevenven/tweet
 2026
 {: .meta}
 
-A dashboard and set of Python tools I use to analyse markets and test trading ideas on past data before risking anything on them. It is private.
+My own code for analyzing my personal finances, with a dashboard to see the results. It is private.
 
 ### Vibe-jects
 2026
@@ -74,12 +76,17 @@ See the poster I presented at AMS 2023:
 {: .links}
 
 ### Snow Hydrology: The Study of Snow's Role in the Water Cycle
-July 2023 – <!-- TODO: add the end date of the ARM associate mentor role -->
+July 2023 – June 2026
 {: .meta}
 
 I worked as an Associate Mentor with the [Department of Energy, Atmospheric Radiation Measurement (ARM) Program](https://www.arm.gov), helping process and analyze data from the North Slope of Alaska research facility. You can find the instruments I helped mentor [here](https://www.arm.gov/connect-with-arm/organization/instrument-mentors/list).
 
 The goals of this project were to understand the operational capacities of each instrument and analyze their use scientifically. My project advisors and I also wanted to create a schema combining the information from each instrument, to identify the different types of snow events that occur in the North Slope of Alaska environment and help study what a snow season looks like up in the North.
+
+![Time series from nine snow sensors over eight days; most lines rise together, then level off](/assets/img/work/arm-snow-sensors.png){: width="1600" loading="lazy"}
+{: .figure}
+
+Snow sensors on the North Slope, 15 to 23 June 2026: the distance down to the snow, which grows as it melts. Plot: ARM Data Quality Office.
 
 ## Physics Degree Projects
 

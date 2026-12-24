@@ -17,7 +17,8 @@ permalink: /
   </div>
 </div>
 
-<section class="container section" id="about">
+<section class="stripe" id="about">
+<div class="container section">
   <h2>A bit about me</h2>
   <div class="about">
   {%- if headshot %}
@@ -25,8 +26,8 @@ permalink: /
   {%- endif %}
   <div class="measure stack">
     <p>Hello! My name is Hunter Barndt. I am a graduate student at the University of Oregon and a part of the Richard Taylor Lab, studying fractals and non-linear dynamics in biological systems. Since 2024 I've also been a graduate teaching assistant in the physics department, running labs, tutorials, and the occasional lecture.</p>
-    <p>Before I started my graduate program at UO, I worked at GINA (Geographic Information Network of Alaska) at the Geophysical Institute at the University of Alaska Fairbanks, one year as a geophysical research scientist and three years as a student programmer while pursuing my B.S. in Physics (Computational) and B.S. in Computer Science. I worked on various research projects during my undergrad career as well: working with a space-weather group analyzing magnetometer data, building plasma simulations in COMSOL, analyzing cosmic ray data from IceTop, and more.</p>
-    <p>This site's name stems from a principle I like to use when looking at things in the world, and an old bio of mine, "hunting for the basis vectors of the universe". Essentially, looking for the simplest, most practical pieces that everything else is built on. I think this helps with my curiosity with things.</p>
+    <p>Before I started my graduate program at UO, I worked at GINA (Geographic Information Network of Alaska) at the Geophysical Institute at the University of Alaska Fairbanks, one year as a geophysical research scientist and two years as a student programmer while pursuing my B.S. in Physics (Computational) and B.S. in Computer Science. I worked on various research projects during my undergrad career as well: working with a space-weather group analyzing magnetometer data, building plasma simulations in COMSOL, analyzing cosmic ray data from IceTop, and more.</p>
+    <p>This site's name stems from a principle I like to use when looking at things in the world, and an old bio of mine, "hunting for the basis vectors of the universe". Essentially, looking for the simplest, most practical pieces that everything else is built on. I think this helps with always finding curiosity in everything I do.</p>
   </div>
   {%- if site.data.photos.size > 0 %}
   </div>
@@ -41,15 +42,19 @@ permalink: /
     {%- endfor %}
   </div>
   {%- endif %}
+</div>
 </section>
 
-<section class="container section" id="work">
+<section class="stripe stripe--tint" id="work">
+<div class="container section">
   <h2>Projects and research</h2>
-  <p class="measure">A few pieces of my research and professional work. The <a href="{{ '/projects/' | relative_url }}">full project list</a> has the rest, with papers, posters, and slides.</p>
-  <ul class="works">
-    {%- for project in site.data.featured %}
-    <li>
-      <a class="works__image" href="{{ project.links.last.url }}"><img src="{{ project.image }}" alt="{{ project.image_alt }}" loading="lazy"></a>
+  <p class="measure">A few pieces of my research and professional work. The rest are on the projects page, with papers, posters, and slides.</p>
+  {%- for project in site.data.featured %}
+  <article class="feature{% if project.wide %} feature--wide{% endif %}">
+    {%- if project.image %}
+    <a class="works__image" href="{{ project.links.last.url }}"><img src="{{ project.image }}" alt="{{ project.image_alt }}" width="{{ project.width }}" height="{{ project.height }}" loading="lazy"></a>
+    {%- endif %}
+    <div class="feature__text">
       <h3>{{ project.title }}</h3>
       <p class="meta">{{ project.year }}. {{ project.context }}</p>
       <p>{{ project.blurb }}</p>
@@ -58,12 +63,26 @@ permalink: /
         <a href="{{ link.url }}">{{ link.label }}</a>
         {%- endfor %}
       </p>
-    </li>
-    {%- endfor %}
-  </ul>
+    </div>
+    {%- if project.figures %}
+    <div class="plots">
+      {%- for fig in project.figures %}
+      <figure>
+        <a href="{{ fig.image }}"><img src="{{ fig.image }}" alt="{{ fig.alt }}" loading="lazy"></a>
+        <figcaption>{{ fig.caption }}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+    <p class="meta">{{ project.credit }}</p>
+    {%- endif %}
+  </article>
+  {%- endfor %}
+  <p class="links"><a href="{{ '/projects/' | relative_url }}">See all projects</a></p>
+</div>
 </section>
 
-<section class="container section" id="vibe-jects">
+<section class="stripe" id="vibe-jects">
+<div class="container section">
   <h2><a href="{{ '/vibe-jects/' | relative_url }}">Vibe-jects</a></h2>
   <p class="measure">Side projects I made with Claude, an AI model.</p>
   <ul class="works works--three">
@@ -75,9 +94,11 @@ permalink: /
     </li>
     {%- endfor %}
   </ul>
+</div>
 </section>
 
-<section class="container section" id="problems">
+<section class="stripe stripe--tint" id="problems">
+<div class="container section">
   <h2>Problems to try</h2>
   <p class="measure">A longer physics problem every week and a short one every day, each with its answer. They are all on the <a href="{{ '/problems/' | relative_url }}">problems page</a>.</p>
   <ul class="entries entries--two">
@@ -104,18 +125,21 @@ permalink: /
       </div>
     </li>
   </ul>
+</div>
 </section>
 
-<section class="tint" id="tutoring">
-  <div class="container">
+<section class="stripe stripe--accent" id="tutoring">
+  <div class="container section">
   <h2>Physics, math, computer science, and AI tooling help in Eugene</h2>
   <p class="measure">One-on-one sessions for high-school and university students, in Eugene or on the UO campus. I have TA'd both intro and undergraduate physics classes at UO.</p>
   <p class="links"><a href="{{ '/tutoring/#request' | relative_url }}">Request a session</a></p>
   </div>
 </section>
 
-<section class="container section" id="contact">
+<section class="stripe" id="contact">
+<div class="container section">
   <h2>Get in touch!</h2>
   <p class="measure">If you have any questions, comments, or concerns, whether it's about research, a project, or tutoring, email me!</p>
   <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+</div>
 </section>

@@ -356,3 +356,93 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
 }
+
+// The home page's sections -----------------------------------------------
+// Bands of colour with a thin line between them tell the sections apart (the user, 2026-12-24).
+
+.stripe {
+  border-top: 1px solid var(--border);
+
+  > .section {
+    padding-block: var(--space-7);
+  }
+}
+
+.band + .stripe {
+  border-top: 0;
+}
+
+.stripe--tint {
+  background: var(--bg-subtle);
+}
+
+.stripe--accent {
+  background: var(--accent-soft);
+}
+
+// A project with a row of its own ----------------------------------------
+
+.feature {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+
+  > * {
+    min-width: 0;
+  }
+
+  .feature__text > * + * {
+    margin-top: var(--space-2);
+  }
+
+  .feature__text {
+    max-width: var(--prose);
+  }
+}
+
+.section > .feature {
+  margin-top: var(--space-5);
+}
+
+.section > .feature + .feature {
+  margin-top: var(--space-7);
+}
+
+.plots {
+  display: grid;
+  gap: var(--space-4);
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #ffffff;
+    border: 1px solid var(--border);
+  }
+
+  figcaption {
+    margin-top: var(--space-1);
+    font-size: var(--text-xs);
+    line-height: 1.3;
+    color: var(--text-muted);
+  }
+}
+
+@media (min-width: 48rem) {
+  .feature:not(.feature--wide) {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  // One large plot, three small ones under it.
+  .plots {
+    grid-template-columns: repeat(3, 1fr);
+
+    figure:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
