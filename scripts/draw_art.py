@@ -164,31 +164,6 @@ def laboratory():
     svg("laboratory.svg", "".join(b), defs)
 
 
-def alaska_flag():
-    """The Big Dipper and the North Star, the stars of Alaska's flag, from their real places in the sky (J2000,
-    seen from the ground), turned so that the North Star stands at the upper right as on the flag."""
-    sky = {"Alkaid": (206.885, 49.313), "Mizar": (200.981, 54.925), "Alioth": (193.507, 55.960), "Megrez": (183.857, 57.033),
-           "Phecda": (178.458, 53.695), "Merak": (165.460, 56.382), "Dubhe": (165.932, 61.751), "Polaris": (37.955, 89.264)}
-    ra0, de0 = math.radians(185), math.radians(66)
-    flat = {}
-    for name, (ra, de) in sky.items():                                      # gnomonic projection; east is to the left
-        ra, de = math.radians(ra), math.radians(de)
-        c = math.sin(de0) * math.sin(de) + math.cos(de0) * math.cos(de) * math.cos(ra - ra0)
-        flat[name] = (-math.cos(de) * math.sin(ra - ra0) / c,
-                      -(math.cos(de0) * math.sin(de) - math.sin(de0) * math.cos(de) * math.cos(ra - ra0)) / c)
-    turn = math.radians(38)
-    flat = {n: (x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)) for n, (x, y) in flat.items()}
-    x0, x1 = min(x for x, _ in flat.values()), max(x for x, _ in flat.values())
-    y0, y1 = min(y for _, y in flat.values()), max(y for _, y in flat.values())
-    k = min(290 / (x1 - x0), 145 / (y1 - y0))
-    stars = [(24 + k * (x - x0), 24 + k * (y - y0), 19 if n == "Polaris" else 12) for n, (x, y) in flat.items()]
-
-    def star(x, y, r):
-        p = [(x + (r if k % 2 == 0 else r * .382) * math.sin(math.pi * k / 5), y - (r if k % 2 == 0 else r * .382) * math.cos(math.pi * k / 5)) for k in range(10)]
-        return f'<path d="{path(p, True)}" fill="#ffb612"/>'
-    svg("alaska-stars.svg", "".join(star(*s) for s in stars), w=340, h=190)
-
-
 def force_portrait():
     """A made-up closed curve that wanders a little from stride to stride: a drawing of the idea, not a recording."""
     rng, body, strides = np.random.default_rng(11), [], 26
@@ -219,5 +194,5 @@ def snow_station():
 
 
 if __name__ == "__main__":
-    for draw in (chalkboard, newspapers, book_and_pen, laboratory, alaska_flag, force_portrait, snow_station):
+    for draw in (chalkboard, newspapers, book_and_pen, laboratory, force_portrait, snow_station):
         draw()

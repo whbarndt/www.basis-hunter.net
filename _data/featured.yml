@@ -4,8 +4,8 @@
 - title: Aletheia force portraits
   image: /assets/img/work/force-portrait.jpg
   image_alt: "A runner's force portrait: glowing loops on black, drawn over and over, stride after stride"
-  width: 1158
-  height: 724
+  width: 1160
+  height: 725
   year: "Summer 2025 to present"
   context: PhD research, Richard Taylor Lab, University of Oregon
   blurb: "Studying the fractal geometry of how people run. A small sensor records the acceleration of the body in three directions, and each run traces a looping shape, its force portrait. This is a real one, seen from above."

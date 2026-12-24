@@ -368,7 +368,30 @@
   }
 }
 
-.band + .stripe {
+.stripe > .prose {
+  padding-block: var(--space-7);
+
+  > h2:first-child,
+  > h2:first-child + * {
+    margin-top: 0;
+  }
+
+  // A thin line between one project and the next.
+  > h3:not(:first-child) {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+
+  > h2:first-child + h3 {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.band + .stripe,
+.band + article > .stripe:first-child {
   border-top: 0;
 }
 
@@ -381,6 +404,13 @@
 }
 
 // A project with a row of its own ----------------------------------------
+
+// The force portrait is black to its edges: no white behind it and no frame.
+.feature .works__image img,
+.figure--dark img {
+  background: none;
+  border: 0;
+}
 
 .feature {
   display: grid;

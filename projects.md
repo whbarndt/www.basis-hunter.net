@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: bands
 title: Projects
 description: Academic, professional, and personal projects, with papers, posters, and slides where I have them.
 permalink: /projects/
@@ -24,8 +24,8 @@ On this page
 Summer 2025 – present
 {: .meta}
 
-![A runner's force portrait: glowing loops on black, drawn over and over, stride after stride](/assets/img/work/force-portrait.jpg){: width="1158" height="724" loading="lazy"}
-{: .figure}
+![A runner's force portrait: glowing loops on black, drawn over and over, stride after stride](/assets/img/work/force-portrait.jpg){: width="1160" height="725" loading="lazy"}
+{: .figure .figure--dark}
 
 My main project in the Richard Taylor Lab at the University of Oregon. A small sensor records the acceleration of the body in three directions while someone runs. Plotted against each other, the three directions trace a looping shape, the force portrait, and I study its fractal geometry. The picture is a real force portrait, seen from above; it is brighter where the path passes more often.
 
@@ -53,7 +53,7 @@ Side projects I made with Claude, an AI model. All of them are still in progress
 {% endfor %}
 
 ### How Do Americans Use Their Time? A Systematic Investigation using the American Time Use Survey (ATUS)
-Aug 2023 – <!-- TODO: add an end date, or change to "present" if this is still active -->
+Aug 2023 – present, on pause
 {: .meta}
 
 See my GitHub for the project's progress:

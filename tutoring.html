@@ -80,7 +80,8 @@ faq:
   </div>
 </div>
 
-<section class="container section section--margin" id="about">
+<section class="stripe" id="about">
+<div class="container section section--margin">
   <h2>Hi, I'm Hunter</h2>
   <div class="measure stack">
         <p>I'm a physics PhD student at the University of Oregon with bachelor's degrees in physics (computational) and computer science from the University of Alaska Fairbanks. For the past two years I've been a graduate teaching assistant here, running intro physics tutorials and labs for PHYS 201–203, 251, and 290, and I'm currently teaching PHYS 391. Before that I tutored physics at the University of Alaska Anchorage and worked in computational research, so I'm comfortable going from intro mechanics to the numerical methods and code you meet in upper-division courses.</p>
@@ -93,9 +94,11 @@ faq:
         <li>Physics tutor<br><span class="meta">University of Alaska Anchorage &middot; 2019–2020</span></li>
         <li>Research programmer and geophysical research scientist<br><span class="meta">Geophysical Institute, University of Alaska Fairbanks</span></li>
       </ul>
+</div>
 </section>
 
-<section class="container section section--margin" id="subjects">
+<section class="stripe stripe--tint" id="subjects">
+<div class="container section section--margin">
   <h2>What I can help with</h2>
   <p class="measure">These are the areas I know best. If your course isn't listed, ask anyway.</p>
   <div class="subjects">
@@ -118,9 +121,11 @@ faq:
     </div>
     {%- endfor %}
   </div>
+</div>
 </section>
 
-<section class="container section section--margin" id="ai">
+<section class="stripe" id="ai">
+<div class="container section section--margin">
   <h2>Learn to use AI without letting it think for you</h2>
   <p class="measure">I use Claude every day in my research, my coursework, and my own projects, and I've built workflows around it that make studying faster without hollowing it out. If you want, part of our time can go toward setting that up for you.</p>
   <ul class="plain-list">
@@ -131,9 +136,11 @@ faq:
         <li>Spot confident-sounding mistakes and verify against your textbook</li>
         <li>Stay on the right side of your course's academic-honesty policy</li>
       </ul>
+</div>
 </section>
 
-<section class="container section section--margin" id="how-it-works">
+<section class="stripe stripe--tint" id="how-it-works">
+<div class="container section section--margin">
   <h2>Three steps, no commitment up front</h2>
   <ol class="plain-list">
     {%- for step in page.steps %}
@@ -142,9 +149,11 @@ faq:
     </li>
     {%- endfor %}
   </ol>
+</div>
 </section>
 
-<section class="container section section--margin" id="where">
+<section class="stripe" id="where">
+<div class="container section section--margin">
   <h2>Where we meet</h2>
   <dl class="qa">
       <dt>In person</dt>
@@ -152,9 +161,11 @@ faq:
       <dt>Online</dt>
       <dd>Video sessions aren't offered right now. If you're outside Eugene, send a request anyway and say so, and I'll let you know when that changes.</dd>
   </dl>
+</div>
 </section>
 
-<section class="container section section--margin" id="faq">
+<section class="stripe stripe--tint" id="faq">
+<div class="container section section--margin">
   <h2>Common questions</h2>
   <dl class="qa">
     {%- for item in page.faq %}
@@ -162,12 +173,14 @@ faq:
     <dd>{{ item.a }}</dd>
     {%- endfor %}
   </dl>
+</div>
 </section>
 
 {%- comment -%} Until _config.yml holds a real Formspree ID the form prepares an email instead of failing. {%- endcomment -%}
 {%- assign formspree = true -%}
 {%- if site.formspree_id == nil or site.formspree_id contains "REPLACE" -%}{%- assign formspree = false -%}{%- endif %}
-<section class="container section section--margin" id="request">
+<section class="stripe stripe--accent" id="request">
+<div class="container section section--margin">
   <h2>Tell me what you're working on</h2>
   <p class="measure">I read every request myself and reply by email, usually within two days. Nothing is booked until we've confirmed a time together.</p>
 
@@ -261,6 +274,7 @@ faq:
     <h3>Request received</h3>
     <p data-success-text>Thanks. I'll reply by email within a day or two.</p>
   </div>
+</div>
 </section>
 
 <script>
