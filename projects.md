@@ -63,18 +63,6 @@ See my GitHub for the project's progress:
 
 ## Professional Projects
 
-### Historical Remotely Sensed Snowpack Assessment of the Chena Basin in Alaska During the Snow Depletion Period
-Summer 2021 – Fall 2022
-{: .meta}
-
-![The AMS 2023 poster](/assets/img/work/snow-poster.jpg){: width="1300" height="813" loading="lazy"}
-{: .figure}
-
-See the poster I presented at AMS 2023:
-
-[Download poster (PDF)](/assets/new-poster_draft-ams2023_post_con_fixes.pdf)
-{: .links}
-
 ### Snow Hydrology: The Study of Snow's Role in the Water Cycle
 July 2023 – June 2026
 {: .meta}
@@ -88,13 +76,40 @@ The goals of this project were to understand the operational capacities of each 
 
 Snow sensors on the North Slope, 15 to 23 June 2026: the distance down to the snow, which grows as it melts. Plot: ARM Data Quality Office.
 
-## Physics Degree Projects
-
-### Analysis of Simulated IceTop Detector Data to Study the Behavior of Snow Attenuation on Cosmic Ray Signals in the Detector
-Fall 2018 – Spring 2019
+### Historical Remotely Sensed Snowpack Assessment of the Chena Basin in Alaska During the Snow Depletion Period
+Summer 2021 – Fall 2022
 {: .meta}
 
-Undergraduate research with Dr. Katherine Rawlins at the University of Alaska Anchorage, analyzing simulated IceTop data to understand how snow cover attenuates cosmic-ray signals in the detector.
+![The AMS 2023 poster](/assets/img/work/snow-poster.jpg){: width="1300" height="813" loading="lazy"}
+{: .figure}
+
+See the poster I presented at AMS 2023:
+
+[Download poster (PDF)](/assets/new-poster_draft-ams2023_post_con_fixes.pdf)
+{: .links}
+
+## Physics Degree Projects
+
+### Capstone Project: Investigating the Performance of a Semi-Professional Magnetometer for Space Weather Research: 13 Years of Measurements from a Backyard in Anchorage
+Fall 2022 – Spring 2023
+{: .meta}
+
+![Bar chart from the paper comparing two magnetometers by year, with the sunspot number behind](/assets/img/work/magnetometer.jpg){: width="1100" height="733" loading="lazy"}
+{: .figure}
+
+See my paper published in the Journal of the Society of Amateur Radio Astronomers (Sept–Oct issue) and the slides from my physics capstone presentation below:
+
+[See GitHub](https://github.com/whbarndt/samIII-magnetometer-data-analysis) [Download slides (PPTX)](/assets/Investigating_the_Performance_of_a_Semi-Professional_Magnetometer.pptx) [Download publication (PDF)](/assets/PHYS_F400_Capstone_Report_Reeve2.pdf)
+{: .links}
+
+### Jupyter Notebook of Symbolic Legendre Function (and Other Differential Equation Solutions) Generation
+Fall 2022
+{: .meta}
+
+Created a Jupyter Notebook in Python to easily generate Legendre polynomials and other types of differential equation solutions (Bessel, Laguerre, and more) using SymPy.
+
+[See GitHub](https://github.com/whbarndt/physics-classes-notebooks)
+{: .links}
 
 ### Plasma Physics Lab, University of Alaska Anchorage
 Fall 2019 – Fall 2022
@@ -127,56 +142,46 @@ Created a 1-D plasma Alfvén wave simulation in Python to gain a better understa
 [See GitHub](https://github.com/whbarndt/MHD-Alfven-Wave-1D-Sim)
 {: .links}
 
-### Jupyter Notebook of Symbolic Legendre Function (and Other Differential Equation Solutions) Generation
-Fall 2022
+### Analysis of Simulated IceTop Detector Data to Study the Behavior of Snow Attenuation on Cosmic Ray Signals in the Detector
+Fall 2018 – Spring 2019
 {: .meta}
 
-Created a Jupyter Notebook in Python to easily generate Legendre polynomials and other types of differential equation solutions (Bessel, Laguerre, and more) using SymPy.
-
-[See GitHub](https://github.com/whbarndt/physics-classes-notebooks)
-{: .links}
-
-### Capstone Project: Investigating the Performance of a Semi-Professional Magnetometer for Space Weather Research: 13 Years of Measurements from a Backyard in Anchorage
-Fall 2022 – Spring 2023
-{: .meta}
-
-![Bar chart from the paper comparing two magnetometers by year, with the sunspot number behind](/assets/img/work/magnetometer.jpg){: width="1100" height="733" loading="lazy"}
-{: .figure}
-
-See my paper published in the Journal of the Society of Amateur Radio Astronomers (Sept–Oct issue) and the slides from my physics capstone presentation below:
-
-[See GitHub](https://github.com/whbarndt/samIII-magnetometer-data-analysis) [Download slides (PPTX)](/assets/Investigating_the_Performance_of_a_Semi-Professional_Magnetometer.pptx) [Download publication (PDF)](/assets/PHYS_F400_Capstone_Report_Reeve2.pdf)
-{: .links}
+Undergraduate research with Dr. Katherine Rawlins at the University of Alaska Anchorage, analyzing simulated IceTop data to understand how snow cover attenuates cosmic-ray signals in the detector.
 
 ## Computer Science Degree Projects
 
 Computer science degree related projects as a reference for experience.
 
-### OpenGL Particle System Simulation
-Fall 2020
+### Capstone Project: Deep Learning for Forest Fire Detection
+Spring 2023
 {: .meta}
 
-Created a Modern OpenGL particle system in C++ to learn more about the computer graphics pipeline.
+![The web app: an uploaded photo of snowy forest, labelled Image has Fire](/assets/img/work/fire-detector.jpg){: width="1026" height="1050" loading="lazy"}
+{: .figure}
 
-[See GitHub](https://github.com/whbarndt/ParticleSystemDemoOpenGL)
+Created a web app that allows for upload and test of images on if there is a fire in an image and where the fire is, using a variety of deep learning architectures and the TensorFlow library.
+
+Download the computer science capstone project presentation and the paper (before publication edits) below:
+
+[See GitHub](https://github.com/akdasUAF/ForestFireDetection) [Download slides (PPTX)](/assets/Forest_Fire_Detection_through_Deep_Learning_Formal_Presentation.pptx) [Download paper (PDF, pre-publication)](/assets/Forest_Fire_Detection_using_Deep_Learning.pdf)
 {: .links}
 
-### Tic-Tac-Toe GOFAI GUI Game
-Spring 2021
+### Matplotlib Wrapper Library: Wrapplotlib
+Fall 2022
 {: .meta}
 
-Created a Tic Tac Toe game in C++ using the Raylib library. You play against an A.I. that uses either a Minimax or a Monte Carlo Tree Search (MCTS) algorithm. You can also watch two A.I.'s play one another.
+Started a wrapper library for Python's Matplotlib library to simplify usability with it and be able to use default parameters.
 
-[See GitHub](https://github.com/whbarndt/TicTacToeRaylib)
+[See GitHub](https://github.com/whbarndt/wrapplotlib)
 {: .links}
 
-### Web-Based Blackjack Game
-Spring 2021
+### Created a Simple Unix Shell
+Spring 2022
 {: .meta}
 
-Created a simple static website with simple graphics to play Blackjack, made with HTML/CSS and JavaScript.
+Created a simple custom Unix shell with basic Bash command compatibilities and a few custom commands.
 
-[See GitHub](https://github.com/whbarndt/web-based-blackjack)
+[See GitHub](https://github.com/whbarndt/hesh)
 {: .links}
 
 ### Parallelized OpenGL Particle System Simulation
@@ -197,34 +202,29 @@ Learned how to interface with a Roomba and programmed it to "scream" whenever it
 [Read the Medium post](https://medium.com/@whbarndt/silence-of-the-roombas-f13be61aa797)
 {: .links}
 
-### Created a Simple Unix Shell
-Spring 2022
+### Tic-Tac-Toe GOFAI GUI Game
+Spring 2021
 {: .meta}
 
-Created a simple custom Unix shell with basic Bash command compatibilities and a few custom commands.
+Created a Tic Tac Toe game in C++ using the Raylib library. You play against an A.I. that uses either a Minimax or a Monte Carlo Tree Search (MCTS) algorithm. You can also watch two A.I.'s play one another.
 
-[See GitHub](https://github.com/whbarndt/hesh)
+[See GitHub](https://github.com/whbarndt/TicTacToeRaylib)
 {: .links}
 
-### Matplotlib Wrapper Library: Wrapplotlib
-Fall 2022
+### Web-Based Blackjack Game
+Spring 2021
 {: .meta}
 
-Started a wrapper library for Python's Matplotlib library to simplify usability with it and be able to use default parameters.
+Created a simple static website with simple graphics to play Blackjack, made with HTML/CSS and JavaScript.
 
-[See GitHub](https://github.com/whbarndt/wrapplotlib)
+[See GitHub](https://github.com/whbarndt/web-based-blackjack)
 {: .links}
 
-### Capstone Project: Deep Learning for Forest Fire Detection
-Spring 2023
+### OpenGL Particle System Simulation
+Fall 2020
 {: .meta}
 
-![The web app: an uploaded photo of snowy forest, labelled Image has Fire](/assets/img/work/fire-detector.jpg){: width="1026" height="1050" loading="lazy"}
-{: .figure}
+Created a Modern OpenGL particle system in C++ to learn more about the computer graphics pipeline.
 
-Created a web app that allows for upload and test of images on if there is a fire in an image and where the fire is, using a variety of deep learning architectures and the TensorFlow library.
-
-Download the computer science capstone project presentation and the paper (before publication edits) below:
-
-[See GitHub](https://github.com/akdasUAF/ForestFireDetection) [Download slides (PPTX)](/assets/Forest_Fire_Detection_through_Deep_Learning_Formal_Presentation.pptx) [Download paper (PDF, pre-publication)](/assets/Forest_Fire_Detection_using_Deep_Learning.pdf)
+[See GitHub](https://github.com/whbarndt/ParticleSystemDemoOpenGL)
 {: .links}
