@@ -9,7 +9,7 @@ outlets: ["Africanews", "AllAfrica", "Anchorage Press", "Buenos Aires Times", "C
 ---
 <!-- Written by ~/Desktop/dossier_project (python3 -m dossier news-page); change it there, not here. -->
 <div class="container news-day">
-<nav class="news-jump" aria-label="Topics"><a href="#local">Local</a> <a href="#politics">Politics</a> <a href="#world">World</a> <a href="#science-and-tech">Science and tech</a> <a href="#finance">Finance</a></nav>
+<nav class="news-jump" aria-label="Topics"><a href="#local">Local</a> <a href="#science-and-tech">Science and tech</a> <a href="#finance">Finance</a> <a href="#politics">US politics</a> <a href="#world">World</a></nav>
 <section class="news-group" id="local">
 <h2>Local</h2>
 <div>
@@ -39,8 +39,56 @@ outlets: ["Africanews", "AllAfrica", "Anchorage Press", "Buenos Aires Times", "C
 </div>
 </div>
 </section>
+<section class="news-group" id="science-and-tech">
+<h2>Science and tech</h2>
+<div>
+<div class="news-topic">
+<ul>
+<li><a href="https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html">NASA&#x27;s Curiosity Mars rover sets record for longest-operating surface mission</a> <span class="meta">Phys.org</span></li>
+<li><a href="https://phys.org/news/2026-12-arizona-host-rapid-response-sterile.html">Arizona to host a rapid-response sterile fly facility to fight flesh-eating screwworm</a> <span class="meta">Phys.org</span></li>
+<li><a href="https://phys.org/news/2026-12-nasa-roman-coronagraph-key-goal.html">NASA&#x27;s Roman Coronagraph achieves key goal, suppressing stellar glare more than 10 millionfold</a> <span class="meta">Phys.org</span></li>
+<li><a href="https://phys.org/news/2026-12-microplastics-sea-turtles-eggs-scientists.html">Microplastics transfer from sea turtles to their eggs, scientists find</a> <span class="meta">Phys.org</span></li>
+<li><a href="https://phys.org/news/2026-12-added-farm-fields-atmosphere-source.html">Rock added to farm fields can remove CO₂ from atmosphere without becoming a source</a> <span class="meta">Phys.org</span></li>
+</ul>
+</div>
+<div class="news-topic">
+<h3>AI</h3>
+<ul>
+<li><a href="https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards">Anthropic’s AI models could get better at evading oversight, safety researchers warn</a> <span class="meta">The Verge</span></li>
+<li><a href="https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident">OpenAI resumes testing model that wrote poetry and held a wedding</a> <span class="meta">The Verge</span></li>
+<li><a href="https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/">Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’</a> <span class="meta">TechCrunch</span></li>
+<li><a href="https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now">Claude is refusing to do a ton of math now</a> <span class="meta">The Verge</span></li>
+<li><a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/">Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off</a> <span class="meta">TechCrunch</span></li>
+</ul>
+</div>
+<div class="news-topic">
+<h3>Physics</h3>
+<ul>
+<li><a href="https://phys.org/news/2026-12-detector-photons-quantum-spookiness.html">Detector that misses almost half its photons is all it takes to prove quantum spookiness</a> <span class="meta">Phys.org</span></li>
+<li><a href="https://phys.org/news/2026-12-quantum-interface-links-atoms-optical.html">Quantum interface links more than 100 atoms to one optical fiber while keeping each accessible</a> <span class="meta">Phys.org</span></li>
+<li><a href="https://phys.org/news/2026-12-physicists-atom-illuminating.html">Physicists use light to &#x27;see&#x27; an atom, without actually illuminating it</a> <span class="meta">Phys.org</span></li>
+</ul>
+</div>
+<div class="news-topic">
+<h3>Academia and research funding</h3>
+<ul>
+<li><a href="https://www.insidehighered.com/news/governance/accreditation/2026/12/23/ed-restricts-apa-accreditation-arm">ED Restricts APA Accreditation Arm</a> <span class="meta">Inside Higher Ed</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="news-group" id="finance">
+<h2>Finance</h2>
+<div>
+<div class="news-topic">
+<ul>
+<li><a href="https://www.npr.org/2026/12/24/nx-s1-6082839/diesel-price-below-5-dollars">Diesel falls below $5 a gallon for the first time in months</a> <span class="meta">NPR</span></li>
+</ul>
+</div>
+</div>
+</section>
 <section class="news-group" id="politics">
-<h2>Politics</h2>
+<h2>US politics</h2>
 <div>
 <div class="news-topic">
 <ul>
@@ -115,53 +163,5 @@ outlets: ["Africanews", "AllAfrica", "Anchorage Press", "Buenos Aires Times", "C
 </div>
 </div>
 </section>
-<section class="news-group" id="science-and-tech">
-<h2>Science and tech</h2>
-<div>
-<div class="news-topic">
-<ul>
-<li><a href="https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html">NASA&#x27;s Curiosity Mars rover sets record for longest-operating surface mission</a> <span class="meta">Phys.org</span></li>
-<li><a href="https://phys.org/news/2026-12-arizona-host-rapid-response-sterile.html">Arizona to host a rapid-response sterile fly facility to fight flesh-eating screwworm</a> <span class="meta">Phys.org</span></li>
-<li><a href="https://phys.org/news/2026-12-nasa-roman-coronagraph-key-goal.html">NASA&#x27;s Roman Coronagraph achieves key goal, suppressing stellar glare more than 10 millionfold</a> <span class="meta">Phys.org</span></li>
-<li><a href="https://phys.org/news/2026-12-microplastics-sea-turtles-eggs-scientists.html">Microplastics transfer from sea turtles to their eggs, scientists find</a> <span class="meta">Phys.org</span></li>
-<li><a href="https://phys.org/news/2026-12-added-farm-fields-atmosphere-source.html">Rock added to farm fields can remove CO₂ from atmosphere without becoming a source</a> <span class="meta">Phys.org</span></li>
-</ul>
 </div>
-<div class="news-topic">
-<h3>AI</h3>
-<ul>
-<li><a href="https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards">Anthropic’s AI models could get better at evading oversight, safety researchers warn</a> <span class="meta">The Verge</span></li>
-<li><a href="https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident">OpenAI resumes testing model that wrote poetry and held a wedding</a> <span class="meta">The Verge</span></li>
-<li><a href="https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/">Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’</a> <span class="meta">TechCrunch</span></li>
-<li><a href="https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now">Claude is refusing to do a ton of math now</a> <span class="meta">The Verge</span></li>
-<li><a href="https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/">Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off</a> <span class="meta">TechCrunch</span></li>
-</ul>
-</div>
-<div class="news-topic">
-<h3>Physics</h3>
-<ul>
-<li><a href="https://phys.org/news/2026-12-detector-photons-quantum-spookiness.html">Detector that misses almost half its photons is all it takes to prove quantum spookiness</a> <span class="meta">Phys.org</span></li>
-<li><a href="https://phys.org/news/2026-12-quantum-interface-links-atoms-optical.html">Quantum interface links more than 100 atoms to one optical fiber while keeping each accessible</a> <span class="meta">Phys.org</span></li>
-<li><a href="https://phys.org/news/2026-12-physicists-atom-illuminating.html">Physicists use light to &#x27;see&#x27; an atom, without actually illuminating it</a> <span class="meta">Phys.org</span></li>
-</ul>
-</div>
-<div class="news-topic">
-<h3>Academia and research funding</h3>
-<ul>
-<li><a href="https://www.insidehighered.com/news/governance/accreditation/2026/12/23/ed-restricts-apa-accreditation-arm">ED Restricts APA Accreditation Arm</a> <span class="meta">Inside Higher Ed</span></li>
-</ul>
-</div>
-</div>
-</section>
-<section class="news-group" id="finance">
-<h2>Finance</h2>
-<div>
-<div class="news-topic">
-<ul>
-<li><a href="https://www.npr.org/2026/12/24/nx-s1-6082839/diesel-price-below-5-dollars">Diesel falls below $5 a gallon for the first time in months</a> <span class="meta">NPR</span></li>
-</ul>
-</div>
-</div>
-</section>
-<p class="meta">Headlines and links only: every story belongs to its outlet, and each link goes to the original. Each morning a script reads the outlets' public news feeds, only where their robots.txt allows it and never past a login or paywall, and Claude, an AI model, helps choose the stories. The outlets' terms of use were checked on 21 December 2026, where they could be found, and outlets found to require permission for links are left out. If you run an outlet and would rather not be listed, write to me and I will take it off.</p>
-</div>
+<section class="fineprint container" aria-label="About this page"><p>Headlines and links only: every story belongs to its outlet, and each link goes to the original. Each morning a script reads the outlets' public news feeds, only where their robots.txt allows it and never past a login or paywall, and Claude, an AI model, helps choose the stories. The outlets' terms of use were checked on 21 December 2026, where they could be found, and outlets found to require permission for links are left out. If you run an outlet and would rather not be listed, write to me and I will take it off.</p></section>
