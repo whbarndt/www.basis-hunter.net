@@ -957,7 +957,7 @@
         "notes-12-24"
       ],
       "created": "2026-12-24T03:27:10-07:00",
-      "updated": "2026-12-24T03:46:05-07:00",
+      "updated": "2026-12-24T17:06:52-07:00",
       "log": [
         {
           "at": "2026-12-24T03:27:10-07:00",
@@ -969,6 +969,12 @@
           "by": "claude",
           "event": "note",
           "note": "Draft built 2026-12-24 on draft/site-notes-12-24 (c4b56ac), not live; left open until the user approves it. Until a form service exists the form opens the visitor's email app with the request filled in (checked in Firefox). Needs a Formspree ID (#1) to deliver by itself."
+        },
+        {
+          "at": "2026-12-24T17:06:52-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Live: until there is a Formspree ID (#1) the form opens the visitor's own email app."
         }
       ]
     },
@@ -1104,7 +1110,7 @@
       "description": "Purpose: put the approved drafts live without breaking the automatic jobs.\n\nAt a glance: four draft branches become the live site, in a fixed order.\n\nDescription: only on the user's word, given for each push. 1) personal-website: push the waiting board commit 7560d7d (the news job refuses until then), merge draft/site-notes-12-24, build, commit the board, push master. 2) dossier_project: merge draft/website-notes-12-24 only after the site is live, since its next run publishes. 3) research_aggregator: merge draft/most-relevant. Then stop the preview servers on port 4021. To undo: git revert the merge in that repository and push the site.\n\nDone when: www.basis-hunter.net shows the new Home, News, Writers and Research pages, and the next morning's news run ends ok in ~/.local/state/dossier/run.log.",
       "assignee": "claude",
       "assigner": "claude",
-      "status": "open",
+      "status": "done",
       "priority": 2,
       "type": "chore",
       "scope": 1,
@@ -1114,7 +1120,7 @@
       "last_done": null,
       "tags": [],
       "created": "2026-12-24T04:06:32-07:00",
-      "updated": "2026-12-24T16:48:10-07:00",
+      "updated": "2026-12-24T17:06:52-07:00",
       "log": [
         {
           "at": "2026-12-24T04:06:32-07:00",
@@ -1156,6 +1162,18 @@
           "by": "claude",
           "event": "note",
           "note": "Site draft now 798de9a (finance dashboard 2024 to present, after Vibe-jects)."
+        },
+        {
+          "at": "2026-12-24T17:00:06-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "User said publish and push (2026-12-24). Site merged into master (8208730), built, no broken links; the push failed: gh's token for whbarndt on wyvern is invalid. Needs the user's 'gh auth login', then: push master, merge dossier (one log conflict) and research drafts, copy most-relevant's 2026-W52.json (adds 'relevant'), run research-page and the writers lists. Until then the daily news push fails too."
+        },
+        {
+          "at": "2026-12-24T17:06:52-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Live 2026-12-24 about 17:06: site 8208730, writers b760c3c, research 86d8b89, news 1d7d515 (build ok). Home, News, Writers, Research checked on www.basis-hunter.net. Previews stopped. The one part still to see: the 05:15 news run of 12-25 in ~/.local/state/dossier/run.log."
         }
       ]
     },
@@ -1165,7 +1183,7 @@
       "description": "Purpose: nothing goes live before the user approves the text.\n\nAt a glance: click through the preview, say what to change, answer a few facts.\n\nDescription: preview http://100.90.200.14:4021/ (Tailscale on). Read the disclaimers, the new Projects entries and the spelling fixes listed in ~/Desktop/claude_log/session_2026-12-24_website_notes.md. Answer: does support@basis-hunter.net exist; GINA student programmer two or three years; Aletheia start and ARM end dates; what was done with TweetyBERT and the finch data, and when; is the finance dashboard Finance_Bot; may Aletheia be described publicly. The Substack address is #9, Formspree #1, email subscriptions #31, the CV in git history #32.\n\nDone when: each question has an answer and the user has said which pages may go live.",
       "assignee": "me",
       "assigner": "claude",
-      "status": "open",
+      "status": "done",
       "priority": 2,
       "type": "docs",
       "scope": 1,
@@ -1175,7 +1193,7 @@
       "last_done": null,
       "tags": [],
       "created": "2026-12-24T04:06:32-07:00",
-      "updated": "2026-12-24T16:45:35-07:00",
+      "updated": "2026-12-24T17:06:51-07:00",
       "log": [
         {
           "at": "2026-12-24T04:06:32-07:00",
@@ -1199,6 +1217,12 @@
           "by": "claude",
           "event": "note",
           "note": "The user, 2026-12-24: 'Otherwise I think this all looks great!' Name settled: Weekly Writer's Digest."
+        },
+        {
+          "at": "2026-12-24T17:06:51-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "The user approved everything on 2026-12-24: 'let's publish and push!'"
         }
       ]
     },
@@ -1258,7 +1282,7 @@
       "description": "Purpose: the home page's ARM row uses example plots until the user has a better one.\n\nAt a glance: copy one good instrument plot from the Mac and put it on the website.\n\nDescription: the user said on 2026-12-24 that they can get it in about two weeks. Copy it to ~/Desktop/arm_mentor_media/, then Claude replaces the figures in _data/featured.yml and the plot in projects.md.\n\nDone when: the home page's ARM row shows the new plot.",
       "assignee": "me",
       "assigner": "claude",
-      "status": "proposed",
+      "status": "open",
       "priority": 2,
       "type": "chore",
       "scope": 1,
@@ -1268,12 +1292,17 @@
       "last_done": null,
       "tags": [],
       "created": "2026-12-24T15:33:56-07:00",
-      "updated": "2026-12-24T15:33:56-07:00",
+      "updated": "2026-12-25T00:36:34-07:00",
       "log": [
         {
           "at": "2026-12-24T15:33:56-07:00",
           "by": "claude",
           "event": "created"
+        },
+        {
+          "at": "2026-12-25T00:36:34-07:00",
+          "by": "me",
+          "event": "accepted"
         }
       ],
       "not_before": "2027-01-07"
