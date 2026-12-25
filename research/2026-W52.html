@@ -8,6 +8,23 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 <!-- Written by ~/Desktop/dossier_project (python3 -m dossier research-page); change it there, not here. -->
 <div class="container news-day">
 <p class="news-date">Week of 21 to 27 December 2026</p>
+<section class="relevant">
+<h2>Most relevant to my research</h2>
+<ol>
+<li><h3><a href="https://arxiv.org/abs/2612.35302">Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems</a></h3>
+<p class="meta">Yenho Chen, Maxwell A. Xu, Christopher Rozell · arXiv · 2026-12-21</p>
+<p><strong>Why it is relevant:</strong> It bears on my self-supervised learning from movement time series: it pretrains on unlabeled wearable recordings, modeling temporal dynamics shared across people.</p>
+<p><strong>The main takeaway:</strong> Explicitly modeling dynamics shared across subjects improved class separability, label efficiency and transfer to unseen people, which makes it a candidate pretraining objective for movement signals.</p></li>
+<li><h3><a href="https://arxiv.org/abs/2612.32939">Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models</a></h3>
+<p class="meta">Ziyuan Zhang, Xu Zhang, Yang Zheng, Kaitai Guo, Minghao Dong, Jimin Liang · arXiv · 2026-12-20</p>
+<p><strong>Why it is relevant:</strong> My self-supervised work on movement time series could face the same risk this paper reports for EEG: representations that encode who the person is more than the task.</p>
+<p><strong>The main takeaway:</strong> In EEG models, pretraining strengthened subject identity without comparable task gains, so I should check what my movement representations encode before crediting them with learning movement.</p></li>
+<li><h3><a href="https://arxiv.org/abs/2612.30644">A computational framework for automated recurrence plot construction and analysis</a></h3>
+<p class="meta">Piotr Sionkowski, Dariusz Pojda, Krzysztof Domino · arXiv · 2026-12-18</p>
+<p><strong>Why it is relevant:</strong> It touches my methods questions on fractal analysis of time series, especially parameter choice and reproducibility, through automated embedding, recurrence thresholds and scaling-based characterization.</p>
+<p><strong>The main takeaway:</strong> A Python package automates embedding-parameter estimation and assesses recurrence thresholds by scaling, offering a possible complementary, reproducible analysis for my acceleration recordings.</p></li>
+</ol>
+</section>
 <p class="lead">Preprints spanning quantum physics, mathematics, AI and computer science, physics, biology and nonlinear dynamics. Worth opening: a proof of Ivrii&#x27;s billiard conjecture for smooth planar domains, and a trapped-ion experiment where larger error-correcting codes reduced logical errors, including for a key operation needed for universal computing.</p>
 <p class="meta">44 papers picked from 6,578 read this week.</p>
 <nav class="news-jump" aria-label="Fields"><a href="#ai-8-of-2-718-read">AI</a> <a href="#quantum-physics-9-of-686-read">Quantum physics</a> <a href="#nonlinear-dynamics-and-fractals-8-of-33-read">Nonlinear dynamics and fractals</a> <a href="#biophysics-9-of-97-read">Biophysics</a> <a href="#mathematics-10-of-3-044-read">Mathematics</a></nav>
@@ -232,5 +249,5 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 </div>
 </div>
 </section>
-<p class="meta">How this list is made: Every paper comes from arXiv&#x27;s own records. Preprints on arXiv have not been peer reviewed. The papers are chosen by AI models from titles and abstracts only: a small model scores every paper, and a stronger one picks from the best and writes the summaries. A paper left out was not judged to be wrong. A paper is listed in the week it was first seen here. Each title links to the paper itself. The lists are put together by a script of mine and Claude, an AI model; a summary may be wrong, so read the paper before relying on it.</p>
 </div>
+<section class="fineprint container" aria-label="About this page"><p>How this list is made: Every paper comes from arXiv&#x27;s own records. Preprints on arXiv have not been peer reviewed. The papers are chosen by AI models from titles and abstracts only: a small model scores every paper, and a stronger one picks from the best and writes the summaries. A paper left out was not judged to be wrong. A paper is listed in the week it was first seen here. Each title links to the paper itself. The lists are put together by a script of mine and Claude, an AI model; a summary may be wrong, so read the paper before relying on it.</p></section>
