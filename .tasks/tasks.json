@@ -1313,7 +1313,7 @@
       "description": "Purpose: show the comparison the TweetyBERT entry describes.\n\nAt a glance: add a picture, two maps of birdsong side by side, to the Projects page once the lab agrees.\n\nDescription: ask the lab whether the two plots may be public. The picture and its caption are ready in ~/Documents/UO/website_figure/ (kept out of this repository until then).\n\nDone when: the lab has said yes and the figure shows on /projects/, or the lab has said no and the figure is dropped.",
       "assignee": "me",
       "assigner": "claude",
-      "status": "proposed",
+      "status": "done",
       "priority": 2,
       "type": "docs",
       "scope": 1,
@@ -1323,7 +1323,7 @@
       "last_done": null,
       "tags": [],
       "created": "2026-12-26T23:32:00-07:00",
-      "updated": "2026-12-27T00:29:18-07:00",
+      "updated": "2026-12-27T00:47:40-07:00",
       "log": [
         {
           "at": "2026-12-26T23:32:00-07:00",
@@ -1335,6 +1335,17 @@
           "by": "claude",
           "event": "note",
           "note": "Carried out 2026-12-27: figure and caption added to /projects/. The user decided no lab OK is needed (the preprint shows the same kind of plot)."
+        },
+        {
+          "at": "2026-12-27T00:47:40-07:00",
+          "by": "claude",
+          "event": "accepted"
+        },
+        {
+          "at": "2026-12-27T00:47:40-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "Closed by Claude at the user's explicit request, 2026-12-27. Figure live on /projects/ since 0323fa8; the user decided the lab's OK was not needed."
         }
       ]
     }
