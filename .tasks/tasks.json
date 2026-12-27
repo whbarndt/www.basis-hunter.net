@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_id": 38,
+  "next_id": 39,
   "tasks": [
     {
       "id": 1,
@@ -1306,6 +1306,31 @@
         }
       ],
       "not_before": "2027-01-07"
+    },
+    {
+      "id": 38,
+      "title": "Add the UMAP figure to the TweetyBERT entry",
+      "description": "Purpose: show the comparison the TweetyBERT entry describes.\n\nAt a glance: add a picture, two maps of birdsong side by side, to the Projects page once the lab agrees.\n\nDescription: ask the lab whether the two plots may be public. The picture and its caption are ready in ~/Documents/UO/website_figure/ (kept out of this repository until then).\n\nDone when: the lab has said yes and the figure shows on /projects/, or the lab has said no and the figure is dropped.",
+      "assignee": "me",
+      "assigner": "claude",
+      "status": "proposed",
+      "priority": 2,
+      "type": "docs",
+      "scope": 1,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-12-26T23:32:00-07:00",
+      "updated": "2026-12-26T23:32:00-07:00",
+      "log": [
+        {
+          "at": "2026-12-26T23:32:00-07:00",
+          "by": "claude",
+          "event": "created"
+        }
+      ]
     }
   ]
 }

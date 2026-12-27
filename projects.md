@@ -29,11 +29,15 @@ Summer 2025 – present
 
 My main project in the Richard Taylor Lab at the University of Oregon. A small sensor records the acceleration of the body in three directions while someone runs. Plotted against each other, the three directions trace a looping shape, the force portrait, and I study its fractal geometry. The picture is a real force portrait, seen from above; it is brighter where the path passes more often.
 
-### Finch Song and TweetyBERT
+### Birdsong and TweetyBERT
 Summer 2025
 {: .meta}
 
-I analyzed finch song with [TweetyBERT](https://github.com/georgevenven/tweety_bert), a model that learns the units of birdsong from recordings without being given labels. I made a UMAP, a two-dimensional map, of what the model had learned, and compared it with the one for canary song, which is much more complex.
+For my summer rotation in the Gardner Lab at the University of Oregon, I worked with [TweetyBERT](https://github.com/georgevenven/tweety_bert), a model that learns the units of birdsong from recordings without being given labels.
+
+I ran the lab's baseline canary recordings through the model for a Society for Neuroscience poster, and wrote scripts to process many birds at once and check the results by eye. With a labmate, I looked at how canary song varies over time. The checks mattered: they showed that short pauses were splitting single songs into pieces, which would have skewed the counts of which syllable follows which.
+
+I then started adapting the method to zebra finches. I trained a song detector on labeled recordings from 36 birds and tried it on the lab's own recordings, where it worked decently but still missed some songs and marked some sounds that were not song. I also pretrained a test version of TweetyBERT and made UMAPs, two-dimensional maps of what the model had learned, trying several settings because the defaults were chosen for canaries. I compared them with the maps for canary song, which is much more complex.
 
 ## Personal Projects
 
