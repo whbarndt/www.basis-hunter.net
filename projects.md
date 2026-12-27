@@ -27,17 +27,16 @@ Summer 2025 – present
 ![A runner's force portrait: glowing loops on black, drawn over and over, stride after stride](/assets/img/work/force-portrait.jpg){: width="1160" height="725" loading="lazy"}
 {: .figure .figure--dark}
 
-My main project in the Richard Taylor Lab at the University of Oregon. A small sensor records the acceleration of the body in three directions while someone runs. Plotted against each other, the three directions trace a looping shape, the force portrait, and I study its fractal geometry. The picture is a real force portrait, seen from above; it is brighter where the path passes more often.
+My current project in the Richard Taylor Lab at the University of Oregon. A small sensor records the acceleration of the body in three directions while someone runs. Plotted against each other, the three directions trace a looping shape, the force portrait, and I study its fractal geometry. The picture is a real force portrait, seen from above; it is brighter where the path passes more often.
 
 ### Birdsong and TweetyBERT
 Summer 2025
 {: .meta}
 
-For my summer rotation in the Gardner Lab at the University of Oregon, I worked with [TweetyBERT](https://github.com/georgevenven/tweety_bert), a model that learns the units of birdsong from recordings without being given labels.
+For a summer rotation in the Gardner Lab at the University of Oregon, I worked with [TweetyBERT](https://github.com/georgevenven/tweety_bert), a self-supervised transformer neural network, the same kind of model as the language model BERT, with a small convolutional front end. It learns by filling in hidden pieces of a song's spectrogram, a picture of its sound, and so finds the units of birdsong without being given labels. I wrote scripts to run it on many canary recordings and check the results, and started adapting it to zebra finches. I also made UMAPs, two-dimensional maps of what the model had learned, to compare the two birds' songs; canary song is much more complex.
 
-I ran the lab's baseline canary recordings through the model for a Society for Neuroscience poster, and wrote scripts to process many birds at once and check the results by eye. With a labmate, I looked at how canary song varies over time. The checks mattered: they showed that short pauses were splitting single songs into pieces, which would have skewed the counts of which syllable follows which.
-
-I then started adapting the method to zebra finches. I trained a song detector on labeled recordings from 36 birds and tried it on the lab's own recordings, where it worked decently but still missed some songs and marked some sounds that were not song. I also pretrained a test version of TweetyBERT and made UMAPs, two-dimensional maps of what the model had learned, trying several settings because the defaults were chosen for canaries. I compared them with the maps for canary song, which is much more complex.
+[See my analysis code on GitHub](https://github.com/whbarndt/bird_song_analysis_code)
+{: .links}
 
 ## Personal Projects
 
