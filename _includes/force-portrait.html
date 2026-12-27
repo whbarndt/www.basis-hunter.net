@@ -1,0 +1,6 @@
+{%- comment -%} The force portrait in 3D (assets/js/force-portrait.js). The picture shows until the plot is ready, and stays without JavaScript or WebGL. {%- endcomment -%}
+<div class="portrait" data-src="{{ '/assets/data/force-portrait.bin' | relative_url }}">
+<div class="portrait__stage"><img src="{{ '/assets/img/work/force-portrait.jpg' | relative_url }}" alt="A runner's force portrait: glowing loops on black, drawn over and over, stride after stride" width="1160" height="725" loading="lazy"></div>
+<div class="portrait__bar" hidden><span>Drag to turn</span><button type="button" data-view="above">Above</button><button type="button" data-view="behind">Behind</button><button type="button" data-view="side">Side</button><button type="button" data-zoom="1.25" aria-label="Zoom in">+</button><button type="button" data-zoom="0.8" aria-label="Zoom out">−</button></div>
+</div>
+<script src="{{ '/assets/js/force-portrait.js' | relative_url }}" defer></script>

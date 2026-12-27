@@ -24,10 +24,9 @@ On this page
 Summer 2025 – present
 {: .meta}
 
-![A runner's force portrait: glowing loops on black, drawn over and over, stride after stride](/assets/img/work/force-portrait.jpg){: width="1160" height="725" loading="lazy"}
-{: .figure .figure--dark}
+{% include force-portrait.html %}
 
-My current project in the Richard Taylor Lab at the University of Oregon. A small sensor records the acceleration of the body in three directions while someone runs. Plotted against each other, the three directions trace a looping shape, the force portrait, and I study its fractal geometry. The picture is a real force portrait, seen from above; it is brighter where the path passes more often.
+Currently working on a fractal analysis of a runner's "force portrait", an acceleration trajectory in 3D (ax, ay, az) space. A small accelerometer is placed at the sacrum and records the body's acceleration in three directions during a run. This is a real portrait as seen from above the runner.
 
 ### Birdsong and TweetyBERT
 Summer 2025

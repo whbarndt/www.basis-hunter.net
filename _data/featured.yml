@@ -8,7 +8,7 @@
   height: 725
   year: "Summer 2025 to present"
   context: PhD research, Richard Taylor Lab, University of Oregon
-  blurb: "Studying the fractal geometry of how people run. A small sensor records the acceleration of the body in three directions, and each run traces a looping shape, its force portrait. This is a real one, seen from above."
+  blurb: 'Currently working on a fractal analysis of a runner''s "force portrait", an acceleration trajectory in 3D (ax, ay, az) space. A small accelerometer is placed at the sacrum and records the body''s acceleration in three directions during a run. This is a real portrait as seen from above the runner.'
   links:
     - label: More about it
       url: /projects/#aletheia-force-portraits

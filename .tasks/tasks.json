@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_id": 39,
+  "next_id": 40,
   "tasks": [
     {
       "id": 1,
@@ -1346,6 +1346,43 @@
           "by": "claude",
           "event": "done",
           "note": "Closed by Claude at the user's explicit request, 2026-12-27. Figure live on /projects/ since 0323fa8; the user decided the lab's OK was not needed."
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "title": "Aletheia: an interactive 3D force portrait in place of the 2D picture",
+      "description": "Purpose: let visitors turn a runner's force portrait around themselves, since it is a 3D path and the picture shows only one side of it (the user's idea, 2026-12-27).\n\nAt a glance: the Aletheia entry on the Projects page shows a still picture of a looping acceleration path, seen from above. Replace it with a 3D plot that can be rotated and zoomed with a mouse or a finger.\n\nDescription: Plot (ax, ay, az) of one run, starting in the view from above so it matches the text, with labelled axes and the dark look of the present picture. Keep the picture as the fallback without JavaScript and while the plot loads. Serve any plotting script from this site, and load it only when the plot comes into view. Before building, ask the user whether the acceleration data itself may be public: they approved the picture on 2026-12-24, but a 3D plot puts the numbers in a public repository. Put no participant code, speed or date in the page, the data file or this board. Update the last sentence of the text if it no longer fits, with the user's approval. Decide with the user whether the home page gets it too.\n\nDone when: the user has said yes to publishing the data; on a local build the plot rotates and zooms on a desktop and a phone-sized screen, and the picture shows with JavaScript off; the user has approved the preview.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "done",
+      "priority": 2,
+      "type": "feature",
+      "scope": 3,
+      "model": null,
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [],
+      "created": "2026-12-27T13:25:39-07:00",
+      "updated": "2026-12-27T15:20:07-07:00",
+      "log": [
+        {
+          "at": "2026-12-27T13:25:39-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-27T13:34:39-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Built 2026-12-27, not committed: _includes/force-portrait.html, assets/js/force-portrait.js (plain WebGL, no library), assets/data/force-portrait.bin (21 KB), scripts/make_force_portrait.py. The user asked for it to go up; checked in headless Chromium: turns, zooms, 1000 and 500 px wide, picture shows without the script. Open: the user's approval of the preview and the push."
+        },
+        {
+          "at": "2026-12-27T15:20:07-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "The user approved the preview and publishing the acceleration data (2026-12-27: 'Yes, publish the changes!'). Local build, headless Chromium: turns (drag, Above, Behind, Side) at 1000 px, pinch zoom and layout at 500 px, picture shows without the script. Not tried on a real phone. The home page keeps the picture."
         }
       ]
     }
