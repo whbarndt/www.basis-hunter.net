@@ -1323,12 +1323,18 @@
       "last_done": null,
       "tags": [],
       "created": "2026-12-26T23:32:00-07:00",
-      "updated": "2026-12-26T23:32:00-07:00",
+      "updated": "2026-12-27T00:29:18-07:00",
       "log": [
         {
           "at": "2026-12-26T23:32:00-07:00",
           "by": "claude",
           "event": "created"
+        },
+        {
+          "at": "2026-12-27T00:29:18-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Carried out 2026-12-27: figure and caption added to /projects/. The user decided no lab OK is needed (the preprint shows the same kind of plot)."
         }
       ]
     }

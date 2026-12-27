@@ -38,6 +38,11 @@ For a summer rotation in the Gardner Lab at the University of Oregon, I worked w
 [See my analysis code on GitHub](https://github.com/whbarndt/bird_song_analysis_code)
 {: .links}
 
+![Two maps side by side: the zebra finch's is a few long, winding ribbons and blobs; the canary's is many separate colored loops](/assets/img/work/birdsong-umaps.png){: width="1600" height="860" loading="lazy"}
+{: .figure}
+
+UMAPs of one zebra finch's song and one canary's. Similar sounds lie close together; the colors are groups found automatically.
+
 ## Personal Projects
 
 ### Vibe-jects
