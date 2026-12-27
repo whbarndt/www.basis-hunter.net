@@ -13,26 +13,34 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 <ol>
 <li><h3><a href="https://arxiv.org/abs/2612.35302">Learning Self-Supervised Multimodal Health Time Series Representations by Selecting from a Library of Shared Dynamical Systems</a></h3>
 <p class="meta">Yenho Chen, Maxwell A. Xu, Christopher Rozell · arXiv · 2026-12-21</p>
-<p><strong>Why it is relevant:</strong> It bears on my self-supervised learning from movement time series: it pretrains on unlabeled wearable recordings, modeling temporal dynamics shared across people.</p>
-<p><strong>The main takeaway:</strong> Explicitly modeling dynamics shared across subjects improved class separability, label efficiency and transfer to unseen people, which makes it a candidate pretraining objective for movement signals.</p></li>
-<li><h3><a href="https://arxiv.org/abs/2612.32939">Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models</a></h3>
-<p class="meta">Ziyuan Zhang, Xu Zhang, Yang Zheng, Kaitai Guo, Minghao Dong, Jimin Liang · arXiv · 2026-12-20</p>
-<p><strong>Why it is relevant:</strong> My self-supervised work on movement time series could face the same risk this paper reports for EEG: representations that encode who the person is more than the task.</p>
-<p><strong>The main takeaway:</strong> In EEG models, pretraining strengthened subject identity without comparable task gains, so I should check what my movement representations encode before crediting them with learning movement.</p></li>
+<p><strong>Why it is relevant:</strong> This bears on my self-supervised learning from movement time series: it pretrains on unlabeled wearable recordings by explicitly modelling dynamics shared across subjects, rather than relying on view matching.</p>
+<p><strong>The main takeaway:</strong> Encouraging shared dynamics improved transfer to unseen subjects and label efficiency, which makes it a pretraining objective worth considering for representations of movement signals.</p></li>
 <li><h3><a href="https://arxiv.org/abs/2612.30644">A computational framework for automated recurrence plot construction and analysis</a></h3>
 <p class="meta">Piotr Sionkowski, Dariusz Pojda, Krzysztof Domino · arXiv · 2026-12-18</p>
-<p><strong>Why it is relevant:</strong> It touches my methods questions on fractal analysis of time series, especially parameter choice and reproducibility, through automated embedding, recurrence thresholds and scaling-based characterization.</p>
-<p><strong>The main takeaway:</strong> A Python package automates embedding-parameter estimation and assesses recurrence thresholds by scaling, offering a possible complementary, reproducible analysis for my acceleration recordings.</p></li>
+<p><strong>Why it is relevant:</strong> This touches my methods questions on scaling ranges and reliable nonlinear analysis: a Python package with automated embedding parameters, scaling-based recurrence-threshold assessment and tools for analysing fractal structure in time series.</p>
+<p><strong>The main takeaway:</strong> Automating parameter choice and using scaling to assess recurrence thresholds aims at reproducibility, offering a complementary tool to try alongside fractal-dimension estimates of movement signals.</p></li>
+<li><h3><a href="https://arxiv.org/abs/2612.32939">Subject Identity as a Shortcut: Rethinking Self-Supervised Pretraining for EEG Foundation Models</a></h3>
+<p class="meta">Ziyuan Zhang, Xu Zhang, Yang Zheng, Kaitai Guo, Minghao Dong, Jimin Liang · arXiv · 2026-12-20</p>
+<p><strong>Why it is relevant:</strong> Although it studies EEG, it bears on my self-supervised learning from movement time series: it audits whether pretrained representations capture the task or mainly who the subject is.</p>
+<p><strong>The main takeaway:</strong> Masked reconstruction and contrastive pretraining can both strengthen subject identity without comparable task gains, so my movement representations should be checked for this shortcut.</p></li>
 </ol>
 </section>
-<p class="lead">Preprints spanning quantum physics, mathematics, AI and computer science, physics, biology and nonlinear dynamics. Worth opening: a proof of Ivrii&#x27;s billiard conjecture for smooth planar domains, and a trapped-ion experiment where larger error-correcting codes reduced logical errors, including for a key operation needed for universal computing.</p>
-<p class="meta">44 papers picked from 6,578 read this week.</p>
-<nav class="news-jump" aria-label="Fields"><a href="#ai-8-of-2-718-read">AI</a> <a href="#quantum-physics-9-of-686-read">Quantum physics</a> <a href="#nonlinear-dynamics-and-fractals-8-of-33-read">Nonlinear dynamics and fractals</a> <a href="#biophysics-9-of-97-read">Biophysics</a> <a href="#mathematics-10-of-3-044-read">Mathematics</a></nav>
-<section class="news-group" id="ai-8-of-2-718-read">
-<h2>AI (8 of 2,718 read)</h2>
+<p class="lead">Preprints in AI and machine learning, mathematics, quantum, statistical and biological physics, and nonlinear dynamics. Worth opening: an audit of AI agent benchmarks found grading rejected 31% of valid solutions, with errors that could reverse model rankings; and a proof places the connectivity guaranteeing synchrony in identical-oscillator networks at about 0.6929 of the other oscillators.</p>
+<p class="meta">50 papers picked from 9,899 read this week.</p>
+<nav class="news-jump" aria-label="Fields"><a href="#ai-10-of-4-019-read">AI</a> <a href="#quantum-physics-10-of-1-056-read">Quantum physics</a> <a href="#nonlinear-dynamics-and-fractals-10-of-60-read">Nonlinear dynamics and fractals</a> <a href="#biophysics-10-of-161-read">Biophysics</a> <a href="#mathematics-10-of-4-603-read">Mathematics</a></nav>
+<section class="news-group" id="ai-10-of-4-019-read">
+<h2>AI (10 of 4,019 read)</h2>
 <div>
 <div class="news-topic research-works">
 <ul>
+<li><a href="https://arxiv.org/abs/2612.41435">Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure</a>
+<span class="meta">Guanlin Mo, Kangke Cheng, Hu Ding · arXiv · 2026-12-24</span>
+<p>A multi-agent AI system for long-running research determined the exact worst-case stretch factor of planar Delaunay triangulations, a geometry problem open for nearly four decades. The authors report checking two different proofs, with numerical steps verified by interval arithmetic.</p>
+<span class="meta"><em>Why it is here:</em> A concrete sign that AI agents can settle long-open mathematical problems through research sustained beyond a single session.</span></li>
+<li><a href="https://arxiv.org/abs/2612.39507">The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains</a>
+<span class="meta">Fidian Team, Ahmad Beirami, Mert Cemri, Hubert Chen, I-Ju Lin, Ali Parandeh and 2 more · arXiv · 2026-12-23</span>
+<p>Researchers audited the official grading of 20 AI agent benchmarks against expert-reviewed verification. Grading rejected 31% of valid solutions, 20% of accepted solutions were invalid, and these errors could reverse model rankings or make repeated attempts look far more successful than they were.</p>
+<span class="meta"><em>Why it is here:</em> It shows that leaderboard rankings and reported optimization gains can be artifacts of faulty grading, so read AI progress claims critically.</span></li>
 <li><a href="https://arxiv.org/abs/2612.26424">Formally Verifying Signal&#x27;s Security at the Machine-Code Level</a>
 <span class="meta">Swarat Chaudhuri, Andrew Ferraiuolo, Anton Kovsharov, Tej Chajed, Sam Schlesinger, Karn Seth and 3 more · arXiv · 2026-12-16</span>
 <p>Humans wrote specifications and AI agents wrote about 4 million lines of machine-checked proofs, verifying key security properties of the compiled code of libsignal, the Signal messaging protocol&#x27;s reference implementation.</p>
@@ -69,11 +77,15 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 </div>
 </div>
 </section>
-<section class="news-group" id="quantum-physics-9-of-686-read">
-<h2>Quantum physics (9 of 686 read)</h2>
+<section class="news-group" id="quantum-physics-10-of-1-056-read">
+<h2>Quantum physics (10 of 1,056 read)</h2>
 <div>
 <div class="news-topic research-works">
 <ul>
+<li><a href="https://arxiv.org/abs/2612.41279">Quantum theory from correlations</a>
+<span class="meta">Alexander Streltsov · arXiv · 2026-12-24</span>
+<p>A theoretical proof shows that, assuming a limit on information transfer (information causality) and some other conditions, any theory exactly reproducing quantum predictions for one seven-laboratory network experiment must contain quantum bits, and then reproduces all finite-dimensional quantum correlations.</p>
+<span class="meta"><em>Why it is here:</em> It addresses whether observed statistics alone force quantum theory&#x27;s formalism, without assuming anything about the tested devices&#x27; inner workings.</span></li>
 <li><a href="https://arxiv.org/abs/2612.35356">An Exponential Lower Bound for Parity in $\mathsf&#123;QAC&#125;^0$</a>
 <span class="meta">Fernando Granha Jeronimo · arXiv · 2026-12-21</span>
 <p>A proof shows that constant-depth quantum circuits need exponentially many multi-input logic gates to compute parity, whether a string of bits contains an odd number of ones, even when given arbitrary quantum advice states.</p>
@@ -114,8 +126,8 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 </div>
 </div>
 </section>
-<section class="news-group" id="nonlinear-dynamics-and-fractals-8-of-33-read">
-<h2>Nonlinear dynamics and fractals (8 of 33 read)</h2>
+<section class="news-group" id="nonlinear-dynamics-and-fractals-10-of-60-read">
+<h2>Nonlinear dynamics and fractals (10 of 60 read)</h2>
 <div>
 <div class="news-topic research-works">
 <ul>
@@ -123,6 +135,10 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 <span class="meta">Vincent Dumont, Orjan Ameye, Gabriel Margiani, Oded Zilberberg, Alexander Eichler · arXiv · 2026-12-21</span>
 <p>Experiments on a tiny mechanical oscillator study how noise makes it jump between two chaotic states. Despite the chaos, the jumps follow a narrow, reproducible route that agrees with theoretical calculations.</p>
 <span class="meta"><em>Why it is here:</em> Experimental evidence that transitions between chaotic attractors follow predictable pathways, suggesting routes to control them.</span></li>
+<li><a href="https://arxiv.org/abs/2612.41444">Nonlinearity-induced active cooling</a>
+<span class="meta">Ruicheng Bao, Yijia Cheng, Jing-Bo Zeng, Mengkai Feng, Zhonghuai Hou · arXiv · 2026-12-24</span>
+<p>Self-propelled particles might be expected to heat a probe immersed among them. The authors prove this holds for linear dynamics, but that with nonlinear forces and a fixed structure, the particles can instead cool the probe below the surrounding solvent&#x27;s temperature without feedback.</p>
+<span class="meta"><em>Why it is here:</em> A proven, counterintuitive result: nonlinearity can turn activity from heating into cooling, across several variants of the model.</span></li>
 <li><a href="https://arxiv.org/abs/2612.31305">Spectral chaos in discrete classical systems</a>
 <span class="meta">Pavel Orlov, David X. Horvath, Katja Klobas, Tomaz Prosen, Bruno Bertini · arXiv · 2026-12-18</span>
 <p>A signature usually associated with quantum chaos is formulated for reversible classical systems with finitely many states. Analysis of special local circuits and simulations of more general ones show statistics matching those of random shuffles.</p>
@@ -147,6 +163,10 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 <span class="meta">Amin Akhshi, Jörn Davidsen, Aaron J. Gruber · arXiv · 2026-12-21</span>
 <p>Sampling a system at intervals can make pairwise interactions look like group interactions. A new method corrects this and finds no group interactions in resting-state brain recordings where an earlier-style analysis attributed 60% of the dynamics to them.</p>
 <span class="meta"><em>Why it is here:</em> Warns that inferred higher-order interactions can be artifacts of estimation and preprocessing, and offers a tested alternative.</span></li>
+<li><a href="https://arxiv.org/abs/2612.38438">A ladder of chaos: coherent finite-time sensitivity of turbulence conditioned on large scales</a>
+<span class="meta">Hongyi Ke, Qi Wang · arXiv · 2026-12-23</span>
+<p>Simulations of turbulent flows sharing the same large-scale motion but differing in small-scale detail measured how much of their sensitivity to tiny disturbances is shared. Shared growth rose from nearly zero towards the full chaotic rate as more scales were held in common.</p>
+<span class="meta"><em>Why it is here:</em> It separates shared from member-specific chaos across scales and identifies the mechanism with an exact energy budget.</span></li>
 <li><a href="https://arxiv.org/abs/2612.24032">Longitudinal burst patterns in inclined thermal convection</a>
 <span class="meta">Zheng Zheng, Laurette S. Tuckerman, Tobias M. Schneider · arXiv · 2026-12-15</span>
 <p>Simulations and exact repeating solutions of the fluid equations explain bursts that appear periodically in a heated, tilted fluid layer. A long periodic orbit, close to a cycle linking two unstable states, captures the bursts&#x27; core structure.</p>
@@ -155,8 +175,8 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 </div>
 </div>
 </section>
-<section class="news-group" id="biophysics-9-of-97-read">
-<h2>Biophysics (9 of 97 read)</h2>
+<section class="news-group" id="biophysics-10-of-161-read">
+<h2>Biophysics (10 of 161 read)</h2>
 <div>
 <div class="news-topic research-works">
 <ul>
@@ -168,6 +188,10 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 <span class="meta">Deb Sankar Banerjee, Xinzhi Li, Shiladitya Banerjee · arXiv · 2026-12-15</span>
 <p>Simulations of growing filaments show that one number, comparing how fast a filament relaxes after bending with how fast it grows, determines which kinds of orientation defects appear in dense assemblies. Faster growth buckles filaments and traps spirals and other defects.</p>
 <span class="meta"><em>Why it is here:</em> A single dimensionless control parameter and scaling collapse organize complex pattern formation in growing active matter.</span></li>
+<li><a href="https://arxiv.org/abs/2612.41083">Is Retinal Cryptochrome 4a Absorption Sufficient for Moonless-Night Magnetoreception in Migratory Songbirds?</a>
+<span class="meta">Owaiss Talbi, Rishabh, Hadi Zadeh-Haghighi, Christoph Simon · arXiv · 2026-12-24</span>
+<p>Researchers estimated whether the leading candidate magnetic sensor in songbird eyes, the protein cryptochrome 4a, absorbs enough light on moonless nights. Using lab measurements and simulations, they found its usual light-triggered reaction hard to reconcile with how quickly birds orient.</p>
+<span class="meta"><em>Why it is here:</em> Challenges the leading explanation of bird magnetoreception with a quantitative physical limit, unless the protein is more field-sensitive in living birds.</span></li>
 <li><a href="https://arxiv.org/abs/2612.34339">Cochlear Stability and Frequency Selectivity with an Untuned Amplifier in a Viscous Organ of Corti Complex</a>
 <span class="meta">Yasuki Murakami · arXiv · 2026-12-21</span>
 <p>A model of the inner ear shows that a viscous passive structure can let a simple, untuned amplifier produce sharp frequency selectivity and high gain while staying stable, even though each section would be unstable on its own.</p>
@@ -200,8 +224,8 @@ eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W52"
 </div>
 </div>
 </section>
-<section class="news-group" id="mathematics-10-of-3-044-read">
-<h2>Mathematics (10 of 3,044 read)</h2>
+<section class="news-group" id="mathematics-10-of-4-603-read">
+<h2>Mathematics (10 of 4,603 read)</h2>
 <div>
 <div class="news-topic research-works">
 <ul>
