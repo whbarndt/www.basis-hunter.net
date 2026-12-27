@@ -1,4 +1,4 @@
-// The 3D force portrait on /projects/: plain WebGL, no library.
+// The 3D force portrait on the home page and /projects/: plain WebGL, no library.
 // Data and its format: scripts/make_force_portrait.py. ax is forward, ay the runner's right, az up.
 (function () {
   "use strict";
@@ -129,9 +129,11 @@
       var origin = project(zero);
       labels.forEach(function (e, i) {
         var t = project(tips[i]), dx = t[0] - origin[0], dy = t[1] - origin[1], long = Math.hypot(dx, dy);
-        e.style.opacity = long < 24 ? 0 : 1; // an axis pointing at the viewer has no length
-        e.style.left = t[0] + 12 * dx / (long || 1) + "px";
-        e.style.top = t[1] + 12 * dy / (long || 1) + "px";
+        // An axis along the line of sight has no length: a circled dot when it points at the viewer, a circled cross away.
+        var end = long < 24 ? (near[i] > 0 ? "out" : "in") : "";
+        e.className = "portrait__label" + (end && " portrait__label--" + end);
+        e.style.left = (end ? origin[0] : t[0] + 12 * dx / long) + "px";
+        e.style.top = (end ? origin[1] : t[1] + 12 * dy / long) + "px";
       });
       function project(q) {
         var x = right[0] * q[0] + right[1] * q[1] + right[2] * q[2], y = up[0] * q[0] + up[1] * q[1] + up[2] * q[2];

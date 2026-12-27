@@ -2,6 +2,7 @@
 # The full list lives in projects.md. `wide: true` gives a project a full row with its `figures`.
 
 - title: Aletheia force portraits
+  portrait: true # the 3D plot (_includes/force-portrait.html) in place of the image
   image: /assets/img/work/force-portrait.jpg
   image_alt: "A runner's force portrait: glowing loops on black, drawn over and over, stride after stride"
   width: 1160

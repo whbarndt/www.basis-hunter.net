@@ -51,7 +51,9 @@ permalink: /
   <p class="measure">A few pieces of my research and professional work. The rest are on the projects page, with papers, posters, and slides.</p>
   {%- for project in site.data.featured %}
   <article class="feature{% if project.wide %} feature--wide{% endif %}">
-    {%- if project.image %}
+    {%- if project.portrait %}
+    {% include force-portrait.html %}
+    {%- elsif project.image %}
     <a class="works__image" href="{{ project.links.last.url }}"><img src="{{ project.image }}" alt="{{ project.image_alt }}" width="{{ project.width }}" height="{{ project.height }}" loading="lazy"></a>
     {%- endif %}
     <div class="feature__text">
