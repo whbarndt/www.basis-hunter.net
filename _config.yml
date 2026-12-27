@@ -8,13 +8,13 @@ url: https://www.basis-hunter.net
 baseurl: ""
 lang: en
 timezone: America/Los_Angeles
-email: whbarndt@protonmail.com
+email: whbarndt@basis-hunter.net
 # Where readers report mistakes (the disclaimer at the bottom of the generated pages).
 support_email: support@basis-hunter.net
 
 author:
   name: William Hunter Barndt
-  email: whbarndt@protonmail.com
+  email: whbarndt@basis-hunter.net
 
 # Used by jekyll-seo-tag for Twitter cards and JSON-LD "sameAs" links.
 twitter:

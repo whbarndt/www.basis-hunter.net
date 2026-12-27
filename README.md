@@ -46,6 +46,6 @@ Actions workflow is needed. The custom domain is set in `CNAME`.
 
 The form on `/tutoring/` posts to [Formspree](https://formspree.io). To activate it:
 
-1. Create a form at formspree.io using whbarndt@protonmail.com and confirm the email.
+1. Create a form at formspree.io using whbarndt@basis-hunter.net and confirm the email.
 2. In the form settings, turn off reCAPTCHA (required for the inline success message).
 3. Paste the form ID into `formspree_id` in `_config.yml` and push.

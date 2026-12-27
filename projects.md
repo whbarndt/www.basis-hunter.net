@@ -7,7 +7,7 @@ permalink: /projects/
 
 If you have questions about any of these projects, feel free to reach out.
 
-[Email me](mailto:whbarndt@protonmail.com) [LinkedIn](https://www.linkedin.com/in/whbarndt/)
+[Email me](mailto:{{ site.email }}) [LinkedIn](https://www.linkedin.com/in/whbarndt/)
 {: .links}
 
 On this page

@@ -155,4 +155,4 @@ It is the website https://www.basis-hunter.net, and it is public on GitHub.
   the placeholder, and sends through Formspree once a real ID is there.
 - **The CV is not on the site** (the user, 2026-12-24). Do not put it back or link it.
 - **`archive/` is the January 2024 version of the site**, a static snapshot of what was live on
-  2026-11-29. It is not built from templates; leave it as it is (one change: its CV link went on 2026-12-24).
+  2026-11-29. It is not built from templates; leave it as it is (two changes: its CV link went on 2026-12-24, its contact address is the new one since 2026-12-27).
