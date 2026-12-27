@@ -1,0 +1,109 @@
+// The bands on /vibe-jects/, each in the colours of the project's own pages (the user, 2026-12-27).
+// Copied from vibe-jects/<project>/: style.css, assets/site.css and the one-page keyboard.
+
+.vibe {
+  background: var(--bg);
+  color: var(--text);
+
+  h2 {
+    margin: 0;
+    color: var(--text);
+  }
+
+  h2 + .meta {
+    margin-top: var(--space-2);
+  }
+
+  .meta + p {
+    margin-top: var(--space-3);
+  }
+}
+
+.vibe-note {
+  padding-block: var(--space-6);
+
+  p {
+    max-width: var(--prose);
+  }
+}
+
+.vibe__row {
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+  align-items: center;
+  padding-block: var(--space-7);
+
+  > * {
+    min-width: 0;
+  }
+}
+
+.vibe__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 48rem) {
+  .vibe__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// Ink and gold.
+.vibe--order-and-chaos {
+  --bg: #11141a;
+  --text: #efe5cf;
+  --text-muted: #b3a993;
+  --border: #5a4e33;
+  --accent: #d9b45a;
+  --accent-hover: #f0cf7e;
+}
+
+// Pale green and violet, with the project's own dark version.
+.vibe--scale {
+  --bg: #edf3ee;
+  --text: #17201d;
+  --text-muted: #4d5954;
+  --border: #cdd8d1;
+  --accent: #5a3fc0;
+  --accent-hover: #3d3aa8;
+}
+
+@mixin scale-dark {
+  --bg: #1c2825;
+  --text: #e4e9e5;
+  --text-muted: #a3afa9;
+  --border: #33423d;
+  --accent: #b9adff;
+  --accent-hover: #b5b8ff;
+}
+
+:root[data-theme="dark"] .vibe--scale {
+  @include scale-dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .vibe--scale {
+    @include scale-dark;
+  }
+}
+
+// Walnut and brass.
+.vibe--what-note {
+  --bg: #241c16;
+  --text: #f1e8d5;
+  --text-muted: #a89a80;
+  --border: #382d23;
+  --accent: #d9a03f;
+  --accent-hover: #f1e8d5;
+}
+
+.vibe h2 a {
+  color: var(--accent);
+
+  &:hover {
+    color: var(--accent-hover);
+  }
+}

@@ -147,6 +147,9 @@ It is the website https://www.basis-hunter.net, and it is public on GitHub.
   newspaper, library, laboratory), `art` (a drawing in `assets/img/art/`) and `disclaimer`; `_sass/_skins.scss` holds the
   colours, light and dark. The drawings are made by `scripts/draw_art.py` (needs matplotlib:
   `~/Desktop/Finance_Bot/.venv/bin/python scripts/draw_art.py`); change them there, not in the SVG files.
+- **`/vibe-jects/` has a band per project in that project's own colours** (the user, 2026-12-27): text in
+  `_data/vibejects.yml`, colours in `_sass/_vibejects.scss`, copied by hand from the project's pages. When a project
+  changes its palette, change its band too.
 - **The small print is one file**, `_includes/disclaimer.html`, put after the content by the layout. The generators do not
   write it. The address in it is `support_email` in `_config.yml`.
 - **`problems/feed.xml` is the RSS feed.** It announces a week of daily problems but never holds their text, since the

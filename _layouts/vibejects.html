@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<div class="band">
+  <div class="container band__copy">
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.description }}</p>
+  </div>
+</div>
+<div class="container vibe-note">
+  {{ content }}
+</div>
+{%- comment -%} A band for each project in that project's own colours (the user, 2026-12-27). {%- endcomment -%}
+{%- for project in site.data.vibejects %}
+{%- assign last = project.title | slice: -1 %}
+<article class="vibe vibe--{{ project.look }}" id="{{ project.look }}">
+  <div class="container vibe__row">
+    <a class="vibe__image" href="{{ project.url }}" tabindex="-1" aria-hidden="true"><img src="{{ project.image }}" alt="" width="1000" height="666" loading="lazy"></a>
+    <div>
+      <h2><a href="{{ project.url }}">{% if project.heading %}{{ project.heading | escape }}{% else %}{{ project.title | escape }}{% unless last == "?" %}:{% endunless %} {{ project.subtitle | escape }}{% endif %}</a></h2>
+      <p class="meta">{{ project.year }}</p>
+      <p>{{ project.blurb | escape }}</p>
+    </div>
+  </div>
+</article>
+{%- endfor %}

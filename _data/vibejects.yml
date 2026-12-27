@@ -1,14 +1,25 @@
-# The Vibe-jects shown on the home page. Titles are those on /vibe-jects/.
+# The Vibe-jects: cards on the home page, coloured bands on /vibe-jects/ (which shows the blurb).
+# `look` names the band's colours in _sass/_vibejects.scss, taken from the project's own pages.
 
 - title: "Order & Chaos"
   subtitle: Jordan Peterson's ideas, mapped
   url: /vibe-jects/order-and-chaos/
   image: /assets/img/work/order-and-chaos.jpg
+  look: order-and-chaos
+  year: 2026
+  blurb: "A map of Jordan Peterson's ideas, read from his talks and books. Every quote links to the moment he says it, and every idea shows what it rests on: research, thinkers, books and the Bible."
 - title: Scale
   subtitle: Power laws and fractals across the sciences
   url: /vibe-jects/scale/
   image: /assets/img/work/scale.jpg
+  look: scale
+  heading: "Scale: power laws and fractals across the sciences"
+  year: 2026
+  blurb: "Scale collects the power laws and fractals reported in physics, biology, Earth science, astronomy, economics and society. Every entry states how many decades of scale it spans, how it was fitted, and how strong the evidence is, and the research reports behind it, with every source, are there to read."
 - title: What Note Comes Next?
   subtitle: Melodic interval statistics
   url: /vibe-jects/what-note-comes-next/
   image: /assets/img/work/what-note.jpg
+  look: what-note
+  year: 2026
+  blurb: "Click a key and see where the melody goes next: note-to-note statistics from eight thousand folk songs, Bach's chorales, classical sonatas, jazz solos, classic rock, Mandopop and seven decades of Billboard hits, all laid on one keyboard."
