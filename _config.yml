@@ -28,9 +28,13 @@ social:
     - https://medium.com/@whbarndt
     - https://twitter.com/whbarndt
 
+# false: /tutoring/ says it is under construction, and the home page does not link to it (the user, 2026-12-27).
+# true brings back the whole page, which is still in tutoring.html.
+tutoring_open: true
+
 # Tutoring request form. Create a form at https://formspree.io, confirm the
 # email, disable reCAPTCHA in its settings, and paste the ID here.
-formspree_id: REPLACE_WITH_FORMSPREE_ID
+formspree_id: mwlbyevn
 
 # Primary navigation (the brand wordmark links home).
 nav:

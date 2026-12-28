@@ -12,7 +12,9 @@ permalink: /
     <p class="lead">{{ site.tagline }}</p>
     <p class="links">
       <a href="{{ '/projects/' | relative_url }}">See my work</a>
+      {%- if site.tutoring_open %}
       <a href="{{ '/tutoring/' | relative_url }}">Tutoring in Eugene</a>
+      {%- endif %}
     </p>
   </div>
 </div>
@@ -134,7 +136,9 @@ permalink: /
   <div class="container section">
   <h2>Physics, math, computer science, and AI tooling help in Eugene</h2>
   <p class="measure">One-on-one sessions for high-school and university students, in Eugene or on the UO campus. I have TA'd both intro and undergraduate physics classes at UO.</p>
+  {%- if site.tutoring_open %}
   <p class="links"><a href="{{ '/tutoring/#request' | relative_url }}">Request a session</a></p>
+  {%- endif %}
   </div>
 </section>
 

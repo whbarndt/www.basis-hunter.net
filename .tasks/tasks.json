@@ -8,7 +8,7 @@
       "description": "Purpose: The request form on the tutoring page cannot deliver a message until it has a real form to post to.\n\nAt a glance: Make a free form on formspree.io, switch off its reCAPTCHA, and paste the form's ID into the site's settings.\n\nDescription: At formspree.io create a form for the email address in _config.yml and confirm the email. In the form's settings turn off reCAPTCHA, which the page's own success message needs. Replace REPLACE_WITH_FORMSPREE_ID (formspree_id in _config.yml) with the form's ID, commit, and push master. Until then the form shows its email fallback. Afterwards send one real request through the live form and check that it arrives. README.md has the same steps.",
       "assignee": "me",
       "assigner": "claude",
-      "status": "open",
+      "status": "done",
       "priority": 1,
       "type": "chore",
       "scope": 1,
@@ -18,12 +18,18 @@
       "last_done": null,
       "tags": [],
       "created": "2026-11-29T22:28:39-07:00",
-      "updated": "2026-11-29T22:28:39-07:00",
+      "updated": "2026-12-27T17:16:54-07:00",
       "log": [
         {
           "at": "2026-11-29T22:28:39-07:00",
           "by": "claude",
           "event": "created"
+        },
+        {
+          "at": "2026-12-27T17:16:54-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "The user made the form (mwlbyevn); its ID is in _config.yml. The user's test request arrived in their inbox (2026-12-27)."
         }
       ]
     },
@@ -957,7 +963,7 @@
         "notes-12-24"
       ],
       "created": "2026-12-24T03:27:10-07:00",
-      "updated": "2026-12-24T17:06:52-07:00",
+      "updated": "2026-12-27T17:14:39-07:00",
       "log": [
         {
           "at": "2026-12-24T03:27:10-07:00",
@@ -975,6 +981,18 @@
           "by": "claude",
           "event": "note",
           "note": "Live: until there is a Formspree ID (#1) the form opens the visitor's own email app."
+        },
+        {
+          "at": "2026-12-27T17:04:50-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "The tutoring page is set to 'under construction' (tutoring_open: false in _config.yml, the user, 2026-12-27). When the form works, set it to true."
+        },
+        {
+          "at": "2026-12-27T17:14:39-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Form ID mwlbyevn is in _config.yml and tutoring_open is true (local, not pushed, 2026-12-27). Works against a local stand-in; left: a real request arrives in the user's inbox from the live page."
         }
       ]
     },

@@ -66,6 +66,14 @@ faq:
   - q: Who do you tutor?
     a: High-school and undergraduate students. Graduate-level topics by arrangement.
 ---
+{%- unless site.tutoring_open %}
+<div class="band">
+  <div class="container band__copy">
+    <h1>Tutoring</h1>
+    <p class="lead">This page is under construction. Please check back soon!</p>
+  </div>
+</div>
+{%- else %}
 
 <div class="band">
   <div class="container band__copy">
@@ -326,3 +334,4 @@ faq:
     });
   })();
 </script>
+{%- endunless %}
