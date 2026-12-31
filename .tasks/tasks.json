@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_id": 40,
+  "next_id": 41,
   "tasks": [
     {
       "id": 1,
@@ -951,7 +951,7 @@
       "description": "Purpose: the form cannot send anything yet.\n\nAt a glance: Give the form a real place to post to and test it.\n\nDescription: Source: the user's notes, ~/Desktop/website_notes_12-24/ (2026-12-24). website_update_tutor_page_12-24.txt. Waits for task #1 (the user makes the form; needs their account). Until then the draft shows a prepared email instead of a form that fails.\n\nDone when: a test request sent from the live page arrives in the user's inbox.",
       "assignee": "claude",
       "assigner": "claude",
-      "status": "open",
+      "status": "done",
       "priority": 1,
       "type": "feature",
       "scope": 2,
@@ -963,7 +963,7 @@
         "notes-12-24"
       ],
       "created": "2026-12-24T03:27:10-07:00",
-      "updated": "2026-12-27T17:14:39-07:00",
+      "updated": "2026-12-27T17:20:07-07:00",
       "log": [
         {
           "at": "2026-12-24T03:27:10-07:00",
@@ -993,6 +993,12 @@
           "by": "claude",
           "event": "note",
           "note": "Form ID mwlbyevn is in _config.yml and tutoring_open is true (local, not pushed, 2026-12-27). Works against a local stand-in; left: a real request arrives in the user's inbox from the live page."
+        },
+        {
+          "at": "2026-12-27T17:20:07-07:00",
+          "by": "claude",
+          "event": "done",
+          "note": "A test request sent from the live tutoring page arrived in the user's inbox (the user, 2026-12-27). Live since 457b214."
         }
       ]
     },
@@ -1310,7 +1316,7 @@
       "last_done": null,
       "tags": [],
       "created": "2026-12-24T15:33:56-07:00",
-      "updated": "2026-12-25T00:36:34-07:00",
+      "updated": "2026-12-30T18:12:37-07:00",
       "log": [
         {
           "at": "2026-12-24T15:33:56-07:00",
@@ -1321,6 +1327,12 @@
           "at": "2026-12-25T00:36:34-07:00",
           "by": "me",
           "event": "accepted"
+        },
+        {
+          "at": "2026-12-30T18:12:37-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "2026-12-30: the user will also copy their ARM dashboard from the Mac on the same trip (home 2027-01-06); a task for putting it on the website was added today from their idea note of 2026-12-27."
         }
       ],
       "not_before": "2027-01-07"
@@ -1403,6 +1415,41 @@
           "note": "The user approved the preview and publishing the acceleration data (2026-12-27: 'Yes, publish the changes!'). Local build, headless Chromium: turns (drag, Above, Behind, Side) at 1000 px, pinch zoom and layout at 500 px, picture shows without the script. Not tried on a real phone. The home page keeps the picture."
         }
       ]
+    },
+    {
+      "id": 40,
+      "title": "Add the ARM dashboard to the website, once the user has copied it from the Mac (home from 2027-01-06)",
+      "description": "Purpose: The user wants their ARM dashboard on the website (their idea note of 2026-12-27: \"Add my ARM dashboard to my website!\"); it lives on their Mac, and they said on 2026-12-30 that they will copy it over when they are home on January 6th.\n\nAt a glance: The dashboard the user made while mentoring snow instruments for the ARM program is brought onto the website, next to the ARM project that is already there, as a draft the user approves before it is public.\n\nDescription: First the user copies the dashboard from the Mac into ~/Desktop/arm_mentor_media/ (the better time series plot of #37 can come in the same trip). Then, in a session with the user: look at what it is (a page, a notebook, code with data, pictures) and say what it would take to show it on a static site; check what may be shown, since it was made in a job for the Department of Energy's ARM program: ARM's data is public and is credited as the plots on the site are, anything that came from inside the program is the user's to clear; propose where it goes (the ARM row on the home page, the ARM entry on the Projects page, or a page of its own under Projects) and show the user a draft on a branch, built locally. The user approves every text. Nothing is pushed until the user says so; do not leave commits on master that are not on GitHub (the publishing jobs refuse while there are any).\n\nDone when: the dashboard, or what of it may be shown, is on a draft branch that builds locally; the user has seen it and said yes or what to change; the task's note says what was left out and why.",
+      "assignee": "claude",
+      "assigner": "claude",
+      "status": "open",
+      "priority": 2,
+      "type": "feature",
+      "scope": 2,
+      "model": "anthropic/fable",
+      "due": null,
+      "every": null,
+      "last_done": null,
+      "tags": [
+        "added-unreviewed",
+        "from-project-ideas"
+      ],
+      "created": "2026-12-30T18:12:37-07:00",
+      "updated": "2026-12-30T18:12:37-07:00",
+      "log": [
+        {
+          "at": "2026-12-30T18:12:37-07:00",
+          "by": "claude",
+          "event": "created"
+        },
+        {
+          "at": "2026-12-30T18:12:37-07:00",
+          "by": "claude",
+          "event": "note",
+          "note": "Added and opened without review at the user's word, 2026-12-30, about 18:00, Desktop session: \"If there are ideas in my ideas.txt that go under another already existing project, let's add it as a task to be tackled by Fable too\". It comes from their notes in ~/Desktop/project_ideas/ (now in ideas_added.txt there). The task carries the model anthropic/fable for that reason. Record: ~/Desktop/claude_log/session_2026-12-30_project_ideas_list.md. Drop it if it is not wanted."
+        }
+      ],
+      "not_before": "2027-01-06"
     }
   ]
 }
