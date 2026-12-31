@@ -403,6 +403,114 @@
   background: var(--accent-soft);
 }
 
+// The panel that opens a long page: how to reach me, and the contents (the user, 2026-12-30).
+
+.page-intro {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.prose > .page-intro {
+  grid-column: 1 / -1;
+  max-width: none;
+}
+
+.page-intro__contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background: #1d4a38;
+  color: #eef3ea;
+  font-size: var(--text-md);
+  line-height: 1.4;
+}
+
+.page-intro__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-base);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.125rem;
+    border: 1px solid #a8dfa6;
+    border-radius: 8px;
+    color: #eef3ea;
+    text-decoration: none;
+
+    &:first-child,
+    &:hover {
+      background: #a8dfa6;
+      color: #14211f;
+    }
+
+    &:first-child:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+  }
+}
+
+.page-intro__contents {
+  padding: var(--space-5) var(--space-6);
+  background: var(--bg-subtle);
+
+  > p {
+    font-weight: 600;
+    font-size: var(--text-md);
+  }
+
+  ol {
+    margin-top: var(--space-2);
+    padding: 0;
+    list-style: none;
+    counter-reset: contents;
+  }
+
+  li {
+    counter-increment: contents;
+  }
+
+  li + li {
+    margin-top: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text);
+    text-decoration: none;
+
+    &::before {
+      content: counter(contents);
+      flex: 0 0 2rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (min-width: 48rem) {
+  .page-intro {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
 // A project with a row of its own ----------------------------------------
 
 // The force portrait is black to its edges: no white behind it and no frame.

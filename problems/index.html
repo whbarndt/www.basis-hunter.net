@@ -14,14 +14,22 @@ permalink: /problems/
 </div>
 <div class="container prose potw-index">
 
+  <div class="problem-pair">
+  <section class="problem-card">
   <h2><a href="{{ '/problems/weekly/' | relative_url }}">Problem of the Week</a></h2>
   <p>This problem is a longer problem with a worksheet as the first part, to teach you or remind you about the ideas behind the problem, then a slightly harder problem like that of a homework or exam problem.</p>
   {%- if current %}
   <p>This week: <a href="{{ current.url | relative_url }}">{{ current.title }}</a></p>
   {%- endif %}
 
+  </section>
+
+  <section class="problem-card">
   <h2><a href="{{ '/problems/daily/' | relative_url }}">Daily Problems</a></h2>
   <p>Fun, short exercises that take a few minutes: could be a derivative, an integral, an expansion, an estimate, or a conceptual problem.</p>
+
+  </section>
+  </div>
 
   <h2>Get the new ones</h2>
   <p>Follow the <a href="{{ '/problems/feed.xml' | relative_url }}">RSS feed</a> in any feed reader, and each new problem of the week and set of daily problems shows up there.</p>

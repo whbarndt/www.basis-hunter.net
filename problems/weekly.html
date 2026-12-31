@@ -18,7 +18,8 @@ permalink: /problems/weekly/
 
   {%- if current %}
   <h2>This week</h2>
-      <h3><a href="{{ current.url | relative_url }}">{{ current.title }}</a></h3>
+  <div class="problem-card problem-card--now">
+    <h3><a href="{{ current.url | relative_url }}">{{ current.title }}</a></h3>
     <p class="meta">#{{ current.potw.number }} &middot; week of {{ current.date | date: "%-d %B %Y" }}{% if current.potw.subsubject %} &middot; {{ current.potw.subsubject | replace: "_", " " }}{% endif %}</p>
       {%- if current.description %}
       <p>{{ current.description }}</p>
@@ -29,6 +30,7 @@ permalink: /problems/weekly/
       <a href="{{ current.potw.worksheet | relative_url }}">Worksheet (PDF)</a>
       {%- endif %}
     </p>
+  </div>
   {%- else %}
   <p>The first problem goes up soon.</p>
   {%- endif %}

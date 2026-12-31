@@ -5,18 +5,22 @@ description: Academic, professional, and personal projects, with papers, posters
 permalink: /projects/
 ---
 
-If you have questions about any of these projects, feel free to reach out.
-
-[Email me](mailto:{{ site.email }}) [LinkedIn](https://www.linkedin.com/in/whbarndt/)
-{: .links}
-
-On this page
-
-1. [Graduate school projects](#graduate-school-projects)
-2. [Personal projects](#personal-projects)
-3. [Professional projects](#professional-projects)
-4. [Physics degree projects](#physics-degree-projects)
-5. [Computer science degree projects](#computer-science-degree-projects)
+<div class="page-intro">
+  <div class="page-intro__contact">
+    <p>If you have questions about any of these projects, feel free to reach out.</p>
+    <p class="page-intro__buttons"><a href="mailto:{{ site.email }}">Email me</a> <a href="https://www.linkedin.com/in/whbarndt/">LinkedIn</a></p>
+  </div>
+  <nav class="page-intro__contents" aria-labelledby="on-this-page">
+    <p id="on-this-page">On this page</p>
+    <ol>
+      <li><a href="#graduate-school-projects">Graduate school projects</a></li>
+      <li><a href="#personal-projects">Personal projects</a></li>
+      <li><a href="#professional-projects">Professional projects</a></li>
+      <li><a href="#physics-degree-projects">Physics degree projects</a></li>
+      <li><a href="#computer-science-degree-projects">Computer science degree projects</a></li>
+    </ol>
+  </nav>
+</div>
 
 ## Graduate School Projects
 
