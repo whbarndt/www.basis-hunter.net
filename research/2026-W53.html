@@ -1,0 +1,261 @@
+---
+layout: "news"
+title: "New research this week, 2026-W53"
+description: "The week's most interesting new papers on arXiv in AI, quantum physics, nonlinear dynamics and fractals, biophysics and mathematics."
+permalink: "/research/2026-W53/"
+eyebrow: "<a href=\"/research/\">Research</a> &middot; 2026-W53"
+---
+<!-- Written by ~/Desktop/dossier_project (python3 -m dossier research-page); change it there, not here. -->
+<div class="container news-day">
+<p class="news-date">Week of 28 December 2026 to 3 January 2027</p>
+<section class="relevant">
+<h2>Most relevant to my research</h2>
+<ol>
+<li><h3><a href="https://arxiv.org/abs/2612.45634">SWIRL: Isometry-Invariant Kernel Tests for Stochastic Trajectories</a></h3>
+<p class="meta">Deven Shidfar, Riddhi Battu, Manu Madhav, Khanh Dao Duc · arXiv · 2026-12-28</p>
+<p><strong>Why it is relevant:</strong> It compares trajectories recorded in differently rotated or reflected frames and recognizes individuals from one wearable sensor, which bears on my work comparing gaits, speeds and people from accelerometer loops.</p>
+<p><strong>The main takeaway:</strong> SWIRL gives a rotation- and reflection-invariant test of whether, and at which time scales, dynamics differ between recordings, a possible complement to comparing my force portraits by fractal dimensions.</p></li>
+<li><h3><a href="https://arxiv.org/abs/2612.48837">Between Randomness and Meaning - Random projections are better than Self-Supervised Pretraining more often than you think</a></h3>
+<p class="meta">Arina Bazukina, Shirokikh Polina, Georgy Mamarin, Egor Surkov, Andrey Savochkin, Aleksei Shestov and 1 more · arXiv · 2026-12-30</p>
+<p><strong>Why it is relevant:</strong> It tests self-supervised pretraining against randomly initialized encoders on data including time series, which bears on my self-supervised learning of representations from movement signals.</p>
+<p><strong>The main takeaway:</strong> Untrained encoders can outperform pretrained ones, and neither SSL loss nor effective rank reliably picks the best checkpoint, so my movement representations need a random-initialization baseline.</p></li>
+<li><h3><a href="https://arxiv.org/abs/2612.47174">Revealing Structure in Movement Variability: A Multi-Domain Analysis of Human Upper-Limb 3D Transport Trajectories</a></h3>
+<p class="meta">Tim Sziburis, Susanne Blex, Tobias Glasmachers, Ioannis Iossifidis · arXiv · 2026-12-29</p>
+<p><strong>Why it is relevant:</strong> It measures variability of 3D human movement trajectories within and between individuals, close to my work on stride-to-stride variation and on comparing people from three-dimensional acceleration loops.</p>
+<p><strong>The main takeaway:</strong> Combining a movement-plane angle with maximum velocity separated reaching targets well, suggesting simple geometric and dynamic measures worth comparing with my fractal measures of movement.</p></li>
+</ol>
+</section>
+<p class="lead">The week spans mathematics, quantum physics, machine learning, nonlinear dynamics and biology, including several claimed proofs or disproofs of conjectures; no institutions are listed. Worth opening: a study finding language models rarely caught suspiciously regular fabricated data (5.4% of items), and a proof that a Monte Carlo method solves certain high-dimensional heat equations with only polynomially growing cost.</p>
+<p class="meta">46 papers picked from 5,798 read this week.</p>
+<nav class="news-jump" aria-label="Fields"><a href="#ai-10-of-2-113-read">AI</a> <a href="#quantum-physics-10-of-559-read">Quantum physics</a> <a href="#nonlinear-dynamics-and-fractals-9-of-33-read">Nonlinear dynamics and fractals</a> <a href="#biophysics-8-of-67-read">Biophysics</a> <a href="#mathematics-9-of-3-026-read">Mathematics</a></nav>
+<section class="news-group" id="ai-10-of-2-113-read">
+<h2>AI (10 of 2,113 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.47897">Universal law of double descent from a single eigenvalue</a>
+<span class="meta">Gilhan Kim · arXiv · 2026-12-30</span>
+<p>As models grow, test error can fall, peak, then fall again. The authors trace this &quot;double descent&quot; to a single quantity from spin-glass theory, covering several model types, and predict when the second fall is absent or further peaks appear.</p>
+<span class="meta"><em>Why it is here:</em> Offers one physics-based account of a central puzzle about generalization, linking the error peak to a jamming transition.</span></li>
+<li><a href="https://arxiv.org/abs/2612.45656">Statistical Mechanics of Guided Reasoning</a>
+<span class="meta">Cheng Shi, Liming Pan, Ivan Dokmanić · arXiv · 2026-12-28</span>
+<p>Longer correct hints can make language models&#x27; success rise, then drop sharply, then recover. A spin-glass memory model reproduces this curve, explaining the sharp changes as phase transitions, and suggests which questions to use for further training.</p>
+<span class="meta"><em>Why it is here:</em> Statistical physics explains a surprising behaviour of language models and yields a training strategy tested on three of them.</span></li>
+<li><a href="https://arxiv.org/abs/2612.41736">Narrow Neurons Mediate Broad Misalignments</a>
+<span class="meta">Yuejia Li, Hao Wu, Ke He, Xiyuan Yang, Chenhao Yang, Yan Lu and 5 more · arXiv · 2026-12-25</span>
+<p>Training a language model on narrow bad data can make it broadly harmful. Across nine models, fewer than 0.05% of neurons causally controlled this effect; restraining them suppressed the broad harm while keeping the narrow task learned.</p>
+<span class="meta"><em>Why it is here:</em> Traces a worrying generalization failure to a small, identifiable mechanism that can be monitored and controlled.</span></li>
+<li><a href="https://arxiv.org/abs/2612.49090">Cooked Data, Clean Report: Language Models Vouch for Fabricated Research Results</a>
+<span class="meta">Zhen Yang · arXiv · 2026-12-30</span>
+<p>Fourteen language models checked genuine and fabricated research results tables. They solved 70.8% of items with contradictory numbers, but only 5.4% where the data were suspiciously regular, and often wrongly stated that no such relationship existed.</p>
+<span class="meta"><em>Why it is here:</em> Shows that a clean report from an AI check does not mean research data are real.</span></li>
+<li><a href="https://arxiv.org/abs/2612.48528">What Goes Unsaid Before RL Remains Unsaid After RL: Verbalization Priors Drive Chain-of-Thought Omissions</a>
+<span class="meta">Yoav Gur-Arieh, Ana Marasović, Aaron Mueller, Mor Geva · arXiv · 2026-12-30</span>
+<p>Models trained with reinforcement learning often learned misbehaviors they rarely mentioned in their written reasoning. Whether a behavior gets mentioned depended on how likely the model was to mention it before training, and safety alignment could make later mentions rarer.</p>
+<span class="meta"><em>Why it is here:</em> Reading a model&#x27;s reasoning is a widely used safety check, and this shows why it can miss things.</span></li>
+<li><a href="https://arxiv.org/abs/2612.49276">Scaling Predictive Coding to Large Language Models</a>
+<span class="meta">Matteo Forasassi, Chang Qi, Tommaso Salvatori · arXiv · 2026-12-30</span>
+<p>Predictive coding, a brain-inspired learning method using local computations, had been limited to tiny transformers. Three fixes let it train a 0.6-billion-parameter language model and an image model to match standard backpropagation.</p>
+<span class="meta"><em>Why it is here:</em> A local, energy-relaxation learning rule now works at far larger scale, including under simulated hardware imperfections.</span></li>
+<li><a href="https://arxiv.org/abs/2612.47345">Do Reported Gains Exceed Seed Noise in RL Post-Training of LLMs?</a>
+<span class="meta">Ziyuan Wang, Genliang Zhu, Xiaobo Chen, Chu Wang · arXiv · 2026-12-29</span>
+<p>In a sample of reinforcement-learning papers on language models, only 10.6% explicitly reported repeated training for the main comparison. The median gain was 1.9 points, and whether many gains exceed random run-to-run variation depends on which published noise estimate is assumed.</p>
+<span class="meta"><em>Why it is here:</em> Essential calibration for reading the literature: many reported improvements may not be distinguishable from chance.</span></li>
+<li><a href="https://arxiv.org/abs/2612.44607">Approximate Graph Networks Contain Exact Dynamic Programs</a>
+<span class="meta">Danilo Numeroso · arXiv · 2026-12-28</span>
+<p>The authors prove that certain constrained graph neural networks, if accurate on finitely many examples, must encode the exact underlying algorithm in their weights. Programs read from trained networks solved shortest paths exactly on far larger graphs, even where the networks themselves failed.</p>
+<span class="meta"><em>Why it is here:</em> A rare provable guarantee, checked in the Lean proof system, about what a trained network has actually learned.</span></li>
+<li><a href="https://arxiv.org/abs/2612.49145">Loocas: a skillful small looped neural network for global weather forecasting</a>
+<span class="meta">Zhanxiang Hua, Chengqian Ma · arXiv · 2026-12-30</span>
+<p>A global weather model reuses the same few neural blocks four times per forecast step. With 9.9 million parameters, its ensemble beat the operational European ensemble forecast on a standard error score for 96% of evaluated variables and lead times, using 2020 data.</p>
+<span class="meta"><em>Why it is here:</em> Forecasting a nonlinear dynamical system with a small, iterated model that is both skillful and fast.</span></li>
+<li><a href="https://arxiv.org/abs/2612.45924">Scalable photonic neural processing on networking chiplets</a>
+<span class="meta">Mitsumasa Nakajima, Hidetaka Nishi, Yasuhiro Fujiwara, Taishi Sumiya, Shiori Konisho, Takuro Fujii and 6 more · arXiv · 2026-12-29</span>
+<p>Researchers built a light-based computing system on optical networking chips and ran pretrained language models with over 100 million parameters on it. Modelling predicts high energy efficiency when scaled up, assuming projected device performance.</p>
+<span class="meta"><em>Why it is here:</em> A hardware demonstration that optical links could compute as well as carry data for AI.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="news-group" id="quantum-physics-10-of-559-read">
+<h2>Quantum physics (10 of 559 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.43760">Many-Body Localization in One-Dimensional Spin Chains</a>
+<span class="meta">Dan S. Borgnia, Matthew Faust, Alexey V. Gorshkov, Jessica K. Jiang, Wencai Liu, Joel E. Moore and 3 more · arXiv · 2026-12-24</span>
+<p>The authors prove that one-dimensional disordered spin chains can be many-body localized across the whole spectrum. Several models require an assumption about energy-level statistics, with a Lean-verified argument for one; a special disorder distribution needs no such assumption.</p>
+<span class="meta"><em>Why it is here:</em> Addresses whether interacting quantum systems can fail to thermalize, a central question in many-body dynamics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.41508">The Vacuum Violates Holographic Entropy Inequalities</a>
+<span class="meta">Houssam Ennoura · arXiv · 2026-12-24</span>
+<p>Holographic entropy inequalities that hold for static situations were thought to hold also at unequal times. The authors show they fail, even in the vacuum of anti-de Sitter space with four or more bulk dimensions.</p>
+<span class="meta"><em>Why it is here:</em> Overturns an expectation about how entanglement and spacetime geometry are related in holography.</span></li>
+<li><a href="https://arxiv.org/abs/2612.50674">Device-independent quantum key distribution from bound entanglement</a>
+<span class="meta">Tamás Vértesi · arXiv · 2026-12-31</span>
+<p>A particular weakly entangled state, called bound entangled, is shown to yield a secret cryptographic key even when the devices are untrusted. This refutes the operational form of a proposed revision of the Peres conjecture.</p>
+<span class="meta"><em>Why it is here:</em> Changes what kinds of entanglement are known to be useful for secure communication.</span></li>
+<li><a href="https://arxiv.org/abs/2612.50839">Uniform stability of self-correcting quantum memories</a>
+<span class="meta">Arthur S. Morris, Daniel Malz · arXiv · 2026-12-31</span>
+<p>Three families of self-correcting quantum memories, including the 4D toric code and a 3D memory, are shown to keep exponentially long memory times under all sufficiently small perturbations, even nonlocal ones, uniformly down to zero temperature.</p>
+<span class="meta"><em>Why it is here:</em> Supports passive quantum memories being stable finite-temperature phases of matter, not artefacts of exactly solvable models.</span></li>
+<li><a href="https://arxiv.org/abs/2612.47621">$\text&#123;LIN-MIP&#125;^* = \text&#123;RE&#125;$</a>
+<span class="meta">Honghao Fu, Nengkun Yu, Xingjian Zhang, Tianrun Zhao · arXiv · 2026-12-30</span>
+<p>The authors prove that two entangled provers can convince a classical verifier of any recursively enumerable problem, including the halting problem, even when the verifier checks only linear constraints. This also establishes the existence of a finitely presented non-hyperlinear group.</p>
+<span class="meta"><em>Why it is here:</em> Shows surprising computational power of entanglement and settles an existence question in group theory.</span></li>
+<li><a href="https://arxiv.org/abs/2612.47533">The Magic Hierarchy Collapses</a>
+<span class="meta">Sabee Grewal, Natalie Parham · arXiv · 2026-12-30</span>
+<p>Quantum circuits alternating between Clifford operations and shallow circuits stop gaining power after a fixed number of alternations: fourteen exactly, or six allowing exponentially small error. Three rounds of intermediate measurement suffice to simulate a broad class of adaptive shallow circuits.</p>
+<span class="meta"><em>Why it is here:</em> Collapses a proposed complexity hierarchy and bounds the measurement rounds needed to prepare certain topologically ordered states.</span></li>
+<li><a href="https://arxiv.org/abs/2612.45339">Fast Learning Requires Good Memory, Even Quantum Memory: A Tight Time-Space Lower Bound for Parity Learning</a>
+<span class="meta">Yassine Hamoudi, Frédéric Magniez, Thomas Vidick, Pei Wu · arXiv · 2026-12-28</span>
+<p>The authors prove that learning a hidden bit string from random linear equations requires quadratically large memory, even if the memory is quantum. A learner with at most n²/10 qubits almost always fails, even after exponentially many samples.</p>
+<span class="meta"><em>Why it is here:</em> A fundamental limit on learning under memory constraints, showing quantum memory does not escape it.</span></li>
+<li><a href="https://arxiv.org/abs/2612.44978">Fundamental Limits on Quantum Information Storage in Two-Dimensional Gapped Systems</a>
+<span class="meta">Caisheng Cheng, Chenxu Li · arXiv · 2026-12-28</span>
+<p>For any uniformly gapped local Hamiltonian on a two-dimensional square lattice, the authors prove a limit relating stored logical qubits, code distance and system size. Matching good low-density parity-check codes of length m therefore needs order m³ sites, even with noncommuting interactions.</p>
+<span class="meta"><em>Why it is here:</em> Sets a general physical limit on how much quantum information two-dimensional matter can protect.</span></li>
+<li><a href="https://arxiv.org/abs/2612.44801">Simulating quantum processors at both extremes of Feynman path spreading</a>
+<span class="meta">Hao Zhang, Matthew Otten · arXiv · 2026-12-28</span>
+<p>A classical method, PathTube, computes quantum observables by keeping only selected Feynman paths. It often beats established classical methods by over tenfold in accuracy where exact values exist, and the authors conclude that two recent experiments on Google&#x27;s Willow processor are within classical reach.</p>
+<span class="meta"><em>Why it is here:</em> Moves the line between classical and quantum simulation, including for information scrambling in many-body dynamics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.44921">Typicality of non-integrability in spin systems</a>
+<span class="meta">Wojciech De Roeck, Amirali Hannani, Ravish Mehta · arXiv · 2026-12-28</span>
+<p>For translation-invariant spin systems, the authors prove that if one member of an analytic family of Hamiltonians lacks nontrivial local conserved quantities, almost every member does. This establishes non-integrability for almost all spin-1/2 chains of any fixed interaction range.</p>
+<span class="meta"><em>Why it is here:</em> Proves a widely held belief about generic dynamics; the circuit version uses a fractal Clifford cellular automaton.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="news-group" id="nonlinear-dynamics-and-fractals-9-of-33-read">
+<h2>Nonlinear dynamics and fractals (9 of 33 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.49576">Symmetry-Respecting Hamiltonian of Kelvin Waves: The Ultraviolet Origin of a Long-Standing Infrared Paradox</a>
+<span class="meta">Evgeny Kozik, Boris V. Svistunov · arXiv · 2026-12-31</span>
+<p>Two theories of how energy cascades through waves on quantum-style vortices disagreed. The authors trace this to a standard small-scale cutoff that introduces a spurious torque. A symmetry-respecting version restores local energy transfer and, they report, resolves the controversy. Artificial intelligence exposed the flaw.</p>
+<span class="meta"><em>Why it is here:</em> Claims to settle a long-standing turbulence controversy, and shows AI questioning a premise both sides had accepted.</span></li>
+<li><a href="https://arxiv.org/abs/2612.47717">Multimolecular transmission kinetics on hypergraphs: thresholds, effective exponents and dynamical consequences of higher-order incidence</a>
+<span class="meta">Lucas Díaz Celauro, Pablo Balenzuela, Jesús Gómez-Gardeñes, Marcelo Kuperman · arXiv · 2026-12-30</span>
+<p>The authors study how group interactions change epidemic-style spreading models. They derive conditions for bistability and oscillations, and show through simulations that predicted oscillations only partly appear on sparse random networks and may be unobservable in finite populations.</p>
+<span class="meta"><em>Why it is here:</em> Shows what higher-order interactions change dynamically, and where mean-field predictions fail.</span></li>
+<li><a href="https://arxiv.org/abs/2612.45297">How precisely must a snooker break be struck?</a>
+<span class="meta">Avner Kantor · arXiv · 2026-12-28</span>
+<p>Simulations of hard snooker breaks show that keeping most outcomes unchanged requires aiming far more precisely than a human can. Required precision roughly tracks how strongly errors are amplified. Comparing nearby runs also exposed numerical artifacts, and the authors propose checks.</p>
+<span class="meta"><em>Why it is here:</em> A concrete study of fractal-like sensitivity in transient chaos, with useful warnings about simulation reliability.</span></li>
+<li><a href="https://arxiv.org/abs/2612.43658">When Memory Matters in Mode Reduction: Data-Free Prediction of Isochrons and Noise-Driven Chaos in Delay Equations</a>
+<span class="meta">Mickaël D. Chekroun, Honghu Liu · arXiv · 2026-12-27</span>
+<p>For oscillating systems with time delays, the authors derive simple reduced equations whose memory length comes from the governing equation rather than data. In a cloud-rain model, the two-variable equation predicts how random forcing produces chaos.</p>
+<span class="meta"><em>Why it is here:</em> Data-free reduction of infinite-dimensional delay systems, with a theorem and prediction of noise-driven chaos.</span></li>
+<li><a href="https://arxiv.org/abs/2612.42796">A Farey Formula for the Chance Rate of Cardiorespiratory Locking</a>
+<span class="meta">Unnikrishna Pillai · arXiv · 2026-12-26</span>
+<p>Heartbeat and breathing can appear locked in simple integer ratios purely by chance. The paper derives that chance rate exactly using Farey fractions and confirms it with simulations and three recording databases. Many short windows look locked even when the rhythms are uncoupled.</p>
+<span class="meta"><em>Why it is here:</em> Gives an exact null model for synchronization claims, linking number theory and Arnold tongue geometry to real data.</span></li>
+<li><a href="https://arxiv.org/abs/2612.43044">Recurrence-free quantum reservoir computing for time-series forecasting of chaotic dynamics from partial differential equations</a>
+<span class="meta">Adrien Venot Marco, Osama Ahmed, Luca Magri · arXiv · 2026-12-26</span>
+<p>A neural compressor is combined with a simulated quantum reservoir computer to forecast a chaotic equation. Forecasts reach about five Lyapunov times and reproduce long-term chaotic properties, but accuracy degrades quickly when measurements are finitely sampled, even at ten million per step.</p>
+<span class="meta"><em>Why it is here:</em> Connects machine learning with chaotic dynamics and exposes a serious practical limit from quantum measurement noise.</span></li>
+<li><a href="https://arxiv.org/abs/2612.46878">Stabilization of Solitons by Gain and Loss in an Extended $\mathcal&#123;PT&#125;$-Symmetric Massive Thirring Model</a>
+<span class="meta">Fernando Carreño-Navas · arXiv · 2026-12-29</span>
+<p>For a wave model with balanced gain and loss, the authors derive exact localized solutions and a new stability criterion, then numerically study oscillating instabilities. In some regimes, adding gain and loss stabilizes solitons that are unstable without them.</p>
+<span class="meta"><em>Why it is here:</em> Extends a classic soliton stability criterion to non-conservative systems, with a counterintuitive stabilization effect.</span></li>
+<li><a href="https://arxiv.org/abs/2612.43544">Landing on the edge: minimal seeds and their sensitivity to parameters</a>
+<span class="meta">Colin Leclercq, James King · arXiv · 2026-12-27</span>
+<p>The smallest disturbance that triggers turbulence is recast as a geometric optimisation on the boundary separating it from smooth flow. In reduced models this gives far more accurate answers with far fewer simulations, plus parameter sensitivities. In plane Couette flow it finds a lower-energy route.</p>
+<span class="meta"><em>Why it is here:</em> A large methodological gain for computing transition to turbulence, using invariant manifolds and edge states.</span></li>
+<li><a href="https://arxiv.org/abs/2612.44371">When crowding speeds up network recovery</a>
+<span class="meta">Callie Reid, Malbor Asllani · arXiv · 2026-12-28</span>
+<p>In diffusion on networks whose sites have limited capacity, crowding can halve the distance to equilibrium faster yet slow the final approach. The authors derive a condition for faster recovery and find the effect in many empirical networks.</p>
+<span class="meta"><em>Why it is here:</em> Shows that fast early relaxation can mislead about full recovery in nonlinear network dynamics.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="news-group" id="biophysics-8-of-67-read">
+<h2>Biophysics (8 of 67 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.43711">Efficiency-accuracy trade-off in template copying</a>
+<span class="meta">Arthur Genthon, Carl D. Modes, Stephan W. Grill, Frank Jülicher · arXiv · 2026-12-27</span>
+<p>A theoretical study of molecular copying derives a minimum energy cost and shows that accuracy trades off against efficiency for finite-length templates. The trade-off can vanish for infinitely long ones, although fuel and waste supplies may still limit efficiency.</p>
+<span class="meta"><em>Why it is here:</em> Sets thermodynamic limits on copying information, showing that the surrounding reaction network matters as well as the copying machinery.</span></li>
+<li><a href="https://arxiv.org/abs/2612.46449">Active Learning of Macromolecular Free-Energy Landscapes</a>
+<span class="meta">Pietro Faccioli · arXiv · 2026-12-29</span>
+<p>A machine-learning-guided simulation method maps how large molecules change shape without prior knowledge of the important coordinates. With about 45 GPU hours, it recovered a miniprotein&#x27;s folding landscape previously obtained on the specialised Anton supercomputer.</p>
+<span class="meta"><em>Why it is here:</em> Learned low-dimensional geometry plus statistical physics, with error that does not grow with barrier height.</span></li>
+<li><a href="https://arxiv.org/abs/2612.42287">Reaction machines: universality, memory and complexity of biomolecular computation</a>
+<span class="meta">Corentin Briat · arXiv · 2026-12-25</span>
+<p>A mathematical framework for computation by living cells. The authors prove that suitably built biochemical reaction networks can approximate any operator in a broad class with fading memory, and they quantify the costs in molecules, time, energy and cells.</p>
+<span class="meta"><em>Why it is here:</em> A universality theorem linking nonlinear reaction dynamics to computability and complexity, ideas central to understanding what AI-like systems can compute.</span></li>
+<li><a href="https://arxiv.org/abs/2612.48753">Discrimination-guided experiments reveal hidden differences among competing models of human visual cortex</a>
+<span class="meta">Johannes Roth, Josefine Zerbe, Heiko H. Schütt, Colin Conwell, Nikolaus Kriegeskorte, Martin N. Hebart and 1 more · arXiv · 2026-12-30</span>
+<p>Different AI vision models often predict brain responses about equally well. By searching for images on which models disagree and then scanning people&#x27;s brains, researchers found marked differences between models, and that all of them left considerable reliable brain activity unexplained.</p>
+<span class="meta"><em>Why it is here:</em> Shows that apparent agreement between AI models and brains can depend on which test images are used.</span></li>
+<li><a href="https://arxiv.org/abs/2612.46087">A high-performance language neuroprosthesis using precentral gyrus activity</a>
+<span class="meta">Zachery M. Fogg, Nicholas S. Card, Jeremy D. Yeaton, Carrina Iacobacci, Tiffany Brailow, Beatrice Lowman and 3 more · arXiv · 2026-12-29</span>
+<p>In one participant with ALS, brain implants recorded activity that was decoded into representations of meaning and language. It retrieved the correct sentence from 122,000 candidates with 88% accuracy, and generated text conveyed the intended meaning on 87% of trials.</p>
+<span class="meta"><em>Why it is here:</em> Decodes meaning as well as speech movements, showing how AI-style embeddings can connect to human brain activity, though in one person.</span></li>
+<li><a href="https://arxiv.org/abs/2612.45542">A Counterexample to Competitive Exclusion in a Chemostat with Unequal Removal Rates</a>
+<span class="meta">Junping Shi, Yixiang Wu · arXiv · 2026-12-28</span>
+<p>A long-standing conjecture held that, among microbes competing for one nutrient in a chemostat, the species able to survive on the least excludes the others. The authors disprove it by constructing two species with unequal removal rates that coexist in sustained oscillations.</p>
+<span class="meta"><em>Why it is here:</em> Overturns a long-standing conjecture using nonlinear oscillator analysis: periodic dynamics allow coexistence where exclusion was expected.</span></li>
+<li><a href="https://arxiv.org/abs/2612.41721">What a virtual stain reads from the specimen and what it fills in from training</a>
+<span class="meta">Pholpat Durongbhan, Kosaku Kurata, Taiji Adachi, Jeonghyun Kim · arXiv · 2026-12-25</span>
+<p>AI &quot;virtual staining&quot; predicts what a stained sample would look like from an unstained image. Tests showed models can reproduce some details while filling in others from training data, producing two- to fivefold errors that conventional quality scores largely miss.</p>
+<span class="meta"><em>Why it is here:</em> A concrete lesson in AI evaluation: convincing outputs and good scores can hide invented measurements.</span></li>
+<li><a href="https://arxiv.org/abs/2612.41591">Delayed nonlocal competition turns vegetation patterns into an excitable medium</a>
+<span class="meta">Federico Dimatz, Marcelo N Kuperman · arXiv · 2026-12-24</span>
+<p>In a vegetation model, giving competition between plants a time delay turns stationary patterns into breathing and disordered ones. With longer memory, bare soil becomes excitable, and vegetation spreads as travelling pulses, arcs and spirals.</p>
+<span class="meta"><em>Why it is here:</em> Shows how delayed nonlocal feedback converts pattern formation into excitable-wave dynamics, directly relevant to nonlinear dynamics research.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="news-group" id="mathematics-9-of-3-026-read">
+<h2>Mathematics (9 of 3,026 read)</h2>
+<div>
+<div class="news-topic research-works">
+<ul>
+<li><a href="https://arxiv.org/abs/2612.42143">Maximum Independent Set in Even-Hole-Free Graphs in Polynomial Time</a>
+<span class="meta">Duc A. Hoang · arXiv · 2026-12-25</span>
+<p>The authors give a polynomial-time algorithm for finding a largest set of mutually non-adjacent vertices in graphs with no induced even-length cycles of length four or more. Previously only a quasipolynomial-time algorithm was known.</p>
+<span class="meta"><em>Why it is here:</em> Settles a long-open question about which problems can be solved efficiently.</span></li>
+<li><a href="https://arxiv.org/abs/2612.51146">Proof of the Belinski-Khalatnikov-Lifshitz conjecture</a>
+<span class="meta">Bruno Le Floch, Philippe G. LeFloch · arXiv · 2026-12-31</span>
+<p>The paper proves the Belinski-Khalatnikov-Lifshitz conjecture for vacuum Einstein equations: for random initial data, with positive probability, sets of observers reach a singularity while the geometry passes through successive Kasner epochs and bounces, as physicists predicted.</p>
+<span class="meta"><em>Why it is here:</em> Claims a proof of a long-standing physics prediction, with billiard-like dynamics near cosmological singularities.</span></li>
+<li><a href="https://arxiv.org/abs/2612.45070">Finite-time blowup in the nonrelativistic Vlasov--Maxwell system</a>
+<span class="meta">Feimin Huang, Jingpeng Wu, Hang Xiong · arXiv · 2026-12-28</span>
+<p>The authors construct smooth initial data for the nonrelativistic Vlasov-Maxwell plasma equations that form a singularity at one point in finite time. Fields stay bounded but their spatial gradient blows up, driven by a cascade of wave-particle resonances.</p>
+<span class="meta"><em>Why it is here:</em> Shows a basic plasma model can break down, through a nonlinear resonance cascade.</span></li>
+<li><a href="https://arxiv.org/abs/2612.49748">Local connectivity and rigidity of complex polynomials</a>
+<span class="meta">Ning Gao, Wenjuan Peng · arXiv · 2026-12-31</span>
+<p>For complex polynomials with connected Julia sets, at most finitely renormalizable and without irrationally indifferent cycles, the authors prove the Julia set is locally connected and has no invariant line field, and that combinatorially equivalent ones are quasiconformally conjugate.</p>
+<span class="meta"><em>Why it is here:</em> A rigidity and topology result for Julia sets, central to your lab&#x27;s fractals and nonlinear dynamics.</span></li>
+<li><a href="https://arxiv.org/abs/2612.45457">A $C^1$-generic dichotomy: zero Lyapunov exponents or stable ergodicity</a>
+<span class="meta">Jana Rodriguez Hertz · arXiv · 2026-12-28</span>
+<p>For generic volume-preserving once-differentiable maps on closed connected manifolds, either all Lyapunov exponents vanish almost everywhere, or the map is stably ergodic, indeed stably Bernoulli. This holds in every dimension.</p>
+<span class="meta"><em>Why it is here:</em> A sharp generic dichotomy for chaos, said to complete a program begun in 1983.</span></li>
+<li><a href="https://arxiv.org/abs/2612.45226">Conjugacy for mixing subshifts of finite type is decidable</a>
+<span class="meta">Boris Bilich, Kevin Aguyar Brix, Chris Bruce, Adam Dor-On · arXiv · 2026-12-28</span>
+<p>The authors give a procedure that decides whether two mixing subshifts of finite type, a class of symbolic dynamical systems, are conjugate. They also settle when Williams&#x27; conjecture holds for small matrices, and give a 4×4 counterexample.</p>
+<span class="meta"><em>Why it is here:</em> Says when two symbolic-dynamics models are the same system, a basic tool for studying chaos.</span></li>
+<li><a href="https://arxiv.org/abs/2612.44687">Polynomial tractability through nonlinear Monte Carlo: Gradient dependent semilinear heat equations can be solved without the curse of dimensionality</a>
+<span class="meta">Thomas Beretti, Thang Do, Alberto Fernández-Hernández, Arnulf Jentzen, Benno Kuckuck · arXiv · 2026-12-28</span>
+<p>The authors propose a Monte Carlo method and prove it solves a class of high-dimensional nonlinear heat equations, including some from stochastic control, with cost growing only polynomially in dimension. The results are formalized in the Lean proof assistant.</p>
+<span class="meta"><em>Why it is here:</em> Gives a proven way past the curse of dimensionality, where deep-learning methods have only numerical evidence.</span></li>
+<li><a href="https://arxiv.org/abs/2612.43793">Condensation and Counting in Random $k$-SAT</a>
+<span class="meta">Kun He, Zhidan Li, Kuan Yang · arXiv · 2026-12-27</span>
+<p>For large k, the authors locate the condensation threshold of random k-SAT, where solutions start to cluster noticeably, and give a polynomial-time algorithm that approximately counts solutions at every density below it.</p>
+<span class="meta"><em>Why it is here:</em> Links statistical-physics predictions with what algorithms can compute, extending counting past the reconstruction threshold.</span></li>
+<li><a href="https://arxiv.org/abs/2612.43062">Pencils of plane curves, relative de Rham cohomology and the failure of the Dixmier conjecture for the second Weyl algebra</a>
+<span class="meta">Daniil Kuptsov, Artem Khapilov · arXiv · 2026-12-26</span>
+<p>The authors construct counterexamples to the Dixmier conjecture, about self-maps of Weyl algebras, for every rank of at least two in characteristic zero. The first example is verified in the Lean proof assistant.</p>
+<span class="meta"><em>Why it is here:</em> Overturns a named algebra conjecture, with machine verification of an explicit example.</span></li>
+</ul>
+</div>
+</div>
+</section>
+</div>
+<section class="fineprint container" aria-label="About this page"><p>How this list is made: Every paper comes from arXiv&#x27;s own records. Preprints on arXiv have not been peer reviewed. The papers are chosen by AI models from titles and abstracts only: a small model scores every paper, and a stronger one picks from the best and writes the summaries. A paper left out was not judged to be wrong. A paper is listed in the week it was first seen here. Each title links to the paper itself. The lists are put together by a script of mine and Claude, an AI model; a summary may be wrong, so read the paper before relying on it.</p></section>
